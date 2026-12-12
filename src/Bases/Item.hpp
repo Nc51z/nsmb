@@ -105,7 +105,7 @@ class Item : public StageEntity
 	void func_ov010_020d3144(s32 index);
 	bool func_ov010_020d3cbc();
 	void func_ov010_020d4544();
-	void func_ov010_020d475c();
+	bool func_ov010_020d475c();
 	void func_ov010_020d4d1c();
 	void func_ov010_020d4e64();
 	bool func_ov010_020d280c();
@@ -117,6 +117,9 @@ class Item : public StageEntity
 	bool func_ov010_020d3a30();
 	bool func_ov010_020d38c0();
 	void func_ov010_020d410c();
+	void func_ov010_020d4664();
+	bool func_ov010_020d25b8();
+	void func_ov010_020d4a70(s32 player, u8 powerup, s32 current);
 };
 
 NTR_SIZE_GUARD(Item, 0x5d0);
