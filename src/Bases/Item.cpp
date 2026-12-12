@@ -1581,6 +1581,77 @@ bool Item::func_ov010_020d3e88()
 	return true;
 }
 
+bool Item::func_ov010_020d2898()
+{
+	if (this->_5cd == 0) {
+		this->_5cd++;
+		if (this->_5a0 == 16) {
+			this->_2cc = 80;
+		} else {
+			this->_2cc = 16;
+		}
+		this->_5be = 0;
+	} else if (this->_5be == 0) {
+		if (this->_5a0 == 16) {
+			if (this->_3f4->_515 != 0) {
+				this->Base::destroy();
+			}
+		} else if (this->_5a0 == 17) {
+			if (this->_2cc == 0) {
+				this->_5be = 1;
+				this->_5a2 = 120;
+				this->_5b9 = 0;
+				func_02012398(0x18e, &this->position);
+			}
+		} else {
+			if (this->_5bb == 0 && this->_3f4->_519 != 0) {
+				this->_5bb = 1;
+				this->_3f4->_514 &= (u8)((1 << this->_5bd) ^ 0xff);
+				this->func_ov010_020d2d54();
+			}
+			if (this->_3f4->_515 != 0) {
+				if (this->_5a0 == 14) {
+					this->direction = ((Wifi::random() & 0x7fff) * 2) >> 15;
+					this->func_ov010_020d2bd4();
+				}
+				if (this->_5a0 == 15) {
+					this->_5ba = 0;
+					this->direction = (((Wifi::random() & 0x7fff) * 2) >> 15) << 4;
+					this->func_ov010_020d2cf8();
+					this->func_ov010_020d4eb8(&Item::func_ov010_020d280c);
+				}
+			}
+		}
+	} else if (this->_5be == 1) {
+		if (this->_5a2 >= 60) {
+			if (this->_5b9 == 0) {
+				this->scale.x += 0x200;
+				if (this->scale.x >= 0x1400) {
+					this->scale.x = 0x1400;
+					this->_5b9 = 1;
+				}
+			} else {
+				this->scale.x -= 0x100;
+				if (this->scale.x <= 0x1000) {
+					this->scale.x = 0x1000;
+					this->_5b9 = 0;
+				}
+			}
+		} else {
+			this->scale.x = 0x1000;
+		}
+		if (this->_5a2 != 0) {
+			this->_5a2--;
+		}
+		if (this->_5a2 == 0) {
+			this->_3f4->_515 = 1;
+			this->Base::destroy();
+		}
+		this->scale.y = this->scale.x;
+	}
+	return true;
+}
+
 Item *Item::create()
 {
 	return new Item();
