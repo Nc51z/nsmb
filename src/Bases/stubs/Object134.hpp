@@ -5,6 +5,12 @@
 // MainProfileTable slot 134  |  ov123  |  profile @ 0x0218f3e8
 class Object134 : public StageEntity {
 public:
+	u8 _pad0[0x122];
+	u8 _514; /* 0x514 */
+	u8 _pad1[0x4];
+	u8 _519; /* 0x519 */
+	u8 _pad2[0xa];
+
 	static void *create();
 	inline Object134() {};
 	inline ~Object134() {};
@@ -19,6 +25,8 @@ public:
 	void func_ov123_0218d028();
 	void func_ov123_0218d180();
 };
+
+NTR_SIZE_GUARD(Object134, 0x524);
 
 extern ActorProfile Object134_Profile;
 
