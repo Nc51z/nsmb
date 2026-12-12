@@ -19,11 +19,18 @@ struct SaveState {
 class TitleScreenCutscene
 {
       public:
-	u8 _pad[0x908];
+	u32 _00;
+	s32 step; /* 0x04: current step of the title screen cutscene */
+	u8 _pad0[0x28];
+	void *_30;
+	u8 _pad1[0x8d2];
+	u8 _906; /* if set, actors of the cutscene skip their update */
+	u8 _907; /* if set, actors of the cutscene skip their render */
 	TitleScreenCutscene();
 	~TitleScreenCutscene();
 	void func_ov009_020cd994();
 };
+NTR_SIZE_GUARD(TitleScreenCutscene, 0x908);
 class TextLabel
 {
       public:

@@ -286,7 +286,7 @@ void Actor::stepVelocityClamped()
 	this->StepVelocityYClamped();
 }
 
-void Actor::applyDirectionalVelocity3D()
+void Actor::applyDirectionalVelocity3D(s32 unused)
 {
 	this->setDirectionalVelocity3D();
 	this->applyVelocity();

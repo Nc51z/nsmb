@@ -33,7 +33,7 @@ class Actor : public Object
 	void updateVerticalVelocity();
 	void updateHorizontalVelocity();
 	void setDirectionalVelocity3D();
-	void applyDirectionalVelocity3D();
+	void applyDirectionalVelocity3D(s32 unused);
 	void attenuateAcceleration();
 	static Actor *spawnActor(u16, u32, Vec3_32 *, Vec3_16 *, s32 *, s8 *);
 	void applyDirectionalVelocity();
