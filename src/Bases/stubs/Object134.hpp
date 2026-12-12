@@ -5,12 +5,18 @@
 // MainProfileTable slot 134  |  ov123  |  profile @ 0x0218f3e8
 class Object134 : public StageEntity {
 public:
-	u8 _pad0[0x122];
+	u8 _pad0[0xde];
+	s32 _4d0[6]; /* 0x4D0 */
+	s32 _4e8[6]; /* 0x4E8 */
+	u8 _pad3[0x14];
 	u8 _514; /* 0x514 */
 	u8 _515; /* 0x515 */
 	u8 _pad1[0x3];
 	u8 _519; /* 0x519 */
-	u8 _pad2[0xa];
+	u8 _pad2[0x3];
+	u8 _51d; /* 0x51D */
+	u8 _51e; /* 0x51E */
+	u8 _pad4[0x5];
 
 	static void *create();
 	inline Object134() {};

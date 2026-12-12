@@ -26,6 +26,12 @@ u8 func_ov000_020baa2c(u8);
 extern "C" u32 func_ov000_020a75cc(s32, s32);
 extern "C" void func_ov000_020bffdc(s32, u8);
 extern "C" s32 GetHeldItem(s32);
+extern "C" void func_02045abc(Vec3_32 *, s32);
+
+static inline s32 absValue(s32 x)
+{
+	return x < 0 ? -x : x;
+}
 u16 func_ov010_020d4530(u32 index);
 
 s32 Item::onCreate()
@@ -1648,6 +1654,61 @@ bool Item::func_ov010_020d2898()
 			this->Base::destroy();
 		}
 		this->scale.y = this->scale.x;
+	}
+	return true;
+}
+
+bool Item::func_ov010_020d25b8()
+{
+	if (this->_5cd == 0) {
+		this->_5cd++;
+		this->_5be = 0;
+		this->_5c9 = 0;
+	} else if (this->_5be == 0) {
+		Object134 *obj = (Object134 *)ProcessManager::getNextObjectByObjectID(134, NULL);
+		if (obj != NULL) {
+			this->_3f4 = obj;
+			this->_5be = 1;
+			this->_564 = this->_3f4->_4d0[this->_5bd];
+			this->_568 = this->_3f4->_4e8[this->_5bd] + 0x20000;
+		}
+	} else if (this->_5be == 1) {
+		Vec3_32 dir;
+		dir.x = this->_564 - this->position.x;
+		dir.y = this->_568 - this->position.y;
+		dir.z = 0;
+		dir = this->tryNormalizeVec3(&dir);
+		func_02045abc(&dir, 0x4000);
+		s32 y = dir.y;
+		this->velocity.x = dir.x;
+		this->velocity.y = y;
+		this->velocity.z = 0;
+		this->func_ov000_0209c85c();
+		if (absValue(this->_564 - this->position.x) <= 0x4000 && absValue(this->_568 - this->position.y) <= 0x4000) {
+			this->position.x = this->_564;
+			this->position.y = this->_568;
+			this->_5be = 2;
+		}
+	} else if (this->_5be == 2) {
+		if (this->_5bd == (u8)(this->_3f4->_51d - 1)) {
+			this->_5be = 3;
+			this->_568 = this->_3f4->_4e8[this->_5bd];
+			this->velocity.x = 0;
+			this->velocity.y = -0x3000;
+			this->_5c9 = 32;
+		}
+	} else if (this->_5be == 3) {
+		this->scale.x -= 0x200;
+		if (this->scale.x <= 0x400) {
+			this->scale.x = 0x400;
+		}
+		this->scale.y = this->scale.x;
+		this->func_ov000_0209c85c();
+		if (this->_568 >= this->position.y) {
+			this->_3f4->_51e |= 1 << this->_5bd;
+			func_02012398(0x18b, &this->position);
+			this->Base::destroy();
+		}
 	}
 	return true;
 }

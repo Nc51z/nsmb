@@ -17,7 +17,7 @@ class Item : public StageEntity
 	Actor *_544;  /* 0x544 */
 	Vec3_32 _548; /* 0x548 */
 	Vec2_32 _558; /* 0x558 */
-	u8 _pad1[0x4];
+	s32 _564;     /* 0x564 */
 	s32 _568;     /* 0x568 */
 	u8 _pad2[0x4];
 	s32 _570;     /* 0x570 */
