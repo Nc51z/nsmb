@@ -4,7 +4,6 @@
 class MGDebugScene : public MGScene
 {
       public:
-	u8 _pad5c[0x8];
 	s32 _64;
 	s32 _68;
 	s32 _6c;
