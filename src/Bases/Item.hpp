@@ -71,6 +71,7 @@ class Item : public StageEntity
 	u8 _5cf;      /* 0x5CF */
 
 	static Item *create();
+	static bool loadResources();
 	inline Item() {};
 	inline ~Item() {};
 

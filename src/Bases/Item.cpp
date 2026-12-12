@@ -17,6 +17,7 @@ extern const s32 data_ov010_021214e4[];
 extern const s32 data_ov010_021215b0[];
 extern const s32 data_ov010_021215ec[];
 extern const s32 data_ov010_0212154c[];
+extern u16 data_ov010_02129368;
 extern const u8 data_ov010_02124020[];
 extern u8 data_02085a08;
 extern s32 data_02088b94[];
@@ -1250,6 +1251,92 @@ bool Item::func_ov010_020d475c()
 		}
 	}
 	return false;
+}
+
+bool Item::loadResources()
+{
+	void *modelFile = FS::Cache::loadFile(0xc50b0528, false);
+	if (modelFile != NULL) {
+		Ns3dModelList *modelList = Ns_3dGetModelList((Ns3dFileHeader *)modelFile);
+		Ns3dModelData *modelData = Ns_3dGetModel(modelList, 0);
+		Ns3dMaterialList *matList = Ns_3dGetMaterials(modelData);
+		Ns3dMaterialData *matData = Ns_3dGetMaterial(matList, 0);
+		data_ov010_02129368 = matData->paletteParam;
+	}
+	FS::Cache::loadFile(0xc50b0528, false);
+	FS::Cache::loadFile(0xc52f05a2, false);
+	FS::Cache::loadFile(0xc52e05a1, false);
+	return true;
+}
+
+bool Item::func_ov010_020d31ac()
+{
+	if (this->_5cd == 0) {
+		this->_5cd++;
+		if (this->_580 == 3) {
+			this->velocity.y = 0;
+			this->position.y -= 0x20000;
+			this->activeSize.x = 16;
+			this->activeSize.y = 16;
+			this->viewOffset.x = 0;
+			this->viewOffset.y = 16;
+			this->renderSize.x = 0;
+			this->renderSize.y = 32;
+		} else {
+			this->velocity.y = 0x3000;
+			this->_5a2 = 28;
+			this->accelV = -0x300;
+			this->minVelocity.x = 0x1000;
+			this->minVelocity.y = -0x8000;
+			this->minVelocity.z = 0;
+		}
+		this->func_ov000_0209c820(-0x300);
+		this->_5c9 = this->func_ov010_020d4504();
+		this->_3be = 0;
+		if (this->_580 == 3) {
+			this->accelV = -0x100;
+			this->minVelocity.x = 0x1000;
+			this->minVelocity.y = -0x2000;
+			this->minVelocity.z = 0;
+			this->_5a2 = 28;
+		}
+	} else {
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (this->_5c7 == 0) {
+			this->_5c6 = (this->_5c6 + 1) & 3;
+			this->_5c7 = 3;
+		}
+		bool done = false;
+		if (this->_580 == 3) {
+			if (this->_5a2 != 0) {
+				this->_5a2--;
+			} else {
+				this->position.y += 0xc000;
+				done = true;
+			}
+		} else {
+			if (this->_5a2 != 0) {
+				this->_5a2--;
+			} else {
+				done = true;
+			}
+		}
+		if (done) {
+			func_02020354((s8)this->player_id);
+			if (func_020202a0() == 1) {
+				this->func_ov000_0209ab90(0, 0, 0, this->player_id);
+			} else {
+				s32 slot = func_0202040c((s8)this->player_id) - 1;
+				if (slot < 0) {
+					slot = 7;
+				}
+				func_ov010_020e653c(0x18, &this->position, 0, 0, (s8)this->player_id, slot);
+			}
+			this->Base::destroy();
+		}
+	}
+	return true;
 }
 
 Item *Item::create()
