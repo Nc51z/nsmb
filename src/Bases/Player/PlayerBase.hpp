@@ -71,6 +71,7 @@ class PlayerBase : public StageActor
 	u8 _7bf;
 	u8 _7c0;
 	u8 _7c1;
+	u8 _7c2;
 	void* _7c4; // TODO: what do these point to?
 	void* _7c8; // TODO: what do these point to?
 

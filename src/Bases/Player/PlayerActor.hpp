@@ -38,11 +38,13 @@ class PlayerActor : public PlayerBase
 	Vec2_32 _95c;
 	Vec2_32 _968;
 	Vec2_32 _974;
-	u8 _pad3[0x30];
+	bool (PlayerActor::*state)(); /* 0x980 */
+	u8 _pad3[0x28];
 	u32 _9b0;
 	u8 _pad4[588 - 0x34];
 
 	PlayerActor();
+	bool func_ov010_0210d3bc();
 	~PlayerActor();
 };
 NTR_SIZE_GUARD(PlayerActor, 0xbcc);

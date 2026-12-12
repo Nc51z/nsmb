@@ -1,6 +1,7 @@
 #include "Item.hpp"
 #include "../ProcessManager.hpp"
 #include "Player/PlayerBase.hpp"
+#include "Player/PlayerActor.hpp"
 
 extern const AcConfig data_ov010_02121564;
 extern u8 data_ov010_021214fc[];
@@ -23,6 +24,7 @@ extern u16 data_ov000_020cad24[];
 u8 func_ov000_020baa2c(u8);
 extern "C" u32 func_ov000_020a75cc(s32, s32);
 extern "C" void func_ov000_020bffdc(s32, u8);
+extern "C" s32 GetHeldItem(s32);
 u16 func_ov010_020d4530(u32 index);
 
 s32 Item::onCreate()
@@ -1158,6 +1160,96 @@ void Item::func_ov010_020d410c()
 			this->minVelocity.y = -0x8000;
 		}
 	}
+}
+
+bool Item::func_ov010_020d475c()
+{
+	PlayerActor *player = (PlayerActor *)this->_544;
+	s8 playerID;
+	s32 result;
+	if (player != NULL) {
+		playerID = this->_5cc;
+		if (playerID != -1) {
+			s8 powerup = player->powerup;
+			bool reset = false;
+			bool (PlayerActor::*state)() = &PlayerActor::func_ov010_0210d3bc;
+			bool same = !(player->state != state);
+			if (same) {
+				reset = true;
+			}
+			if (player->_7c2 != 0) {
+				reset = true;
+			}
+			if (powerup != player->runtimePowerup) {
+				reset = true;
+			}
+			if (reset) {
+				this->_544 = NULL;
+				this->_5cc = -1;
+				return false;
+			}
+
+			result = 0;
+			s32 held = GetHeldItem(playerID);
+			if (this->_574 == 1) {
+				player->func_ov011_0212b878(600);
+				func_02012398(0x163, &this->position);
+				result = 1;
+			} else if (this->_574 == 7) {
+				player->func_ov011_0212bf24();
+				result = 2;
+			} else if (this->_574 == 5) {
+				if (powerup == 3) {
+					this->func_ov010_020d4a70(playerID, 5, held);
+					result = 3;
+				} else if (player->checkAndApplyPowerup(3)) {
+					result = 3;
+				}
+			} else if (this->_574 == 11) {
+				if (powerup == 3 || powerup == 5) {
+					this->func_ov010_020d4a70(playerID, 3, held);
+					result = 3;
+				} else if (player->checkAndApplyPowerup(5)) {
+					result = 1;
+				}
+			} else if (this->_5a0 == 1) {
+				if (powerup == 3 || powerup == 5 || powerup == 2) {
+					this->func_ov010_020d4a70(playerID, 2, held);
+					result = 3;
+				} else if (player->checkAndApplyPowerup(2)) {
+					result = 1;
+				}
+			} else if (this->_5a0 == 0) {
+				if (powerup == 3 || powerup == 2 || powerup == 1 || powerup == 5) {
+					this->func_ov010_020d4a70(playerID, 1, held);
+					result = 3;
+				} else if (player->checkAndApplyPowerup(1)) {
+					result = 1;
+				}
+			} else if (this->_574 == 25) {
+				if (powerup == 3 || powerup == 4) {
+					this->func_ov010_020d4a70(playerID, 4, held);
+					result = 3;
+				} else if (player->checkAndApplyPowerup(4)) {
+					player->func_ov011_0212bac8();
+					result = 1;
+				}
+			}
+
+			if (result != 0) {
+				if (result != 3) {
+					if (result == 1) {
+						StageEntity::func_ov000_0209ab04(4, playerID);
+					} else {
+						StageEntity::func_ov000_0209ab04(8, playerID);
+					}
+				}
+				this->Base::destroy();
+				return true;
+			}
+		}
+	}
+	return false;
 }
 
 Item *Item::create()
