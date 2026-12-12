@@ -19,7 +19,7 @@ class Item : public StageEntity
 	Vec2_32 _558; /* 0x558 */
 	s32 _564;     /* 0x564 */
 	s32 _568;     /* 0x568 */
-	u8 _pad2[0x4];
+	s32 _56c;     /* 0x56C */
 	s32 _570;     /* 0x570 */
 	u32 _574;     /* 0x574 */
 	u32 player_id; /* 0x578 */ // I believe this would be the player that dropped the item from their held?

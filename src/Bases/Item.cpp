@@ -10,6 +10,7 @@ extern u8 data_ov010_02121514[];
 extern u8 data_ov010_02121520[];
 extern u8 data_ov010_0212152c[];
 extern u8 data_ov010_0212153c[];
+extern const u8 data_ov010_021214b4[];
 extern const s32 data_ov010_021214c4[];
 extern const s32 data_ov010_021214cc[];
 extern const s32 data_ov010_021214dc[];
@@ -1707,6 +1708,87 @@ bool Item::func_ov010_020d25b8()
 		if (this->_568 >= this->position.y) {
 			this->_3f4->_51e |= 1 << this->_5bd;
 			func_02012398(0x18b, &this->position);
+			this->Base::destroy();
+		}
+	}
+	return true;
+}
+
+bool Item::func_ov010_020d2314()
+{
+	if (this->_5cd == 0) {
+		this->_5cd++;
+		this->velocity.y = 0x5000;
+		this->_5be = 0;
+	} else if (this->_5be == 0) {
+		Object134 *obj = (Object134 *)ProcessManager::getNextObjectByObjectID(134, NULL);
+		if (obj != NULL) {
+			this->_3f4 = obj;
+			this->_5be = 1;
+		}
+	} else if (this->_5be == 1) {
+		this->func_ov000_0209c85c();
+		if (this->position.y >= this->_568 - 0x10000) {
+			this->scale.x += 0x600;
+			if (this->scale.x >= 0x1000) {
+				this->scale.x = 0x1000;
+			}
+			this->scale.y = this->scale.x;
+		}
+		if (this->position.y >= this->_568) {
+			this->position.y = this->_568;
+		}
+		if (this->position.y == this->_568 && this->scale.x == 0x1000) {
+			this->_5be = 2;
+			this->_5a2 = 120;
+			this->scale.x = 0x1000;
+			this->scale.y = 0x1000;
+			this->velocity.x = 0;
+			this->velocity.y = 0;
+			this->_5bc = 0;
+			this->_5c9 = 0;
+		}
+	} else if (this->_5be == 2) {
+		if (this->_5a2 != 0) {
+			this->_5a2--;
+		}
+		if (this->_5a2 == 0) {
+			this->_5be = 3;
+			this->accelV = -0xa00;
+			this->minVelocity.y = -0xa000;
+			this->velocity.y = 0x7000;
+			this->velocity.x = 0x1a00;
+			this->_56c = 0;
+			this->activeSize.x = 0x1a0;
+			this->activeSize.y = 16;
+			this->viewOffset.x = 0;
+			this->viewOffset.y = 16;
+			this->renderSize.x = 32;
+			this->renderSize.y = 64;
+		}
+	} else if (this->_5be == 3) {
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		this->_59c += 0x1000;
+		FxRect rect;
+		rect.x = 0;
+		rect.y = 0;
+		rect.halfWidth = 0x14000;
+		rect.halfHeight = 0x14000;
+		if (func_0200ae9c(&this->position, &rect, data_02085a7c) != 0) {
+			this->_3f4->_500 |= 1;
+			s32 player = data_02085a7c;
+			Game::getPlayer(player);
+			if (this->_5ce == 4) {
+				if (GetHeldItem(player) == 5) {
+					StageEntity::func_ov000_0209ab04(4, player);
+					func_02012398(0x17d, NULL);
+				} else {
+					func_ov000_020bffdc(player, 5);
+				}
+			} else {
+				this->func_ov010_020d4a70(player, data_ov010_021214b4[this->_5ce], GetHeldItem(player));
+			}
 			this->Base::destroy();
 		}
 	}
