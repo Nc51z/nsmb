@@ -10,6 +10,7 @@ extern u8 data_ov010_02121514[];
 extern u8 data_ov010_02121520[];
 extern u8 data_ov010_0212152c[];
 extern u8 data_ov010_0212153c[];
+extern const u16 data_ov010_021214b0[];
 extern const u8 data_ov010_021214b4[];
 extern const s32 data_ov010_021214c4[];
 extern const s32 data_ov010_021214cc[];
@@ -28,6 +29,7 @@ extern "C" u32 func_ov000_020a75cc(s32, s32);
 extern "C" void func_ov000_020bffdc(s32, u8);
 extern "C" s32 GetHeldItem(s32);
 extern "C" void func_02045abc(Vec3_32 *, s32);
+extern "C" u32 func_ov000_020af8f0(u32, u32, u32, u32);
 
 static inline s32 absValue(s32 x)
 {
@@ -1790,6 +1792,81 @@ bool Item::func_ov010_020d2314()
 				this->func_ov010_020d4a70(player, data_ov010_021214b4[this->_5ce], GetHeldItem(player));
 			}
 			this->Base::destroy();
+		}
+	}
+	return true;
+}
+
+bool Item::func_ov010_020d2e00()
+{
+	if (this->_5cd == 0) {
+		this->_5cd++;
+		this->minVelocity.x = 0;
+		this->minVelocity.y = 0x8000;
+		this->minVelocity.z = 0;
+		this->accelV = -0x300;
+		if (this->_580 == 3) {
+			this->velocity.y = -0x1000;
+			this->_568 = this->position.y - 0x10000;
+		} else {
+			this->velocity.y = 0x1000;
+			this->_568 = this->position.y + 0x10000;
+		}
+		func_02012398(0x131, &this->position);
+	} else if (this->_5cd == 2) {
+		this->_568 = this->position.y;
+	} else if (this->_5cd == 3) {
+		if (this->_5c7 == 0) {
+			this->_5c6 = (this->_5c6 + 1) & 3;
+			this->_5c7 = 6;
+		}
+	} else {
+		this->applyVelocity();
+		if (this->_5c7 == 0) {
+			this->_5c6 = (this->_5c6 + 1) & 3;
+			this->_5c7 = 6;
+		}
+		u32 tile = func_ov000_020af8f0(data_ov000_020cad40, (u16)(this->position.x >> 12), (u16)(-(this->position.y + data_ov010_021214e4[this->_580]) >> 12), data_02085a7c);
+		if (this->_580 == 3) {
+			if (this->position.y <= -0x1000000 || tile == 35) {
+				this->Base::destroy();
+				this->func_ov010_020d3144(1);
+				return true;
+			}
+			if (this->_568 >= this->position.y) {
+				s32 tileY = this->position.y & 0xffff0000;
+				func_ov000_020af30c(data_ov000_020cad40, (u16)(this->position.x >> 12), (u16)-((tileY + 0x10000) >> 12), data_ov010_021214b0[(u16)((tileY >> 16) & 1)], 0);
+				this->_568 = tileY - 0x10000;
+				this->_5c8 = 0;
+				this->_5c9 = 16;
+				if (this->collisionMgr.func_ov000_020a917c()) {
+					this->func_ov010_020d3144(1);
+					this->Base::destroy();
+				}
+			}
+		} else {
+			if (this->_5b8 != 0) {
+				if (this->position.y >= this->_558.y) {
+					this->position.y = this->_558.y;
+					this->_5cd = 3;
+					return true;
+				}
+			} else if (this->position.y >= 0 || tile == 35) {
+				this->func_ov010_020d3144(0);
+				this->Base::destroy();
+				return true;
+			}
+			if (this->_568 <= this->position.y) {
+				s32 tileY = this->position.y & 0xffff0000;
+				func_ov000_020af30c(data_ov000_020cad40, (u16)(this->position.x >> 12), (u16)-((tileY + 0x10000) >> 12), data_ov010_021214b0[(u16)((tileY >> 16) & 1)], 0);
+				this->_568 = tileY + 0x10000;
+				this->_5c8 = 0;
+				this->_5c9 = 16;
+			}
+			if (this->collisionMgr.func_ov000_020aa990(0)) {
+				this->func_ov010_020d3144(0);
+				this->Base::destroy();
+			}
 		}
 	}
 	return true;
