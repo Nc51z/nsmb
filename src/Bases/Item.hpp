@@ -37,7 +37,8 @@ class Item : public StageEntity
 	u16 _5a0;     /* 0x5A0 */
 	u16 _5a2;     /* 0x5A2 */
 	u16 _5a4;     /* 0x5A4 */
-	u8 _pad4[0x4];
+	u16 _5a6;     /* 0x5A6 */
+	u16 _5a8;     /* 0x5A8 */
 	u16 _5aa;     /* 0x5AA */
 	u16 _5ac;     /* 0x5AC */
 	u16 _5ae;     /* 0x5AE */

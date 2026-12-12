@@ -1339,6 +1339,248 @@ bool Item::func_ov010_020d31ac()
 	return true;
 }
 
+bool Item::func_ov010_020d361c()
+{
+	if (this->_5cd == 0) {
+		this->collisionMgr.func_ov000_020ab010(this, data_ov010_021214fc, data_ov010_02121520, data_ov010_0212153c, 0);
+		this->collisionMgr._64.x = this->position.x;
+		if (this->_5c2 != 0) {
+			this->velocity.x = 0;
+			this->velocity.y = 0;
+		} else {
+			this->velocity.x = data_ov010_021214c4[this->direction];
+			this->velocity.y = 0x2000;
+		}
+		this->func_ov000_0209c820(-0x300);
+		this->_59e = 0;
+		this->_5cd++;
+		this->modelAnm.init(0, 0x40000000, 0x1000, 0);
+	} else {
+		if (this->_59e == 0) {
+			if (((this->modelAnm.frameController.currentFrame + 0x1000) & 0xfffff000) == 0x46000) {
+				this->activeCollider.link();
+			}
+			if (this->modelAnm.frameController.finished()) {
+				this->position.z = 0xc0000;
+				this->_5c8 = 0;
+				this->_59e = 1;
+				this->_5c7 = 20;
+				this->modelAnm.init(1, 0, 0x1000, 0);
+				this->activeCollider.link();
+			}
+		} else if (this->_59e == 1) {
+			if (this->_5c7 == 0) {
+				this->_59e = 2;
+			}
+		} else {
+			this->updateVerticalVelocity();
+			this->func_ov000_0209c85c();
+			if (this->_57c == 3 && this->velocity.y <= 0) {
+				this->activeCollider.link();
+				this->_57c = 1;
+			}
+			u32 sensors = this->updateCollisionSensors();
+			if (this->checkSquished()) {
+				this->func_ov010_020d3e00();
+				return true;
+			}
+			if (sensors & 1) {
+				if (this->_3ea == 0) {
+					this->velocity.y = 0x2000;
+					this->direction = this->func_ov000_0209acd4(&this->position) ^ 1;
+					this->velocity.x = data_ov010_021214c4[this->direction];
+				}
+				if (this->_5c2 == 1) {
+					this->velocity.x = data_ov010_021214c4[this->direction];
+					this->_5c2 = 2;
+				}
+			}
+			if (sensors & 2) {
+				this->velocity.y = -0x1000;
+			}
+			if (sensors & 4) {
+				this->direction ^= 1;
+				this->velocity.x = -this->velocity.x;
+			}
+			this->func_ov000_0209c820(-0x300);
+			if (!this->func_ov010_020d475c()) {
+				this->func_ov010_020d4664();
+			}
+		}
+		this->modelAnm.frameController.update();
+	}
+	return true;
+}
+
+bool Item::func_ov010_020d3a30()
+{
+	if (this->_5cd == 0) {
+		this->_5cd++;
+		if (this->_5c2 == 0) {
+			this->velocity.x = data_ov010_021214dc[this->direction];
+		} else {
+			this->velocity.x = 0;
+		}
+	} else {
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		this->func_ov010_020d462c();
+		if (this->_5ac == 0) {
+			u32 sensors = this->updateCollisionSensors();
+			if (sensors & 1) {
+				if (this->_57c == 4 || this->_594 == 1) {
+					this->velocity.x = data_ov010_021214c4[this->direction];
+				}
+				if (this->_5c2 == 1) {
+					this->velocity.x = data_ov010_021214dc[this->direction];
+					this->_5c2 = 2;
+				}
+			}
+			if (sensors & 4) {
+				this->direction ^= 1;
+				this->velocity.x = -this->velocity.x;
+			}
+			if (sensors & 2) {
+				this->velocity.y = -0x1000;
+			}
+			this->func_ov000_0209c820(-0x300);
+			if (this->checkSquished()) {
+				this->func_ov010_020d3e00();
+				return true;
+			}
+		}
+		this->_5c9 = this->func_ov010_020d4504();
+		if (this->_57c == 3 && this->velocity.y <= 0) {
+			this->activeCollider.link();
+			this->_57c = 1;
+		}
+		if (!this->func_ov010_020d475c()) {
+			this->func_ov010_020d4664();
+		}
+		this->func_ov010_020d4cf4();
+		if (this->_5a0 == 0 || this->_5a0 == 6 || this->_5a0 == 13) {
+			switch (this->_5c3) {
+			case 0:
+				this->scale.y += 0x80;
+				if (this->scale.y >= 0x1400) {
+					this->scale.y = 0x1400;
+					this->_5c3++;
+				}
+				break;
+			case 1:
+				this->scale.y -= 0x80;
+				if (this->scale.y <= 0x1000) {
+					this->scale.y = 0x1000;
+					this->_5c3++;
+				}
+				break;
+			case 2:
+				this->scale.x += 0xc0;
+				if (this->scale.x >= 0x1300) {
+					this->scale.x = 0x1300;
+					this->_5c3++;
+				}
+				break;
+			default:
+				this->scale.x -= 0xc0;
+				if (this->scale.x <= 0x1000) {
+					this->scale.x = 0x1000;
+					this->_5c3++;
+				}
+				break;
+			}
+			this->_5c3 &= 3;
+		}
+	}
+	return true;
+}
+
+bool Item::func_ov010_020d3e88()
+{
+	if (this->_5cd == 0) {
+		this->_5cd++;
+		this->minVelocity.x = 0;
+		this->minVelocity.y = -0x8000;
+		this->minVelocity.z = 0;
+		this->accelV = -0x280;
+		this->velocity.x = 0;
+		this->velocity.y = 0;
+		this->_59e = 0;
+		this->_5a6 = 0x40;
+		this->_5a8 = 0;
+		this->_5c1 = 1;
+		this->_530 = 0xc0000400;
+		this->_534 = 0;
+		this->_538 = 0;
+		this->collisionMgr.func_ov000_020ab010(this, &this->_530, data_ov010_02121508, data_ov010_0212152c, 0);
+		this->collisionMgr._64.x = this->position.x;
+	} else {
+		if (this->_59e == 0) {
+			if (this->_58c == 0) {
+				Actor *player = (Actor *)Game::getPlayer(this->player_id);
+				Vec3_32 playerPos = player->position;
+				this->position.x = playerPos.x;
+				this->position.y = -0x20000 - Game::cameraY[this->player_id];
+			} else {
+				this->position.x = this->_570 + data_ov000_020cae1c[this->player_id];
+			}
+			if (this->_5a8 == 0) {
+				if (this->_5a0 == 4) {
+					this->scale.x += 0x80;
+					if (this->scale.x >= 0xa00) {
+						this->scale.x = 0xa00;
+						this->_5a8 = 1;
+					}
+				} else {
+					this->scale.x += 0x100;
+					if (this->scale.x >= 0x1800) {
+						this->scale.x = 0x1800;
+						this->_5a8 = 1;
+					}
+				}
+			} else {
+				if (this->_5a0 == 4) {
+					this->scale.x -= 0x80;
+					if (this->scale.x <= 0x700) {
+						this->scale.x = 0x700;
+						this->_5a8 = 0;
+					}
+				} else {
+					this->scale.x -= 0x100;
+					if (this->scale.x <= 0x1000) {
+						this->scale.x = 0x1000;
+						this->_5a8 = 0;
+					}
+				}
+			}
+			this->scale.y = this->scale.x;
+			if (this->_5a6 != 0) {
+				this->_5a6--;
+			} else {
+				if (this->_5a0 == 4) {
+					this->scale.x = 0x700;
+					this->scale.y = 0x700;
+				} else {
+					this->scale.x = 0x1000;
+					this->scale.y = 0x1000;
+				}
+				this->_59e = 1;
+				this->activeCollider.link();
+			}
+		} else {
+			this->func_ov010_020d475c();
+			this->updateVerticalVelocity();
+			this->func_ov000_0209c85c();
+			this->func_ov010_020d410c();
+			this->func_ov010_020d4b3c();
+		}
+		if (this->_5a0 == 4) {
+			this->modelAnm.frameController.update();
+		}
+	}
+	return true;
+}
+
 Item *Item::create()
 {
 	return new Item();
