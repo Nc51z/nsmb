@@ -350,7 +350,7 @@ extern "C" {
 	extern u8 data_ov010_02129438;
 	extern u32 data_ov011_0212f180[23];
 	extern u32 data_02085a98;
-	void drawSprite(u32, u32, u32, u32, u32, u32, Vec2_32 *, u32, u32, u32);
+	void drawSprite(u32, u32, u32, u8, u32, u32, Vec2_32 *, u32, u32, u32);
 
 	class Heap;
 

@@ -79,6 +79,7 @@ class Item : public StageEntity
 	virtual s32 onCreate();
 	virtual s32 onDestroy();
 	s32 onUpdate();
+	s32 onRender();
 	bool onHeapCreated();
 	void _21();
 	void pendingDestroy();

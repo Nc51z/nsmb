@@ -10,7 +10,15 @@ extern u8 data_ov010_02121514[];
 extern u8 data_ov010_02121520[];
 extern u8 data_ov010_0212152c[];
 extern u8 data_ov010_0212153c[];
+extern const u8 data_ov010_021214ac[];
 extern const u16 data_ov010_021214b0[];
+extern const u16 data_ov010_021214bc[];
+extern const u16 data_ov010_021214d4[];
+extern const u16 data_ov010_021214f4[];
+extern const u16 data_ov010_02121580[];
+extern u32 data_ov053_0216fa68[];
+extern u32 data_ov053_0216fee4[];
+extern u32 data_ov011_0212f0d8[];
 extern const u8 data_ov010_021214b4[];
 extern const s32 data_ov010_021214c4[];
 extern const s32 data_ov010_021214cc[];
@@ -1866,6 +1874,114 @@ bool Item::func_ov010_020d2e00()
 			if (this->collisionMgr.func_ov000_020aa990(0)) {
 				this->func_ov010_020d3144(0);
 				this->Base::destroy();
+			}
+		}
+	}
+	return true;
+}
+
+s32 Item::onRender()
+{
+	Vec3_32 pos;
+	Vec3_16 rot;
+	if (this->_5c8 != 0) {
+		Ns3dMaterialData *material = this->model.getMaterialData(0);
+		u16 entry = data_ov010_021214f4[this->_5cb];
+		u16 base = data_ov010_02129368;
+		material->paletteParam = entry + base;
+		rot.x = this->rotation.x;
+		rot.y = this->rotation.y;
+		rot.z = this->rotation.z;
+		pos.x = this->_558.x;
+		pos.y = this->_558.y;
+		pos.z = 0xe0000;
+		Actor::wrapPosition((u32)&pos, (u32)&rot, 1);
+		MTX::setTranslation(Game_modelMatrix, pos.x, pos.y, pos.z);
+		MTX::rotateY(Game_modelMatrix, rot.y);
+		MTX::rotateX(Game_modelMatrix, rot.x);
+		MTX::rotateZ(Game_modelMatrix, rot.z);
+		this->model.matrix = Game_modelMatrix;
+		this->model.render(&this->_548);
+	}
+	if (this->_5a0 == 4) {
+		pos.x = this->position.x;
+		pos.y = this->position.y;
+		pos.z = this->position.z;
+		rot.x = this->rotation.x;
+		rot.y = this->rotation.y;
+		rot.z = this->rotation.z;
+		Actor::wrapPosition((u32)&pos, (u32)&rot, 1);
+		MTX::setTranslation(Game_modelMatrix, pos.x, pos.y, pos.z);
+		MTX::rotateY(Game_modelMatrix, rot.y);
+		MTX::rotateX(Game_modelMatrix, rot.x);
+		MTX::rotateZ(Game_modelMatrix, rot.z);
+		this->modelAnm.matrix = Game_modelMatrix;
+		this->modelAnm.render(&this->scale);
+		return true;
+	}
+
+	u8 priority = this->_5c9;
+	Vec2_32 scale;
+	scale.x = this->scale.x;
+	scale.y = this->scale.y;
+	u8 palette = 0;
+	u8 flip = 0;
+	u16 frame;
+	if (this->_5a0 == 3) {
+		frame = data_ov010_021214d4[this->_5c6];
+	} else if (this->_5a0 == 7) {
+		frame = data_ov010_021214bc[this->_5c6];
+		if (this->_580 == 3) {
+			flip = 2;
+		}
+	} else {
+		frame = data_ov010_02121580[this->_5a0];
+	}
+	if (this->_3ea != 0) {
+		priority = 32;
+	}
+	if (this->_5a0 == 2) {
+		palette = data_ov010_021214ac[this->_5c4];
+	}
+	pos.x = this->position.x;
+	pos.y = this->position.y;
+	pos.z = this->position.z;
+	Actor::wrapPosition((u32)&pos, (u32)&rot, 1);
+
+	if ((u16)(this->_5a0 + 0xfff2) <= 3) {
+		drawSprite(data_ov053_0216fa68[frame], pos.x, pos.y + (s32)(((s64)scale.y * 0x8000 + 0x800) >> 12), priority | flip, palette, 3, &scale, 0, 0, 0);
+		return true;
+	}
+	if ((u16)(this->_5a0 + 0xffee) <= 4) {
+		drawSprite(data_ov053_0216fee4[frame], pos.x, pos.y, priority, 0, this->_5bc, &scale, this->_59c, 0, 0);
+		return true;
+	}
+	if (this->_5a0 == 3) {
+		drawSprite(data_ov011_0212f180[frame], pos.x, pos.y + 0x8000, priority | flip, palette, 3, (Vec2_32 *)NULL, 0, 0, 0);
+		return true;
+	}
+	{
+		s32 offset;
+		if (this->_5a0 == 0 || this->_5a0 == 6 || this->_5a0 == 4 || this->_5a0 == 1 || this->_5a0 == 13) {
+			if (this->_5a0 == 13) {
+				pos.y -= 0x4000;
+			}
+			offset = (s32)(((s64)scale.y * 0x8000 + 0x800) >> 12);
+		} else {
+			offset = 0x8000;
+		}
+		drawSprite(data_ov011_0212f0d8[frame], pos.x, pos.y + offset, priority | flip, palette, 3, &scale, 0, 0, 0);
+		if (data_02085a98 == 1) {
+			bool wrapped = false;
+			if (pos.x < 0x8000) {
+				pos.x += 0x100000;
+				wrapped = true;
+			} else if (pos.x > 0xf8000) {
+				pos.x -= 0x100000;
+				wrapped = true;
+			}
+			if (wrapped) {
+				drawSprite(data_ov011_0212f0d8[frame], pos.x, pos.y + offset, priority | flip, palette, 3, &scale, 0, 0, 2);
 			}
 		}
 	}

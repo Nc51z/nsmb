@@ -2711,7 +2711,7 @@ Vec3_32 StageEntity::tryNormalizeVec3(Vec3_32 *input)
 }
 
 
-u32 StageEntity::getSpritePriority(u32 a)
+u8 StageEntity::getSpritePriority(u32 a)
 {
 	u16 type = 0;
 	u16 idx;
