@@ -1,6 +1,5 @@
 > [!CAUTION]
-> This project is currently in early stages and is unable to be compiled into a full rom at this time  
-> If you would like to help develop this project read [contributing.md](contributing.md)
+> This project is a fork of the nsmb decomp team. I fork this project beacause i want to use IA for decomp without disturbing the original project
 
 # Supported releases
 
