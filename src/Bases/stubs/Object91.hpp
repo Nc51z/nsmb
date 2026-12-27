@@ -14,9 +14,9 @@ public:
 	u16 _4f0; // 0x4f0
 	u16 _4f2; // 0x4f2
 	u16 _4f4; // 0x4f4
-	u8 _pad_4f6[0x2];
+	u16 _4f6; // 0x4f6
 	u8 _4f8; // 0x4f8
-	u8 _pad_4f9[0x1];
+	u8 _4f9; // 0x4f9
 	s8 _4fa; // 0x4fa
 	u8 _pad_4fb[0x1];
 
@@ -46,6 +46,8 @@ public:
 	virtual bool onHeapCreated();
 	bool func_ov036_02142f74();
 	bool func_ov036_02142fb8();
+	inline bool isState(bool (Object91::**state)()) { return this->_4cc == state; }
+	virtual void entityCollision();
 };
 NTR_SIZE_GUARD(Object91, 0x4fc);
 

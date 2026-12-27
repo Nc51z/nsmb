@@ -8,9 +8,13 @@ class Object73 : public Unk_ov010_020cee34 {
 public:
 	u8 _pad_4b8[0x34];
 	bool (Object73::**_4ec)(); // 0x4ec
-	u8 _pad_4f0[0x1c];
+	u8 _pad_4f0[0xc];
+	s32 _4fc; // 0x4fc
+	u8 _pad_500[0xc];
 	u16 _50c; // 0x50c
-	u8 _pad_50e[0xa];
+	u8 _pad_50e[0x6];
+	u16 _514; // 0x514
+	u8 _pad_516[0x2];
 	s8 _518; // 0x518
 	u8 _pad_519[0x3];
 
@@ -46,6 +50,8 @@ public:
 
 	virtual bool onUpdate_0();
 	bool func_ov034_0214467c(Vec3_32 *);
+	bool func_ov034_021449c4();
+	void func_ov034_02144d6c();
 };
 NTR_SIZE_GUARD(Object73, 0x51c);
 

@@ -13,7 +13,10 @@ public:
 	Vec2_32 _4c4; // 0x4c4
 	Vec2_32 _4d0; // 0x4d0
 	ActiveCollider _4dc; // 0x4dc
-	u8 _pad_58c[0xc];
+	u8 _pad_58c[0x8];
+	s16 _594; // 0x594
+	u8 _pad_596[0x1];
+	u8 _597; // 0x597
 	u8 _598; // 0x598
 	u8 _599; // 0x599
 	u8 _59a; // 0x59a
@@ -40,6 +43,14 @@ public:
 	virtual void stopVelocity();
 	void func_ov032_02143468();
 	virtual bool onUpdate_0();
+	virtual void _31();
+	virtual void _26();
+	virtual void _24();
+	virtual void _23();
+	bool func_ov032_0214288c(s32);
+	void func_ov032_02142dec();
+	bool func_ov032_021433c4();
+	void func_ov032_02141fd4();
 };
 NTR_SIZE_GUARD(Object23, 0x59c);
 

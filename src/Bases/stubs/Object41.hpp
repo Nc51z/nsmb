@@ -8,18 +8,27 @@ class Object41 : public Unk_ov010_020cee34 {
 public:
 	u8 _pad0[0x4];
 	AnimationCtrl animationCtrl; // 0x4bc
-	u8 _pad1[0x10];
+	FxRect _4e8; // 0x4e8
 	Vec3_32 _4f8; // 0x4f8
 	Vec3_32 _508; // 0x508
 	Vec3_32 _518; // 0x518
 	Vec3_32 _528; // 0x528
 	Vec3_32 _538; // 0x538
 	bool (Object41::**_548)(); // 0x548
-	u8 _pad_54c[0xc];
+	u8 _pad_54c[0x4];
+	s32 _550; // 0x550
+	u8 _pad_554[0x4];
 	s32 _558; // 0x558
 	u8 _pad_55c[0x4];
 	s32 _560; // 0x560
-	u8 _pad_564[0x28];
+	s32 _564; // 0x564
+	u8 _pad_568[0xc];
+	s32 _574; // 0x574
+	s32 _578; // 0x578
+	s32 _57c; // 0x57c
+	s32 _580; // 0x580
+	s32 _584; // 0x584
+	s32 _588; // 0x588
 	s32 _58c; // 0x58c
 	s32 _590; // 0x590
 	u8 _pad_594[0x6];
@@ -27,7 +36,9 @@ public:
 	u8 _pad_59c[0x6];
 	u16 _5a2; // 0x5a2
 	u16 _5a4; // 0x5a4
-	u8 _pad_5a6[0x6];
+	u16 _5a6; // 0x5a6
+	u16 _5a8; // 0x5a8
+	u8 _pad_5aa[0x2];
 	u8 _5ac; // 0x5ac
 	s8 _5ad; // 0x5ad
 	u8 _pad_5ae[0x2];
@@ -55,6 +66,12 @@ public:
 	bool func_ov071_02177128();
 	bool func_ov071_02176fec();
 	virtual bool onHeapCreated();
+	inline bool isState(bool (Object41::**state)()) { return this->_548 == state; }
+	void func_ov071_021765fc();
+	virtual bool onUpdate_0();
+	void func_ov071_02176ee4();
+	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
+	void func_ov071_02176e24();
 };
 NTR_SIZE_GUARD(Object41, 0x5b0);
 

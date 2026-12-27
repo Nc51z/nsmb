@@ -1,4 +1,7 @@
 #include "Object27.hpp"
+#include "../Player/PlayerActor.hpp"
+
+extern "C" void func_02022244(Vec3_32 *);
 
 extern s32 data_ov042_02151918[];
 extern "C" void func_0201b918(void *, void *, s32, s32, s32, s32);
@@ -164,6 +167,81 @@ void Object27::func_ov042_02149e8c()
 	this->segmentPlatform.flags = 0x200;
 	func_0201c080(&this->segmentPlatform);
 	this->_5de = 1;
+}
+
+s32 Object27::onRender()
+{
+	Vec3_32 pos(this->position);
+	Vec3_16 rot(this->rotation);
+	this->applyFireballWiggle();
+	this->wrapPosition((u32)&pos, (u32)&rot, 1);
+	MTX::setTranslation(Game_modelMatrix, pos.x, pos.y, pos.z);
+	MTX::rotate(Game_modelMatrix, rot.x, rot.y, rot.z);
+	this->model.matrix = Game_modelMatrix;
+	this->model.render(&this->_35c);
+	return 1;
+}
+
+void Object27::onStageComplete(PlayerActor *player)
+{
+	Vec3_32 pos(this->position);
+	Vec3_32 *offset = &this->centerOffset;
+	if ((this->_2c6 & 0x10) == 0) {
+		if (player->_7b7 < 10) {
+			player->_7b7++;
+		}
+		player->_7b8++;
+		player->_7b8 %= 4;
+		if (player->_7b7 > 8) {
+			player->_7b7 = 8;
+		}
+		this->func_ov000_0209a938(player->_7b7, 0, 0x18000, player->linked_player);
+		pos.add3(*offset);
+		pos.y += 0x4000;
+		if (this->_5c8 != 0) {
+			func_02022220(&pos);
+		} else {
+			func_02022244(&pos);
+		}
+		func_02012398(0x70, &pos);
+		this->destroy(true);
+	}
+}
+
+void Object27::damagePlayer(ActiveCollider *collider, PlayerBase *player)
+{
+	if (!this->isState(&data_ov042_02152828)) {
+		return;
+	}
+	bool hit = false;
+	if (collider == &this->activeCollider) {
+		switch (this->func_ov000_0209a80c(collider, 0x480, 1, 0)) {
+		case 2:
+			break;
+		default:
+			this->func_ov000_0209cfc4((StageEntity *)player);
+			break;
+		case 0:
+			hit = true;
+			break;
+		}
+	} else {
+		hit = true;
+	}
+	if (!hit) {
+		return;
+	}
+	if (player->getShellStatus() == 1) {
+		return;
+	}
+	if (!player->virt_25(this, 0, 0x4000, 0)) {
+		return;
+	}
+	if (this->_5c8 != 0) {
+		return;
+	}
+	this->_5dc = 0x18;
+	func_0201c01c(&this->segmentPlatform);
 }
 
 void *Object27::create()

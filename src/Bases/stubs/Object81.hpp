@@ -31,6 +31,11 @@ public:
 	virtual void _22();
 	virtual void onStomped();
 	virtual bool onUpdate_0();
+	virtual void _31();
+	virtual void _24();
+	virtual void _26();
+	virtual void _23();
+	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
 };
 NTR_SIZE_GUARD(Object81, 0x4bc);
 

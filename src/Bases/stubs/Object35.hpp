@@ -14,7 +14,8 @@ public:
 	s8 _4b4; // 0x4b4
 	u8 _pad_4b5[0x1];
 	s8 _4b6; // 0x4b6
-	u8 _pad_4b7[0x5];
+	u8 _4b7; // 0x4b7
+	u8 _pad_4b8[0x4];
 	
 	static void *create();
 	inline Object35() {};
@@ -41,6 +42,11 @@ public:
 	virtual void _16();
 	virtual void _15();
 	static Actor *func_ov042_0214bdc4(Vec3_32 *, u32);
+	inline bool isState(bool (Object35::*state)(s32)) { return this->_49c == state; }
+	virtual bool onUpdate_0();
+	bool func_ov042_0214d344(s32);
+	virtual bool onUpdate_5();
+	bool func_ov042_0214e018(s32);
 };
 NTR_SIZE_GUARD(Object35, 0x4bc);
 

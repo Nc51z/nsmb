@@ -1,6 +1,10 @@
 #include "Object94.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern u8 data_ov000_020c1fa8[];
+extern bool (Object94::*data_ov010_02126144)();
+extern u16 data_ov010_02121738[];
+
 extern "C" void func_0200b510(void *, void *, u32, u32, s32, u32);
 extern u8 data_ov011_0212f018[];
 extern s16 data_ov010_02121768[];
@@ -171,6 +175,131 @@ bool Object94::func_ov010_020e0558(bool (Object94::*arg0)())
 		(this->*_40c)();
 	}
 	return true;
+}
+
+void Object94::func_ov010_020de11c()
+{
+	if (this->_46e == 0) {
+		return;
+	}
+	if (this->_460 == 0) {
+		return;
+	}
+	if (this->_460 != 0) {
+		this->_460--;
+	}
+	if (this->_460 >= 0x78) {
+		return;
+	}
+	if (this->_460 == 0) {
+		Base::destroy();
+		return;
+	}
+	if (this->_462 != 0) {
+		this->_462--;
+		return;
+	}
+	this->_462 = 4;
+	this->_464 ^= 1;
+	if (this->_464 == 0) {
+		this->visible = true;
+	} else {
+		this->visible = false;
+	}
+}
+
+bool Object94::func_ov010_020de770(PlayerBase *player)
+{
+	if (!player->virt_25(this, 0, 0x4000, 0)) {
+		return false;
+	}
+	this->func_ov010_020de5ec(player);
+	return true;
+}
+
+bool Object94::onUpdate_0()
+{
+	this->func_ov010_020e04d0();
+	if (this->checkSquished()) {
+		this->func_ov000_0209ab90(1, 0, 0x18000, 0);
+		this->_35();
+		return true;
+	}
+	if (this->_471 == 2) {
+		this->func_ov000_0209c820(-0x240);
+	} else if ((u8)(this->_471 + 0xfd) <= 1) {
+		if (this->checkLavaCollision(&this->position)) {
+			this->_35();
+			return true;
+		}
+	} else {
+		this->func_ov000_0209c820(-0x300);
+	}
+	this->destroyInactive(0);
+	if (this->_3d2 != 0) {
+		this->_3d2--;
+	}
+	return true;
+}
+
+bool Object94::onUpdate_5()
+{
+	if (this->func_ov010_020dfb94()) {
+		this->direction = ((PlayerBase *)Game::getPlayer(this->linked_player))->direction;
+		if (this->func_ov000_0209ff98()) {
+			this->activeCollider.unlink();
+			func_02012398(0x70, &this->position);
+			this->func_ov000_0209ab90(1, 0, 0x18000, this->linked_player);
+			this->_42(0, 0x3000, -0x300, 0);
+			return true;
+		}
+		this->_16();
+		this->_340 = 0;
+		this->func_ov010_020e0558(data_ov010_02126144);
+		return true;
+	}
+	return StageEntity::onUpdate_5();
+}
+
+void Object94::_18()
+{
+	StageEntity::_18();
+	this->_438 |= 0x2700000;
+	this->_444 |= 0x300000;
+	this->_450 |= 0x2700000;
+	this->collisionMgr.func_ov000_020ab010(this, data_ov000_020c1fa8, &this->_438, &this->_450, 0);
+	this->collisionMgr._25e = this->linked_player;
+	func_0200b510(this->_3f4, data_ov011_0212f018, 1, 1, 0x2000, 3);
+	this->_2c6 |= 1;
+	if (this->_470 != 0) {
+		this->rotation.x = -0x8000;
+	} else {
+		this->rotation.x = 0;
+	}
+}
+
+bool Object94::func_ov010_020dfb94()
+{
+	if (this->object_id == 0x5e && (this->settings & 0x10) != 0) {
+		return false;
+	}
+	if (this->_466 != 0) {
+		this->_466--;
+		return false;
+	}
+	this->_468--;
+	if (this->_468 < 0x60) {
+		this->_2c6 |= 1;
+		if (this->_470 != 0) {
+			this->rotation.x = data_ov010_02121738[(this->_468 & 2) >> 1] + 0x8000;
+		} else {
+			this->rotation.x = data_ov010_02121738[(this->_468 & 2) >> 1];
+		}
+		if (this->_468 == 0) {
+			return true;
+		}
+	}
+	return false;
 }
 
 void *Object94::create()

@@ -1,6 +1,15 @@
 #include "Object54.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern s16 data_ov068_02178f74[];
+
+extern bool (Object54::*data_ov068_021790e0)(s32);
+extern bool (Object54::*data_ov068_021790c8)(s32);
+extern bool (Object54::*data_ov068_02179100)(s32);
+extern bool (Object54::*data_ov068_02179130)(s32);
+extern s16 data_ov000_020c1f3c[];
+extern u16 data_ov068_02178f70[];
+
 extern s16 data_ov000_020c4ecc[];
 extern bool (Object54::*data_ov068_02179138)(s32);
 
@@ -138,6 +147,116 @@ bool Object54::onHeapCreated()
 		return false;
 	}
 	if (this->_49c.create(FS::Cache::getFile(0x591), 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
+void Object54::_30()
+{
+	PlayerBase *player = (PlayerBase *)Game::getPlayer(this->linked_player);
+	Vec3_32 pos;
+	bool behind = this->isBehindTarget(player);
+	pos.set((this->_390.x + this->_39c.x) >> 1, (this->_390.y + this->_39c.y) >> 1, 0x200000);
+	func_02022b64(0xb6, &pos);
+	func_02022b64(0xb7, &pos);
+	func_02022b64(0xb8, &pos);
+	func_02022b64(0xb9, &pos);
+	this->func_ov068_021774b8(data_ov068_021790e0, 0);
+	this->_3df = 1;
+	this->_17(player);
+	this->minVelocity.x = data_ov000_020c1f3c[behind];
+	this->velocity.x = this->minVelocity.x;
+}
+
+void Object54::_21()
+{
+	func_02012398(0x70, &this->position);
+	if (this->_340 != 0) {
+		if (this->_340 == 9) {
+			this->_19();
+		} else if (this->_340 == 7) {
+			this->_13();
+		} else if (this->_340 == 5) {
+			this->_16();
+		}
+		this->_340 = 0;
+	}
+	this->_580 = 1;
+	this->direction = this->_3e2;
+	this->velocity.set(data_ov000_020c4ed4[this->direction] >> 1, 0x3800, 0);
+	this->func_ov068_021774b8(data_ov068_021790c8, 1);
+}
+
+bool Object54::onUpdate_0()
+{
+	this->func_ov068_02177454(0);
+	this->func_ov000_0209c820(-0x300);
+	if (this->isState(data_ov068_02179100)) {
+		this->minVelV = 0x4000;
+	}
+	this->destroyInactive(0);
+	return true;
+}
+
+bool Object54::func_ov068_02176a84()
+{
+	if (this->_57c != 0) {
+		this->_57c--;
+		return false;
+	}
+	this->_57e--;
+	if (this->_57e < 0x60) {
+		this->_2c6 |= 1;
+		if (this->_580 != 0) {
+			this->rotation.x = data_ov068_02178f70[(this->_57e & 2) >> 1] + 0x8000;
+		} else {
+			this->rotation.x = data_ov068_02178f70[(this->_57e & 2) >> 1];
+		}
+		if (this->_57e == 0) {
+			return true;
+		}
+	}
+	return false;
+}
+
+bool Object54::onUpdate_5()
+{
+	if (this->func_ov068_02176a84()) {
+		this->direction = ((PlayerBase *)Game::getPlayer(this->linked_player))->direction;
+		if (this->func_ov000_0209ff98()) {
+			this->activeCollider.unlink();
+			func_02012398(0x70, &this->position);
+			this->func_ov000_0209ab90(1, 0, 0x18000, this->linked_player);
+			this->_42(0, 0x3000, -0x300, 0);
+			return true;
+		}
+		this->_16();
+		this->direction = this->func_ov000_0209acd4(&this->position);
+		this->_580 = 0;
+		this->rotation.x = 0;
+		this->func_ov068_021774b8(data_ov068_02179130, 0);
+		this->_340 = 0;
+		return true;
+	}
+	return StageEntity::onUpdate_5();
+}
+
+bool Object54::func_ov068_02175fc0(PlayerBase *player)
+{
+	if (player->virt_25(this, 0, 0x4000, 0)) {
+		u8 front = this->isInFrontOfTarget(player);
+		u32 backwards = this->_581 & 1;
+		if ((backwards == 0 && this->direction != front) || (backwards != 0 && this->direction == front)) {
+			this->direction ^= 1;
+			if ((this->_581 & 1) != 0) {
+				this->rotation.y = data_ov068_02178f74[this->direction];
+			} else {
+				this->rotation.y = data_ov000_020c4ec8[this->direction];
+			}
+			this->velocity.x = -this->velocity.x;
+			this->minVelocity.x = -this->minVelocity.x;
+		}
 		return true;
 	}
 	return false;

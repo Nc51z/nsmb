@@ -44,6 +44,13 @@ public:
 	virtual void _19();
 	bool func_ov068_02177454(s32);
 	virtual bool onHeapCreated();
+	inline bool isState(bool (Object54::*state)(s32)) { return this->_52c == state; }
+	bool func_ov068_02176a84();
+	virtual void _30();
+	virtual void _21();
+	virtual bool onUpdate_0();
+	virtual bool onUpdate_5();
+	bool func_ov068_02175fc0(PlayerBase *);
 };
 NTR_SIZE_GUARD(Object54, 0x584);
 

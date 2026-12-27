@@ -52,6 +52,12 @@ public:
 	bool func_ov010_020e0558(bool (Object94::*)());
 	virtual void _19();
 	bool func_ov010_020e04d0();
+	virtual void func_ov010_020de5ec(PlayerBase *);
+	bool func_ov010_020dfb94();
+	void func_ov010_020de11c();
+	bool func_ov010_020de770(PlayerBase *);
+	virtual bool onUpdate_0();
+	virtual bool onUpdate_5();
 };
 NTR_SIZE_GUARD(Object94, 0x474);
 

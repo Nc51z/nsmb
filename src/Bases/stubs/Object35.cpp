@@ -1,4 +1,14 @@
 #include "Object35.hpp"
+#include "../Player/PlayerBase.hpp"
+
+extern s16 data_ov042_021519e0[];
+extern bool (Object35::*data_ov042_02152430)(s32);
+extern bool (Object35::*data_ov042_02152450)(s32);
+
+extern AcConfig data_ov042_02151a30;
+extern bool (Object35::*data_ov042_021523b8)(s32);
+extern bool (Object35::*data_ov042_02152428)(s32);
+extern bool (Object35::*data_ov042_02152400)(s32);
 
 extern bool (Object35::*data_ov042_021523d0)(s32);
 extern bool (Object35::*data_ov042_02152358)(s32);
@@ -161,6 +171,82 @@ Actor *Object35::func_ov042_0214bdc4(Vec3_32 *position, u32 arg1)
 		settings = 0x20000000;
 	}
 	return Actor::spawnActor(0x23, settings, position, NULL, NULL, NULL);
+}
+
+bool Object35::onUpdate_0()
+{
+	this->func_ov042_0214e114(0);
+	if (this->checkSquished()) {
+		this->func_ov042_0214e150(data_ov042_021523b8, 0);
+	}
+	if (!this->isState(data_ov042_02152428)) {
+		this->destroyInactive(0);
+	}
+	return true;
+}
+
+bool Object35::func_ov042_0214d344(s32)
+{
+	if (this->_4b6 == 0) {
+		this->_3f4.init(2, 0, 0x800, 0);
+		this->_4b6++;
+	} else if (this->_4b6 == -1) {
+		this->activeCollider.init(this, data_ov042_02151a30, 0);
+		this->activeCollider.link();
+		this->rotation.y = data_ov000_020c4ec8[this->direction];
+	} else {
+		if (this->_4b7 == 0) {
+			this->_4b4 = 0;
+			this->func_ov042_0214e150(data_ov042_02152400, 0);
+			return true;
+		}
+		this->_3f4.update();
+	}
+	return true;
+}
+
+bool Object35::onUpdate_5()
+{
+	if (this->func_ov042_0214ded8()) {
+		this->direction = ((PlayerBase *)Game::getPlayer(this->linked_player))->direction;
+		if (this->func_ov000_0209ff98()) {
+			this->activeCollider.unlink();
+			func_02012398(0x70, &this->position);
+			this->func_ov000_0209ab90(1, 0, 0x18000, this->linked_player);
+			this->_42(0, 0x3000, -0x300, 0);
+			return true;
+		}
+		this->_4b4 = this->linked_player;
+		this->_16();
+		this->_340 = 0;
+		this->func_ov042_0214e150(data_ov042_02152430, 0);
+		return true;
+	}
+	return StageEntity::onUpdate_5();
+}
+
+bool Object35::func_ov042_0214e018(s32)
+{
+	if (this->_4b6 == 0) {
+		this->_3f4.init(1, 0, 0x800, 0);
+		this->velocity.x = data_ov042_021519e0[this->direction];
+		this->_4b6++;
+	} else if (this->_4b6 != -1) {
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		this->updateBottomSensors();
+		if ((this->collisionMgr._rawr & 0x1f40) != 0) {
+			this->velocity.y = 0;
+		}
+		this->collisionMgr.func_ov000_020aa990(this->collisionMgr._rawr);
+		this->updateSideSensors();
+		if ((this->collisionMgr._rawr & (0x15 << this->direction)) != 0) {
+			this->func_ov042_0214e150(data_ov042_02152450, 0);
+			return true;
+		}
+		this->_3f4.update();
+	}
+	return true;
 }
 
 void *Object35::create()

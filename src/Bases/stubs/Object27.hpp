@@ -40,6 +40,10 @@ public:
 	static void func_ov042_021493e4(Vec3_32 *, u32);
 	static Actor *func_ov042_02149424(Vec3_32 *, u32, u32);
 	void func_ov042_02149e8c();
+	virtual s32 onRender();
+	virtual void onStageComplete(PlayerActor *);
+	inline bool isState(bool (Object27::**state)()) { return this->_5c4 == state; }
+	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
 };
 NTR_SIZE_GUARD(Object27, 0x5e4);
 
