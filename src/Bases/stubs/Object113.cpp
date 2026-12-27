@@ -1700,7 +1700,6 @@ void Object113::_31()
 
 void Object113::_30()
 {
-	bool damaged;
 	if (isPowerup(((PlayerBase *)Game::getPlayer(data_02085a7c))->powerup, 3)) {
 		func_020200d4(this->linked_player, 10);
 		this->_588 = 0x90;
@@ -1710,25 +1709,25 @@ void Object113::_30()
 		this->func_ov028_02140894();
 		return;
 	}
-	damaged = false;
+	bool damaged = false;
 	this->func_ov028_02140c40();
 	if (this->_570 == 0 || this->_570 == 3) {
 		if (this->isState(&data_ov028_02141578)) {
-			damaged = true;
-			if (this->_5ba != 0) {
+						if (this->_5ba != 0) {
 				this->_588 = 0x90;
 			} else {
 				this->_588 += 0x48;
 			}
+			damaged = true;
 		}
 	} else {
 		if (!this->isState(&data_ov028_02141598)) {
-			damaged = true;
-			if (this->_5ba != 0) {
+						if (this->_5ba != 0) {
 				this->_588 = 0x90;
 			} else {
 				this->_588 += 0x48;
 			}
+			damaged = true;
 		}
 	}
 	if (!damaged) {
