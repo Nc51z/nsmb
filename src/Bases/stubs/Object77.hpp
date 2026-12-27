@@ -24,7 +24,9 @@ public:
 	static bool loadResources();
 	void func_ov012_02130dc8();
 	bool func_ov012_02130e10(bool (Object77::**)());
-	void func_ov012_02130dc0();
+	bool func_ov012_02130dc0();
+
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object77, 0x4a8);
 

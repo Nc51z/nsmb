@@ -1,14 +1,340 @@
 #include "Goomba.hpp"
+#include "Player/PlayerBase.hpp"
 
-Goomba::Goomba()
+static inline bool isTileFree(u32 tile)
 {
+	if ((tile & 0x1440) != 0) {
+		return false;
+	}
+	return tile == 0;
+}
+extern s32 data_02088b94[];
+extern bool (Goomba::*data_ov010_0212633c)(s32);
+extern bool (Goomba::*data_ov010_021263ec)(s32);
+extern bool (Goomba::*data_ov010_0212634c)(s32);
+extern bool (Goomba::*data_ov010_0212631c)(s32);
+extern bool (Goomba::*data_ov010_02126314)(s32);
+extern bool (Goomba::*data_ov010_0212632c)(s32);
+extern bool (Goomba::*data_ov010_02126384)(s32);
+extern bool (Goomba::*data_ov010_0212630c)(s32);
+extern bool (Goomba::*data_ov010_021263e4)(s32);
+extern u16 data_ov010_021217a0[];
+extern s32 data_ov010_021217b8[];
+extern s32 data_ov010_021217c0[];
+extern s32 data_ov010_02121804[];
+extern s32 data_ov010_02121814[];
+extern s32 data_ov010_02121824[];
+extern s32 data_ov010_02121844[];
+
+bool Goomba::func_ov010_020e0d98(s32)
+{
+	if (this->_45a == 0) {
+		this->_45a++;
+		this->velocity.set(data_ov010_02121804[this->_456], data_ov010_02121814[this->_456], 0);
+		this->_41c = this->position.x + data_ov010_02121824[this->_456];
+		this->_420 = this->position.y + data_ov010_02121844[this->_456];
+		if (this->_456 == 2) {
+			this->direction = 1;
+		} else if (this->_456 == 3) {
+			this->direction = 0;
+		} else {
+			this->direction = this->func_ov000_0209acd4(&this->position);
+		}
+	} else if (this->_45a != -1) {
+		this->func_ov000_0209c85c();
+		u8 finished = 0;
+		if (this->_456 == 0) {
+			if (this->position.y >= this->_420) {
+				this->position.y = this->_420;
+				finished++;
+			}
+		} else if (this->_456 == 1) {
+			if (this->position.y <= this->_420) {
+				this->position.y = this->_420;
+				finished++;
+			}
+		} else if (this->_456 == 2) {
+			if (this->position.x <= this->_41c) {
+				this->position.x = this->_41c;
+				finished++;
+			}
+		} else if (this->position.x >= this->_41c) {
+			this->position.x = this->_41c;
+			finished++;
+		}
+		this->func_ov010_020e1694();
+		if (finished != 0) {
+			if (this->_456 == 1) {
+				this->func_ov010_020e24a8(data_ov010_0212632c, 0);
+			} else {
+				this->func_ov010_020e24a8(data_ov010_02126384, 0);
+			}
+			this->activeCollider._26 |= 0x10;
+		}
+	}
+	return true;
 }
 
-s32 Goomba::onCreate()
+bool Goomba::func_ov010_020e0f60(s32)
 {
+	if (this->_45a == 0) {
+		this->_45a++;
+		this->velocity.x = -this->velocity.x;
+		this->minVelocity.set(0x1000, -0x8000, 0);
+		this->accelV = -0x300;
+		this->_440 = 5;
+		this->_446 = 0;
+		this->_442 = 0;
+	} else if (this->_45a != -1) {
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		this->updateCollisionSensors();
+		this->func_ov010_020e23f4(0x3000);
+		this->func_ov000_0209c820(-0x300);
+		if (this->_440 != 5) {
+			this->func_ov010_020e24a8(data_ov010_0212631c, 0);
+		} else if (this->func_ov010_020e1694()) {
+			this->func_ov010_020e24a8(data_ov010_02126314, 0);
+		}
+	}
+	return true;
+}
+
+bool Goomba::func_ov010_020e127c(s32)
+{
+	if (this->_45a == 0) {
+		this->_45a++;
+		this->accelV = -0x300;
+		this->velocity.set(0, 0, 0);
+		this->minVelocity.set(0, -0x8000, 0);
+	} else if (this->_45a != -1) {
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if ((this->updateCollisionSensors() & 1) != 0) {
+			this->func_ov010_020e24a8(data_ov010_0212633c, 0);
+		}
+		this->func_ov000_0209c820(-0x300);
+		this->func_ov010_020e1694();
+	}
+	return true;
+}
+
+bool Goomba::func_ov010_020e1330(s32)
+{
+	if (this->_45a == 0) {
+		this->_45a++;
+		this->accelV = -0x300;
+		this->velocity.set(0, 0, 0);
+		this->minVelocity.set(0, -0x8000, 0);
+		this->_458 = 0;
+	} else if (this->_45a != -1) {
+		this->rotation.x += 0x800;
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (func_020202a0() == 1) {
+			this->func_ov010_020e19ac();
+		}
+		this->func_ov010_020e1694();
+	}
+	return true;
+}
+
+bool Goomba::func_ov010_020e13d0(s32)
+{
+	if (this->_45a == 0) {
+		this->_440 = 1;
+		this->_442 = 0;
+		this->_444 = data_ov010_021217a0[0];
+		this->_446 = 0;
+		this->_45a++;
+		this->rotation.y = 0;
+		this->_42c = 0x1e;
+		this->_3e4 = 1;
+		*(u16 *)this->activeCollider._pad_28 = 0;
+	} else if (this->_45a != -1) {
+		if (this->_42c != 0) {
+			this->_42c--;
+		} else {
+			this->activeCollider.unlink();
+			this->destroy(true);
+		}
+		this->func_ov010_020e1694();
+	}
+	return true;
+}
+
+bool Goomba::func_ov010_020e1478(s32)
+{
+	if (this->_45a == 0) {
+		this->_45a++;
+		this->velocity.x = 0;
+		this->_440 = 2;
+		this->_446 = 0;
+		this->_442 = 0;
+	} else if (this->_45a != -1) {
+		if (this->_454 == 0) {
+			this->updateVerticalVelocity();
+			this->func_ov000_0209c85c();
+		}
+		if ((this->updateCollisionSensors() & 1) != 0) {
+			this->_3ec = 0;
+		}
+		this->func_ov000_0209c820(-0x300);
+		if (this->func_ov010_020e1694()) {
+			this->func_ov010_020e24a8(data_ov010_021263ec, 0);
+		}
+		this->func_ov010_020e23f4(0x2000);
+	}
+	return true;
+}
+
+bool Goomba::func_ov010_020e1538(s32)
+{
+	u8 side = this->direction;
+	if (this->_45a == 0) {
+		this->_45a++;
+		this->_440 = 0;
+		this->_446 = 0;
+		this->_442 = 0;
+		this->accelV = -0x300;
+		if (this->_452 != 0) {
+			this->velocity.x = data_ov010_021217b8[side];
+		} else {
+			this->velocity.x = data_ov010_021217c0[side];
+		}
+		this->minVelocity.set(0, -0x8000, 0);
+	} else if (this->_45a != -1) {
+		if (this->_454 == 0) {
+			this->updateVerticalVelocity();
+			this->func_ov000_0209c85c();
+		}
+		this->rotation.x = 0;
+		u32 sensors = this->updateCollisionSensors();
+		if ((sensors & 1) != 0) {
+			this->_3ec = 0;
+		}
+		if ((sensors & 4) != 0) {
+			this->func_ov010_020e24a8(data_ov010_0212634c, 0);
+		}
+		this->func_ov000_0209c820(-0x300);
+		this->func_ov010_020e1694();
+		this->func_ov010_020e23f4(0x2000);
+	}
+	return true;
+}
+
+bool Goomba::onUpdate_defeated()
+{
+	this->rotation.x += 0x800;
+	this->updateVerticalVelocity();
+	this->applyVelocity();
+	this->func_ov000_0209c820(-0x300);
+	this->func_ov010_020e1694();
+	this->destroyInactive(0);
+	return true;
+}
+
+void Goomba::_36()
+{
+	if (!this->isState(data_ov010_0212630c)) {
+		this->velocity.y = 0x2000;
+	}
+}
+
+void Goomba::onStomped()
+{
+	this->_2c6 |= 0xff0;
+	*(u16 *)&this->activeCollider._pad_28[0] &= ~0x402;
+	*(u16 *)&this->activeCollider._pad_28[2] |= 0x8000;
+}
+
+bool Goomba::playerCollision(ActiveCollider *self, ActiveCollider *other)
+{
+	PlayerBase *player = (PlayerBase *)other->owner;
+	if (player->actorType != 1) {
+		return false;
+	}
+	if (this->_452 != 0 && player->powerup != 4) {
+		if (other->_24 == 1) {
+			if (this->func_ov000_0209d240((StageEntity *)player)) {
+				return true;
+			}
+		} else if (this->func_ov000_0209d3d0((StageEntity *)player)) {
+			return true;
+		}
+	}
+	return StageEntity::playerCollision(self, other);
+}
+
+void Goomba::_46(PlayerBase *player, s32 power)
+{
+	s32 speed = power + player->_6bc->_20;
+	if (power == 1) {
+		speed = 0x1000;
+	} else if (player->powerup == 4) {
+		speed = (s32)((speed * 0xd00LL + 0x800) >> 12);
+	} else if (player->func_ov011_0212bb90()) {
+		speed = (s32)((speed * 0xd80LL + 0x800) >> 12);
+	}
+	if ((player->_778 & 0x80000000) != 0) {
+		Vec3_32 pos(player->position.x, player->position.y, 0x200000);
+		func_02022b64(0xf5, &pos);
+		func_02022b64(0xf6, &pos);
+		func_02022b64(0xf7, &pos);
+	}
+	player->virt_20(speed, 0, 0, 1, player->_7b8);
+	data_ov000_020ca290 = 4;
+}
+
+bool Goomba::func_ov010_020e23f4(s32 velocityY)
+{
+	if (this->_428 != 0 && data_02088b94[2] > 0) {
+		if (velocityY == 0x3000) {
+			this->velocity.y = velocityY;
+			return true;
+		}
+		if ((*(u32 *)((u8 *)this + 0x24c) & 0x1f40) != 0) {
+			this->velocity.y = velocityY;
+			this->_3ec = 3;
+			return true;
+		}
+	}
+	return false;
+}
+
+bool Goomba::func_ov010_020e2448(s32 arg0)
+{
+	if (this->_3f4 == NULL) {
+		this->func_ov010_020e24a8(data_ov010_021263e4, 0);
+	}
+	return (this->*_3f4)(arg0);
+}
+
+bool Goomba::func_ov010_020e24a8(bool (Goomba::*arg0)(s32), s32 arg1)
+{
+	if (this->_3f4 != arg0) {
+		if (this->_3f4 != NULL) {
+			this->_45a = -1;
+			(this->*_3f4)(arg1);
+		}
+		this->_3f4 = arg0;
+		this->_45a = 0;
+		(this->*_3f4)(arg1);
+	}
+	return true;
 }
 
 void *Goomba::create()
 {
 	return new Goomba();
+}
+
+void *MiniGoomba::create()
+{
+	return new MiniGoomba();
+}
+
+void *ParaGoomba::create()
+{
+	return new ParaGoomba();
 }

@@ -57,6 +57,23 @@ bool Object77::func_ov012_02130d84()
 	return true;
 }
 
+bool Object77::onHeapCreated()
+{
+	if ((this->settings & 1) == 0) {
+		if (!this->model.create(FS::Cache::getFile(0x615), 0, 0)) {
+			return false;
+		}
+	} else if (!this->model.create(FS::Cache::getFile(0x616), 0, 0)) {
+		return false;
+	}
+	return true;
+}
+
+bool Object77::func_ov012_02130dc0()
+{
+	return false;
+}
+
 void *Object77::create()
 {
 	return new Object77();

@@ -1,5 +1,7 @@
 #include "Object47.hpp"
 
+extern "C" bool func_ov010_020f62d4(void *);
+
 extern "C" void func_ov010_020f631c(void *);
 extern "C" void func_ov010_0210dab4(Actor *, s16);
 extern "C" void func_ov010_0210dc3c(Actor *, Vec3_32 *);
@@ -138,6 +140,26 @@ bool Object47::preUpdate()
 		this->_6f6 = 0;
 	}
 	return StageEntity::preUpdate();
+}
+
+bool Object47::onHeapCreated()
+{
+	if (this->_6ec == 0) {
+		if (!this->_42c.create(FS::Cache::getFile(0x55a), 0, 0)) {
+			return false;
+		}
+		if (!this->_4bc.create(FS::Cache::getFile(0x545), 0, 0)) {
+			return false;
+		}
+	} else {
+		if (!this->_4bc.create(FS::Cache::getFile(0x52e), 0, 0)) {
+			return false;
+		}
+		if (!func_ov010_020f62d4(&this->texture)) {
+			return false;
+		}
+	}
+	return true;
 }
 
 void *Object47::create()

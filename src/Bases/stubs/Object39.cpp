@@ -114,6 +114,28 @@ bool Object39::func_ov066_021785cc(bool (Object39::*arg0)(s32), s32 arg1)
 	return true;
 }
 
+bool Object39::onUpdate_0()
+{
+	this->func_ov066_02178598(0);
+	if ((this->_5e0 & 2) != 0) {
+		this->_5d0 -= 0x300;
+		if (this->_5d0 < (-0x4000)) {
+			this->_5d0 = -0x4000;
+		}
+		this->_5b4.y += this->_5d0;
+		this->modelAnm[1].frameController.update();
+		if ((this->_5e0 & 1) != 0) {
+			this->position.x = this->_5b4.x;
+			this->position.y = this->_5b4.y;
+			this->position.z = this->_5b4.z;
+		}
+	}
+	if (this->func_ov066_02176198()) {
+		this->destroy(this->_3e4);
+	}
+	return true;
+}
+
 void *Object39::create()
 {
 	return new Object39();

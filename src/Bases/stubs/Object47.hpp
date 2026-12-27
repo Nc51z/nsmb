@@ -57,6 +57,8 @@ public:
 	s32 func_ov100_02188770(s32, s32);
 	void func_ov100_02188930(s32);
 	virtual bool preUpdate();
+
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object47, 0x704);
 

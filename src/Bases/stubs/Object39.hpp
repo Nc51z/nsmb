@@ -42,6 +42,9 @@ public:
 	bool func_ov066_02178598(s32);
 	bool func_ov066_021785cc(bool (Object39::*)(s32), s32);
 	static bool loadResources();
+
+	virtual bool onUpdate_0();
+	bool func_ov066_02176198();
 };
 NTR_SIZE_GUARD(Object39, 0x5e4);
 

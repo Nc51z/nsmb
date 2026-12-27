@@ -62,6 +62,15 @@ s32 Object79::onDestroy()
 	return 1;
 }
 
+bool Object79::onHeapCreated()
+{
+	void* value = FS::Cache::getFile(0x4f5);
+	if (this->model.create(value, FS::Cache::getFile(0x4f4), 0, 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object79::create()
 {
 	return new Object79();
