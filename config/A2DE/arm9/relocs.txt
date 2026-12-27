@@ -2322,7 +2322,7 @@ from:0x020129a8 kind:load to:0x02088bdc module:autoload(3)
 from:0x020129ac kind:load to:0x02088bdc add:0x228 module:autoload(3)
 from:0x02012a14 kind:load to:0x02085a9c module:autoload(3)
 from:0x02012a18 kind:load to:0x02088bdc module:autoload(3)
-from:0x02012a1c kind:load to:0x02088c3c module:autoload(3)
+from:0x02012a1c kind:load to:0x02088bdc add:0x60 module:autoload(3)
 from:0x02012a38 kind:load to:0x02088bdc module:autoload(3)
 from:0x02012a44 kind:arm_call to:0x02012a58 module:main
 from:0x02012a70 kind:load to:0x02088bdc module:autoload(3)
@@ -2333,7 +2333,7 @@ from:0x02012b10 kind:arm_call to:0x02012e08 module:main
 from:0x02012bb8 kind:arm_call to:0x02012a20 module:main
 from:0x02012d54 kind:load to:0x02088bdc module:autoload(3)
 from:0x02012d58 kind:load to:0x02088bdc add:0x44 module:autoload(3)
-from:0x02012d5c kind:load to:0x02088c3c module:autoload(3)
+from:0x02012d5c kind:load to:0x02088bdc add:0x60 module:autoload(3)
 from:0x02012d60 kind:load to:0x02088bdc add:0x70 module:autoload(3)
 from:0x02012d64 kind:load to:0x02088bdc add:0x138 module:autoload(3)
 from:0x02012d68 kind:load to:0x02088bdc add:0x228 module:autoload(3)
