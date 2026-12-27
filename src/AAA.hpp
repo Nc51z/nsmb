@@ -251,6 +251,7 @@ class Fader
 	void func_02007bd8();
 	void func_02007bfc();
 	void func_02007c44();
+	void step();
 };
 extern Fader GlobalFader;
 
