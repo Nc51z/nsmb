@@ -48,6 +48,7 @@ class PlayerActor : public PlayerBase
 	PlayerActor();
 	bool func_ov010_0210d3bc();
 	void func_ov010_02102108();
+	void func_ov010_02102aec(u32);
 	~PlayerActor();
 };
 NTR_SIZE_GUARD(PlayerActor, 0xbcc);

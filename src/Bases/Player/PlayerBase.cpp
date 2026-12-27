@@ -379,7 +379,7 @@ bool PlayerBase::virt_26()
 {
 	return false;
 }
-bool PlayerBase::virt_27()
+bool PlayerBase::virt_27(Vec2_32 *)
 {
 	return false;
 }
