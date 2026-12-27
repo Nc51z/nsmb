@@ -54,6 +54,12 @@ public:
 
 	inline bool isMoving() { return this->moving != 0; }
 	inline bool isStopped() { return !this->isMoving(); }
+	inline void enableIfReady()
+	{
+		if (this->_14 >= 1) {
+			this->enabled = 1;
+		}
+	}
 
 	void func_ov130_0212456c(Vec2_32 target, s32 speed);
 	void func_ov130_021244e8(Vec2_32 target, s32 speed);
@@ -107,6 +113,20 @@ public:
 	void func_ov130_02123b20(s32 player, u32 arg1, u8 arg2);
 };
 NTR_SIZE_GUARD(Unk_ov130_02123c78, 0x50);
+
+// Player name plate
+class Unk_ov130_02123df8 : public MGButton {
+public:
+	u32 _pad_040[0x2];
+
+	Unk_ov130_02123df8();
+	~Unk_ov130_02123df8();
+
+	void func_ov130_02123c98();
+	void func_ov130_02123d8c(s32 player);
+	void func_ov130_02123e18();
+};
+NTR_SIZE_GUARD(Unk_ov130_02123df8, 0x48);
 
 // Menu made of several buttons
 class MGMenu {

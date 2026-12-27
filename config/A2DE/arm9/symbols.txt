@@ -25,11 +25,11 @@ _Z9init_cp15v kind:function(arm,size=0xe8) addr:0x02000a5c
 func_02000b44 kind:function(arm,size=0x4) addr:0x02000b44
 BuildInfo kind:data(any) addr:0x02000b48
 SDK_BackupType kind:data(any) addr:0x02000b6c
-Wifi::func_02001000 kind:function(arm,size=0x2c) addr:0x02001000
+_ZN4Wifi13func_02001000Ev kind:function(arm,size=0x2c) addr:0x02001000
 Wifi::func_0200102c kind:function(arm,size=0x24) addr:0x0200102c
-Wifi::func_02001050 kind:function(arm,size=0x58) addr:0x02001050
-Wifi::func_020010a8 kind:function(arm,size=0x40) addr:0x020010a8
-Wifi::func_020010e8 kind:function(arm,size=0xb0) addr:0x020010e8
+_ZN4Wifi13func_02001050El kind:function(arm,size=0x58) addr:0x02001050
+_ZN4Wifi13func_020010a8Ev kind:function(arm,size=0x40) addr:0x020010a8
+_ZN4Wifi13func_020010e8Ev kind:function(arm,size=0xb0) addr:0x020010e8
 Wifi::func_02001198 kind:function(arm,size=0xd8) addr:0x02001198
 Wifi::func_02001270 kind:function(arm,size=0x158) addr:0x02001270
 Wifi::__stub kind:function(arm,size=0x124) addr:0x020013c8
@@ -283,9 +283,9 @@ func_02008ff4 kind:function(arm,size=0x38) addr:0x02008ff4
 func_0200902c kind:function(arm,size=0x58) addr:0x0200902c
 func_02009084 kind:function(arm,size=0x4c) addr:0x02009084
 func_020090d0 kind:function(arm,size=0x28) addr:0x020090d0
-func_020090f8 kind:function(arm,size=0x3c) addr:0x020090f8
+_Z13func_020090f8m kind:function(arm,size=0x3c) addr:0x020090f8
 func_02009134 kind:function(arm,size=0x48) addr:0x02009134
-func_0200917c kind:function(arm,size=0x14) addr:0x0200917c
+_Z13func_0200917cmm kind:function(arm,size=0x14) addr:0x0200917c
 func_02009190 kind:function(arm,size=0x14) addr:0x02009190
 func_020091a4 kind:function(arm,size=0xe4) addr:0x020091a4
 func_02009288 kind:function(arm,size=0x28) addr:0x02009288
