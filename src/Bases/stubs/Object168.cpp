@@ -1,6 +1,10 @@
 #include "Object168.hpp"
 #include "../Player/PlayerActor.hpp"
 
+extern "C" {
+	void func_ov010_020f8f70(void *, s32, s32, s32);
+}
+
 extern Mat4x3 data_02085b20;
 extern "C" {
 	void func_ov010_020f8e78(void *, void *);
@@ -8,6 +12,8 @@ extern "C" {
 
 extern s32 data_ov000_020ca8c0;
 extern AcConfig data_ov020_02132ec8;
+extern u8 data_ov020_02132ea8[];
+extern UnkSpeeds_168 data_ov020_02132eb0[];
 extern AcConfig data_ov020_02132ee4;
 extern "C" Vec2_32 func_02045ff4(Vec2_32 *, s32 *);
 
@@ -28,7 +34,7 @@ bool Object168::loadResources()
 	return true;
 }
 
-bool Object168::func_ov020_02130a38()
+bool Object168::func_ov020_02130a38(u32 arg)
 {
 	if (this->updateStep == 0) {
 		this->updateStep++;
@@ -367,16 +373,19 @@ void Object168::func_ov020_021312c8(ActiveCollider *self, ActiveCollider *other)
 	}
 }
 
-void Object168::func_ov020_02130a54(PlayerBase *player)
+void Object168::func_ov020_02130a54(Object168 *self, PlayerBase *player)
 {
 	if (data_ov000_020ca8c0 & 3) {
 		return;
 	}
 	bool isEntity = player->actorType == 2;
 	if (isEntity) {
-		s32 center = this->position.x + ((this->_870[0].x + this->_870[1].x) >> 1);
-		if (this->_8b8) {
-			center += this->_8a0;
+		s32 width = self->_870[0].x;
+		width += self->_870[1].x;
+		s32 center = self->position.x;
+		center += width >> 1;
+		if (self->_8b8) {
+			center += self->_8a0;
 		}
 		if (player->position.x < center) {
 			player->_2bf |= 2;
@@ -389,39 +398,42 @@ void Object168::func_ov020_02130a54(PlayerBase *player)
 	if (!isPlayer) {
 		return;
 	}
-	s32 center = this->position.x + ((this->_870[0].x + this->_870[1].x) >> 1);
+	s32 width = self->_870[0].x;
+	width += self->_870[1].x;
+	s32 center = self->position.x;
+	center += width >> 1;
 	s32 x = player->position.x;
-	if (this->_8b8) {
-		center += this->_8a0;
+	if (self->_8b8) {
+		center += self->_8a0;
 	}
 	if (x < center) {
-		if (this->_8b6 == 5 || this->_8b6 == 6) {
+		if (self->_8b6 == 5 || self->_8b6 == 6) {
 			if (!isInvincible(player) && player->getShellStatus() != 1) {
-				player->virt_25(this, 0, 0x4000, 0);
+				player->virt_25(self, 0, 0x4000, 0);
 			}
 		}
 	} else {
-		if (this->_8b6 == 4 || this->_8b6 == 6) {
+		if (self->_8b6 == 4 || self->_8b6 == 6) {
 			if (!isInvincible(player) && player->getShellStatus() != 1) {
-				player->virt_25(this, 0, 0x4000, 0);
+				player->virt_25(self, 0, 0x4000, 0);
 			}
 		}
 	}
-	if (!this->_8b8) {
+	if (!self->_8b8) {
 		return;
 	}
 	if (x < center) {
-		if (this->_89c < 0) {
+		if (self->_89c < 0) {
 			((PlayerActor *)player)->_9c4 |= 4;
 		}
 	} else {
-		if (this->_89c > 0) {
+		if (self->_89c > 0) {
 			((PlayerActor *)player)->_9c4 |= 8;
 		}
 	}
 }
 
-void Object168::func_ov020_02130c64(PlayerBase *player)
+void Object168::func_ov020_02130c64(Object168 *self, PlayerBase *player)
 {
 	if (data_ov000_020ca8c0 & 3) {
 		return;
@@ -435,20 +447,20 @@ void Object168::func_ov020_02130c64(PlayerBase *player)
 	if (!isPlayer) {
 		return;
 	}
-	if (this->_8b6 == 2 || this->_8b6 == 3) {
+	if (self->_8b6 == 2 || self->_8b6 == 3) {
 		if (!isInvincible(player) && player->getShellStatus() != 1) {
-			player->virt_25(this, 0, 0x4000, 0);
+			player->virt_25(self, 0, 0x4000, 0);
 		}
 	}
-	if (this->_8b8) {
+	if (self->_8b8) {
 		return;
 	}
-	if (this->_89c < 0) {
+	if (self->_89c < 0) {
 		((PlayerActor *)player)->_9c4 |= 2;
 	}
 }
 
-void Object168::func_ov020_02130d6c(PlayerBase *player)
+void Object168::func_ov020_02130d6c(Object168 *self, PlayerBase *player)
 {
 	if (data_ov000_020ca8c0 & 3) {
 		return;
@@ -462,15 +474,228 @@ void Object168::func_ov020_02130d6c(PlayerBase *player)
 	if (!isPlayer) {
 		return;
 	}
-	if (this->_8b6 == 1 || this->_8b6 == 3) {
+	if (self->_8b6 == 1 || self->_8b6 == 3) {
 		if (!isInvincible(player) && player->getShellStatus() != 1) {
-			player->virt_25(this, 0, 0x4000, 0);
+			player->virt_25(self, 0, 0x4000, 0);
 		}
 	}
-	if (this->_8b8) {
+	if (self->_8b8) {
 		return;
 	}
-	if (this->_89c > 0) {
+	if (self->_89c > 0) {
 		((PlayerActor *)player)->_9c4 |= 1;
 	}
+}
+
+bool Object168::onUpdate_0()
+{
+	u8 pinned = data_0208b168._0->_2 & 0x20;
+	if (!pinned && this->destroyInactive(0)) {
+		return true;
+	}
+	this->updateState(0);
+	if (this->_8a0 < this->_8a8) {
+		this->_8a0 = this->_8a8;
+	} else if (this->_8a0 > this->_8ac) {
+		this->_8a0 = this->_8ac;
+	}
+	this->func_ov020_02130f1c();
+	this->func_ov020_02131044();
+	this->func_ov020_02131000();
+	{
+		Vec2_32 *top = &this->collider.c;
+		Vec2_32 start = *top;
+		Vec2_32 *bottom = &this->collider.d;
+		Vec2_32 end = *bottom;
+		if (this->_8b8) {
+			start.x = this->_8a0 + this->_870[0].x;
+			end.x = this->_8a0 + this->_870[1].x;
+		} else {
+			start.y = this->_8a0 + this->_870[0].y;
+			end.y = this->_8a0 + this->_870[1].y;
+		}
+		this->collider.initRect(start, end, NULL);
+	}
+	this->collider.updatePosition();
+	return true;
+}
+
+s32 Object168::onCreate()
+{
+	u32 horizontal;
+	u32 type;
+	u32 width;
+	u32 height;
+	u32 settings;
+	if (!this->prepareResourcesSafe(0x40, Memory_gameHeap)) {
+		return 0;
+	}
+	this->collisionType = 1;
+	this->position.z = 0;
+	this->_898 = 0;
+	this->_89c = 0;
+	this->_8a0 = 0;
+	settings = this->settings;
+	horizontal = (settings & 0x10000000) >> 28;
+	type = (settings & 0x7000000) >> 24;
+	this->_8b8 = horizontal;
+	this->_8b6 = type;
+	width = (settings & 0xf) + 1;
+	u32 minimum;
+	switch (type) {
+	case 4:
+	case 5:
+		minimum = 3;
+		break;
+	case 6:
+		minimum = 4;
+		break;
+	default:
+		minimum = 2;
+		break;
+	}
+	if (width < minimum) {
+		width = minimum;
+	}
+	s32 right = width << 16;
+	this->_8a4 = right;
+	height = ((settings & 0xf0) >> 4) + 1;
+	switch (type) {
+	case 1:
+	case 2:
+		minimum = 2;
+		break;
+	case 3:
+		minimum = 3;
+		break;
+	default:
+		minimum = 1;
+		break;
+	}
+	if (height < minimum) {
+		height = minimum;
+	}
+	s32 depth = -(s32)height;
+	s32 bottom = depth << 16;
+	this->func_ov020_021311e0(width, height);
+	this->func_ov020_02130f1c();
+	this->func_ov020_02131178(type);
+	this->func_ov020_021310dc(width);
+	this->func_ov020_02131044();
+	this->func_ov020_02131084(type);
+	this->func_ov020_02130e74(type, width, height);
+	s32 columns = width - 2;
+	s32 rows = height - 1;
+	switch (type) {
+	case 1:
+	case 2:
+		rows--;
+		break;
+	case 3:
+		rows -= 2;
+		break;
+	case 4:
+	case 5:
+		columns--;
+		break;
+	case 6:
+		columns -= 2;
+		break;
+	}
+	func_ov010_020f8f70(&this->texture[0], columns, rows, data_ov020_02132ea8[type & 7]);
+	this->_828.x = width << 15;
+	this->_828.y = depth << 15;
+	switch (type) {
+	case 1:
+		this->_828.y -= 0x8000;
+		break;
+	case 2:
+		this->_828.y += 0x8000;
+		break;
+	case 4:
+		this->_828.x -= 0x8000;
+		break;
+	case 5:
+		this->_828.x += 0x8000;
+		break;
+	}
+	u32 tiles = (settings & 0x7000) >> 12;
+	s32 distance = tiles << 16;
+	if (settings & 0x8000) {
+		distance = -distance;
+		this->_8a8 = distance;
+		this->_8ac = 0;
+	} else {
+		this->_8a8 = 0;
+		this->_8ac = distance;
+	}
+	s32 origin = 0;
+	this->_834[1]._00 = origin;
+	origin += distance;
+	this->_834[0]._00 = origin;
+	u32 startDelay = (settings & 0xf0000) >> 16;
+	u32 endDelay = (settings & 0xf00000) >> 20;
+	if (distance < 0) {
+		this->_834[0]._08 = (endDelay + 1) << 4;
+		this->_834[1]._08 = (startDelay + 1) << 4;
+	} else {
+		this->_834[0]._08 = (startDelay + 1) << 4;
+		this->_834[1]._08 = (endDelay + 1) << 4;
+	}
+	UnkSpeeds_168 *speeds = &data_ov020_02132eb0[(settings & 0x300) >> 8];
+	this->minVelocity.set(0, -speeds->_00, 0);
+	if (distance < 0) {
+		this->_834[0]._04 = -speeds->_00;
+		this->_834[0]._06 = -speeds->_02;
+		this->_834[1]._04 = speeds->_00;
+		this->_834[1]._06 = speeds->_02;
+	} else {
+		this->_834[0]._04 = speeds->_00;
+		this->_834[0]._06 = speeds->_02;
+		this->_834[1]._04 = -speeds->_00;
+		this->_834[1]._06 = -speeds->_02;
+	}
+	u32 steps;
+	u32 pause;
+	pause = speeds->_05;
+	steps = tiles - 1;
+	pause = steps * pause;
+	this->_8b0 = pause;
+	this->_8b5 = speeds->_04;
+	this->_8b2 = 0;
+	this->_8b7 = 0;
+	this->_890 = &this->_834[this->_8b7];
+	this->updateFunction = NULL;
+	if (tiles) {
+		this->func_ov020_02130428();
+	} else {
+		this->switchState(&Object168::func_ov020_02130a38, 0);
+	}
+	this->_528.x = right >> 1;
+	this->_528.y = bottom >> 1;
+	this->_528.halfWidth = right >> 1;
+	this->_528.halfHeight = -bottom >> 1;
+	if (this->_8b8) {
+		this->renderSize.x = (tiles << 5) + 0x100;
+		this->renderSize.y = 0x100;
+	} else {
+		this->renderSize.x = 0x100;
+		this->renderSize.y = (tiles << 5) + 0x100;
+	}
+	if (horizontal) {
+		this->collider.initEx(this, this->_8a0 + this->_870[0].x, this->_870[0].y, this->_8a0 + this->_870[1].x, this->_870[1].y, Object168::func_ov020_02130d6c, Object168::func_ov020_02130c64, Object168::func_ov020_02130a54, 0, 255, NULL);
+	} else {
+		this->collider.initEx(this, this->_870[0].x, this->_8a0 + this->_870[0].y, this->_870[1].x, this->_8a0 + this->_870[1].y, Object168::func_ov020_02130d6c, Object168::func_ov020_02130c64, Object168::func_ov020_02130a54, 0, 255, NULL);
+	}
+	this->collider._6b = 2;
+	switch ((settings & 0x60000000) >> 29) {
+	case 1:
+		this->collider._6a = 0xa0;
+		break;
+	case 2:
+		this->collider._6a = 0x40;
+		break;
+	}
+	this->collider.link();
+	return 1;
 }

@@ -156,12 +156,18 @@ bool Object166::func_ov010_020dd7e0(u32 arg)
 		this->renderFunction = &Object166::func_ov010_020dd9c8;
 		this->collider.link();
 	} else if (this->updateStep != -1) {
-		s32 speed = this->_560;
-		s32 dir = this->direction & 1;
-		s32 next = (dir + 1) & 1;
-		s32 offset = this->_54c;
-		s32 start = this->_550[dir];
-		s32 end = this->_550[next];
+		s32 next;
+		s32 dir;
+		s32 end;
+		s32 speed;
+		s32 start;
+		s32 offset;
+		dir = this->direction & 1;
+		offset = this->_54c;
+		speed = this->_560;
+		next = (dir + 1) & 1;
+		start = this->_550[dir];
+		end = this->_550[next];
 		if (dir) {
 			offset = -offset;
 			start = -start;

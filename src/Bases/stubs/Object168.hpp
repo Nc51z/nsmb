@@ -11,6 +11,13 @@ struct UnkMotion_168 {
 	u16 _08; // 0x008
 };
 
+struct UnkSpeeds_168 {
+	s16 _00; // 0x000
+	s16 _02; // 0x002
+	u8 _04; // 0x004
+	u8 _05; // 0x005
+};
+
 class Object168 : public StageEntity {
 public:
 	typedef bool (Object168::*StateFunction)(u32);
@@ -31,7 +38,9 @@ public:
 	s32 _898; // 0x898
 	s32 _89c; // 0x89c
 	s32 _8a0; // 0x8a0
-	u8 _pad_8a4[0xc];
+	s32 _8a4; // 0x8a4
+	s32 _8a8; // 0x8a8
+	s32 _8ac; // 0x8ac
 	u16 _8b0; // 0x8b0
 	u16 _8b2; // 0x8b2
 	s8 updateStep; // 0x8b4
@@ -47,7 +56,7 @@ public:
 
 	static bool loadResources();
 
-	bool func_ov020_02130a38();
+	bool func_ov020_02130a38(u32);
 
 	virtual s32 onDestroy();
 	virtual bool onHeapCreated();
@@ -62,6 +71,7 @@ public:
 	bool func_ov020_021308e0(u32);
 	bool func_ov020_0213078c(u32);
 
+	void func_ov020_02130428();
 	bool switchState(StateFunction, u32);
 	void updateState(u32);
 
@@ -78,9 +88,12 @@ public:
 	void func_ov020_02131178(u32);
 	void func_ov020_021311e0(u32, u32);
 	void func_ov020_0213127c(u32, u32);
-	void func_ov020_02130a54(PlayerBase *);
-	void func_ov020_02130c64(PlayerBase *);
-	void func_ov020_02130d6c(PlayerBase *);
+
+	virtual bool onUpdate_0();
+	virtual s32 onCreate();
+	static void func_ov020_02130a54(Object168 *, PlayerBase *);
+	static void func_ov020_02130c64(Object168 *, PlayerBase *);
+	static void func_ov020_02130d6c(Object168 *, PlayerBase *);
 };
 NTR_SIZE_GUARD(Object168, 0x8bc);
 
