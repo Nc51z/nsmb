@@ -47,6 +47,12 @@ public:
 	void func_ov015_021327a0();
 
 	virtual bool onHeapCreated();
+
+	virtual s32 onDestroy();
+	virtual void pendingDestroy();
+	void func_ov015_0213056c(u32, u32);
+	void func_ov015_021305f4(u32, u32, u32);
+	void func_ov015_0213067c(u32, u32, u32);
 };
 NTR_SIZE_GUARD(Object119, 0x72c);
 

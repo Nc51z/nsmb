@@ -56,6 +56,15 @@ void Object239::_23()
 	}
 }
 
+s32 Object239::onDestroy()
+{
+	this->_4e8.unlink();
+	func_0201c01c(&this->_5b8);
+	func_0201c01c(&this->_628);
+	func_0201c01c(&this->_698);
+	return 1;
+}
+
 void *Object239::create()
 {
 	return new Object239();

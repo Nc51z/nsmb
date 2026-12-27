@@ -41,6 +41,8 @@ public:
 
 	virtual void _23();
 	bool func_ov014_021328b8(u32);
+
+	virtual s32 onDestroy();
 };
 NTR_SIZE_GUARD(Object239, 0x7e0);
 

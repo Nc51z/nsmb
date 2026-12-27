@@ -1,5 +1,10 @@
 #include "Object41.hpp"
 
+extern short data_ov071_0217912c;
+extern short data_ov071_02179130;
+extern short data_ov071_02179134;
+extern short data_ov071_02179138;
+
 extern s32 data_02088b94[];
 
 bool Object41::loadResources()
@@ -47,6 +52,22 @@ void Object41::func_ov071_02177194()
 		this->_58c = 0;
 		this->_590 = 0;
 	}
+}
+
+bool Object41::func_ov071_021770a0()
+{
+	if (this->_5a2 != 0) {
+		if (this->_560 == 1) {
+			if (this->rotateToTarget(&data_ov071_02179130, &data_ov071_02179134)) {
+				this->_5a2 = 0;
+				return 1;
+			}
+		} else if (this->rotateToTarget(&data_ov071_02179138, &data_ov071_0217912c)) {
+			this->_5a2 = 0;
+			return 1;
+		}
+	}
+	return 0;
 }
 
 void *Object41::create()

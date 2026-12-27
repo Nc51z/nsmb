@@ -1,5 +1,7 @@
 #include "Object170.hpp"
 
+extern "C" bool func_0201c01c(void *);
+
 bool Object170::loadResources()
 {
 	FS::Cache::loadFile(0x4b2, false);
@@ -27,6 +29,12 @@ bool Object170::onHeapCreated()
 		return true;
 	}
 	return false;
+}
+
+s32 Object170::onDestroy()
+{
+	func_0201c01c(&this->rotatingPlatform);
+	return 1;
 }
 
 void *Object170::create()

@@ -575,7 +575,9 @@ NTR_SIZE_GUARD(Unk_ov130_0213060c, 0x228);
 
 class Unk_ov127_02099be0 : public MGScene {
 public:
-	u8 _pad_064[0x44];
+	u8 _pad_064[0x3c];
+	s32 _0a0; // 0x0a0
+	u8 _pad_0a4[0x4];
 	s32 _0a8; // 0x0a8
 	u8 _pad_0ac[0x14];
 

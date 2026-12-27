@@ -1,5 +1,9 @@
 #include "Object119.hpp"
 
+extern "C" bool func_0201bd60(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32);
+extern "C" bool func_0201c01c(void *);
+extern "C" bool func_0201c080(void *);
+
 void Object119::func_ov015_021327a0()
 {
 	this->velocity.x = 0;
@@ -54,6 +58,44 @@ bool Object119::onHeapCreated()
 		return true;
 	}
 	return false;
+}
+
+void Object119::func_ov015_0213056c(u32 arg0, u32 arg1)
+{
+	func_0201bd60(&this->_598, this, arg0, arg1 + (this->_628.y - this->position.y), -0x1000, 0xe000, -0xe000, 0, 0, 0);
+	this->_598.flags = 0x200;
+	func_0201c080(&this->_598);
+}
+
+void Object119::func_ov015_021305f4(u32 arg0, u32 arg1, u32 arg2)
+{
+	func_0201bd60(&this->_528, this, arg0, arg1 + (this->_628.y - this->position.y), -0x1000, 0x10000, -0x10000, arg2, 0, 0);
+	this->_528.flags = 0x200;
+	func_0201c080(&this->_528);
+}
+
+void Object119::func_ov015_0213067c(u32 arg0, u32 arg1, u32 arg2)
+{
+	func_0201bd60(&this->_4b8, this, arg0, arg1 + (this->_628.y - this->position.y), -0x1000, 0x10000, -0x10000, arg2, 0, 0);
+	this->_4b8.flags = 0x200;
+	func_0201c080(&this->_4b8);
+}
+
+s32 Object119::onDestroy()
+{
+	this->activeCollider.unlink();
+	func_0201c01c(&this->_4b8);
+	func_0201c01c(&this->_528);
+	func_0201c01c(&this->_598);
+	return 1;
+}
+
+void Object119::pendingDestroy()
+{
+	this->activeCollider.unlink();
+	func_0201c01c(&this->_4b8);
+	func_0201c01c(&this->_528);
+	func_0201c01c(&this->_598);
 }
 
 void *Object119::create()

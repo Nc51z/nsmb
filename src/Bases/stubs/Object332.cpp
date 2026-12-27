@@ -1,5 +1,10 @@
 #include "Object332.hpp"
 
+extern s32 data_02042590[];
+extern s16 data_0208b5b4;
+extern "C" bool func_ov130_02126290(s32, s32, s32);
+extern "C" bool func_ov130_02137480();
+
 void Object332::func_ov130_0212ef6c()
 {
 }
@@ -7,6 +12,14 @@ void Object332::func_ov130_0212ef6c()
 s32 Object332::onDestroy()
 {
 	return 1;
+}
+
+void Object332::func_ov130_0212ef1c()
+{
+	if (func_ov130_02137480() == 4) {
+		func_ov130_02126290(data_02042590[this->_1c9 + 0xda], 0x80 - data_0208b5b4, 0x70);
+		this->func_ov130_0212eb9c(0);
+	}
 }
 
 void *Object332::create()

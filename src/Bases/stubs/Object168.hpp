@@ -16,7 +16,9 @@ public:
 	u8 _pad2[0x18];
 	Vec2_32 _84c[3]; // 0x84c
 	Vec2_32 _870[2]; // 0x870
-	u8 _pad_888[0x2c];
+	u8 _pad_888[0xc];
+	s32 _894; // 0x894
+	u8 _pad_898[0x1c];
 	s8 _8b4; // 0x8b4
 	u8 _pad_8b5[0x7];
 
@@ -32,6 +34,9 @@ public:
 	virtual bool onHeapCreated();
 	void func_ov020_02130ee0();
 	void func_ov020_02130fc4();
+
+	void func_ov020_021310dc(u32);
+	void func_ov020_02131168(u32);
 };
 NTR_SIZE_GUARD(Object168, 0x8bc);
 

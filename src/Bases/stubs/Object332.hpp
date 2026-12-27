@@ -7,7 +7,9 @@
 class Object332 : public MGScene {
 public:
 	Unk_ov130_02123c78 _064[4]; // 0x064
-	u8 _pad0[0x2c];
+	u8 _pad_1a4[0x25];
+	u8 _1c9; // 0x1c9
+	u8 _pad_1ca[0x6];
 
 	static void *create();
 	inline Object332() {};
@@ -15,6 +17,9 @@ public:
 
 	virtual s32 onDestroy();
 	void func_ov130_0212ef6c();
+
+	void func_ov130_0212ef1c();
+	bool func_ov130_0212eb9c(u32);
 };
 NTR_SIZE_GUARD(Object332, 0x1d0);
 

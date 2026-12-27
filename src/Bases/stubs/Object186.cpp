@@ -1,5 +1,8 @@
 #include "Object186.hpp"
 
+extern "C" bool func_ov010_020daecc();
+extern "C" void func_ov010_020db1e0(s32);
+
 extern "C" bool func_ov010_020db1b4(void *, s32);
 
 s32 Object186::onDestroy()
@@ -20,10 +23,17 @@ bool Object186::onHeapCreated()
 	return func_ov010_020db1b4(&this->textureVec3, 0x613);
 }
 
+bool Object186::loadResources()
+{
+	FS::Cache::loadFile(0x4a9, false);
+	func_ov010_020db1e0(0x613);
+	return func_ov010_020daecc();
+}
+
 void *Object186::create()
 {
 	return new Object186();
 }
 
 // 0x021821a0
-ActorProfile Object186_Profile = { Object186::create, 186, 231, NULL /* TODO: 0x0217f354 */ };
+ActorProfile Object186_Profile = { Object186::create, 186, 231, Object186::loadResources };

@@ -64,6 +64,8 @@ public:
 	bool func_ov028_02140498();
 	s32 func_ov028_02140c40();
 	void func_ov028_02140970(u32);
+
+	bool func_ov028_0213fce0(u32, s32);
 };
 NTR_SIZE_GUARD(Object113, 0x5c4);
 

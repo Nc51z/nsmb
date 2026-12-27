@@ -15,7 +15,15 @@ public:
 	u8 _pad_c18[0x40];
 	s32 _c58; // 0xc58
 	s32 _c5c; // 0xc5c
-	u8 _pad_c60[0x44];
+	u8 _pad_c60[0xa];
+	s16 _c6a; // 0xc6a
+	u8 _pad_c6c[0x4];
+	u8 _c70; // 0xc70
+	u8 _pad_c71[0x1];
+	u8 _c72; // 0xc72
+	u8 _pad_c73[0x5];
+	u8 _c78; // 0xc78
+	u8 _pad_c79[0x2b];
 
 	static void *create();
 	inline Object335() {};
@@ -24,6 +32,9 @@ public:
 	virtual s32 onDestroy();
 
 	void func_ov130_0212bbbc();
+
+	void func_ov130_0212bad4();
+	void func_ov130_0212bb34();
 };
 NTR_SIZE_GUARD(Object335, 0xca4);
 

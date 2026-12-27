@@ -93,6 +93,16 @@ s32 Object113::func_ov028_02140c40()
 	return 2;
 }
 
+bool Object113::func_ov028_0213fce0(u32 arg0, s32 arg1)
+{
+	this->_53c += arg0;
+	if (this->_53c >= arg1) {
+		this->_53c = arg1;
+	}
+	this->modelAnm.frameController.speed = this->_53c;
+	return 1;
+}
+
 void *Object113::create()
 {
 	return new Object113();

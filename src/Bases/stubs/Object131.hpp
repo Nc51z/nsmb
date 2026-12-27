@@ -55,6 +55,10 @@ public:
 
 	virtual void _11();
 	void func_ov013_021316dc();
+
+	static bool loadResources();
+	void func_ov013_02131694();
+	void func_ov013_0213694c(u32);
 };
 NTR_SIZE_GUARD(Object131, 0xd0c);
 
@@ -66,6 +70,8 @@ public:
 	static void *create();
 	inline Object132() {};
 	inline ~Object132() {};
+
+	static bool loadResources();
 };
 
 extern ActorProfile Object132_Profile;
@@ -76,6 +82,8 @@ public:
 	static void *create();
 	inline Object133() {};
 	inline ~Object133() {};
+
+	static bool loadResources();
 };
 
 extern ActorProfile Object133_Profile;

@@ -22,6 +22,8 @@ public:
 	static void *create();
 	inline Object182() {};
 	inline ~Object182() {};
+
+	virtual s32 onDestroy();
 };
 NTR_SIZE_GUARD(Object182, 0x534);
 

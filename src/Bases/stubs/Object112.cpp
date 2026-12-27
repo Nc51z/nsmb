@@ -1,5 +1,8 @@
 #include "Object112.hpp"
 
+extern short data_ov046_021483f4;
+extern short data_ov046_021483f8;
+
 void Object112::_21()
 {
 }
@@ -93,6 +96,19 @@ void Object112::onUpdate_xx()
 			this->_3a8 -= 0x100;
 		}
 	}
+}
+
+bool Object112::func_ov046_02147d3c()
+{
+	if (this->_5de != 0) {
+		if (this->rotateToTarget(&data_ov046_021483f8, &data_ov046_021483f4)) {
+			this->_5de = 0;
+		}
+		if (this->_5de == 0) {
+			return 1;
+		}
+	}
+	return 0;
 }
 
 void *Object112::create()

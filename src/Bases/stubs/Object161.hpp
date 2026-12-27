@@ -16,6 +16,10 @@ public:
 	static void *create();
 	inline Object161() {};
 	inline ~Object161() {};
+
+	virtual bool onHeapCreated();
+	virtual s32 onDestroy();
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object161, 0x4e0);
 

@@ -1,5 +1,7 @@
 #include "Object27.hpp"
 
+extern "C" bool func_0201c01c(void *);
+
 void Object27::pendingDestroy()
 {
 }
@@ -34,6 +36,32 @@ bool Object27::onHeapCreated()
 		return false;
 	}
 	return true;
+}
+
+s32 Object27::onDestroy()
+{
+	if (this->_5c8 != 0) {
+		data_ov000_020ca280--;
+	}
+	if (this->_5de != 0) {
+		func_0201c01c(&this->segmentPlatform);
+		this->_4f4.unlink();
+	}
+	return 1;
+}
+
+void Object27::_26()
+{
+	StageEntity::_26();
+	if (this->_5de != 0) {
+		func_0201c01c(&this->segmentPlatform);
+		this->_4f4.unlink();
+	}
+	if (this->_5c8 != 0) {
+		this->scale.x = 0x1000;
+		this->scale.y = 0x1000;
+		this->scale.z = 0x1000;
+	}
 }
 
 void *Object27::create()

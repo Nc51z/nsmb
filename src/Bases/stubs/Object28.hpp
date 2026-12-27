@@ -10,9 +10,12 @@ public:
 	Vec3_32 _4d4; // 0x4d4
 	u8 _pad_4e4[0x830];
 	s32 _d14; // 0xd14
-	u8 _pad_d18[0x10];
+	s32 _d18; // 0xd18
+	u8 _pad_d1c[0xc];
 	s32 _d28; // 0xd28
-	u8 _pad_d2c[0x12];
+	u8 _pad_d2c[0xc];
+	u16 _d38; // 0xd38
+	u8 _pad_d3a[0x4];
 	u16 _d3e; // 0xd3e
 	u16 _d40; // 0xd40
 	u8 _pad_d42[0x9];
@@ -40,6 +43,9 @@ public:
 	virtual void _24();
 	void func_ov025_0213e604(u32, u32);
 	void func_ov025_0213ebc4(u32);
+
+	bool func_ov025_0213e62c();
+	bool func_ov025_0213ec24();
 };
 NTR_SIZE_GUARD(Object28, 0xd50);
 

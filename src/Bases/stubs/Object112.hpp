@@ -22,7 +22,9 @@ public:
 	u8 _pad_5d4[0x2];
 	s8 _5d6; // 0x5d6
 	s8 _5d7; // 0x5d7
-	u8 _pad_5d8[0xc];
+	u8 _pad_5d8[0x6];
+	u8 _5de; // 0x5de
+	u8 _pad_5df[0x5];
 
 	static void *create();
 	inline Object112() {};
@@ -48,6 +50,8 @@ public:
 	virtual bool onHeapCreated();
 	virtual void _23();
 	virtual void onUpdate_xx();
+
+	bool func_ov046_02147d3c();
 };
 NTR_SIZE_GUARD(Object112, 0x5e4);
 

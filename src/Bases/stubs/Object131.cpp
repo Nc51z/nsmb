@@ -1,5 +1,14 @@
 #include "Object131.hpp"
 
+extern u8 data_ov000_020ca880;
+extern u8 data_ov000_020ca898;
+extern u8 data_ov013_0213b4d4[];
+extern u8 data_ov013_0213b4e0[];
+extern u8 data_ov013_0213b4ec[];
+extern "C" void func_ov010_0211f2ec(void *);
+extern "C" void func_ov013_0213a008();
+extern "C" void func_ov013_0213a05c();
+
 extern s16 data_ov013_0213b358[];
 
 extern "C" void func_02022134(s32, void *);
@@ -123,6 +132,50 @@ void Object131::func_ov013_021316dc()
 	this->rotation.y = data_ov013_0213b358[this->direction];
 }
 
+void Object131::func_ov013_02131694()
+{
+	this->collisionManager.func_ov000_020ab010(this, data_ov013_0213b4d4, data_ov013_0213b4e0, data_ov013_0213b4ec, 0);
+}
+
+void Object131::func_ov013_0213694c(u32)
+{
+	func_ov010_0211f2ec(Game::getPlayer(0));
+	data_ov000_020ca880 &= ~1;
+	data_ov000_020ca898 &= ~0x10;
+}
+
+bool Object133::loadResources()
+{
+	func_ov013_0213a008();
+	FS::Cache::loadFileToOverlay(0x577, false);
+	FS::Cache::loadFile(0x576, false);
+	return true;
+}
+
+bool Object132::loadResources()
+{
+	func_ov013_0213a05c();
+	FS::Cache::loadFileToOverlay(0x4d9, false);
+	FS::Cache::loadFile(0x4d8, false);
+	FS::Cache::loadFileToOverlay(0x4d2, false);
+	FS::Cache::loadFileToOverlay(0x4d3, false);
+	FS::Cache::loadFileToOverlay(0x4d4, false);
+	FS::Cache::loadFileToOverlay(0x4d5, false);
+	FS::Cache::loadFileToOverlay(0x4d6, false);
+	FS::Cache::loadFileToOverlay(0x4d7, false);
+	return true;
+}
+
+bool Object131::loadResources()
+{
+	func_ov013_0213a05c();
+	FS::Cache::loadFile(0x577, false);
+	FS::Cache::loadFile(0x576, false);
+	FS::Cache::loadFileToOverlay(0x4d9, false);
+	FS::Cache::loadFileToOverlay(0x4da, false);
+	return true;
+}
+
 void *Object131::create()
 {
 	return new Object131();
@@ -139,10 +192,10 @@ void *Object133::create()
 }
 
 // 0x0213ba78
-ActorProfile Object131_Profile = { Object131::create, 131, 149, NULL /* TODO: 0x021387f4 */ };
+ActorProfile Object131_Profile = { Object131::create, 131, 149, Object131::loadResources };
 
 // 0x0213ba84
-ActorProfile Object132_Profile = { Object132::create, 132, 150, NULL /* TODO: 0x0213875c */ };
+ActorProfile Object132_Profile = { Object132::create, 132, 150, Object132::loadResources };
 
 // 0x0213ba90
-ActorProfile Object133_Profile = { Object133::create, 133, 151, NULL /* TODO: 0x02138724 */ };
+ActorProfile Object133_Profile = { Object133::create, 133, 151, Object133::loadResources };

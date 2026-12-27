@@ -1,5 +1,8 @@
 #include "Object215.hpp"
 
+extern "C" bool func_0201bd60(void *, void *, s32, s32, s32, s32, s32, s32, s32, void *);
+extern "C" bool func_0201c080(void *);
+
 extern "C" bool func_0201c01c(void *);
 
 bool Object215::loadResources()
@@ -80,6 +83,16 @@ bool Object215::onHeapCreated()
 		return true;
 	}
 	return false;
+}
+
+void Object215::func_ov118_0218d178()
+{
+	func_0201bd60(&this->rotatingPlatform, this, 0, 0x8000, 0, 0x40000, -0x40000, 0, 0, &this->scale);
+	this->rotatingPlatform.unk51 = 1;
+	this->rotatingPlatform.flags &= ~0x40;
+	this->rotatingPlatform.flags |= 4;
+	this->rotatingPlatform.flags |= 0x2000;
+	func_0201c080(&this->rotatingPlatform);
 }
 
 void *Object215::create()

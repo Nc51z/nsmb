@@ -1,5 +1,7 @@
 #include "Object129.hpp"
 
+extern "C" bool func_02022824(s32, s32, void *, s32, s32, s32, s32);
+
 extern "C" bool func_02022020(s32);
 
 void Object129::_22()
@@ -66,6 +68,23 @@ void Object129::_23()
 		this->_55e = 5;
 		this->_55a = 1;
 	}
+}
+
+void Object129::func_ov017_0213200c()
+{
+	this->_520 = func_02022824(this->_520, 0xd, &this->position, 0, 0, 0, 0);
+	this->_524 = func_02022824(this->_524, 0xe, &this->position, 0, 0, 0, 0);
+}
+
+void Object129::func_ov017_02132084()
+{
+	this->_518 = func_02022824(this->_518, 0xb, &this->position, 0, 0, 0, 0);
+	this->_51c = func_02022824(this->_51c, 0xc, &this->position, 0, 0, 0, 0);
+}
+
+void Object129::func_ov017_021320e0()
+{
+	this->_514 = func_02022824(this->_514, 0xf, &this->position, 0, 0, 0, 0);
 }
 
 void *Object129::create()

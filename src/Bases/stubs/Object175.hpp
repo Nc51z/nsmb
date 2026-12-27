@@ -11,7 +11,9 @@ public:
 	u8 _pad0[0x4];
 	RotatingPlatform rotatingPlatform[3]; // 0x4b8
 	Vec3_32 _608; // 0x608
-	u8 _pad1[0xc];
+	u8 _pad_618[0x9];
+	u8 _621; // 0x621
+	u8 _pad_622[0x2];
 
 	static void *create();
 	inline Object175() {};
@@ -19,6 +21,9 @@ public:
 
 	virtual s32 onDestroy();
 	void func_ov086_0217e1e0();
+
+	virtual bool onHeapCreated();
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object175, 0x624);
 
