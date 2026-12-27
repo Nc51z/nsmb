@@ -38,9 +38,10 @@ class PlayerBase : public StageActor
 	u32 _778;
 	u32 st1;
 	u32 _780;
-	u8 _pad7[0x4];
+	u32 _784;
 	u32 _788;
-	u8 _pad2[0xc];
+	u32 _78c;
+	u8 _pad2[0x8];
 	s32 _798;
 	s16 _79c;
 	u8 _pad91[0x2];

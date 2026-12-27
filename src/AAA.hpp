@@ -64,6 +64,9 @@ void func_02061958(u32);
 void func_02061474(u32);
 void func_02060d78(u32, u32, u32);
 void func_02066edc(u32, void *, u32);
+void func_02066e98(u32, void *, u32);
+void func_02066eac(void *, void *, u32);
+void func_02062418(void *);
 void *func_02062264();
 void func_020622ec(void*, u32, u32);
 } // namespace Nitro
@@ -650,10 +653,17 @@ struct UnkStage_0208b168 {
 	u16 _1c;
 	u16 _1e;
 };
+struct UnkPathNode_0208b168 {
+	s16 x;
+	s16 y;
+	u8 _4[0xc];
+};
 struct Unk_0208b168 {
 	UnkStage_0208b168 *_0;
 	u8 _4[0x14];
 	UnkEntry_0208b168 *entries;
+	u8 _1c[0x10];
+	UnkPathNode_0208b168 *nodes;
 };
 extern u32 data_ov000_020c1f60[2];
 void func_0201d954(PlatformManager *, u32);
