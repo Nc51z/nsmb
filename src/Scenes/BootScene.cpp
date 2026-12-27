@@ -5,6 +5,14 @@ void func_02018ac0();
 void func_02006444(u32);
 u16 func_02043398(u16 *);
 u8 func_02004c30();
+s32 func_02013050(OptionSave *);
+extern "C" {
+s32 func_020128c4(void *);
+s32 func_020128fc();
+s32 func_02012f64(s32, Save *);
+s32 func_02013090();
+extern u8 data_02088e24[];
+}
 bool func_020130b4();
 extern u32 data_0203996c;
 extern u8 data_0208b4c4;
@@ -149,15 +157,15 @@ s32 BootScene::onUpdate()
 		case 7:
 			if (this->_78 == 0) {
 				this->func_ov001_020cc328();
-				if (this->_68 != 0) {
+				if (this->files[1] != 0) {
 					Scene::switchToCorruptedSave(6);
-				} else if (this->_70 != 0) {
+				} else if (this->files[3] != 0) {
 					Scene::switchToCorruptedSave(8);
-				} else if (this->_6c != 0) {
-					if (this->_6c & 0x1000) {
-						Scene::switchToCorruptedSave(this->_6c | 7);
+				} else if (this->files[2] != 0) {
+					if (this->files[2] & 0x1000) {
+						Scene::switchToCorruptedSave(this->files[2] | 7);
 					} else {
-						Scene::switchToCorruptedSave(this->_6c | 5);
+						Scene::switchToCorruptedSave(this->files[2] | 5);
 					}
 				} else {
 					data_02085ad4[0] = save.options.controlOptions;
@@ -308,4 +316,56 @@ void BootScene::func_ov001_020cc4b4()
 
 BootScene::~BootScene()
 {
+}
+
+// Sort the save files (0x100, 0x200, 0x400), the minigame scores (0x800) and the options (0x1000) by load result
+void BootScene::func_ov001_020cc328()
+{
+	for (s32 i = 0; i < 5; i++) {
+		this->files[i] = 0;
+	}
+	for (s32 i = 0; i < 3; i++) {
+		s32 result = func_02012f64(i, &save);
+		if (result == 0) {
+			this->files[0] |= 0x100 << i;
+		} else if (result == 3) {
+			if (func_02012ee0(save.options.currentSlot, &save) == 0) {
+				this->files[3] |= 0x100 << i;
+			} else {
+				this->files[0] |= 0x100 << i;
+			}
+		} else if (result == 2) {
+			this->files[2] |= 0x100 << i;
+		} else {
+			this->files[1] |= 0x100 << i;
+		}
+	}
+	s32 result = func_020128c4(data_02088e24);
+	if (result == 0) {
+		this->files[0] |= 0x800;
+	} else if (result == 3) {
+		if (func_020128fc() == 0) {
+			this->files[3] |= 0x800;
+		} else {
+			this->files[0] |= 0x800;
+		}
+	} else if (result == 2) {
+		this->files[2] |= 0x800;
+	} else {
+		this->files[1] |= 0x800;
+	}
+	result = func_02013050(&save.options);
+	if (result == 0) {
+		this->files[0] |= 0x1000;
+	} else if (result == 3) {
+		if (func_02013090() == 0) {
+			this->files[3] |= 0x1000;
+		} else {
+			this->files[0] |= 0x1000;
+		}
+	} else if (result == 2) {
+		this->files[2] |= 0x1000;
+	} else {
+		this->files[1] |= 0x1000;
+	}
 }
