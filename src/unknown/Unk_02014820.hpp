@@ -18,5 +18,5 @@ class Unk_02014820
 	void func_020144a8();
 	void func_020144bc(u32, u32, u32);
 	void func_020145f8(u32, u32);
-	void func_020146d0(void *bmg, u32 *messageID);
+	u8 *func_020146d0(void *bmg, u32 *messageID);
 };
