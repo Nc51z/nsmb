@@ -10,9 +10,11 @@ public:
 
 	ModelAnm _3f4;  // 0x3f4
 	StateFunction updateFunction; // 0x49c
-	u8 _pad_4a4[0x4];
+	s16 _4a4; // 0x4a4
+	s16 _4a6; // 0x4a6
 	s8 updateStep; // 0x4a8
-	u8 _pad_4a9[0x3];
+	u8 _4a9; // 0x4a9
+	u8 _pad_4aa[0x2];
 	
 	static void *create();
 	inline Object146() {};
@@ -26,6 +28,12 @@ public:
 
 	bool switchState(StateFunction);
 	void updateState();
+
+	virtual void _42(u32, u32, u32, u8);
+	virtual s32 onRender();
+	virtual bool onUpdate_0();
+	virtual s32 onCreate();
+	bool func_ov025_021410a4();
 };
 
 extern ActorProfile Object146_Profile;
