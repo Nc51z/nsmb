@@ -7,7 +7,7 @@ extern "C" {
 	void func_0201a448(void *);
 	void func_02019ef4(void *, s32, s32, s32);
 	void func_02019e18(void *);
-	void func_02012354(s32, void *, s32);
+	void func_02012354(s32, void *, u8);
 }
 
 extern u16 data_02087660[];
@@ -20,7 +20,7 @@ extern "C" {
 }
 
 extern "C" void func_ov054_02160ca8(s32);
-extern "C" Vec2_32 func_02045fb8(Vec2_32 *, Vec2_32 *);
+extern "C" Vec2_32 func_02045fb8(Vec2_32 *, s32 *);
 extern u32 data_02088bd8;
 extern "C" bool func_ov054_02160c7c(void *, u32);
 
@@ -193,9 +193,11 @@ s32 Object196::func_ov107_02189fe4()
 void Object196::func_ov107_02189ea0()
 {
 	s16 angle = this->rotation.z;
-	s32 width = _FixedMul(_FixedCos((u16)angle), this->_6b4.length);
+	s32 length = this->_6b4.length;
+	s32 width = _FixedMul(length, _FixedCos((u16)angle));
 	s32 amount = _FixedMul(width, 0x500);
-	s32 remaining = 0x2000 - this->_736;
+	s32 remaining = 0x2000;
+	remaining -= this->_736;
 	if (remaining < 0) {
 		return;
 	}
@@ -205,7 +207,7 @@ void Object196::func_ov107_02189ea0()
 		if (step < 0) {
 			this->_736 = -angle - step;
 			this->_73e = func_ov010_020f4984(angle, this->_736);
-			this->_73e = -0x8000 - this->_73e;
+			this->_73e = 0x8000 - this->_73e;
 		} else {
 			this->_736 = -angle + step;
 			this->_73e = func_ov010_020f4984(angle, this->_736);
@@ -215,7 +217,7 @@ void Object196::func_ov107_02189ea0()
 		if (step < 0) {
 			this->_736 = angle - step;
 			this->_73e = func_ov010_020f4984(angle, this->_736);
-			this->_73e = -0x8000 - this->_73e;
+			this->_73e = 0x8000 - this->_73e;
 		} else {
 			this->_736 = angle + step;
 			this->_73e = func_ov010_020f4984(angle, this->_736);
@@ -232,7 +234,7 @@ s32 Object196::onCreate()
 	this->scale.set(0x1000);
 	this->rotation.z = 0;
 	this->_780 = 0;
-	u8 size = settings.size;
+	s32 size = (u8)settings.size;
 	if (size > 4) {
 		size = 4;
 	}
@@ -275,9 +277,7 @@ s32 Object196::onCreate()
 		Vec2_32 point;
 		this->func_ov107_0218a6f8();
 		for (s32 i = 0; i < 3; i++) {
-			Vec2_32 delta = func_02045fb8(&this->_6b4._28[i + 1], &this->_6b4._28[0]);
-			point.x = delta.x;
-			point.y = delta.y;
+			point = func_02045fb8(&this->_6b4._28[(u32)i + 1], &this->_6b4._28[0].x);
 			this->func_ov107_0218a6dc(&point, i + 1);
 			this->func_ov107_0218a6d0(this->_70c[i], i);
 		}
@@ -310,9 +310,7 @@ bool Object196::onUpdate_0()
 	}
 	Vec2_32 point;
 	for (s32 i = 0; i < 3; i++) {
-		Vec2_32 delta = func_02045fb8(&this->_6b4._28[i + 1], &this->_6b4._28[0]);
-		point.x = delta.x;
-		point.y = delta.y;
+		point = func_02045fb8(&this->_6b4._28[(u32)i + 1], &this->_6b4._28[0].x);
 		this->func_ov107_0218a6dc(&point, i + 1);
 		this->func_ov107_0218a6d0(this->_70c[i], i);
 	}
@@ -324,13 +322,16 @@ bool Object196::onUpdate_0()
 		if (amplitude > 0x2800) {
 			amplitude = 0x2800;
 		}
-		s32 volume = (s16)((amplitude - 0x800) * 0x80 / 0x2000);
+		s16 excess = amplitude - 0x800;
+		s32 volume = (s16)(excess * 0x80 / 0x2000);
 		if (volume > 127) {
 			volume = 127;
 		}
 		if (volume > 0) {
 			Vec3_32 position;
-			position.set(this->_6b4._28[1].x, this->_6b4._28[1].y, 0);
+			position.x = this->_6b4._28[1].x;
+			position.y = this->_6b4._28[1].y;
+			position.z = 0;
 			func_02012354(3, &position, volume);
 		}
 	}

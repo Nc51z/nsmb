@@ -252,21 +252,36 @@ public:
 };
 NTR_SIZE_GUARD(TexturePair, 0x20);
 
+struct UnkColliderRider {
+	u32 _00; // 0x000
+	StageActor *actor; // 0x004
+	u8 _pad_08[0x20];
+	UnkColliderRider *next; // 0x028
+};
+
 class Unk_ov118_0218f880 {
 public:
-	u32 _pad[0x1c];
+	Collider collider; // 0x000
+	s16 _6c; // 0x06c
+	u8 _6e; // 0x06e
 
-	Unk_ov118_0218f880();
-	~Unk_ov118_0218f880();
+	inline UnkColliderRider *getRiders() { return *(UnkColliderRider **)((u8 *)this + 0xc); }
+
+	inline Unk_ov118_0218f880() {};
+	inline ~Unk_ov118_0218f880() {};
 };
 NTR_SIZE_GUARD(Unk_ov118_0218f880, 0x70);
 
 class Unk_ov118_0218f870 {
 public:
-	u32 _pad[0x8];
+	void (Unk_ov118_0218f870::*updateFunction)(); // 0x000
+	Vec2_32 position; // 0x008
+	u8 _pad_14[0x9];
+	u8 _1d; // 0x01d
+	u8 _pad_1e[0x2];
 
-	Unk_ov118_0218f870();
-	~Unk_ov118_0218f870();
+	inline Unk_ov118_0218f870() {};
+	inline ~Unk_ov118_0218f870() {};
 };
 NTR_SIZE_GUARD(Unk_ov118_0218f870, 0x20);
 

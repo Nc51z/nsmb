@@ -6,21 +6,36 @@
 // MainProfileTable slot 199  |  ov118  |  profile @ 0x02190034
 class Object199 : public StageEntity {
 public:
-	u8 _pad0[0x4];
+	u32 _3f4; // 0x3f4
 	Unk_ov118_0218f880 _3f8[16]; // 0x3f8
 	Unk_ov118_0218f870 _af8[2]; // 0xaf8
 	Vec2_32 _b38[34]; // 0xb38
 	Vec2_32 _cd0[129]; // 0xcd0
-	u8 _pad_12dc[0x4];
-	s32 _12e0; // 0x12e0
-	u8 _pad_12e4[0xc];
+	Vec2_32 *_12dc; // 0x12dc
+	Unk_ov118_0218f880 *_12e0; // 0x12e0
+	u32 _12e4; // 0x12e4
+	s32 _12e8; // 0x12e8
+	u8 _12ec; // 0x12ec
 
 	static void *create();
 	inline Object199() {};
 	inline ~Object199() {};
 
 	virtual s32 onDestroy();
+	void func_ov118_0218f220();
+	void func_ov118_0218f258();
+	void func_ov118_0218f3b8();
+	void func_ov118_0218f404();
+	void func_ov118_0218f438();
+	void func_ov118_0218f498();
+	void func_ov118_0218f57c();
+	void func_ov118_0218f6d8();
+	void func_ov118_0218f708(s32);
 	void func_ov118_0218f6a8();
+
+	virtual s32 onRender();
+	virtual bool onUpdate_0();
+	virtual s32 onCreate();
 };
 NTR_SIZE_GUARD(Object199, 0x12f0);
 
