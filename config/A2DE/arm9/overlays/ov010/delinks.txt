@@ -90,7 +90,7 @@ src/Bases/stubs/Object161.cpp:
 
 src/Bases/stubs/Object162.cpp:
     .text       start:0x020dc560 end:0x020dc660
-    .data       start:0x02125a4c end:0x02125a6c
+    .data       start:0x02125a4c end:0x02125a64
 
 src/Bases/stubs/Object165.cpp:
     .text       start:0x020dc7b4 end:0x020dd294
@@ -117,7 +117,7 @@ src/Bases/Object22.cpp:
 
 src/Bases/ov010_020e9428.cpp:
     .text       start:0x020e9428 end:0x020e94cc
-    .data       start:0x02126d18 end:0x02126e24
+    .data       start:0x02126d10 end:0x02126e24
 
 src/Bases/stubs/Object176.cpp:
     .text       start:0x020e9598 end:0x020e9f24

@@ -7,7 +7,7 @@ void *Object101::create()
 
 void *Object102::create()
 {
-	return new Object102();
+	return new Object101();
 }
 
 // 0x0217b884

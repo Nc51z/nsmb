@@ -1,13 +1,14 @@
 #include "Object144.hpp"
+#include "Object143.hpp"
 
 void *Object144::create()
 {
-	return new Object144();
+	return new Object143();
 }
 
 void *Object145::create()
 {
-	return new Object145();
+	return new Object143();
 }
 
 // 0x02141ba0

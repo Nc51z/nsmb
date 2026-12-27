@@ -1,14 +1,19 @@
 #pragma once
 #include "../StageEntity.hpp"
 #include "../../AAA.hpp"
+#include "../UnkTypes.hpp"
 
 // MainProfileTable slot 302  |  ov054  |  profile @ 0x02170084
-class Object302 : public StageEntity {
+class Object302 : public Actor {
 public:
+	ModelAnm modelAnm; // 0x120
+	Animation animation; // 0x1c8
+
 	static void *create();
-	inline Object302() {};
+	Object302();
 	inline ~Object302() {};
 };
+NTR_SIZE_GUARD(Object302, 0x1e8);
 
 extern ActorProfile Object302_Profile;
 

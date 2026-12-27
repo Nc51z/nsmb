@@ -1,0 +1,1100 @@
+#pragma once
+#include "StageEntity.hpp"
+#include "../AAA.hpp"
+#include "../Minigame/MGScene.hpp"
+#include "../Collision/Collider.hpp"
+#include "../Collision/activecollider.hpp"
+#include "../Collision/collisionmgr.hpp"
+#include "../Collision/platform.hpp"
+#include "../graphics/3d/animation.hpp"
+#include "../graphics/3d/animationctrl.hpp"
+#include "../graphics/3d/blendmodelanm.hpp"
+#include "../graphics/3d/model.hpp"
+#include "../graphics/3d/modelanm.hpp"
+#include "../graphics/3d/texture.hpp"
+
+// Classes shared by several actors, known only from their constructors.
+// Named after their constructor or vtable; the size of the plain ones is an upper bound.
+
+class Unk_ov010_020cee34 : public StageEntity {
+public:
+	ModelAnm modelAnm; // 0x3f4
+	u8 _pad0[0x4];
+	Vec2_32 _4a0; // 0x4a0
+	Vec2_32 _4ac; // 0x4ac
+
+	Unk_ov010_020cee34();
+	~Unk_ov010_020cee34();
+};
+NTR_SIZE_GUARD(Unk_ov010_020cee34, 0x4b8);
+
+class Unk_ov010_02123dc4 : public StageEntity {
+public:
+	Model model; // 0x3f4
+	Vec2_32 _484; // 0x484
+	Vec2_32 _490; // 0x490
+
+	inline Unk_ov010_02123dc4() {};
+	inline ~Unk_ov010_02123dc4() {};
+};
+NTR_SIZE_GUARD(Unk_ov010_02123dc4, 0x49c);
+
+class Unk_ov019_0213700c {
+public:
+	u32 _pad[0x8];
+
+	Unk_ov019_0213700c();
+};
+NTR_SIZE_GUARD(Unk_ov019_0213700c, 0x20);
+
+class Unk_ov057_021754ac {
+public:
+	u32 _pad[0xe];
+
+	Unk_ov057_021754ac();
+	~Unk_ov057_021754ac();
+};
+NTR_SIZE_GUARD(Unk_ov057_021754ac, 0x38);
+
+class Unk_ov087_0217e420 {
+public:
+	u32 _pad[0x8];
+
+	Unk_ov087_0217e420();
+	~Unk_ov087_0217e420();
+};
+NTR_SIZE_GUARD(Unk_ov087_0217e420, 0x20);
+
+class Unk_0200ac90 {
+public:
+	u32 _pad[0xc];
+
+	Unk_0200ac90();
+	~Unk_0200ac90();
+};
+NTR_SIZE_GUARD(Unk_0200ac90, 0x30);
+
+class Unk_ov079_0217bf1c : public Unk_ov010_020cee34 {
+public:
+	u8 _pad0[0x14];
+	ActiveCollider _4cc; // 0x4cc
+	ActiveCollider _57c; // 0x57c
+	ActiveCollider _62c; // 0x62c
+	ActiveCollider _6dc; // 0x6dc
+	ActiveCollider _78c; // 0x78c
+	ActiveCollider _83c; // 0x83c
+	ActiveCollider _8ec; // 0x8ec
+	ActiveCollider _99c; // 0x99c
+	ActiveCollider _a4c; // 0xa4c
+	ActiveCollider _afc; // 0xafc
+	ActiveCollider _bac; // 0xbac
+	u8 _pad1[0xbc];
+	Vec3_32 _d18; // 0xd18
+	Vec3_32 _d28; // 0xd28
+	Vec3_32 _d38; // 0xd38
+	Vec3_32 _d48; // 0xd48
+	Vec3_32 _d58; // 0xd58
+	Vec3_32 _d68; // 0xd68
+	Vec3_32 _d78; // 0xd78
+	Vec3_32 _d88; // 0xd88
+	Vec3_32 _d98; // 0xd98
+	Vec3_32 _da8; // 0xda8
+	Vec3_32 _db8; // 0xdb8
+	Vec3_32 _dc8; // 0xdc8
+	Vec3_32 _dd8; // 0xdd8
+	Vec3_32 _de8; // 0xde8
+
+	Unk_ov079_0217bf1c();
+	~Unk_ov079_0217bf1c();
+};
+NTR_SIZE_GUARD(Unk_ov079_0217bf1c, 0xdf8);
+
+class Unk_ov043_02147060 {
+public:
+	u32 _pad[0x2e];
+
+	Unk_ov043_02147060();
+	~Unk_ov043_02147060();
+};
+NTR_SIZE_GUARD(Unk_ov043_02147060, 0xb8);
+
+class Unk_ov013_02138988 {
+public:
+	u32 _pad[0x9];
+
+	Unk_ov013_02138988();
+	~Unk_ov013_02138988();
+};
+NTR_SIZE_GUARD(Unk_ov013_02138988, 0x24);
+
+class Unk_ov054_02162628 {
+public:
+	u32 _pad[0x18];
+
+	Unk_ov054_02162628();
+};
+NTR_SIZE_GUARD(Unk_ov054_02162628, 0x60);
+
+class Unk_ov010_021256bc : public StageEntity {
+public:
+	inline Unk_ov010_021256bc() {};
+	inline ~Unk_ov010_021256bc() {};
+};
+NTR_SIZE_GUARD(Unk_ov010_021256bc, 0x3f4);
+
+class TextureVec3 {
+public:
+	Texture texture; // 0x000
+	u8 _pad0[0x18];
+	Vec3_32 _020; // 0x020
+
+	inline TextureVec3() {};
+	inline ~TextureVec3() {};
+};
+NTR_SIZE_GUARD(TextureVec3, 0x30);
+
+class Unk_ov010_021257d0 : public Unk_ov010_021256bc {
+public:
+	TextureVec3 textureVec3; // 0x3f4
+
+	inline Unk_ov010_021257d0() {};
+	inline ~Unk_ov010_021257d0() {};
+};
+NTR_SIZE_GUARD(Unk_ov010_021257d0, 0x424);
+
+class Unk_ov010_02125b80 : public StageEntity {
+public:
+	Texture texture[5]; // 0x3f4
+
+	inline Unk_ov010_02125b80() {};
+	inline ~Unk_ov010_02125b80() {};
+};
+NTR_SIZE_GUARD(Unk_ov010_02125b80, 0x41c);
+
+class Unk_ov010_02125c9c : public Unk_ov010_02125b80 {
+public:
+	u8 _pad0[0xa0];
+	Collider collider; // 0x4bc
+
+	inline Unk_ov010_02125c9c() {};
+	inline ~Unk_ov010_02125c9c() {};
+};
+NTR_SIZE_GUARD(Unk_ov010_02125c9c, 0x528);
+
+class Unk_ov010_02126d18 : public StageEntity {
+public:
+	TextureVec3 textureVec3; // 0x3f4
+	u8 _pad0[0x4];
+	RotatingPlatform rotatingPlatform; // 0x428
+	Vec3_32 _498; // 0x498
+
+	inline Unk_ov010_02126d18() {};
+	inline ~Unk_ov010_02126d18() {};
+};
+NTR_SIZE_GUARD(Unk_ov010_02126d18, 0x4a8);
+
+class Unk_ov100_02188fe8 : public StageEntity {
+public:
+	Vec2_32 _3f4[3]; // 0x3f4
+	u8 _pad0[0x8];
+	Vec2_32 _420; // 0x420
+	Vec2_32 _42c; // 0x42c
+	Vec2_32 _438; // 0x438
+	Vec2_32 _444; // 0x444
+	Vec2_32 _450; // 0x450
+
+	inline Unk_ov100_02188fe8() {};
+	inline ~Unk_ov100_02188fe8() {};
+};
+NTR_SIZE_GUARD(Unk_ov100_02188fe8, 0x45c);
+
+class Unk_ov100_021891cc : public Unk_ov100_02188fe8 {
+public:
+	u8 _pad0[0x20];
+	Vec3_32 _47c; // 0x47c
+
+	inline Unk_ov100_021891cc() {};
+	inline ~Unk_ov100_021891cc() {};
+};
+NTR_SIZE_GUARD(Unk_ov100_021891cc, 0x48c);
+
+class Unk_ov096_02186ce4 {
+public:
+	u32 _pad[0x23];
+
+	Unk_ov096_02186ce4();
+	~Unk_ov096_02186ce4();
+};
+NTR_SIZE_GUARD(Unk_ov096_02186ce4, 0x8c);
+
+class TexturePair {
+public:
+	Texture _000; // 0x000
+	u8 _pad0[0x10];
+	Texture _018; // 0x018
+
+	inline TexturePair() {};
+	inline ~TexturePair() {};
+};
+NTR_SIZE_GUARD(TexturePair, 0x20);
+
+class Unk_ov118_0218f880 {
+public:
+	u32 _pad[0x1c];
+
+	Unk_ov118_0218f880();
+	~Unk_ov118_0218f880();
+};
+NTR_SIZE_GUARD(Unk_ov118_0218f880, 0x70);
+
+class Unk_ov118_0218f870 {
+public:
+	u32 _pad[0x8];
+
+	Unk_ov118_0218f870();
+	~Unk_ov118_0218f870();
+};
+NTR_SIZE_GUARD(Unk_ov118_0218f870, 0x20);
+
+class Unk_ov010_02127324 : public StageEntity {
+public:
+	Vec3_32 _3f4; // 0x3f4
+	Vec2_32 _404; // 0x404
+	u8 _pad0[0x8];
+	Collider collider; // 0x418
+
+	inline Unk_ov010_02127324() {};
+	inline ~Unk_ov010_02127324() {};
+};
+NTR_SIZE_GUARD(Unk_ov010_02127324, 0x484);
+
+class Unk_ov091_0217e228 : public StageEntity {
+public:
+	u8 _pad0[0x84];
+	SegmentPlatform segmentPlatform[32]; // 0x478
+
+	inline Unk_ov091_0217e228() {};
+	inline ~Unk_ov091_0217e228() {};
+};
+NTR_SIZE_GUARD(Unk_ov091_0217e228, 0x1278);
+
+class Unk_ov010_020fa800 {
+public:
+	u32 _pad[0xc];
+
+	Unk_ov010_020fa800();
+	~Unk_ov010_020fa800();
+};
+NTR_SIZE_GUARD(Unk_ov010_020fa800, 0x30);
+
+class Unk_0201b4dc {
+public:
+	u32 _pad[0x23];
+
+	Unk_0201b4dc();
+	~Unk_0201b4dc();
+};
+NTR_SIZE_GUARD(Unk_0201b4dc, 0x8c);
+
+class Unk_ov088_0217e550 {
+public:
+	u32 _pad[0xd];
+
+	Unk_ov088_0217e550();
+	~Unk_ov088_0217e550();
+};
+NTR_SIZE_GUARD(Unk_ov088_0217e550, 0x34);
+
+class Unk_ov042_021490d4 : public StageEntity {
+public:
+	Model _3f4; // 0x3f4
+	Model _484; // 0x484
+	Model _514; // 0x514
+	ModelAnm modelAnm; // 0x5a4
+	u8 _pad0[0x1c];
+	Collider collider; // 0x668
+	Vec3_32 _6d4; // 0x6d4
+	Vec3_32 _6e4; // 0x6e4
+	Vec3_32 _6f4; // 0x6f4
+	Vec3_32 _704[16]; // 0x704
+	Vec3_32 _804; // 0x804
+	Vec3_32 _814; // 0x814
+	Vec3_32 _824[16]; // 0x824
+	Vec3_16 _924; // 0x924
+	Vec3_16 _930; // 0x930
+	Vec3_16 _93c[16]; // 0x93c
+	u8 _pad1[0x4];
+	Vec3_32 _a00; // 0xa00
+
+	Unk_ov042_021490d4();
+	~Unk_ov042_021490d4();
+};
+NTR_SIZE_GUARD(Unk_ov042_021490d4, 0xa10);
+
+class Unk_01ffc378 {
+public:
+	u32 _pad[0x10];
+
+	Unk_01ffc378();
+};
+NTR_SIZE_GUARD(Unk_01ffc378, 0x40);
+
+class Unk_01ffbbe0 {
+public:
+	u32 _pad[0xc];
+
+	Unk_01ffbbe0();
+};
+NTR_SIZE_GUARD(Unk_01ffbbe0, 0x30);
+
+class Unk_ov000_020c6eb4 : public Object {
+public:
+	Unk_01ffc378 _05c; // 0x05c
+	Unk_01ffbbe0 _09c; // 0x09c
+
+	inline Unk_ov000_020c6eb4() {};
+	inline ~Unk_ov000_020c6eb4() {};
+};
+NTR_SIZE_GUARD(Unk_ov000_020c6eb4, 0xcc);
+
+class Unk_ov008_020e5940 : public Unk_ov000_020c6eb4 {
+public:
+	Vec3_32 _0cc; // 0x0cc
+	Vec3_32 _0dc; // 0x0dc
+	Vec3_32 _0ec; // 0x0ec
+	Vec3_16 _0fc; // 0x0fc
+
+	inline Unk_ov008_020e5940() {};
+	inline ~Unk_ov008_020e5940() {};
+};
+NTR_SIZE_GUARD(Unk_ov008_020e5940, 0x108);
+
+class Unk_ov009_020dab3c : public Unk_ov000_020c6eb4 {
+public:
+	Vec3_32 _0cc; // 0x0cc
+	Vec3_32 _0dc; // 0x0dc
+	Vec3_32 _0ec; // 0x0ec
+	Vec3_16 _0fc; // 0x0fc
+
+	inline Unk_ov009_020dab3c() {};
+	inline ~Unk_ov009_020dab3c() {};
+};
+NTR_SIZE_GUARD(Unk_ov009_020dab3c, 0x108);
+
+class Unk_ov001_020cd098 {
+public:
+	u32 _pad[0x2];
+
+	Unk_ov001_020cd098();
+	~Unk_ov001_020cd098();
+};
+NTR_SIZE_GUARD(Unk_ov001_020cd098, 0x8);
+
+class Unk_ov130_021244b8 {
+public:
+	u32 _pad[0x18];
+
+	Unk_ov130_021244b8();
+	~Unk_ov130_021244b8();
+};
+NTR_SIZE_GUARD(Unk_ov130_021244b8, 0x60);
+
+class Unk_ov130_021276fc {
+public:
+	u32 _pad[0x11];
+
+	Unk_ov130_021276fc();
+	~Unk_ov130_021276fc();
+};
+NTR_SIZE_GUARD(Unk_ov130_021276fc, 0x44);
+
+class Unk_ov130_021275b8 {
+public:
+	u32 _pad[0x15];
+
+	Unk_ov130_021275b8();
+	~Unk_ov130_021275b8();
+};
+NTR_SIZE_GUARD(Unk_ov130_021275b8, 0x54);
+
+class Unk_ov130_02123c78 {
+public:
+	u32 _pad[0x14];
+
+	Unk_ov130_02123c78();
+	~Unk_ov130_02123c78();
+};
+NTR_SIZE_GUARD(Unk_ov130_02123c78, 0x50);
+
+class Unk_ov130_02134650 {
+public:
+	u32 _pad[0x10];
+
+	Unk_ov130_02134650();
+	~Unk_ov130_02134650();
+};
+NTR_SIZE_GUARD(Unk_ov130_02134650, 0x40);
+
+class Unk_ov130_0212da98 {
+public:
+	u32 _pad[0x85];
+
+	Unk_ov130_0212da98();
+	~Unk_ov130_0212da98();
+};
+NTR_SIZE_GUARD(Unk_ov130_0212da98, 0x214);
+
+class Unk_ov130_0212de7c {
+public:
+	u32 _pad[0x14];
+
+	Unk_ov130_0212de7c();
+	~Unk_ov130_0212de7c();
+};
+NTR_SIZE_GUARD(Unk_ov130_0212de7c, 0x50);
+
+class Unk_ov130_0212dc10 {
+public:
+	u32 _pad[0x14];
+
+	Unk_ov130_0212dc10();
+	~Unk_ov130_0212dc10();
+};
+NTR_SIZE_GUARD(Unk_ov130_0212dc10, 0x50);
+
+class Unk_ov130_0212421c {
+public:
+	u32 _pad[0x16];
+
+	Unk_ov130_0212421c();
+	~Unk_ov130_0212421c();
+};
+NTR_SIZE_GUARD(Unk_ov130_0212421c, 0x58);
+
+class Unk_ov130_02128260 {
+public:
+	u32 _pad[0x11];
+
+	Unk_ov130_02128260();
+	~Unk_ov130_02128260();
+};
+NTR_SIZE_GUARD(Unk_ov130_02128260, 0x44);
+
+class Unk_ov130_02123df8 {
+public:
+	u32 _pad[0x12];
+
+	Unk_ov130_02123df8();
+	~Unk_ov130_02123df8();
+};
+NTR_SIZE_GUARD(Unk_ov130_02123df8, 0x48);
+
+class Unk_ov130_02128a94 {
+public:
+	u32 _pad[0x11];
+
+	Unk_ov130_02128a94();
+	~Unk_ov130_02128a94();
+};
+NTR_SIZE_GUARD(Unk_ov130_02128a94, 0x44);
+
+class Unk_ov130_02128cf4 {
+public:
+	u32 _pad[0x1a];
+
+	Unk_ov130_02128cf4();
+	~Unk_ov130_02128cf4();
+};
+NTR_SIZE_GUARD(Unk_ov130_02128cf4, 0x68);
+
+class Unk_ov127_0209d2b8 {
+public:
+	u32 _pad[0x32];
+
+	Unk_ov127_0209d2b8();
+};
+NTR_SIZE_GUARD(Unk_ov127_0209d2b8, 0xc8);
+
+class Unk_ov130_0212af24 {
+public:
+	u32 _pad[0x1f];
+
+	Unk_ov130_0212af24();
+	~Unk_ov130_0212af24();
+};
+NTR_SIZE_GUARD(Unk_ov130_0212af24, 0x7c);
+
+class Unk_ov130_0212a410 {
+public:
+	u32 _pad[0x12];
+
+	Unk_ov130_0212a410();
+	~Unk_ov130_0212a410();
+};
+NTR_SIZE_GUARD(Unk_ov130_0212a410, 0x48);
+
+class Unk_ov130_0212a2e8 {
+public:
+	u32 _pad[0x12];
+
+	Unk_ov130_0212a2e8();
+	~Unk_ov130_0212a2e8();
+};
+NTR_SIZE_GUARD(Unk_ov130_0212a2e8, 0x48);
+
+class Unk_02023180 {
+public:
+	u32 _pad[0x1fd];
+
+	Unk_02023180();
+	~Unk_02023180();
+};
+NTR_SIZE_GUARD(Unk_02023180, 0x7f4);
+
+class Unk_ov130_0213200c {
+public:
+	u32 _pad[0x9];
+
+	Unk_ov130_0213200c();
+	~Unk_ov130_0213200c();
+};
+NTR_SIZE_GUARD(Unk_ov130_0213200c, 0x24);
+
+class Unk_ov130_0213060c {
+public:
+	u32 _pad[0x8a];
+
+	Unk_ov130_0213060c();
+	~Unk_ov130_0213060c();
+};
+NTR_SIZE_GUARD(Unk_ov130_0213060c, 0x228);
+
+class Unk_ov127_02099be0 : public MGScene {
+public:
+	u8 _pad0[0x5c];
+
+	Unk_ov127_02099be0();
+	~Unk_ov127_02099be0();
+};
+NTR_SIZE_GUARD(Unk_ov127_02099be0, 0xc0);
+
+class Unk_ov128_020bb3b4 : public Unk_ov127_02099be0 {
+public:
+	u8 _pad0[0x2460];
+
+	Unk_ov128_020bb3b4();
+	~Unk_ov128_020bb3b4();
+};
+NTR_SIZE_GUARD(Unk_ov128_020bb3b4, 0x2520);
+
+class Unk_ov128_020fdf28 : public Unk_ov128_020bb3b4 {
+public:
+	Unk_ov127_0209d2b8 _2520; // 0x2520
+	Unk_02023180 _25e8; // 0x25e8
+
+	inline Unk_ov128_020fdf28() {};
+	inline ~Unk_ov128_020fdf28() {};
+};
+NTR_SIZE_GUARD(Unk_ov128_020fdf28, 0x2ddc);
+
+class Unk_ov127_0209f010 {
+public:
+	u32 _pad[0xdc];
+
+	Unk_ov127_0209f010();
+	~Unk_ov127_0209f010();
+};
+NTR_SIZE_GUARD(Unk_ov127_0209f010, 0x370);
+
+class Unk_ov128_020c8318 {
+public:
+	u32 _pad[0x8];
+
+	Unk_ov128_020c8318();
+	~Unk_ov128_020c8318();
+};
+NTR_SIZE_GUARD(Unk_ov128_020c8318, 0x20);
+
+class Unk_ov128_020ce2b4 {
+public:
+	u32 _pad[0x10];
+
+	Unk_ov128_020ce2b4();
+	~Unk_ov128_020ce2b4();
+};
+NTR_SIZE_GUARD(Unk_ov128_020ce2b4, 0x40);
+
+class Unk_ov128_020ce280 {
+public:
+	u32 _pad[0x10];
+
+	Unk_ov128_020ce280();
+	~Unk_ov128_020ce280();
+};
+NTR_SIZE_GUARD(Unk_ov128_020ce280, 0x40);
+
+class Unk_ov128_020dcb94 {
+public:
+	u32 _pad[0xf];
+
+	Unk_ov128_020dcb94();
+	~Unk_ov128_020dcb94();
+};
+NTR_SIZE_GUARD(Unk_ov128_020dcb94, 0x3c);
+
+class Unk_ov128_020d4a18 {
+public:
+	u32 _pad[0x2b];
+
+	Unk_ov128_020d4a18();
+	~Unk_ov128_020d4a18();
+};
+NTR_SIZE_GUARD(Unk_ov128_020d4a18, 0xac);
+
+class Unk_ov128_020f553c {
+public:
+	u32 _pad[0x23];
+
+	Unk_ov128_020f553c();
+	~Unk_ov128_020f553c();
+};
+NTR_SIZE_GUARD(Unk_ov128_020f553c, 0x8c);
+
+class Unk_ov128_020f7954 {
+public:
+	u32 _pad[0x7];
+
+	Unk_ov128_020f7954();
+	~Unk_ov128_020f7954();
+};
+NTR_SIZE_GUARD(Unk_ov128_020f7954, 0x1c);
+
+class Unk_ov128_020f7940 {
+public:
+	u32 _pad[0xa];
+
+	Unk_ov128_020f7940();
+	~Unk_ov128_020f7940();
+};
+NTR_SIZE_GUARD(Unk_ov128_020f7940, 0x28);
+
+class Unk_ov130_02125b30 {
+public:
+	u32 _pad[0xe];
+
+	Unk_ov130_02125b30();
+	~Unk_ov130_02125b30();
+};
+NTR_SIZE_GUARD(Unk_ov130_02125b30, 0x38);
+
+class Unk_ov129_020b9754 : public Unk_ov127_02099be0 {
+public:
+	Unk_ov129_020b9754();
+	~Unk_ov129_020b9754();
+};
+NTR_SIZE_GUARD(Unk_ov129_020b9754, 0xc0);
+
+class Unk_ov129_020e4198 {
+public:
+	u32 _pad[0x2b];
+
+	Unk_ov129_020e4198();
+	~Unk_ov129_020e4198();
+};
+NTR_SIZE_GUARD(Unk_ov129_020e4198, 0xac);
+
+class Unk_ov129_020e4160 {
+public:
+	u32 _pad[0xc];
+
+	Unk_ov129_020e4160();
+	~Unk_ov129_020e4160();
+};
+NTR_SIZE_GUARD(Unk_ov129_020e4160, 0x30);
+
+class Unk_ov129_020e4128 {
+public:
+	u32 _pad[0xc];
+
+	Unk_ov129_020e4128();
+	~Unk_ov129_020e4128();
+};
+NTR_SIZE_GUARD(Unk_ov129_020e4128, 0x30);
+
+class Unk_ov129_020c0bdc {
+public:
+	u32 _pad[0x3f];
+
+	Unk_ov129_020c0bdc();
+	~Unk_ov129_020c0bdc();
+};
+NTR_SIZE_GUARD(Unk_ov129_020c0bdc, 0xfc);
+
+class Unk_ov129_020ba238 : public Unk_ov129_020b9754 {
+public:
+	u8 _pad0[0xe4c];
+
+	Unk_ov129_020ba238();
+	~Unk_ov129_020ba238();
+};
+NTR_SIZE_GUARD(Unk_ov129_020ba238, 0xf0c);
+
+class Unk_ov129_020bf818 {
+public:
+	u32 _pad[0x46];
+
+	Unk_ov129_020bf818();
+	~Unk_ov129_020bf818();
+};
+NTR_SIZE_GUARD(Unk_ov129_020bf818, 0x118);
+
+class Unk_ov129_020e55e0 {
+public:
+	u32 _pad[0x12];
+
+	Unk_ov129_020e55e0();
+	~Unk_ov129_020e55e0();
+};
+NTR_SIZE_GUARD(Unk_ov129_020e55e0, 0x48);
+
+class Unk_ov127_020a3280 {
+public:
+	u32 _pad[0x55];
+
+	Unk_ov127_020a3280();
+	~Unk_ov127_020a3280();
+};
+NTR_SIZE_GUARD(Unk_ov127_020a3280, 0x154);
+
+class Unk_ov129_020e7228 {
+public:
+	u32 _pad[0xd];
+
+	Unk_ov129_020e7228();
+	~Unk_ov129_020e7228();
+};
+NTR_SIZE_GUARD(Unk_ov129_020e7228, 0x34);
+
+class Unk_ov129_020e71f0 {
+public:
+	u32 _pad[0xd];
+
+	Unk_ov129_020e71f0();
+	~Unk_ov129_020e71f0();
+};
+NTR_SIZE_GUARD(Unk_ov129_020e71f0, 0x34);
+
+class Unk_ov129_020e71b8 {
+public:
+	u32 _pad[0xd];
+
+	Unk_ov129_020e71b8();
+	~Unk_ov129_020e71b8();
+};
+NTR_SIZE_GUARD(Unk_ov129_020e71b8, 0x34);
+
+class Unk_ov129_020e717c {
+public:
+	u32 _pad[0x12];
+
+	Unk_ov129_020e717c();
+	~Unk_ov129_020e717c();
+};
+NTR_SIZE_GUARD(Unk_ov129_020e717c, 0x48);
+
+class Unk_ov130_02125664 {
+public:
+	u32 _pad[0x29];
+
+	Unk_ov130_02125664();
+	~Unk_ov130_02125664();
+};
+NTR_SIZE_GUARD(Unk_ov130_02125664, 0xa4);
+
+class Unk_ov010_02125b30 {
+public:
+	u32 _pad[0xe];
+
+	Unk_ov010_02125b30();
+	~Unk_ov010_02125b30();
+};
+NTR_SIZE_GUARD(Unk_ov010_02125b30, 0x38);
+
+class Unk_ov129_02118440 : public Unk_ov129_020b9754 {
+public:
+	Unk_ov127_0209d2b8 _0c0; // 0x0c0
+	Unk_02023180 _188; // 0x188
+
+	inline Unk_ov129_02118440() {};
+	inline ~Unk_ov129_02118440() {};
+};
+NTR_SIZE_GUARD(Unk_ov129_02118440, 0x97c);
+
+class Unk_ov129_020e0a18 {
+public:
+	u32 _pad[0xc];
+
+	Unk_ov129_020e0a18();
+	~Unk_ov129_020e0a18();
+};
+NTR_SIZE_GUARD(Unk_ov129_020e0a18, 0x30);
+
+class Unk_ov127_0209fbfc {
+public:
+	u32 _pad[0x53d];
+
+	Unk_ov127_0209fbfc();
+	~Unk_ov127_0209fbfc();
+};
+NTR_SIZE_GUARD(Unk_ov127_0209fbfc, 0x14f4);
+
+class Unk_ov129_020bcb58 {
+public:
+	u32 _pad[0x5];
+
+	Unk_ov129_020bcb58();
+};
+NTR_SIZE_GUARD(Unk_ov129_020bcb58, 0x14);
+
+class Unk_ov129_020d914c {
+public:
+	u32 _pad[0x10];
+
+	Unk_ov129_020d914c();
+	~Unk_ov129_020d914c();
+};
+NTR_SIZE_GUARD(Unk_ov129_020d914c, 0x40);
+
+class Unk_ov129_020bbbd4 {
+public:
+	u32 _pad[0x44];
+
+	Unk_ov129_020bbbd4();
+	~Unk_ov129_020bbbd4();
+};
+NTR_SIZE_GUARD(Unk_ov129_020bbbd4, 0x110);
+
+class Unk_ov129_020d9124 {
+public:
+	u32 _pad[0x12];
+
+	Unk_ov129_020d9124();
+	~Unk_ov129_020d9124();
+};
+NTR_SIZE_GUARD(Unk_ov129_020d9124, 0x48);
+
+class Unk_ov129_020d5efc {
+public:
+	u32 _pad[0x10];
+
+	Unk_ov129_020d5efc();
+	~Unk_ov129_020d5efc();
+};
+NTR_SIZE_GUARD(Unk_ov129_020d5efc, 0x40);
+
+class Unk_ov129_020d5968 {
+public:
+	u32 _pad[0x25];
+
+	Unk_ov129_020d5968();
+	~Unk_ov129_020d5968();
+};
+NTR_SIZE_GUARD(Unk_ov129_020d5968, 0x94);
+
+class Unk_ov129_02102f54 {
+public:
+	u32 _pad[0x2a];
+
+	Unk_ov129_02102f54();
+	~Unk_ov129_02102f54();
+};
+NTR_SIZE_GUARD(Unk_ov129_02102f54, 0xa8);
+
+class Unk_ov129_020ccd58 {
+public:
+	u32 _pad[0x1f];
+
+	Unk_ov129_020ccd58();
+	~Unk_ov129_020ccd58();
+};
+NTR_SIZE_GUARD(Unk_ov129_020ccd58, 0x7c);
+
+class Unk_ov129_020c33b8 {
+public:
+	u32 _pad[0x52];
+
+	Unk_ov129_020c33b8();
+	~Unk_ov129_020c33b8();
+};
+NTR_SIZE_GUARD(Unk_ov129_020c33b8, 0x148);
+
+class Unk_ov129_02114efc {
+public:
+	u32 _pad[0xd2];
+
+	Unk_ov129_02114efc();
+	~Unk_ov129_02114efc();
+};
+NTR_SIZE_GUARD(Unk_ov129_02114efc, 0x348);
+
+class Unk_ov129_02114ec0 {
+public:
+	u32 _pad[0x12];
+
+	Unk_ov129_02114ec0();
+	~Unk_ov129_02114ec0();
+};
+NTR_SIZE_GUARD(Unk_ov129_02114ec0, 0x48);
+
+class Unk_ov129_02114ebc {
+public:
+	u32 _pad[0x1];
+
+	Unk_ov129_02114ebc();
+	~Unk_ov129_02114ebc();
+};
+NTR_SIZE_GUARD(Unk_ov129_02114ebc, 0x4);
+
+class Unk_ov129_020ee778 {
+public:
+	u32 _pad[0x23];
+
+	Unk_ov129_020ee778();
+	~Unk_ov129_020ee778();
+};
+NTR_SIZE_GUARD(Unk_ov129_020ee778, 0x8c);
+
+class Unk_ov129_020ee6cc {
+public:
+	u32 _pad[0x30e];
+
+	Unk_ov129_020ee6cc();
+	~Unk_ov129_020ee6cc();
+};
+NTR_SIZE_GUARD(Unk_ov129_020ee6cc, 0xc38);
+
+class Unk_ov129_02110400 {
+public:
+	u32 _pad[0x1c];
+
+	Unk_ov129_02110400();
+	~Unk_ov129_02110400();
+};
+NTR_SIZE_GUARD(Unk_ov129_02110400, 0x70);
+
+class Unk_ov129_021103ec {
+public:
+	u32 _pad[0x7];
+
+	Unk_ov129_021103ec();
+	~Unk_ov129_021103ec();
+};
+NTR_SIZE_GUARD(Unk_ov129_021103ec, 0x1c);
+
+class Unk_ov129_021103d8 {
+public:
+	u32 _pad[0xa];
+
+	Unk_ov129_021103d8();
+	~Unk_ov129_021103d8();
+};
+NTR_SIZE_GUARD(Unk_ov129_021103d8, 0x28);
+
+class Unk_ov129_020dbc48 {
+public:
+	u32 _pad[0x15];
+
+	Unk_ov129_020dbc48();
+	~Unk_ov129_020dbc48();
+};
+NTR_SIZE_GUARD(Unk_ov129_020dbc48, 0x54);
+
+class Unk_ov129_020d977c {
+public:
+	u32 _pad[0x24];
+
+	Unk_ov129_020d977c();
+	~Unk_ov129_020d977c();
+};
+NTR_SIZE_GUARD(Unk_ov129_020d977c, 0x90);
+
+class Unk_ov129_02100490 {
+public:
+	u32 _pad[0x19];
+
+	Unk_ov129_02100490();
+	~Unk_ov129_02100490();
+};
+NTR_SIZE_GUARD(Unk_ov129_02100490, 0x64);
+
+class Unk_ov129_0210c09c {
+public:
+	u32 _pad[0xaa];
+
+	Unk_ov129_0210c09c();
+	~Unk_ov129_0210c09c();
+};
+NTR_SIZE_GUARD(Unk_ov129_0210c09c, 0x2a8);
+
+class Unk_ov129_0210a89c {
+public:
+	u32 _pad[0x14];
+
+	Unk_ov129_0210a89c();
+	~Unk_ov129_0210a89c();
+};
+NTR_SIZE_GUARD(Unk_ov129_0210a89c, 0x50);
+
+class Unk_ov129_02109f50 {
+public:
+	u32 _pad[0x2b];
+
+	Unk_ov129_02109f50();
+	~Unk_ov129_02109f50();
+};
+NTR_SIZE_GUARD(Unk_ov129_02109f50, 0xac);
+
+class Unk_ov129_0210904c {
+public:
+	u32 _pad[0x7];
+
+	Unk_ov129_0210904c();
+	~Unk_ov129_0210904c();
+};
+NTR_SIZE_GUARD(Unk_ov129_0210904c, 0x1c);
+
+class Unk_ov129_0210d594 {
+public:
+	u32 _pad[0xd];
+
+	Unk_ov129_0210d594();
+	~Unk_ov129_0210d594();
+};
+NTR_SIZE_GUARD(Unk_ov129_0210d594, 0x34);
+
+class Unk_ov129_020f0ab8 {
+public:
+	u32 _pad[0x10];
+
+	Unk_ov129_020f0ab8();
+	~Unk_ov129_020f0ab8();
+};
+NTR_SIZE_GUARD(Unk_ov129_020f0ab8, 0x40);
+
+class Unk_ov129_020ead58 {
+public:
+	u32 _pad[0xc];
+
+	Unk_ov129_020ead58();
+	~Unk_ov129_020ead58();
+};
+NTR_SIZE_GUARD(Unk_ov129_020ead58, 0x30);
+
+class Unk_ov129_020ead20 {
+public:
+	u32 _pad[0xc];
+
+	Unk_ov129_020ead20();
+	~Unk_ov129_020ead20();
+};
+NTR_SIZE_GUARD(Unk_ov129_020ead20, 0x30);

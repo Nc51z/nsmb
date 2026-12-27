@@ -8,7 +8,7 @@ class Object204 : public StageEntity {
 public:
 	u8 _pad0[0x38];
 	Collider _42c;
-	u8 _pad1[0x30];
+	u8 _pad1[0x24];
 	
 	static void *create();
 	inline Object204() {};

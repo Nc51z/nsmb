@@ -18,3 +18,7 @@ void (Object43::*data_ov019_02137580[8])() = {
 
 // 0x02137458
 ActorProfile Object43_Profile = { Object43::create, 43, 57, NULL /* TODO: 0x02135160 */ };
+
+Object43::Object43()
+{
+}

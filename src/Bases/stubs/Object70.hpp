@@ -1,10 +1,24 @@
 #pragma once
 #include "../StageEntity.hpp"
 #include "../../AAA.hpp"
+#include "../UnkTypes.hpp"
 
 // MainProfileTable slot 70  |  ov056  |  profile @ 0x02175818
-class Object70 : public StageEntity {
+class Object70 : public Unk_ov010_020cee34 {
 public:
+	u8 _pad0[0x4];
+	ActiveCollider activeCollider; // 0x4bc
+	u8 _pad1[0x10];
+	Model model; // 0x57c
+	u8 _pad2[0x14];
+	Vec3_32 _620; // 0x620
+	Vec3_32 _630; // 0x630
+	Vec3_32 _640; // 0x640
+	Vec3_32 _650; // 0x650
+	Vec3_16 _660; // 0x660
+	Vec3_16 _66c; // 0x66c
+	u8 _pad3[0x24];
+
 	static void *create();
 	inline Object70() {};
 	inline ~Object70() {};
@@ -15,6 +29,7 @@ public:
 	void func_ov056_02174758();
 	void func_ov056_02174804();
 };
+NTR_SIZE_GUARD(Object70, 0x69c);
 
 extern ActorProfile Object70_Profile;
 

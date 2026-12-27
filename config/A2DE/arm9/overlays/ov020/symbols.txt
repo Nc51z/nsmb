@@ -1,5 +1,5 @@
 _ZN9Object168D1Ev kind:function(arm,size=0x104) addr:0x0212f900
-func_ov020_0212fa04 kind:function(arm,size=0x10c) addr:0x0212fa04
+_ZN9Object168D0Ev kind:function(arm,size=0x10c) addr:0x0212fa04
 func_ov020_0212fb10 kind:function(arm,size=0x24) addr:0x0212fb10
 func_ov020_0212fb34 kind:function(arm,size=0x24) addr:0x0212fb34
 func_ov020_0212fb58 kind:function(arm,size=0xc4) addr:0x0212fb58

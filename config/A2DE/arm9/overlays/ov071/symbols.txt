@@ -29,8 +29,8 @@ func_ov071_02177468 kind:function(arm,size=0x1c) addr:0x02177468
 func_ov071_02177484 kind:function(arm,size=0x44) addr:0x02177484
 _ZN8Object426createEv kind:function(arm,size=0x64) addr:0x021774c8
 _ZN8Object416createEv kind:function(arm,size=0x58) addr:0x0217752c
-func_ov071_02177584 kind:function(arm,size=0x5c) addr:0x02177584
-func_ov071_021775e0 kind:function(arm,size=0x64) addr:0x021775e0
+_ZN8Object42D1Ev kind:function(arm,size=0x5c) addr:0x02177584
+_ZN8Object42D0Ev kind:function(arm,size=0x64) addr:0x021775e0
 func_ov071_02177644 kind:function(arm,size=0x154) addr:0x02177644
 func_ov071_02177798 kind:function(arm,size=0x68) addr:0x02177798
 func_ov071_02177800 kind:function(arm,size=0xf4) addr:0x02177800
@@ -40,7 +40,7 @@ _ZN9Object1528onCreateEv kind:function(arm,size=0x9c) addr:0x02177a18
 _ZN9Object15213onHeapCreatedEv kind:function(arm,size=0x58) addr:0x02177ab4
 _ZN9Object152D0Ev kind:function(arm,size=0x70) addr:0x02177b0c
 _ZN9Object152D1Ev kind:function(arm,size=0x68) addr:0x02177b7c
-func_ov071_02177be4 kind:function(arm,size=0x70) addr:0x02177be4
+_ZN9Object152C1Ev kind:function(arm,size=0x70) addr:0x02177be4
 func_ov071_02177c54 kind:function(arm,size=0x30) addr:0x02177c54
 _ZN9Object1526createEv kind:function(arm,size=0x2c) addr:0x02177c84
 func_ov071_02177cb0 kind:function(arm,size=0x98) addr:0x02177cb0
@@ -54,7 +54,7 @@ _ZN9Object1538onCreateEv kind:function(arm,size=0xd4) addr:0x021780a0
 _ZN9Object15313onHeapCreatedEv kind:function(arm,size=0x8) addr:0x02178174
 _ZN9Object153D0Ev kind:function(arm,size=0x78) addr:0x0217817c
 _ZN9Object153D1Ev kind:function(arm,size=0x70) addr:0x021781f4
-func_ov071_02178264 kind:function(arm,size=0xd0) addr:0x02178264
+_ZN9Object153C1Ev kind:function(arm,size=0xd0) addr:0x02178264
 func_ov071_02178334 kind:function(arm,size=0x1c) addr:0x02178334
 _ZN9Object1536createEv kind:function(arm,size=0x28) addr:0x02178350
 _ZN9Object127D1Ev kind:function(arm,size=0x78) addr:0x02178378
@@ -114,7 +114,7 @@ Object41_Profile kind:data(any) addr:0x02179378 ambiguous
 Object42_Profile kind:data(any) addr:0x02179384 ambiguous
 _ZTV8Object41 kind:data(any) addr:0x02179390
 data_ov071_02179420 kind:data(any) addr:0x02179420 ambiguous
-data_ov071_021794b4 kind:data(any) addr:0x021794b4
+_ZTV8Object42 kind:data(any) addr:0x021794ac
 data_ov071_021795c8 kind:data(any) addr:0x021795c8
 Object152_Profile kind:data(any) addr:0x021795d0 ambiguous
 _ZTV9Object152 kind:data(any) addr:0x021795dc

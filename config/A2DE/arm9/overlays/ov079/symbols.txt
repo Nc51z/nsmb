@@ -31,15 +31,15 @@ func_ov079_0217b910 kind:function(arm,size=0x58) addr:0x0217b910
 func_ov079_0217b968 kind:function(arm,size=0x4c) addr:0x0217b968
 func_ov079_0217b9b4 kind:function(arm,size=0xc0) addr:0x0217b9b4
 func_ov079_0217ba74 kind:function(arm,size=0x54) addr:0x0217ba74
-func_ov079_0217bac8 kind:function(arm,size=0x114) addr:0x0217bac8
+_ZN18Unk_ov079_0217bf1cD2Ev kind:function(arm,size=0x114) addr:0x0217bac8
 _ZN8Object75D0Ev kind:function(arm,size=0x11c) addr:0x0217bbdc
 _ZN8Object75D1Ev kind:function(arm,size=0x114) addr:0x0217bcf8
-func_ov079_0217be0c kind:function(arm,size=0x110) addr:0x0217be0c
-func_ov079_0217bf1c kind:function(arm,size=0x110) addr:0x0217bf1c
+_ZN8Object75C1Ev kind:function(arm,size=0x110) addr:0x0217be0c
+_ZN18Unk_ov079_0217bf1cC2Ev kind:function(arm,size=0x110) addr:0x0217bf1c
 _ZN8Object766createEv kind:function(arm,size=0x30) addr:0x0217c02c
 _ZN8Object756createEv kind:function(arm,size=0x2c) addr:0x0217c05c
-func_ov079_0217c088 kind:function(arm,size=0x20) addr:0x0217c088
-func_ov079_0217c0a8 kind:function(arm,size=0x28) addr:0x0217c0a8
+_ZN8Object76D1Ev kind:function(arm,size=0x20) addr:0x0217c088
+_ZN8Object76D0Ev kind:function(arm,size=0x28) addr:0x0217c0a8
 data_ov079_0217c0d0 kind:data(any) addr:0x0217c0d0
 data_ov079_0217c0d4 kind:data(any) addr:0x0217c0d4
 data_ov079_0217c0dc kind:data(any) addr:0x0217c0dc
@@ -66,5 +66,5 @@ data_ov079_0217c1b0 kind:data(any) addr:0x0217c1b0
 data_ov079_0217c1b8 kind:data(any) addr:0x0217c1b8
 Object75_Profile kind:data(any) addr:0x0217c1c0 ambiguous
 Object76_Profile kind:data(any) addr:0x0217c1cc ambiguous
-_ZTV8Object75 kind:data(any) addr:0x0217c1d8
-data_ov079_0217c2fc kind:data(any) addr:0x0217c2fc
+_ZTV18Unk_ov079_0217bf1c kind:data(any) addr:0x0217c1d8
+_ZTV8Object76 kind:data(any) addr:0x0217c2f4

@@ -1,14 +1,28 @@
 #pragma once
 #include "../StageEntity.hpp"
 #include "../../AAA.hpp"
+#include "../UnkTypes.hpp"
 
 // MainProfileTable slot 111  |  ov033  |  profile @ 0x021446d0
 class Object111 : public StageEntity {
 public:
+	u8 _pad0[0x38];
+	CollisionManager collisionManager; // 0x42c
+	u8 _pad1[0x10];
+	Vec3_32 _4f4[120]; // 0x4f4
+	u8 _pad2[0x310];
+	ModelAnm modelAnm[5]; // 0xf84
+	Animation animation[5]; // 0x12cc
+	Vec3_32 _136c[5]; // 0x136c
+	u8 _pad3[0x14];
+	ActiveCollider activeCollider[5]; // 0x13d0
+	u8 _pad4[0x88];
+
 	static void *create();
 	inline Object111() {};
 	inline ~Object111() {};
 };
+NTR_SIZE_GUARD(Object111, 0x17c8);
 
 extern ActorProfile Object111_Profile;
 

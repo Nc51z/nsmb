@@ -1,24 +1,58 @@
 #pragma once
 #include "../StageEntity.hpp"
 #include "../../AAA.hpp"
+#include "../UnkTypes.hpp"
 
 // MainProfileTable slot 75  |  ov079  |  profile @ 0x0217c1c0
-class Object75 : public StageEntity {
+class Object75 : public Unk_ov010_020cee34 {
 public:
+	u8 _pad0[0x14];
+	ActiveCollider _4cc; // 0x4cc
+	ActiveCollider _57c; // 0x57c
+	ActiveCollider _62c; // 0x62c
+	ActiveCollider _6dc; // 0x6dc
+	ActiveCollider _78c; // 0x78c
+	ActiveCollider _83c; // 0x83c
+	ActiveCollider _8ec; // 0x8ec
+	ActiveCollider _99c; // 0x99c
+	ActiveCollider _a4c; // 0xa4c
+	ActiveCollider _afc; // 0xafc
+	ActiveCollider _bac; // 0xbac
+	u8 _pad1[0xbc];
+	Vec3_32 _d18; // 0xd18
+	Vec3_32 _d28; // 0xd28
+	Vec3_32 _d38; // 0xd38
+	Vec3_32 _d48; // 0xd48
+	Vec3_32 _d58; // 0xd58
+	Vec3_32 _d68; // 0xd68
+	Vec3_32 _d78; // 0xd78
+	Vec3_32 _d88; // 0xd88
+	Vec3_32 _d98; // 0xd98
+	Vec3_32 _da8; // 0xda8
+	Vec3_32 _db8; // 0xdb8
+	Vec3_32 _dc8; // 0xdc8
+	Vec3_32 _dd8; // 0xdd8
+	Vec3_32 _de8; // 0xde8
+	u8 _pad2[0x30];
+
 	static void *create();
-	inline Object75() {};
+	Object75();
 	inline ~Object75() {};
 };
+NTR_SIZE_GUARD(Object75, 0xe28);
 
 extern ActorProfile Object75_Profile;
 
 // MainProfileTable slot 76  |  ov079  |  profile @ 0x0217c1cc
-class Object76 : public StageEntity {
+class Object76 : public Unk_ov079_0217bf1c {
 public:
+	u8 _pad0[0x30];
+
 	static void *create();
 	inline Object76() {};
 	inline ~Object76() {};
 };
+NTR_SIZE_GUARD(Object76, 0xe28);
 
 extern ActorProfile Object76_Profile;
 

@@ -30,8 +30,8 @@ func_ov024_0213d6dc kind:function(arm,size=0x8c) addr:0x0213d6dc
 func_ov024_0213d768 kind:function(arm,size=0x54) addr:0x0213d768
 _ZN8Object566createEv kind:function(arm,size=0x90) addr:0x0213d7bc
 _ZN8Object556createEv kind:function(arm,size=0x84) addr:0x0213d84c
-func_ov024_0213d8d0 kind:function(arm,size=0x84) addr:0x0213d8d0
-func_ov024_0213d954 kind:function(arm,size=0x8c) addr:0x0213d954
+_ZN8Object56D1Ev kind:function(arm,size=0x84) addr:0x0213d8d0
+_ZN8Object56D0Ev kind:function(arm,size=0x8c) addr:0x0213d954
 _ZN8Object37D1Ev kind:function(arm,size=0x88) addr:0x0213d9e0
 _ZN8Object37D0Ev kind:function(arm,size=0x90) addr:0x0213da68
 _ZN8Object379onDestroyEv kind:function(arm,size=0x8) addr:0x0213daf8
@@ -57,8 +57,8 @@ func_ov024_0213e2d8 kind:function(arm,size=0x8c) addr:0x0213e2d8
 func_ov024_0213e364 kind:function(arm,size=0x34) addr:0x0213e364
 _ZN8Object386createEv kind:function(arm,size=0x68) addr:0x0213e398
 _ZN8Object376createEv kind:function(arm,size=0x5c) addr:0x0213e400
-func_ov024_0213e45c kind:function(arm,size=0x94) addr:0x0213e45c
-func_ov024_0213e4f0 kind:function(arm,size=0x9c) addr:0x0213e4f0
+_ZN8Object38D1Ev kind:function(arm,size=0x94) addr:0x0213e45c
+_ZN8Object38D0Ev kind:function(arm,size=0x9c) addr:0x0213e4f0
 _ZN8Object65D1Ev kind:function(arm,size=0xb8) addr:0x0213e58c
 _ZN8Object65D0Ev kind:function(arm,size=0xc0) addr:0x0213e644
 _ZN8Object659onDestroyEv kind:function(arm,size=0x38) addr:0x0213e704
@@ -113,7 +113,7 @@ __sinit_Object65.cpp kind:function(arm,size=0x24) addr:0x0213f3ec
 Object55_Profile kind:data(any) addr:0x0213f450
 Object56_Profile kind:data(any) addr:0x0213f45c
 _ZTV8Object55 kind:data(any) addr:0x0213f468
-data_ov024_0213f58c kind:data(any) addr:0x0213f58c
+_ZTV8Object56 kind:data(any) addr:0x0213f584
 @7 kind:data(any) addr:0x0213f6a0 local
 @8 kind:data(any) addr:0x0213f6a8 local
 @9 kind:data(any) addr:0x0213f6b0 local
@@ -123,7 +123,7 @@ data_ov024_0213f58c kind:data(any) addr:0x0213f58c
 Object37_Profile kind:data(any) addr:0x0213f6d0
 Object38_Profile kind:data(any) addr:0x0213f6dc
 _ZTV8Object37 kind:data(any) addr:0x0213f6e8
-data_ov024_0213f80c kind:data(any) addr:0x0213f80c
+_ZTV8Object38 kind:data(any) addr:0x0213f804
 @0 kind:data(any) addr:0x0213f920 local
 Object65_Profile kind:data(any) addr:0x0213f928
 _ZTV8Object65 kind:data(any) addr:0x0213f934

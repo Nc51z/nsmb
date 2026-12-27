@@ -1,5 +1,5 @@
-func_ov081_021799c0 kind:function(arm,size=0x90) addr:0x021799c0
-func_ov081_02179a50 kind:function(arm,size=0x98) addr:0x02179a50
+_ZN8Object99D1Ev kind:function(arm,size=0x90) addr:0x021799c0
+_ZN8Object99D0Ev kind:function(arm,size=0x98) addr:0x02179a50
 func_ov081_02179ae8 kind:function(arm,size=0x4) addr:0x02179ae8
 func_ov081_02179aec kind:function(arm,size=0x7c) addr:0x02179aec
 func_ov081_02179b68 kind:function(arm,size=0x80) addr:0x02179b68
@@ -71,7 +71,7 @@ data_ov081_0217b6f8 kind:data(any) addr:0x0217b6f8
 data_ov081_0217b700 kind:data(any) addr:0x0217b700
 Object100_Profile kind:data(any) addr:0x0217b708 ambiguous
 Object99_Profile kind:data(any) addr:0x0217b714 ambiguous
-data_ov081_0217b728 kind:data(any) addr:0x0217b728
+_ZTV8Object99 kind:data(any) addr:0x0217b720
 data_ov081_0217b834 kind:data(any) addr:0x0217b834
 data_ov081_0217b83c kind:data(any) addr:0x0217b83c
 data_ov081_0217b844 kind:data(any) addr:0x0217b844

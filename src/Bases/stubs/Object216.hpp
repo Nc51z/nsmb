@@ -1,16 +1,24 @@
 #pragma once
 #include "../StageEntity.hpp"
 #include "../../AAA.hpp"
+#include "../UnkTypes.hpp"
 
 // ov120 is a single TU: MainProfileTable slots 216-223 all live here.
 
 // MainProfileTable slot 216  |  ov120  |  profile @ 0x0218dec8
 class Object216 : public StageEntity {
 public:
+	u8 _pad0[0x4];
+	Model model; // 0x3f8
+	ActiveCollider _488; // 0x488
+	ActiveCollider _538; // 0x538
+	u8 _pad1[0x38];
+
 	static void *create();
 	inline Object216() {};
 	inline ~Object216() {};
 };
+NTR_SIZE_GUARD(Object216, 0x620);
 
 extern ActorProfile Object216_Profile;
 

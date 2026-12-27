@@ -11,11 +11,11 @@ src/Bases/stubs/Object179.cpp:
 
 src/Bases/stubs/Object180.cpp:
     .text       start:0x02187084 end:0x02187160
-    .data       start:0x021893f8 end:0x0218940c
+    .data       start:0x021893f8 end:0x02189404
 
 src/Bases/stubs/Object181.cpp:
     .text       start:0x021873a0 end:0x0218747c
-    .data       start:0x02189518 end:0x0218952c
+    .data       start:0x02189518 end:0x02189524
 
 src/Bases/stubs/Object164.cpp:
     .text       start:0x0218747c end:0x02187b30

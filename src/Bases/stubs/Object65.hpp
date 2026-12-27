@@ -1,16 +1,25 @@
 #pragma once
 #include "../StageEntity.hpp"
 #include "../../AAA.hpp"
+#include "../UnkTypes.hpp"
 
 // MainProfileTable slot 65  |  ov024  |  profile @ 0x0213f928
 class Object65 : public StageEntity {
 public:
+	Model model; // 0x3f4
+	AnimationCtrl animationCtrl; // 0x484
+	u8 _pad0[0x4];
+	ActiveCollider activeCollider[32]; // 0x4b4
+	Vec3_32 _1ab4[32]; // 0x1ab4
+	u8 _pad1[0x10];
+
 	static void *create();
 	inline Object65() {};
 	inline ~Object65() {};
 
 	void func_ov024_0213ecc0();
 };
+NTR_SIZE_GUARD(Object65, 0x1cc4);
 
 extern ActorProfile Object65_Profile;
 

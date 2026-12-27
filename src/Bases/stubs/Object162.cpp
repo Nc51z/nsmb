@@ -7,7 +7,7 @@ void *Object162::create()
 
 void *Object163::create()
 {
-	return new Object163();
+	return new Object162();
 }
 
 // 0x02125a4c

@@ -7,3 +7,7 @@ void *Object130::create()
 
 // 0x021876d8
 ActorProfile Object130_Profile = { Object130::create, 130, 148, NULL /* TODO: 0x0218721c */ };
+
+Object130::Object130()
+{
+}

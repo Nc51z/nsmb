@@ -7,17 +7,17 @@ void *Object23::create()
 
 void *Object24::create()
 {
-	return new Object24();
+	return new Object23();
 }
 
 void *Object25::create()
 {
-	return new Object25();
+	return new Object23();
 }
 
 void *Object26::create()
 {
-	return new Object26();
+	return new Object23();
 }
 
 // 0x021439c8

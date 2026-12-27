@@ -77,7 +77,7 @@ _ZTV9Object134 kind:data(any) addr:0x0218f3f4
 @15 kind:data(any) addr:0x0218f540 local
 @16 kind:data(any) addr:0x0218f548 local
 Object264_Profile kind:data(any) addr:0x0218f550
-UnknownVtable::ov123_0218f55c kind:data(any) addr:0x0218f55c
+_ZTV18Unk_ov123_0218f564 kind:data(any) addr:0x0218f55c
 _ZTV9Object264 kind:data(any) addr:0x0218f670
 data_ov123_0218f7a0 kind:bss(size=0x8) addr:0x0218f7a0
 data_ov123_0218f7a8 kind:bss(size=0x8) addr:0x0218f7a8

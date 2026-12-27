@@ -1,14 +1,25 @@
 #pragma once
 #include "../StageEntity.hpp"
 #include "../../AAA.hpp"
+#include "../UnkTypes.hpp"
 
 // MainProfileTable slot 358  |  ov129  |  profile @ 0x02119e1c
-class Object358 : public StageEntity {
+class Object358 : public Unk_ov129_020b9754 {
 public:
+	u8 _pad0[0x28];
+	Unk_ov129_020e4198 _0e8[15]; // 0x0e8
+	u8 _pad1[0x8];
+	Unk_ov129_020e4160 _b04[4]; // 0xb04
+	Unk_ov129_020e4128 _bc4[8]; // 0xbc4
+	u8 _pad2[0x218];
+	Unk_ov129_020c0bdc _f5c; // 0xf5c
+	u8 _pad3[0x40];
+
 	static void *create();
 	inline Object358() {};
 	inline ~Object358() {};
 };
+NTR_SIZE_GUARD(Object358, 0x1098);
 
 extern ObjectProfile Object358_Profile;
 

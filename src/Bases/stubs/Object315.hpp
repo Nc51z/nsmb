@@ -1,14 +1,18 @@
 #pragma once
 #include "../StageEntity.hpp"
 #include "../../AAA.hpp"
+#include "../UnkTypes.hpp"
 
 // MainProfileTable slot 315  |  ov004  |  profile @ 0x020ccd30
-class Object315 : public StageEntity {
+class Object315 : public Actor {
 public:
+	u8 _pad0[0x188];
+
 	static void *create();
-	inline Object315() {};
+	Object315();
 	inline ~Object315() {};
 };
+NTR_SIZE_GUARD(Object315, 0x2a8);
 
 extern ActorProfile Object315_Profile;
 

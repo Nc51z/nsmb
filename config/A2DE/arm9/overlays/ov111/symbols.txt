@@ -21,7 +21,7 @@ __sinit_Object82.cpp kind:function(arm,size=0x68) addr:0x0218a490
 @1 kind:data(any) addr:0x0218a508 local
 @2 kind:data(any) addr:0x0218a510 local
 Object82_Profile kind:data(any) addr:0x0218a518 ambiguous
-UnknownVtable::ov111_0218a524 kind:data(any) addr:0x0218a524
+_ZTV18Unk_ov111_0218a52c kind:data(any) addr:0x0218a524
 _ZTV8Object82 kind:data(any) addr:0x0218a638
 data_ov111_0218a760 kind:bss(size=0x8) addr:0x0218a760
 data_ov111_0218a768 kind:bss(size=0x8) addr:0x0218a768

@@ -62,12 +62,12 @@ void Coin::func_ov010_020d9cf0(StageEntity *param_1)
 	this->_4e3 = linked_player;
 	this->func_ov010_020d9dcc(&data_ov010_02129404);
 	func_02012398(0x16c, &this->position);
-	this->_4ae |= 4;
+	this->_444._6a |= 4;
 }
 
 bool Coin::func_ov010_020d9c78()
 {
-	if ((this->_4a8 & 0x400000) != 0) {
+	if ((this->_444._64 & 0x400000) != 0) {
 		if (this->coinType == 0) {
 			func_ov000_020af844(data_ov000_020cad40, this->_408.x >> 0xc, -(this->_408.y >> 0xc));
 		}
@@ -348,7 +348,7 @@ bool Coin::func_ov010_020d8eec()
 		this->visible = true;
 		this->_4ce = 0x20;
 	} else if (this->_4e4 != ~0) {
-		if (((this->_4a8) & 0x400000) != 0) {
+		if (((this->_444._64) & 0x400000) != 0) {
 			Base::destroy();
 			return true;
 		}
@@ -519,9 +519,9 @@ s32 Coin::onCreate()
 	this->collisionType &= ~6;
 	this->_444.init(this, &data_ov010_02125204, 0x20000, 0, 0);
 	if (this->_4c4 != 0) {
-		this->_4ad = data_ov000_020c4ec0[this->_4c4];
+		this->_444._69 = data_ov000_020c4ec0[this->_4c4];
 	} else {
-		this->_4ad = 0;
+		this->_444._69 = 0;
 	}
 	this->func_ov000_0209c820(0xfffffd80);
 

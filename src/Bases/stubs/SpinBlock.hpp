@@ -20,7 +20,7 @@ public:
 class SpinBlock : public BlockBase {
 public:
 	Collider collider; /* 0x4A0 */
-	u8 _pad1[0x2c];
+	u8 _pad1[0x20];
 	Vec3_32 _52c;	   /* 0x52C */
 	u8 _pad2[0x20];
 

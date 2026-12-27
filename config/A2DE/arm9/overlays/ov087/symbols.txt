@@ -8,13 +8,13 @@ _ZN9Object2279onDestroyEv kind:function(arm,size=0x24) addr:0x0217df0c
 _ZN9Object22713onHeapCreatedEv kind:function(arm,size=0x38) addr:0x0217df30
 _ZN9Object2278onCreateEv kind:function(arm,size=0x80) addr:0x0217df68
 _ZN9Object2276createEv kind:function(arm,size=0x48) addr:0x0217dfe8
-func_ov087_0217e030 kind:function(arm,size=0x80) addr:0x0217e030
-func_ov087_0217e0b0 kind:function(arm,size=0x88) addr:0x0217e0b0
-func_ov087_0217e138 kind:function(arm,size=0x14) addr:0x0217e138
+_ZN8Object50D1Ev kind:function(arm,size=0x80) addr:0x0217e030
+_ZN8Object50D0Ev kind:function(arm,size=0x88) addr:0x0217e0b0
+_ZN18Unk_ov087_0217e420D1Ev kind:function(arm,size=0x14) addr:0x0217e138
 func_ov087_0217e14c kind:function(arm,size=0xf8) addr:0x0217e14c
 func_ov087_0217e244 kind:function(arm,size=0x14c) addr:0x0217e244
 func_ov087_0217e390 kind:function(arm,size=0x90) addr:0x0217e390
-func_ov087_0217e420 kind:function(arm,size=0x1c) addr:0x0217e420
+_ZN18Unk_ov087_0217e420C1Ev kind:function(arm,size=0x1c) addr:0x0217e420
 func_ov087_0217e43c kind:function(arm,size=0x8) addr:0x0217e43c
 func_ov087_0217e444 kind:function(arm,size=0x4) addr:0x0217e444
 func_ov087_0217e448 kind:function(arm,size=0x34) addr:0x0217e448
@@ -39,7 +39,7 @@ _ZN9Object2268onCreateEv kind:function(arm,size=0xe0) addr:0x0217f0ac
 _ZN9Object22613onHeapCreatedEv kind:function(arm,size=0x94) addr:0x0217f18c
 _ZN9Object226D0Ev kind:function(arm,size=0x80) addr:0x0217f220
 _ZN9Object226D1Ev kind:function(arm,size=0x78) addr:0x0217f2a0
-func_ov087_0217f318 kind:function(arm,size=0x70) addr:0x0217f318
+_ZN9Object226C1Ev kind:function(arm,size=0x70) addr:0x0217f318
 func_ov087_0217f388 kind:function(arm,size=0xf8) addr:0x0217f388
 func_ov087_0217f480 kind:function(arm,size=0x40) addr:0x0217f480
 _ZN9Object2266createEv kind:function(arm,size=0x2c) addr:0x0217f4c0
@@ -61,7 +61,7 @@ Object51_Profile kind:data(any) addr:0x0217f738 ambiguous
 Object53_Profile kind:data(any) addr:0x0217f744 ambiguous
 Object52_Profile kind:data(any) addr:0x0217f750 ambiguous
 Object50_Profile kind:data(any) addr:0x0217f75c ambiguous
-data_ov087_0217f770 kind:data(any) addr:0x0217f770
+_ZTV8Object50 kind:data(any) addr:0x0217f768
 data_ov087_0217f87c kind:data(any) addr:0x0217f87c
 data_ov087_0217f884 kind:data(any) addr:0x0217f884
 data_ov087_0217f88c kind:data(any) addr:0x0217f88c

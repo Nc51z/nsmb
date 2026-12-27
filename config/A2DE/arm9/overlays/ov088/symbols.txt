@@ -1,6 +1,6 @@
 _ZN9Object230D1Ev kind:function(arm,size=0x98) addr:0x0217db60
 _ZN9Object230D0Ev kind:function(arm,size=0xa0) addr:0x0217dbf8
-func_ov088_0217dc98 kind:function(arm,size=0x20) addr:0x0217dc98
+_ZN18Unk_ov088_0217e550D1Ev kind:function(arm,size=0x20) addr:0x0217dc98
 func_ov088_0217dcb8 kind:function(arm,size=0x20) addr:0x0217dcb8
 func_ov088_0217dcd8 kind:function(arm,size=0xa4) addr:0x0217dcd8
 func_ov088_0217dd7c kind:function(arm,size=0x70) addr:0x0217dd7c
@@ -25,7 +25,7 @@ _ZN9Object2309onDestroyEv kind:function(arm,size=0x8) addr:0x0217e298
 _ZN9Object23013onHeapCreatedEv kind:function(arm,size=0x4c) addr:0x0217e2a0
 _ZN9Object2308onCreateEv kind:function(arm,size=0x1dc) addr:0x0217e2ec
 _ZN9Object2306createEv kind:function(arm,size=0x88) addr:0x0217e4c8
-func_ov088_0217e550 kind:function(arm,size=0x20) addr:0x0217e550
+_ZN18Unk_ov088_0217e550C1Ev kind:function(arm,size=0x20) addr:0x0217e550
 _ZN9Object228D1Ev kind:function(arm,size=0x8c) addr:0x0217e570
 _ZN9Object228D0Ev kind:function(arm,size=0x94) addr:0x0217e5fc
 func_ov088_0217e690 kind:function(arm,size=0x24) addr:0x0217e690

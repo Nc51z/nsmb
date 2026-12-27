@@ -2,7 +2,7 @@
 
 void *Object264::create()
 {
-	return new Object264();
+	return new Unk_ov123_0218f564();
 }
 
 void (Object264::*data_ov123_0218f820)() = &Object264::func_ov123_0218e8f4;

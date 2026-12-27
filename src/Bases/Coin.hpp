@@ -13,12 +13,6 @@ class Coin : public StageEntity
 	bool (Coin::**_430)(); // 0x430
 	Vec3_32 _434;	       // 0x434
 	Collider _444;	       // 0x444
-	u8 _pad99[4];
-	u32 _4a8;
-	u8 _4ac;
-	u8 _4ad;
-	u8 _4ae;
-	u8 _4af;
 	u32 _4b0;
 	u32 _4b4;
 	u32 _4b8;

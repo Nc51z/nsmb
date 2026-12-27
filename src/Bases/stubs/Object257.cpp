@@ -2,7 +2,7 @@
 
 void *Object257::create()
 {
-	return new Object257();
+	return new Unk_ov054_0216d774();
 }
 
 void (Object257::*data_ov054_02171790)() = &Object257::func_ov054_02158150;

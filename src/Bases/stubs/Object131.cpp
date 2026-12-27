@@ -7,12 +7,12 @@ void *Object131::create()
 
 void *Object132::create()
 {
-	return new Object132();
+	return new Object131();
 }
 
 void *Object133::create()
 {
-	return new Object133();
+	return new Object131();
 }
 
 // 0x0213ba78

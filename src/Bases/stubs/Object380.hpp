@@ -1,14 +1,39 @@
 #pragma once
 #include "../StageEntity.hpp"
 #include "../../AAA.hpp"
+#include "../UnkTypes.hpp"
 
 // MainProfileTable slot 380  |  ov129  |  profile @ 0x0211b294
-class Object380 : public StageEntity {
+class Object380 : public Unk_ov129_020b9754 {
 public:
+	u8 _pad0[0x68];
+	Vec2_32 _128; // 0x128
+	Vec2_32 _134[5]; // 0x134
+	u8 _pad1[0x4];
+	Vec2_32 _174; // 0x174
+	u8 _pad2[0x8];
+	Vec2_32 _188; // 0x188
+	u8 _pad3[0x1ec];
+	Unk_ov129_020c0bdc _380; // 0x380
+	Unk_ov130_02125b30 _47c; // 0x47c
+	Unk_ov130_02125b30 _4b4; // 0x4b4
+	Unk_ov130_02125b30 _4ec; // 0x4ec
+	Unk_ov130_02125b30 _524; // 0x524
+	Unk_ov130_02125b30 _55c; // 0x55c
+	Unk_ov010_02125b30 _594[5]; // 0x594
+	Unk_ov130_02125b30 _6ac; // 0x6ac
+	Unk_ov130_02125b30 _6e4; // 0x6e4
+	Unk_ov010_02125b30 _71c[5]; // 0x71c
+	u8 _pad4[0x20];
+	Unk_ov129_02100490 _854[121]; // 0x854
+	Unk_ov129_020bcb58 _3798; // 0x3798
+	u8 _pad5[0x20];
+
 	static void *create();
 	inline Object380() {};
 	inline ~Object380() {};
 };
+NTR_SIZE_GUARD(Object380, 0x37cc);
 
 extern ObjectProfile Object380_Profile;
 

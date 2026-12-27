@@ -39,15 +39,15 @@ _ZN9Object1798onCreateEv kind:function(arm,size=0x70) addr:0x02186c88
 _ZN9Object17913onHeapCreatedEv kind:function(arm,size=0x40) addr:0x02186cf8
 func_ov100_02186d38 kind:function(arm,size=0x24) addr:0x02186d38
 _ZN9Object1796createEv kind:function(arm,size=0xdc) addr:0x02186d5c
-func_ov100_02186e38 kind:function(arm,size=0x6c) addr:0x02186e38
-func_ov100_02186ea4 kind:function(arm,size=0x74) addr:0x02186ea4
+_ZN9Object180D1Ev kind:function(arm,size=0x6c) addr:0x02186e38
+_ZN9Object180D0Ev kind:function(arm,size=0x74) addr:0x02186ea4
 func_ov100_02186f18 kind:function(arm,size=0x98) addr:0x02186f18
 func_ov100_02186fb0 kind:function(arm,size=0x70) addr:0x02186fb0
 func_ov100_02187020 kind:function(arm,size=0x40) addr:0x02187020
 func_ov100_02187060 kind:function(arm,size=0x24) addr:0x02187060
 _ZN9Object1806createEv kind:function(arm,size=0xdc) addr:0x02187084
-func_ov100_02187160 kind:function(arm,size=0x6c) addr:0x02187160
-func_ov100_021871cc kind:function(arm,size=0x74) addr:0x021871cc
+_ZN9Object181D1Ev kind:function(arm,size=0x6c) addr:0x02187160
+_ZN9Object181D0Ev kind:function(arm,size=0x74) addr:0x021871cc
 func_ov100_02187240 kind:function(arm,size=0x8c) addr:0x02187240
 func_ov100_021872cc kind:function(arm,size=0x70) addr:0x021872cc
 func_ov100_0218733c kind:function(arm,size=0x40) addr:0x0218733c
@@ -111,7 +111,7 @@ data_ov100_02188f48 kind:data(any) addr:0x02188f48
 data_ov100_02188f64 kind:data(any) addr:0x02188f64
 __sinit_Object47.cpp kind:function(arm,size=0x50) addr:0x02188f80
 .p__sinit_Object47.cpp kind:data(word) addr:0x02188fd0
-data_ov100_02188fe8 kind:data(any) addr:0x02188fe8
+_ZTV18Unk_ov100_02188fe8 kind:data(any) addr:0x02188fe0
 data_ov100_021890f4 kind:data(any) addr:0x021890f4
 data_ov100_021890fc kind:data(any) addr:0x021890fc
 data_ov100_02189104 kind:data(any) addr:0x02189104
@@ -138,14 +138,14 @@ data_ov100_021891a4 kind:data(any) addr:0x021891a4
 data_ov100_021891ac kind:data(any) addr:0x021891ac
 data_ov100_021891b4 kind:data(any) addr:0x021891b4
 data_ov100_021891bc kind:data(any) addr:0x021891bc
-data_ov100_021891cc kind:data(any) addr:0x021891cc
+_ZTV18Unk_ov100_021891cc kind:data(any) addr:0x021891c4
 Object179_Profile kind:data(any) addr:0x021892d8 ambiguous
 _ZTV9Object179 kind:data(any) addr:0x021892e4
 Object180_Profile kind:data(any) addr:0x021893f8 ambiguous
-data_ov100_0218940c kind:data(any) addr:0x0218940c
+_ZTV9Object180 kind:data(any) addr:0x02189404
 data_ov100_02189478 kind:data(any) addr:0x02189478 ambiguous
 Object181_Profile kind:data(any) addr:0x02189518 ambiguous
-data_ov100_0218952c kind:data(any) addr:0x0218952c
+_ZTV9Object181 kind:data(any) addr:0x02189524
 data_ov100_021895d4 kind:data(any) addr:0x021895d4 ambiguous
 data_ov100_02189638 kind:data(any) addr:0x02189638
 data_ov100_02189640 kind:data(any) addr:0x02189640

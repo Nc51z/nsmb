@@ -1,5 +1,5 @@
-func_ov018_0212f900 kind:function(arm,size=0x88) addr:0x0212f900
-func_ov018_0212f988 kind:function(arm,size=0x90) addr:0x0212f988
+_ZN9Object135D1Ev kind:function(arm,size=0x88) addr:0x0212f900
+_ZN9Object135D0Ev kind:function(arm,size=0x90) addr:0x0212f988
 _ZN9Object1359onDestroyEv kind:function(arm,size=0x1c) addr:0x0212fa18
 _ZN9Object13514pendingDestroyEv kind:function(arm,size=0x10) addr:0x0212fa34
 _ZN9Object1358onRenderEv kind:function(arm,size=0x140) addr:0x0212fa44

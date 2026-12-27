@@ -28,10 +28,10 @@ func_ov056_02173ad8 kind:function(arm,size=0x98) addr:0x02173ad8
 _ZN8Object896createEv kind:function(arm,size=0x68) addr:0x02173b70
 _ZN8Object886createEv kind:function(arm,size=0x68) addr:0x02173bd8
 _ZN8Object686createEv kind:function(arm,size=0x5c) addr:0x02173c40
-func_ov056_02173c9c kind:function(arm,size=0x5c) addr:0x02173c9c
-func_ov056_02173cf8 kind:function(arm,size=0x64) addr:0x02173cf8
-func_ov056_02173d5c kind:function(arm,size=0x5c) addr:0x02173d5c
-func_ov056_02173db8 kind:function(arm,size=0x64) addr:0x02173db8
+_ZN8Object88D1Ev kind:function(arm,size=0x5c) addr:0x02173c9c
+_ZN8Object88D0Ev kind:function(arm,size=0x64) addr:0x02173cf8
+_ZN8Object89D1Ev kind:function(arm,size=0x5c) addr:0x02173d5c
+_ZN8Object89D0Ev kind:function(arm,size=0x64) addr:0x02173db8
 _ZN8Object70D1Ev kind:function(arm,size=0x6c) addr:0x02173e1c
 _ZN8Object70D0Ev kind:function(arm,size=0x74) addr:0x02173e88
 _ZN8Object709onDestroyEv kind:function(arm,size=0x34) addr:0x02173efc
@@ -86,8 +86,8 @@ Object88_Profile kind:data(any) addr:0x02175484 ambiguous
 Object89_Profile kind:data(any) addr:0x02175490 ambiguous
 _ZTV8Object68 kind:data(any) addr:0x0217549c
 data_ov056_02175560 kind:data(any) addr:0x02175560 ambiguous
-data_ov056_021755c0 kind:data(any) addr:0x021755c0
-data_ov056_021756dc kind:data(any) addr:0x021756dc
+_ZTV8Object89 kind:data(any) addr:0x021755b8
+_ZTV8Object88 kind:data(any) addr:0x021756d4
 data_ov056_02175750 kind:data(any) addr:0x02175750 ambiguous
 @0 kind:data(any) addr:0x021757f0 local
 @1 kind:data(any) addr:0x021757f8 local

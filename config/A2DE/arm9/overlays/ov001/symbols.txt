@@ -10,8 +10,8 @@ _ZN9BootScene8onCreateEv kind:function(arm,size=0x358) addr:0x020ccb30
 _ZN9BootScene6createEv kind:function(arm,size=0x2c) addr:0x020cce88
 _Z19func_ov001_020cceb4v kind:function(arm,size=0x58) addr:0x020cceb4
 MGSceneUnknown kind:function(arm,size=0x28) addr:0x020ccf0c
-func_ov001_020ccf34 kind:function(arm,size=0x50) addr:0x020ccf34
-func_ov001_020ccf84 kind:function(arm,size=0x58) addr:0x020ccf84
+_ZN9Object326D1Ev kind:function(arm,size=0x50) addr:0x020ccf34
+_ZN9Object326D0Ev kind:function(arm,size=0x58) addr:0x020ccf84
 func_ov001_020ccfdc kind:function(arm,size=0x20) addr:0x020ccfdc
 _ZN9Object3266createEv kind:function(arm,size=0x34) addr:0x020ccffc
 func_ov001_020cd030 kind:function(arm,size=0x4) addr:0x020cd030
@@ -22,7 +22,7 @@ func_ov001_020cd060 kind:function(arm,size=0x14) addr:0x020cd060
 func_ov001_020cd074 kind:function(arm,size=0x10) addr:0x020cd074
 func_ov001_020cd084 kind:function(arm,size=0x10) addr:0x020cd084
 func_ov001_020cd094 kind:function(arm,size=0x4) addr:0x020cd094
-func_ov001_020cd098 kind:function(arm,size=0x3c) addr:0x020cd098
+_ZN18Unk_ov001_020cd098C1Ev kind:function(arm,size=0x3c) addr:0x020cd098
 BootScene::profile kind:data(any) addr:0x020cd0e0 ambiguous
 _ZTV9BootScene kind:data(any) addr:0x020cd0e8
 data_ov001_020cd138 kind:data(any) addr:0x020cd138
@@ -40,6 +40,6 @@ data_ov001_020ceac8 kind:data(any) addr:0x020ceac8 ambiguous
 data_ov001_020ceae0 kind:data(any) addr:0x020ceae0 ambiguous
 Object326_Profile kind:data(any) addr:0x020ceb24
 UnknownVtable::ov001_020ceb34 kind:data(any) addr:0x020ceb34
-UnknownVtable::ov001_020ceb64 kind:data(any) addr:0x020ceb64
+_ZTV9Object326 kind:data(any) addr:0x020ceb5c
 data_ov001_020cebc0 kind:bss addr:0x020cebc0
 data_ov001_020cebc4 kind:bss addr:0x020cebc4

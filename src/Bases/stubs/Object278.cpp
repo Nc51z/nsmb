@@ -7,7 +7,7 @@ void *Object278::create()
 
 void *Object279::create()
 {
-	return new Object279();
+	return new Object278();
 }
 
 // 0x021702a8

@@ -1,10 +1,13 @@
 #pragma once
 #include "../StageEntity.hpp"
 #include "../../AAA.hpp"
+#include "../UnkTypes.hpp"
 
 // MainProfileTable slot 73  |  ov034  |  profile @ 0x02145388
-class Object73 : public StageEntity {
+class Object73 : public Unk_ov010_020cee34 {
 public:
+	u8 _pad0[0x64];
+
 	static void *create();
 	inline Object73() {};
 	inline ~Object73() {};
@@ -23,6 +26,7 @@ public:
 	void func_ov034_021443b8();
 	void func_ov034_021444b0();
 };
+NTR_SIZE_GUARD(Object73, 0x51c);
 
 extern ActorProfile Object73_Profile;
 

@@ -1,13 +1,14 @@
 #include "Object280.hpp"
+#include "Object278.hpp"
 
 void *Object280::create()
 {
-	return new Object280();
+	return new Object278();
 }
 
 void *Object281::create()
 {
-	return new Object281();
+	return new Object278();
 }
 
 // 0x02170290

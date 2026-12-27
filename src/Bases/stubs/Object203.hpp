@@ -9,7 +9,7 @@ class Object203 : public StageEntity {
 public:
 	Model _3f4;
 	Collider _484;
-	u8 _pad0[0x24];
+	u8 _pad0[0x18];
 
 	static void *create();
 	inline Object203() {};

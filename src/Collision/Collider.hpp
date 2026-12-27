@@ -11,6 +11,12 @@ class Collider
 	Vec2_32 c;
 	Vec2_32 d;
 	Vec2_32 e;
+	u32 _60;
+	u32 _64;
+	u8 _68;
+	u8 _69;
+	u8 _6a;
+	u8 _6b;
 
 	Collider();
 	~Collider();

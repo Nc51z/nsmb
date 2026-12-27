@@ -1,18 +1,19 @@
 #include "Object51.hpp"
+#include "Object50.hpp"
 
 void *Object51::create()
 {
-	return new Object51();
+	return new Object50();
 }
 
 void *Object52::create()
 {
-	return new Object52();
+	return new Object50();
 }
 
 void *Object53::create()
 {
-	return new Object53();
+	return new Object50();
 }
 
 // 0x0217f738

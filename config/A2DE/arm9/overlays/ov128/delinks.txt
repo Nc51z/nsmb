@@ -20,11 +20,11 @@ src/Bases/stubs/Object349.cpp:
 
 src/Bases/stubs/Object348.cpp:
     .text       start:0x020d0e7c end:0x020d0eac
-    .data       start:0x020ff0e0 end:0x020ff0fc
+    .data       start:0x020ff0e0 end:0x020ff0f4
 
 src/Bases/stubs/Object353.cpp:
     .text       start:0x020d49b4 end:0x020d4a18
-    .data       start:0x020ff2bc end:0x020ff2d8
+    .data       start:0x020ff2bc end:0x020ff2d0
 
 src/Bases/stubs/Object346.cpp:
     .text       start:0x020d58fc end:0x020d59f8
@@ -68,11 +68,11 @@ src/Bases/stubs/Object347.cpp:
 
 src/Bases/stubs/Object356.cpp:
     .text       start:0x020f5434 end:0x020f553c
-    .data       start:0x02100938 end:0x02100954
+    .data       start:0x02100938 end:0x0210094c
 
 src/Bases/stubs/Object357.cpp:
     .text       start:0x020f7860 end:0x020f7940
-    .data       start:0x02100a34 end:0x02100a50
+    .data       start:0x02100a34 end:0x02100a48
 
 src/Bases/stubs/Object355.cpp:
     .text       start:0x020fb27c end:0x020fb2a8

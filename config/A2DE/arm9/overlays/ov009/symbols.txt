@@ -188,8 +188,8 @@ _ZN13MainMenuSceneD0Ev kind:function(arm,size=0x44) addr:0x020d37f0
 _ZN13MainMenuSceneD1Ev kind:function(arm,size=0x3c) addr:0x020d3834
 _ZN13MainMenuSceneC2Ev kind:function(arm,size=0x38) addr:0x020d3870
 _ZN13MainMenuScene6createEv kind:function(arm,size=0x2c) addr:0x020d38a8
-func_ov009_020d38d4 kind:function(arm,size=0x64) addr:0x020d38d4
-func_ov009_020d3938 kind:function(arm,size=0x6c) addr:0x020d3938
+_ZN9Object323D1Ev kind:function(arm,size=0x64) addr:0x020d38d4
+_ZN9Object323D0Ev kind:function(arm,size=0x6c) addr:0x020d3938
 func_ov009_020d39a4 kind:function(arm,size=0xac) addr:0x020d39a4
 func_ov009_020d3a50 kind:function(arm,size=0x44) addr:0x020d3a50
 func_ov009_020d3a94 kind:function(arm,size=0xd4) addr:0x020d3a94
@@ -585,8 +585,8 @@ data_ov009_020daa54 kind:data(any) addr:0x020daa54
 data_ov009_020daa6c kind:data(any) addr:0x020daa6c
 _ZTV13MainMenuScene kind:data(any) addr:0x020daa94
 Object323_Profile kind:data(any) addr:0x020daadc
-UnknownVtable::ov009_020daaec kind:data(any) addr:0x020daaec
-UnknownVtable::ov009_020dab3c kind:data(any) addr:0x020dab3c
+_ZTV9Object323 kind:data(any) addr:0x020daae4
+_ZTV18Unk_ov009_020dab3c kind:data(any) addr:0x020dab34
 data_ov009_020dab8c kind:data(any) addr:0x020dab8c
 @68 kind:data(any) addr:0x020dab94 local
 @69 kind:data(any) addr:0x020dab9c local

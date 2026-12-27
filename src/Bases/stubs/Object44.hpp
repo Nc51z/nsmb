@@ -8,7 +8,6 @@
 class Object44 : public StageEntity {
 public:
 	Collider _3f4;
-	u8 _pad0[0xc];
 	Texture _460;
 	u8 _pad1[0x24];
 	

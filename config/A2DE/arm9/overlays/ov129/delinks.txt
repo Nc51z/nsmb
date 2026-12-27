@@ -12,7 +12,7 @@ src/Bases/stubs/Object363.cpp:
 
 src/Bases/stubs/Object362.cpp:
     .text       start:0x020c961c end:0x020c970c
-    .data       start:0x02118e20 end:0x02118e3c
+    .data       start:0x02118e20 end:0x02118e34
 
 src/Bases/stubs/Object374.cpp:
     .text       start:0x020ccc6c end:0x020ccd58
@@ -40,11 +40,11 @@ src/Bases/stubs/Object379.cpp:
 
 src/Bases/stubs/Object365.cpp:
     .text       start:0x020deec4 end:0x020def04
-    .data       start:0x02119ba0 end:0x02119bbc
+    .data       start:0x02119ba0 end:0x02119bb4
 
 src/Bases/stubs/Object364.cpp:
     .text       start:0x020e093c end:0x020e0a18
-    .data       start:0x02119c9c end:0x02119cb8
+    .data       start:0x02119c9c end:0x02119cb0
 
 src/Bases/stubs/Object358.cpp:
     .text       start:0x020e4064 end:0x020e4128
@@ -68,7 +68,7 @@ src/Bases/stubs/Object366.cpp:
 
 src/Bases/stubs/Object377.cpp:
     .text       start:0x020ee638 end:0x020ee6cc
-    .data       start:0x0211a6a0 end:0x0211a6bc
+    .data       start:0x0211a6a0 end:0x0211a6b4
 
 src/Bases/stubs/Object383.cpp:
     .text       start:0x020f09f4 end:0x020f0ab8
@@ -76,7 +76,7 @@ src/Bases/stubs/Object383.cpp:
 
 src/Bases/stubs/Object369.cpp:
     .text       start:0x020f53a4 end:0x020f53e4
-    .data       start:0x0211a948 end:0x0211a964
+    .data       start:0x0211a948 end:0x0211a95c
 
 src/Bases/stubs/Object370.cpp:
     .text       start:0x020f97ec end:0x020f9824
@@ -88,7 +88,7 @@ src/Bases/stubs/Object375.cpp:
 
 src/Bases/stubs/Object380.cpp:
     .text       start:0x02100318 end:0x02100490
-    .data       start:0x0211b294 end:0x0211b2b0
+    .data       start:0x0211b294 end:0x0211b2a8
 
 src/Bases/stubs/Object373.cpp:
     .text       start:0x02102ec4 end:0x02102f54
@@ -104,7 +104,7 @@ src/Bases/stubs/Object382.cpp:
 
 src/Bases/stubs/Object378.cpp:
     .text       start:0x02110304 end:0x021103d8
-    .data       start:0x0211b838 end:0x0211b854
+    .data       start:0x0211b838 end:0x0211b84c
 
 src/Bases/stubs/Object371.cpp:
     .text       start:0x02113768 end:0x021137ac

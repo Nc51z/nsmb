@@ -2,7 +2,7 @@
 
 void *Object240::create()
 {
-	return new Object240();
+	return new Unk_ov010_02124048();
 }
 
 void (Object240::*data_ov010_02129350)() = &Object240::func_ov010_020cff44;

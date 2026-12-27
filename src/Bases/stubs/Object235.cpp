@@ -7,3 +7,7 @@ void *Object235::create()
 
 // 0x021875b0
 ActorProfile Object235_Profile = { Object235::create, 235, 198, NULL /* TODO: 0x02186b14 */ };
+
+Object235::Object235()
+{
+}

@@ -1,8 +1,9 @@
 #include "Object100.hpp"
+#include "Object99.hpp"
 
 void *Object100::create()
 {
-	return new Object100();
+	return new Object99();
 }
 
 // 0x0217b708

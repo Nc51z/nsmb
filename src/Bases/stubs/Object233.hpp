@@ -8,7 +8,7 @@
 class Object233 : public StageEntity {
 public:
 	Collider _3f4;
-	u8 _pad1[0x2c];
+	u8 _pad1[0x20];
 	Texture _480;
 	u8 _pad0[0x1c];
 
