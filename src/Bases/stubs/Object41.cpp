@@ -1,5 +1,7 @@
 #include "Object41.hpp"
 
+extern void (Object41::*data_ov071_021799a8)();
+
 extern short data_ov071_0217912c;
 extern short data_ov071_02179130;
 extern short data_ov071_02179134;
@@ -68,6 +70,28 @@ bool Object41::func_ov071_021770a0()
 		}
 	}
 	return false;
+}
+
+void Object41::func_ov071_02177394()
+{
+	if (this->_548 == NULL) {
+		this->func_ov071_021773dc(&data_ov071_021799a8);
+	}
+	(this->**_548)();
+}
+
+bool Object41::func_ov071_021773dc(void (Object41::**arg0)())
+{
+	if (this->_548 != arg0) {
+		if (this->_548 != NULL) {
+			this->_5ad = -1;
+			(this->**_548)();
+		}
+		this->_548 = arg0;
+		this->_5ad = 0;
+		(this->**_548)();
+	}
+	return true;
 }
 
 void *Object41::create()

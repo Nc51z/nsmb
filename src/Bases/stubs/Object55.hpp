@@ -15,7 +15,10 @@ public:
 	Vec3_32 _670; // 0x670
 	Vec3_32 _680; // 0x680
 	Vec3_16 _690; // 0x690
-	u8 _pad1[0x2c];
+	void (Object55::**_69c)(); // 0x69c
+	u8 _pad_6a0[0x26];
+	s8 _6c6; // 0x6c6
+	u8 _pad_6c7[0x1];
 
 	static void *create();
 	inline Object55() {};
@@ -32,6 +35,8 @@ public:
 	virtual void onStomped();
 	virtual void _24();
 	static bool loadResources();
+	bool func_ov024_0213d6dc(void (Object55::**)());
+	void func_ov024_0213d694();
 };
 NTR_SIZE_GUARD(Object55, 0x6c8);
 

@@ -1,5 +1,7 @@
 #include "Object68.hpp"
 
+extern void (Object68::*data_ov056_02175944)();
+
 void Object68::func_ov056_021738fc()
 {
 	this->activeCollider.unlink();
@@ -29,6 +31,28 @@ bool Object68::onHeapCreated()
 	}
 	if (this->_58e == 0 && !this->model.create(FS::Cache::getFile(0x527), 0, 0)) {
 		return false;
+	}
+	return true;
+}
+
+void Object68::func_ov056_02173a04()
+{
+	if (this->_54c == NULL) {
+		this->func_ov056_02173a4c(&data_ov056_02175944);
+	}
+	(this->**_54c)();
+}
+
+bool Object68::func_ov056_02173a4c(void (Object68::**arg0)())
+{
+	if (this->_54c != arg0) {
+		if (this->_54c != NULL) {
+			this->_5ab = -1;
+			(this->**_54c)();
+		}
+		this->_54c = arg0;
+		this->_5ab = 0;
+		(this->**_54c)();
 	}
 	return true;
 }

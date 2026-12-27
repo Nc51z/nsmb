@@ -3,10 +3,26 @@
 #include "../../AAA.hpp"
 #include "../UnkTypes.hpp"
 
-// MainProfileTable slot 82  |  ov111  |  profile @ 0x0218a518
-class Object82 : public StageEntity {
+class Unk_ov111_0218a638 : public StageEntity {
 public:
 	Vec2_32 _3f4; // 0x3f4
+
+	inline Unk_ov111_0218a638() {};
+	inline ~Unk_ov111_0218a638() {};
+};
+NTR_SIZE_GUARD(Unk_ov111_0218a638, 0x400);
+
+// MainProfileTable slot 82  |  ov111  |  profile @ 0x0218a518
+class Object82 : public Unk_ov111_0218a638 {
+public:
+	u8 _pad0[0x1c];
+	Collider collider; // 0x41c
+	u8 _pad1[0x1c];
+	Vec3_32 _4a4; // 0x4a4
+	void (Object82::**_4b4)(); // 0x4b4
+	u8 _pad_4b8[0x20];
+	s8 _4d8; // 0x4d8
+	u8 _pad_4d9[0x3];
 
 	static void *create();
 	inline Object82() {};
@@ -15,21 +31,10 @@ public:
 	void func_ov111_02189df8();
 	void func_ov111_02189e98();
 	void func_ov111_0218a124();
+	bool func_ov111_0218a2c8(void (Object82::**)());
+	void func_ov111_0218a280();
 };
-NTR_SIZE_GUARD(Object82, 0x400);
-
-class Unk_ov111_0218a52c : public Object82 {
-public:
-	u8 _pad0[0x1c];
-	Collider collider; // 0x41c
-	u8 _pad1[0x1c];
-	Vec3_32 _4a4; // 0x4a4
-	u8 _pad2[0x28];
-
-	inline Unk_ov111_0218a52c() {};
-	inline ~Unk_ov111_0218a52c() {};
-};
-NTR_SIZE_GUARD(Unk_ov111_0218a52c, 0x4dc);
+NTR_SIZE_GUARD(Object82, 0x4dc);
 
 extern ActorProfile Object82_Profile;
 

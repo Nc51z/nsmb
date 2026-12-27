@@ -1,5 +1,7 @@
 #include "Object74.hpp"
 
+extern void (Object74::*data_ov078_0217b5e0)();
+
 extern s32 data_ov078_0217b258[];
 
 extern "C" void func_ov010_020ceae0(void *);
@@ -106,6 +108,28 @@ void Object74::func_ov078_0217a888()
 	this->minVelocity.y = -0x1000;
 	this->velocity.x = data_ov078_0217b258[this->direction ^ 1];
 	this->func_ov078_0217a8d4();
+}
+
+void Object74::func_ov078_0217a904()
+{
+	if (this->_58c == NULL) {
+		this->func_ov078_0217a94c(&data_ov078_0217b5e0);
+	}
+	(this->**_58c)();
+}
+
+bool Object74::func_ov078_0217a94c(void (Object74::**arg0)())
+{
+	if (this->_58c != arg0) {
+		if (this->_58c != NULL) {
+			this->_5be = -1;
+			(this->**_58c)();
+		}
+		this->_58c = arg0;
+		this->_5be = 0;
+		(this->**_58c)();
+	}
+	return true;
 }
 
 void *Object74::create()

@@ -8,9 +8,12 @@ class Object37 : public Unk_ov010_02123dc4 {
 public:
 	u8 _pad0[0x4];
 	AnimationCtrl animationCtrl; // 0x4a0
-	u8 _pad_4cc[0x18];
+	void (Object37::**_4cc)(); // 0x4cc
+	u8 _pad_4d0[0x14];
 	s32 _4e4; // 0x4e4
-	u8 _pad_4e8[0xc];
+	u8 _pad_4e8[0x8];
+	s8 _4f0; // 0x4f0
+	u8 _pad_4f1[0x3];
 
 	static void *create();
 	inline Object37() {};
@@ -36,6 +39,7 @@ public:
 	void func_ov024_0213e290();
 
 	void func_ov024_0213df50();
+	bool func_ov024_0213e2d8(void (Object37::**)());
 };
 NTR_SIZE_GUARD(Object37, 0x4f4);
 

@@ -1,5 +1,7 @@
 #include "Object37.hpp"
 
+extern void (Object37::*data_ov024_0213faa0)();
+
 s32 Object37::onDestroy()
 {
 	return 1;
@@ -78,6 +80,28 @@ void Object37::func_ov024_0213df50()
 		func_02022b64(0x1f, &this->position);
 		func_02022b64(0x20, &this->position);
 	}
+}
+
+void Object37::func_ov024_0213e290()
+{
+	if (this->_4cc == NULL) {
+		this->func_ov024_0213e2d8(&data_ov024_0213faa0);
+	}
+	(this->**_4cc)();
+}
+
+bool Object37::func_ov024_0213e2d8(void (Object37::**arg0)())
+{
+	if (this->_4cc != arg0) {
+		if (this->_4cc != NULL) {
+			this->_4f0 = -1;
+			(this->**_4cc)();
+		}
+		this->_4cc = arg0;
+		this->_4f0 = 0;
+		(this->**_4cc)();
+	}
+	return true;
 }
 
 void *Object37::create()

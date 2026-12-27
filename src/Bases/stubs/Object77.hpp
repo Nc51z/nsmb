@@ -6,7 +6,11 @@
 // MainProfileTable slot 77  |  ov012  |  profile @ 0x021321ec
 class Object77 : public Unk_ov010_02123dc4 {
 public:
-	u8 _pad0[0xc];
+	u8 _pad_49c[0x4];
+	void (Object77::**_4a0)(); // 0x4a0
+	u8 _pad_4a4[0x1];
+	s8 _4a5; // 0x4a5
+	u8 _pad_4a6[0x2];
 
 	static void *create();
 	inline Object77() {};
@@ -19,6 +23,7 @@ public:
 	virtual bool onUpdate_0();
 	static bool loadResources();
 	void func_ov012_02130dc8();
+	bool func_ov012_02130e10(void (Object77::**)());
 };
 NTR_SIZE_GUARD(Object77, 0x4a8);
 

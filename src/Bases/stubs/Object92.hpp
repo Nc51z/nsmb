@@ -5,7 +5,11 @@
 // MainProfileTable slot 92  |  ov054  |  profile @ 0x0216d4dc
 class Object92 : public StageEntity {
 public:
-	u8 _pad0[0x1c];
+	u8 _pad_3f2[0x2];
+	void (Object92::**_3f4)(); // 0x3f4
+	u8 _pad_3f8[0x14];
+	s8 _40c; // 0x40c
+	u8 _pad_40d[0x3];
 
 	static void *create();
 	inline Object92() {};
@@ -15,6 +19,7 @@ public:
 
 	virtual bool onUpdate_0();
 	void func_ov054_021570e0();
+	bool func_ov054_02157128(void (Object92::**)());
 };
 
 extern ActorProfile Object92_Profile;

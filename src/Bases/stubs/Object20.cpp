@@ -1,5 +1,7 @@
 #include "Object20.hpp"
 
+extern void (Object20::*data_ov054_02172644)();
+
 s32 Object20::onCreate() {
 
 }
@@ -14,6 +16,28 @@ bool Object20::onUpdate_0() {
 
 void Object20::pendingDestroy() {
 
+}
+
+void Object20::func_ov054_021692ac()
+{
+	if (this->_3f4 == NULL) {
+		this->func_ov054_021692f4(&data_ov054_02172644);
+	}
+	(this->**_3f4)();
+}
+
+bool Object20::func_ov054_021692f4(void (Object20::**arg0)())
+{
+	if (this->_3f4 != arg0) {
+		if (this->_3f4 != NULL) {
+			this->_41a = -1;
+			(this->**_3f4)();
+		}
+		this->_3f4 = arg0;
+		this->_41a = 0;
+		(this->**_3f4)();
+	}
+	return true;
 }
 
 void *Object20::create()

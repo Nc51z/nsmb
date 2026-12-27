@@ -1,5 +1,7 @@
 #include "Object57.hpp"
 
+extern void (Object57::*data_ov048_02148b80)();
+
 bool Object57::onUpdate_3()
 {
 	this->applyVelocity();
@@ -21,6 +23,28 @@ bool Object57::onUpdate_defeated()
 bool Object57::loadResources()
 {
 	func_0200b83c(0x15);
+	return true;
+}
+
+void Object57::func_ov048_021485ac()
+{
+	if (this->_3f4 == NULL) {
+		this->func_ov048_021485f4(&data_ov048_02148b80);
+	}
+	(this->**_3f4)();
+}
+
+bool Object57::func_ov048_021485f4(void (Object57::**arg0)())
+{
+	if (this->_3f4 != arg0) {
+		if (this->_3f4 != NULL) {
+			this->_4d8 = -1;
+			(this->**_3f4)();
+		}
+		this->_3f4 = arg0;
+		this->_4d8 = 0;
+		(this->**_3f4)();
+	}
 	return true;
 }
 

@@ -8,10 +8,13 @@ class Object67 : public Unk_ov010_02123dc4 {
 public:
 	u8 _pad0[0x4];
 	Unk_0200ac90 _4a0; // 0x4a0
+	void (Object67::**_4cc)(); // 0x4cc
 	Vec3_32 _4d0; // 0x4d0
 	Vec3_32 _4e0; // 0x4e0
 	Vec3_32 _4f0; // 0x4f0
-	u8 _pad1[0x20];
+	u8 _pad_500[0x1e];
+	s8 _51e; // 0x51e
+	u8 _pad_51f[0x1];
 
 	static void *create();
 	inline Object67() {};
@@ -25,6 +28,8 @@ public:
 	static bool loadResources();
 	bool func_ov054_02154c14();
 	void func_ov054_02154c4c();
+	bool func_ov054_02154dd4(void (Object67::**)());
+	void func_ov054_02154d8c();
 };
 NTR_SIZE_GUARD(Object67, 0x520);
 

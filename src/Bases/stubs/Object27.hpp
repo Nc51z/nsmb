@@ -9,11 +9,13 @@ public:
 	Model model; // 0x3f4
 	SegmentPlatform segmentPlatform; // 0x484
 	ActiveCollider _4f4; // 0x4f4
-	u8 _pad_5a4[0x24];
+	u8 _pad_5a4[0x20];
+	void (Object27::**_5c4)(); // 0x5c4
 	s32 _5c8; // 0x5c8
 	u8 _pad_5cc[0x12];
 	u16 _5de; // 0x5de
-	u8 _pad_5e0[0x4];
+	u8 _pad_5e0[0x3];
+	s8 _5e3; // 0x5e3
 
 	static void *create();
 	inline Object27() {};
@@ -29,6 +31,8 @@ public:
 
 	virtual s32 onDestroy();
 	virtual void _26();
+	bool func_ov042_0214a824(void (Object27::**)());
+	void func_ov042_0214a7dc();
 };
 NTR_SIZE_GUARD(Object27, 0x5e4);
 

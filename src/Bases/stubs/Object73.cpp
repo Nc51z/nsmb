@@ -1,5 +1,7 @@
 #include "Object73.hpp"
 
+extern void (Object73::*data_ov034_0214550c)();
+
 void Object73::_36()
 {
 }
@@ -42,6 +44,28 @@ bool Object73::onHeapCreated()
 		return true;
 	}
 	return false;
+}
+
+void Object73::func_ov034_02144e14()
+{
+	if (this->_4ec == NULL) {
+		this->func_ov034_02144e5c(&data_ov034_0214550c);
+	}
+	(this->**_4ec)();
+}
+
+bool Object73::func_ov034_02144e5c(void (Object73::**arg0)())
+{
+	if (this->_4ec != arg0) {
+		if (this->_4ec != NULL) {
+			this->_518 = -1;
+			(this->**_4ec)();
+		}
+		this->_4ec = arg0;
+		this->_518 = 0;
+		(this->**_4ec)();
+	}
+	return true;
 }
 
 void *Object73::create()

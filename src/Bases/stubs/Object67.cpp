@@ -1,5 +1,7 @@
 #include "Object67.hpp"
 
+extern void (Object67::*data_ov054_02171740)();
+
 void Object67::_21()
 {
 }
@@ -24,6 +26,28 @@ bool Object67::loadResources()
 {
 	FS::Cache::loadFile(0x4e9, false);
 	FS::Cache::loadFile(0x4c2, false);
+	return true;
+}
+
+void Object67::func_ov054_02154d8c()
+{
+	if (this->_4cc == NULL) {
+		this->func_ov054_02154dd4(&data_ov054_02171740);
+	}
+	(this->**_4cc)();
+}
+
+bool Object67::func_ov054_02154dd4(void (Object67::**arg0)())
+{
+	if (this->_4cc != arg0) {
+		if (this->_4cc != NULL) {
+			this->_51e = -1;
+			(this->**_4cc)();
+		}
+		this->_4cc = arg0;
+		this->_51e = 0;
+		(this->**_4cc)();
+	}
 	return true;
 }
 

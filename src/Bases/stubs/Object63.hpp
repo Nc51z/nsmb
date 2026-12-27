@@ -7,7 +7,9 @@
 class Object63 : public StageEntity {
 public:
 	Vec3_32 _3f4; // 0x3f4
-	u8 _pad0[0x10];
+	void (Object63::**_404)(); // 0x404
+	u8 _pad_408[0xb];
+	s8 _413; // 0x413
 
 	static void *create();
 	inline Object63() {};
@@ -18,6 +20,7 @@ public:
 	virtual s32 onUpdate();
 	void func_ov080_0217bec8();
 	void func_ov080_0217b9fc();
+	bool func_ov080_0217bf10(void (Object63::**)());
 };
 NTR_SIZE_GUARD(Object63, 0x414);
 

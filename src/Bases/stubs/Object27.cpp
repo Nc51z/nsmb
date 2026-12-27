@@ -1,5 +1,7 @@
 #include "Object27.hpp"
 
+extern void (Object27::*data_ov042_02152828)();
+
 extern "C" bool func_0201c01c(void *);
 
 void Object27::pendingDestroy()
@@ -62,6 +64,28 @@ void Object27::_26()
 		this->scale.y = 0x1000;
 		this->scale.z = 0x1000;
 	}
+}
+
+void Object27::func_ov042_0214a7dc()
+{
+	if (this->_5c4 == NULL) {
+		this->func_ov042_0214a824(&data_ov042_02152828);
+	}
+	(this->**_5c4)();
+}
+
+bool Object27::func_ov042_0214a824(void (Object27::**arg0)())
+{
+	if (this->_5c4 != arg0) {
+		if (this->_5c4 != NULL) {
+			this->_5e3 = -1;
+			(this->**_5c4)();
+		}
+		this->_5c4 = arg0;
+		this->_5e3 = 0;
+		(this->**_5c4)();
+	}
+	return true;
 }
 
 void *Object27::create()

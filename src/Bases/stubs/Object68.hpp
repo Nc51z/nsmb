@@ -8,14 +8,15 @@ class Object68 : public Unk_ov010_020cee34 {
 public:
 	u8 _pad0[0x4];
 	Model model; // 0x4bc
-	u8 _pad1[0x4];
+	void (Object68::**_54c)(); // 0x54c
 	Vec3_32 _550; // 0x550
 	Vec3_32 _560; // 0x560
 	Vec3_16 _570; // 0x570
 	u8 _pad_57c[0x12];
 	u16 _58e; // 0x58e
 	u16 _590; // 0x590
-	u8 _pad_592[0x1a];
+	u8 _pad_592[0x19];
+	s8 _5ab; // 0x5ab
 
 	static void *create();
 	inline Object68() {};
@@ -31,6 +32,8 @@ public:
 	void func_ov056_02173090();
 
 	virtual bool onHeapCreated();
+	bool func_ov056_02173a4c(void (Object68::**)());
+	void func_ov056_02173a04();
 };
 NTR_SIZE_GUARD(Object68, 0x5ac);
 

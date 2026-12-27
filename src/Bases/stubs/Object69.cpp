@@ -1,5 +1,7 @@
 #include "Object69.hpp"
 
+extern void (Object69::*data_ov054_0217189c)();
+
 void Object69::_21()
 {
 	StageEntity::_21();
@@ -50,6 +52,28 @@ void Object69::onStomped()
 
 void Object69::entityCollision()
 {
+}
+
+void Object69::func_ov054_0215e1f0()
+{
+	if (this->_54c == NULL) {
+		this->func_ov054_0215e238(&data_ov054_0217189c);
+	}
+	(this->**_54c)();
+}
+
+bool Object69::func_ov054_0215e238(void (Object69::**arg0)())
+{
+	if (this->_54c != arg0) {
+		if (this->_54c != NULL) {
+			this->_5bd = -1;
+			(this->**_54c)();
+		}
+		this->_54c = arg0;
+		this->_5bd = 0;
+		(this->**_54c)();
+	}
+	return true;
 }
 
 void *Object69::create()

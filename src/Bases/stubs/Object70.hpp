@@ -10,7 +10,8 @@ public:
 	ActiveCollider _4bc; // 0x4bc
 	u8 _pad1[0x10];
 	Model model; // 0x57c
-	u8 _pad2[0x14];
+	void (Object70::**_60c)(); // 0x60c
+	u8 _pad_610[0x10];
 	Vec3_32 _620; // 0x620
 	Vec3_32 _630; // 0x630
 	Vec3_32 _640; // 0x640
@@ -19,7 +20,9 @@ public:
 	Vec3_16 _66c; // 0x66c
 	u8 _pad_678[0x16];
 	u16 _68e; // 0x68e
-	u8 _pad_690[0xc];
+	u8 _pad_690[0x8];
+	s8 _698; // 0x698
+	u8 _pad_699[0x3];
 
 	static void *create();
 	inline Object70() {};
@@ -43,6 +46,8 @@ public:
 	virtual void _23();
 	virtual void _22();
 	void func_ov056_02174d98(u32);
+	bool func_ov056_0217514c(void (Object70::**)());
+	void func_ov056_02175104();
 };
 NTR_SIZE_GUARD(Object70, 0x69c);
 

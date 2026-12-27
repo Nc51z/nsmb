@@ -1,5 +1,7 @@
 #include "Object91.hpp"
 
+extern void (Object91::*data_ov036_021438a8)();
+
 void Object91::func_ov036_0214302c()
 {
 }
@@ -20,6 +22,28 @@ bool Object91::loadResources()
 {
 	FS::Cache::loadFile(0x4f1, false);
 	FS::Cache::loadFile(0x4f0, false);
+	return true;
+}
+
+void Object91::func_ov036_0214342c()
+{
+	if (this->_4cc == NULL) {
+		this->func_ov036_02143474(&data_ov036_021438a8);
+	}
+	(this->**_4cc)();
+}
+
+bool Object91::func_ov036_02143474(void (Object91::**arg0)())
+{
+	if (this->_4cc != arg0) {
+		if (this->_4cc != NULL) {
+			this->_4fa = -1;
+			(this->**_4cc)();
+		}
+		this->_4cc = arg0;
+		this->_4fa = 0;
+		(this->**_4cc)();
+	}
 	return true;
 }
 

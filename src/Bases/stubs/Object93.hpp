@@ -6,12 +6,16 @@
 // MainProfileTable slot 93  |  ov040  |  profile @ 0x021469b0
 class Object93 : public Unk_ov010_02123dc4 {
 public:
-	u8 _pad0[0xc];
+	u8 _pad_49c[0x4];
+	void (Object93::**_4a0)(); // 0x4a0
+	u8 _pad_4a4[0x4];
 	Vec3_32 _4a8; // 0x4a8
 	Vec3_32 _4b8; // 0x4b8
 	Vec3_32 _4c8; // 0x4c8
 	Unk_0200ac90 _4d8; // 0x4d8
-	u8 _pad1[0x30];
+	u8 _pad_504[0x31];
+	s8 _535; // 0x535
+	u8 _pad_536[0x2];
 
 	static void *create();
 	inline Object93() {};
@@ -26,6 +30,7 @@ public:
 	virtual void _21();
 	static bool loadResources();
 	void func_ov040_021461f4();
+	bool func_ov040_0214623c(void (Object93::**)());
 };
 NTR_SIZE_GUARD(Object93, 0x538);
 

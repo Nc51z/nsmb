@@ -1,5 +1,7 @@
 #include "Object70.hpp"
 
+extern void (Object70::*data_ov056_0217595c)();
+
 bool Object70::loadResources()
 {
 	FS::Cache::loadFile(0x522, false);
@@ -57,6 +59,28 @@ void Object70::_22()
 {
 	this->_4bc.unlink();
 	StageEntity::_22();
+}
+
+void Object70::func_ov056_02175104()
+{
+	if (this->_60c == NULL) {
+		this->func_ov056_0217514c(&data_ov056_0217595c);
+	}
+	(this->**_60c)();
+}
+
+bool Object70::func_ov056_0217514c(void (Object70::**arg0)())
+{
+	if (this->_60c != arg0) {
+		if (this->_60c != NULL) {
+			this->_698 = -1;
+			(this->**_60c)();
+		}
+		this->_60c = arg0;
+		this->_698 = 0;
+		(this->**_60c)();
+	}
+	return true;
 }
 
 void *Object70::create()

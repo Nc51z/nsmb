@@ -5,8 +5,12 @@
 // MainProfileTable slot 20  |  ov054  |  profile @ 0x02170820
 class Object20 : public StageEntity {
 public:
-	void* _14;
-	u8 _pad0[0x24];
+	u8 _pad_3f2[0x2];
+	void (Object20::**_3f4)(); // 0x3f4
+	u8 _pad_3f8[0x22];
+	s8 _41a; // 0x41a
+	u8 _pad_41b[0x1];
+
 	static void *create();
 	inline Object20() {};
 	inline ~Object20() {};
@@ -23,6 +27,8 @@ public:
 	void func_ov054_02169014();
 	void func_ov054_0216914c();
 	void func_ov054_02169290();
+	bool func_ov054_021692f4(void (Object20::**)());
+	void func_ov054_021692ac();
 };
 
 class Object137 : public Object20 {

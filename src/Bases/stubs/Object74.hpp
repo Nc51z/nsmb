@@ -8,11 +8,15 @@ class Object74 : public Unk_ov010_020cee34 {
 public:
 	u8 _pad0[0x4];
 	ActiveCollider _4bc; // 0x4bc
-	u8 _pad_56c[0x30];
+	u8 _pad_56c[0x20];
+	void (Object74::**_58c)(); // 0x58c
+	u8 _pad_590[0xc];
 	s32 _59c; // 0x59c
 	u8 _pad_5a0[0x8];
 	s32 _5a8; // 0x5a8
-	u8 _pad_5ac[0x14];
+	u8 _pad_5ac[0x12];
+	s8 _5be; // 0x5be
+	u8 _pad_5bf[0x1];
 
 	static void *create();
 	inline Object74() {};
@@ -39,6 +43,8 @@ public:
 
 	virtual bool onHeapCreated();
 	virtual void _23();
+	bool func_ov078_0217a94c(void (Object74::**)());
+	void func_ov078_0217a904();
 };
 NTR_SIZE_GUARD(Object74, 0x5c0);
 

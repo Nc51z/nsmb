@@ -1,5 +1,7 @@
 #include "Object47.hpp"
 
+extern void (Object47::*data_ov100_021899c8)();
+
 extern "C" void func_ov010_020f6304();
 
 s32 Object47::onDestroy()
@@ -17,6 +19,28 @@ bool Object47::loadResources()
 	FS::Cache::loadFile(0x545, false);
 	FS::Cache::loadFile(0x52e, false);
 	func_ov010_020f6304();
+	return true;
+}
+
+void Object47::func_ov100_02188994()
+{
+	if (this->_54c == NULL) {
+		this->func_ov100_021889dc(&data_ov100_021899c8);
+	}
+	(this->**_54c)();
+}
+
+bool Object47::func_ov100_021889dc(void (Object47::**arg0)())
+{
+	if (this->_54c != arg0) {
+		if (this->_54c != NULL) {
+			this->_700 = -1;
+			(this->**_54c)();
+		}
+		this->_54c = arg0;
+		this->_700 = 0;
+		(this->**_54c)();
+	}
 	return true;
 }
 

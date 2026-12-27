@@ -1,5 +1,7 @@
 #include "Object77.hpp"
 
+extern void (Object77::*data_ov012_02132520)();
+
 s32 Object77::onDestroy()
 {
 	return 1;
@@ -20,6 +22,28 @@ bool Object77::loadResources()
 {
 	FS::Cache::loadFile(0x615, false);
 	FS::Cache::loadFile(0x616, false);
+	return true;
+}
+
+void Object77::func_ov012_02130dc8()
+{
+	if (this->_4a0 == NULL) {
+		this->func_ov012_02130e10(&data_ov012_02132520);
+	}
+	(this->**_4a0)();
+}
+
+bool Object77::func_ov012_02130e10(void (Object77::**arg0)())
+{
+	if (this->_4a0 != arg0) {
+		if (this->_4a0 != NULL) {
+			this->_4a5 = -1;
+			(this->**_4a0)();
+		}
+		this->_4a0 = arg0;
+		this->_4a5 = 0;
+		(this->**_4a0)();
+	}
 	return true;
 }
 

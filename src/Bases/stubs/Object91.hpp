@@ -6,7 +6,11 @@
 // MainProfileTable slot 91  |  ov036  |  profile @ 0x02143770
 class Object91 : public Unk_ov010_020cee34 {
 public:
-	u8 _pad0[0x44];
+	u8 _pad_4b8[0x14];
+	void (Object91::**_4cc)(); // 0x4cc
+	u8 _pad_4d0[0x2a];
+	s8 _4fa; // 0x4fa
+	u8 _pad_4fb[0x1];
 
 	static void *create();
 	inline Object91() {};
@@ -28,6 +32,8 @@ public:
 	virtual void _27();
 	static bool loadResources();
 	void func_ov036_0214302c();
+	bool func_ov036_02143474(void (Object91::**)());
+	void func_ov036_0214342c();
 };
 NTR_SIZE_GUARD(Object91, 0x4fc);
 

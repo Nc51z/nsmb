@@ -14,7 +14,8 @@ public:
 	Vec3_32 _518; // 0x518
 	Vec3_32 _528; // 0x528
 	Vec3_32 _538; // 0x538
-	u8 _pad_548[0x10];
+	void (Object41::**_548)(); // 0x548
+	u8 _pad_54c[0xc];
 	s32 _558; // 0x558
 	u8 _pad_55c[0x4];
 	s32 _560; // 0x560
@@ -26,7 +27,9 @@ public:
 	u8 _pad_59c[0x6];
 	u16 _5a2; // 0x5a2
 	u16 _5a4; // 0x5a4
-	u8 _pad_5a6[0xa];
+	u8 _pad_5a6[0x7];
+	s8 _5ad; // 0x5ad
+	u8 _pad_5ae[0x2];
 
 	static void *create();
 	inline Object41() {};
@@ -44,6 +47,8 @@ public:
 	void func_ov071_02177194();
 
 	bool func_ov071_021770a0();
+	bool func_ov071_021773dc(void (Object41::**)());
+	void func_ov071_02177394();
 };
 NTR_SIZE_GUARD(Object41, 0x5b0);
 

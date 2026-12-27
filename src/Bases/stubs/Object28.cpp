@@ -1,5 +1,7 @@
 #include "Object28.hpp"
 
+extern void (Object28::*data_ov025_02141e54)();
+
 extern short data_ov025_021413f4;
 extern short data_ov025_021413fc;
 extern s32 data_ov025_02141464[];
@@ -79,6 +81,28 @@ bool Object28::func_ov025_0213ec24()
 		return true;
 	}
 	return false;
+}
+
+void Object28::func_ov025_0213ec68()
+{
+	if (this->_4d0 == NULL) {
+		this->func_ov025_0213ecb0(&data_ov025_02141e54);
+	}
+	(this->**_4d0)();
+}
+
+bool Object28::func_ov025_0213ecb0(void (Object28::**arg0)())
+{
+	if (this->_4d0 != arg0) {
+		if (this->_4d0 != NULL) {
+			this->_d49 = -1;
+			(this->**_4d0)();
+		}
+		this->_4d0 = arg0;
+		this->_d49 = 0;
+		(this->**_4d0)();
+	}
+	return true;
 }
 
 void *Object28::create()

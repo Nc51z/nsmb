@@ -1,5 +1,7 @@
 #include "Object29.hpp"
 
+extern void (Object29::*data_ov067_021768a4)();
+
 s32 Object29::onDestroy()
 {
 	return 1;
@@ -25,6 +27,28 @@ bool Object29::onHeapCreated()
 		return true;
 	}
 	return false;
+}
+
+void Object29::func_ov067_0217651c()
+{
+	if (this->_4bc == NULL) {
+		this->func_ov067_02176564(&data_ov067_021768a4);
+	}
+	(this->**_4bc)();
+}
+
+bool Object29::func_ov067_02176564(void (Object29::**arg0)())
+{
+	if (this->_4bc != arg0) {
+		if (this->_4bc != NULL) {
+			this->_4d1 = -1;
+			(this->**_4bc)();
+		}
+		this->_4bc = arg0;
+		this->_4d1 = 0;
+		(this->**_4bc)();
+	}
+	return true;
 }
 
 void *Object29::create()

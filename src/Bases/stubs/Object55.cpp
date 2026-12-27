@@ -1,5 +1,7 @@
 #include "Object55.hpp"
 
+extern void (Object55::*data_ov024_0213fa88)();
+
 s32 Object55::onDestroy()
 {
 	return 1;
@@ -20,6 +22,28 @@ bool Object55::loadResources()
 	FS::Cache::loadFile(0x56a, false);
 	FS::Cache::loadFile(0x567, false);
 	FS::Cache::loadFile(0x569, false);
+	return true;
+}
+
+void Object55::func_ov024_0213d694()
+{
+	if (this->_69c == NULL) {
+		this->func_ov024_0213d6dc(&data_ov024_0213fa88);
+	}
+	(this->**_69c)();
+}
+
+bool Object55::func_ov024_0213d6dc(void (Object55::**arg0)())
+{
+	if (this->_69c != arg0) {
+		if (this->_69c != NULL) {
+			this->_6c6 = -1;
+			(this->**_69c)();
+		}
+		this->_69c = arg0;
+		this->_6c6 = 0;
+		(this->**_69c)();
+	}
 	return true;
 }
 
