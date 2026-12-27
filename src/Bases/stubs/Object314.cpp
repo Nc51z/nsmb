@@ -21,7 +21,7 @@ bool Object314::func_ov008_020e180c()
 	func_ov008_020e2d0c();
 	this->func_ov008_020e17c4();
 	this->func_ov008_020e1768();
-	return 1;
+	return true;
 }
 
 void Object314::func_ov008_020e0558()
@@ -33,9 +33,9 @@ bool Object314::func_ov008_020e0564()
 {
 	if (this->func_ov008_020e06f4()) {
 		data_ov008_020f146c = 1;
-		return 1;
+		return true;
 	}
-	return 0;
+	return false;
 }
 
 void Object314::func_ov008_020e0730()
@@ -55,18 +55,43 @@ void Object314::func_ov008_020e0dbc()
 bool Object314::func_ov008_020e1058()
 {
 	this->func_ov008_020e0df4();
-	return 1;
+	return true;
 }
 
 bool Object314::func_ov008_020e1a4c()
 {
 	this->func_ov008_020e1560();
-	return 1;
+	return true;
 }
 
 void Object314::func_ov008_020e21c0()
 {
 	this->func_ov008_020e21d0(1);
+}
+
+extern "C" bool func_ov008_020e0760()
+{
+	return true;
+}
+
+extern "C" bool func_ov008_020e090c()
+{
+	return true;
+}
+
+extern "C" bool func_ov008_020e0dec()
+{
+	return true;
+}
+
+extern "C" bool func_ov008_020e0f98()
+{
+	return true;
+}
+
+extern "C" bool func_ov008_020e1124()
+{
+	return true;
 }
 
 void *Object314::create()

@@ -1,5 +1,8 @@
 #include "Object191.hpp"
 
+extern "C" bool func_0201c01c(void *);
+extern "C" bool func_0201c080(void *);
+
 extern "C" bool func_ov090_0217ef50(void *, s32);
 
 extern "C" bool func_ov010_020daecc();
@@ -29,6 +32,22 @@ void Object191::damagePlayer(ActiveCollider *, PlayerBase *)
 bool Object191::onHeapCreated()
 {
 	return func_ov090_0217ef50(&this->texturePair, this->_59f);
+}
+
+void Object191::func_ov090_02181ce4()
+{
+	RotatingPlatform *platforms = this->rotatingPlatform;
+	func_0201c01c(&platforms[0]);
+	func_0201c01c(&platforms[1]);
+	func_0201c01c(&platforms[2]);
+}
+
+void Object191::func_ov090_02181d08()
+{
+	RotatingPlatform *platforms = this->rotatingPlatform;
+	func_0201c080(&platforms[0]);
+	func_0201c080(&platforms[1]);
+	func_0201c080(&platforms[2]);
 }
 
 void *Object191::create()

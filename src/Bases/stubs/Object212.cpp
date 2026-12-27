@@ -18,7 +18,7 @@ bool Object212::func_ov116_0218dd6c(u32 arg0)
 		}
 		this->_6c0++;
 	}
-	return 1;
+	return true;
 }
 
 void *Object212::create()

@@ -45,7 +45,7 @@ bool Object260::func_ov054_0215b270(u32 arg0)
 		}
 		this->_5f4 = 2;
 	}
-	return 1;
+	return true;
 }
 
 bool Object260::func_ov054_0215b308()
@@ -58,7 +58,7 @@ bool Object260::func_ov054_0215b308()
 	} else if (this->_5c8 != -1) {
 		this->_5f4 = 2;
 	}
-	return 1;
+	return true;
 }
 
 s32 Object260::onDestroy()

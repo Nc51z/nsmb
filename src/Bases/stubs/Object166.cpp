@@ -7,7 +7,7 @@ void Object166::func_ov010_020dda54()
 bool Object166::func_ov010_020dd474()
 {
 	this->collider.unlink();
-	return 1;
+	return true;
 }
 
 void *Object166::create()

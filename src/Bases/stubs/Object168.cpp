@@ -17,7 +17,7 @@ bool Object168::func_ov020_02130a38()
 	if (this->_8b4 == 0) {
 		this->_8b4++;
 	}
-	return 1;
+	return true;
 }
 
 s32 Object168::onDestroy()

@@ -1,5 +1,8 @@
 #include "Object131.hpp"
 
+extern s8 data_ov013_0213be60;
+extern s8 data_ov013_0213be64;
+
 extern u8 data_ov000_020ca880;
 extern u8 data_ov000_020ca898;
 extern u8 data_ov013_0213b4d4[];
@@ -70,15 +73,15 @@ bool Object131::func_ov013_02135c90(u32, u32 arg1, u32 arg2)
 	if (this->velocity.x < 0) {
 		s32 value = this->_ab8;
 		if (this->func_ov013_0212fdcc(this->velocity.x, arg1, arg2) <= value && this->blendModelAnm.frameController.currentFrame == 0x29800) {
-			return 1;
+			return true;
 		}
 	} else if (this->velocity.x > 0) {
 		s32 value = this->_abc;
 		if (this->func_ov013_0212fd78(this->velocity.x, arg1, arg2) >= (value - 0x10000) && this->blendModelAnm.frameController.currentFrame == 0x2000) {
-			return 1;
+			return true;
 		}
 	}
-	return 0;
+	return false;
 }
 
 s32 Object131::func_ov013_02135d0c(u32, u32 arg1, u32 arg2)
@@ -102,15 +105,15 @@ bool Object131::func_ov013_02135d5c(u32, u32 arg1, u32 arg2)
 	if (this->velocity.x < 0) {
 		s32 value = this->_ab8;
 		if (this->func_ov013_0212fdcc(this->velocity.x, arg1, arg2) <= value && this->blendModelAnm.frameController.currentFrame == 0x29800) {
-			return 1;
+			return true;
 		}
 	} else if (this->velocity.x > 0) {
 		s32 value = this->_abc;
 		if (this->func_ov013_0212fd78(this->velocity.x, arg1, arg2) >= (value - 0x8000) && this->blendModelAnm.frameController.currentFrame == 0x2000) {
-			return 1;
+			return true;
 		}
 	}
-	return 0;
+	return false;
 }
 
 void Object131::func_ov013_0213772c()
@@ -174,6 +177,24 @@ bool Object131::loadResources()
 	FS::Cache::loadFileToOverlay(0x4d9, false);
 	FS::Cache::loadFileToOverlay(0x4da, false);
 	return true;
+}
+
+extern "C" s32 func_ov013_0213884c()
+{
+	return data_ov013_0213be64;
+}
+
+extern "C" bool func_ov013_0213886c()
+{
+	if (data_ov013_0213be60 == 1) {
+		return true;
+	}
+	return false;
+}
+
+extern "C" s32 func_ov013_02138888()
+{
+	return data_ov013_0213be60;
 }
 
 void *Object131::create()

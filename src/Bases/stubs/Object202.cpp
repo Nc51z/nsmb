@@ -11,7 +11,7 @@ bool Object202::loadResources()
 bool Object202::func_ov010_020f7e48()
 {
 	this->collider.updatePosition();
-	return 1;
+	return true;
 }
 
 s32 Object202::onDestroy()

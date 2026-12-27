@@ -69,16 +69,16 @@ bool Object28::func_ov025_0213e62c()
 	if (this->_d38 != 0 && this->rotateToTarget(&data_ov025_021413f4, &data_ov025_021413fc)) {
 		this->_d38 = 0;
 	}
-	return 0;
+	return false;
 }
 
 bool Object28::func_ov025_0213ec24()
 {
 	if (this->position.y >= (data_ov000_020cae0c[data_02085a7c] - data_ov025_02141464[this->_d18])) {
 		this->position.y = data_ov000_020cae0c[data_02085a7c] - data_ov025_02141464[this->_d18];
-		return 1;
+		return true;
 	}
-	return 0;
+	return false;
 }
 
 void *Object28::create()

@@ -1,5 +1,7 @@
 #include "Object216.hpp"
 
+extern u8 data_ov120_0218e040;
+
 extern s16 data_ov120_0218dc30[];
 extern s16 data_ov120_0218dca8[];
 extern s16 data_ov120_0218dd08[];
@@ -32,9 +34,9 @@ void Object216::func_ov120_0218caa8()
 bool Object216::func_ov120_0218d070()
 {
 	if (this->model.create(FS::Cache::getFile(0x554), 0, 0)) {
-		return 1;
+		return true;
 	}
-	return 0;
+	return false;
 }
 
 s32 Object216::func_ov120_0218d250(u32 arg0)
@@ -55,6 +57,29 @@ s32 Object216::func_ov120_0218d2a4(u32 arg0)
 s32 Object216::func_ov120_0218d2bc(u32 arg0)
 {
 	return data_ov120_0218dca8[arg0] << 12;
+}
+
+extern "C" bool func_ov120_0218c8d8()
+{
+	return false;
+}
+
+extern "C" bool func_ov120_0218d818()
+{
+	if (data_ov120_0218e040 == 0) {
+		return true;
+	}
+	return false;
+}
+
+extern "C" void func_ov120_0218d834()
+{
+	data_ov120_0218e040 = 1;
+}
+
+extern "C" void func_ov120_0218d848()
+{
+	data_ov120_0218e040 = 0;
 }
 
 void *Object216::create()

@@ -75,7 +75,7 @@ bool Object120::func_ov108_0218a82c(u32 arg0)
 		this->_4fc = 0x1800;
 	}
 	this->modelAnm.frameController.speed = this->_4fc;
-	return 1;
+	return true;
 }
 
 void Object120::func_ov108_0218ab00()

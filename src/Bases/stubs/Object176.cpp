@@ -29,7 +29,7 @@ bool Object176::func_ov010_020e9c8c()
 		this->func_ov000_0209c85c();
 		this->destroyInactive(0);
 	}
-	return 1;
+	return true;
 }
 
 bool Object176::func_ov010_020e9d0c()
@@ -37,13 +37,13 @@ bool Object176::func_ov010_020e9d0c()
 	if (this->_4d4 == 0) {
 		this->_4d4++;
 	}
-	return 1;
+	return true;
 }
 
 bool Object176::func_ov010_020e9604(u32, u32 arg1, u32 arg2)
 {
 	this->func_ov010_020e9890(0, arg1, arg2);
-	return 1;
+	return true;
 }
 
 bool Object176::loadResources()

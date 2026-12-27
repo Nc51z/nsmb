@@ -1,5 +1,7 @@
 #include "Object190.hpp"
 
+extern "C" bool func_0201c01c(void *);
+
 extern "C" bool func_ov090_0217e9c0(void *);
 
 extern "C" bool func_ov010_020daecc();
@@ -19,6 +21,15 @@ s32 Object190::func_ov090_02180bd4()
 bool Object190::onHeapCreated()
 {
 	return func_ov090_0217e9c0(&this->texturePair);
+}
+
+s32 Object190::onDestroy()
+{
+	RotatingPlatform *platforms = this->rotatingPlatform;
+	func_0201c01c(&platforms[0]);
+	func_0201c01c(&platforms[1]);
+	func_0201c01c(&platforms[2]);
+	return 1;
 }
 
 void *Object190::create()

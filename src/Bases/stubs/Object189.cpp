@@ -1,5 +1,7 @@
 #include "Object189.hpp"
 
+extern "C" bool func_0201c01c(void *);
+
 extern "C" bool func_ov010_020daecc();
 extern "C" void func_ov090_0217e088(s32);
 
@@ -8,6 +10,15 @@ bool Object189::loadResources()
 	func_ov090_0217e088(0);
 	func_ov090_0217e088(1);
 	return func_ov010_020daecc();
+}
+
+s32 Object189::onDestroy()
+{
+	RotatingPlatform *platforms = this->rotatingPlatform;
+	func_0201c01c(&platforms[0]);
+	func_0201c01c(&platforms[1]);
+	func_0201c01c(&platforms[2]);
+	return 1;
 }
 
 void *Object189::create()

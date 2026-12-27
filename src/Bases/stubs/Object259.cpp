@@ -42,9 +42,9 @@ s32 Object259::onDestroy()
 bool Object259::func_ov069_02177424()
 {
 	if (this->_6fe != 0) {
-		return 1;
+		return true;
 	}
-	return 0;
+	return false;
 }
 
 void Object259::_31()

@@ -14,10 +14,10 @@ void Object67::_22()
 bool Object67::func_ov054_02154c14()
 {
 	if ((u16)(this->activeCollider._1c0 & 3) == 0) {
-		return 0;
+		return false;
 	}
 	this->func_ov054_02154c4c();
-	return 1;
+	return true;
 }
 
 bool Object67::loadResources()

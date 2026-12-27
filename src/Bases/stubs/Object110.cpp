@@ -38,7 +38,7 @@ bool Object110::func_ov068_02178c78()
 		this->_52c.update();
 		this->_558.animation->frame = this->_52c.frameController.currentFrame;
 	}
-	return 1;
+	return true;
 }
 
 void *Object110::create()

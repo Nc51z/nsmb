@@ -30,6 +30,8 @@ public:
 	bool func_ov090_021830a4();
 
 	virtual bool onHeapCreated();
+
+	virtual s32 onDestroy();
 };
 NTR_SIZE_GUARD(Object193, 0x710);
 

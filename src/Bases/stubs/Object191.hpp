@@ -23,6 +23,8 @@ public:
 
 	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
 	virtual bool onHeapCreated();
+
+	void func_ov090_02181d08();
 };
 NTR_SIZE_GUARD(Object191, 0x5a0);
 

@@ -20,7 +20,7 @@ bool Object170::func_ov048_021478e0()
 		this->updateVerticalVelocity();
 		this->func_ov000_0209c85c();
 	}
-	return 1;
+	return true;
 }
 
 bool Object170::onHeapCreated()

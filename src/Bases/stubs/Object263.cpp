@@ -28,7 +28,7 @@ bool Object263::func_ov118_0218cc64()
 	if (this->_3fc == 0) {
 		this->_3fc++;
 	}
-	return 1;
+	return true;
 }
 
 void *Object263::create()

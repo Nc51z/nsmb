@@ -43,7 +43,7 @@ bool Object127::func_ov071_02178630()
 		this->scale.z = 0x1200;
 		this->_4d0 = 0x120;
 	}
-	return 1;
+	return true;
 }
 
 void *Object127::create()

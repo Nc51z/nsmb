@@ -23,7 +23,7 @@ bool Object173::func_ov089_0217de74()
 		this->updateVerticalVelocity();
 		this->func_ov000_0209c85c();
 	}
-	return 1;
+	return true;
 }
 
 void *Object173::create()

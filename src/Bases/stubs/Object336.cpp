@@ -1,5 +1,8 @@
 #include "Object336.hpp"
 
+extern u8 data_0208b590;
+extern u8 data_0208b594;
+
 extern "C" bool func_ov130_02136ab8(void *);
 
 void Object336::func_ov130_021302f8()
@@ -28,6 +31,16 @@ void Object336::func_ov130_02131080()
 s32 Object336::onDestroy()
 {
 	return 1;
+}
+
+extern "C" void func_ov130_021302c8()
+{
+	data_0208b590 &= ~6;
+}
+
+extern "C" void func_ov130_021302e0()
+{
+	data_0208b594 &= ~5;
 }
 
 void *Object336::create()

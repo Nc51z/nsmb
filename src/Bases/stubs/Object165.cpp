@@ -18,7 +18,7 @@ bool Object165::func_ov010_020dc970()
 {
 	this->collider.updatePosition();
 	this->destroyInactive(0);
-	return 1;
+	return true;
 }
 
 bool Object165::onHeapCreated()

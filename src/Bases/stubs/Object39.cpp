@@ -15,10 +15,10 @@ bool Object39::func_ov066_021779e4()
 		}
 		this->_5da++;
 		if (this->_5d4 <= 0) {
-			return 1;
+			return true;
 		}
 	}
-	return 0;
+	return false;
 }
 
 void Object39::func_ov066_02177a40()

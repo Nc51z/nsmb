@@ -20,9 +20,9 @@ bool Object35::func_ov042_0214ded8()
 {
 	this->_4b2--;
 	if (this->_4b2 == 0) {
-		return 1;
+		return true;
 	}
-	return 0;
+	return false;
 }
 
 void *Object35::create()

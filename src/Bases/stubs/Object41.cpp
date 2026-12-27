@@ -60,14 +60,14 @@ bool Object41::func_ov071_021770a0()
 		if (this->_560 == 1) {
 			if (this->rotateToTarget(&data_ov071_02179130, &data_ov071_02179134)) {
 				this->_5a2 = 0;
-				return 1;
+				return true;
 			}
 		} else if (this->rotateToTarget(&data_ov071_02179138, &data_ov071_0217912c)) {
 			this->_5a2 = 0;
-			return 1;
+			return true;
 		}
 	}
-	return 0;
+	return false;
 }
 
 void *Object41::create()

@@ -30,7 +30,7 @@ bool Object261::func_ov054_0215ccb4()
 		this->_605 = 1;
 		this->_618++;
 	}
-	return 1;
+	return true;
 }
 
 s32 Object261::onDestroy()

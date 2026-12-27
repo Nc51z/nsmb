@@ -40,9 +40,9 @@ void Object112::func_ov046_02147f14()
 bool Object112::func_ov046_02148004()
 {
 	if ((u16)(this->_4bc._1c0 & 1) != 0) {
-		return 1;
+		return true;
 	}
-	return 0;
+	return false;
 }
 
 void Object112::func_ov046_02148024()
@@ -105,10 +105,10 @@ bool Object112::func_ov046_02147d3c()
 			this->_5de = 0;
 		}
 		if (this->_5de == 0) {
-			return 1;
+			return true;
 		}
 	}
-	return 0;
+	return false;
 }
 
 void *Object112::create()

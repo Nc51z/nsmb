@@ -26,7 +26,7 @@ bool Object215::func_ov118_0218d3b0()
 	} else if (this->_4fc != -1) {
 		this->func_ov118_0218da5c();
 	}
-	return 1;
+	return true;
 }
 
 bool Object215::func_ov118_0218d400(u32 arg0)
@@ -41,7 +41,7 @@ bool Object215::func_ov118_0218d400(u32 arg0)
 			this->func_ov118_0218dbc8();
 		}
 	}
-	return 1;
+	return true;
 }
 
 bool Object215::func_ov118_0218d950()
@@ -62,7 +62,7 @@ bool Object215::func_ov118_0218d950()
 			this->func_ov118_0218dbc8();
 		}
 	}
-	return 1;
+	return true;
 }
 
 bool Object215::func_ov118_0218d9f8()
@@ -74,7 +74,7 @@ bool Object215::func_ov118_0218d9f8()
 		func_02012398(0x5f, &this->position);
 		this->func_ov118_0218dbc8();
 	}
-	return 1;
+	return true;
 }
 
 bool Object215::onHeapCreated()

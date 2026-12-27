@@ -11,7 +11,7 @@ bool Object205::func_ov059_02174514()
 	if (this->_4fc == 0) {
 		this->_4fc++;
 	}
-	return 1;
+	return true;
 }
 
 s32 Object205::onDestroy()

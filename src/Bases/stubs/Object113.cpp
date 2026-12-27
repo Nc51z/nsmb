@@ -69,17 +69,17 @@ bool Object113::func_ov028_0213fcb4(u32 arg0)
 		this->_53c = 0;
 	}
 	this->modelAnm.frameController.speed = this->_53c;
-	return 1;
+	return true;
 }
 
 bool Object113::func_ov028_02140498()
 {
 	this->func_ov028_02140970(0);
 	if (this->_588 >= 0x90) {
-		return 1;
+		return true;
 	}
 	func_02012398(0x3c, &this->position);
-	return 0;
+	return false;
 }
 
 s32 Object113::func_ov028_02140c40()
@@ -100,7 +100,7 @@ bool Object113::func_ov028_0213fce0(u32 arg0, s32 arg1)
 		this->_53c = arg1;
 	}
 	this->modelAnm.frameController.speed = this->_53c;
-	return 1;
+	return true;
 }
 
 void *Object113::create()
