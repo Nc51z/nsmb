@@ -1,69 +1,19 @@
 #include "Object336.hpp"
 
-struct Unk_ov130_02137df8 {
-	u16 _0;
-	s16 _2;
-	s16 _4;
-	s16 _6;
-	u8 _8;
-	u8 _9;
-};
-
 extern s16 data_0203c30c;
-extern u16 data_0203d318;
 extern u8 *data_02088854;
-extern u8 data_0208ae0c;
-extern u8 data_0208b590;
-extern u8 data_0208b594;
-extern s16 data_0208b5a4;
-extern s16 data_0208b5ac;
 extern void *data_0208b5e4;
 extern u32 data_0208b5e8;
 extern s32 data_ov130_02137cb0[];
-extern s16 data_ov130_02137de0;
-extern s16 data_ov130_02137de8;
-extern s16 data_ov130_02137dec;
-extern s32 data_ov130_02137df0;
-extern Unk_ov130_02137df8 data_ov130_02137df8[];
-extern u8 data_ov130_021395e4;
-extern u16 data_ov130_021395ec;
 extern s32 data_ov130_021395f0;
-extern s32 data_ov130_02139640;
-extern u8 data_ov130_0213accc[];
 extern u8 data_ov130_0213acb8[];
 extern u8 data_ov130_0213ace0;
-extern u8 data_ov130_0213ace4;
-extern u8 data_ov130_0213ad08[];
 
 extern "C" {
-	void func_02023b30(s32, s32);
-	void func_02023b44(s32, s32);
-	void func_02023b6c(s32, s32);
-	void func_02023b80(s32, s32);
-	void func_02023b94(s32, s32);
-	void func_02023bbc(s32, s32);
-	void func_02023bd0();
 	bool func_02043fe0(Vec2_32 *, const Vec2_32 *, s32, s32, s32);
 	s64 func_02045dbc(const Vec2_32 *);
 	Vec2_32 func_02045fb8(const Vec2_32 *, const s32 *);
 	u32 func_020442b0(u32 *);
-	s32 func_ov130_02137440();
-	void func_ov130_02137450(u8);
-}
-void func_02023b58(u32, u32);
-bool func_0200a4c8(u32, u32);
-void func_ov130_02135230(void *, u32);
-
-namespace Nitro
-{
-void *func_020621b8();
-void *func_020620ac();
-void *func_0206202c();
-void *func_02061e34();
-void func_020639b8(void *, u32, u32);
-void func_02063a20(void *, u32, u32);
-void func_02066e7c(const void *, void *, u32);
-void func_02066eac(const void *, void *, u32);
 }
 
 inline bool hasReached(const Vec2_32 &position, const Vec2_32 &target)
@@ -687,10 +637,10 @@ s32 Object336::onCreate()
 	Nitro::func_02063a88((u32)file, 0, 0x200);
 	FS::unloadFile(file);
 	FS::loadFileLZ77(0xd80c, G2S_GetBG0ScrPtr());
-	FS::loadFileLZ77(0xd80f, getSubBG2Screen());
+	FS::loadFileLZ77(0xd80f, (u8 *)Nitro::func_02062138());
 	FS::loadFileLZ77(0xc807, Nitro::func_0206202c());
 	FS::loadFileLZ77(0xc808, (u8 *)Nitro::func_0206202c() + 0x800);
-	FS::loadFileLZ77(0xd808, getSubBG2Screen() + 0x1000);
+	FS::loadFileLZ77(0xd808, (void *)(Nitro::func_02062138() + 0x1000));
 	FS::loadFileLZ77(0xc80e, (void *)0x6600000);
 	file = FS::loadExtFile(0xc80a);
 	func_02007684(file, 0x200);
@@ -712,7 +662,7 @@ s32 Object336::onCreate()
 	}
 
 	u8 *screen0 = (u8 *)G2S_GetBG0ScrPtr();
-	u8 *screen2 = getSubBG2Screen();
+	u8 *screen2 = (u8 *)Nitro::func_02062138();
 	G2S_SetBG0Control(1, 0, 0, 6, 0);
 	G2S_SetBG2Control(1, 0, 12, 2, 0);
 	u8 *dest = (u8 *)G2S_GetBG0ScrPtr() + 0x800;
@@ -725,14 +675,14 @@ s32 Object336::onCreate()
 		Nitro::func_02066e7c(screen2 + 0x800, dest, 0x800);
 	}
 	MI_CpuFill16(G2S_GetBG0ScrPtr(), 0x3ff, 0x800);
-	MI_CpuFill16(getSubBG2Screen(), 0x3ff, 0x800);
+	MI_CpuFill16((u8 *)Nitro::func_02062138(), 0x3ff, 0x800);
 	this->_524.func_ov130_021370c4(func_ov130_021374c8());
 
 	u8 slot = func_ov130_02137440();
 	for (s32 i = 0; i < data_02088804; i++) {
 		this->_74c[i].func_ov130_02123b20(i, 0, slot);
 	}
-	func_ov130_02137450(slot + 1);
+	func_ov130_02137450((u8)(slot + 1));
 	this->menuState = 0;
 	this->scroll.set(0, 0);
 	this->scrollTarget.set(0x100000, 0);

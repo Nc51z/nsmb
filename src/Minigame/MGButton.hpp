@@ -55,9 +55,11 @@ public:
 	inline bool isMoving() { return this->moving != 0; }
 	inline bool isStopped() { return !this->isMoving(); }
 
-	void func_ov130_0212456c(const Vec2_32 *target, s32 speed);
+	void func_ov130_0212456c(Vec2_32 target, s32 speed);
+	void func_ov130_021244e8(Vec2_32 target, s32 speed);
 	bool func_ov130_021245d0(s32 player);
 	void func_ov130_0212469c(s32 type, s16 x, s16 y, s16 halfWidth, s16 halfHeight);
+	void func_ov130_02124794();
 	void func_ov130_021247b8();
 	bool func_ov130_021247e4(s32 player);
 };
@@ -75,7 +77,7 @@ public:
 
 	void func_ov130_02124248(u32 arg0);
 	bool func_ov130_021242c4(s32 player);
-	void func_ov130_021243c4(s16 x, s16 y, u32 arg2, u8 arg3);
+	void func_ov130_021243c4(s16 x, s16 y, u8 arg2, u8 arg3);
 };
 NTR_SIZE_GUARD(Unk_ov130_021244b8, 0x60);
 
@@ -130,11 +132,32 @@ public:
 	virtual void virt_08(s32 arg0);
 
 	void func_ov130_02136a5c(s32 arg0);
-	void func_ov130_02136ab8();
+	u8 func_ov130_02136ab8();
 	bool func_ov130_02136ec4();
 	void func_ov130_021370c4(s32 player);
 };
 NTR_SIZE_GUARD(MGMenu, 0x210);
+
+// Minigame description
+struct Unk_ov130_02137df8 {
+	u16 _0;
+	s16 _2;
+	s16 _4;
+	s16 _6;
+	u8 _8;
+	u8 _9;
+};
+
+extern s16 data_ov130_02137de0;
+extern s16 data_ov130_02137de8;
+extern s16 data_ov130_02137dec;
+extern s32 data_ov130_02137df0; // selected minigame
+extern Unk_ov130_02137df8 data_ov130_02137df8[];
+extern u8 data_ov130_021395e4;
+extern u16 data_ov130_021395ec;
+extern u16 data_0203d318;
+extern u8 data_ov130_0213accc[4];
+extern u8 data_ov130_0213ace4;
 
 struct TouchState {
 	u8 pressed; // 0x00
@@ -145,8 +168,16 @@ struct TouchState {
 
 extern TouchState data_0208b4c8[];
 extern s32 data_02042590[]; // OAM layouts of the current minigame
+extern u8 data_0208ae0c;
+extern u8 data_0208b590; // visible planes of the sub screen
+extern u8 data_0208b594; // visible planes of the main screen
+extern s16 data_0208b5a4;
+extern s16 data_0208b5ac;
+extern s32 data_ov130_02139640;
+extern u8 data_ov130_0213ad08[];
 extern u8 data_02088804; // number of players
 extern u8 data_020887f0; // local player
+extern u16 data_ov130_02137de4; // next scene
 
 extern "C" {
 	void func_0201846c(s32, s32, s32, s32, s32);
@@ -154,17 +185,60 @@ extern "C" {
 	void func_02018a3c(void *, s32, s32, void *, u16, u8, u8);
 	void func_02007684(void *, u32);
 
+	void func_02023b30(s32, s32);
+	void func_02023b44(s32, s32);
+	void func_02023b6c(s32, s32);
+	void func_02023b80(s32, s32);
+	void func_02023b94(s32, s32);
+	void func_02023bbc(s32, s32);
+	void func_02023bd0();
+	s32 func_02046c78();
+
 	void func_ov130_02126290(s32 oam, s32 x, s32 y);
 	void func_ov130_021262dc(s32 oam, s32 x, s32 y, s32 palette, s32 priority);
 	void func_ov130_02125c28(s32, s32 oam, s32 x, s32 y, s32 palette, s32 priority, s32 scaleX, s32 scaleY, s32 rotation, s32);
 	void func_ov130_02122780();
 	u32 func_ov130_02122758(s32 player);
+	s32 func_ov130_02123108(s32, s32, s32);
+	bool func_ov130_021234fc(s32, s32);
 	void func_ov130_02123688(s32);
 	void func_ov130_021236b0(s32);
+	void func_ov130_021346fc();
+	void func_ov130_021347e4(s32, s32);
+	void func_ov130_02134670();
+	s32 func_ov130_02137420();
+	void func_ov130_02137430(s32);
+	s32 func_ov130_02137440();
+	void func_ov130_02137450(s32);
+	s32 func_ov130_02137460();
+	void func_ov130_02137470(s32);
+	s32 func_ov130_02137480();
+	void func_ov130_02137490(s32);
 	bool func_ov130_021374a0();
 	s32 func_ov130_021374c8();
+	void func_ov130_021374d8(s32);
+	s32 func_ov130_021374e8();
+	void func_ov130_021374f8(s32);
 }
 void func_ov130_021232bc(u32 sound);
+void func_ov130_02122f60();
+void func_ov130_02135230(void *, u32);
+void func_02023b58(u32, u32);
+void func_02023ba8(u32, u32);
+bool func_0200a4c8(u32, u32);
+
+namespace Nitro
+{
+void *func_020621b8();
+void *func_020620ac();
+void *func_0206202c();
+void *func_02061e34();
+void *func_02061e84();
+void func_020639b8(void *, u32, u32);
+void func_02063a20(void *, u32, u32);
+void func_02066e7c(const void *, void *, u32);
+void func_02066eac(const void *, void *, u32);
+}
 
 inline bool isTouching(s32 player)
 {
@@ -195,12 +269,7 @@ public:
 };
 extern Unk_0208b614 *data_0208b614;
 
-inline void drawLayout(s32 index, s32 x, s32 y)
+inline void drawLayout(s32 index, s32 x, s32 y, s32 priority = 0)
 {
-	func_ov130_021262dc(data_02042590[index], x, y, -1, 0);
-}
-
-inline u8 *getSubBG2Screen()
-{
-	return (u8 *)Nitro::func_02062138();
+	func_ov130_021262dc(data_02042590[index], x, y, -1, priority);
 }
