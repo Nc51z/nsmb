@@ -193,18 +193,27 @@ public:
 };
 NTR_SIZE_GUARD(Unk_ov010_02126d18, 0x4a8);
 
+class UnkPath {
+public:
+	Vec2_32 _00[3]; // 0x000
+	u8 _pad0[0x8];
+	Vec2_32 _2c; // 0x02c
+	Vec2_32 _38; // 0x038
+	Vec2_32 _44; // 0x044
+	Vec2_32 _50; // 0x050
+	Vec2_32 _5c; // 0x05c
+
+	inline UnkPath() {};
+	inline ~UnkPath() {};
+};
+NTR_SIZE_GUARD(UnkPath, 0x68);
+
 class Unk_ov100_02188fe8 : public StageEntity {
 public:
-	Vec2_32 _3f4[3]; // 0x3f4
-	u8 _pad0[0x8];
-	Vec2_32 _420; // 0x420
-	Vec2_32 _42c; // 0x42c
-	Vec2_32 _438; // 0x438
-	Vec2_32 _444; // 0x444
-	Vec2_32 _450; // 0x450
+	UnkPath _3f4; // 0x3f4
 
 	inline Unk_ov100_02188fe8() {};
-	inline ~Unk_ov100_02188fe8() {};
+	~Unk_ov100_02188fe8();
 };
 NTR_SIZE_GUARD(Unk_ov100_02188fe8, 0x45c);
 
@@ -218,16 +227,16 @@ public:
 	Vec3_32 _47c; // 0x47c
 
 	inline Unk_ov100_021891cc() {};
-	inline ~Unk_ov100_021891cc() {};
 };
 NTR_SIZE_GUARD(Unk_ov100_021891cc, 0x48c);
 
-class Unk_ov096_02186ce4 {
+class Unk_ov096_02186ce4 : public RotatingPlatform {
 public:
-	u32 _pad[0x23];
+	Vec2_32 _70; // 0x070
+	Vec2_32 _7c; // 0x07c
+	u8 _pad_88[0x4];
 
-	Unk_ov096_02186ce4();
-	~Unk_ov096_02186ce4();
+	inline Unk_ov096_02186ce4() {};
 };
 NTR_SIZE_GUARD(Unk_ov096_02186ce4, 0x8c);
 

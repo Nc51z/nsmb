@@ -85,3 +85,7 @@ void Object179::updateState(u32 arg)
 {
 	(this->*updateFunction)(arg);
 }
+
+Unk_ov100_02188fe8::~Unk_ov100_02188fe8()
+{
+}

@@ -10,13 +10,7 @@ public:
 
 	u8 _pad0[0xc];
 	RotatingPlatform rotatingPlatform; // 0x430
-	Vec2_32 _4a0[3]; // 0x4a0
-	u8 _pad1[0x8];
-	Vec2_32 _4cc; // 0x4cc
-	Vec2_32 _4d8; // 0x4d8
-	Vec2_32 _4e4; // 0x4e4
-	Vec2_32 _4f0; // 0x4f0
-	Vec2_32 _4fc; // 0x4fc
+	UnkPath _4a0; // 0x4a0
 	u8 _pad_508[0xc];
 	StateFunction updateFunction; // 0x514
 	Vec3_32 _51c; // 0x51c
