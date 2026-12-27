@@ -23,7 +23,10 @@ class TitleScreenCutscene
 	s32 step; /* 0x04: current step of the title screen cutscene */
 	u8 _pad0[0x28];
 	void *_30;
-	u8 _pad1[0x8d2];
+	void *_34;
+	u8 _pad1[0x8c];
+	u32 _c4;
+	u8 _pad2[0x83e];
 	u8 _906; /* if set, actors of the cutscene skip their update */
 	u8 _907; /* if set, actors of the cutscene skip their render */
 	TitleScreenCutscene();
