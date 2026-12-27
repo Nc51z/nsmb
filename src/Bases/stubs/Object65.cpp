@@ -1,4 +1,8 @@
 #include "Object65.hpp"
+#include "../Player/PlayerBase.hpp"
+
+extern u8 data_ov000_020cacd8;
+extern u8 data_ov000_020cacc4;
 
 extern bool (Object65::*data_ov024_0213fac0)();
 
@@ -23,6 +27,58 @@ void Object65::func_ov024_0213ef20()
 		this->func_ov024_0213ef68(&data_ov024_0213fac0);
 	}
 	(this->**_4b0)();
+}
+
+s32 Object65::onDestroy()
+{
+	for (u8 i = 0; i < 0x20; i++) {
+		this->_4b4[i].unlink();
+	}
+	return 1;
+}
+
+s32 Object65::onUpdate()
+{
+	if (data_ov000_020cacd8 != 0 && this->position.x == 0x878000 && data_ov000_020cacc4 >= 2) {
+		this->destroy(false);
+		return 1;
+	}
+	this->func_ov024_0213ef20();
+	this->destroyInactive(0);
+	return 1;
+}
+
+bool Object65::onHeapCreated()
+{
+	if (!this->model.create(FS::Cache::getFile(0x503), 0, 0)) {
+		return false;
+	}
+	if (!this->animationCtrl.createCtrl(&this->model.drawable, FS::Cache::getFile(0x504), 0, this->model.texture)) {
+		return false;
+	}
+	return true;
+}
+
+void Object65::damagePlayer(ActiveCollider *collider, PlayerBase *player)
+{
+	if (player->getShellStatus() == 1) {
+		return;
+	}
+	player->virt_25(this, 0, 0x4000, 0);
+}
+
+bool Object65::func_ov024_0213ef68(bool (Object65::**arg0)())
+{
+	if (this->_4b0 != arg0) {
+		if (this->_4b0 != NULL) {
+			this->_1cc2 = -1;
+			(this->**_4b0)();
+		}
+		this->_4b0 = arg0;
+		this->_1cc2 = 0;
+		(this->**_4b0)();
+	}
+	return true;
 }
 
 void *Object65::create()

@@ -13,7 +13,11 @@ public:
 	Vec3_32 _4b8; // 0x4b8
 	Vec3_32 _4c8; // 0x4c8
 	Unk_0200ac90 _4d8; // 0x4d8
-	u8 _pad_504[0x31];
+	u8 _pad_504[0x1c];
+	s32 _520; // 0x520
+	s32 _524; // 0x524
+	s32 _528; // 0x528
+	u8 _pad_52c[0x9];
 	s8 _535; // 0x535
 	u8 _pad_536[0x2];
 
@@ -31,6 +35,10 @@ public:
 	static bool loadResources();
 	void func_ov040_021461f4();
 	bool func_ov040_0214623c(bool (Object93::**)());
+	virtual bool onHeapCreated();
+	virtual void _13();
+	void func_ov040_02146084();
+	void func_ov040_021460bc();
 };
 NTR_SIZE_GUARD(Object93, 0x538);
 

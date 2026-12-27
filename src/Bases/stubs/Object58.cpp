@@ -1,5 +1,6 @@
 #include "Object58.hpp"
 #include "../Player/PlayerActor.hpp"
+#include "Object27.hpp"
 
 extern bool (Object58::*data_ov042_02152808)();
 
@@ -62,6 +63,29 @@ bool Object58::func_ov042_021472c4(Actor *actor)
 	return false;
 }
 
+bool Object58::loadResources()
+{
+	Object27::loadResources();
+	return true;
+}
+
+s32 Object58::onCreate()
+{
+	this->_400 = this->position.y;
+	u32 settings = this->settings;
+	this->_408 = settings & 0xf;
+	this->_40b = (settings >> 4) & 0xf;
+	if (this->_40b == 0) {
+		this->_40b = 1;
+	}
+	this->_409 = settings >> 8;
+	this->_40a = (settings >> 16) & 0xf;
+	this->visible = false;
+	this->collisionType = 1;
+	this->func_ov042_02147444(&data_ov042_02152808);
+	return 1;
+}
+
 void *Object58::create()
 {
 	return new Object58();
@@ -72,4 +96,4 @@ bool (Object58::*data_ov042_02152800)() = &Object58::func_ov042_02146f7c;
 bool (Object58::*data_ov042_02152810)() = &Object58::func_ov042_02146e48;
 
 // 0x02151c38
-ActorProfile Object58_Profile = { Object58::create, 58, 72, NULL /* TODO: 0x021474d0 */ };
+ActorProfile Object58_Profile = { Object58::create, 58, 72, Object58::loadResources };

@@ -20,6 +20,8 @@ public:
 	bool func_ov027_0213cb38(bool (Object90::*)());
 	bool func_ov027_0213cafc();
 	virtual bool onHeapCreated();
+	virtual bool onUpdate_0();
+	virtual void onStomped();
 };
 NTR_SIZE_GUARD(Object90, 0x554);
 

@@ -31,6 +31,9 @@ public:
 	void func_ov012_02130860();
 	bool func_ov012_02130734(bool (Object36::**)());
 	void func_ov012_021306ec();
+	void func_ov012_0213042c();
+	virtual s32 onDestroy();
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object36, 0x75c);
 

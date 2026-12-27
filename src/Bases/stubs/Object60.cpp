@@ -1,5 +1,6 @@
 #include "Object60.hpp"
 #include "../Player/PlayerActor.hpp"
+#include "Object28.hpp"
 
 extern bool (Object60::*data_ov025_02141e28)();
 
@@ -62,6 +63,27 @@ bool Object60::func_ov025_0213cdec(Actor *actor)
 	return false;
 }
 
+bool Object60::loadResources()
+{
+	Object28::loadResources();
+	return true;
+}
+
+s32 Object60::func_ov025_0213cc3c()
+{
+	s32 i;
+	for (i = 0; i < 2; i++) {
+		if (this->_3f4[i] == 0) {
+			break;
+		}
+		if (ProcessManager::getObjectByID(this->_3f4[i]) == NULL) {
+			this->_3f4[i] = 0;
+			break;
+		}
+	}
+	return i;
+}
+
 void *Object60::create()
 {
 	return new Object60();
@@ -71,4 +93,4 @@ bool (Object60::*data_ov025_02141e20)() = &Object60::func_ov025_0213cb90;
 bool (Object60::*data_ov025_02141e28)() = &Object60::func_ov025_0213c13c;
 
 // 0x021416b0
-ActorProfile Object60_Profile = { Object60::create, 60, 74, NULL /* TODO: 0x0213cf30 */ };
+ActorProfile Object60_Profile = { Object60::create, 60, 74, Object60::loadResources };

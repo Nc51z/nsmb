@@ -1,6 +1,8 @@
 #include "Object94.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern "C" void func_0200b44c(void *);
+
 void Object94::pendingDestroy()
 {
 }
@@ -59,6 +61,35 @@ s32 Object94::onDestroy()
 		}
 	}
 	return 1;
+}
+
+void Object94::onStomped()
+{
+	Vec3_32 pos(this->position.x, this->position.y + 0x10000, 0);
+	this->func_ov000_0209e49c(&pos, 6, this->linked_player, 0x30000200, 1, 0);
+	this->destroy(true);
+}
+
+void Object94::func_ov010_020de06c()
+{
+	this->activeCollider._26 |= 0x10;
+}
+
+void Object94::func_ov010_020de1c8()
+{
+	if (this->_46e == 0) {
+		return;
+	}
+	this->_460 = 0x708;
+	this->_462 = 4;
+	this->_464 = 0;
+}
+
+void Object94::_11()
+{
+	if (this->_340 == 7 || this->_340 == 9) {
+		func_0200b44c(this->_3f4);
+	}
 }
 
 void *Object94::create()

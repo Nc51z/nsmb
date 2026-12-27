@@ -7,7 +7,8 @@ class Object64 : public StageEntity {
 public:
 	u8 _pad_3f2[0x2];
 	bool (Object64::**_3f4)(); // 0x3f4
-	u8 _pad_3f8[0x8];
+	s32 _3f8; // 0x3f8
+	u8 _pad_3fc[0x4];
 	s8 _400; // 0x400
 	u8 _pad_401[0x3];
 
@@ -21,6 +22,8 @@ public:
 	static bool loadResources();
 	void func_ov022_0213c388();
 	bool func_ov022_0213c3d0(bool (Object64::**)());
+	virtual s32 onCreate();
+	void func_ov022_0213c2ec();
 };
 NTR_SIZE_GUARD(Object64, 0x404);
 

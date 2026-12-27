@@ -12,7 +12,8 @@ public:
 	u8 _pad_5a4[0x20];
 	bool (Object27::**_5c4)(); // 0x5c4
 	s32 _5c8; // 0x5c8
-	u8 _pad_5cc[0x12];
+	u8 _pad_5cc[0x10];
+	u16 _5dc; // 0x5dc
 	u16 _5de; // 0x5de
 	u8 _pad_5e0[0x3];
 	s8 _5e3; // 0x5e3
@@ -33,6 +34,12 @@ public:
 	virtual void _26();
 	bool func_ov042_0214a824(bool (Object27::**)());
 	void func_ov042_0214a7dc();
+	virtual void onStomped();
+	virtual bool onUpdate_0();
+	virtual void _22();
+	static void func_ov042_021493e4(Vec3_32 *, u32);
+	static Actor *func_ov042_02149424(Vec3_32 *, u32, u32);
+	void func_ov042_02149e8c();
 };
 NTR_SIZE_GUARD(Object27, 0x5e4);
 

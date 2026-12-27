@@ -6,7 +6,8 @@
 // MainProfileTable slot 60  |  ov025  |  profile @ 0x021416b0
 class Object60 : public StageEntity {
 public:
-	u8 _pad_3f2[0xa];
+	u8 _pad_3f2[0x2];
+	u32 _3f4[2]; // 0x3f4
 	bool (Object60::**_3fc)(); // 0x3fc
 	Vec3_32 _400; // 0x400
 	Vec3_32 _410; // 0x410
@@ -28,6 +29,8 @@ public:
 	void func_ov025_0213bfec();
 	bool func_ov025_0213cea4(bool (Object60::**)());
 	bool func_ov025_0213cdec(Actor *);
+	s32 func_ov025_0213cc3c();
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object60, 0x440);
 

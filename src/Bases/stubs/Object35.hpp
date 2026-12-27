@@ -7,9 +7,14 @@
 class Object35 : public StageEntity {
 public:
 	ModelAnm _3f4;  // 0x3f4
-	u8 _pad_49c[0x16];
+	bool (Object35::*_49c)(s32); // 0x49c
+	bool (Object35::*_4a4)(s32); // 0x4a4
+	u8 _pad_4ac[0x6];
 	u16 _4b2; // 0x4b2
-	u8 _pad_4b4[0x8];
+	s8 _4b4; // 0x4b4
+	u8 _pad_4b5[0x1];
+	s8 _4b6; // 0x4b6
+	u8 _pad_4b7[0x5];
 	
 	static void *create();
 	inline Object35() {};
@@ -21,6 +26,21 @@ public:
 
 	bool func_ov042_0214ded8();
 	virtual bool onHeapCreated();
+	static void func_ov042_0214c118(ActiveCollider *, ActiveCollider *);
+	bool func_ov042_0214e150(bool (Object35::*)(s32), s32);
+	bool func_ov042_0214e114(s32);
+	void func_ov042_0214bdf8();
+	virtual void _30();
+	virtual void _23();
+	virtual void _11();
+	virtual void _42(u32, u32, u32, u8);
+	void func_ov042_0214d8c8();
+	virtual bool onUpdate_7();
+	virtual void _13();
+	virtual void _12();
+	virtual void _16();
+	virtual void _15();
+	static Actor *func_ov042_0214bdc4(Vec3_32 *, u32);
 };
 NTR_SIZE_GUARD(Object35, 0x4bc);
 

@@ -1,5 +1,7 @@
 #include "Object73.hpp"
 
+extern s32 data_ov034_02144fb0[];
+
 extern bool (Object73::*data_ov034_0214550c)();
 
 void Object73::_36()
@@ -74,6 +76,16 @@ bool Object73::onUpdate_0()
 	this->destroyInactive(0);
 	this->_3ca = 0;
 	return true;
+}
+
+bool Object73::func_ov034_0214467c(Vec3_32 *offset)
+{
+	s32 x = this->position.x + offset->x;
+	s32 y = this->position.y + offset->y;
+	if (func_ov000_020a6d18(x + data_ov034_02144fb0[this->direction], y - 0x4000) == 0) {
+		return true;
+	}
+	return false;
 }
 
 void *Object73::create()

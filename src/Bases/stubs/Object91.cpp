@@ -1,4 +1,8 @@
 #include "Object91.hpp"
+#include "../Player/PlayerActor.hpp"
+
+extern s16 data_ov000_020c4ed0[];
+extern bool (Object91::*data_ov036_021438e0)();
 
 extern bool (Object91::*data_ov036_021438a8)();
 
@@ -44,6 +48,76 @@ bool Object91::func_ov036_02143474(bool (Object91::**arg0)())
 		this->_4fa = 0;
 		(this->**_4cc)();
 	}
+	return true;
+}
+
+bool Object91::onUpdate_0()
+{
+	if (this->_4f4 != 0) {
+		this->_4f4--;
+	}
+	if (this->_4f0 != 0) {
+		this->_4f0--;
+	}
+	if (this->_4f2 != 0) {
+		this->_4f2--;
+	}
+	this->func_ov036_0214342c();
+	this->_4f8 = this->_3eb;
+	if (!this->func_ov036_02142fb8()) {
+		this->destroyInactive(0);
+	}
+	return true;
+}
+
+bool Object91::onHeapCreated()
+{
+	void *bmd = FS::Cache::getFile(0x4f1);
+	void *bca = FS::Cache::getFile(0x4f0);
+	if (!this->modelAnm.create(bmd, bca, 0, 0, 0)) {
+		return false;
+	}
+	return true;
+}
+
+bool Object91::func_ov036_02142bd8()
+{
+	if (this->_4fa == 0) {
+		this->_4fa++;
+		this->velocity.x = 0;
+		this->direction ^= 1;
+	} else if (this->_4fa != -1) {
+		if (this->updateBottomSensors()) {
+			this->velocity.y = 0;
+		}
+		if (this->rotateToTarget((s16 *)data_ov000_020c4ec8, data_ov000_020c4ed0)) {
+			this->func_ov036_02143474(&data_ov036_021438e0);
+		}
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+bool Object91::func_ov036_02142f74()
+{
+	PlayerActor *player = (PlayerActor *)this->getDistanceToPlayer(0, 0);
+	if ((*(u32 *)((u8 *)player + 0x24c) & 0x1f40) != 0 && this->checkPlayersInOffset(this->_4dc, 0x1f000)) {
+		return true;
+	}
+	return false;
+}
+
+bool Object91::func_ov036_02142fb8()
+{
+	FxRect rect;
+	rect.x = this->viewOffset.x << 12;
+	rect.y = this->viewOffset.y << 12;
+	rect.halfWidth = this->activeSize.x << 11;
+	rect.halfHeight = this->activeSize.y << 11;
+	if (!StageEntity::func_ov000_0209ae88(&this->position, &rect, this->_2be)) {
+		return false;
+	}
+	this->destroy(true);
 	return true;
 }
 

@@ -1,4 +1,7 @@
 #include "Object28.hpp"
+#include "../Coin.hpp"
+
+extern s32 data_ov025_02141440[];
 
 extern u16 data_ov025_021413f8[];
 
@@ -57,7 +60,7 @@ void Object28::func_ov025_0213e604(u32, u32)
 void Object28::_24()
 {
 	this->modelAnm.frameController.speed = 0x800;
-	this->func_ov025_0213ebc4(0x800);
+	this->func_ov025_0213ebc4();
 	StageEntity::_24();
 	if (this->_d14 == 2) {
 		this->minVelocity.y = -0x4000;
@@ -126,6 +129,43 @@ void Object28::func_ov025_0213cff0()
 	s32 palette = data_ov025_021413f8[this->_d3c];
 	palette += data_ov025_02141e30;
 	material->paletteParam = palette;
+}
+
+void Object28::func_ov025_0213d280()
+{
+	for (s32 i = 0; i < 5; i++) {
+		if (this->_4bc[i] != 0) {
+			Base *actor = ProcessManager::getObjectByID(this->_4bc[i]);
+			if (actor != NULL) {
+				actor->destroy();
+			}
+		}
+	}
+}
+
+bool Object28::onUpdate_defeated()
+{
+	this->func_ov025_0213ebc4();
+	if (this->_d14 == 2 && this->position.y <= data_ov000_020cae0c[data_02085a7c] - data_ov025_02141464[this->_d18] && this->_d4e == 0) {
+		this->minVelocity.y = -0x1000;
+		this->velocity.y = 0x1800;
+		this->accelV = -0x100;
+		this->_d4e = 1;
+	}
+	StageEntity::onUpdate_defeated();
+	return true;
+}
+
+void Object28::_21()
+{
+	if (this->_d14 == 2) {
+		StageEntity::_21();
+		return;
+	}
+	this->activeCollider.unlink();
+	this->minVelocity.y = -0x1000;
+	this->_42(data_ov025_02141440[this->_3e2], 0x1800, -0x100, 0);
+	func_02012398(0x70, &this->position);
 }
 
 void *Object28::create()

@@ -1,5 +1,7 @@
 #include "Object93.hpp"
 
+extern "C" s32 func_02022890(s32, s32, Vec3_32 *, s32, s32, s32, s32);
+
 extern bool (Object93::*data_ov040_02146c40)();
 
 bool Object93::onUpdate_0()
@@ -52,6 +54,31 @@ bool Object93::func_ov040_021455f0()
 		this->_535++;
 	}
 	return true;
+}
+
+bool Object93::onHeapCreated()
+{
+	if (!this->model.create(FS::Cache::getFile(0x575), 0, 0)) {
+		return false;
+	}
+	return true;
+}
+
+void Object93::_13()
+{
+	this->activeCollider._2c = StageEntity::simpleCallback;
+	this->func_ov040_0214623c(&data_ov040_02146c40);
+}
+
+void Object93::func_ov040_02146084()
+{
+	this->_528 = func_02022890(this->_528, 0xcc, &this->position, 0, 0, 0, 0);
+}
+
+void Object93::func_ov040_021460bc()
+{
+	this->_520 = func_02022890(this->_520, 0xcd, &this->position, 0, 0, 0, 0);
+	this->_524 = func_02022890(this->_524, 0xce, &this->position, 0, 0, 0, 0);
 }
 
 void *Object93::create()

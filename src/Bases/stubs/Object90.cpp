@@ -1,4 +1,5 @@
 #include "Object90.hpp"
+#include "../Player/PlayerBase.hpp"
 
 bool Object90::loadResources()
 {
@@ -39,6 +40,22 @@ bool Object90::onHeapCreated()
 		return false;
 	}
 	return true;
+}
+
+bool Object90::onUpdate_0()
+{
+	this->func_ov027_0213cafc();
+	this->destroyInactive(0);
+	if (this->_3d2 != 0) {
+		this->_3d2--;
+	}
+	return true;
+}
+
+void Object90::onStomped()
+{
+	this->activeCollider.unlink();
+	this->_42(0, 0, -0x300, 0);
 }
 
 void *Object90::create()

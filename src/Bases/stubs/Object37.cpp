@@ -1,5 +1,9 @@
 #include "Object37.hpp"
 
+extern bool (Object37::*data_ov024_0213fab0)();
+extern bool (Object37::*data_ov024_0213fa98)();
+extern "C" void func_ov000_020ab05c(CollisionManager *);
+
 extern bool (Object37::*data_ov024_0213faa0)();
 
 s32 Object37::onDestroy()
@@ -100,6 +104,65 @@ bool Object37::func_ov024_0213e2d8(bool (Object37::**arg0)())
 		this->_4cc = arg0;
 		this->_4f0 = 0;
 		(this->**_4cc)();
+	}
+	return true;
+}
+
+bool Object37::onHeapCreated()
+{
+	if (!this->model.create(FS::Cache::getFile(0x4f2), 0, 0)) {
+		return false;
+	}
+	if (!this->animationCtrl.createCtrl(&this->model.drawable, FS::Cache::getFile(0x4f3), 0, this->model.texture)) {
+		return false;
+	}
+	return true;
+}
+
+bool Object37::func_ov024_0213dd74()
+{
+	if (this->_4f0 == 0) {
+		this->_4f0++;
+		func_ov000_020ab05c(&this->collisionMgr);
+	} else if (this->_4f0 != -1) {
+		this->velocity.y = 0xe00;
+		this->applyVelocity();
+		if (this->collisionMgr.func_ov000_020aa990(0)) {
+			this->func_ov024_0213e2d8(&data_ov024_0213faa0);
+			this->_4f1 = 0xc;
+		}
+	}
+	return true;
+}
+
+bool Object37::func_ov024_0213ddec()
+{
+	if (this->_4f0 == 0) {
+		this->_4f0++;
+	} else if (this->_4f0 != -1) {
+		if (this->_4f1 != 0) {
+			this->_4f1--;
+			if (this->_4f1 == 0x20) {
+				this->animationCtrl.frameController.speed = -0x800;
+			}
+		} else {
+			this->func_ov024_0213e2d8(&data_ov024_0213fab0);
+		}
+		this->animationCtrl.update();
+	}
+	return true;
+}
+
+bool Object37::func_ov024_0213e04c()
+{
+	if (this->_4f0 == 0) {
+		this->_4f0++;
+		this->animationCtrl.init(0, 0x40000000, 0x800, 0);
+	} else if (this->_4f0 != -1) {
+		if (this->animationCtrl.finished()) {
+			this->func_ov024_0213e2d8(&data_ov024_0213fa98);
+		}
+		this->animationCtrl.update();
 	}
 	return true;
 }

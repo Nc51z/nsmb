@@ -9,7 +9,8 @@ public:
 	ModelAnm modelAnm; // 0x3f4
 	bool (Object81::*_49c)(); // 0x49c
 	Vec3_32 _4a4; // 0x4a4
-	u8 _pad_4b4[0x5];
+	u8 _pad_4b4[0x4];
+	u8 _4b8; // 0x4b8
 	s8 _4b9; // 0x4b9
 	u8 _pad_4ba[0x2];
 
@@ -25,6 +26,11 @@ public:
 	virtual bool onHeapCreated();
 	bool func_ov035_02142fbc();
 	bool func_ov035_02142ff8(bool (Object81::*)());
+	virtual bool _01();
+	static bool loadResources();
+	virtual void _22();
+	virtual void onStomped();
+	virtual bool onUpdate_0();
 };
 NTR_SIZE_GUARD(Object81, 0x4bc);
 

@@ -6,7 +6,8 @@
 // MainProfileTable slot 28  |  ov025  |  profile @ 0x02141800
 class Object28 : public Unk_ov010_020cee34 {
 public:
-	u8 _pad_4b8[0x18];
+	u8 _pad_4b8[0x4];
+	u32 _4bc[5]; // 0x4bc
 	bool (Object28::**_4d0)(); // 0x4d0
 	Vec3_32 _4d4; // 0x4d4
 	u8 _pad_4e4[0x830];
@@ -24,7 +25,9 @@ public:
 	s8 _d49; // 0xd49
 	u8 _pad_d4a[0x1];
 	u8 _d4b; // 0xd4b
-	u8 _pad_d4c[0x4];
+	u8 _pad_d4c[0x2];
+	u8 _d4e; // 0xd4e
+	u8 _pad_d4f[0x1];
 
 	static void *create();
 	inline Object28() {};
@@ -46,7 +49,7 @@ public:
 	virtual bool onHeapCreated();
 	virtual void _24();
 	void func_ov025_0213e604(u32, u32);
-	void func_ov025_0213ebc4(u32);
+	void func_ov025_0213ebc4();
 
 	bool func_ov025_0213e62c();
 	bool func_ov025_0213ec24();
@@ -54,6 +57,9 @@ public:
 	void func_ov025_0213ec68();
 	static bool loadResources();
 	void func_ov025_0213cff0();
+	void func_ov025_0213d280();
+	virtual bool onUpdate_defeated();
+	virtual void _21();
 };
 NTR_SIZE_GUARD(Object28, 0xd50);
 

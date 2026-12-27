@@ -8,7 +8,11 @@ class Object79 : public StageEntity {
 public:
 	u8 _pad0[0x2];
 	BlendModelAnm model; // 0x3f4
-	u8 _pad1[0x274];
+	u8 _pad_4b8[0x1c0];
+	Platform * _678[4]; // 0x678
+	u8 _pad_688[0x80];
+	s32 _708; // 0x708
+	u8 _pad_70c[0x20];
 
 	static void *create();
 	inline Object79() {};
@@ -21,6 +25,7 @@ public:
 
 	virtual void pendingDestroy();
 	static bool loadResources();
+	virtual s32 onDestroy();
 };
 NTR_SIZE_GUARD(Object79, 0x72c);
 

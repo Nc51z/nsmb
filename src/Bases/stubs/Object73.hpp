@@ -45,6 +45,7 @@ public:
 	void func_ov034_02144e14();
 
 	virtual bool onUpdate_0();
+	bool func_ov034_0214467c(Vec3_32 *);
 };
 NTR_SIZE_GUARD(Object73, 0x51c);
 

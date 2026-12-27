@@ -1,4 +1,15 @@
 #include "Object78.hpp"
+#include "../Player/PlayerActor.hpp"
+
+extern s32 data_ov013_0213b6a8[];
+extern s32 data_ov013_0213b6ac[];
+
+struct UnkEntry_ov013_0213b6a8 {
+	s32 _0;
+	s32 _4;
+};
+extern u32 data_ov013_0213b688[];
+extern u32 data_ov013_0213b698[];
 
 bool Object78::_01()
 {
@@ -46,6 +57,56 @@ void Object78::func_ov013_02139044()
 {
 	this->_4c4 = 0x19;
 	this->_4c8 = 0x1a;
+}
+
+bool Object78::func_ov013_02138d74()
+{
+	if (this->position.x + 0x14000 < data_ov000_020cae1c[data_02085a7c] - 0x20000) {
+		return true;
+	}
+	if (this->position.y - 0x14000 > 0x20000 - Game::cameraY[data_02085a7c]) {
+		return true;
+	}
+	if (this->position.y + 0x14000 < -0xe0000 - Game::cameraY[data_02085a7c]) {
+		return true;
+	}
+	return false;
+}
+
+bool Object78::func_ov013_02139df8(s32 arg0)
+{
+	if (this->_4b0 == NULL) {
+		return true;
+	}
+	return (this->*_4b0)(arg0);
+}
+
+bool Object78::onHeapCreated()
+{
+	u32 id = this->settings & 0xf;
+	if (!this->model.create(FS::Cache::getFile(data_ov013_0213b688[id]), 0, 0)) {
+		return false;
+	}
+	if (!this->animationCtrl.createCtrl(&this->model.drawable, FS::Cache::getFile(data_ov013_0213b698[id]), 0, this->model.texture)) {
+		return false;
+	}
+	return true;
+}
+
+void Object78::func_ov013_02139058()
+{
+	u32 id = (this->settings >> 28) & 0xf;
+	this->_4c4 = data_ov013_0213b6a8[id * 2];
+	this->_4c8 = data_ov013_0213b6ac[id * 2];
+}
+
+void Object78::onStageComplete(PlayerActor *player)
+{
+	Vec3_32 pos;
+	pos.set(this->position.x, this->position.y, 0x101000);
+	func_02022220(&pos);
+	func_02012398(0x70, &this->position);
+	this->destroy(true);
 }
 
 void *Object78::create()
