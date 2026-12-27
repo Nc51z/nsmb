@@ -1,5 +1,414 @@
 #include "Object211.hpp"
 
+extern "C" void func_ov000_020a4970(s32, s32, u8, u32, u32);
+extern "C" void func_ov010_020f64ac(PipeModel211 *, Vec3_32 *, u16);
+extern "C" void func_ov010_020f6528(PipeModel211 *, u32, u32, u32, u32, u32, u32);
+extern "C" bool func_ov010_020f6640(PipeModel211 *);
+extern u8 data_02085b20;
+extern AcConfig data_ov010_02122568;
+extern Object211::StateFunc data_ov010_0212702c;
+extern Object211::StateFunc data_ov010_02127034;
+extern Object211::StateFunc data_ov010_0212703c;
+extern Object211::StateFunc data_ov010_02127044;
+extern u16 data_ov010_02127058[];
+extern u16 data_ov010_0212708c[];
+
+void Object211::onStageComplete(PlayerActor *)
+{
+	this->collider.unlink();
+	this->activeCollider.unlink();
+	Base::destroy();
+}
+
+s32 Object211::onCreate()
+{
+	if (!this->prepareResourcesSafe(0x40, Memory_gameHeap)) {
+		return 0;
+	}
+	this->_2c6 = 0x10;
+	Settings211 settings = *(Settings211 *)&this->settings;
+	this->_698 = 0;
+	this->length = settings.length;
+	this->_684 = settings._8;
+	this->_688 = settings._22;
+	this->kind = settings.kind;
+	this->heading = settings.heading;
+	this->_694 = settings.player;
+	this->_64c.x = this->position.x;
+	this->_64c.y = this->position.y;
+	this->_64c.z = this->position.z;
+	s32 half;
+	if ((this->length & 1) == 0) {
+		half = (this->length >> 1) << 16;
+	} else {
+		half = ((this->length >> 1) << 16) + 0x8000;
+	}
+	switch (this->kind) {
+	case 0x0:
+	case 0x1:
+	case 0x2:
+	case 0x3:
+	case 0x4:
+	case 0x5:
+	case 0x6:
+	case 0x7:
+	case 0x8:
+	case 0x9:
+	case 0xa:
+	case 0xb:
+	case 0xc:
+	case 0xd:
+	case 0xe:
+	case 0xf:
+	case 0x10:
+		this->position.x += 0x10000;
+		this->position.y -= half;
+		this->collider.initEx(this, -0x10000, half, 0x10000, -half, (void *)func_ov010_020f5838, (void *)func_ov010_020f5834, (void *)func_ov010_020f5830, 0, 0, NULL);
+		this->activeSize.x = (half >> 12) << 1;
+		this->activeSize.y = (half >> 12) << 1;
+		this->renderSize.x = (half >> 12) << 1;
+		this->renderSize.y = (half >> 12) << 1;
+		break;
+	case 0x19:
+	case 0x1a:
+	case 0x1b:
+	case 0x1c:
+	case 0x1d:
+	case 0x1e:
+	case 0x1f:
+	case 0x20:
+	case 0x21:
+	case 0x22:
+	case 0x23:
+	case 0x24:
+	case 0x25:
+	case 0x26:
+	case 0x27:
+	case 0x28:
+	case 0x29:
+		this->position.x += 0x8000;
+		this->position.y -= half;
+		this->collider.initEx(this, -0x8000, half, 0x8000, -half, (void *)func_ov010_020f5838, (void *)func_ov010_020f5834, (void *)func_ov010_020f5830, 0, 0, NULL);
+		this->_698 = 0x100;
+		this->activeSize.x = (half >> 12) << 1;
+		this->activeSize.y = (half >> 12) << 1;
+		this->renderSize.x = (half >> 12) << 1;
+		this->renderSize.y = (half >> 12) << 1;
+		break;
+	case 0x11:
+	case 0x12:
+	case 0x13:
+	case 0x14:
+	case 0x15:
+	case 0x16:
+	case 0x17:
+	case 0x18:
+		this->position.x += half;
+		this->position.y -= 0x10000;
+		this->collider.initEx(this, -half, 0x10000, half, -0x10000, (void *)func_ov010_020f5838, (void *)func_ov010_020f5834, (void *)func_ov010_020f5830, 0, 0, NULL);
+		this->activeSize.x = (half >> 12) << 1;
+		this->activeSize.y = (half >> 12) << 1;
+		this->renderSize.x = (half >> 12) << 1;
+		this->renderSize.y = (half >> 12) << 1;
+		break;
+	case 0x2a:
+	case 0x2b:
+	case 0x2c:
+	case 0x2d:
+	case 0x2e:
+	case 0x2f:
+	case 0x30:
+	case 0x31:
+		this->position.x += half;
+		this->position.y -= 0x8000;
+		this->collider.initEx(this, -half, 0x8000, half, -0x8000, (void *)func_ov010_020f5838, (void *)func_ov010_020f5834, (void *)func_ov010_020f5830, 0, 0, NULL);
+		this->_698 = 0x100;
+		this->activeSize.x = (half >> 12) << 1;
+		this->activeSize.y = (half >> 12) << 1;
+		this->renderSize.x = (half >> 12) << 1;
+		this->renderSize.y = (half >> 12) << 1;
+		break;
+	}
+	this->_65c.x = this->position.x;
+	this->_65c.y = this->position.y;
+	this->_65c.z = this->position.z;
+	this->rotation.z = 0;
+	u16 kind = this->kind;
+	u32 orientation = 0;
+	if (kind <= 0x10) {
+	} else if (kind <= 0x18) {
+		orientation = 1;
+	} else if (kind <= 0x29) {
+		orientation = 2;
+	} else {
+		orientation = 3;
+	}
+	if (kind >= 0x19) {
+		kind -= 0x19;
+	}
+	func_ov010_020f6528(&this->model, this->length << 16, this->_688, orientation, data_ov010_02127058[kind], data_ov010_0212708c[kind], 0);
+	if (this->kind == 0x15 || this->kind == 0x2e) {
+		this->model._1eb = 1;
+	}
+	this->_66c = 0;
+	switch (this->kind) {
+	case 0x0:
+	case 0x1:
+	case 0x2:
+	case 0x3:
+	case 0x19:
+	case 0x1a:
+	case 0x1b:
+	case 0x1c:
+		this->func_ov010_020f5738(data_ov010_02127044, 0);
+		break;
+	case 0x4:
+	case 0x5:
+	case 0x6:
+	case 0x7:
+	case 0x8:
+	case 0x9:
+	case 0xa:
+	case 0xb:
+	case 0xc:
+	case 0x11:
+	case 0x12:
+	case 0x13:
+	case 0x14:
+	case 0x1d:
+	case 0x1e:
+	case 0x1f:
+	case 0x20:
+	case 0x21:
+	case 0x22:
+	case 0x23:
+	case 0x24:
+	case 0x25:
+	case 0x2a:
+	case 0x2b:
+	case 0x2c:
+	case 0x2d:
+		this->collider.link();
+		this->func_ov010_020f5738(data_ov010_0212702c, 0);
+		break;
+	case 0x15:
+	case 0x16:
+	case 0x17:
+	case 0x18:
+	case 0x2e:
+	case 0x2f:
+	case 0x30:
+	case 0x31:
+		this->collider._60 = 0x1000000;
+		this->collider.link();
+		this->collider._6b = 4;
+		this->func_ov010_020f5738(data_ov010_02127034, 0);
+		break;
+	case 0xd:
+	case 0xe:
+	case 0xf:
+	case 0x10:
+	case 0x26:
+	case 0x27:
+	case 0x28:
+	case 0x29:
+		this->collider._60 = 0x1000000;
+		this->collider.link();
+		this->func_ov010_020f5738(data_ov010_0212703c, 0);
+		break;
+	}
+	return 1;
+}
+
+s32 Object211::onRender()
+{
+	Nitro::func_01ff9010();
+	Nitro::func_02062418(&data_02085b20);
+	Vec3_32 position = this->position;
+	position.x += this->_66c;
+	position.z += 0x1000;
+	func_ov010_020f64ac(&this->model, &position, this->rotation.z);
+	return 1;
+}
+
+bool Object211::onUpdate_0()
+{
+	(this->*this->state)(0);
+	return true;
+}
+
+bool Object211::func_ov010_020f51f0(u32 arg)
+{
+	if (this->step == 0) {
+		this->_670 = 1;
+		this->_69c = 1;
+		this->step++;
+	} else if (this->step == -1) {
+		this->collider.unlink();
+	} else {
+		s32 distance;
+		switch (this->heading) {
+		case 0:
+			distance = this->position.x - this->_65c.x;
+			break;
+		case 1:
+			distance = this->_65c.x - this->position.x;
+			break;
+		case 2:
+			distance = this->_65c.y - this->position.y;
+			break;
+		case 3:
+			distance = this->position.y - this->_65c.y;
+			break;
+		}
+		if (distance >= this->_670 << 15) {
+			if ((u8)(this->collider._6a & 1) == 0) {
+				u8 remaining = this->length - this->_670;
+				switch (this->heading) {
+				case 0:
+					func_ov000_020a4970(this->_64c.x + (this->_670 << 16), this->_64c.y, remaining, this->kind, this->_688);
+					break;
+				case 1:
+					func_ov000_020a4970(this->_64c.x - (this->_670 << 16), this->_64c.y, remaining, this->kind, this->_688);
+					break;
+				case 2:
+					func_ov000_020a4970(this->_64c.x, this->_64c.y - (this->_670 << 16), remaining, this->kind, this->_688);
+					break;
+				case 3:
+					func_ov000_020a4970(this->_64c.x, this->_64c.y + (this->_670 << 16), remaining, this->kind, this->_688);
+					break;
+				}
+				this->destroy(true);
+			} else {
+				this->_670++;
+				if (this->_684 <= this->_670) {
+					func_ov000_020a4970(this->_64c.x, this->_64c.y - (this->_684 << 16), this->length - this->_684, this->kind, this->_688);
+					this->destroy(true);
+				}
+			}
+		} else if ((u8)(this->collider._6a & 1) == 0) {
+			switch (this->heading) {
+			case 0:
+				this->position.x += 0x1000;
+				break;
+			case 1:
+				this->position.x -= 0x1000;
+				break;
+			case 2:
+				this->position.y -= 0x1000;
+				break;
+			case 3:
+				this->position.y += 0x1000;
+				break;
+			}
+			if (this->heading < 2) {
+				this->_69c++;
+				this->model.length = (this->length << 16) - (this->_69c << 12);
+			} else {
+				this->_69c = this->_65c.y - this->position.y;
+				this->model.length = (this->length << 16) - this->_69c;
+			}
+		}
+		this->collider.updatePosition();
+	}
+	return true;
+}
+
+bool Object211::func_ov010_020f548c(u32 arg)
+{
+	if (this->step == 0) {
+		this->activeCollider.init(this, data_ov010_02122568, 0);
+		this->_6a0 = 0xb4;
+		func_02012398(0x89, &this->position);
+		this->step++;
+	} else if (this->step == -1) {
+		this->activeCollider.unlink();
+	} else {
+		this->_6a0--;
+		if (this->_6a0 == 0) {
+			func_ov000_020a4970(this->_64c.x, this->_64c.y, this->length, this->kind, this->_688);
+			this->position.x = this->_65c.x;
+			this->destroy(true);
+		} else if ((this->_6a0 & 2) != 0) {
+			this->_66c = 0x2000;
+		} else {
+			this->_66c = -0x2000;
+		}
+	}
+	return true;
+}
+
+bool Object211::func_ov010_020f5574(u32 arg)
+{
+	if (this->step == 0) {
+		this->velocity.y = 0x6000;
+		this->_6a4.y = 0x400;
+		if (this->heading == 0) {
+			this->velocity.x = 0x7000;
+			this->_6a4.x = -0x100;
+		} else {
+			this->velocity.x = -0x7000;
+			this->_6a4.x = 0x100;
+		}
+		if (this->_694 <= 1) {
+			func_02020300(this->_694, 0x64);
+		}
+		Vec3_32 position = this->_64c;
+		position.x += 0x10000;
+		s32 height;
+		if ((this->length & 1) == 0) {
+			height = this->length << 16;
+		} else {
+			height = (this->length << 16) + 0x8000;
+		}
+		if (this->kind != 1 && this->kind != 0x1a) {
+			position.y -= height;
+		}
+		func_ov010_020e653c(0x15, &position, 0, (s16)this->heading, this->_694, this->_698 | this->_688);
+		this->step++;
+	} else if (this->step != -1) {
+		if (this->kind == 1 || this->kind == 0x1a) {
+			if (this->heading == 0) {
+				this->rotation.z += 0x800;
+			} else {
+				this->rotation.z -= 0x800;
+			}
+		} else {
+			if (this->heading == 0) {
+				this->rotation.z -= 0x800;
+			} else {
+				this->rotation.z += 0x800;
+			}
+		}
+		this->velocity.x += this->_6a4.x;
+		this->velocity.y -= this->_6a4.y;
+		this->func_ov000_0209c85c();
+	}
+	this->destroyInactive(0);
+	return true;
+}
+
+bool Object211::func_ov010_020f5738(StateFunc state, u32 arg)
+{
+	if (this->state != state) {
+		if (this->state != NULL) {
+			this->step = -1;
+			(this->*this->state)(arg);
+		}
+		this->state = state;
+		if (this->state != NULL) {
+			this->step = 0;
+			(this->*this->state)(arg);
+		}
+	}
+	return true;
+}
+
+bool Object211::onHeapCreated()
+{
+	return func_ov010_020f6640(&this->model);
+}
+
 void Object211::func_ov010_020f5830()
 {
 }

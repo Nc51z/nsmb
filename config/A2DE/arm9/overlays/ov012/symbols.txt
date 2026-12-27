@@ -58,7 +58,7 @@ _ZN9Object23613onHeapCreatedEv kind:function(arm,size=0x58) addr:0x02131cac
 _ZN9Object236D0Ev kind:function(arm,size=0x34) addr:0x02131d04
 _ZN9Object236D1Ev kind:function(arm,size=0x2c) addr:0x02131d38
 _ZN9Object236C1Ev kind:function(arm,size=0x60) addr:0x02131d64
-func_ov012_02131dc4 kind:function(arm,size=0x80) addr:0x02131dc4
+_ZN9Object23619func_ov012_02131dc4Ev kind:function(arm,size=0x80) addr:0x02131dc4
 _ZN9Object23613loadResourcesEv kind:function(arm,size=0x34) addr:0x02131e44
 _ZN9Object2366createEv kind:function(arm,size=0x28) addr:0x02131e78
 data_ov012_02131ea0 kind:data(any) addr:0x02131ea0

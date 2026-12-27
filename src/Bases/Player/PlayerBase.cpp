@@ -415,11 +415,11 @@ bool PlayerBase::virt_35()
 {
 	return false;
 }
-bool PlayerBase::virt_36()
+bool PlayerBase::virt_36(StageEntity *, Vec3_32 *, s16, s16)
 {
 	return false;
 }
-bool PlayerBase::virt_37()
+bool PlayerBase::virt_37(StageEntity *, u16, s16, s16, u32, u32, u8)
 {
 	return false;
 }
@@ -518,7 +518,7 @@ bool PlayerBase::func_ov011_0212bfc4()
 	return false;
 }
 
-void PlayerBase::func_ov011_0212bfc0()
+void PlayerBase::func_ov011_0212bfc0(Vec3_32 *)
 {
 }
 

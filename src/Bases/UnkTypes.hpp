@@ -265,7 +265,8 @@ class Unk_ov010_02127324 : public StageEntity {
 public:
 	Vec3_32 _3f4; // 0x3f4
 	Vec2_32 _404; // 0x404
-	u8 _pad0[0x8];
+	PlayerBase *player; // 0x410
+	s32 _414; // 0x414
 	Collider collider; // 0x418
 
 	inline Unk_ov010_02127324() {};
