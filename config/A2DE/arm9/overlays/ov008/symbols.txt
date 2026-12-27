@@ -1401,9 +1401,6 @@ data_ov008_020ee8c8 kind:bss addr:0x020ee8c8
 data_ov008_020ee8cc kind:bss addr:0x020ee8cc
 @2585 kind:bss(size=0xc) addr:0x020ee8d0 local
 data_ov008_020ee8dc kind:bss addr:0x020ee8dc
-data_ov008_020ee8dd kind:bss addr:0x020ee8dd
-data_ov008_020ee8de kind:bss addr:0x020ee8de
-data_ov008_020ee8e4 kind:bss addr:0x020ee8e4
 data_ov008_020ee924 kind:bss addr:0x020ee924
 data_ov008_020ee9a4 kind:bss addr:0x020ee9a4
 data_ov008_020eea24 kind:bss addr:0x020eea24
