@@ -1,4 +1,14 @@
 #include "Object87.hpp"
+#include "../Player/PlayerBase.hpp"
+
+extern "C" void func_0201e864(u32, u32);
+extern "C" void func_0201e744(u32);
+extern "C" void func_0201e35c(u32, u32);
+extern u8 data_02089508[];
+extern u8 data_0208b098[];
+extern u8 data_0208b084;
+
+extern AcConfig data_ov054_0216c088;
 
 extern bool (Object87::*data_ov054_02171760)();
 
@@ -34,6 +44,84 @@ bool Object87::func_ov054_021565ac(bool (Object87::**arg0)())
 		(this->**_408)();
 	}
 	return true;
+}
+
+s32 Object87::onCreate()
+{
+	this->_410 = this->settings & 0xf;
+	this->_411 = (this->settings >> 20) & 0xf;
+	this->_414 = (this->settings >> 4) & 0xf;
+	this->_412 = (this->settings >> 8) & 0xf;
+	this->_416 = (this->settings >> 16) & 3;
+	this->_418 = (this->settings >> 19) & 1;
+	this->_40c = (this->settings >> 28) & 0xf;
+	this->_41e = (this->settings >> 24) & 0xf;
+	this->_41a = 0;
+	this->_41c = 0;
+	this->_420 = 0;
+	this->_412++;
+	this->_414++;
+	s32 width = (this->_412 << 16) >> 1;
+	s32 height = (this->_414 << 16) >> 1;
+	this->_3f4.x = width;
+	this->_3f4.y = -height;
+	this->_3f4.halfWidth = width;
+	this->_3f4.halfHeight = height;
+	this->activeCollider.init(this, data_ov054_0216c088, 0);
+	this->activeCollider.rect = this->_3f4;
+	this->activeCollider.link();
+	this->func_ov054_021565ac(&data_ov054_02171760);
+	return 1;
+}
+
+bool Object87::func_ov054_02156124()
+{
+	if (this->_422 == 0) {
+		this->_422++;
+	} else if (this->_422 != -1) {
+		u8 active = 0;
+		if (this->_33c != 0) {
+			if ((data_0208af3c & this->_334) != 0) {
+				active++;
+			}
+		} else {
+			active++;
+		}
+		if (active != 0) {
+			if (this->_420 == 0) {
+				this->func_ov054_02156274();
+			} else if (this->_420 == 1) {
+				if (this->_41a != 0) {
+					this->_41a--;
+				}
+				if (this->_41c == 2 && this->_41a == 0xa) {
+					Vec3_32 pos(this->_404->position);
+					if (this->_41e == 0) {
+						func_02012290(0x16a, &pos);
+					}
+				}
+				if (this->_41a == 1) {
+					this->func_ov054_021564c0(this->_404);
+				}
+			}
+		}
+	}
+	return true;
+}
+
+void Object87::func_ov054_021564c0(PlayerBase *player)
+{
+	func_0201e864(this->_410, this->_411);
+	if (this->_418 != 0) {
+		data_02089508[player->linked_player] = 8;
+		data_0208b098[player->linked_player] |= 2;
+	}
+	if (this->_411 != 0) {
+		func_0201e744(this->_411);
+		return;
+	}
+	func_0201e35c(data_0208b084, player->linked_player);
+	player->func_ov011_0212bfec();
 }
 
 void *Object87::create()

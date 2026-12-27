@@ -121,6 +121,57 @@ void Object61::func_ov078_0217afac()
 	this->_41f--;
 }
 
+bool Object61::func_ov078_0217ac18()
+{
+	if (this->_426 == 0) {
+		this->_426++;
+		this->_418 = 0;
+		this->_41a = 0;
+		this->_41c = 0;
+		this->_410 = 0;
+		this->_414 = 0;
+	} else if (this->_426 != -1) {
+		Actor *player;
+		if (func_020202a0() == 1) {
+			player = func_020205ec();
+			if (this->func_ov078_0217b060(player)) {
+				this->func_ov078_0217add4((s32)player, 0);
+			}
+		} else {
+			player = (Actor *)Game::getPlayer(0);
+			Actor *luigi = (Actor *)Game::getPlayer(1);
+			if (this->_422 == 0) {
+				u8 active = 0;
+				if (player != NULL && this->func_ov078_0217b060(player)) {
+					active |= 1;
+				}
+				if (luigi != NULL && this->func_ov078_0217b060(luigi)) {
+					active |= 2;
+				}
+				if (active == 3) {
+					if (player->position.x > luigi->position.x) {
+						this->func_ov078_0217add4((s32)player, 0);
+					} else {
+						this->func_ov078_0217add4((s32)luigi, 0);
+					}
+				} else if ((active & 1) != 0) {
+					this->func_ov078_0217add4((s32)player, 0);
+				} else if ((active & 2) != 0) {
+					this->func_ov078_0217add4((s32)luigi, 0);
+				}
+			} else {
+				if (this->func_ov078_0217b060(player)) {
+					this->func_ov078_0217add4((s32)player, 0);
+				}
+				if (this->func_ov078_0217b060(luigi)) {
+					this->func_ov078_0217add4((s32)luigi, 1);
+				}
+			}
+		}
+	}
+	return true;
+}
+
 void *Object61::create()
 {
 	return new Object61();

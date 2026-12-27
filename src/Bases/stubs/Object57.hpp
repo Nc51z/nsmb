@@ -9,14 +9,16 @@ public:
 	u8 _pad_3f2[0x2];
 	bool (Object57::**_3f4)(); // 0x3f4
 	Vec3_32 _3f8[8]; // 0x3f8
-	u8 _pad_478[0x10];
+	s32 _478; // 0x478
+	u8 _pad_47c[0xc];
 	u16 _488[8]; // 0x488
 	u8 _pad_498[0x10];
 	u16 _4a8[8]; // 0x4a8
 	u16 _4b8[8]; // 0x4b8
-	u8 _pad_4c8[0x2];
+	u16 _4c8; // 0x4c8
 	u16 _4ca; // 0x4ca
-	u8 _pad_4cc[0xc];
+	u8 _pad_4cc[0xa];
+	u16 _4d6; // 0x4d6
 	s8 _4d8; // 0x4d8
 	u8 _pad_4d9[0x3];
 
@@ -37,6 +39,8 @@ public:
 	bool func_ov048_021482ec(s32);
 	virtual void _31();
 	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
+	virtual s32 onCreate();
+	void func_ov048_02148238();
 };
 NTR_SIZE_GUARD(Object57, 0x4dc);
 

@@ -85,6 +85,102 @@ bool Object86::func_ov054_02159c94()
 	return true;
 }
 
+bool Object86::func_ov054_021599a4()
+{
+	if (this->_4ab == 0) {
+		this->func_ov054_02159bc4();
+		this->velocity.y = -0x2000;
+		this->_4ab++;
+	} else if (this->_4ab != -1) {
+		this->velocity.y += 0x480;
+		if (this->velocity.y >= 0x2000) {
+			this->velocity.y = 0x2000;
+		}
+		if (this->velocity.y < 0) {
+			this->_3f4.x += 0xe0;
+			if (this->_3f4.x >= 0x1480) {
+				this->_3f4.x = 0x1480;
+			}
+		} else {
+			this->_412 = 0;
+			this->_3f4.x -= 0xe0;
+			if (this->_3f4.x <= 0x1000) {
+				this->_3f4.x = 0x1000;
+			}
+		}
+		this->_3f4.y = this->_3f4.x;
+		this->applyVelocity();
+		if (this->_400 <= this->position.y) {
+			this->position.y = this->_400;
+			this->_40b = 0;
+			this->_40c = 0;
+			this->_3f4.x = 0x1000;
+			this->_3f4.y = 0x1000;
+			this->func_ov054_02159de0(&data_ov054_021717c8);
+			this->_4a8 = 0;
+		}
+	}
+	return true;
+}
+
+bool Object86::func_ov054_02159ab8()
+{
+	if (this->_4ab == 0) {
+		this->func_ov054_02159bc4();
+		this->velocity.y = 0x2000;
+		this->_4ab++;
+	} else if (this->_4ab != -1) {
+		this->velocity.y -= 0x400;
+		if (this->velocity.y <= -0x2000) {
+			this->velocity.y = -0x2000;
+		}
+		if (this->velocity.y > 0) {
+			this->_3f4.x += 0x80;
+			if (this->_3f4.x >= 0x1480) {
+				this->_3f4.x = 0x1480;
+			}
+		} else {
+			this->_3f4.x -= 0x80;
+			if (this->_3f4.x <= 0x1000) {
+				this->_3f4.x = 0x1000;
+			}
+		}
+		this->_3f4.y = this->_3f4.x;
+		this->applyVelocity();
+		if (this->_400 >= this->position.y) {
+			this->position.y = this->_400;
+			this->_40b = 0;
+			this->_40c = 0;
+			this->_3f4.x = 0x1000;
+			this->_3f4.y = 0x1000;
+			this->func_ov054_02159de0(&data_ov054_021717c8);
+			this->_4a8 = 0;
+		}
+	}
+	return true;
+}
+
+void Object86::func_ov054_02159bc4()
+{
+	this->_4aa = 0;
+	this->_4a8 = 1;
+	if ((this->_48c & data_0208af3c) != 0) {
+		this->_4a6 = 1;
+	} else {
+		this->_4a6 = 0;
+	}
+	this->_4a6 ^= 1;
+	if (this->_4a6 == 0) {
+		if (*(u8 *)&this->_33c != 0) {
+			this->setTimedEvent((u8)this->_4a4, 0, 0, 0, 0);
+		}
+	} else {
+		if (*(u8 *)&this->_33c != 0) {
+			this->setTimedEvent((u8)this->_4a4, 0, 1, 0, 0);
+		}
+	}
+}
+
 void *Object86::create()
 {
 	return new Object86();

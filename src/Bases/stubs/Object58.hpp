@@ -7,14 +7,16 @@ class Object58 : public StageEntity {
 public:
 	u8 _pad_3f2[0x2];
 	bool (Object58::**_3f4)(); // 0x3f4
-	u8 _pad_3f8[0x8];
+	s32 _3f8; // 0x3f8
+	s32 _3fc; // 0x3fc
 	s32 _400; // 0x400
-	u8 _pad_404[0x4];
+	u16 _404; // 0x404
+	u8 _pad_406[0x2];
 	u8 _408; // 0x408
 	u8 _409; // 0x409
 	u8 _40a; // 0x40a
 	u8 _40b; // 0x40b
-	u8 _pad_40c[0x1];
+	s8 _40c; // 0x40c
 	s8 _40d; // 0x40d
 	u8 _pad_40e[0x2];
 
@@ -33,6 +35,8 @@ public:
 	bool func_ov042_021472c4(Actor *);
 	virtual s32 onCreate();
 	static bool loadResources();
+	bool func_ov042_02147334();
+	void func_ov042_021471c4(Actor *);
 };
 NTR_SIZE_GUARD(Object58, 0x410);
 

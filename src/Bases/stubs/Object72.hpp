@@ -28,6 +28,7 @@ public:
 	virtual s32 onDestroy();
 	virtual s32 onRender();
 	virtual bool onUpdate_0();
+	virtual s32 onCreate();
 };
 NTR_SIZE_GUARD(Object72, 0x480);
 

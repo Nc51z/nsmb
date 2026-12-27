@@ -1,6 +1,8 @@
 #include "Object57.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern AcConfig data_ov048_02148704;
+
 static inline bool isInvincible(PlayerBase *player)
 {
 	return player->_79c != 0 || player->_7c1 != 0;
@@ -106,6 +108,40 @@ void Object57::damagePlayer(ActiveCollider *collider, PlayerBase *player)
 	}
 	if (player->virt_25(this, 0, 0x4000, 0) && func_020202a0() == 1) {
 		this->_3d2 = 2;
+	}
+}
+
+s32 Object57::onCreate()
+{
+	this->position.z = 0x180000;
+	this->_478 = this->position.y;
+	this->_4c8 = 0;
+	this->scale.set(0x3f00);
+	this->activeCollider.init(this, data_ov048_02148704, 0);
+	this->activeCollider.link();
+	this->accelV = -0x200;
+	this->velocity.set(0, 0x4000, 0);
+	this->centerOffset.set(0, 0x8000, 0);
+	this->_4d6 = 0;
+	for (u8 i = 0; i < 8; i++) {
+		this->_488[i] = 0;
+	}
+	this->func_ov048_021485f4(&data_ov048_02148b80);
+	return 1;
+}
+
+void Object57::func_ov048_02148238()
+{
+	s32 view = data_02085a7c;
+	if (data_ov000_020cace0[view] != 2) {
+		return;
+	}
+	s32 surface = data_ov000_020cae0c[view];
+	if ((this->lastPosition.y <= surface && surface < this->position.y) || (this->position.y <= surface && surface < this->lastPosition.y)) {
+		func_ov054_021646e0(this->position.x, 1);
+		Vec3_32 pos;
+		pos.set(this->position.x, surface, this->position.z);
+		func_020221d8(&pos);
 	}
 }
 

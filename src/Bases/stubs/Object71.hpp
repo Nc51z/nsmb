@@ -32,6 +32,8 @@ public:
 	virtual bool onUpdate_0();
 	virtual s32 onRender();
 	void func_ov054_021674ec(PlayerActor *);
+	void func_ov054_02167414();
+	virtual s32 onCreate();
 };
 NTR_SIZE_GUARD(Object71, 0x484);
 
