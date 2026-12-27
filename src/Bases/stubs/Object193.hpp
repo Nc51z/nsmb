@@ -4,21 +4,25 @@
 #include "../UnkTypes.hpp"
 
 // MainProfileTable slot 193  |  ov090  |  profile @ 0x02185230
+class UnkRope_193 {
+public:
+	Texture texture; // 0x000
+	u8 _pad_08[0xc];
+	UnkRopePoints points; // 0x014
+	u8 _pad_178[0x4];
+	Vec3_32 _17c; // 0x17c
+
+	inline UnkRope_193() {};
+	inline ~UnkRope_193() {};
+};
+NTR_SIZE_GUARD(UnkRope_193, 0x18c);
+
 class Object193 : public Unk_ov010_021256bc {
 public:
 	typedef bool (Object193::*StateFunction)(u32);
 
 	RotatingPlatform rotatingPlatform[3]; // 0x3f4
-	Texture _544; // 0x544
-	u8 _pad0[0xc];
-	Texture _558; // 0x558
-	u8 _pad1[0x14];
-	Vec2_32 _574[9]; // 0x574
-	u8 _pad2[0x20];
-	UnkVec2Entry _600[9]; // 0x600
-	Vec2_32 _690[3]; // 0x690
-	u8 _pad3[0xc];
-	Vec3_32 _6c0; // 0x6c0
+	UnkRope_193 _544; // 0x544
 	u8 _pad4[0x8];
 	Vec3_32 _6d8; // 0x6d8
 	StateFunction updateFunction; // 0x6e8

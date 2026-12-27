@@ -127,7 +127,9 @@ public:
 	u8 _a5;
 	u8 _1c6;
 	s8 _a7;
-	u8 _pad_a8[8];
+	u8 _pad_a8[2];
+	u8 _aa;
+	u8 _pad_ab[5];
 
 	ActiveCollider();
 	virtual ~ActiveCollider();

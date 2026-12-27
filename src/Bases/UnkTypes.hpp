@@ -230,8 +230,9 @@ public:
 };
 NTR_SIZE_GUARD(Unk_ov100_021891cc, 0x48c);
 
-class Unk_ov096_02186ce4 : public RotatingPlatform {
+class Unk_ov096_02186ce4 {
 public:
+	RotatingPlatform platform; // 0x000
 	Vec2_32 _70; // 0x070
 	Vec2_32 _7c; // 0x07c
 	u8 _pad_88[0x4];
@@ -1115,3 +1116,18 @@ public:
 	~Unk_ov129_020ead20();
 };
 NTR_SIZE_GUARD(Unk_ov129_020ead20, 0x30);
+
+class UnkRopePoints {
+public:
+	Texture texture; // 0x000
+	u8 _pad_08[0x14];
+	Vec2_32 _1c[9]; // 0x01c
+	u8 _pad_88[0x20];
+	UnkVec2Entry _a8[9]; // 0x0a8
+	Vec2_32 _138[3]; // 0x138
+	u8 _pad_15c[0x8];
+
+	inline UnkRopePoints() {};
+	inline ~UnkRopePoints() {};
+};
+NTR_SIZE_GUARD(UnkRopePoints, 0x164);
