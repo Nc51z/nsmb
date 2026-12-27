@@ -7,7 +7,7 @@
 class Object23 : public StageEntity {
 public:
 	ModelAnm modelAnm; // 0x3f4
-	u8 _pad0[0x8];
+	bool (Object23::*_49c)(s32); // 0x49c
 	Vec3_32 _4a4; // 0x4a4
 	Vec3_32 _4b4; // 0x4b4
 	Vec2_32 _4c4; // 0x4c4
@@ -17,7 +17,7 @@ public:
 	u8 _598; // 0x598
 	u8 _599; // 0x599
 	u8 _59a; // 0x59a
-	u8 _pad_59b[0x1];
+	s8 _59b; // 0x59b
 
 	static void *create();
 	inline Object23() {};
@@ -33,6 +33,13 @@ public:
 	virtual bool _01();
 	virtual s32 onDestroy();
 	virtual bool onHeapCreated();
+	bool func_ov032_0214353c(bool (Object23::*)(s32), s32);
+	virtual void _22();
+	bool func_ov032_021434d4(s32);
+	void func_ov032_021432a8();
+	virtual void stopVelocity();
+	void func_ov032_02143468();
+	virtual bool onUpdate_0();
 };
 NTR_SIZE_GUARD(Object23, 0x59c);
 

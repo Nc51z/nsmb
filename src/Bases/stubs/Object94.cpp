@@ -1,6 +1,12 @@
 #include "Object94.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern "C" void func_0200b510(void *, void *, u32, u32, s32, u32);
+extern u8 data_ov011_0212f018[];
+extern s16 data_ov010_02121768[];
+extern s16 data_ov010_02121740[];
+extern bool (Object94::*data_ov010_0212615c)();
+
 extern "C" void func_0200b44c(void *);
 
 void Object94::pendingDestroy()
@@ -90,6 +96,81 @@ void Object94::_11()
 	if (this->_340 == 7 || this->_340 == 9) {
 		func_0200b44c(this->_3f4);
 	}
+}
+
+void Object94::func_ov010_020de080(u8 arg0, u32 arg1)
+{
+	this->linked_player = 0;
+	this->activeSize.x = 0x90;
+	this->activeSize.y = 0xa0;
+	this->viewOffset.x = 0;
+	this->viewOffset.y = 0x10;
+	this->renderSize.x = 0;
+	this->renderSize.y = 0;
+	if (arg1 >= 3) {
+		arg1 = 2;
+	}
+	this->velocity.x = data_ov010_02121768[arg0 + arg1 * 2];
+	this->velocity.y = data_ov010_02121740[arg1];
+	this->direction = arg0;
+	Object94::_18();
+	this->activeCollider._26 &= ~0x10;
+	this->_2c6 = 0x8000;
+	this->_340 = 9;
+}
+
+void Object94::_42(u32 arg0, u32 arg1, u32 arg2, u8 arg3)
+{
+	StageEntity::_42(arg0, arg1, arg2, arg3);
+	func_0200b510(this->_3f4, data_ov011_0212f018, 1, 1, 0x1000, 3);
+	this->_471 = true;
+}
+
+void Object94::_19()
+{
+	StageEntity::_19();
+	this->_438 &= ~0x2700000;
+	this->_444 &= ~0x300000;
+	this->_450 &= ~0x2700000;
+	this->collisionMgr.func_ov000_020ab010(this, &this->_444, &this->_438, &this->_450, 0);
+	this->collisionMgr._25e = -1;
+	this->_473 = 0;
+	this->func_ov010_020e0558(data_ov010_0212615c);
+}
+
+bool Object94::func_ov010_020e04d0()
+{
+	if (this->_470 != 0) {
+		u16 angle = this->rotation.x;
+		if (this->direction != 0) {
+			angle -= 0x800;
+			if (angle < 0x8000) {
+				angle = 0x8000;
+			}
+		} else {
+			angle += 0x800;
+			if (angle > 0x8000) {
+				angle = 0x8000;
+			}
+		}
+		this->rotation.x = angle;
+	}
+	return (this->*_40c)();
+}
+
+bool Object94::func_ov010_020e0558(bool (Object94::*arg0)())
+{
+	if (this->_40c != arg0) {
+		if (this->_40c != NULL) {
+			this->_473 = -1;
+			(this->*_40c)();
+		}
+		this->_414 = this->_40c;
+		this->_40c = arg0;
+		this->_473 = 0;
+		(this->*_40c)();
+	}
+	return true;
 }
 
 void *Object94::create()

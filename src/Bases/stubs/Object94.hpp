@@ -8,7 +8,9 @@ class Object94 : public StageEntity {
 public:
 	u8 _pad_3f2[0x2];
 	u32 _3f4[6]; // 0x3f4
-	u8 _pad_40c[0x2c];
+	bool (Object94::*_40c)(); // 0x40c
+	bool (Object94::*_414)(); // 0x414
+	u8 _pad_41c[0x1c];
 	s32 _438; // 0x438
 	u8 _pad_43c[0x8];
 	s32 _444; // 0x444
@@ -25,6 +27,8 @@ public:
 	u8 _pad_46f[0x1];
 	u8 _470; // 0x470
 	u8 _471; // 0x471
+	u8 _pad_472[0x1];
+	s8 _473; // 0x473
 
 	static void *create();
 	inline Object94() {};
@@ -42,6 +46,12 @@ public:
 	void func_ov010_020de06c();
 	void func_ov010_020de1c8();
 	virtual void _11();
+	virtual void _18();
+	virtual void _42(u32, u32, u32, u8);
+	void func_ov010_020de080(u8, u32);
+	bool func_ov010_020e0558(bool (Object94::*)());
+	virtual void _19();
+	bool func_ov010_020e04d0();
 };
 NTR_SIZE_GUARD(Object94, 0x474);
 
