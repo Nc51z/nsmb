@@ -1,27 +1,37 @@
 #pragma once
 #include "../StageEntity.hpp"
 #include "../../AAA.hpp"
-#include "../../graphics/3d//modelanm.hpp"
+#include "../../graphics/3d/modelanm.hpp"
+#include "../../Scenes/MainMenuScene.hpp"
 
 class Object313_Unknwon {
-	public:
-	u8 _pad[0x14];
-	Vec3_32 _14;
+public:
+	bool active;
+	u8 _pad0[0x3];
+	s16 rotationY; // 0x04
+	u8 _pad1[0xa];
+	s32 scale; // 0x10
+	Vec3_32 position; // 0x14
+
 	Object313_Unknwon();
 	~Object313_Unknwon();
 };
+NTR_SIZE_GUARD(Object313_Unknwon, 0x24);
 
 // MainProfileTable slot 313  |  ov009  |  profile @ 0x020db134
 class Object313 : public Actor {
 public:
-	ModelAnm model;
-	u32 _1c8;
-	Object313_Unknwon _____[2];
+	ModelAnm model; // 0x120
+	TitleScreenCutscene *cutscene; // 0x1c8
+	Object313_Unknwon items[2]; // 0x1cc
 
 	static void *create();
 	Object313();
 	inline ~Object313() {};
 
+	virtual s32 onCreate();
+	virtual s32 onUpdate();
+	virtual s32 onRender();
 	virtual s32 onDestroy();
 
 	virtual bool onHeapCreated();
