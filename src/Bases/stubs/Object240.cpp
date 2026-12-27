@@ -46,12 +46,14 @@ s32 Unk_ov010_02124048::onRender()
 	Vec3_32 position = this->position;
 	Vec3_16 rotation = this->rotation;
 	Actor::wrapPosition((u32)&position, (u32)&rotation, 1);
+	s32 offsetY;
+	u8 priority;
 	u32 sprite = data_ov010_02121488[this->_4f0];
 	if (sprite == 0) {
 		sprite = data_ov010_0212944c;
 	}
-	s32 offsetY = this->_3f4.y << 3;
-	u32 priority = 0x10;
+	offsetY = this->_3f4.y << 3;
+	priority = 0x10;
 	if (this->_4f4 == 1) {
 		offsetY = 0x8000;
 		priority = 0;
