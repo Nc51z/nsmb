@@ -17,6 +17,9 @@ struct SaveState {
 };
 
 class Actor;
+struct CutsceneFlag {
+	s32 value;
+};
 class TitleScreenCutscene
 {
       public:
@@ -27,9 +30,14 @@ class TitleScreenCutscene
 	u8 _pad3[0x14];
 	void *_30;
 	void *_34;
-	u8 _pad1[0x8c];
+	u8 _pad1[0x8];
+	s32 _40;
+	u8 _pad4[0x80];
 	u32 _c4;
-	u8 _pad2[0x83e];
+	u8 _pad2[0x24];
+	CutsceneFlag _ec; /* if set, Mario and Luigi make no footstep sounds */
+	u8 _pad5[0x815];
+	u8 _905;
 	u8 _906; /* if set, actors of the cutscene skip their update */
 	u8 _907; /* if set, actors of the cutscene skip their render */
 	TitleScreenCutscene();

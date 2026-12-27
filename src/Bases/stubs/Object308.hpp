@@ -1,21 +1,93 @@
 #pragma once
 #include "../StageEntity.hpp"
 #include "../../AAA.hpp"
-#include "../../graphics/3d/model.hpp"
+#include "../../Scenes/MainMenuScene.hpp"
+#include "../../player/model.hpp"
 
-class Object308_Model : public Model { // TODO: Is this in a seperate file?
-	public:
+// Wraps the player model used by the title screen cutscene
+class Object308_Model { // TODO: Is this in a seperate file?
+public:
+	PlayerModel playerModel; // 0x004
+	u8 _pad0[0x4];
+	s32 animationID; // 0x3cc
+	u8 _pad1[0x8];
+
 	Object308_Model();
+	virtual ~Object308_Model();
+
+	bool create(bool isLuigi, s32 id);
+	void update();
+	void render(Vec3_32 *scale);
+	void setVariant(s32 id);
+	void setAnimation(s32 id, bool keepFrame);
+
+	inline u32 getFrame()
+	{
+		return this->playerModel.getCurrentAnimationFrame();
+	}
+	inline bool finished()
+	{
+		return this->playerModel.animationFinished();
+	}
 };
+NTR_SIZE_GUARD(Object308_Model, 0x3d8);
 
 // MainProfileTable slot 308  |  ov009  |  profile @ 0x020daea0
+// Mario and Luigi in the title screen cutscene
 class Object308 : public Actor {
 public:
-	Object308_Model model;
-	u8 _pad0[0x368];
+	enum Settings {
+		Luigi = 1,
+		StartIdle = 2,
+		ShrinkOffscreen = 4,
+	};
+
+	Object308_Model model;	       // 0x120
+	void (Object308::*state)();    // 0x4f8
+	s32 stateID;		       // 0x500
+	TitleScreenCutscene *cutscene; // 0x504
+	s32 stateTimer;		       // 0x508
+	s32 angle;		       // 0x50c
+	s32 startX;		       // 0x510
+	s32 trailEffect;	       // 0x514
+
 	static void *create();
+	static bool loadResources();
 	inline Object308() {};
 	inline ~Object308() {};
+
+	s32 onCreate();
+	s32 onUpdate();
+	s32 onRender();
+	void pendingDestroy();
+	s32 onDestroy();
+	bool onHeapCreated();
+
+	void setState(s32 id);
+	void playFootstep(u32 lastFrame);
+	void func_ov009_020d75ac();
+
+	inline void setRotationY(s16 y)
+	{
+		this->rotation.x = 0;
+		this->rotation.y = y;
+		this->rotation.z = 0;
+	}
+	inline void setLastRotationY(s16 y)
+	{
+		this->lastRotation.x = 0;
+		this->lastRotation.y = y;
+		this->lastRotation.z = 0;
+	}
+	inline void updateEarthPosition()
+	{
+		this->position.x = _FixedSin((u16)(s16)this->angle) * 0xf6 + 0xbb000;
+		this->position.y = -(_FixedCos((u16)(s16)this->angle) * 0xf6 + 0x181000);
+	}
+	inline void updateDepthPosition()
+	{
+		this->position.y = -0xa0000 - _FixedSin((u16)(s16)this->angle) * 20;
+	}
 
 	void func_ov009_020d5e1c();
 	void func_ov009_020d5eb0();
@@ -62,6 +134,6 @@ public:
 	void func_ov009_020d7298();
 	void func_ov009_020d72f8();
 };
+NTR_SIZE_GUARD(Object308, 0x518);
 
 extern ActorProfile Object308_Profile;
-
