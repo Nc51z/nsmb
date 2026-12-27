@@ -8,7 +8,11 @@ class Object230 : public StageEntity {
 public:
 	RotatingPlatform rotatingPlatform[2]; // 0x3f4
 	Unk_ov088_0217e550 _4d4[2]; // 0x4d4
-	u8 _pad0[0x30];
+	u8 _pad_53c[0x20];
+	s16 _55c; // 0x55c
+	u8 _pad_55e[0x6];
+	s16 _564; // 0x564
+	u8 _pad_566[0x6];
 
 	static void *create();
 	inline Object230() {};

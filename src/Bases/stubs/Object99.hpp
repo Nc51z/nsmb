@@ -9,7 +9,7 @@ public:
 	ModelAnm modelAnm; // 0x3f4
 	Model model; // 0x49c
 	u8 _pad0[0x8];
-	ActiveCollider activeCollider; // 0x534
+	ActiveCollider _534; // 0x534
 	Vec3_32 _5e4; // 0x5e4
 	u8 _pad1[0xc];
 

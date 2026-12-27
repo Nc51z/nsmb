@@ -8,7 +8,11 @@ class Object192 : public Unk_ov010_021256bc {
 public:
 	RotatingPlatform rotatingPlatform[3]; // 0x3f4
 	TexturePair texturePair; // 0x544
-	u8 _pad0[0x3c];
+	u8 _pad_564[0x2c];
+	s32 _590; // 0x590
+	u8 _pad_594[0x6];
+	s8 _59a; // 0x59a
+	u8 _pad_59b[0x5];
 
 	static void *create();
 	inline Object192() {};
@@ -18,6 +22,10 @@ public:
 	static bool loadResources();
 	void func_ov049_02147ea8();
 	void func_ov049_02147ce4();
+
+	bool func_ov049_021478a0();
+	bool func_ov049_02147a7c();
+	void func_ov049_02147bac(u32);
 };
 NTR_SIZE_GUARD(Object192, 0x5a0);
 

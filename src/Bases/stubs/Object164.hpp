@@ -15,6 +15,8 @@ public:
 	inline ~Object164() {};
 
 	static bool loadResources();
+
+	virtual s32 onDestroy();
 };
 NTR_SIZE_GUARD(Object164, 0x570);
 

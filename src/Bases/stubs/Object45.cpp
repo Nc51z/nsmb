@@ -1,5 +1,8 @@
 #include "Object45.hpp"
 
+extern "C" bool func_ov010_020cdb80(s32, s32, s32);
+extern "C" bool func_ov010_020cdc4c(s32, s32);
+
 extern "C" void func_ov057_02173a74();
 
 bool Object45::loadResources()
@@ -8,6 +11,11 @@ bool Object45::loadResources()
 	FS::Cache::loadFile(0x60d, false);
 	func_ov057_02173a74();
 	return true;
+}
+
+void Object45::func_ov057_02175128()
+{
+	func_ov010_020cdb80(this->_874.x, this->_874.y, (u16)(func_ov010_020cdc4c(this->_874.x, this->_874.y) | 0x10));
 }
 
 void *Object45::create()

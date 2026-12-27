@@ -8,6 +8,19 @@ bool Object126::loadResources()
 	return true;
 }
 
+s32 Object126::onDestroy()
+{
+	this->activeCollider.unlink();
+	this->_1298.unlink();
+	return 1;
+}
+
+void Object126::pendingDestroy()
+{
+	this->activeCollider.unlink();
+	this->_1298.unlink();
+}
+
 void *Object126::create()
 {
 	return new Object126();

@@ -12,6 +12,27 @@ bool Object222::loadResources()
 	return true;
 }
 
+void Object216::func_ov120_0218caa8()
+{
+	if ((((u32)this->settings >> 24) & 3) == 2) {
+		this->_60c = this->_614 + this->_618;
+	} else if ((this->settings & 0x8000000) != 0) {
+		this->_608 = 0;
+		this->_60c = 0;
+	} else {
+		this->_608 = this->_614;
+		this->_60c = this->_614;
+	}
+}
+
+bool Object216::func_ov120_0218d070()
+{
+	if (this->model.create(FS::Cache::getFile(0x554), 0, 0)) {
+		return 1;
+	}
+	return 0;
+}
+
 void *Object216::create()
 {
 	return new Object216();

@@ -8,6 +8,16 @@ bool Object302::loadResources()
 	return true;
 }
 
+s32 Object302::onUpdate()
+{
+	if (this->modelAnm.frameController.finished()) {
+		this->destroy();
+	}
+	this->modelAnm.frameController.update();
+	this->animation.animation->frame = this->modelAnm.frameController.currentFrame;
+	return 1;
+}
+
 void *Object302::create()
 {
 	return new Object302();

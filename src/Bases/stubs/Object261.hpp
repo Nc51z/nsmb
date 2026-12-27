@@ -11,7 +11,11 @@ public:
 	Model _52c; // 0x52c
 	Animation _5bc; // 0x5bc
 	Animation _5dc; // 0x5dc
-	u8 _pad0[0x24];
+	u8 _pad_5fc[0x9];
+	u8 _605; // 0x605
+	u8 _pad_606[0x12];
+	s8 _618; // 0x618
+	u8 _pad_619[0x7];
 	Vec3_32 _620; // 0x620
 	Vec2_32 _630; // 0x630
 	u8 _pad1[0x18];
@@ -25,6 +29,8 @@ public:
 	virtual bool _01();
 	virtual void pendingDestroy();
 	static bool loadResources();
+
+	bool func_ov054_0215ccb4();
 };
 NTR_SIZE_GUARD(Object261, 0x778);
 

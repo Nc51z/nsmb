@@ -23,6 +23,14 @@ bool Object263::onUpdate_0()
 	return true;
 }
 
+bool Object263::func_ov118_0218cc64()
+{
+	if (this->_3fc == 0) {
+		this->_3fc++;
+	}
+	return 1;
+}
+
 void *Object263::create()
 {
 	return new Object263();

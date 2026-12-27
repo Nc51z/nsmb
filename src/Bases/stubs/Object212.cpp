@@ -9,6 +9,18 @@ bool Object212::loadResources()
 	return true;
 }
 
+bool Object212::func_ov116_0218dd6c(u32 arg0)
+{
+	if (this->_6c0 == 0) {
+		this->activeCollider.unlink();
+		if (arg0 == 0) {
+			func_02012398(0xb6, &this->position);
+		}
+		this->_6c0++;
+	}
+	return 1;
+}
+
 void *Object212::create()
 {
 	return new Object212();

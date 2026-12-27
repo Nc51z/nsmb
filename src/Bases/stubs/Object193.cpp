@@ -1,5 +1,7 @@
 #include "Object193.hpp"
 
+extern "C" bool func_ov090_0217e854(void *);
+
 extern "C" bool func_ov010_020daecc();
 extern "C" void func_ov090_0217e878();
 extern "C" void func_ov090_02182cac();
@@ -14,6 +16,11 @@ bool Object193::loadResources()
 {
 	func_ov090_0217e878();
 	return func_ov010_020daecc();
+}
+
+bool Object193::onHeapCreated()
+{
+	return func_ov090_0217e854(&this->_544);
 }
 
 void *Object193::create()

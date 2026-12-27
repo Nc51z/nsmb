@@ -18,6 +18,8 @@ public:
 
 	virtual void pendingDestroy();
 	static bool loadResources();
+
+	virtual s32 onDestroy();
 };
 
 extern ActorProfile Object233_Profile;

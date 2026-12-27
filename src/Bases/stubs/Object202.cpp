@@ -8,6 +8,12 @@ bool Object202::loadResources()
 	return true;
 }
 
+bool Object202::func_ov010_020f7e48()
+{
+	this->collider.updatePosition();
+	return 1;
+}
+
 void *Object202::create()
 {
 	return new Object202();

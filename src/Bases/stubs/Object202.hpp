@@ -13,6 +13,8 @@ public:
 	inline ~Object202() {};
 
 	static bool loadResources();
+
+	bool func_ov010_020f7e48();
 };
 NTR_SIZE_GUARD(Object202, 0x4f4);
 

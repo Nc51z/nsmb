@@ -6,6 +6,42 @@ bool Object179::loadResources()
 	return true;
 }
 
+void Object179::func_ov100_0218581c()
+{
+	this->_46c = 0;
+}
+
+void Object179::func_ov100_02186778()
+{
+	this->_479 = 0;
+	this->func_ov100_021868b0();
+}
+
+void Object179::func_ov100_0218688c()
+{
+	this->_496 = 0x1000;
+	this->scale.x = 0x1000;
+	this->scale.y = 0x1000;
+	this->scale.z = 0x1000;
+	this->_4a2 = 2;
+}
+
+void Object179::func_ov100_021868d0()
+{
+	this->_496 = 0;
+	this->_498 = 0x1000;
+	this->_49a = 0x2000;
+	this->_4a2 = 1;
+}
+
+void Object179::func_ov100_021869dc()
+{
+	this->_496 = 0;
+	this->_498 = 0x1000;
+	this->_49a = 0;
+	this->_4a2 = 0;
+}
+
 void *Object179::create()
 {
 	return new Object179();

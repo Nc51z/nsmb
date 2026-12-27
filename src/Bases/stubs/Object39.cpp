@@ -4,6 +4,37 @@ void Object39::pendingDestroy()
 {
 }
 
+bool Object39::func_ov066_021779e4()
+{
+	this->_5d4 -= 0x5c;
+	if (this->_5d4 < 0x2280) {
+		if ((this->_5da & 2) != 0) {
+			this->visible = 1;
+		} else {
+			this->visible = 0;
+		}
+		this->_5da++;
+		if (this->_5d4 <= 0) {
+			return 1;
+		}
+	}
+	return 0;
+}
+
+void Object39::func_ov066_02177a40()
+{
+	this->modelAnm[1].init(2, 0x40000000, 0x800, 0);
+	this->_5e0 |= 2;
+	this->_5b4.x = this->position.x;
+	this->_5b4.y = this->position.y;
+	this->_5b4.z = this->position.z;
+	this->_5c4.x = this->rotation.x;
+	this->_5c4.y = this->rotation.y;
+	this->_5c4.z = this->rotation.z;
+	this->_5d0 = 0x1000;
+	this->activeCollider.unlink();
+}
+
 void *Object39::create()
 {
 	return new Object39();

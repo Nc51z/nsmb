@@ -61,6 +61,22 @@ bool Object74::loadResources()
 	return true;
 }
 
+void Object74::func_ov078_0217a564(u32 arg0)
+{
+	this->_59c -= arg0;
+	if (this->_59c <= 0x1000) {
+		this->_59c = 0x1000;
+	}
+	this->modelAnm.frameController.speed = this->_59c;
+}
+
+void Object74::func_ov078_0217a8d4()
+{
+	if (this->_5a8 == 0) {
+		this->_4bc.unlink();
+	}
+}
+
 void *Object74::create()
 {
 	return new Object74();

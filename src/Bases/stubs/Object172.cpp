@@ -1,5 +1,7 @@
 #include "Object172.hpp"
 
+extern "C" bool func_ov106_02189ae0(void *);
+
 s32 Object172::onDestroy()
 {
 	this->func_ov106_0218a6a8();
@@ -8,6 +10,14 @@ s32 Object172::onDestroy()
 
 void Object172::func_ov106_0218aad4()
 {
+}
+
+bool Object172::onHeapCreated()
+{
+	if (!this->model.create(FS::Cache::getFile(0x5ca), 0, 0)) {
+		return false;
+	}
+	return func_ov106_02189ae0(&this->texture);
 }
 
 void *Object172::create()

@@ -22,6 +22,18 @@ bool Object109::loadResources()
 	return true;
 }
 
+bool Object109::onHeapCreated()
+{
+	if (!this->_3f4.create(FS::Cache::getFile(0x56d), 0, 0)) {
+		return false;
+	}
+	if (!this->_484.create(&this->_3f4.drawable, FS::Cache::getFile(0x56e), 0, this->_3f4.texture)) {
+		return false;
+	}
+	this->_484.animation->frame = 0;
+	return true;
+}
+
 void *Object109::create()
 {
 	return new Object109();

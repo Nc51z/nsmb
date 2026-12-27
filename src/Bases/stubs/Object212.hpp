@@ -14,13 +14,17 @@ public:
 	Vec3_32 _668; // 0x668
 	Vec3_32 _678; // 0x678
 	Vec3_16 _688; // 0x688
-	u8 _pad1[0x34];
+	u8 _pad_694[0x2c];
+	s16 _6c0; // 0x6c0
+	u8 _pad_6c2[0x6];
 
 	static void *create();
 	inline Object212() {};
 	inline ~Object212() {};
 
 	static bool loadResources();
+
+	bool func_ov116_0218dd6c(u32);
 };
 NTR_SIZE_GUARD(Object212, 0x6c8);
 

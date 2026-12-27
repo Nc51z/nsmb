@@ -10,6 +10,12 @@ void Object233::pendingDestroy()
 {
 }
 
+s32 Object233::onDestroy()
+{
+	this->_3f4.unlink();
+	return 1;
+}
+
 void *Object233::create()
 {
 	return new Object233();

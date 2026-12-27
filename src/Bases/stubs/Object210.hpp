@@ -15,7 +15,13 @@ public:
 	Vec3_32 _52c; // 0x52c
 	Vec3_16 _53c; // 0x53c
 	Vec3_32 _548[7]; // 0x548
-	u8 _pad1[0x24];
+	u8 _pad_5b8[0x18];
+	u16 _5d0; // 0x5d0
+	u8 _pad_5d2[0x4];
+	u16 _5d6; // 0x5d6
+	u8 _pad_5d8[0x2];
+	s8 _5da; // 0x5da
+	u8 _pad_5db[0x1];
 
 	static void *create();
 	inline Object210() {};
@@ -29,6 +35,8 @@ public:
 	void func_ov118_0218eb98();
 
 	static bool loadResources();
+
+	virtual s32 onDestroy();
 };
 NTR_SIZE_GUARD(Object210, 0x5dc);
 

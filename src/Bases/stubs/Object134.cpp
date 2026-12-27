@@ -1,5 +1,15 @@
 #include "Object134.hpp"
 
+bool Object134::loadResources()
+{
+	FS::Cache::loadFile(0x571, false);
+	FS::Cache::loadFile(0x570, false);
+	func_0200b83c(0x17);
+	func_0200b83c(0x1a);
+	func_0200b83c(0x1b);
+	return true;
+}
+
 void *Object134::create()
 {
 	return new Object134();
@@ -16,4 +26,4 @@ void (Object134::*data_ov123_0218f7b0)() = &Object134::func_ov123_0218cbbc;
 void (Object134::*data_ov123_0218f7a8)() = &Object134::func_ov123_0218cb5c;
 
 // 0x0218f3e8
-ActorProfile Object134_Profile = { Object134::create, 134, 152, NULL /* TODO: 0x0218d768 */ };
+ActorProfile Object134_Profile = { Object134::create, 134, 152, Object134::loadResources };

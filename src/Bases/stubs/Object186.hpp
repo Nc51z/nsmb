@@ -19,6 +19,8 @@ public:
 	virtual s32 onDestroy();
 	void func_ov088_0217f300();
 	void func_ov088_0217f0b0();
+
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object186, 0x690);
 

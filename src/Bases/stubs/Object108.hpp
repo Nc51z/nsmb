@@ -15,6 +15,8 @@ public:
 	static void *create();
 	inline Object108() {};
 	inline ~Object108() {};
+
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object108, 0x85c);
 

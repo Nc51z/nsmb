@@ -1,5 +1,7 @@
 #include "Object183.hpp"
 
+extern "C" bool func_ov010_020db1b4(void *, s32);
+
 s32 Object183::onDestroy()
 {
 	this->func_ov096_02186a7c();
@@ -8,6 +10,14 @@ s32 Object183::onDestroy()
 
 void Object183::func_ov096_02186614()
 {
+}
+
+bool Object183::onHeapCreated()
+{
+	if (!this->model.create(FS::Cache::getFile(0x587), 0, 0)) {
+		return false;
+	}
+	return func_ov010_020db1b4(&this->textureVec3, 0x588);
 }
 
 void *Object183::create()

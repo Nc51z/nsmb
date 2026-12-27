@@ -1,5 +1,7 @@
 #include "Object129.hpp"
 
+extern "C" bool func_02022020(s32);
+
 void Object129::_22()
 {
 }
@@ -22,6 +24,23 @@ void Object129::_27()
 
 void Object129::entityCollision()
 {
+}
+
+void Object129::func_ov017_02131ff0()
+{
+	func_02022020(this->_520);
+	func_02022020(this->_524);
+}
+
+void Object129::func_ov017_02132068()
+{
+	func_02022020(this->_518);
+	func_02022020(this->_51c);
+}
+
+void Object129::func_ov017_02132f30(u32 arg0)
+{
+	this->_4bc = arg0;
 }
 
 void *Object129::create()

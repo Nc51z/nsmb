@@ -29,6 +29,40 @@ void Object128::entityCollision()
 {
 }
 
+void Object128::func_ov016_02132658()
+{
+	this->_82c = this->_8ec.x - this->position.x;
+	this->_830 = (this->_8ec.y - this->position.y) - 0x2000;
+	this->activeCollider.rect.x = this->_82c;
+	this->activeCollider.rect.y = this->_830;
+	this->activeCollider.rect.halfWidth = this->_834;
+	this->activeCollider.rect.halfHeight = this->_838;
+	this->_83c = this->_8ac.x - this->position.x;
+	this->_840 = this->_8ac.y - this->position.y;
+	this->_56c.rect.x = this->_83c;
+	this->_56c.rect.y = this->_840;
+	this->_56c.rect.halfWidth = this->_844;
+	this->_56c.rect.halfHeight = this->_848;
+	this->_84c = this->_8bc.x - this->position.x;
+	this->_850 = this->_8bc.y - this->position.y;
+	this->_61c.rect.x = this->_84c;
+	this->_61c.rect.y = this->_850;
+	this->_61c.rect.halfWidth = this->_854;
+	this->_61c.rect.halfHeight = this->_858;
+	this->_85c = this->_8cc.x - this->position.x;
+	this->_860 = this->_8cc.y - this->position.y;
+	this->_6cc.rect.x = this->_85c;
+	this->_6cc.rect.y = this->_860;
+	this->_6cc.rect.halfWidth = this->_864;
+	this->_6cc.rect.halfHeight = this->_868;
+	this->_86c = this->_8dc.x - this->position.x;
+	this->_870 = this->_8dc.y - this->position.y;
+	this->_77c.rect.x = this->_86c;
+	this->_77c.rect.y = this->_870;
+	this->_77c.rect.halfWidth = this->_874;
+	this->_77c.rect.halfHeight = this->_878;
+}
+
 void *Object128::create()
 {
 	return new Object128();

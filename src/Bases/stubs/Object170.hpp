@@ -9,13 +9,17 @@ public:
 	u8 _pad0[0x8];
 	Model model; // 0x3fc
 	RotatingPlatform rotatingPlatform; // 0x48c
-	u8 _pad1[0xc];
+	u8 _pad_4fc[0x8];
+	s8 _504; // 0x504
+	u8 _pad_505[0x3];
 
 	static void *create();
 	inline Object170() {};
 	inline ~Object170() {};
 
 	static bool loadResources();
+
+	bool func_ov048_021478e0();
 };
 NTR_SIZE_GUARD(Object170, 0x508);
 

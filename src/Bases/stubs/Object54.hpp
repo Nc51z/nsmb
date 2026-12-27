@@ -9,13 +9,29 @@ class Object54 : public StageEntity {
 public:
 	ModelAnm _3f4;
 	Model _49c;
-	u8 _pad0[0x58];
+	u8 _pad_52c[0x2c];
+	s32 _558; // 0x558
+	u8 _pad_55c[0x8];
+	s32 _564; // 0x564
+	u8 _pad_568[0x8];
+	s32 _570; // 0x570
+	u8 _pad_574[0x8];
+	u16 _57c; // 0x57c
+	u16 _57e; // 0x57e
+	u8 _580; // 0x580
+	u8 _581; // 0x581
+	u8 _pad_582[0x2];
 	static void *create();
 	inline Object54() {};
 	inline ~Object54() {};
 
 	virtual void pendingDestroy();
 	static bool loadResources();
+
+	virtual void _13();
+	virtual void _12();
+	virtual void _16();
+	virtual void _15();
 };
 
 extern ActorProfile Object54_Profile;

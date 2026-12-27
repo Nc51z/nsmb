@@ -9,7 +9,7 @@ public:
 	Model model; // 0x3f4
 	AnimationCtrl animationCtrl; // 0x484
 	u8 _pad0[0x4];
-	ActiveCollider activeCollider[32]; // 0x4b4
+	ActiveCollider _4b4[32]; // 0x4b4
 	Vec3_32 _1ab4[32]; // 0x1ab4
 	u8 _pad1[0x10];
 

@@ -20,6 +20,8 @@ public:
 	virtual void _24();
 	static bool loadResources();
 	void func_ov070_02177314();
+
+	virtual bool onHeapCreated();
 };
 
 extern ActorProfile Object109_Profile;

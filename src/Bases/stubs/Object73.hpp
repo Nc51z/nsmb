@@ -6,7 +6,9 @@
 // MainProfileTable slot 73  |  ov034  |  profile @ 0x02145388
 class Object73 : public Unk_ov010_020cee34 {
 public:
-	u8 _pad0[0x64];
+	u8 _pad_4b8[0x54];
+	u16 _50c; // 0x50c
+	u8 _pad_50e[0xe];
 
 	static void *create();
 	inline Object73() {};
@@ -28,6 +30,11 @@ public:
 
 	virtual void _36();
 	static bool loadResources();
+
+	bool func_ov034_02144794();
+	bool func_ov034_02144980();
+	bool func_ov034_02144800(u32);
+	void func_ov034_02144a6c(u32);
 };
 NTR_SIZE_GUARD(Object73, 0x51c);
 

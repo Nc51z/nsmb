@@ -25,6 +25,27 @@ bool Object127::playerCollision(ActiveCollider *collider, ActiveCollider *other)
 	return StageEntity::playerCollision(collider, other);
 }
 
+void Object127::func_ov071_02178534()
+{
+	if ((this->_4ca & 7) == 0) {
+		this->_4d0 -= 0x30;
+	}
+}
+
+bool Object127::func_ov071_02178630()
+{
+	if (this->_4ca != 0) {
+		this->func_ov071_02178550();
+		this->func_ov071_021785b8();
+	} else {
+		this->scale.x = 0x1200;
+		this->scale.y = 0x1200;
+		this->scale.z = 0x1200;
+		this->_4d0 = 0x120;
+	}
+	return 1;
+}
+
 void *Object127::create()
 {
 	return new Object127();

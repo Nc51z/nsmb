@@ -12,8 +12,12 @@ public:
 	Vec3_32 _4b4; // 0x4b4
 	Vec2_32 _4c4; // 0x4c4
 	Vec2_32 _4d0; // 0x4d0
-	ActiveCollider activeCollider; // 0x4dc
-	u8 _pad1[0x10];
+	ActiveCollider _4dc; // 0x4dc
+	u8 _pad_58c[0xc];
+	u8 _598; // 0x598
+	u8 _pad_599[0x1];
+	u8 _59a; // 0x59a
+	u8 _pad_59b[0x1];
 
 	static void *create();
 	inline Object23() {};
@@ -23,6 +27,8 @@ public:
 	virtual void _27();
 	virtual void pendingDestroy();
 	static bool loadResources();
+
+	void func_ov032_02142e88();
 };
 NTR_SIZE_GUARD(Object23, 0x59c);
 

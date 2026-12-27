@@ -134,7 +134,7 @@ public:
 	u16 _2c8; /* 0x2C8 */
 	u16 _2ca;	 /* 0x2CA */
 	u8 _2cc;	 /* 0x2CC */
-	u8 _pad9[0x1];
+	u8 _2cd; // 0x2cd
 	u32 _2d0; /* 0x2D0 */
 	UnkTouch12 _2d4[2]; /* 0x2D4 */
 	UnkTouch16 _2ec[2]; /* 0x2EC */

@@ -1,9 +1,19 @@
 #include "Object130.hpp"
 
+extern "C" void func_ov101_02186cac(void *, s32);
+
 bool Object130::loadResources()
 {
 	FS::Cache::loadFile(0x553, false);
 	FS::Cache::loadFile(0x552, false);
+	return true;
+}
+
+bool Object130::onUpdate_0()
+{
+	func_ov101_02186cac(this, 0);
+	this->modelAnm.frameController.update();
+	this->destroyInactive(0);
 	return true;
 }
 

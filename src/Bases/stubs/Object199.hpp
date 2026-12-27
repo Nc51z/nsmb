@@ -11,11 +11,16 @@ public:
 	Unk_ov118_0218f870 _af8[2]; // 0xaf8
 	Vec2_32 _b38[34]; // 0xb38
 	Vec2_32 _cd0[129]; // 0xcd0
-	u8 _pad1[0x14];
+	u8 _pad_12dc[0x4];
+	s32 _12e0; // 0x12e0
+	u8 _pad_12e4[0xc];
 
 	static void *create();
 	inline Object199() {};
 	inline ~Object199() {};
+
+	virtual s32 onDestroy();
+	void func_ov118_0218f6a8();
 };
 NTR_SIZE_GUARD(Object199, 0x12f0);
 

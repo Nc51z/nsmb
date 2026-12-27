@@ -28,6 +28,8 @@ public:
 	static bool loadResources();
 	void func_ov090_02182c94();
 	bool func_ov090_021830a4();
+
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object193, 0x710);
 

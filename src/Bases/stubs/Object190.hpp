@@ -16,13 +16,19 @@ public:
 	u8 _pad2[0xc];
 	Vec3_32 _6c4; // 0x6c4
 	Vec2_32 _6d4; // 0x6d4
-	u8 _pad3[0xc];
+	u8 _pad_6e0[0x4];
+	s16 _6e4; // 0x6e4
+	s16 _6e6; // 0x6e6
+	u8 _pad_6e8[0x4];
 
 	static void *create();
 	inline Object190() {};
 	inline ~Object190() {};
 
 	static bool loadResources();
+
+	virtual bool onHeapCreated();
+	s32 func_ov090_02180bd4();
 };
 NTR_SIZE_GUARD(Object190, 0x6ec);
 

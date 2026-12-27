@@ -6,7 +6,9 @@
 // MainProfileTable slot 29  |  ov067  |  profile @ 0x02176770
 class Object29 : public Unk_ov010_020cee34 {
 public:
-	u8 _pad0[0x1c];
+	u8 _pad_4b8[0x10];
+	s32 _4c8; // 0x4c8
+	u8 _pad_4cc[0x8];
 
 	static void *create();
 	inline Object29() {};
@@ -17,6 +19,8 @@ public:
 
 	virtual s32 onDestroy();
 	virtual void _24();
+
+	virtual void pendingDestroy();
 };
 NTR_SIZE_GUARD(Object29, 0x4d4);
 

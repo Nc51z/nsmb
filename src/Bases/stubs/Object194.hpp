@@ -24,6 +24,9 @@ public:
 	inline ~Object194() {};
 
 	static bool loadResources();
+
+	virtual s32 onDestroy();
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object194, 0x600);
 

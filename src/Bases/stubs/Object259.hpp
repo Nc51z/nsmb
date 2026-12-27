@@ -15,7 +15,11 @@ public:
 	Collider collider; // 0x61c
 	u8 _pad2[0x3c];
 	Vec3_32 _6c4; // 0x6c4
-	u8 _pad3[0x34];
+	u8 _pad_6d4[0x24];
+	u16 _6f8; // 0x6f8
+	u8 _pad_6fa[0x4];
+	u16 _6fe; // 0x6fe
+	u8 _pad_700[0x8];
 
 	static void *create();
 	inline Object259() {};
@@ -37,6 +41,12 @@ public:
 	virtual void _23();
 	virtual void _30();
 	static bool loadResources();
+
+	virtual s32 onDestroy();
+	virtual void _31();
+	virtual void _26();
+	bool func_ov069_02177424();
+	void func_ov069_02177c08();
 };
 NTR_SIZE_GUARD(Object259, 0x708);
 

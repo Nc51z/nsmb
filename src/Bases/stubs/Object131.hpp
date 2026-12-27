@@ -10,12 +10,21 @@ public:
 	ModelAnm modelAnm; // 0x4b8
 	Model model[6]; // 0x560
 	Unk_ov013_02138988 _8c0[8]; // 0x8c0
-	u8 _pad0[0x8c];
+	u8 _pad_9e0[0x82];
+	s16 _a62; // 0xa62
+	u8 _pad_a64[0x4];
+	s8 _a68; // 0xa68
+	u8 _pad_a69[0x3];
 	Vec3_32 _a6c; // 0xa6c
 	Vec3_32 _a7c; // 0xa7c
 	Vec3_32 _a8c; // 0xa8c
 	Vec3_32 _a9c; // 0xa9c
-	u8 _pad1[0x40];
+	u8 _pad_aac[0xc];
+	s32 _ab8; // 0xab8
+	s32 _abc; // 0xabc
+	u8 _pad_ac0[0x14];
+	s8 _ad4; // 0xad4
+	u8 _pad_ad5[0x17];
 	ActiveCollider _aec; // 0xaec
 	ActiveCollider _b9c; // 0xb9c
 	CollisionManager collisionManager; // 0xc4c
@@ -33,6 +42,16 @@ public:
 	void func_ov013_02137298();
 	void func_ov013_021372ac();
 	bool func_ov013_02137328(u32, u32);
+
+	void func_ov013_02130010();
+	void func_ov013_02130368();
+	bool func_ov013_02135c90(u32, u32, u32);
+	s32 func_ov013_02135d0c(u32, u32, u32);
+	bool func_ov013_02135d5c(u32, u32, u32);
+	void func_ov013_0213772c();
+	bool func_ov013_0212fdcc(u32, u32, u32);
+	bool func_ov013_0212fd78(u32, u32, u32);
+	bool func_ov013_021376d8();
 };
 NTR_SIZE_GUARD(Object131, 0xd0c);
 

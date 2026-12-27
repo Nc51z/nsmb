@@ -13,13 +13,22 @@ public:
 	u8 _pad1[0x8];
 	Vec3_32 _5b4; // 0x5b4
 	Vec3_16 _5c4; // 0x5c4
-	u8 _pad2[0x14];
+	s32 _5d0; // 0x5d0
+	s32 _5d4; // 0x5d4
+	u8 _pad_5d8[0x2];
+	u16 _5da; // 0x5da
+	u8 _pad_5dc[0x4];
+	u8 _5e0; // 0x5e0
+	u8 _pad_5e1[0x3];
 
 	static void *create();
 	inline Object39() {};
 	inline ~Object39() {};
 
 	virtual void pendingDestroy();
+
+	bool func_ov066_021779e4();
+	void func_ov066_02177a40();
 };
 NTR_SIZE_GUARD(Object39, 0x5e4);
 

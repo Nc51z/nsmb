@@ -32,6 +32,24 @@ s32 Object230::onDestroy()
 	return 1;
 }
 
+void Object230::func_ov088_0217df3c()
+{
+	this->rotation.z -= this->_55c;
+	if (this->rotation.z <= 0) {
+		this->func_ov088_0217de68(5);
+	}
+	this->func_ov088_0217dd7c();
+}
+
+void Object230::func_ov088_0217e07c()
+{
+	this->rotation.z += this->_55c;
+	if (this->rotation.z >= this->_564) {
+		this->func_ov088_0217de68(2);
+	}
+	this->func_ov088_0217dd7c();
+}
+
 void *Object230::create()
 {
 	return new Object230();

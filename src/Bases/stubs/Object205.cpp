@@ -6,6 +6,14 @@ bool Object205::loadResources()
 	return true;
 }
 
+bool Object205::func_ov059_02174514()
+{
+	if (this->_4fc == 0) {
+		this->_4fc++;
+	}
+	return 1;
+}
+
 void *Object205::create()
 {
 	return new Object205();

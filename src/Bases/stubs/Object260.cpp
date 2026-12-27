@@ -22,6 +22,43 @@ bool Object260::loadResources()
 	return true;
 }
 
+bool Object260::func_ov054_0215b270(u32 arg0)
+{
+	if (this->_5c8 == 0) {
+		this->collider._6b = 0;
+		this->collider._6b = 0x10;
+		this->_5f5 = 1;
+		this->_5f8 = 0;
+		this->_5fc = arg0;
+		this->_5bc = 1;
+		this->_5f4 = 1;
+		this->_5c8++;
+	} else if (this->_5c8 != -1) {
+		if (this->_5f5 != 0) {
+			this->_5f8++;
+			this->_5f8 &= 0x1f;
+			if (this->_5f8 == 0) {
+				this->_5f5 = 0;
+			}
+		}
+		this->_5f4 = 2;
+	}
+	return 1;
+}
+
+bool Object260::func_ov054_0215b308()
+{
+	if (this->_5c8 == 0) {
+		this->collider._6b = 0;
+		this->collider._6b = 0x10;
+		this->_5f4 = 1;
+		this->_5c8++;
+	} else if (this->_5c8 != -1) {
+		this->_5f4 = 2;
+	}
+	return 1;
+}
+
 void *Object260::create()
 {
 	return new Object260();

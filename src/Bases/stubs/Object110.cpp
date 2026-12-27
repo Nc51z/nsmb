@@ -26,6 +26,21 @@ bool Object110::loadResources()
 	return true;
 }
 
+bool Object110::func_ov068_02178c78()
+{
+	if (this->_5a0 == 0) {
+		this->_3f4.init(0, 0, 0x800, 0);
+		this->_52c.init(0, 0, 0x800, 0);
+		this->_5a0++;
+	} else if (this->_5a0 != -1) {
+		this->func_ov068_02178d24();
+		this->_3f4.frameController.update();
+		this->_52c.update();
+		this->_558.animation->frame = this->_52c.frameController.currentFrame;
+	}
+	return 1;
+}
+
 void *Object110::create()
 {
 	return new Object110();

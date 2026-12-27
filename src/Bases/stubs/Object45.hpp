@@ -24,6 +24,8 @@ public:
 	inline ~Object45() {};
 
 	static bool loadResources();
+
+	void func_ov057_02175128();
 };
 NTR_SIZE_GUARD(Object45, 0x8a8);
 

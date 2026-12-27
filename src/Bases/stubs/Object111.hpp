@@ -15,7 +15,7 @@ public:
 	Animation animation[5]; // 0x12cc
 	Vec3_32 _136c[5]; // 0x136c
 	u8 _pad3[0x14];
-	ActiveCollider activeCollider[5]; // 0x13d0
+	ActiveCollider _13d0[5]; // 0x13d0
 	u8 _pad4[0x88];
 
 	static void *create();

@@ -13,7 +13,27 @@ public:
 	ActiveCollider _61c; // 0x61c
 	ActiveCollider _6cc; // 0x6cc
 	ActiveCollider _77c; // 0x77c
-	u8 _pad1[0x60];
+	s32 _82c; // 0x82c
+	s32 _830; // 0x830
+	s32 _834; // 0x834
+	s32 _838; // 0x838
+	s32 _83c; // 0x83c
+	s32 _840; // 0x840
+	s32 _844; // 0x844
+	s32 _848; // 0x848
+	s32 _84c; // 0x84c
+	s32 _850; // 0x850
+	s32 _854; // 0x854
+	s32 _858; // 0x858
+	s32 _85c; // 0x85c
+	s32 _860; // 0x860
+	s32 _864; // 0x864
+	s32 _868; // 0x868
+	s32 _86c; // 0x86c
+	s32 _870; // 0x870
+	s32 _874; // 0x874
+	s32 _878; // 0x878
+	u8 _pad_87c[0x10];
 	Vec3_32 _88c; // 0x88c
 	Vec3_32 _89c; // 0x89c
 	Vec3_32 _8ac; // 0x8ac
@@ -53,6 +73,8 @@ public:
 	virtual void _26();
 	virtual void _27();
 	virtual void entityCollision();
+
+	void func_ov016_02132658();
 };
 NTR_SIZE_GUARD(Object128, 0x988);
 

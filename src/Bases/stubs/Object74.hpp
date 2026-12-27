@@ -7,8 +7,12 @@
 class Object74 : public Unk_ov010_020cee34 {
 public:
 	u8 _pad0[0x4];
-	ActiveCollider activeCollider; // 0x4bc
-	u8 _pad1[0x54];
+	ActiveCollider _4bc; // 0x4bc
+	u8 _pad_56c[0x30];
+	s32 _59c; // 0x59c
+	u8 _pad_5a0[0x8];
+	s32 _5a8; // 0x5a8
+	u8 _pad_5ac[0x14];
 
 	static void *create();
 	inline Object74() {};
@@ -30,6 +34,8 @@ public:
 	static bool loadResources();
 	void func_ov078_0217a8d4();
 	void func_ov078_0217a888();
+
+	void func_ov078_0217a564(u32);
 };
 NTR_SIZE_GUARD(Object74, 0x5c0);
 

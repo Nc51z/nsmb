@@ -40,6 +40,76 @@ void Object131::func_ov013_021372ac()
 	func_ov010_020f982c(7, this->_2be);
 }
 
+void Object131::func_ov013_02130010()
+{
+	if (this->_a68 == 0) {
+		this->blendModelAnm.pushAnimation(0xc, 4, 0, 0x800, 0);
+	}
+}
+
+void Object131::func_ov013_02130368()
+{
+	if (this->_a68 == 1) {
+		this->blendModelAnm.pushAnimation(0x10, 0xa, 0x40000000, 0xc00, 0);
+	}
+}
+
+bool Object131::func_ov013_02135c90(u32, u32 arg1, u32 arg2)
+{
+	if (this->velocity.x < 0) {
+		s32 value = this->_ab8;
+		if (this->func_ov013_0212fdcc(this->velocity.x, arg1, arg2) <= value && this->blendModelAnm.frameController.currentFrame == 0x29800) {
+			return 1;
+		}
+	} else if (this->velocity.x > 0) {
+		s32 value = this->_abc;
+		if (this->func_ov013_0212fd78(this->velocity.x, arg1, arg2) >= (value - 0x10000) && this->blendModelAnm.frameController.currentFrame == 0x2000) {
+			return 1;
+		}
+	}
+	return 0;
+}
+
+s32 Object131::func_ov013_02135d0c(u32, u32 arg1, u32 arg2)
+{
+	if (this->velocity.x < 0) {
+		s32 value = this->_ab8;
+		if (this->func_ov013_0212fdcc(this->velocity.x, arg1, arg2) <= value) {
+			return 1;
+		}
+	} else if (this->velocity.x > 0) {
+		s32 value = this->_abc;
+		if (this->func_ov013_0212fd78(this->velocity.x, arg1, arg2) >= (value - 0x2000)) {
+			return 2;
+		}
+	}
+	return 0;
+}
+
+bool Object131::func_ov013_02135d5c(u32, u32 arg1, u32 arg2)
+{
+	if (this->velocity.x < 0) {
+		s32 value = this->_ab8;
+		if (this->func_ov013_0212fdcc(this->velocity.x, arg1, arg2) <= value && this->blendModelAnm.frameController.currentFrame == 0x29800) {
+			return 1;
+		}
+	} else if (this->velocity.x > 0) {
+		s32 value = this->_abc;
+		if (this->func_ov013_0212fd78(this->velocity.x, arg1, arg2) >= (value - 0x8000) && this->blendModelAnm.frameController.currentFrame == 0x2000) {
+			return 1;
+		}
+	}
+	return 0;
+}
+
+void Object131::func_ov013_0213772c()
+{
+	this->_a62++;
+	this->_a62 &= 1;
+	this->_ad4 = -1;
+	this->func_ov013_021376d8();
+}
+
 void *Object131::create()
 {
 	return new Object131();

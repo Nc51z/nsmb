@@ -18,6 +18,14 @@ bool Object98::loadResources()
 	return true;
 }
 
+void Object98::_26()
+{
+	this->func_ov000_0209ab90(1, 0, 0x18000, this->linked_player);
+	func_020200d4(this->linked_player, 0xa);
+	this->direction = this->_3ee;
+	this->func_ov023_0213d0b8();
+}
+
 void *Object98::create()
 {
 	return new Object98();

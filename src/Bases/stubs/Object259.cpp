@@ -1,5 +1,7 @@
 #include "Object259.hpp"
 
+extern "C" bool func_0201c01c(void *);
+
 bool Object259::onUpdate_defeated()
 {
 	this->updateVerticalVelocity();
@@ -25,6 +27,46 @@ bool Object259::loadResources()
 	FS::Cache::loadFile(0x50e, false);
 	FS::Cache::loadFile(0x511, false);
 	return true;
+}
+
+s32 Object259::onDestroy()
+{
+	if (this->_6f8 == 0) {
+		func_0201c01c(&this->rotatingPlatform);
+	} else {
+		this->collider.unlink();
+	}
+	return 1;
+}
+
+bool Object259::func_ov069_02177424()
+{
+	if (this->_6fe != 0) {
+		return 1;
+	}
+	return 0;
+}
+
+void Object259::_31()
+{
+	if (this->_6f8 == 0) {
+		func_0201c01c(&this->rotatingPlatform);
+	} else {
+		this->collider.unlink();
+	}
+	StageEntity::_31();
+}
+
+void Object259::_26()
+{
+	this->func_ov069_02177c08();
+	if (this->_6f8 == 0) {
+		func_0201c01c(&this->rotatingPlatform);
+	} else {
+		this->collider.unlink();
+	}
+	func_020200d4(this->linked_player, 0xa);
+	StageEntity::_31();
 }
 
 void *Object259::create()

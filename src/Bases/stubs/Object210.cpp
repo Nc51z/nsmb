@@ -1,9 +1,38 @@
 #include "Object210.hpp"
 
+extern "C" bool func_0201c01c(void *);
+
 bool Object210::loadResources()
 {
 	FS::Cache::loadFile(0x608, false);
 	return true;
+}
+
+void Object210::func_ov118_0218e698()
+{
+	this->_5d0 = 0x5a;
+}
+
+void Object210::func_ov118_0218ea2c()
+{
+	if (this->_5da >= 0) {
+		this->_5d0 = 0;
+	} else {
+		func_0201c01c(&this->rotatingPlatform);
+		this->_5d0 = 0xa;
+	}
+	this->_5d6 = 0x40;
+}
+
+void Object210::func_ov118_0218eb98()
+{
+	this->_5da = 0;
+}
+
+s32 Object210::onDestroy()
+{
+	func_0201c01c(&this->rotatingPlatform);
+	return 1;
 }
 
 void *Object210::create()

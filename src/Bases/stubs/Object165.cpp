@@ -12,6 +12,13 @@ void Object165::func_ov010_020dcb28()
 {
 }
 
+bool Object165::func_ov010_020dc970()
+{
+	this->collider.updatePosition();
+	this->destroyInactive(0);
+	return 1;
+}
+
 void *Object165::create()
 {
 	return new Object165();

@@ -8,7 +8,7 @@ class Object101 : public StageEntity {
 public:
 	ModelAnm modelAnm; // 0x3f4
 	u8 _pad0[0x8];
-	ActiveCollider activeCollider; // 0x4a4
+	ActiveCollider _4a4; // 0x4a4
 	u8 _pad1[0x1c];
 	Vec3_32 _570; // 0x570
 	Vec3_32 _580; // 0x580
@@ -22,6 +22,8 @@ public:
 	static bool loadResources();
 	void func_ov081_0217a8d4();
 	void func_ov081_0217aa28();
+
+	virtual s32 onDestroy();
 };
 NTR_SIZE_GUARD(Object101, 0x598);
 

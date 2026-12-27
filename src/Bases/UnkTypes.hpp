@@ -210,7 +210,11 @@ NTR_SIZE_GUARD(Unk_ov100_02188fe8, 0x45c);
 
 class Unk_ov100_021891cc : public Unk_ov100_02188fe8 {
 public:
-	u8 _pad0[0x20];
+	u8 _pad_45c[0x10];
+	s32 _46c; // 0x46c
+	u8 _pad_470[0x9];
+	u8 _479; // 0x479
+	u8 _pad_47a[0x2];
 	Vec3_32 _47c; // 0x47c
 
 	inline Unk_ov100_021891cc() {};

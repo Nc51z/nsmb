@@ -1,5 +1,8 @@
 #include "Object241.hpp"
 
+extern "C" bool func_ov010_020ceec8(void *);
+extern "C" bool func_ov010_020cefd0(void *);
+
 void Object241::pendingDestroy()
 {
 }
@@ -11,6 +14,15 @@ s32 Object241::onRender()
 
 void Object241::_21()
 {
+}
+
+void Object241::func_ov010_020d56b0()
+{
+	if (this->Pad5[0] == 2) {
+		func_ov010_020ceec8(this);
+	} else {
+		func_ov010_020cefd0(this);
+	}
 }
 
 void *Object241::create()

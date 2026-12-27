@@ -6,11 +6,21 @@
 // MainProfileTable slot 176  |  ov010  |  profile @ 0x02126e2c
 class Object176 : public Unk_ov010_02126d18 {
 public:
-	u8 _pad0[0x30];
+	u8 _pad_4a8[0x18];
+	u32 _4c0; // 0x4c0
+	u8 _pad_4c4[0xc];
+	s16 _4d0; // 0x4d0
+	s16 _4d2; // 0x4d2
+	s8 _4d4; // 0x4d4
+	u8 _pad_4d5[0x3];
 
 	static void *create();
 	inline Object176() {};
 	inline ~Object176() {};
+
+	void func_ov010_020e9bcc();
+	bool func_ov010_020e9c8c();
+	bool func_ov010_020e9d0c();
 };
 NTR_SIZE_GUARD(Object176, 0x4d8);
 

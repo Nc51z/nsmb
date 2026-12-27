@@ -8,7 +8,10 @@ class Object124 : public Unk_ov010_02123dc4 {
 public:
 	u8 _pad0[0x8];
 	Vec2_32 _4a4[2]; // 0x4a4
-	u8 _pad1[0x1c];
+	u8 _pad_4bc[0x17];
+	s8 _4d3; // 0x4d3
+	s8 _4d4; // 0x4d4
+	u8 _pad_4d5[0x3];
 
 	static void *create();
 	inline Object124() {};
@@ -26,6 +29,9 @@ public:
 	void func_ov110_0218a3a4();
 	void func_ov110_0218a3a8();
 	void func_ov110_0218a5a4();
+
+	void func_ov110_0218a2ac();
+	bool func_ov110_0218a2ec(u32);
 };
 NTR_SIZE_GUARD(Object124, 0x4d8);
 

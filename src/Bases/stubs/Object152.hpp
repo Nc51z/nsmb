@@ -14,6 +14,8 @@ public:
 	inline ~Object152() {};
 
 	static bool loadResources();
+
+	virtual bool onUpdate_0();
 };
 NTR_SIZE_GUARD(Object152, 0x4d4);
 

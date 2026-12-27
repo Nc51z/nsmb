@@ -8,7 +8,7 @@ class Object143 : public StageEntity {
 public:
 	ModelAnm modelAnm[5]; // 0x3f4
 	u8 _pad0[0x24];
-	ActiveCollider activeCollider[5]; // 0x760
+	ActiveCollider _760[5]; // 0x760
 	Vec3_32 _ad0; // 0xad0
 	Vec3_32 _ae0[48]; // 0xae0
 	u8 _pad1[0x1e0];

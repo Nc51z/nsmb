@@ -1,5 +1,7 @@
 #include "Object190.hpp"
 
+extern "C" bool func_ov090_0217e9c0(void *);
+
 extern "C" bool func_ov010_020daecc();
 extern "C" void func_ov090_0217e9e4();
 
@@ -7,6 +9,16 @@ bool Object190::loadResources()
 {
 	func_ov090_0217e9e4();
 	return func_ov010_020daecc();
+}
+
+s32 Object190::func_ov090_02180bd4()
+{
+	return ((s16)(-this->_6e6) >> 2) - this->_6e4;
+}
+
+bool Object190::onHeapCreated()
+{
+	return func_ov090_0217e9c0(&this->texturePair);
 }
 
 void *Object190::create()

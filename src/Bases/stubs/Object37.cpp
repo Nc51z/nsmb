@@ -68,6 +68,18 @@ bool Object37::loadResources()
 	return true;
 }
 
+void Object37::func_ov024_0213df50()
+{
+	if (this->_4e4 == 0) {
+		func_02022b64(0x1c, &this->position);
+		func_02022b64(0x1d, &this->position);
+	} else {
+		func_02022b64(0x1e, &this->position);
+		func_02022b64(0x1f, &this->position);
+		func_02022b64(0x20, &this->position);
+	}
+}
+
 void *Object37::create()
 {
 	return new Object37();

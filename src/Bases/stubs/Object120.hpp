@@ -6,7 +6,9 @@
 // MainProfileTable slot 120  |  ov108  |  profile @ 0x0218aef0
 class Object120 : public Unk_ov010_020cee34 {
 public:
-	u8 _pad0[0x74];
+	u8 _pad_4b8[0x44];
+	s32 _4fc; // 0x4fc
+	u8 _pad_500[0x2c];
 
 	static void *create();
 	inline Object120() {};
@@ -30,6 +32,9 @@ public:
 	virtual void _23();
 	static bool loadResources();
 	void func_ov108_0218ab00();
+
+	virtual bool onUpdate_defeated();
+	bool func_ov108_0218a82c(u32);
 };
 NTR_SIZE_GUARD(Object120, 0x52c);
 

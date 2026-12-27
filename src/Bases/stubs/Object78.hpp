@@ -8,10 +8,14 @@ class Object78 : public StageEntity {
 public:
 	Model model; // 0x3f4
 	AnimationCtrl animationCtrl; // 0x484
-	u8 _pad0[0x1c];
+	u8 _pad_4b0[0x14];
+	s32 _4c4; // 0x4c4
+	s32 _4c8; // 0x4c8
 	Vec2_32 _4cc; // 0x4cc
 	Vec2_32 _4d8; // 0x4d8
-	u8 _pad1[0x10];
+	u8 _pad_4e4[0xa];
+	s16 _4ee; // 0x4ee
+	u8 _pad_4f0[0x4];
 
 	static void *create();
 	inline Object78() {};
@@ -22,6 +26,11 @@ public:
 	virtual void pendingDestroy();
 	void func_ov013_02139004();
 	void func_ov013_02139010();
+
+	void func_ov013_02138f28();
+	void func_ov013_0213901c();
+	void func_ov013_02139030();
+	void func_ov013_02139044();
 };
 NTR_SIZE_GUARD(Object78, 0x4f4);
 

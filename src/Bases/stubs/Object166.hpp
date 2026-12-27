@@ -18,6 +18,8 @@ public:
 	static void *create2();
 
 	void func_ov010_020dda54();
+
+	bool func_ov010_020dd474();
 };
 NTR_SIZE_GUARD(Object166, 0x568);
 

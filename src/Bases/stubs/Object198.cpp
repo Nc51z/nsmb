@@ -1,11 +1,29 @@
 #include "Object198.hpp"
 
+extern "C" bool func_0201c01c(void *);
+extern "C" bool func_ov088_0217f5cc(void *);
+
 extern "C" void func_ov088_0217f5fc();
 
 bool Object198::loadResources()
 {
 	func_ov088_0217f5fc();
 	return true;
+}
+
+s32 Object198::onDestroy()
+{
+	if (this->_4c4 != 0) {
+		this->_4d1 = 1;
+		return 0;
+	}
+	func_0201c01c(&this->rotatingPlatform);
+	return 1;
+}
+
+bool Object198::onHeapCreated()
+{
+	return func_ov088_0217f5cc(&this->texture);
 }
 
 void *Object198::create()

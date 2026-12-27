@@ -20,6 +20,12 @@ bool Object101::loadResources()
 	return true;
 }
 
+s32 Object101::onDestroy()
+{
+	this->_4a4.unlink();
+	return 1;
+}
+
 void *Object101::create()
 {
 	return new Object101();

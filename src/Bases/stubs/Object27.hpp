@@ -8,7 +8,7 @@ class Object27 : public StageEntity {
 public:
 	Model model; // 0x3f4
 	SegmentPlatform segmentPlatform; // 0x484
-	ActiveCollider activeCollider; // 0x4f4
+	ActiveCollider _4f4; // 0x4f4
 	u8 _pad0[0x40];
 
 	static void *create();

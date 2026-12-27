@@ -9,10 +9,19 @@ public:
 	ModelAnm modelAnm; // 0x3f4
 	Model _49c; // 0x49c
 	Model _52c; // 0x52c
-	u8 _pad0[0x10];
+	u8 _5bc; // 0x5bc
+	u8 _pad_5bd[0xb];
+	s8 _5c8; // 0x5c8
+	u8 _pad_5c9[0x3];
 	Vec3_32 _5cc; // 0x5cc
 	Vec2_32 _5dc; // 0x5dc
-	u8 _pad1[0x20];
+	u8 _pad_5e8[0xc];
+	u8 _5f4; // 0x5f4
+	s8 _5f5; // 0x5f5
+	u8 _pad_5f6[0x2];
+	s32 _5f8; // 0x5f8
+	s32 _5fc; // 0x5fc
+	u8 _pad_600[0x8];
 	CollisionManager collisionManager; // 0x608
 	Collider collider; // 0x6c0
 
@@ -24,6 +33,9 @@ public:
 	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
 	virtual void pendingDestroy();
 	static bool loadResources();
+
+	bool func_ov054_0215b270(u32);
+	bool func_ov054_0215b308();
 };
 NTR_SIZE_GUARD(Object260, 0x72c);
 

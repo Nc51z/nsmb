@@ -14,6 +14,17 @@ void Object28::onStomped()
 	this->activeCollider.unlink();
 }
 
+void Object28::func_ov025_0213e670()
+{
+	if (this->_d4b != 1) {
+		if (this->_d3e != 0) {
+			this->modelAnm.frameController.speed = 0x2000;
+		} else {
+			this->modelAnm.frameController.speed = 0x800;
+		}
+	}
+}
+
 void *Object28::create()
 {
 	return new Object28();

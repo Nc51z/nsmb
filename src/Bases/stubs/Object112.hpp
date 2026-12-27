@@ -7,12 +7,20 @@
 class Object112 : public Unk_ov010_020cee34 {
 public:
 	u8 _pad0[0x4];
-	ActiveCollider activeCollider; // 0x4bc
-	u8 _pad1[0x10];
+	ActiveCollider _4bc; // 0x4bc
+	s32 _56c; // 0x56c
+	s32 _570; // 0x570
+	s32 _574; // 0x574
+	s32 _578; // 0x578
 	Vec3_32 _57c; // 0x57c
 	Vec3_32 _58c; // 0x58c
 	Vec2_32 _59c[2]; // 0x59c
-	u8 _pad2[0x30];
+	u8 _pad_5b4[0x4];
+	s32 _5b8; // 0x5b8
+	u8 _pad_5bc[0x1a];
+	s8 _5d6; // 0x5d6
+	s8 _5d7; // 0x5d7
+	u8 _pad_5d8[0xc];
 
 	static void *create();
 	inline Object112() {};
@@ -27,6 +35,12 @@ public:
 	virtual void _21();
 	virtual void onStomped();
 	static bool loadResources();
+
+	void func_ov046_02146e10();
+	void func_ov046_02147f14();
+	bool func_ov046_02148004();
+	void func_ov046_02148024();
+	bool func_ov046_02148064(u32);
 };
 NTR_SIZE_GUARD(Object112, 0x5e4);
 

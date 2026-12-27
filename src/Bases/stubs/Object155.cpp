@@ -17,6 +17,15 @@ bool Object155::loadResources()
 	return true;
 }
 
+bool Object155::_01()
+{
+	this->_59a = 0;
+	if (StageEntity::_01()) {
+		this->_59a = 1;
+	}
+	return false;
+}
+
 void *Object155::create()
 {
 	return new Object155();

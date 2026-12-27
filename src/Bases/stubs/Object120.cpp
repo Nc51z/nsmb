@@ -59,6 +59,31 @@ bool Object120::loadResources()
 	return true;
 }
 
+bool Object120::onUpdate_defeated()
+{
+	this->updateVerticalVelocity();
+	this->applyVelocity();
+	this->modelAnm.frameController.update();
+	this->destroyInactive((u32)((this->_2c6 & 2) << 15) >> 16);
+	return true;
+}
+
+bool Object120::func_ov108_0218a82c(u32 arg0)
+{
+	this->_4fc += arg0;
+	if (this->_4fc >= 0x1800) {
+		this->_4fc = 0x1800;
+	}
+	this->modelAnm.frameController.speed = this->_4fc;
+	return 1;
+}
+
+void Object120::func_ov108_0218ab00()
+{
+	this->modelAnm.init(2, 0, 0x800, 0);
+	this->rotation.y = 0;
+}
+
 void *Object120::create()
 {
 	return new Object120();

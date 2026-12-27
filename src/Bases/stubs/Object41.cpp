@@ -14,6 +14,30 @@ bool Object42::loadResources()
 	return true;
 }
 
+void Object41::func_ov071_02176d6c()
+{
+	this->_59a = 0;
+	if (this->_558 != 0) {
+		this->_558--;
+	}
+	if (this->_558 == 0 && ((this->modelAnm.frameController.currentFrame + 0x1000) & (-0x1000)) == 0x4000) {
+		func_02012398(0xa7, &this->position);
+		this->_558 = 3;
+	}
+}
+
+void Object41::func_ov071_02176dd0()
+{
+	this->_558 = 0;
+	if (this->_59a != 0) {
+		this->_59a--;
+	}
+	if (this->_59a == 0) {
+		this->_59a = 8;
+		func_02012398(0xa8, &this->position);
+	}
+}
+
 void *Object41::create()
 {
 	return new Object41();

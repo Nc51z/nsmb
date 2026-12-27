@@ -32,6 +32,8 @@ public:
 	void func_ov123_0218cfa4();
 	void func_ov123_0218d028();
 	void func_ov123_0218d180();
+
+	static bool loadResources();
 };
 
 NTR_SIZE_GUARD(Object134, 0x524);

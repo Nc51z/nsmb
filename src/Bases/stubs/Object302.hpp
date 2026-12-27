@@ -14,6 +14,8 @@ public:
 	inline ~Object302() {};
 
 	static bool loadResources();
+
+	virtual s32 onUpdate();
 };
 NTR_SIZE_GUARD(Object302, 0x1e8);
 

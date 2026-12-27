@@ -11,6 +11,30 @@ bool Object73::loadResources()
 	return true;
 }
 
+bool Object73::func_ov034_02144794()
+{
+	if (this->_50c != 0) {
+		if ((this->_3ca & 1) != 0 && this->func_ov034_02144800(0)) {
+			return 1;
+		}
+		if ((this->_3ca & 2) != 0 && this->func_ov034_02144800(1)) {
+			return 1;
+		}
+	}
+	return 0;
+}
+
+bool Object73::func_ov034_02144980()
+{
+	if ((this->_3ca & 1) != 0) {
+		this->func_ov034_02144a6c(0);
+	}
+	if ((this->_3ca & 2) != 0) {
+		this->func_ov034_02144a6c(1);
+	}
+	return 0;
+}
+
 void *Object73::create()
 {
 	return new Object73();

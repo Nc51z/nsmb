@@ -13,6 +13,11 @@ void Object29::_24()
 	this->accelV = -0x100;
 }
 
+void Object29::pendingDestroy()
+{
+	this->func_ov000_020988ac(this->_4c8);
+}
+
 void *Object29::create()
 {
 	return new Object29();

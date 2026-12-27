@@ -13,7 +13,9 @@ public:
 	Model _49c;
 	AnimationCtrl _52c;
 	Animation _558;
-	u8 _pad0[0x2c];
+	u8 _pad_578[0x28];
+	s8 _5a0; // 0x5a0
+	u8 _pad_5a1[0x3];
 
 	static void *create();
 	inline Object110() {};
@@ -24,6 +26,9 @@ public:
 	virtual bool onUpdate_0();
 	static bool loadResources();
 	void func_ov068_02178d5c(u32);
+
+	bool func_ov068_02178c78();
+	void func_ov068_02178d24();
 };
 
 extern ActorProfile Object110_Profile;

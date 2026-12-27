@@ -29,6 +29,16 @@ bool Object124::loadResources()
 	return true;
 }
 
+void Object124::func_ov110_0218a2ac()
+{
+	if (this->_4d3 >= 0) {
+		this->func_ov110_0218a2ec(0);
+	}
+	if (this->_4d4 >= 0) {
+		this->func_ov110_0218a2ec(1);
+	}
+}
+
 void *Object124::create()
 {
 	return new Object124();

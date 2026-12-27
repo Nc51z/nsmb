@@ -20,6 +20,8 @@ public:
 	virtual void pendingDestroy();
 	virtual s32 onRender();
 	virtual void _21();
+
+	void func_ov010_020d56b0();
 };
 NTR_SIZE_GUARD(Object241, 0x4ec);
 

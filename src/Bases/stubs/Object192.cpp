@@ -19,6 +19,16 @@ bool Object192::loadResources()
 	return func_ov010_020daecc();
 }
 
+bool Object192::func_ov049_021478a0()
+{
+	if (this->_59a == 0) {
+		this->_59a++;
+	} else if (this->_59a != -1 && !this->func_ov049_02147a7c()) {
+		this->func_ov049_02147bac(this->_590);
+	}
+	return 1;
+}
+
 void *Object192::create()
 {
 	return new Object192();

@@ -19,6 +19,20 @@ bool Object261::loadResources()
 	return true;
 }
 
+bool Object261::func_ov054_0215ccb4()
+{
+	if (this->_618 == 0) {
+		this->collider._6b = 0;
+		this->collider._6b = 0x10;
+		this->velocity.x = 0;
+		this->velocity.y = 0;
+		this->velocity.z = 0;
+		this->_605 = 1;
+		this->_618++;
+	}
+	return 1;
+}
+
 void *Object261::create()
 {
 	return new Object261();

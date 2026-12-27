@@ -15,7 +15,9 @@ public:
 	Vec3_32 _56c; // 0x56c
 	Vec3_32 _57c; // 0x57c
 	Vec2_32 _58c; // 0x58c
-	u8 _pad1[0x8];
+	u8 _pad_598[0x2];
+	u8 _59a; // 0x59a
+	u8 _pad_59b[0x5];
 
 	static void *create();
 	inline Object155() {};
@@ -24,6 +26,8 @@ public:
 	virtual s32 onDestroy();
 	virtual void pendingDestroy();
 	static bool loadResources();
+
+	virtual bool _01();
 };
 NTR_SIZE_GUARD(Object155, 0x5a0);
 

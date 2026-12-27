@@ -16,6 +16,15 @@ bool Object35::loadResources()
 	return true;
 }
 
+bool Object35::func_ov042_0214ded8()
+{
+	this->_4b2--;
+	if (this->_4b2 == 0) {
+		return 1;
+	}
+	return 0;
+}
+
 void *Object35::create()
 {
 	return new Object35();

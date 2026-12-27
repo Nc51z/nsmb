@@ -7,7 +7,7 @@
 class Object70 : public Unk_ov010_020cee34 {
 public:
 	u8 _pad0[0x4];
-	ActiveCollider activeCollider; // 0x4bc
+	ActiveCollider _4bc; // 0x4bc
 	u8 _pad1[0x10];
 	Model model; // 0x57c
 	u8 _pad2[0x14];
@@ -30,6 +30,8 @@ public:
 	void func_ov056_02174804();
 
 	static bool loadResources();
+
+	virtual void onStomped();
 };
 NTR_SIZE_GUARD(Object70, 0x69c);
 

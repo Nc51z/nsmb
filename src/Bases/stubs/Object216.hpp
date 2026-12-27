@@ -12,13 +12,22 @@ public:
 	Model model; // 0x3f8
 	ActiveCollider _488; // 0x488
 	ActiveCollider _538; // 0x538
-	u8 _pad1[0x38];
+	u8 _pad_5e8[0x20];
+	s32 _608; // 0x608
+	s32 _60c; // 0x60c
+	u8 _pad_610[0x4];
+	s32 _614; // 0x614
+	s32 _618; // 0x618
+	u8 _pad_61c[0x4];
 
 	static void *create();
 	inline Object216() {};
 	inline ~Object216() {};
 
 	void func_ov120_0218c92c();
+
+	void func_ov120_0218caa8();
+	bool func_ov120_0218d070();
 };
 NTR_SIZE_GUARD(Object216, 0x620);
 

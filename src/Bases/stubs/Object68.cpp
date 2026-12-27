@@ -9,6 +9,15 @@ void Object68::func_ov056_02173a00()
 {
 }
 
+void Object68::func_ov056_02173090()
+{
+	if (this->_2cd == 0) {
+		this->_590++;
+		this->_2cd = 0x40;
+	}
+	this->velocity.x = 0;
+}
+
 void *Object68::create()
 {
 	return new Object68();

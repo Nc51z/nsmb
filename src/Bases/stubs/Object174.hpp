@@ -18,6 +18,8 @@ public:
 	inline ~Object174() {};
 
 	void func_ov088_021807cc();
+
+	virtual s32 onDestroy();
 };
 NTR_SIZE_GUARD(Object174, 0x4dc);
 

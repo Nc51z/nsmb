@@ -24,6 +24,30 @@ void Object78::func_ov013_02139010()
 	this->rotation.z = 0;
 }
 
+void Object78::func_ov013_02138f28()
+{
+	this->_4ee = (u32)this->settings >> 4;
+	this->rotation.z = this->_4ee + 0x8000;
+}
+
+void Object78::func_ov013_0213901c()
+{
+	this->_4c4 = 0x17;
+	this->_4c8 = 0x18;
+}
+
+void Object78::func_ov013_02139030()
+{
+	this->_4c4 = 0x19;
+	this->_4c8 = 0x1a;
+}
+
+void Object78::func_ov013_02139044()
+{
+	this->_4c4 = 0x19;
+	this->_4c8 = 0x1a;
+}
+
 void *Object78::create()
 {
 	return new Object78();

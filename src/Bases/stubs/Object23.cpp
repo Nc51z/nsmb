@@ -20,6 +20,15 @@ bool Object23::loadResources()
 	return true;
 }
 
+void Object23::func_ov032_02142e88()
+{
+	if ((this->_598 & 2) != 0) {
+		this->_59a = this->func_ov000_0209ac8c(&this->position);
+	} else {
+		this->_59a = this->func_ov000_0209acd4(&this->position);
+	}
+}
+
 void *Object23::create()
 {
 	return new Object23();

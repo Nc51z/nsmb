@@ -6,11 +6,18 @@
 // MainProfileTable slot 129  |  ov017  |  profile @ 0x02133bd0
 class Object129 : public Unk_ov010_020cee34 {
 public:
-	u8 _pad0[0x10];
+	u8 _pad_4b8[0x4];
+	s32 _4bc; // 0x4bc
+	u8 _pad_4c0[0x8];
 	Vec3_32 _4c8; // 0x4c8
 	Vec3_32 _4d8; // 0x4d8
 	Vec3_32 _4e8; // 0x4e8
-	u8 _pad1[0xb8];
+	u8 _pad_4f8[0x20];
+	s32 _518; // 0x518
+	s32 _51c; // 0x51c
+	s32 _520; // 0x520
+	s32 _524; // 0x524
+	u8 _pad_528[0x88];
 
 	static void *create();
 	inline Object129() {};
@@ -37,6 +44,10 @@ public:
 	virtual void _26();
 	virtual void _27();
 	virtual void entityCollision();
+
+	void func_ov017_02131ff0();
+	void func_ov017_02132068();
+	void func_ov017_02132f30(u32);
 };
 NTR_SIZE_GUARD(Object129, 0x5b0);
 

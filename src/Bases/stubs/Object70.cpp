@@ -8,6 +8,12 @@ bool Object70::loadResources()
 	return true;
 }
 
+void Object70::onStomped()
+{
+	this->activeCollider.unlink();
+	this->_4bc.unlink();
+}
+
 void *Object70::create()
 {
 	return new Object70();

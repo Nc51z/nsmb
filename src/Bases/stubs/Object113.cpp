@@ -48,6 +48,51 @@ bool Object113::loadResources()
 	return true;
 }
 
+s32 Object113::func_ov028_0213fbe0()
+{
+	s32 value = (this->modelAnm.frameController.currentFrame + 0x1000) & (-0x1000);
+	if (value != 0x3000 && value != 0xd000) {
+		return -0x1000;
+	}
+	if (this->_544 == value) {
+		return this->_544;
+	}
+	u32 value2 = func_02012398(0x194, &this->position);
+	this->_544 = value;
+	return value2;
+}
+
+bool Object113::func_ov028_0213fcb4(u32 arg0)
+{
+	this->_53c -= arg0;
+	if (this->_53c <= 0) {
+		this->_53c = 0;
+	}
+	this->modelAnm.frameController.speed = this->_53c;
+	return 1;
+}
+
+bool Object113::func_ov028_02140498()
+{
+	this->func_ov028_02140970(0);
+	if (this->_588 >= 0x90) {
+		return 1;
+	}
+	func_02012398(0x3c, &this->position);
+	return 0;
+}
+
+s32 Object113::func_ov028_02140c40()
+{
+	if (this->_588 < 0x30) {
+		return 0;
+	}
+	if (this->_588 < 0x60) {
+		return 1;
+	}
+	return 2;
+}
+
 void *Object113::create()
 {
 	return new Object113();

@@ -33,7 +33,12 @@ public:
 	Vec3_32 _dc8; // 0xdc8
 	Vec3_32 _dd8; // 0xdd8
 	Vec3_32 _de8; // 0xde8
-	u8 _pad2[0x30];
+	u8 _pad_df8[0x18];
+	s32 _e10; // 0xe10
+	u8 _pad_e14[0x4];
+	s32 _e18; // 0xe18
+	s32 _e1c; // 0xe1c
+	u8 _pad_e20[0x8];
 
 	static void *create();
 	Object75();
@@ -43,6 +48,14 @@ public:
 	virtual void _21();
 	virtual void _23();
 	static bool loadResources();
+
+	virtual s32 onDestroy();
+	virtual void _31();
+	virtual void _24();
+	virtual void _26();
+	void func_ov079_02179c78();
+	void func_ov079_0217b910();
+	void func_ov079_0217b8ac();
 };
 NTR_SIZE_GUARD(Object75, 0xe28);
 

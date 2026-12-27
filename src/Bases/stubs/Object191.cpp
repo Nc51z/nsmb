@@ -1,5 +1,7 @@
 #include "Object191.hpp"
 
+extern "C" bool func_ov090_0217ef50(void *, s32);
+
 extern "C" bool func_ov010_020daecc();
 extern "C" void func_ov090_0217ef74();
 
@@ -17,6 +19,16 @@ bool Object191::loadResources()
 {
 	func_ov090_0217ef74();
 	return func_ov010_020daecc();
+}
+
+void Object191::damagePlayer(ActiveCollider *, PlayerBase *)
+{
+	this->_59e = 1;
+}
+
+bool Object191::onHeapCreated()
+{
+	return func_ov090_0217ef50(&this->texturePair, this->_59f);
 }
 
 void *Object191::create()

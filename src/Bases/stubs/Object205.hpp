@@ -9,13 +9,17 @@ class Object205 : public StageEntity {
 public:
 	Model _3f4;
 	Collider _484;
-	u8 _pad0[0x10];
+	u8 _pad_4f0[0xc];
+	s8 _4fc; // 0x4fc
+	u8 _pad_4fd[0x3];
 	
 	static void *create();
 	inline Object205() {};
 	inline ~Object205() {};
 
 	static bool loadResources();
+
+	bool func_ov059_02174514();
 };
 
 extern ActorProfile Object205_Profile;

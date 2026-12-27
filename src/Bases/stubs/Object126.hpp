@@ -15,7 +15,7 @@ public:
 	u8 _pad1[0x8];
 	Vec2_32 _c90[128]; // 0xc90
 	u8 _pad2[0x8];
-	ActiveCollider activeCollider; // 0x1298
+	ActiveCollider _1298; // 0x1298
 	u8 _pad3[0x8];
 	Vec3_32 _1350; // 0x1350
 	Vec3_32 _1360; // 0x1360
@@ -37,6 +37,9 @@ public:
 	void func_ov077_0217be28();
 
 	static bool loadResources();
+
+	virtual s32 onDestroy();
+	virtual void pendingDestroy();
 };
 NTR_SIZE_GUARD(Object126, 0x17c8);
 

@@ -16,7 +16,7 @@ public:
 	Vec3_32 _83c[29]; // 0x83c
 	Vec3_32 _a0c[29]; // 0xa0c
 	Unk_0201b4dc _bdc[30]; // 0xbdc
-	ActiveCollider activeCollider[29]; // 0x1c44
+	ActiveCollider _1c44[29]; // 0x1c44
 	Vec3_32 _3034[29]; // 0x3034
 	u8 _pad2[0x368];
 
