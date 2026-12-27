@@ -12,6 +12,13 @@ void Object211::func_ov010_020f5838()
 {
 }
 
+s32 Object211::onDestroy()
+{
+	this->collider.unlink();
+	this->activeCollider.unlink();
+	return 1;
+}
+
 void *Object211::create()
 {
 	return new Object211();

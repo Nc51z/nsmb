@@ -1,6 +1,6 @@
 _ZN9Object196D1Ev kind:function(arm,size=0x110) addr:0x021899e0
 _ZN9Object196D0Ev kind:function(arm,size=0x118) addr:0x02189af0
-func_ov107_02189c08 kind:function(arm,size=0x20) addr:0x02189c08
+_ZN9Object19613loadResourcesEv kind:function(arm,size=0x20) addr:0x02189c08
 func_ov107_02189c28 kind:function(arm,size=0xa0) addr:0x02189c28
 func_ov107_02189cc8 kind:function(arm,size=0x8c) addr:0x02189cc8
 func_ov107_02189d54 kind:function(arm,size=0x30) addr:0x02189d54

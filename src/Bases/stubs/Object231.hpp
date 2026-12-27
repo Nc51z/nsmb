@@ -29,6 +29,8 @@ public:
 	virtual void pendingDestroy();
 	virtual s32 onDestroy();
 	static bool loadResources();
+
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object231, 0xa30);
 

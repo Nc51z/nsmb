@@ -16,6 +16,18 @@ bool Object151::loadResources()
 	return true;
 }
 
+bool Object151::onHeapCreated()
+{
+	if (!this->model.create(FS::Cache::getFile(0x5a5), 0, 0)) {
+		return false;
+	}
+	if (!this->animation.create(&this->model.drawable, FS::Cache::getFile(0x5a6), 0, this->model.texture)) {
+		return false;
+	}
+	this->animation.init(0, 0);
+	return true;
+}
+
 void *Object151::create()
 {
 	return new Object151();

@@ -1,5 +1,8 @@
 #include "Object147.hpp"
 
+extern s16 data_ov068_02178fd8[];
+extern s16 data_ov068_02178fe0[];
+
 void Object147::func_ov068_02177724()
 {
 }
@@ -27,6 +30,33 @@ bool Object147::onHeapCreated()
 		return false;
 	}
 	this->modelAnm.init(0, 0, 0x1000, 0);
+	return true;
+}
+
+bool Object147::onUpdate_3()
+{
+	if (this->_7bc != 0) {
+		this->rotation.x = this->rotation.x - data_ov068_02178fe0[this->direction];
+	} else {
+		this->rotation.x = this->rotation.x + data_ov068_02178fe0[this->direction];
+	}
+	this->applyVelocity();
+	this->updateVerticalVelocity();
+	this->destroyInactive((u32)((this->_2c6 & 2) << 15) >> 16);
+	return true;
+}
+
+bool Object147::onUpdate_defeated()
+{
+	if (this->_7bc != 0) {
+		this->rotation.x = this->rotation.x - data_ov068_02178fd8[this->direction];
+	} else {
+		this->rotation.x = this->rotation.x + data_ov068_02178fd8[this->direction];
+	}
+	this->updateVerticalVelocity();
+	this->func_ov000_0209c85c();
+	this->func_ov000_0209c820(-0x300);
+	this->destroyInactive((u32)((this->_2c6 & 2) << 15) >> 16);
 	return true;
 }
 

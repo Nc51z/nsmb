@@ -35,6 +35,26 @@ void Object39::func_ov066_02177a40()
 	this->activeCollider.unlink();
 }
 
+void Object39::onStomped()
+{
+	this->func_ov066_02177a40();
+	this->_3e4 = 1;
+	this->_5e1 |= 1;
+	this->_5e0 |= 1;
+	func_02022b64(0xca, &this->position);
+}
+
+void Object39::_21()
+{
+	func_02012398(0x70, &this->position);
+	this->direction = this->_3e2;
+	this->func_ov066_02177a40();
+	this->_3e4 = 1;
+	this->_5e1 |= 1;
+	this->_5e0 |= 1;
+	func_02022b64(0xca, &this->position);
+}
+
 void *Object39::create()
 {
 	return new Object39();

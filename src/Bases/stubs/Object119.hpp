@@ -45,6 +45,8 @@ public:
 	inline ~Object119() {};
 
 	void func_ov015_021327a0();
+
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object119, 0x72c);
 

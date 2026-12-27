@@ -12,6 +12,8 @@ public:
 	inline ~Object337() {};
 
 	virtual s32 onDestroy();
+
+	virtual void pendingDestroy();
 };
 
 extern ActorProfile Object337_Profile;

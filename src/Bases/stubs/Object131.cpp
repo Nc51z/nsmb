@@ -1,5 +1,7 @@
 #include "Object131.hpp"
 
+extern s16 data_ov013_0213b358[];
+
 extern "C" void func_02022134(s32, void *);
 extern "C" bool func_ov010_020f982c(s32, s32);
 
@@ -108,6 +110,17 @@ void Object131::func_ov013_0213772c()
 	this->_a62 &= 1;
 	this->_ad4 = -1;
 	this->func_ov013_021376d8();
+}
+
+void Object131::_11()
+{
+	this->blendModelAnm.update();
+}
+
+void Object131::func_ov013_021316dc()
+{
+	this->direction = this->func_ov000_0209acd4(&this->position);
+	this->rotation.y = data_ov013_0213b358[this->direction];
 }
 
 void *Object131::create()

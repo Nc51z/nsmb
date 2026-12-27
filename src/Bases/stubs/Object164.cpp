@@ -1,5 +1,7 @@
 #include "Object164.hpp"
 
+extern s32 data_ov100_02188f30[];
+
 extern "C" bool func_0201c01c(void *);
 
 extern "C" bool func_ov010_020daecc();
@@ -16,6 +18,14 @@ s32 Object164::onDestroy()
 	func_0201c01c(&this->rotatingPlatform[0]);
 	func_0201c01c(&this->rotatingPlatform[1]);
 	return 1;
+}
+
+bool Object164::onHeapCreated()
+{
+	if (this->model.create(FS::Cache::getFile(data_ov100_02188f30[this->_56f & 1]), 0, 0)) {
+		return true;
+	}
+	return false;
 }
 
 void *Object164::create()

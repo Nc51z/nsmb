@@ -1,5 +1,7 @@
 #include "Object314.hpp"
 
+extern u8 data_ov008_020f146c;
+
 extern "C" bool func_ov008_020df0bc();
 extern "C" void func_ov008_020e2d0c();
 
@@ -20,6 +22,51 @@ bool Object314::func_ov008_020e180c()
 	this->func_ov008_020e17c4();
 	this->func_ov008_020e1768();
 	return 1;
+}
+
+void Object314::func_ov008_020e0558()
+{
+	this->func_ov008_020e0634();
+}
+
+bool Object314::func_ov008_020e0564()
+{
+	if (this->func_ov008_020e06f4()) {
+		data_ov008_020f146c = 1;
+		return 1;
+	}
+	return 0;
+}
+
+void Object314::func_ov008_020e0730()
+{
+	if (data_ov008_020f146c != 0) {
+		this->func_ov008_020e0834(1);
+	}
+}
+
+void Object314::func_ov008_020e0dbc()
+{
+	if (data_ov008_020f146c != 0) {
+		this->func_ov008_020e0ec0(1);
+	}
+}
+
+bool Object314::func_ov008_020e1058()
+{
+	this->func_ov008_020e0df4();
+	return 1;
+}
+
+bool Object314::func_ov008_020e1a4c()
+{
+	this->func_ov008_020e1560();
+	return 1;
+}
+
+void Object314::func_ov008_020e21c0()
+{
+	this->func_ov008_020e21d0(1);
 }
 
 void *Object314::create()

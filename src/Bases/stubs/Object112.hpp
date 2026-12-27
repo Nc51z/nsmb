@@ -17,7 +17,9 @@ public:
 	Vec2_32 _59c[2]; // 0x59c
 	u8 _pad_5b4[0x4];
 	s32 _5b8; // 0x5b8
-	u8 _pad_5bc[0x1a];
+	u8 _pad_5bc[0x16];
+	u16 _5d2; // 0x5d2
+	u8 _pad_5d4[0x2];
 	s8 _5d6; // 0x5d6
 	s8 _5d7; // 0x5d7
 	u8 _pad_5d8[0xc];
@@ -41,6 +43,11 @@ public:
 	bool func_ov046_02148004();
 	void func_ov046_02148024();
 	bool func_ov046_02148064(u32);
+
+	virtual s32 onDestroy();
+	virtual bool onHeapCreated();
+	virtual void _23();
+	virtual void onUpdate_xx();
 };
 NTR_SIZE_GUARD(Object112, 0x5e4);
 

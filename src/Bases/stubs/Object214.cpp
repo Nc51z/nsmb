@@ -24,6 +24,16 @@ bool Object214::loadResources()
 	return true;
 }
 
+void Object214::func_ov109_02189b84()
+{
+	this->func_ov109_02189b20();
+}
+
+void Object214::func_ov109_0218c458()
+{
+	this->func_ov109_02189a38();
+}
+
 void *Object214::create()
 {
 	return new Object214();

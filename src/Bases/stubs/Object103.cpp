@@ -19,6 +19,14 @@ bool Object103::loadResources()
 	return true;
 }
 
+bool Object103::onHeapCreated()
+{
+	if (this->_3f4.create(FS::Cache::getFile(0x55d), 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object103::create()
 {
 	return new Object103();

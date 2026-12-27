@@ -19,7 +19,8 @@ public:
 	u16 _5da; // 0x5da
 	u8 _pad_5dc[0x4];
 	u8 _5e0; // 0x5e0
-	u8 _pad_5e1[0x3];
+	u8 _5e1; // 0x5e1
+	u8 _pad_5e2[0x2];
 
 	static void *create();
 	inline Object39() {};
@@ -29,6 +30,9 @@ public:
 
 	bool func_ov066_021779e4();
 	void func_ov066_02177a40();
+
+	virtual void onStomped();
+	virtual void _21();
 };
 NTR_SIZE_GUARD(Object39, 0x5e4);
 

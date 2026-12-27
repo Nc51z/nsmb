@@ -23,6 +23,20 @@ bool Object111::onUpdate_defeated()
 	return true;
 }
 
+bool Object111::_01()
+{
+	if (this->_340 == 0) {
+		return StageEntity::_01();
+	}
+	return this->_403 == 0x1f;
+}
+
+void Object111::_11()
+{
+	this->modelAnm[0].frameController.update();
+	this->func_ov033_02142e20();
+}
+
 void *Object111::create()
 {
 	return new Object111();

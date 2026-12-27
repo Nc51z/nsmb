@@ -52,6 +52,9 @@ public:
 	bool func_ov013_0212fdcc(u32, u32, u32);
 	bool func_ov013_0212fd78(u32, u32, u32);
 	bool func_ov013_021376d8();
+
+	virtual void _11();
+	void func_ov013_021316dc();
 };
 NTR_SIZE_GUARD(Object131, 0xd0c);
 

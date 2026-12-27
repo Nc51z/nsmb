@@ -14,6 +14,51 @@ void Object70::onStomped()
 	this->_4bc.unlink();
 }
 
+s32 Object70::onDestroy()
+{
+	if (this->_68e != 0) {
+		this->func_ov056_02174d98(this->_68e);
+	}
+	this->_4bc.unlink();
+	return 1;
+}
+
+void Object70::_31()
+{
+	this->_4bc.unlink();
+	StageEntity::_31();
+}
+
+void Object70::_30()
+{
+	this->_4bc.unlink();
+	StageEntity::_30();
+}
+
+void Object70::stopVelocity()
+{
+	this->_4bc.unlink();
+	StageEntity::stopVelocity();
+}
+
+void Object70::_26()
+{
+	this->_4bc.unlink();
+	StageEntity::_26();
+}
+
+void Object70::_23()
+{
+	this->_4bc.unlink();
+	StageEntity::_23();
+}
+
+void Object70::_22()
+{
+	this->_4bc.unlink();
+	StageEntity::_22();
+}
+
 void *Object70::create()
 {
 	return new Object70();

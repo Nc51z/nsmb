@@ -16,6 +16,14 @@ s32 Object233::onDestroy()
 	return 1;
 }
 
+bool Object233::onHeapCreated()
+{
+	if (this->_480.load(FS::Cache::getFile(0x5bd))) {
+		return true;
+	}
+	return false;
+}
+
 void *Object233::create()
 {
 	return new Object233();

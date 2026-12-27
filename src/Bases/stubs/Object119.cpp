@@ -47,6 +47,15 @@ void Object119::func_ov015_021327a0()
 	this->_6e5 = 0;
 }
 
+bool Object119::onHeapCreated()
+{
+	void* value = FS::Cache::getFile(0x4dd);
+	if (this->blendModelAnm.create(value, FS::Cache::getFile(0x4dc), 0, 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object119::create()
 {
 	return new Object119();

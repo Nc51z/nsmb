@@ -1,5 +1,9 @@
 #include "Object216.hpp"
 
+extern s16 data_ov120_0218dc30[];
+extern s16 data_ov120_0218dca8[];
+extern s16 data_ov120_0218dd08[];
+
 Unk_ov120_0218d860 data_ov120_0218e058[3];
 
 void Object216::func_ov120_0218c92c()
@@ -31,6 +35,26 @@ bool Object216::func_ov120_0218d070()
 		return 1;
 	}
 	return 0;
+}
+
+s32 Object216::func_ov120_0218d250(u32 arg0)
+{
+	return 0x100000 - (data_ov120_0218dc30[arg0] << 12);
+}
+
+s32 Object216::func_ov120_0218d28c(u32 arg0)
+{
+	return data_ov120_0218dd08[arg0] << 12;
+}
+
+s32 Object216::func_ov120_0218d2a4(u32 arg0)
+{
+	return data_ov120_0218dc30[arg0] << 12;
+}
+
+s32 Object216::func_ov120_0218d2bc(u32 arg0)
+{
+	return data_ov120_0218dca8[arg0] << 12;
 }
 
 void *Object216::create()

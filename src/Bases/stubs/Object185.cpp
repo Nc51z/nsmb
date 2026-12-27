@@ -19,6 +19,14 @@ bool Object185::loadResources()
 	return true;
 }
 
+bool Object185::onHeapCreated()
+{
+	if (this->_3f4.create(FS::Cache::getFile(0x4bd), 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object185::create()
 {
 	return new Object185();

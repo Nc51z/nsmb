@@ -17,6 +17,8 @@ public:
 	virtual void pendingDestroy();
 	static bool loadResources();
 	void func_ov121_0218d384();
+
+	virtual bool onHeapCreated();
 };
 
 extern ActorProfile Object185_Profile;

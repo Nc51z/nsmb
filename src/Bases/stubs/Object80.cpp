@@ -1,5 +1,11 @@
 #include "Object80.hpp"
 
+s32 Object80::onDestroy()
+{
+	this->collider.unlink();
+	return 1;
+}
+
 void *Object80::create()
 {
 	return new Object80();

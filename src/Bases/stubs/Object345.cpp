@@ -39,6 +39,11 @@ void Object345::postDestroy(u32 arg0)
 	}
 }
 
+void Object345::func_ov128_020bcc34()
+{
+	this->func_ov128_020bcc10();
+}
+
 void *Object345::create()
 {
 	return new Object345();

@@ -1,5 +1,7 @@
 #include "Object75.hpp"
 
+extern s32 data_ov079_0217c0ec[];
+
 void Object75::pendingDestroy()
 {
 }
@@ -81,6 +83,34 @@ void Object75::_26()
 	} else if (this->_358 == 0) {
 		this->func_ov079_0217b8ac();
 		this->_2cc = 0x78;
+	}
+}
+
+bool Object75::onHeapCreated()
+{
+	if (this->object_id == 0x4c) {
+		void* value = FS::Cache::getFile(0x595);
+		if (!this->modelAnm.create(value, FS::Cache::getFile(0x594), 0, 0, 0)) {
+			return false;
+		}
+	} else {
+		void* value = FS::Cache::getFile(0x593);
+		if (!this->modelAnm.create(value, FS::Cache::getFile(0x592), 0, 0, 0)) {
+			return false;
+		}
+	}
+	return true;
+}
+
+void Object75::func_ov079_0217b910()
+{
+	if (this->_e1c == 0) {
+		this->_3ee = this->direction;
+		StageEntity::_24();
+		this->accelV = -0x100;
+		this->minVelocity.y = -0x1000;
+		this->velocity.x = data_ov079_0217c0ec[this->direction ^ 1];
+		this->activeCollider.unlink();
 	}
 }
 

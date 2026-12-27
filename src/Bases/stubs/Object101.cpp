@@ -26,6 +26,15 @@ s32 Object101::onDestroy()
 	return 1;
 }
 
+bool Object101::onHeapCreated()
+{
+	void* value = FS::Cache::getFile(0x5b2);
+	if (this->modelAnm.create(value, FS::Cache::getFile(0x5b1), 0, 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object101::create()
 {
 	return new Object101();

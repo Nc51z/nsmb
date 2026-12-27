@@ -14,6 +14,15 @@ void Object146::pendingDestroy()
 {
 }
 
+bool Object146::onHeapCreated()
+{
+	void* value = FS::Cache::getFile(0x50c);
+	if (this->_3f4.create(value, FS::Cache::getFile(0x50b), 0, 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object146::create()
 {
 	return new Object146();

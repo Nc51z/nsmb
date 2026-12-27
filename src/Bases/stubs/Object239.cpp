@@ -43,6 +43,19 @@ void Object239::func_ov014_02132204()
 	func_0201c080(&this->_698);
 }
 
+void Object239::_23()
+{
+	if (this->_7a2 == 0) {
+		this->_7a2 = 5;
+		this->_79e = 1;
+		func_02012398(0x1ae, &this->position);
+		this->_786 += 0xa;
+		if (this->func_ov014_021328b8(1)) {
+			func_02012398(0x70, &this->position);
+		}
+	}
+}
+
 void *Object239::create()
 {
 	return new Object239();

@@ -20,6 +20,8 @@ public:
 	static bool loadResources();
 
 	virtual s32 onDestroy();
+
+	virtual bool onHeapCreated();
 };
 
 extern ActorProfile Object233_Profile;

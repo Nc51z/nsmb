@@ -21,6 +21,8 @@ public:
 	virtual void _24();
 
 	virtual void pendingDestroy();
+
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object29, 0x4d4);
 

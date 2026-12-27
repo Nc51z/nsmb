@@ -1,5 +1,7 @@
 #include "Object54.hpp"
 
+extern s16 data_ov068_02178f78[];
+
 void Object54::pendingDestroy()
 {
 }
@@ -49,6 +51,16 @@ void Object54::_15()
 		this->_57c = this->_57e;
 	}
 	this->_581 = 2;
+}
+
+bool Object54::onUpdate_9()
+{
+	StageEntity::onUpdate_9();
+	if (this->minVelocity.x == 0 && (this->collisionMgr._rawr & 0x1f40) != 0) {
+		this->velocity.x = data_ov068_02178f78[this->direction];
+		this->minVelocity.x = this->velocity.x;
+	}
+	return true;
 }
 
 void *Object54::create()

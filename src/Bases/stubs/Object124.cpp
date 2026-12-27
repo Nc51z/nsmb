@@ -39,6 +39,14 @@ void Object124::func_ov110_0218a2ac()
 	}
 }
 
+bool Object124::onHeapCreated()
+{
+	if (this->model.create(FS::Cache::getFile(0x5f4), 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object124::create()
 {
 	return new Object124();

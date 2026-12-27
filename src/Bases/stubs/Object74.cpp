@@ -1,5 +1,7 @@
 #include "Object74.hpp"
 
+extern s32 data_ov078_0217b258[];
+
 extern "C" void func_ov010_020ceae0(void *);
 
 s32 Object74::onDestroy()
@@ -75,6 +77,35 @@ void Object74::func_ov078_0217a8d4()
 	if (this->_5a8 == 0) {
 		this->_4bc.unlink();
 	}
+}
+
+bool Object74::onHeapCreated()
+{
+	void* value = FS::Cache::getFile(0x524);
+	if (this->modelAnm.create(value, FS::Cache::getFile(0x523), 0, 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
+void Object74::_23()
+{
+	this->_3ee = this->direction;
+	StageEntity::_23();
+	this->accelV = -0x100;
+	this->minVelocity.y = -0x1000;
+	this->velocity.x = data_ov078_0217b258[this->direction ^ 1];
+	this->func_ov078_0217a8d4();
+}
+
+void Object74::func_ov078_0217a888()
+{
+	this->_3ee = this->direction;
+	StageEntity::_24();
+	this->accelV = -0x100;
+	this->minVelocity.y = -0x1000;
+	this->velocity.x = data_ov078_0217b258[this->direction ^ 1];
+	this->func_ov078_0217a8d4();
 }
 
 void *Object74::create()

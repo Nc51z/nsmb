@@ -15,6 +15,19 @@ bool Object121::loadResources()
 	return true;
 }
 
+bool Object121::onHeapCreated()
+{
+	if (this->model.create(FS::Cache::getFile(0x60a), 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
+bool Object121::_01()
+{
+	return this->_d4e == this->_d50;
+}
+
 void *Object121::create()
 {
 	return new Object121();

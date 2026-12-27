@@ -9,7 +9,9 @@ public:
 	Model model; // 0x3f4
 	SegmentPlatform segmentPlatform; // 0x484
 	ActiveCollider _4f4; // 0x4f4
-	u8 _pad0[0x40];
+	u8 _pad_5a4[0x24];
+	s32 _5c8; // 0x5c8
+	u8 _pad_5cc[0x18];
 
 	static void *create();
 	inline Object27() {};
@@ -20,6 +22,8 @@ public:
 	virtual void pendingDestroy();
 	static bool loadResources();
 	void func_ov042_02149e6c();
+
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object27, 0x5e4);
 

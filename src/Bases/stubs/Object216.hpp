@@ -28,6 +28,11 @@ public:
 
 	void func_ov120_0218caa8();
 	bool func_ov120_0218d070();
+
+	s32 func_ov120_0218d250(u32);
+	s32 func_ov120_0218d28c(u32);
+	s32 func_ov120_0218d2a4(u32);
+	s32 func_ov120_0218d2bc(u32);
 };
 NTR_SIZE_GUARD(Object216, 0x620);
 

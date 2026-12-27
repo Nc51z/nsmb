@@ -35,6 +35,15 @@ bool Object73::func_ov034_02144980()
 	return 0;
 }
 
+bool Object73::onHeapCreated()
+{
+	void* value = FS::Cache::getFile(0x4bc);
+	if (this->modelAnm.create(value, FS::Cache::getFile(0x4bb), 0, 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object73::create()
 {
 	return new Object73();

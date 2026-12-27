@@ -21,6 +21,14 @@ bool Object170::func_ov048_021478e0()
 	return 1;
 }
 
+bool Object170::onHeapCreated()
+{
+	if (this->model.create(FS::Cache::getFile(0x4b2), 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object170::create()
 {
 	return new Object170();

@@ -8,9 +8,14 @@ class Object28 : public Unk_ov010_020cee34 {
 public:
 	u8 _pad0[0x1c];
 	Vec3_32 _4d4; // 0x4d4
-	u8 _pad_4e4[0x85a];
+	u8 _pad_4e4[0x830];
+	s32 _d14; // 0xd14
+	u8 _pad_d18[0x10];
+	s32 _d28; // 0xd28
+	u8 _pad_d2c[0x12];
 	u16 _d3e; // 0xd3e
-	u8 _pad_d40[0xb];
+	u16 _d40; // 0xd40
+	u8 _pad_d42[0x9];
 	u8 _d4b; // 0xd4b
 	u8 _pad_d4c[0x4];
 
@@ -30,6 +35,11 @@ public:
 	virtual void onStomped();
 
 	void func_ov025_0213e670();
+
+	virtual bool onHeapCreated();
+	virtual void _24();
+	void func_ov025_0213e604(u32, u32);
+	void func_ov025_0213ebc4(u32);
 };
 NTR_SIZE_GUARD(Object28, 0xd50);
 

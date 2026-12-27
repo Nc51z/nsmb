@@ -1,5 +1,7 @@
 #include "Object41.hpp"
 
+extern s32 data_02088b94[];
+
 bool Object41::loadResources()
 {
 	func_0200b83c(0x16);
@@ -35,6 +37,15 @@ void Object41::func_ov071_02176dd0()
 	if (this->_59a == 0) {
 		this->_59a = 8;
 		func_02012398(0xa8, &this->position);
+	}
+}
+
+void Object41::func_ov071_02177194()
+{
+	if (data_02088b94[2] > 0) {
+		this->_5a4 = 1;
+		this->_58c = 0;
+		this->_590 = 0;
 	}
 }
 

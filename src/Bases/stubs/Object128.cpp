@@ -63,6 +63,14 @@ void Object128::func_ov016_02132658()
 	this->_77c.rect.halfHeight = this->_878;
 }
 
+void Object128::pendingDestroy()
+{
+	this->_56c.unlink();
+	this->_61c.unlink();
+	this->_6cc.unlink();
+	this->_77c.unlink();
+}
+
 void *Object128::create()
 {
 	return new Object128();

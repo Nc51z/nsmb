@@ -7,6 +7,22 @@ bool Object301::loadResources()
 	return true;
 }
 
+bool Object301::onUpdate_0()
+{
+	this->modelAnm.frameController.update();
+	this->destroyInactive(0);
+	return true;
+}
+
+bool Object301::onHeapCreated()
+{
+	void* value = FS::Cache::getFile(0x5af);
+	if (this->modelAnm.create(value, FS::Cache::getFile(0x5ae), 0, 0, 3)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object301::create()
 {
 	return new Object301();

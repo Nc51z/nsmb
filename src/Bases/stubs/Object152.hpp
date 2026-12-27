@@ -16,6 +16,8 @@ public:
 	static bool loadResources();
 
 	virtual bool onUpdate_0();
+
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object152, 0x4d4);
 

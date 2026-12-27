@@ -15,7 +15,7 @@ public:
 	ActiveCollider _4dc; // 0x4dc
 	u8 _pad_58c[0xc];
 	u8 _598; // 0x598
-	u8 _pad_599[0x1];
+	u8 _599; // 0x599
 	u8 _59a; // 0x59a
 	u8 _pad_59b[0x1];
 
@@ -29,6 +29,10 @@ public:
 	static bool loadResources();
 
 	void func_ov032_02142e88();
+
+	virtual bool _01();
+	virtual s32 onDestroy();
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object23, 0x59c);
 

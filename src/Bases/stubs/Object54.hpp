@@ -32,6 +32,8 @@ public:
 	virtual void _12();
 	virtual void _16();
 	virtual void _15();
+
+	virtual bool onUpdate_9();
 };
 
 extern ActorProfile Object54_Profile;

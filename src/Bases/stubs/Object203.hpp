@@ -16,6 +16,8 @@ public:
 	inline ~Object203() {};
 
 	static bool loadResources();
+
+	virtual bool onHeapCreated();
 };
 
 extern ActorProfile Object203_Profile;

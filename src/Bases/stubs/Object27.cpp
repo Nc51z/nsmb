@@ -24,6 +24,18 @@ bool Object27::loadResources()
 	return true;
 }
 
+bool Object27::onHeapCreated()
+{
+	if (this->_5c8 != 0) {
+		if (!this->model.create(FS::Cache::getFile(0xc70a056f), 0, 0)) {
+			return false;
+		}
+	} else if (!this->model.create(FS::Cache::getFile(0x58b), 0, 0)) {
+		return false;
+	}
+	return true;
+}
+
 void *Object27::create()
 {
 	return new Object27();

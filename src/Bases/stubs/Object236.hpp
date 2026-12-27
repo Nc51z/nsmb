@@ -14,6 +14,8 @@ public:
 	inline ~Object236() {};
 
 	static bool loadResources();
+
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object236, 0x1e0);
 

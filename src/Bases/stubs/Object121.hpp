@@ -13,7 +13,10 @@ public:
 	Vec2_32 _be4[10]; // 0xbe4
 	Vec2_32 _c5c[10]; // 0xc5c
 	Vec3_16 _cd4[10]; // 0xcd4
-	u8 _pad1[0x28];
+	u8 _pad_d4c[0x2];
+	u16 _d4e; // 0xd4e
+	u16 _d50; // 0xd50
+	u8 _pad_d52[0x22];
 
 	static void *create();
 	inline Object121() {};
@@ -22,6 +25,9 @@ public:
 	virtual void _21();
 	virtual void pendingDestroy();
 	static bool loadResources();
+
+	virtual bool onHeapCreated();
+	virtual bool _01();
 };
 NTR_SIZE_GUARD(Object121, 0xd74);
 

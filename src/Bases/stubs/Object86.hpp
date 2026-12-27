@@ -20,6 +20,8 @@ public:
 	void func_ov054_021599a4();
 	void func_ov054_02159ab8();
 	void func_ov054_02159c94();
+
+	virtual s32 onDestroy();
 };
 NTR_SIZE_GUARD(Object86, 0x4ac);
 

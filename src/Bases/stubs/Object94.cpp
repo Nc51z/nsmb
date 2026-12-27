@@ -10,6 +10,45 @@ bool Object94::loadResources()
 	return true;
 }
 
+void Object94::_13()
+{
+	StageEntity::_13();
+	this->_438 &= ~0x2700000;
+	this->_444 &= ~0x300000;
+	this->_450 &= ~0x2700000;
+	this->collisionMgr._25e = -1;
+}
+
+void Object94::_12()
+{
+	StageEntity::_12();
+	this->_438 |= 0x2700000;
+	this->_444 |= 0x300000;
+	this->_450 |= 0x2700000;
+	this->collisionMgr._25e = this->linked_player;
+	this->_2c6 |= 1;
+	if (this->_470 != 0) {
+		this->rotation.x = -0x8000;
+	} else {
+		this->rotation.x = 0;
+	}
+}
+
+void Object94::_16()
+{
+	StageEntity::_16();
+	this->_466 = 0;
+}
+
+void Object94::_15()
+{
+	StageEntity::_15();
+	if (this->_468 > 0x60) {
+		this->_466 = this->_468;
+	}
+	this->_471 = 1;
+}
+
 void *Object94::create()
 {
 	return new Object94();

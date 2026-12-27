@@ -35,6 +35,8 @@ public:
 	bool func_ov034_02144980();
 	bool func_ov034_02144800(u32);
 	void func_ov034_02144a6c(u32);
+
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object73, 0x51c);
 

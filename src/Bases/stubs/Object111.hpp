@@ -6,7 +6,9 @@
 // MainProfileTable slot 111  |  ov033  |  profile @ 0x021446d0
 class Object111 : public StageEntity {
 public:
-	u8 _pad0[0x38];
+	u8 _pad_3f2[0x11];
+	u8 _403; // 0x403
+	u8 _pad_404[0x26];
 	CollisionManager collisionManager; // 0x42c
 	u8 _pad1[0x10];
 	Vec3_32 _4f4[120]; // 0x4f4
@@ -25,6 +27,10 @@ public:
 	virtual void pendingDestroy();
 	virtual bool onUpdate_3();
 	virtual bool onUpdate_defeated();
+
+	virtual bool _01();
+	virtual void _11();
+	void func_ov033_02142e20();
 };
 NTR_SIZE_GUARD(Object111, 0x17c8);
 

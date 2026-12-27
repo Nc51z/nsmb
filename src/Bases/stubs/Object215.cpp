@@ -74,6 +74,14 @@ bool Object215::func_ov118_0218d9f8()
 	return 1;
 }
 
+bool Object215::onHeapCreated()
+{
+	if (this->model.create(FS::Cache::getFile(0x5d3), 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object215::create()
 {
 	return new Object215();

@@ -7,6 +7,15 @@ bool Object136::loadResources()
 	return true;
 }
 
+bool Object136::onHeapCreated()
+{
+	void* value = FS::Cache::getFile(0x5bc);
+	if (this->_3fc.create(value, FS::Cache::getFile(0x5bb), 0, 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object136::create()
 {
 	return new Object136();

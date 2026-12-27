@@ -17,6 +17,15 @@ bool Object130::onUpdate_0()
 	return true;
 }
 
+bool Object130::onHeapCreated()
+{
+	void* value = FS::Cache::getFile(0x553);
+	if (this->modelAnm.create(value, FS::Cache::getFile(0x552), 0, 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object130::create()
 {
 	return new Object130();

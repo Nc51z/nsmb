@@ -15,13 +15,15 @@ public:
 	u8 _pad_5c9[0x3];
 	Vec3_32 _5cc; // 0x5cc
 	Vec2_32 _5dc; // 0x5dc
-	u8 _pad_5e8[0xc];
+	u8 _pad_5e8[0xb];
+	s8 _5f3; // 0x5f3
 	u8 _5f4; // 0x5f4
 	s8 _5f5; // 0x5f5
 	u8 _pad_5f6[0x2];
 	s32 _5f8; // 0x5f8
 	s32 _5fc; // 0x5fc
-	u8 _pad_600[0x8];
+	s32 _600; // 0x600
+	u8 _pad_604[0x4];
 	CollisionManager collisionManager; // 0x608
 	Collider collider; // 0x6c0
 
@@ -36,6 +38,8 @@ public:
 
 	bool func_ov054_0215b270(u32);
 	bool func_ov054_0215b308();
+
+	virtual s32 onDestroy();
 };
 NTR_SIZE_GUARD(Object260, 0x72c);
 

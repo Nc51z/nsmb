@@ -18,6 +18,15 @@ bool Object96::loadResources()
 	return true;
 }
 
+bool Object96::onHeapCreated()
+{
+	void* value = FS::Cache::getFile(0x599);
+	if (this->_3f4.create(value, FS::Cache::getFile(0x598), 0, 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object96::create()
 {
 	return new Object96();

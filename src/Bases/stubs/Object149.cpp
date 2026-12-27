@@ -33,6 +33,28 @@ bool Object149::loadResources()
 	return true;
 }
 
+bool Object149::_01()
+{
+	this->_4f4 = 0;
+	if (StageEntity::_01()) {
+		this->_4f4 = 1;
+	}
+	return false;
+}
+
+bool Object149::onHeapCreated()
+{
+	void* value = FS::Cache::getFile(0x516);
+	if (!this->modelAnm.create(value, FS::Cache::getFile(0x515), 0, 0, 0)) {
+		return false;
+	}
+	if (!this->animation.create(&this->modelAnm.drawable, FS::Cache::getFile(0x517), 0, this->modelAnm.texture)) {
+		return false;
+	}
+	this->animation.animation->frame = 0;
+	return true;
+}
+
 void *Object149::create()
 {
 	return new Object149();

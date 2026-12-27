@@ -14,6 +14,12 @@ bool Object202::func_ov010_020f7e48()
 	return 1;
 }
 
+s32 Object202::onDestroy()
+{
+	this->collider.unlink();
+	return 1;
+}
+
 void *Object202::create()
 {
 	return new Object202();

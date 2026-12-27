@@ -17,7 +17,17 @@ public:
 	s32 _51c; // 0x51c
 	s32 _520; // 0x520
 	s32 _524; // 0x524
-	u8 _pad_528[0x88];
+	u8 _pad_528[0x8];
+	s32 _530; // 0x530
+	u8 _pad_534[0x14];
+	u16 _548; // 0x548
+	u8 _pad_54a[0x10];
+	u16 _55a; // 0x55a
+	u8 _pad_55c[0x2];
+	u16 _55e; // 0x55e
+	u8 _pad_560[0x12];
+	u16 _572; // 0x572
+	u8 _pad_574[0x3c];
 
 	static void *create();
 	inline Object129() {};
@@ -48,6 +58,10 @@ public:
 	void func_ov017_02131ff0();
 	void func_ov017_02132068();
 	void func_ov017_02132f30(u32);
+
+	virtual bool onHeapCreated();
+	virtual void _23();
+	bool func_ov017_02132e04();
 };
 NTR_SIZE_GUARD(Object129, 0x5b0);
 

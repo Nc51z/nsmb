@@ -33,6 +33,18 @@ bool Object261::func_ov054_0215ccb4()
 	return 1;
 }
 
+s32 Object261::onDestroy()
+{
+	this->collider.unlink();
+	if (this->_648 == 0 && this->_64c != 0) {
+		Base * value = ProcessManager::getObjectByID(this->_64c);
+		if (value != 0) {
+			value->destroy();
+		}
+	}
+	return 1;
+}
+
 void *Object261::create()
 {
 	return new Object261();

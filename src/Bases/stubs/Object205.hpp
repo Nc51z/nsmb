@@ -20,6 +20,9 @@ public:
 	static bool loadResources();
 
 	bool func_ov059_02174514();
+
+	virtual s32 onDestroy();
+	virtual bool onHeapCreated();
 };
 
 extern ActorProfile Object205_Profile;

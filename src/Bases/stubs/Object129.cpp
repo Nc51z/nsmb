@@ -43,6 +43,31 @@ void Object129::func_ov017_02132f30(u32 arg0)
 	this->_4bc = arg0;
 }
 
+bool Object129::onHeapCreated()
+{
+	void* value = FS::Cache::getFile(0x5e5);
+	if (this->modelAnm.create(value, FS::Cache::getFile(0x5e4), 0, 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
+void Object129::_23()
+{
+	if (this->_55e == 0) {
+		this->_530 = this->modelAnm.animID;
+		this->_572 = 1;
+		this->modelAnm.init(2, 0x40000000, 0x800, 0);
+		func_02012398(0x1ae, &this->position);
+		this->_548 += 0xa;
+		if (this->func_ov017_02132e04()) {
+			func_02012398(0x70, &this->position);
+		}
+		this->_55e = 5;
+		this->_55a = 1;
+	}
+}
+
 void *Object129::create()
 {
 	return new Object129();

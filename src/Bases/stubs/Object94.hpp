@@ -6,7 +6,18 @@
 // MainProfileTable slot 94  |  ov010  |  profile @ 0x021261b4
 class Object94 : public StageEntity {
 public:
-	u8 _pad0[0x80];
+	u8 _pad_3f2[0x46];
+	s32 _438; // 0x438
+	u8 _pad_43c[0x8];
+	s32 _444; // 0x444
+	u8 _pad_448[0x8];
+	s32 _450; // 0x450
+	u8 _pad_454[0x12];
+	u16 _466; // 0x466
+	u16 _468; // 0x468
+	u8 _pad_46a[0x6];
+	u8 _470; // 0x470
+	u8 _471; // 0x471
 
 	static void *create();
 	inline Object94() {};
@@ -14,6 +25,11 @@ public:
 
 	virtual void pendingDestroy();
 	static bool loadResources();
+
+	virtual void _13();
+	virtual void _12();
+	virtual void _16();
+	virtual void _15();
 };
 NTR_SIZE_GUARD(Object94, 0x474);
 

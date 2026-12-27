@@ -16,6 +16,15 @@ bool Object148::loadResources()
 	return true;
 }
 
+bool Object148::onHeapCreated()
+{
+	void* value = FS::Cache::getFile(0x4ed);
+	if (this->modelAnm.create(value, FS::Cache::getFile(0x4ec), 0, 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object148::create()
 {
 	return new Object148();

@@ -30,6 +30,14 @@ void Object311::func_ov009_020d8bb8()
 	this->func_ov009_020d899c(0);
 }
 
+bool Object311::onHeapCreated()
+{
+	if (this->model.create(FS::Cache::getFile(0x5c9), 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object311::create()
 {
 	return new Object311();

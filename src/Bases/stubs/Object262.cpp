@@ -4,6 +4,20 @@ void Object262::pendingDestroy()
 {
 }
 
+bool Object262::_01()
+{
+	if (this->_3e4 != 0) {
+		return false;
+	}
+	return StageEntity::_01();
+}
+
+s32 Object262::onDestroy()
+{
+	this->collider.unlink();
+	return 1;
+}
+
 void *Object262::create()
 {
 	return new Object262();

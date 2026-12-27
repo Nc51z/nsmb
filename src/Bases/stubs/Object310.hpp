@@ -22,6 +22,8 @@ public:
 	inline ~Object310() {};
 
 	virtual s32 onDestroy();
+
+	virtual bool onHeapCreated();
 };
 
 extern ActorProfile Object310_Profile;

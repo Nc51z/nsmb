@@ -18,6 +18,9 @@ public:
 	inline ~Object262() {};
 
 	virtual void pendingDestroy();
+
+	virtual bool _01();
+	virtual s32 onDestroy();
 };
 NTR_SIZE_GUARD(Object262, 0x71c);
 

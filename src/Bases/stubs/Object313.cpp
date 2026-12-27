@@ -8,6 +8,15 @@ s32 Object313::onDestroy()
 	return 1;
 }
 
+bool Object313::onHeapCreated()
+{
+	void* value = FS::Cache::getFile(0x5ef);
+	if (this->model.create(value, FS::Cache::getFile(0x5ee), 0, 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object313::create()
 {
 	return new Object313();

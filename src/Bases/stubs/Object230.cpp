@@ -1,5 +1,7 @@
 #include "Object230.hpp"
 
+extern "C" void func_ov010_020db1e0(s32);
+
 void Object230::func_ov088_0217df78()
 {
 }
@@ -50,6 +52,12 @@ void Object230::func_ov088_0217e07c()
 	this->func_ov088_0217dd7c();
 }
 
+bool Object230::loadResources()
+{
+	func_ov010_020db1e0(0x4ee);
+	return true;
+}
+
 void *Object230::create()
 {
 	return new Object230();
@@ -73,4 +81,4 @@ void (Object230::*data_ov088_021826d0[6])() = {
 };
 
 // 0x02181f00
-ActorProfile Object230_Profile = { Object230::create, 230, 193, NULL /* TODO: 0x0217dcb8 */ };
+ActorProfile Object230_Profile = { Object230::create, 230, 193, Object230::loadResources };

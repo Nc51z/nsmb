@@ -14,6 +14,20 @@ bool Object205::func_ov059_02174514()
 	return 1;
 }
 
+s32 Object205::onDestroy()
+{
+	this->_484.unlink();
+	return 1;
+}
+
+bool Object205::onHeapCreated()
+{
+	if (this->_3f4.create(FS::Cache::getFile(0x5a4), 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object205::create()
 {
 	return new Object205();

@@ -84,6 +84,15 @@ void Object120::func_ov108_0218ab00()
 	this->rotation.y = 0;
 }
 
+bool Object120::onHeapCreated()
+{
+	void* value = FS::Cache::getFile(0x4eb);
+	if (this->modelAnm.create(value, FS::Cache::getFile(0x4ea), 0, 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object120::create()
 {
 	return new Object120();

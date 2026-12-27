@@ -42,6 +42,23 @@ void Object179::func_ov100_021869dc()
 	this->_4a2 = 0;
 }
 
+void Object179::func_ov100_021868b0()
+{
+	if (this->_496 != 0) {
+		this->_4a2 = 3;
+	} else {
+		this->_4a2 = 0;
+	}
+}
+
+bool Object179::onHeapCreated()
+{
+	if (this->model.create(FS::Cache::getFile(0x5c1), 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object179::create()
 {
 	return new Object179();

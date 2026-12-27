@@ -22,6 +22,8 @@ public:
 	void func_ov107_02189fe4();
 
 	virtual void pendingDestroy();
+
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object196, 0x698);
 

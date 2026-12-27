@@ -25,6 +25,14 @@ void Object241::func_ov010_020d56b0()
 	}
 }
 
+s32 Object241::onDestroy()
+{
+	if (this->_4e4 != 0) {
+		this->collider.unlink();
+	}
+	return 1;
+}
+
 void *Object241::create()
 {
 	return new Object241();

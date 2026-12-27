@@ -12,13 +12,18 @@ public:
 	Unk_ov130_0212a410 _394; // 0x394
 	Unk_ov130_0212a2e8 _3dc; // 0x3dc
 	Unk_02023180 _424; // 0x424
-	u8 _pad1[0x8c];
+	u8 _pad_c18[0x40];
+	s32 _c58; // 0xc58
+	s32 _c5c; // 0xc5c
+	u8 _pad_c60[0x44];
 
 	static void *create();
 	inline Object335() {};
 	inline ~Object335() {};
 
 	virtual s32 onDestroy();
+
+	void func_ov130_0212bbbc();
 };
 NTR_SIZE_GUARD(Object335, 0xca4);
 

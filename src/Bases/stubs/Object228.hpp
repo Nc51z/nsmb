@@ -18,6 +18,8 @@ public:
 	static bool loadResources();
 
 	virtual s32 onDestroy();
+
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object228, 0x4fc);
 

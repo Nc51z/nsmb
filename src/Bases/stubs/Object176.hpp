@@ -21,6 +21,10 @@ public:
 	void func_ov010_020e9bcc();
 	bool func_ov010_020e9c8c();
 	bool func_ov010_020e9d0c();
+
+	static bool loadResources();
+	bool func_ov010_020e9604(u32, u32, u32);
+	void func_ov010_020e9890(u32, u32, u32);
 };
 NTR_SIZE_GUARD(Object176, 0x4d8);
 

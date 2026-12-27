@@ -17,6 +17,11 @@ public:
 	virtual void pendingDestroy();
 	virtual bool onHeapCreated();
 	static bool loadResources();
+
+	void func_ov109_02189b84();
+	void func_ov109_0218c458();
+	bool func_ov109_02189b20();
+	bool func_ov109_02189a38();
 };
 NTR_SIZE_GUARD(Object214, 0x5f4);
 

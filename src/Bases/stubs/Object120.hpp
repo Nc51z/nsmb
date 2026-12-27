@@ -35,6 +35,8 @@ public:
 
 	virtual bool onUpdate_defeated();
 	bool func_ov108_0218a82c(u32);
+
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object120, 0x52c);
 

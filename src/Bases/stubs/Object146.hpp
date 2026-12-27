@@ -16,6 +16,8 @@ public:
 	virtual void _21();
 	virtual s32 onDestroy();
 	virtual void pendingDestroy();
+
+	virtual bool onHeapCreated();
 };
 
 extern ActorProfile Object146_Profile;

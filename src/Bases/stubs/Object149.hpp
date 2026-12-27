@@ -10,7 +10,9 @@ public:
 	Animation animation; // 0x49c
 	u8 _pad0[0x10];
 	Vec3_32 _4cc; // 0x4cc
-	u8 _pad1[0x1c];
+	u8 _pad_4dc[0x18];
+	u8 _4f4; // 0x4f4
+	u8 _pad_4f5[0x3];
 
 	static void *create();
 	inline Object149() {};
@@ -22,6 +24,9 @@ public:
 	virtual bool onUpdate_defeated();
 	static bool loadResources();
 	bool func_ov026_0213d1a0();
+
+	virtual bool _01();
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object149, 0x4f8);
 

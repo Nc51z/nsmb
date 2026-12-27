@@ -14,6 +14,8 @@ public:
 	inline ~Object136() {};
 
 	static bool loadResources();
+
+	virtual bool onHeapCreated();
 };
 
 extern ActorProfile Object136_Profile;

@@ -27,7 +27,9 @@ public:
 	void func_ov100_0218688c();
 	void func_ov100_021868d0();
 	void func_ov100_021869dc();
-	bool func_ov100_021868b0();
+	void func_ov100_021868b0();
+
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object179, 0x6f4);
 

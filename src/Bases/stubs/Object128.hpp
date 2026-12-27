@@ -75,6 +75,8 @@ public:
 	virtual void entityCollision();
 
 	void func_ov016_02132658();
+
+	virtual void pendingDestroy();
 };
 NTR_SIZE_GUARD(Object128, 0x988);
 

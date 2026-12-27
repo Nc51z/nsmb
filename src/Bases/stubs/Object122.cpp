@@ -42,6 +42,26 @@ bool Object122::loadResources()
 	return true;
 }
 
+void Object122::_21()
+{
+	this->direction = this->_3e2;
+	func_02012398(0x70, &this->position);
+	this->func_ov035_02143428();
+}
+
+bool Object122::onHeapCreated()
+{
+	void* value = FS::Cache::getFile(0x4b0);
+	if (!this->_3f4.create(value, FS::Cache::getFile(0x4af), 0, 0, 0)) {
+		return false;
+	}
+	if (!this->_49c.create(&this->_3f4.drawable, FS::Cache::getFile(0x4b1), 0, this->_3f4.texture)) {
+		return false;
+	}
+	this->_49c.animation->frame = 0;
+	return true;
+}
+
 void *Object122::create()
 {
 	return new Object122();

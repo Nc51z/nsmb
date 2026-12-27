@@ -1,8 +1,15 @@
 #include "Object337.hpp"
 
+extern "C" void func_0200e7b8(s32);
+
 s32 Object337::onDestroy()
 {
 	return 1;
+}
+
+void Object337::pendingDestroy()
+{
+	func_0200e7b8(0);
 }
 
 void *Object337::create()

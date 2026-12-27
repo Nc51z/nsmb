@@ -1,5 +1,7 @@
 #include "Object28.hpp"
 
+extern s32 data_02088b94[];
+
 s32 Object28::onDestroy()
 {
 	return 1;
@@ -22,6 +24,39 @@ void Object28::func_ov025_0213e670()
 		} else {
 			this->modelAnm.frameController.speed = 0x800;
 		}
+	}
+}
+
+bool Object28::onHeapCreated()
+{
+	void* value = FS::Cache::getFile(0x5bc);
+	if (this->modelAnm.create(value, FS::Cache::getFile(0x5bb), 0, 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
+void Object28::func_ov025_0213e604(u32, u32)
+{
+	if (data_02088b94[2] > 0) {
+		this->_d40 = 1;
+		this->_d28 = 0;
+	}
+}
+
+void Object28::_24()
+{
+	this->modelAnm.frameController.speed = 0x800;
+	this->func_ov025_0213ebc4(0x800);
+	StageEntity::_24();
+	if (this->_d14 == 2) {
+		this->minVelocity.y = -0x4000;
+		this->velocity.y = 0x3000;
+		this->accelV = -0x300;
+	} else {
+		this->minVelocity.y = -0x1000;
+		this->velocity.y = 0x1800;
+		this->accelV = -0x100;
 	}
 }
 

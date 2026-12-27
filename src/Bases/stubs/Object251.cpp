@@ -1,5 +1,11 @@
 #include "Object251.hpp"
 
+s32 Object251::onDestroy()
+{
+	this->collider.unlink();
+	return 1;
+}
+
 void *Object251::create()
 {
 	return new Object251();

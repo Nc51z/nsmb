@@ -14,6 +14,14 @@ s32 Object208::onDestroy()
 	return 1;
 }
 
+bool Object208::onHeapCreated()
+{
+	if (this->model.create(FS::Cache::getFile(0x4b6), 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object208::create()
 {
 	return new Object208();

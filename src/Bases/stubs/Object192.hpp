@@ -12,7 +12,9 @@ public:
 	s32 _590; // 0x590
 	u8 _pad_594[0x6];
 	s8 _59a; // 0x59a
-	u8 _pad_59b[0x5];
+	u8 _pad_59b[0x2];
+	u8 _59d; // 0x59d
+	u8 _pad_59e[0x2];
 
 	static void *create();
 	inline Object192() {};
@@ -26,6 +28,9 @@ public:
 	bool func_ov049_021478a0();
 	bool func_ov049_02147a7c();
 	void func_ov049_02147bac(u32);
+
+	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object192, 0x5a0);
 

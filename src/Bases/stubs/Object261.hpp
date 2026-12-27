@@ -18,7 +18,11 @@ public:
 	u8 _pad_619[0x7];
 	Vec3_32 _620; // 0x620
 	Vec2_32 _630; // 0x630
-	u8 _pad1[0x18];
+	u8 _pad_63c[0xc];
+	s8 _648; // 0x648
+	u8 _pad_649[0x3];
+	s32 _64c; // 0x64c
+	u8 _pad_650[0x4];
 	CollisionManager collisionManager; // 0x654
 	Collider collider; // 0x70c
 
@@ -31,6 +35,8 @@ public:
 	static bool loadResources();
 
 	bool func_ov054_0215ccb4();
+
+	virtual s32 onDestroy();
 };
 NTR_SIZE_GUARD(Object261, 0x778);
 

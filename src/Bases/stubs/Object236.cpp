@@ -7,6 +7,15 @@ bool Object236::loadResources()
 	return true;
 }
 
+bool Object236::onHeapCreated()
+{
+	void* value = FS::Cache::getFile(0x5c5);
+	if (this->modelAnm.create(value, FS::Cache::getFile(0x5c4), 0, 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object236::create()
 {
 	return new Object236();

@@ -17,6 +17,15 @@ bool Object152::onUpdate_0()
 	return true;
 }
 
+bool Object152::onHeapCreated()
+{
+	void* value = FS::Cache::getFile(0x501);
+	if (this->blendModelAnm.create(value, FS::Cache::getFile(0x500), 0, 1, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object152::create()
 {
 	return new Object152();

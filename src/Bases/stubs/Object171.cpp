@@ -18,6 +18,14 @@ s32 Object171::onDestroy()
 	return 1;
 }
 
+bool Object171::onHeapCreated()
+{
+	if (this->model.create(FS::Cache::getFile(0x5d4), 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object171::create()
 {
 	return new Object171();

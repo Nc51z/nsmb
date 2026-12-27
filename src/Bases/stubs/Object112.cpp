@@ -52,6 +52,49 @@ void Object112::func_ov046_02148024()
 	}
 }
 
+s32 Object112::onDestroy()
+{
+	this->_4bc.unlink();
+	return 1;
+}
+
+bool Object112::onHeapCreated()
+{
+	void* value = FS::Cache::getFile(0x4ae);
+	if (this->modelAnm.create(value, FS::Cache::getFile(0x4ad), 0, 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
+void Object112::_23()
+{
+	if (this->_5d2 == 0) {
+		this->modelAnm.init(0, 0, 0x800, 0);
+		this->_4bc.unlink();
+		StageEntity::_23();
+		this->_3bc = 0x18;
+		this->_3a8 = 0x1000;
+	}
+}
+
+void Object112::onUpdate_xx()
+{
+	if (this->_3bc == 0) {
+		this->_35c.x = this->scale.x;
+		this->_35c.y = this->scale.y;
+		this->_35c.z = this->scale.z;
+		this->_3a8 = 0x1000;
+	} else {
+		this->_3bc--;
+		if ((this->_3bc & 4) != 0) {
+			this->_3a8 += 0x100;
+		} else {
+			this->_3a8 -= 0x100;
+		}
+	}
+}
+
 void *Object112::create()
 {
 	return new Object112();

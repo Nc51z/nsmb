@@ -18,6 +18,21 @@ void Object68::func_ov056_02173090()
 	this->velocity.x = 0;
 }
 
+bool Object68::onHeapCreated()
+{
+	void* value = FS::Cache::getFile(0x514);
+	if (!this->modelAnm.create(value, FS::Cache::getFile(0x513), 0, 0, 0)) {
+		return false;
+	}
+	if (this->_58e == 2 && !this->model.create(FS::Cache::getFile(0x4db), 0, 0)) {
+		return false;
+	}
+	if (this->_58e == 0 && !this->model.create(FS::Cache::getFile(0x527), 0, 0)) {
+		return false;
+	}
+	return true;
+}
+
 void *Object68::create()
 {
 	return new Object68();

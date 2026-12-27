@@ -14,6 +14,22 @@ s32 Object81::onDestroy()
 	return 1;
 }
 
+void Object81::pendingDestroy()
+{
+	if (this->modelAnm.animID == 4) {
+		data_ov000_020ca294 = 0;
+	}
+}
+
+bool Object81::onHeapCreated()
+{
+	void* value = FS::Cache::getFile(0x4cf);
+	if (this->modelAnm.create(value, FS::Cache::getFile(0x4ce), 0, 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object81::create()
 {
 	return new Object81();

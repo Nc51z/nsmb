@@ -31,6 +31,14 @@ s32 Object231::onDestroy()
 	return 1;
 }
 
+bool Object231::onHeapCreated()
+{
+	if (this->texture.load(FS::Cache::getFile(0x551))) {
+		return true;
+	}
+	return false;
+}
+
 void *Object231::create()
 {
 	return new Object231();

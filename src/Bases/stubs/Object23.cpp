@@ -29,6 +29,30 @@ void Object23::func_ov032_02142e88()
 	}
 }
 
+bool Object23::_01()
+{
+	this->_599 = 0;
+	if (StageEntity::_01()) {
+		this->_599 = 1;
+	}
+	return false;
+}
+
+s32 Object23::onDestroy()
+{
+	this->_4dc.unlink();
+	return 1;
+}
+
+bool Object23::onHeapCreated()
+{
+	void* value = FS::Cache::getFile(0xc71205f1);
+	if (this->modelAnm.create(value, FS::Cache::getFile(0xc71105f0), 0, 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object23::create()
 {
 	return new Object23();

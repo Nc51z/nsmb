@@ -22,6 +22,9 @@ public:
 	virtual void entityCollision();
 	static bool loadResources();
 	void func_ov035_02143428();
+
+	virtual void _21();
+	virtual bool onHeapCreated();
 };
 
 extern ActorProfile Object122_Profile;

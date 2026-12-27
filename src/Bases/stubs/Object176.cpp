@@ -1,5 +1,7 @@
 #include "Object176.hpp"
 
+extern "C" void func_ov010_020db1e0(s32);
+
 void Object176::func_ov010_020e9bcc()
 {
 	if (this->_4d2 == 0) {
@@ -35,10 +37,22 @@ bool Object176::func_ov010_020e9d0c()
 	return 1;
 }
 
+bool Object176::func_ov010_020e9604(u32, u32 arg1, u32 arg2)
+{
+	this->func_ov010_020e9890(0, arg1, arg2);
+	return 1;
+}
+
+bool Object176::loadResources()
+{
+	func_ov010_020db1e0(0xc70b0596);
+	return true;
+}
+
 void *Object176::create()
 {
 	return new Object176();
 }
 
 // 0x02126e2c
-ActorProfile Object176_Profile = { Object176::create, 176, 215, NULL /* TODO: 0x020e9a54 */ };
+ActorProfile Object176_Profile = { Object176::create, 176, 215, Object176::loadResources };

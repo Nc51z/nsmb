@@ -27,6 +27,11 @@ public:
 	static bool loadResources();
 
 	bool func_ov020_02130a38();
+
+	virtual s32 onDestroy();
+	virtual bool onHeapCreated();
+	void func_ov020_02130ee0();
+	void func_ov020_02130fc4();
 };
 NTR_SIZE_GUARD(Object168, 0x8bc);
 

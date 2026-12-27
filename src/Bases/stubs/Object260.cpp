@@ -1,5 +1,7 @@
 #include "Object260.hpp"
 
+extern u8 data_ov000_020ca874;
+
 bool Object260::playerCollision(ActiveCollider *, ActiveCollider *)
 {
 	return true;
@@ -55,6 +57,21 @@ bool Object260::func_ov054_0215b308()
 		this->_5c8++;
 	} else if (this->_5c8 != -1) {
 		this->_5f4 = 2;
+	}
+	return 1;
+}
+
+s32 Object260::onDestroy()
+{
+	this->collider.unlink();
+	if ((((u32)this->settings >> 28) & 0xf) != 0) {
+		data_ov000_020ca874 = 0;
+	}
+	if (this->_5f3 == 0 && this->_600 != 0) {
+		Base * value = ProcessManager::getObjectByID(this->_600);
+		if (value != 0) {
+			value->destroy();
+		}
 	}
 	return 1;
 }

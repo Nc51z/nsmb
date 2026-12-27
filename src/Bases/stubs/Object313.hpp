@@ -23,6 +23,8 @@ public:
 	inline ~Object313() {};
 
 	virtual s32 onDestroy();
+
+	virtual bool onHeapCreated();
 };
 
 extern ActorProfile Object313_Profile;

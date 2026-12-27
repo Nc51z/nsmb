@@ -18,6 +18,15 @@ void Object29::pendingDestroy()
 	this->func_ov000_020988ac(this->_4c8);
 }
 
+bool Object29::onHeapCreated()
+{
+	void* value = FS::Cache::getFile(0x4bf);
+	if (this->modelAnm.create(value, FS::Cache::getFile(0x4be), 0, 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object29::create()
 {
 	return new Object29();
