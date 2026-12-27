@@ -15,13 +15,13 @@ _ZN9Object14912damagePlayerEP14ActiveColliderP10PlayerBase kind:function(arm,siz
 _ZN9Object14910onUpdate_0Ev kind:function(arm,size=0xbc) addr:0x0213c7cc
 _ZN9Object1498onCreateEv kind:function(arm,size=0x104) addr:0x0213c888
 _ZN9Object14913onHeapCreatedEv kind:function(arm,size=0xa4) addr:0x0213c98c
-func_ov026_0213ca30 kind:function(arm,size=0x44) addr:0x0213ca30
+_ZN9Object14913loadResourcesEv kind:function(arm,size=0x44) addr:0x0213ca30
 func_ov026_0213ca74 kind:function(arm,size=0xf0) addr:0x0213ca74
 func_ov026_0213cb64 kind:function(arm,size=0xe0) addr:0x0213cb64
 func_ov026_0213cc44 kind:function(arm,size=0x144) addr:0x0213cc44
 func_ov026_0213cd88 kind:function(arm,size=0x258) addr:0x0213cd88
 func_ov026_0213cfe0 kind:function(arm,size=0x1c0) addr:0x0213cfe0
-func_ov026_0213d1a0 kind:function(arm,size=0x114) addr:0x0213d1a0
+_ZN9Object14919func_ov026_0213d1a0Ev kind:function(arm,size=0x114) addr:0x0213d1a0
 func_ov026_0213d2b4 kind:function(arm,size=0x24c) addr:0x0213d2b4
 func_ov026_0213d500 kind:function(arm,size=0x148) addr:0x0213d500
 func_ov026_0213d648 kind:function(arm,size=0x3c) addr:0x0213d648

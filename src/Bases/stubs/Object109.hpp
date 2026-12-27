@@ -14,6 +14,12 @@ public:
 	static void *create();
 	inline Object109() {};
 	inline ~Object109() {};
+
+	virtual void _26();
+	virtual void _31();
+	virtual void _24();
+	static bool loadResources();
+	void func_ov070_02177314();
 };
 
 extern ActorProfile Object109_Profile;

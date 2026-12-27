@@ -12,6 +12,9 @@ public:
 	inline ~Object92() {};
 
 	void func_ov054_02156f44();
+
+	virtual bool onUpdate_0();
+	void func_ov054_021570e0();
 };
 
 extern ActorProfile Object92_Profile;

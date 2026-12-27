@@ -18,6 +18,8 @@ public:
 	static void *create();
 	inline Object331() {};
 	inline ~Object331() {};
+
+	virtual s32 onDestroy();
 };
 NTR_SIZE_GUARD(Object331, 0x6a4);
 

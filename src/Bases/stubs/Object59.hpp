@@ -12,6 +12,10 @@ public:
 	inline ~Object59() {};
 
 	void func_ov066_02175b64();
+
+	virtual s32 onUpdate();
+	void func_ov066_02175f34();
+	void func_ov066_02175a7c();
 };
 
 extern ActorProfile Object59_Profile;

@@ -13,6 +13,10 @@ public:
 	static void *create();
 	inline Object97() {};
 	inline ~Object97() {};
+
+	virtual s32 onDestroy();
+	virtual void pendingDestroy();
+	virtual s32 onRender();
 };
 NTR_SIZE_GUARD(Object97, 0x460);
 

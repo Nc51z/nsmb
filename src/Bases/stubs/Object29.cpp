@@ -1,5 +1,18 @@
 #include "Object29.hpp"
 
+s32 Object29::onDestroy()
+{
+	return 1;
+}
+
+void Object29::_24()
+{
+	StageEntity::_24();
+	this->minVelocity.y = -0x1000;
+	this->velocity.y = 0x1800;
+	this->accelV = -0x100;
+}
+
 void *Object29::create()
 {
 	return new Object29();

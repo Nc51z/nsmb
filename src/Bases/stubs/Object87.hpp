@@ -12,6 +12,10 @@ public:
 	inline ~Object87() {};
 
 	void func_ov054_02156124();
+
+	virtual s32 onRender();
+	virtual bool onUpdate_0();
+	void func_ov054_02156564();
 };
 
 extern ActorProfile Object87_Profile;

@@ -14,6 +14,10 @@ public:
 	static void *create();
 	inline Object148() {};
 	inline ~Object148() {};
+
+	virtual s32 onDestroy();
+	virtual void pendingDestroy();
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object148, 0x4e8);
 

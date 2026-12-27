@@ -21,6 +21,8 @@ public:
 	static void *create();
 	Object313();
 	inline ~Object313() {};
+
+	virtual s32 onDestroy();
 };
 
 extern ActorProfile Object313_Profile;

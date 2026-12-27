@@ -1,9 +1,28 @@
 #include "Object191.hpp"
 
+extern "C" bool func_ov010_020daecc();
+extern "C" void func_ov090_0217ef74();
+
+s32 Object191::onDestroy()
+{
+	this->func_ov090_02181ce4();
+	return 1;
+}
+
+void Object191::func_ov090_02181ea8()
+{
+}
+
+bool Object191::loadResources()
+{
+	func_ov090_0217ef74();
+	return func_ov010_020daecc();
+}
+
 void *Object191::create()
 {
 	return new Object191();
 }
 
 // 0x02185088
-ActorProfile Object191_Profile = { Object191::create, 191, 237, NULL /* TODO: 0x02181ec8 */ };
+ActorProfile Object191_Profile = { Object191::create, 191, 237, Object191::loadResources };

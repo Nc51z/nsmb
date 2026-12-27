@@ -1,5 +1,34 @@
 #include "Object128.hpp"
 
+s32 Object128::onDestroy()
+{
+	return 1;
+}
+
+void Object128::_22()
+{
+}
+
+void Object128::_24()
+{
+}
+
+void Object128::_25()
+{
+}
+
+void Object128::_26()
+{
+}
+
+void Object128::_27()
+{
+}
+
+void Object128::entityCollision()
+{
+}
+
 void *Object128::create()
 {
 	return new Object128();

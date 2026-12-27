@@ -1,5 +1,16 @@
 #include "Object73.hpp"
 
+void Object73::_36()
+{
+}
+
+bool Object73::loadResources()
+{
+	FS::Cache::loadFile(0x4bc, false);
+	FS::Cache::loadFile(0x4bb, false);
+	return true;
+}
+
 void *Object73::create()
 {
 	return new Object73();
@@ -20,4 +31,4 @@ void (Object73::*data_ov034_021454dc)() = &Object73::func_ov034_021438b4;
 void (Object73::*data_ov034_021454d4)() = &Object73::func_ov034_021437f4;
 
 // 0x02145388
-ActorProfile Object73_Profile = { Object73::create, 73, 85, NULL /* TODO: 0x02144ee8 */ };
+ActorProfile Object73_Profile = { Object73::create, 73, 85, Object73::loadResources };

@@ -20,6 +20,12 @@ public:
 	void func_ov040_021455f0();
 	void func_ov040_0214560c();
 	void func_ov040_02145dec();
+
+	virtual bool onUpdate_0();
+	virtual void _12();
+	virtual void _21();
+	static bool loadResources();
+	void func_ov040_021461f4();
 };
 NTR_SIZE_GUARD(Object93, 0x538);
 

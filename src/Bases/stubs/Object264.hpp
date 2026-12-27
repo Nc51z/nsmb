@@ -20,6 +20,8 @@ public:
 	void func_ov123_0218e690();
 	void func_ov123_0218e850();
 	void func_ov123_0218e8f4();
+
+	void func_ov123_0218d918();
 };
 NTR_SIZE_GUARD(Object264, 0x400);
 

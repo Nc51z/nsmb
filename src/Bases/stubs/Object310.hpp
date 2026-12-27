@@ -20,6 +20,8 @@ public:
 	static void *create();
 	Object310();
 	inline ~Object310() {};
+
+	virtual s32 onDestroy();
 };
 
 extern ActorProfile Object310_Profile;

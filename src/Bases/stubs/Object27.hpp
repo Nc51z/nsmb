@@ -16,6 +16,10 @@ public:
 	inline ~Object27() {};
 
 	void func_ov042_02149af0();
+
+	virtual void pendingDestroy();
+	static bool loadResources();
+	void func_ov042_02149e6c();
 };
 NTR_SIZE_GUARD(Object27, 0x5e4);
 
@@ -27,6 +31,8 @@ public:
 	static void *create();
 	inline Object238() {};
 	inline ~Object238() {};
+
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object238, 0x5e4);
 

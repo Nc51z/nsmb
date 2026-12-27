@@ -47,6 +47,7 @@ struct ActorProfile {
 
 namespace Nitro
 {
+void func_01ff9010();
 void func_02061274();
 void func_02061260();
 void func_0206123c();

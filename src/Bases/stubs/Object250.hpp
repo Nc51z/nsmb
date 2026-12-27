@@ -27,6 +27,8 @@ public:
 	void func_ov098_02185e38();
 	void func_ov098_02185e80();
 	void func_ov098_02185f00();
+
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object250, 0x700);
 

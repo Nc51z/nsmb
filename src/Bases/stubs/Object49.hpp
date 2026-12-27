@@ -10,6 +10,10 @@ public:
 	static void *create();
 	inline Object49() {};
 	inline ~Object49() {};
+
+	virtual s32 onRender();
+	virtual void pendingDestroy();
+	virtual s32 onDestroy();
 };
 
 extern ActorProfile Object49_Profile;

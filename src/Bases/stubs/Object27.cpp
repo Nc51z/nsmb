@@ -1,5 +1,29 @@
 #include "Object27.hpp"
 
+void Object27::pendingDestroy()
+{
+}
+
+void Object27::func_ov042_02149e6c()
+{
+	this->scale.z += 0x20;
+	if (this->scale.z >= this->scale.y) {
+		this->scale.z = this->scale.y;
+	}
+}
+
+bool Object238::loadResources()
+{
+	FS::Cache::loadFile(0x58b, false);
+	return true;
+}
+
+bool Object27::loadResources()
+{
+	FS::Cache::loadFile(0xc70a056f, false);
+	return true;
+}
+
 void *Object27::create()
 {
 	return new Object27();
@@ -13,7 +37,7 @@ void *Object238::create()
 void (Object27::*data_ov042_02152828)() = &Object27::func_ov042_02149af0;
 
 // 0x02151fb0
-ActorProfile Object27_Profile = { Object27::create, 27, 38, NULL /* TODO: 0x0214a8d4 */ };
+ActorProfile Object27_Profile = { Object27::create, 27, 38, Object27::loadResources };
 
 // 0x02151fbc
-ActorProfile Object238_Profile = { Object238::create, 238, 39, NULL /* TODO: 0x0214a8b0 */ };
+ActorProfile Object238_Profile = { Object238::create, 238, 39, Object238::loadResources };

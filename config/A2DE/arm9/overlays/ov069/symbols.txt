@@ -42,7 +42,7 @@ _ZN9Object25915entityCollisionEv kind:function(arm,size=0x70) addr:0x02177e98
 _ZN9Object25912damagePlayerEP14ActiveColliderP10PlayerBase kind:function(arm,size=0x108) addr:0x02177f08
 func_ov069_02178010 kind:function(arm,size=0x48) addr:0x02178010
 func_ov069_02178058 kind:function(arm,size=0x8c) addr:0x02178058
-func_ov069_021780e4 kind:function(arm,size=0x64) addr:0x021780e4
+_ZN9Object25913loadResourcesEv kind:function(arm,size=0x64) addr:0x021780e4
 _ZN9Object2596createEv kind:function(arm,size=0x8c) addr:0x02178148
 data_ov069_021781d4 kind:data(any) addr:0x021781d4
 data_ov069_021781dc kind:data(any) addr:0x021781dc

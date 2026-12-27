@@ -14,6 +14,8 @@ public:
 	static void *create();
 	inline Object205() {};
 	inline ~Object205() {};
+
+	static bool loadResources();
 };
 
 extern ActorProfile Object205_Profile;

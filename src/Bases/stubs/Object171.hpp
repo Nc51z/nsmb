@@ -13,6 +13,9 @@ public:
 	static void *create();
 	inline Object171() {};
 	inline ~Object171() {};
+
+	static bool loadResources();
+	void func_ov089_0217e42c();
 };
 NTR_SIZE_GUARD(Object171, 0x50c);
 

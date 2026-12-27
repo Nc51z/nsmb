@@ -1,9 +1,18 @@
 #include "Object190.hpp"
 
+extern "C" bool func_ov010_020daecc();
+extern "C" void func_ov090_0217e9e4();
+
+bool Object190::loadResources()
+{
+	func_ov090_0217e9e4();
+	return func_ov010_020daecc();
+}
+
 void *Object190::create()
 {
 	return new Object190();
 }
 
 // 0x02184ed8
-ActorProfile Object190_Profile = { Object190::create, 190, 236, NULL /* TODO: 0x02180f0c */ };
+ActorProfile Object190_Profile = { Object190::create, 190, 236, Object190::loadResources };

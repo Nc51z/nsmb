@@ -13,6 +13,9 @@ public:
 	static void *create();
 	inline Object54() {};
 	inline ~Object54() {};
+
+	virtual void pendingDestroy();
+	static bool loadResources();
 };
 
 extern ActorProfile Object54_Profile;

@@ -15,6 +15,13 @@ public:
 	static void *create();
 	inline Object149() {};
 	inline ~Object149() {};
+
+	virtual s32 onDestroy();
+	virtual void pendingDestroy();
+	virtual void _23();
+	virtual bool onUpdate_defeated();
+	static bool loadResources();
+	bool func_ov026_0213d1a0();
 };
 NTR_SIZE_GUARD(Object149, 0x4f8);
 

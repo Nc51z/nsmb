@@ -18,6 +18,10 @@ public:
 	static void *create();
 	inline Object121() {};
 	inline ~Object121() {};
+
+	virtual void _21();
+	virtual void pendingDestroy();
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object121, 0xd74);
 

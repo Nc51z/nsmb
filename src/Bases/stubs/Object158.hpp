@@ -16,6 +16,9 @@ public:
 	inline ~Object158() {};
 
 	static void *create2();
+
+	virtual void pendingDestroy();
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object158, 0x51c);
 

@@ -21,6 +21,9 @@ public:
 	void func_ov056_02172e18();
 	void func_ov056_021730c0();
 	void func_ov056_0217336c();
+
+	void func_ov056_021738fc();
+	void func_ov056_02173a00();
 };
 NTR_SIZE_GUARD(Object68, 0x5ac);
 

@@ -12,6 +12,8 @@ public:
 	static void *create();
 	inline Object136() {};
 	inline ~Object136() {};
+
+	static bool loadResources();
 };
 
 extern ActorProfile Object136_Profile;

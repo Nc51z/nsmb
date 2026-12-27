@@ -1,5 +1,10 @@
 #include "Object330.hpp"
 
+s32 Object330::onDestroy()
+{
+	return 1;
+}
+
 void *Object330::create()
 {
 	return new Object330();

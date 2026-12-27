@@ -1,5 +1,32 @@
 #include "Object259.hpp"
 
+bool Object259::onUpdate_defeated()
+{
+	this->updateVerticalVelocity();
+	this->applyVelocity();
+	this->_11();
+	this->destroyInactive((u32)((this->_2c6 & 2) << 15) >> 16);
+	return true;
+}
+
+void Object259::_23()
+{
+}
+
+void Object259::_30()
+{
+}
+
+bool Object259::loadResources()
+{
+	FS::Cache::loadFile(0x50f, false);
+	FS::Cache::loadFile(0x512, false);
+	FS::Cache::loadFile(0x50d, false);
+	FS::Cache::loadFile(0x50e, false);
+	FS::Cache::loadFile(0x511, false);
+	return true;
+}
+
 void *Object259::create()
 {
 	return new Object259();
@@ -18,4 +45,4 @@ void (Object259::*data_ov069_021785a8)() = &Object259::func_ov069_02176424;
 void (Object259::*data_ov069_021785a0)() = &Object259::func_ov069_021762c8;
 
 // 0x02178438
-ActorProfile Object259_Profile = { Object259::create, 259, 144, NULL /* TODO: 0x021780e4 */ };
+ActorProfile Object259_Profile = { Object259::create, 259, 144, Object259::loadResources };

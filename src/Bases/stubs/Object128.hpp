@@ -45,6 +45,14 @@ public:
 	void func_ov016_02131e70();
 	void func_ov016_02131f74();
 	void func_ov016_021320d8();
+
+	virtual s32 onDestroy();
+	virtual void _22();
+	virtual void _24();
+	virtual void _25();
+	virtual void _26();
+	virtual void _27();
+	virtual void entityCollision();
 };
 NTR_SIZE_GUARD(Object128, 0x988);
 

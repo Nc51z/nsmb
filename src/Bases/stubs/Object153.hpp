@@ -11,6 +11,9 @@ public:
 	static void *create();
 	Object153();
 	inline ~Object153() {};
+
+	virtual bool onHeapCreated();
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object153, 0x430);
 

@@ -1,5 +1,9 @@
 #include "Object264.hpp"
 
+void Object264::func_ov123_0218d918()
+{
+}
+
 void *Object264::create()
 {
 	return new Unk_ov123_0218f564();

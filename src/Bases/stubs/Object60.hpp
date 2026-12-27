@@ -17,6 +17,10 @@ public:
 
 	void func_ov025_0213c13c();
 	void func_ov025_0213cb90();
+
+	virtual s32 onUpdate();
+	void func_ov025_0213ce5c();
+	void func_ov025_0213bfec();
 };
 NTR_SIZE_GUARD(Object60, 0x440);
 

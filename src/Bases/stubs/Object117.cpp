@@ -1,5 +1,48 @@
 #include "Object117.hpp"
 
+void Object117::_21()
+{
+	StageEntity::_21();
+	this->func_ov080_0217b38c();
+}
+
+void Object117::_31()
+{
+	StageEntity::_31();
+	this->func_ov080_0217b38c();
+}
+
+void Object117::_26()
+{
+	StageEntity::_26();
+	this->func_ov080_0217b38c();
+}
+
+void Object117::_24()
+{
+	StageEntity::_24();
+	this->func_ov080_0217b38c();
+}
+
+void Object117::_23()
+{
+	StageEntity::_23();
+	this->func_ov080_0217b38c();
+}
+
+void Object117::_22()
+{
+	StageEntity::_22();
+	this->func_ov080_0217b38c();
+}
+
+bool Object117::loadResources()
+{
+	FS::Cache::loadFile(0x50a, false);
+	FS::Cache::loadFile(0x509, false);
+	return true;
+}
+
 void *Object117::create()
 {
 	return new Object117();
@@ -21,4 +64,4 @@ void (Object117::*data_ov080_0217dab0)() = &Object117::func_ov080_0217a2c8;
 void (Object117::*data_ov080_0217daa8)() = &Object117::func_ov080_0217a22c;
 
 // 0x0217d6e0
-ActorProfile Object117_Profile = { Object117::create, 117, 135, NULL /* TODO: 0x0217b84c */ };
+ActorProfile Object117_Profile = { Object117::create, 117, 135, Object117::loadResources };

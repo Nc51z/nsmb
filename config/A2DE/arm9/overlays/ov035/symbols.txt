@@ -32,7 +32,7 @@ _ZN9Object1228onRenderEv kind:function(arm,size=0xe8) addr:0x021431e8
 _ZN9Object1229preRenderEv kind:function(arm,size=0x1c) addr:0x021432d0
 _ZN9Object12210onUpdate_0Ev kind:function(arm,size=0x40) addr:0x021432ec
 _ZN9Object1228onCreateEv kind:function(arm,size=0xfc) addr:0x0214332c
-func_ov035_02143428 kind:function(arm,size=0x5c) addr:0x02143428
+_ZN9Object12219func_ov035_02143428Ev kind:function(arm,size=0x5c) addr:0x02143428
 func_ov035_02143484 kind:function(arm,size=0x28) addr:0x02143484
 func_ov035_021434ac kind:function(arm,size=0x1cc) addr:0x021434ac
 func_ov035_02143678 kind:function(arm,size=0x3c) addr:0x02143678
@@ -44,7 +44,7 @@ _ZN9Object1229onStompedEv kind:function(arm,size=0x20) addr:0x02143840
 _ZN9Object12212damagePlayerEP14ActiveColliderP10PlayerBase kind:function(arm,size=0x78) addr:0x02143860
 _ZN9Object12215entityCollisionEv kind:function(arm,size=0x4) addr:0x021438d8
 _ZN9Object12213onHeapCreatedEv kind:function(arm,size=0xa0) addr:0x021438dc
-func_ov035_0214397c kind:function(arm,size=0x40) addr:0x0214397c
+_ZN9Object12213loadResourcesEv kind:function(arm,size=0x40) addr:0x0214397c
 _ZN9Object1226createEv kind:function(arm,size=0x44) addr:0x021439bc
 data_ov035_02143a00 kind:data(any) addr:0x02143a00
 data_ov035_02143a08 kind:data(any) addr:0x02143a08

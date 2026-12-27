@@ -1,5 +1,13 @@
 #include "Object126.hpp"
 
+bool Object126::loadResources()
+{
+	FS::Cache::loadFile(0x60b, false);
+	FS::Cache::loadFile(0x60c, false);
+	FS::Cache::loadFile(0x559, false);
+	return true;
+}
+
 void *Object126::create()
 {
 	return new Object126();
@@ -15,4 +23,4 @@ void (Object126::*data_ov077_0217c7f0)() = &Object126::func_ov077_0217a3d8;
 void (Object126::*data_ov077_0217c800)() = &Object126::func_ov077_0217a26c;
 
 // 0x0217c684
-ActorProfile Object126_Profile = { Object126::create, 126, 145, NULL /* TODO: 0x0217c2d4 */ };
+ActorProfile Object126_Profile = { Object126::create, 126, 145, Object126::loadResources };

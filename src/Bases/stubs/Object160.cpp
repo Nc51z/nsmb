@@ -1,5 +1,45 @@
 #include "Object160.hpp"
 
+void Object160::func_ov054_0215f6d8()
+{
+	this->_07a = this->_078;
+	if (this->_080 == 0) {
+		this->_088 = -1;
+		this->func_ov054_0215fa0c(1, -1);
+	}
+}
+
+void Object160::func_ov054_0215f710()
+{
+	if (this->_080 > 0) {
+		this->_07c = (this->_07c + 1) & 1;
+	} else {
+		this->func_ov054_0215fa4c(0);
+	}
+}
+
+void Object160::func_ov054_0215f794()
+{
+	if (this->_080 == 0) {
+		if (this->_078 > -0x14) {
+			this->_078 -= 2;
+		}
+		if (this->_078 == -0x14) {
+			this->func_ov054_0215fa4c(0);
+		}
+	}
+}
+
+void Object160::func_ov054_0215f92c()
+{
+	if (this->_078 < 0) {
+		this->_078 += 2;
+	}
+	if (this->_078 == 0) {
+		this->func_ov054_0215fa4c(2);
+	}
+}
+
 void *Object160::create()
 {
 	return new Object160();

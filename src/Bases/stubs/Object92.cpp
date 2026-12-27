@@ -1,5 +1,12 @@
 #include "Object92.hpp"
 
+bool Object92::onUpdate_0()
+{
+	this->func_ov054_021570e0();
+	this->destroyInactive(0);
+	return true;
+}
+
 void *Object92::create()
 {
 	return new Object92();

@@ -12,6 +12,11 @@ public:
 	static void *create();
 	inline Object185() {};
 	inline ~Object185() {};
+
+	virtual s32 onDestroy();
+	virtual void pendingDestroy();
+	static bool loadResources();
+	void func_ov121_0218d384();
 };
 
 extern ActorProfile Object185_Profile;

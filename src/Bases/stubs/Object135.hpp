@@ -17,6 +17,9 @@ public:
 	static void *create();
 	inline Object135() {};
 	inline ~Object135() {};
+
+	virtual s32 onDestroy();
+	virtual void pendingDestroy();
 };
 NTR_SIZE_GUARD(Object135, 0x59c);
 

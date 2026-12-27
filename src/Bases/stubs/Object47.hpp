@@ -24,6 +24,10 @@ public:
 
 	void func_ov100_02188050();
 	void func_ov100_0218871c();
+
+	virtual s32 onDestroy();
+	virtual void pendingDestroy();
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object47, 0x704);
 

@@ -19,6 +19,11 @@ public:
 	static void *create();
 	inline Object260() {};
 	inline ~Object260() {};
+
+	virtual bool playerCollision(ActiveCollider *, ActiveCollider *);
+	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
+	virtual void pendingDestroy();
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object260, 0x72c);
 

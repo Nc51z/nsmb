@@ -8,6 +8,8 @@ public:
 	static void *create();
 	inline Object277() {};
 	inline ~Object277() {};
+
+	virtual bool onUpdate_0();
 };
 
 extern ActorProfile Object277_Profile;

@@ -18,6 +18,8 @@ public:
 	static void *create();
 	inline Object39() {};
 	inline ~Object39() {};
+
+	virtual void pendingDestroy();
 };
 NTR_SIZE_GUARD(Object39, 0x5e4);
 

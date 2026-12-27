@@ -1,9 +1,21 @@
 #include "Object165.hpp"
 
+extern "C" void func_ov010_020f966c();
+
+bool Object165::loadResources()
+{
+	func_ov010_020f966c();
+	return true;
+}
+
+void Object165::func_ov010_020dcb28()
+{
+}
+
 void *Object165::create()
 {
 	return new Object165();
 }
 
 // 0x02125dd8
-ActorProfile Object165_Profile = { Object165::create, 165, 204, NULL /* TODO: 0x020dc7c4 */ };
+ActorProfile Object165_Profile = { Object165::create, 165, 204, Object165::loadResources };

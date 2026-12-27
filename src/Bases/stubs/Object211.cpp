@@ -1,5 +1,17 @@
 #include "Object211.hpp"
 
+void Object211::func_ov010_020f5830()
+{
+}
+
+void Object211::func_ov010_020f5834()
+{
+}
+
+void Object211::func_ov010_020f5838()
+{
+}
+
 void *Object211::create()
 {
 	return new Object211();

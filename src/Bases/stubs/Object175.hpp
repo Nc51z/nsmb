@@ -16,6 +16,9 @@ public:
 	static void *create();
 	inline Object175() {};
 	inline ~Object175() {};
+
+	virtual s32 onDestroy();
+	void func_ov086_0217e1e0();
 };
 NTR_SIZE_GUARD(Object175, 0x624);
 

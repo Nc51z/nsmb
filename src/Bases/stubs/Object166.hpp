@@ -16,6 +16,8 @@ public:
 	inline ~Object166() {};
 
 	static void *create2();
+
+	void func_ov010_020dda54();
 };
 NTR_SIZE_GUARD(Object166, 0x568);
 

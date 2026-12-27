@@ -20,6 +20,8 @@ public:
 
 	void func_ov107_02189d84();
 	void func_ov107_02189fe4();
+
+	virtual void pendingDestroy();
 };
 NTR_SIZE_GUARD(Object196, 0x698);
 

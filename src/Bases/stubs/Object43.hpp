@@ -45,6 +45,12 @@ public:
 	void func_ov019_02134320();
 	void func_ov019_02134480();
 	void func_ov019_0213454c();
+
+	virtual void _37();
+	virtual void _36();
+	virtual void _26();
+	virtual void pendingDestroy();
+	void func_ov019_021309b8();
 };
 NTR_SIZE_GUARD(Object43, 0xdc8);
 

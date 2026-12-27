@@ -24,11 +24,11 @@ _ZN9Object1203_26Ev kind:function(arm,size=0x18) addr:0x0218a9d4
 _ZN9Object1203_24Ev kind:function(arm,size=0x18) addr:0x0218a9ec
 _ZN9Object1203_23Ev kind:function(arm,size=0x18) addr:0x0218aa04
 _ZN9Object1209onStompedEv kind:function(arm,size=0xe4) addr:0x0218aa1c
-func_ov108_0218ab00 kind:function(arm,size=0x34) addr:0x0218ab00
+_ZN9Object12019func_ov108_0218ab00Ev kind:function(arm,size=0x34) addr:0x0218ab00
 _ZN9Object12012damagePlayerEP14ActiveColliderP10PlayerBase kind:function(arm,size=0x138) addr:0x0218ab34
 func_ov108_0218ac6c kind:function(arm,size=0x48) addr:0x0218ac6c
 func_ov108_0218acb4 kind:function(arm,size=0x8c) addr:0x0218acb4
-func_ov108_0218ad40 kind:function(arm,size=0x34) addr:0x0218ad40
+_ZN9Object12013loadResourcesEv kind:function(arm,size=0x34) addr:0x0218ad40
 _ZN9Object1206createEv kind:function(arm,size=0x30) addr:0x0218ad74
 data_ov108_0218ada4 kind:data(any) addr:0x0218ada4
 data_ov108_0218adac kind:data(any) addr:0x0218adac

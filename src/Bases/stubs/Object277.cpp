@@ -1,5 +1,11 @@
 #include "Object277.hpp"
 
+bool Object277::onUpdate_0()
+{
+	this->destroyInactive(2);
+	return true;
+}
+
 void *Object277::create()
 {
 	return new Object277();

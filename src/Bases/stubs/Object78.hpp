@@ -16,6 +16,12 @@ public:
 	static void *create();
 	inline Object78() {};
 	inline ~Object78() {};
+
+	virtual bool _01();
+	virtual s32 onDestroy();
+	virtual void pendingDestroy();
+	void func_ov013_02139004();
+	void func_ov013_02139010();
 };
 NTR_SIZE_GUARD(Object78, 0x4f4);
 

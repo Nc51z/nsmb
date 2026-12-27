@@ -24,7 +24,7 @@ func_ov117_0218dccc kind:function(arm,size=0x68) addr:0x0218dccc
 func_ov117_0218dd34 kind:function(arm,size=0x18) addr:0x0218dd34
 func_ov117_0218dd4c kind:function(arm,size=0x38) addr:0x0218dd4c
 func_ov117_0218dd84 kind:function(arm,size=0x6c) addr:0x0218dd84
-func_ov117_0218ddf0 kind:function(arm,size=0x34) addr:0x0218ddf0
+_ZN9Object21313loadResourcesEv kind:function(arm,size=0x34) addr:0x0218ddf0
 _ZN9Object2136createEv kind:function(arm,size=0x6c) addr:0x0218de24
 data_ov117_0218de90 kind:data(any) addr:0x0218de90
 data_ov117_0218de94 kind:data(any) addr:0x0218de94

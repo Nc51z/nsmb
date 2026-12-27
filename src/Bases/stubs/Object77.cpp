@@ -1,5 +1,28 @@
 #include "Object77.hpp"
 
+s32 Object77::onDestroy()
+{
+	return 1;
+}
+
+void Object77::pendingDestroy()
+{
+}
+
+bool Object77::onUpdate_0()
+{
+	this->func_ov012_02130dc8();
+	this->destroyInactive(0);
+	return true;
+}
+
+bool Object77::loadResources()
+{
+	FS::Cache::loadFile(0x615, false);
+	FS::Cache::loadFile(0x616, false);
+	return true;
+}
+
 void *Object77::create()
 {
 	return new Object77();
@@ -8,4 +31,4 @@ void *Object77::create()
 void (Object77::*data_ov012_02132520)() = &Object77::func_ov012_02130d84;
 
 // 0x021321ec
-ActorProfile Object77_Profile = { Object77::create, 77, 89, NULL /* TODO: 0x02130e9c */ };
+ActorProfile Object77_Profile = { Object77::create, 77, 89, Object77::loadResources };

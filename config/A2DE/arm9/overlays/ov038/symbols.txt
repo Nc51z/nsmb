@@ -10,7 +10,7 @@ _ZN9Object14812damagePlayerEP14ActiveColliderP10PlayerBase kind:function(arm,siz
 _ZN9Object14810onUpdate_0Ev kind:function(arm,size=0x20) addr:0x02142244
 _ZN9Object1488onCreateEv kind:function(arm,size=0x124) addr:0x02142264
 _ZN9Object14813onHeapCreatedEv kind:function(arm,size=0x58) addr:0x02142388
-func_ov038_021423e0 kind:function(arm,size=0x34) addr:0x021423e0
+_ZN9Object14813loadResourcesEv kind:function(arm,size=0x34) addr:0x021423e0
 func_ov038_02142414 kind:function(arm,size=0x1a0) addr:0x02142414
 func_ov038_021425b4 kind:function(arm,size=0x158) addr:0x021425b4
 func_ov038_0214270c kind:function(arm,size=0x2c0) addr:0x0214270c

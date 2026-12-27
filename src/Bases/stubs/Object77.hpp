@@ -13,6 +13,12 @@ public:
 	inline ~Object77() {};
 
 	void func_ov012_02130d84();
+
+	virtual s32 onDestroy();
+	virtual void pendingDestroy();
+	virtual bool onUpdate_0();
+	static bool loadResources();
+	void func_ov012_02130dc8();
 };
 NTR_SIZE_GUARD(Object77, 0x4a8);
 

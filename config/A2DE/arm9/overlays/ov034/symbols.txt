@@ -20,7 +20,7 @@ func_ov034_02142c54 kind:function(arm,size=0x1cc) addr:0x02142c54
 func_ov034_02142e20 kind:function(arm,size=0x3c) addr:0x02142e20
 func_ov034_02142e5c kind:function(arm,size=0xf4) addr:0x02142e5c
 _ZN8Object9613onHeapCreatedEv kind:function(arm,size=0x58) addr:0x02142f50
-func_ov034_02142fa8 kind:function(arm,size=0x28) addr:0x02142fa8
+_ZN8Object9613loadResourcesEv kind:function(arm,size=0x28) addr:0x02142fa8
 func_ov034_02142fd0 kind:function(arm,size=0x68) addr:0x02142fd0
 _ZN8Object966createEv kind:function(arm,size=0x38) addr:0x02143038
 _ZN8Object73D1Ev kind:function(arm,size=0x20) addr:0x02143070
@@ -54,7 +54,7 @@ func_ov034_02144c08 kind:function(arm,size=0x164) addr:0x02144c08
 func_ov034_02144d6c kind:function(arm,size=0xa8) addr:0x02144d6c
 func_ov034_02144e14 kind:function(arm,size=0x48) addr:0x02144e14
 func_ov034_02144e5c kind:function(arm,size=0x8c) addr:0x02144e5c
-func_ov034_02144ee8 kind:function(arm,size=0x34) addr:0x02144ee8
+_ZN8Object7313loadResourcesEv kind:function(arm,size=0x34) addr:0x02144ee8
 _ZN8Object736createEv kind:function(arm,size=0x30) addr:0x02144f1c
 data_ov034_02144f4c kind:data(any) addr:0x02144f4c
 data_ov034_02144f50 kind:data(any) addr:0x02144f50

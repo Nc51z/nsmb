@@ -14,6 +14,11 @@ public:
 	inline ~Object61() {};
 
 	void func_ov078_0217ac18();
+
+	virtual s32 onUpdate();
+	void func_ov078_0217b0d0();
+	void func_ov078_0217afac();
+	void func_ov078_0217ab34();
 };
 NTR_SIZE_GUARD(Object61, 0x428);
 

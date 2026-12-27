@@ -43,6 +43,16 @@ public:
 	void func_ov028_0213f0b8();
 	void func_ov028_0213f1ac();
 	void func_ov028_0213f328();
+
+	virtual s32 onDestroy();
+	virtual void pendingDestroy();
+	virtual void _36();
+	virtual void _25();
+	virtual void _27();
+	virtual void _26();
+	virtual void _24();
+	static bool loadResources();
+	void func_ov028_0213fd08();
 };
 NTR_SIZE_GUARD(Object113, 0x5c4);
 

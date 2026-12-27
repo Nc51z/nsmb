@@ -30,6 +30,13 @@ public:
 	void func_ov017_021315c0();
 	void func_ov017_021317dc();
 	void func_ov017_021319b0();
+
+	virtual void _22();
+	virtual void _24();
+	virtual void _25();
+	virtual void _26();
+	virtual void _27();
+	virtual void entityCollision();
 };
 NTR_SIZE_GUARD(Object129, 0x5b0);
 

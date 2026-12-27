@@ -1,5 +1,25 @@
 #include "Object101.hpp"
 
+void Object101::func_ov081_0217a8d4()
+{
+}
+
+void Object101::func_ov081_0217aa28()
+{
+	this->_26();
+}
+
+void Object101::pendingDestroy()
+{
+}
+
+bool Object101::loadResources()
+{
+	FS::Cache::loadFile(0x5b2, false);
+	FS::Cache::loadFile(0x5b1, false);
+	return true;
+}
+
 void *Object101::create()
 {
 	return new Object101();
@@ -11,7 +31,7 @@ void *Object102::create()
 }
 
 // 0x0217b884
-ActorProfile Object101_Profile = { Object101::create, 101, 229, NULL /* TODO: 0x0217b554 */ };
+ActorProfile Object101_Profile = { Object101::create, 101, 229, Object101::loadResources };
 
 // 0x0217b890
 ActorProfile Object102_Profile = { Object102::create, 102, 230, NULL /* TODO: 0x0217b554 */ };

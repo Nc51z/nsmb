@@ -17,6 +17,10 @@ public:
 	static void *create();
 	inline Object211() {};
 	inline ~Object211() {};
+
+	void func_ov010_020f5830();
+	void func_ov010_020f5834();
+	void func_ov010_020f5838();
 };
 NTR_SIZE_GUARD(Object211, 0x6b8);
 

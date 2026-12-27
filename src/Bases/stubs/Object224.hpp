@@ -23,6 +23,8 @@ public:
 	static void *create();
 	inline Object224() {};
 	inline ~Object224() {};
+
+	virtual void pendingDestroy();
 };
 NTR_SIZE_GUARD(Object224, 0x356c);
 

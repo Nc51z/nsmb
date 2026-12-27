@@ -2,6 +2,16 @@
 
 Unk_ov120_0218d860 data_ov120_0218e058[3];
 
+void Object216::func_ov120_0218c92c()
+{
+}
+
+bool Object222::loadResources()
+{
+	FS::Cache::loadFile(0x554, false);
+	return true;
+}
+
 void *Object216::create()
 {
 	return new Object216();
@@ -55,7 +65,7 @@ Unk_ov120_0218d860::Unk_ov120_0218d860()
 Unk_ov120_0218d860::~Unk_ov120_0218d860() {}
 
 // 0x0218de74
-ActorProfile Object222_Profile = { Object222::create, 222, 270, NULL /* TODO: 0x0218d0a8 */ };
+ActorProfile Object222_Profile = { Object222::create, 222, 270, Object222::loadResources };
 
 // 0x0218de80
 ActorProfile Object223_Profile = { Object223::create, 223, 271, NULL /* TODO: 0x0218d0a8 */ };

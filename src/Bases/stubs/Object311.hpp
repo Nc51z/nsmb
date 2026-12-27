@@ -15,6 +15,12 @@ public:
 	void func_ov009_020d89c0();
 	void func_ov009_020d89c4();
 	void func_ov009_020d8a40();
+
+	virtual void pendingDestroy();
+	virtual s32 onDestroy();
+	static bool loadResources();
+	void func_ov009_020d8bb8();
+	bool func_ov009_020d899c(u32);
 };
 
 extern ActorProfile Object311_Profile;

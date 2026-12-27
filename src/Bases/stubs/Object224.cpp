@@ -1,5 +1,9 @@
 #include "Object224.hpp"
 
+void Object224::pendingDestroy()
+{
+}
+
 void *Object224::create()
 {
 	return new Object224();

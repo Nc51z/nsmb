@@ -1,5 +1,13 @@
 #include "Object240.hpp"
 
+void Object240::func_ov010_020cf698()
+{
+}
+
+void Object240::func_ov010_020d052c()
+{
+}
+
 void *Object240::create()
 {
 	return new Unk_ov010_02124048();

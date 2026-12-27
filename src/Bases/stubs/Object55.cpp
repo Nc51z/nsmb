@@ -1,5 +1,28 @@
 #include "Object55.hpp"
 
+s32 Object55::onDestroy()
+{
+	return 1;
+}
+
+void Object55::onStomped()
+{
+}
+
+void Object55::_24()
+{
+	StageEntity::_24();
+}
+
+bool Object55::loadResources()
+{
+	FS::Cache::loadFile(0x568, false);
+	FS::Cache::loadFile(0x56a, false);
+	FS::Cache::loadFile(0x567, false);
+	FS::Cache::loadFile(0x569, false);
+	return true;
+}
+
 void *Object55::create()
 {
 	return new Object55();
@@ -18,7 +41,7 @@ void (Object55::*data_ov024_0213fa60)() = &Object55::func_ov024_0213cadc;
 void (Object55::*data_ov024_0213fa68)() = &Object55::func_ov024_0213c710;
 
 // 0x0213f450
-ActorProfile Object55_Profile = { Object55::create, 55, 69, NULL /* TODO: 0x0213d768 */ };
+ActorProfile Object55_Profile = { Object55::create, 55, 69, Object55::loadResources };
 
 // 0x0213f45c
 ActorProfile Object56_Profile = { Object56::create, 56, 70, NULL /* TODO: 0x0213d768 */ };

@@ -1,5 +1,19 @@
 #include "Object97.hpp"
 
+s32 Object97::onDestroy()
+{
+	return 1;
+}
+
+void Object97::pendingDestroy()
+{
+}
+
+s32 Object97::onRender()
+{
+	return 1;
+}
+
 void *Object97::create()
 {
 	return new Object97();

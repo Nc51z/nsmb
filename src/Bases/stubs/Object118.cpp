@@ -1,5 +1,12 @@
 #include "Object118.hpp"
 
+bool Object118::loadResources()
+{
+	FS::Cache::loadFile(0x508, false);
+	FS::Cache::loadFile(0x507, false);
+	return true;
+}
+
 void *Object118::create()
 {
 	return new Object118();
@@ -14,4 +21,4 @@ void (Object118::*data_ov080_0217db38)() = &Object118::func_ov080_0217c32c;
 void (Object118::*data_ov080_0217db30)() = &Object118::func_ov080_0217c2bc;
 
 // 0x0217d968
-ActorProfile Object118_Profile = { Object118::create, 118, 136, NULL /* TODO: 0x0217d208 */ };
+ActorProfile Object118_Profile = { Object118::create, 118, 136, Object118::loadResources };

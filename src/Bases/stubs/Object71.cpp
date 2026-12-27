@@ -1,5 +1,9 @@
 #include "Object71.hpp"
 
+void Object71::_11()
+{
+}
+
 void *Object71::create()
 {
 	return new Object71();

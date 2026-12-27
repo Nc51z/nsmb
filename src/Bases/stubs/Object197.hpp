@@ -8,6 +8,8 @@ public:
 	static void *create();
 	inline Object197() {};
 	inline ~Object197() {};
+
+	static bool loadResources();
 };
 
 extern ActorProfile Object197_Profile;

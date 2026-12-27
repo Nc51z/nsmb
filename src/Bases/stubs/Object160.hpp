@@ -15,7 +15,14 @@ class Object160 : public Object {
 public:
 	u8 _pad0[0x8];
 	Object160_Unknown _64[5];
-	u8 _pad1[0x2c];
+	s16 _078; // 0x078
+	u16 _07a; // 0x07a
+	u8 _07c; // 0x07c
+	u8 _pad_07d[0x3];
+	s16 _080; // 0x080
+	u8 _pad_082[0x6];
+	s8 _088; // 0x088
+	u8 _pad_089[0x1b];
 
 	static void *create();
 	Object160();
@@ -38,6 +45,9 @@ public:
 	void func_ov054_0215f964();
 	void func_ov054_0215f974();
 	void func_ov054_0215f9dc();
+
+	void func_ov054_0215fa0c(u32, u32);
+	void func_ov054_0215fa4c(u32);
 };
 
 extern ObjectProfile Object160_Profile;

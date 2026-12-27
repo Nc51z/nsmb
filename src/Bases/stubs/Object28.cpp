@@ -1,5 +1,19 @@
 #include "Object28.hpp"
 
+s32 Object28::onDestroy()
+{
+	return 1;
+}
+
+void Object28::pendingDestroy()
+{
+}
+
+void Object28::onStomped()
+{
+	this->activeCollider.unlink();
+}
+
 void *Object28::create()
 {
 	return new Object28();

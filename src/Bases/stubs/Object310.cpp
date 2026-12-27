@@ -1,5 +1,13 @@
 #include "Object310.hpp"
 
+extern s32 data_ov009_020dc164;
+
+s32 Object310::onDestroy()
+{
+	data_ov009_020dc164 = 0;
+	return 1;
+}
+
 void *Object310::create()
 {
 	return new Object310();

@@ -1,5 +1,19 @@
 #include "Object81.hpp"
 
+void Object81::_21()
+{
+}
+
+void Object81::_27()
+{
+	this->_26();
+}
+
+s32 Object81::onDestroy()
+{
+	return 1;
+}
+
 void *Object81::create()
 {
 	return new Object81();

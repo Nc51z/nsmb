@@ -17,6 +17,11 @@ public:
 	static void *create();
 	inline Object101() {};
 	inline ~Object101() {};
+
+	virtual void pendingDestroy();
+	static bool loadResources();
+	void func_ov081_0217a8d4();
+	void func_ov081_0217aa28();
 };
 NTR_SIZE_GUARD(Object101, 0x598);
 

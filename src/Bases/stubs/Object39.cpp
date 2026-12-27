@@ -1,5 +1,9 @@
 #include "Object39.hpp"
 
+void Object39::pendingDestroy()
+{
+}
+
 void *Object39::create()
 {
 	return new Object39();

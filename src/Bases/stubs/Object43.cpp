@@ -1,5 +1,24 @@
 #include "Object43.hpp"
 
+void Object43::_37()
+{
+	this->velocity.y = 0x4000;
+}
+
+void Object43::_36()
+{
+	this->velocity.y = 0x2000;
+}
+
+void Object43::_26()
+{
+	this->func_ov019_021309b8();
+}
+
+void Object43::pendingDestroy()
+{
+}
+
 void *Object43::create()
 {
 	return new Object43();

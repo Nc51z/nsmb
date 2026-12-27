@@ -1,5 +1,10 @@
 #include "Object331.hpp"
 
+s32 Object331::onDestroy()
+{
+	return 1;
+}
+
 void *Object331::create()
 {
 	return new Object331();

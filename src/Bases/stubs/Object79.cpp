@@ -1,5 +1,16 @@
 #include "Object79.hpp"
 
+bool Object79::loadResources()
+{
+	FS::Cache::loadFile(0x4f5, false);
+	FS::Cache::loadFile(0x4f4, false);
+	return true;
+}
+
+void Object79::pendingDestroy()
+{
+}
+
 void *Object79::create()
 {
 	return new Object79();
@@ -13,4 +24,4 @@ void (Object79::*data_ov047_02148400[4])() = {
 };
 
 // 0x02148284
-ActorProfile Object79_Profile = { Object79::create, 79, 94, NULL /* TODO: 0x02147454 */ };
+ActorProfile Object79_Profile = { Object79::create, 79, 94, Object79::loadResources };

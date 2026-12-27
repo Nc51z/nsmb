@@ -1,9 +1,28 @@
 #include "Object103.hpp"
 
+void Object103::_21()
+{
+}
+
+s32 Object103::onDestroy()
+{
+	return 1;
+}
+
+void Object103::pendingDestroy()
+{
+}
+
+bool Object103::loadResources()
+{
+	FS::Cache::loadFile(0x55d, false);
+	return true;
+}
+
 void *Object103::create()
 {
 	return new Object103();
 }
 
 // 0x0218dfa8
-ActorProfile Object103_Profile = { Object103::create, 103, 224, NULL /* TODO: 0x0218d250 */ };
+ActorProfile Object103_Profile = { Object103::create, 103, 224, Object103::loadResources };

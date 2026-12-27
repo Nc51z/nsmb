@@ -1,9 +1,25 @@
 #include "Object148.hpp"
 
+s32 Object148::onDestroy()
+{
+	return 1;
+}
+
+void Object148::pendingDestroy()
+{
+}
+
+bool Object148::loadResources()
+{
+	FS::Cache::loadFile(0x4ed, false);
+	FS::Cache::loadFile(0x4ec, false);
+	return true;
+}
+
 void *Object148::create()
 {
 	return new Object148();
 }
 
 // 0x02143368
-ActorProfile Object148_Profile = { Object148::create, 148, 172, NULL /* TODO: 0x021423e0 */ };
+ActorProfile Object148_Profile = { Object148::create, 148, 172, Object148::loadResources };

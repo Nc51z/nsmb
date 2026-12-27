@@ -1,5 +1,53 @@
 #include "Object113.hpp"
 
+s32 Object113::onDestroy()
+{
+	return 1;
+}
+
+void Object113::pendingDestroy()
+{
+}
+
+void Object113::func_ov028_0213fd08()
+{
+	if (this->position.x <= 0x1e8000) {
+		this->position.x = 0x1e8000;
+	}
+	if (this->position.x >= 0x338000) {
+		this->position.x = 0x338000;
+	}
+}
+
+void Object113::_36()
+{
+}
+
+void Object113::_25()
+{
+}
+
+void Object113::_27()
+{
+}
+
+void Object113::_26()
+{
+}
+
+void Object113::_24()
+{
+}
+
+bool Object113::loadResources()
+{
+	FS::Cache::loadFile(0x573, false);
+	FS::Cache::loadFile(0x574, false);
+	FS::Cache::loadFile(0x57c, false);
+	func_0200b83c(0x11);
+	return true;
+}
+
 void *Object113::create()
 {
 	return new Object113();
@@ -33,4 +81,4 @@ void (Object113::*data_ov028_02141548)() = &Object113::func_ov028_0213caac;
 void (Object113::*data_ov028_02141538)() = &Object113::func_ov028_0213c948;
 
 // 0x021413d0
-ActorProfile Object113_Profile = { Object113::create, 113, 131, NULL /* TODO: 0x02140d38 */ };
+ActorProfile Object113_Profile = { Object113::create, 113, 131, Object113::loadResources };

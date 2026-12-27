@@ -1,5 +1,9 @@
 #include "Object324.hpp"
 
+void Object324::func_ov008_020de404()
+{
+}
+
 void *Object324::create()
 {
 	return new Object324();

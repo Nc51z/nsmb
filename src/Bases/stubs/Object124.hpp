@@ -18,6 +18,14 @@ public:
 	void func_ov110_02189e78();
 	void func_ov110_02189efc();
 	void func_ov110_02189f90();
+
+	virtual bool onUpdate_0();
+	static bool loadResources();
+	void func_ov110_0218a39c();
+	void func_ov110_0218a3a0();
+	void func_ov110_0218a3a4();
+	void func_ov110_0218a3a8();
+	void func_ov110_0218a5a4();
 };
 NTR_SIZE_GUARD(Object124, 0x4d8);
 

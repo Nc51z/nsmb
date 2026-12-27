@@ -1,5 +1,12 @@
 #include "Object58.hpp"
 
+s32 Object58::onUpdate()
+{
+	this->func_ov042_021473fc();
+	this->func_ov042_02146d3c();
+	return 1;
+}
+
 void *Object58::create()
 {
 	return new Object58();

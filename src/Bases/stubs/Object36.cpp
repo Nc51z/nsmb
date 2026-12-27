@@ -1,5 +1,17 @@
 #include "Object36.hpp"
 
+void Object36::pendingDestroy()
+{
+}
+
+void Object36::func_ov012_0213085c()
+{
+}
+
+void Object36::func_ov012_02130860()
+{
+}
+
 void *Object36::create()
 {
 	return new Object36();

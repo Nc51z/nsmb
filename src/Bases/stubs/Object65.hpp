@@ -18,6 +18,10 @@ public:
 	inline ~Object65() {};
 
 	void func_ov024_0213ecc0();
+
+	virtual void pendingDestroy();
+	virtual void _31();
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object65, 0x1cc4);
 

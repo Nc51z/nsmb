@@ -1,5 +1,9 @@
 #include "Object196.hpp"
 
+void Object196::pendingDestroy()
+{
+}
+
 void *Object196::create()
 {
 	return new Object196();

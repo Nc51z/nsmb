@@ -15,7 +15,7 @@ _ZN8Object9119func_ov036_02142c74Ev kind:function(arm,size=0x228) addr:0x02142c7
 _ZN8Object9119func_ov036_02142e9cEv kind:function(arm,size=0xd8) addr:0x02142e9c
 func_ov036_02142f74 kind:function(arm,size=0x44) addr:0x02142f74
 func_ov036_02142fb8 kind:function(arm,size=0x74) addr:0x02142fb8
-func_ov036_0214302c kind:function(arm,size=0x4) addr:0x0214302c
+_ZN8Object9119func_ov036_0214302cEv kind:function(arm,size=0x4) addr:0x0214302c
 _ZN8Object913_25Ev kind:function(arm,size=0x4) addr:0x02143030
 _ZN8Object913_30Ev kind:function(arm,size=0x4) addr:0x02143034
 _ZN8Object913_27Ev kind:function(arm,size=0x4) addr:0x02143038
@@ -23,7 +23,7 @@ _ZN8Object9112damagePlayerEP14ActiveColliderP10PlayerBase kind:function(arm,size
 _ZN8Object9115entityCollisionEv kind:function(arm,size=0xac) addr:0x02143380
 func_ov036_0214342c kind:function(arm,size=0x48) addr:0x0214342c
 func_ov036_02143474 kind:function(arm,size=0x8c) addr:0x02143474
-func_ov036_02143500 kind:function(arm,size=0x30) addr:0x02143500
+_ZN8Object9113loadResourcesEv kind:function(arm,size=0x30) addr:0x02143500
 _ZN8Object916createEv kind:function(arm,size=0x30) addr:0x02143530
 data_ov036_02143560 kind:data(any) addr:0x02143560
 data_ov036_02143568 kind:data(any) addr:0x02143568

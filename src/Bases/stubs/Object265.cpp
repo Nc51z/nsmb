@@ -1,5 +1,13 @@
 #include "Object265.hpp"
 
+void Object265::func_ov013_0213b2d4()
+{
+}
+
+void Object265::func_ov013_0213b2d8()
+{
+}
+
 void *Object265::create()
 {
 	return new Object265();

@@ -1,5 +1,9 @@
 #include "Object262.hpp"
 
+void Object262::pendingDestroy()
+{
+}
+
 void *Object262::create()
 {
 	return new Object262();

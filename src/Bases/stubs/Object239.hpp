@@ -22,6 +22,12 @@ public:
 	static void *create();
 	inline Object239() {};
 	inline ~Object239() {};
+
+	virtual void _30();
+	virtual void _25();
+	virtual void _22();
+	virtual void _27();
+	virtual void onStomped();
 };
 NTR_SIZE_GUARD(Object239, 0x7e0);
 

@@ -15,6 +15,11 @@ public:
 	inline ~Object57() {};
 
 	void func_ov048_02147fd0();
+
+	virtual bool onUpdate_3();
+	virtual bool onUpdate_defeated();
+	static bool loadResources();
+	void func_ov048_021483ec();
 };
 NTR_SIZE_GUARD(Object57, 0x4dc);
 

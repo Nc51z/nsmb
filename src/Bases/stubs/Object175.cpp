@@ -1,5 +1,11 @@
 #include "Object175.hpp"
 
+s32 Object175::onDestroy()
+{
+	this->func_ov086_0217e1e0();
+	return 1;
+}
+
 void *Object175::create()
 {
 	return new Object175();

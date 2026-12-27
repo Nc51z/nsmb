@@ -19,6 +19,13 @@ public:
 	static void *create();
 	inline Object336() {};
 	inline ~Object336() {};
+
+	virtual void pendingDestroy();
+	virtual s32 onDestroy();
+	void func_ov130_021302f8();
+	void func_ov130_02130ef4();
+	void func_ov130_02130fa8();
+	void func_ov130_02131080();
 };
 NTR_SIZE_GUARD(Object336, 0x944);
 

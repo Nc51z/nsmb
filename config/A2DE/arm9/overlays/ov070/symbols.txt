@@ -44,9 +44,9 @@ func_ov070_02177108 kind:function(arm,size=0x34) addr:0x02177108
 _ZN9Object1098onRenderEv kind:function(arm,size=0x64) addr:0x0217713c
 _ZN9Object10910onUpdate_0Ev kind:function(arm,size=0xa8) addr:0x021771a0
 _ZN9Object1098onCreateEv kind:function(arm,size=0xcc) addr:0x02177248
-func_ov070_02177314 kind:function(arm,size=0x2c) addr:0x02177314
+_ZN9Object10919func_ov070_02177314Ev kind:function(arm,size=0x2c) addr:0x02177314
 _ZN9Object10913onHeapCreatedEv kind:function(arm,size=0x8c) addr:0x02177340
-func_ov070_021773cc kind:function(arm,size=0x34) addr:0x021773cc
+_ZN9Object10913loadResourcesEv kind:function(arm,size=0x34) addr:0x021773cc
 _ZN9Object1096createEv kind:function(arm,size=0x44) addr:0x02177400
 data_ov070_02177444 kind:data(any) addr:0x02177444
 data_ov070_02177460 kind:data(any) addr:0x02177460

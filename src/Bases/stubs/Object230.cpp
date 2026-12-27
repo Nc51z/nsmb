@@ -1,5 +1,37 @@
 #include "Object230.hpp"
 
+void Object230::func_ov088_0217df78()
+{
+}
+
+void Object230::func_ov088_0217df7c()
+{
+	if (this->func_ov088_0217dcd8(0)) {
+		this->func_ov088_0217de68(4);
+	}
+	this->func_ov088_0217dd7c();
+}
+
+void Object230::func_ov088_0217e0bc()
+{
+}
+
+void Object230::func_ov088_0217e0c0()
+{
+	if (!this->func_ov088_0217dcd8(1)) {
+		this->func_ov088_0217de68(1);
+	}
+}
+
+void Object230::pendingDestroy()
+{
+}
+
+s32 Object230::onDestroy()
+{
+	return 1;
+}
+
 void *Object230::create()
 {
 	return new Object230();

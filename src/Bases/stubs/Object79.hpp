@@ -13,6 +13,9 @@ public:
 	void func_ov047_02147840();
 	void func_ov047_021478a0();
 	void func_ov047_0214793c();
+
+	virtual void pendingDestroy();
+	static bool loadResources();
 };
 
 extern ActorProfile Object79_Profile;

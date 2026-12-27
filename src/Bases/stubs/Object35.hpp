@@ -12,6 +12,10 @@ public:
 	static void *create();
 	inline Object35() {};
 	inline ~Object35() {};
+
+	virtual s32 onDestroy();
+	virtual void pendingDestroy();
+	static bool loadResources();
 };
 
 extern ActorProfile Object35_Profile;

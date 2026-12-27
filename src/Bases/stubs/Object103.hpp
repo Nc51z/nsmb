@@ -15,6 +15,11 @@ public:
 	static void *create();
 	inline Object103() {};
 	inline ~Object103() {};
+
+	virtual void _21();
+	virtual s32 onDestroy();
+	virtual void pendingDestroy();
+	static bool loadResources();
 };
 
 extern ActorProfile Object103_Profile;

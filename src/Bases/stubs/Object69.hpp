@@ -19,6 +19,17 @@ public:
 	inline ~Object69() {};
 
 	void func_ov054_0215d7f0();
+
+	virtual void _21();
+	virtual void _31();
+	virtual void _22();
+	virtual void _24();
+	virtual void _25();
+	virtual void _30();
+	virtual void _26();
+	virtual void onStomped();
+	virtual void entityCollision();
+	void func_ov054_0215de14();
 };
 NTR_SIZE_GUARD(Object69, 0x5c0);
 

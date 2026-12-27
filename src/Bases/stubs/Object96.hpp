@@ -12,6 +12,10 @@ public:
 	static void *create();
 	inline Object96() {};
 	inline ~Object96() {};
+
+	virtual s32 onDestroy();
+	virtual void pendingDestroy();
+	static bool loadResources();
 };
 
 extern ActorProfile Object96_Profile;

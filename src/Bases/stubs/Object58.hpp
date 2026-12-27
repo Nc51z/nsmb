@@ -14,6 +14,10 @@ public:
 	void func_ov042_02146e48();
 	void func_ov042_02146f7c();
 	void func_ov042_021470b0();
+
+	virtual s32 onUpdate();
+	void func_ov042_021473fc();
+	void func_ov042_02146d3c();
 };
 
 extern ActorProfile Object58_Profile;

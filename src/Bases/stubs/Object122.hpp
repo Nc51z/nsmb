@@ -14,6 +14,14 @@ public:
 	static void *create();
 	inline Object122() {};
 	inline ~Object122() {};
+
+	virtual s32 onDestroy();
+	virtual void pendingDestroy();
+	virtual bool onUpdate_defeated();
+	virtual void onStomped();
+	virtual void entityCollision();
+	static bool loadResources();
+	void func_ov035_02143428();
 };
 
 extern ActorProfile Object122_Profile;

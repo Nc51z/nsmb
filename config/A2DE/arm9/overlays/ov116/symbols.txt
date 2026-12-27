@@ -20,7 +20,7 @@ func_ov116_0218d528 kind:function(arm,size=0x30) addr:0x0218d528
 func_ov116_0218d558 kind:function(arm,size=0x84) addr:0x0218d558
 func_ov116_0218d5dc kind:function(arm,size=0x74) addr:0x0218d5dc
 _ZN9Object20013onHeapCreatedEv kind:function(arm,size=0x10) addr:0x0218d650
-func_ov116_0218d660 kind:function(arm,size=0x18) addr:0x0218d660
+_ZN9Object20013loadResourcesEv kind:function(arm,size=0x18) addr:0x0218d660
 _ZN9Object2006createEv kind:function(arm,size=0xe0) addr:0x0218d678
 _ZN9Object212D1Ev kind:function(arm,size=0x9c) addr:0x0218d758
 _ZN9Object212D0Ev kind:function(arm,size=0xa4) addr:0x0218d7f4
@@ -38,7 +38,7 @@ func_ov116_0218eac0 kind:function(arm,size=0xf8) addr:0x0218eac0
 _ZN9Object2123_31Ev kind:function(arm,size=0x70) addr:0x0218ebb8
 _ZN9Object21212damagePlayerEP14ActiveColliderP10PlayerBase kind:function(arm,size=0x140) addr:0x0218ec28
 _ZN9Object21213onHeapCreatedEv kind:function(arm,size=0xd4) addr:0x0218ed68
-func_ov116_0218ee3c kind:function(arm,size=0x54) addr:0x0218ee3c
+_ZN9Object21213loadResourcesEv kind:function(arm,size=0x54) addr:0x0218ee3c
 _ZN9Object2126createEv kind:function(arm,size=0x84) addr:0x0218ee90
 data_ov116_0218ef14 kind:data(any) addr:0x0218ef14
 data_ov116_0218ef1c kind:data(any) addr:0x0218ef1c

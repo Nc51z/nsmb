@@ -1,5 +1,10 @@
 #include "Object276.hpp"
 
+s32 Object276::onUpdate()
+{
+	return 1;
+}
+
 void *Object276::create()
 {
 	return new Object276();

@@ -1,5 +1,9 @@
 #include "Object166.hpp"
 
+void Object166::func_ov010_020dda54()
+{
+}
+
 void *Object166::create()
 {
 	return new Object166();

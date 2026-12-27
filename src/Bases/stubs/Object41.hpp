@@ -23,6 +23,8 @@ public:
 	void func_ov071_02176184();
 	void func_ov071_02176298();
 	void func_ov071_021763ac();
+
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object41, 0x5b0);
 
@@ -34,6 +36,8 @@ public:
 	static void *create();
 	inline Object42() {};
 	inline ~Object42() {};
+
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object42, 0x5b0);
 

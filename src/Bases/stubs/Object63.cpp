@@ -1,5 +1,12 @@
 #include "Object63.hpp"
 
+s32 Object63::onUpdate()
+{
+	this->func_ov080_0217bec8();
+	this->func_ov080_0217b9fc();
+	return 1;
+}
+
 void *Object63::create()
 {
 	return new Object63();

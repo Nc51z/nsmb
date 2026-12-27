@@ -1,5 +1,9 @@
 #include "Object174.hpp"
 
+void Object174::func_ov088_021807cc()
+{
+}
+
 void *Object174::create()
 {
 	return new Object174();

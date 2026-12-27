@@ -1,5 +1,10 @@
 #include "Object337.hpp"
 
+s32 Object337::onDestroy()
+{
+	return 1;
+}
+
 void *Object337::create()
 {
 	return new Object337();

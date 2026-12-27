@@ -20,6 +20,10 @@ public:
 	static void *create();
 	inline Object155() {};
 	inline ~Object155() {};
+
+	virtual s32 onDestroy();
+	virtual void pendingDestroy();
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object155, 0x5a0);
 

@@ -10,6 +10,8 @@ public:
 	static void *create();
 	Object337();
 	inline ~Object337() {};
+
+	virtual s32 onDestroy();
 };
 
 extern ActorProfile Object337_Profile;

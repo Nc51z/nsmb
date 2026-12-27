@@ -13,6 +13,8 @@ public:
 
 	void func_ov054_021573f0();
 	void func_ov054_02157580();
+
+	static bool loadResources();
 };
 
 extern ActorProfile Object62_Profile;

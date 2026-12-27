@@ -16,6 +16,8 @@ public:
 	inline ~Object71() {};
 
 	void func_ov054_0216732c();
+
+	virtual void _11();
 };
 NTR_SIZE_GUARD(Object71, 0x484);
 

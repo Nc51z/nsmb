@@ -24,6 +24,13 @@ public:
 	void func_ov040_02143488();
 	void func_ov040_02143550();
 	void func_ov040_02143634();
+
+	virtual s32 onDestroy();
+	virtual void pendingDestroy();
+	virtual bool onUpdate_0();
+	virtual void _23();
+	void func_ov040_021421b0();
+	void func_ov040_021439a4();
 };
 NTR_SIZE_GUARD(Object114, 0x540);
 

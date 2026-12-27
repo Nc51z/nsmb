@@ -13,6 +13,8 @@ public:
 	static void *create();
 	inline Object164() {};
 	inline ~Object164() {};
+
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object164, 0x570);
 

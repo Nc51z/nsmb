@@ -17,7 +17,7 @@ _ZN9Object1363_23Ev kind:function(arm,size=0x30) addr:0x02147fc0
 _ZN9Object1369onStompedEv kind:function(arm,size=0x88) addr:0x02147ff0
 _ZN9Object13612damagePlayerEP14ActiveColliderP10PlayerBase kind:function(arm,size=0x15c) addr:0x02148078
 _ZN9Object13613onHeapCreatedEv kind:function(arm,size=0x58) addr:0x021481d4
-func_ov050_0214822c kind:function(arm,size=0x34) addr:0x0214822c
+_ZN9Object13613loadResourcesEv kind:function(arm,size=0x34) addr:0x0214822c
 _ZN9Object1366createEv kind:function(arm,size=0x38) addr:0x02148260
 data_ov050_02148298 kind:data(any) addr:0x02148298
 data_ov050_0214829c kind:data(any) addr:0x0214829c

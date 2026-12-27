@@ -17,6 +17,8 @@ public:
 	static void *create();
 	inline Object216() {};
 	inline ~Object216() {};
+
+	void func_ov120_0218c92c();
 };
 NTR_SIZE_GUARD(Object216, 0x620);
 
@@ -78,6 +80,8 @@ public:
 	static void *create();
 	inline Object222() {};
 	inline ~Object222() {};
+
+	static bool loadResources();
 };
 
 extern ActorProfile Object222_Profile;

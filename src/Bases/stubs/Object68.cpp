@@ -1,5 +1,14 @@
 #include "Object68.hpp"
 
+void Object68::func_ov056_021738fc()
+{
+	this->activeCollider.unlink();
+}
+
+void Object68::func_ov056_02173a00()
+{
+}
+
 void *Object68::create()
 {
 	return new Object68();

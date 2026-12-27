@@ -11,6 +11,12 @@ public:
 	static void *create();
 	Object214();
 	inline ~Object214() {};
+
+	virtual bool _01();
+	virtual void onStomped();
+	virtual void pendingDestroy();
+	virtual bool onHeapCreated();
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object214, 0x5f4);
 

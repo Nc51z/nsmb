@@ -69,7 +69,7 @@ func_ov057_02175158 kind:function(arm,size=0xd4) addr:0x02175158
 func_ov057_0217522c kind:function(arm,size=0x3c) addr:0x0217522c
 func_ov057_02175268 kind:function(arm,size=0xe4) addr:0x02175268
 _ZN8Object4513onHeapCreatedEv kind:function(arm,size=0x6c) addr:0x0217534c
-func_ov057_021753b8 kind:function(arm,size=0x38) addr:0x021753b8
+_ZN8Object4513loadResourcesEv kind:function(arm,size=0x38) addr:0x021753b8
 _ZN8Object456createEv kind:function(arm,size=0xbc) addr:0x021753f0
 _ZN18Unk_ov057_021754acC1Ev kind:function(arm,size=0x20) addr:0x021754ac
 data_ov057_021754cc kind:data(any) addr:0x021754cc

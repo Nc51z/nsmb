@@ -12,6 +12,10 @@ public:
 	inline ~Object64() {};
 
 	void func_ov022_0213c034();
+
+	virtual s32 onUpdate();
+	static bool loadResources();
+	void func_ov022_0213c388();
 };
 
 extern ActorProfile Object64_Profile;

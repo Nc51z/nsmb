@@ -24,6 +24,10 @@ public:
 	static void *create();
 	inline Object193() {};
 	inline ~Object193() {};
+
+	static bool loadResources();
+	void func_ov090_02182c94();
+	bool func_ov090_021830a4();
 };
 NTR_SIZE_GUARD(Object193, 0x710);
 

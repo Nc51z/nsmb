@@ -14,6 +14,9 @@ public:
 	static void *create();
 	inline Object265() {};
 	inline ~Object265() {};
+
+	void func_ov013_0213b2d4();
+	void func_ov013_0213b2d8();
 };
 NTR_SIZE_GUARD(Object265, 0x4b4);
 

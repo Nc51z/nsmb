@@ -1,5 +1,25 @@
 #include "Object23.hpp"
 
+void Object23::_21()
+{
+}
+
+void Object23::_27()
+{
+	this->_26();
+}
+
+void Object23::pendingDestroy()
+{
+}
+
+bool Object23::loadResources()
+{
+	FS::Cache::loadFile(0xc71205f1, false);
+	FS::Cache::loadFile(0xc71105f0, false);
+	return true;
+}
+
 void *Object23::create()
 {
 	return new Object23();
@@ -21,7 +41,7 @@ void *Object26::create()
 }
 
 // 0x021439c8
-ActorProfile Object23_Profile = { Object23::create, 23, 31, NULL /* TODO: 0x02143678 */ };
+ActorProfile Object23_Profile = { Object23::create, 23, 31, Object23::loadResources };
 
 // 0x021439d4
 ActorProfile Object24_Profile = { Object24::create, 24, 32, NULL /* TODO: 0x02143678 */ };

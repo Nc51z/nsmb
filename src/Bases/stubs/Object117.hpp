@@ -33,6 +33,15 @@ public:
 	void func_ov080_0217b068();
 	void func_ov080_0217b104();
 	void func_ov080_0217b190();
+
+	virtual void _21();
+	virtual void _31();
+	virtual void _26();
+	virtual void _24();
+	virtual void _23();
+	virtual void _22();
+	static bool loadResources();
+	void func_ov080_0217b38c();
 };
 NTR_SIZE_GUARD(Object117, 0x608);
 

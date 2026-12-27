@@ -8,6 +8,9 @@ public:
 	static void *create();
 	inline Object232() {};
 	inline ~Object232() {};
+
+	virtual void pendingDestroy();
+	static bool loadResources();
 };
 
 extern ActorProfile Object232_Profile;

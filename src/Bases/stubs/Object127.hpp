@@ -14,6 +14,13 @@ public:
 	static void *create();
 	inline Object127() {};
 	inline ~Object127() {};
+
+	virtual s32 onDestroy();
+	virtual void pendingDestroy();
+	virtual bool onUpdate_0();
+	virtual bool playerCollision(ActiveCollider *, ActiveCollider *);
+	void func_ov071_02178e90(u32);
+	void func_ov071_02178630();
 };
 
 extern ActorProfile Object127_Profile;

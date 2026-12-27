@@ -1,5 +1,28 @@
 #include "Object114.hpp"
 
+s32 Object114::onDestroy()
+{
+	return 1;
+}
+
+void Object114::pendingDestroy()
+{
+}
+
+void Object114::func_ov040_021421b0()
+{
+}
+
+bool Object114::onUpdate_0()
+{
+	this->func_ov040_021439a4();
+	return true;
+}
+
+void Object114::_23()
+{
+}
+
 void *Object114::create()
 {
 	return new Object114();

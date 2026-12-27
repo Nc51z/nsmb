@@ -11,6 +11,9 @@ public:
 	static void *create();
 	Object305();
 	inline ~Object305() {};
+
+	virtual s32 onDestroy();
+	virtual s32 onCreate();
 };
 
 extern ActorProfile Object305_Profile;

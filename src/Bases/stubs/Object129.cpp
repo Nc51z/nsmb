@@ -1,5 +1,29 @@
 #include "Object129.hpp"
 
+void Object129::_22()
+{
+}
+
+void Object129::_24()
+{
+}
+
+void Object129::_25()
+{
+}
+
+void Object129::_26()
+{
+}
+
+void Object129::_27()
+{
+}
+
+void Object129::entityCollision()
+{
+}
+
 void *Object129::create()
 {
 	return new Object129();

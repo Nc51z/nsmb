@@ -1,5 +1,16 @@
 #include "Object158.hpp"
 
+void Object158::pendingDestroy()
+{
+}
+
+bool Object158::loadResources()
+{
+	FS::Cache::loadFile(0x5c5, false);
+	FS::Cache::loadFile(0x5c4, false);
+	return true;
+}
+
 void *Object158::create()
 {
 	return new Object158();
@@ -14,4 +25,4 @@ void *Object158::create2()
 ActorProfile Object159_Profile = { Object158::create2, 159, 187, NULL /* TODO: 0x0216236c */ };
 
 // 0x0216ff64
-ActorProfile Object158_Profile = { Object158::create, 158, 186, NULL /* TODO: 0x0216236c */ };
+ActorProfile Object158_Profile = { Object158::create, 158, 186, Object158::loadResources };

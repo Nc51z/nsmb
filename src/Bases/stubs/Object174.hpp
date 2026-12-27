@@ -16,6 +16,8 @@ public:
 	static void *create();
 	inline Object174() {};
 	inline ~Object174() {};
+
+	void func_ov088_021807cc();
 };
 NTR_SIZE_GUARD(Object174, 0x4dc);
 

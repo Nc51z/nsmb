@@ -1,5 +1,28 @@
 #include "Object91.hpp"
 
+void Object91::func_ov036_0214302c()
+{
+}
+
+void Object91::_25()
+{
+}
+
+void Object91::_30()
+{
+}
+
+void Object91::_27()
+{
+}
+
+bool Object91::loadResources()
+{
+	FS::Cache::loadFile(0x4f1, false);
+	FS::Cache::loadFile(0x4f0, false);
+	return true;
+}
+
 void *Object91::create()
 {
 	return new Object91();
@@ -17,4 +40,4 @@ void (Object91::*data_ov036_021438b8)() = &Object91::func_ov036_021422c0;
 void (Object91::*data_ov036_021438b0)() = &Object91::func_ov036_02142204;
 
 // 0x02143770
-ActorProfile Object91_Profile = { Object91::create, 91, 127, NULL /* TODO: 0x02143500 */ };
+ActorProfile Object91_Profile = { Object91::create, 91, 127, Object91::loadResources };

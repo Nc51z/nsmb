@@ -24,6 +24,15 @@ public:
 	static void *create();
 	inline Object131() {};
 	inline ~Object131() {};
+
+	virtual bool _01();
+	virtual void pendingDestroy();
+	void func_ov013_021328bc();
+	void func_ov013_021328e4();
+	void func_ov013_0213290c();
+	void func_ov013_02137298();
+	void func_ov013_021372ac();
+	bool func_ov013_02137328(u32, u32);
 };
 NTR_SIZE_GUARD(Object131, 0xd0c);
 

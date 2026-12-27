@@ -16,6 +16,20 @@ public:
 
 	void func_ov078_02179f74();
 	void func_ov078_0217a430();
+
+	virtual s32 onDestroy();
+	virtual void pendingDestroy();
+	virtual s32 onRender();
+	virtual void _31();
+	virtual void _30();
+	virtual void _25();
+	virtual void _22();
+	virtual void _27();
+	virtual void _26();
+	virtual void _24();
+	static bool loadResources();
+	void func_ov078_0217a8d4();
+	void func_ov078_0217a888();
 };
 NTR_SIZE_GUARD(Object74, 0x5c0);
 

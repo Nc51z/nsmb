@@ -20,6 +20,10 @@ public:
 	void func_ov025_0213ddf0();
 	void func_ov025_0213df5c();
 	void func_ov025_0213e398();
+
+	virtual s32 onDestroy();
+	virtual void pendingDestroy();
+	virtual void onStomped();
 };
 NTR_SIZE_GUARD(Object28, 0xd50);
 

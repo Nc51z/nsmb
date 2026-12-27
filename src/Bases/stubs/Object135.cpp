@@ -1,5 +1,16 @@
 #include "Object135.hpp"
 
+s32 Object135::onDestroy()
+{
+	this->activeCollider.unlink();
+	return 1;
+}
+
+void Object135::pendingDestroy()
+{
+	this->activeCollider.unlink();
+}
+
 void *Object135::create()
 {
 	return new Object135();

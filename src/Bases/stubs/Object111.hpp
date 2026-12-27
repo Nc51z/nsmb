@@ -21,6 +21,10 @@ public:
 	static void *create();
 	inline Object111() {};
 	inline ~Object111() {};
+
+	virtual void pendingDestroy();
+	virtual bool onUpdate_3();
+	virtual bool onUpdate_defeated();
 };
 NTR_SIZE_GUARD(Object111, 0x17c8);
 
