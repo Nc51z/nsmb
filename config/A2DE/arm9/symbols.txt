@@ -941,10 +941,10 @@ func_0201a2f8 kind:function(arm,size=0xec) addr:0x0201a2f8
 func_0201a3e4 kind:function(arm,size=0x64) addr:0x0201a3e4
 func_0201a448 kind:function(arm,size=0x58) addr:0x0201a448
 func_0201a4a0 kind:function(arm,size=0x1c) addr:0x0201a4a0
-func_0201a4bc kind:function(arm,size=0x20) addr:0x0201a4bc
-func_0201a4dc kind:function(arm,size=0x28) addr:0x0201a4dc
-func_0201a504 kind:function(arm,size=0x20) addr:0x0201a504
-func_0201a524 kind:function(arm,size=0x20) addr:0x0201a524
+_ZN12PendulumBaseD2Ev kind:function(arm,size=0x20) addr:0x0201a4bc
+_ZN12PendulumBaseD0Ev kind:function(arm,size=0x28) addr:0x0201a4dc
+_ZN12PendulumBaseD1Ev kind:function(arm,size=0x20) addr:0x0201a504
+_ZN12PendulumBaseC2Ev kind:function(arm,size=0x20) addr:0x0201a524
 func_0201a544 kind:function(arm,size=0x90) addr:0x0201a544
 func_0201a5d4 kind:function(arm,size=0x5c) addr:0x0201a5d4
 func_0201a630 kind:function(arm,size=0xc0) addr:0x0201a630
@@ -1741,9 +1741,9 @@ data_0203c534 kind:data(any) addr:0x0203c534
 data_0203c53c kind:data(any) addr:0x0203c53c
 data_0203c544 kind:data(any) addr:0x0203c544
 data_0203c54c kind:data(any) addr:0x0203c54c
-ChainedPendulum::vtable kind:data(any) addr:0x0203c55c
-PolePendulum::vtable kind:data(any) addr:0x0203c570
-PendulumBase::vtable kind:data(any) addr:0x0203c584
+_ZTV15ChainedPendulum kind:data(any) addr:0x0203c554
+_ZTV12PolePendulum kind:data(any) addr:0x0203c568
+_ZTV12PendulumBase kind:data(any) addr:0x0203c57c
 data_0203c590 kind:data(any) addr:0x0203c590
 data_0203c598 kind:data(any) addr:0x0203c598
 data_0203c5a0 kind:data(any) addr:0x0203c5a0

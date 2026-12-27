@@ -1131,3 +1131,46 @@ public:
 	inline ~UnkRopePoints() {};
 };
 NTR_SIZE_GUARD(UnkRopePoints, 0x164);
+
+struct PendulumRider {
+	StageActor *owner; // 0x000
+	PendulumRider *next; // 0x004
+	u8 _pad_08[0x8];
+	s32 distance; // 0x010
+};
+
+class PendulumBase {
+public:
+	u8 _pad_04[0xc];
+	PendulumRider *riders; // 0x010
+	u8 _pad_14[0x4];
+	s32 length; // 0x018
+	u8 _pad_1c[0x2];
+	s16 angle; // 0x01e
+	u8 _pad_20[0x8];
+
+	PendulumBase();
+	virtual ~PendulumBase();
+};
+NTR_SIZE_GUARD(PendulumBase, 0x28);
+
+class ChainedPendulum : public PendulumBase {
+public:
+	Vec2_32 _28[4]; // 0x028
+
+	inline ChainedPendulum() {};
+	virtual ~ChainedPendulum() {};
+};
+NTR_SIZE_GUARD(ChainedPendulum, 0x58);
+
+class PolePendulum : public PendulumBase {
+public:
+	Vec2_32 _28; // 0x028
+	Vec2_32 _34; // 0x034
+	Vec2_32 _40; // 0x040
+	u8 _pad_4c[0x10];
+
+	inline PolePendulum() {};
+	virtual ~PolePendulum() {};
+};
+NTR_SIZE_GUARD(PolePendulum, 0x5c);
