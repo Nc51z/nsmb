@@ -11,8 +11,8 @@ extern AcConfig data_ov015_02134534;
 extern u32 data_ov000_020ca8c0;
 extern u8 data_ov000_020ca880;
 extern u8 data_ov000_020ca898;
-extern s32 data_ov000_020cad6c[];
-extern s32 data_ov000_020cadec[];
+extern s32 data_ov000_020cad6c;
+extern s32 data_ov000_020cadec;
 
 void func_02012314(u32, u32);
 
@@ -338,7 +338,7 @@ bool Object119::onUpdate_0()
 		this->updateColliderRect();
 		this->unlinkPlatforms();
 	}
-	this->_6a0 = this->onUpdate_1();
+	this->_6a0 = this->_01();
 	this->destroyInactive(0);
 	func_0202004c(&Vec3_32(this->_628));
 	func_0202002c(1);
@@ -676,14 +676,14 @@ bool Object119::func_ov015_02131064(s32 arg0)
 					func_02012398(0xbd, &this->position);
 				}
 			} else if (this->direction == 0) {
-				if (this->position.x >= data_ov000_020cadec[0] - 0x10000) {
+				if (this->position.x >= data_ov000_020cadec - 0x10000) {
 					this->velocity.x = -this->velocity.x;
 					this->_6e3 = 1;
 					this->_68c = 0x80;
 					this->direction ^= 1;
 				}
 			} else {
-				if (this->position.x <= data_ov000_020cad6c[0] + 0x10000) {
+				if (this->position.x <= data_ov000_020cad6c + 0x10000) {
 					this->velocity.x = -this->velocity.x;
 					this->_6e3 = 1;
 					this->_68c = 0x80;
@@ -971,10 +971,10 @@ bool Object119::func_ov015_02131dbc(s32 arg0)
 							this->velocity.x = data_ov015_02134518[this->damage / 30][this->direction];
 							this->accelH = 0x100;
 							attack = true;
-							if (this->position.x >= data_ov000_020cadec[0] - 0x30000) {
+							if (this->position.x >= data_ov000_020cadec - 0x30000) {
 								this->velocity.x >>= 1;
 							}
-							if (this->position.x >= data_ov000_020cadec[0] - 0x20000) {
+							if (this->position.x >= data_ov000_020cadec - 0x20000) {
 								this->velocity.x >>= 2;
 							}
 						}
@@ -987,10 +987,10 @@ bool Object119::func_ov015_02131dbc(s32 arg0)
 							this->velocity.x = data_ov015_02134518[this->damage / 30][this->direction];
 							this->accelH = 0x100;
 							attack = true;
-							if (this->position.x <= data_ov000_020cad6c[0] + 0x30000) {
+							if (this->position.x <= data_ov000_020cad6c + 0x30000) {
 								this->velocity.x >>= 1;
 							}
-							if (this->position.x <= data_ov000_020cad6c[0] + 0x20000) {
+							if (this->position.x <= data_ov000_020cad6c + 0x20000) {
 								this->velocity.x >>= 2;
 							}
 						}
@@ -1003,11 +1003,11 @@ bool Object119::func_ov015_02131dbc(s32 arg0)
 			}
 			bool turn = false;
 			if (this->direction == 0) {
-				if (this->position.x >= data_ov000_020cadec[0] - ((this->_694 - 24) << 12)) {
+				if (this->position.x >= data_ov000_020cadec - ((this->_694 - 24) << 12)) {
 					turn = true;
 				}
 			} else {
-				if (this->position.x <= data_ov000_020cad6c[0] + ((this->_694 - 24) << 12)) {
+				if (this->position.x <= ((this->_694 - 24) << 12) + data_ov000_020cad6c) {
 					turn = true;
 				}
 			}
@@ -1104,7 +1104,8 @@ bool Object119::func_ov015_02131dbc(s32 arg0)
 					}
 					this->blendModelAnm.frameController.speed = speed;
 				}
-				if (this->_688 + this->_67c == this->blendModelAnm.frameController.speed && this->getFrame() == 0) {
+				s32 nextSpeed = this->_688 + this->_67c;
+				if (nextSpeed == this->blendModelAnm.frameController.speed && this->getFrame() == 0) {
 					this->_680 += 0xa00;
 					this->velocity.y = this->_680;
 					this->_688 += this->_67c;
@@ -1370,12 +1371,12 @@ s32 Object119::func_ov015_02132f80()
 				player->virt_20(0x4480, 0, 0, 1, 0);
 				if (pos.x < this->_628.x) {
 					speed = -0x3000;
-					if (pos.x <= data_ov000_020cad6c[0] + 0x20000) {
+					if (pos.x <= data_ov000_020cad6c + 0x20000) {
 						speed = 0x3000;
 					}
 				} else {
 					speed = 0x3000;
-					if (pos.x >= data_ov000_020cadec[0] - 0x20000) {
+					if (pos.x >= data_ov000_020cadec - 0x20000) {
 						speed = -0x3000;
 					}
 				}
@@ -1440,12 +1441,12 @@ void Object119::_30()
 			s32 speed;
 			if (this->direction == 0) {
 				speed = 0x3000;
-				if (pos.x >= data_ov000_020cadec[0] - 0x40000) {
+				if (pos.x >= data_ov000_020cadec - 0x40000) {
 					speed = -0x3000;
 				}
 			} else {
 				speed = -0x3000;
-				if (pos.x <= data_ov000_020cad6c[0] + 0x40000) {
+				if (pos.x <= data_ov000_020cad6c + 0x40000) {
 					speed = 0x3000;
 				}
 			}
@@ -1464,12 +1465,12 @@ void Object119::_30()
 		s32 speed;
 		if (this->direction == 0) {
 			speed = 0x3000;
-			if (pos.x >= data_ov000_020cadec[0] - 0x40000) {
+			if (pos.x >= data_ov000_020cadec - 0x40000) {
 				speed = -0x3000;
 			}
 		} else {
 			speed = -0x3000;
-			if (pos.x <= data_ov000_020cad6c[0] + 0x40000) {
+			if (pos.x <= data_ov000_020cad6c + 0x40000) {
 				speed = 0x3000;
 			}
 		}
@@ -1576,12 +1577,12 @@ void Object119::damagePlayer(ActiveCollider *collider, PlayerBase *player)
 					s32 speed;
 					if (pos.x < this->_628.x) {
 						speed = -0x3000;
-						if (pos.x <= data_ov000_020cad6c[0] + 0x40000) {
+						if (pos.x <= data_ov000_020cad6c + 0x40000) {
 							speed = 0x3000;
 						}
 					} else {
 						speed = 0x3000;
-						if (pos.x >= data_ov000_020cadec[0] - 0x40000) {
+						if (pos.x >= data_ov000_020cadec - 0x40000) {
 							speed = -0x3000;
 						}
 					}
@@ -1611,12 +1612,12 @@ void Object119::damagePlayer(ActiveCollider *collider, PlayerBase *player)
 		s32 speed;
 		if (pos.x < this->_628.x) {
 			speed = -0x3000;
-			if (pos.x <= data_ov000_020cad6c[0] + 0x40000) {
+			if (pos.x <= data_ov000_020cad6c + 0x40000) {
 				speed = 0x3000;
 			}
 		} else {
 			speed = 0x3000;
-			if (pos.x >= data_ov000_020cadec[0] - 0x40000) {
+			if (pos.x >= data_ov000_020cadec - 0x40000) {
 				speed = -0x3000;
 			}
 		}
