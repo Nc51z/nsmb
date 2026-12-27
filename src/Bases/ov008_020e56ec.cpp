@@ -657,18 +657,17 @@ void func_ov008_020dfe5c(s32 y, const u8 *text, u32)
 		distanceY = -distanceY;
 	}
 	for (s32 i = 0; i < 40; i++) {
-		const u8 *character = &text[i];
 		if (text[i] >= 105) {
 			return;
 		}
-		if (*character != 104) {
+		if (text[i] != 104) {
 			if (data_ov008_020ee8c4 >= 128) {
 				return;
 			}
-			data_ov008_020ef264[data_ov008_020ee8c4] = x - func_ov008_020e03d4(*character);
+			data_ov008_020ef264[data_ov008_020ee8c4] = x - func_ov008_020e03d4(text[i]);
 			data_ov008_020ef464[data_ov008_020ee8c4] = y;
-			data_ov008_020eec64[data_ov008_020ee8c4] = (*character & 0xf) * 2 + (*character & 0x70) * 4;
-			data_ov008_020eea24[data_ov008_020ee8c4] = *character;
+			data_ov008_020eec64[data_ov008_020ee8c4] = (text[i] & 0xf) * 2 + (text[i] & 0x70) * 4;
+			data_ov008_020eea24[data_ov008_020ee8c4] = text[i];
 			if (data_ov008_020ef264[data_ov008_020ee8c4] > 124) {
 				data_ov008_020ef664[data_ov008_020ee8c4] = ((distanceY + (data_ov008_020ef264[data_ov008_020ee8c4] - 124)) * 2 + 80) << 4;
 			} else {
@@ -690,7 +689,7 @@ void func_ov008_020dfe5c(s32 y, const u8 *text, u32)
 			data_ov008_020eeb64[letter] = angle;
 			data_ov008_020ee8c4++;
 		}
-		x += func_ov008_020e03b0(*character);
+		x += func_ov008_020e03b0(text[i]);
 	}
 }
 
