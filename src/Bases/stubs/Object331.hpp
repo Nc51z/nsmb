@@ -13,7 +13,7 @@ public:
 	Unk_ov130_0212dc10 _598; // 0x598
 	Unk_ov130_021244b8 _5e8; // 0x5e8
 	Unk_ov130_0212421c _648; // 0x648
-	u8 _pad0[0x4];
+	u8 _pad0[0x8];
 
 	static void *create();
 	inline Object331() {};

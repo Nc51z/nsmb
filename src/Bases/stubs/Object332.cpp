@@ -2,9 +2,7 @@
 
 extern u8 data_ov130_0213acb4;
 
-extern s32 data_02042590[];
 extern s16 data_0208b5b4;
-extern "C" bool func_ov130_02126290(s32, s32, s32);
 extern "C" bool func_ov130_02137480();
 
 void Object332::func_ov130_0212ef6c()

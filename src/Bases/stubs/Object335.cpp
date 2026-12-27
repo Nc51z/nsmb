@@ -1,10 +1,7 @@
 #include "Object335.hpp"
 
 extern s32 data_0203996c;
-extern "C" bool func_ov130_02125c28(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-extern s32 data_02042590[];
-extern "C" bool func_ov130_02126290(s32, s32, s32);
 
 extern s32 data_0208b5e4;
 extern "C" void func_0200e798();
