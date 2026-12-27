@@ -3,7 +3,7 @@
 extern s16 data_ov068_02178fd8[];
 extern s16 data_ov068_02178fe0[];
 
-void Object147::func_ov068_02177724()
+void Object147::_21()
 {
 }
 

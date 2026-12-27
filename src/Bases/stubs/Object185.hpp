@@ -21,7 +21,7 @@ public:
 	virtual s32 onDestroy();
 	virtual void pendingDestroy();
 	static bool loadResources();
-	void func_ov121_0218d384();
+	virtual void _21();
 
 	virtual bool onHeapCreated();
 

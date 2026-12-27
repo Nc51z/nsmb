@@ -1,6 +1,6 @@
 #include "Object185.hpp"
 
-void Object185::func_ov121_0218d384()
+void Object185::_21()
 {
 }
 

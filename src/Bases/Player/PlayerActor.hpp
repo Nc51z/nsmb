@@ -41,7 +41,9 @@ class PlayerActor : public PlayerBase
 	bool (PlayerActor::*state)(); /* 0x980 */
 	u8 _pad3[0x28];
 	u32 _9b0;
-	u8 _pad4[588 - 0x34];
+	u8 _pad4[0x10];
+	u32 _9c4;
+	u8 _pad5[588 - 0x48];
 
 	PlayerActor();
 	bool func_ov010_0210d3bc();

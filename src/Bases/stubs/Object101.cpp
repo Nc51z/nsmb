@@ -1,10 +1,10 @@
 #include "Object101.hpp"
 
-void Object101::func_ov081_0217a8d4()
+void Object101::_21()
 {
 }
 
-void Object101::func_ov081_0217aa28()
+void Object101::_27()
 {
 	this->_26();
 }

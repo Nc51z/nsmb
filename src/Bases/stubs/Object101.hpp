@@ -24,8 +24,8 @@ public:
 
 	virtual void pendingDestroy();
 	static bool loadResources();
-	void func_ov081_0217a8d4();
-	void func_ov081_0217aa28();
+	virtual void _21();
+	virtual void _27();
 
 	virtual s32 onDestroy();
 
