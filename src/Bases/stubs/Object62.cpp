@@ -1,6 +1,8 @@
 #include "Object62.hpp"
 #include "../Player/PlayerActor.hpp"
 
+extern bool (Object62::*data_ov054_02171778)();
+
 extern u16 data_ov054_0216c0b0[];
 
 extern bool (Object62::*data_ov054_02171780)();
@@ -90,6 +92,28 @@ s32 Object62::func_ov054_02157898()
 		}
 	}
 	return -1;
+}
+
+s32 Object62::onCreate()
+{
+	s32 i = 0;
+	u32 settings = this->settings;
+	this->_429 = settings >> 8;
+	this->_425 = (settings >> 28) & 0xf;
+	this->_426[0] = i;
+	this->_426[1] = i;
+	this->visible = i;
+	this->collisionType = 1;
+	for (; i < 8; i++) {
+		this->_3f4[i] = 0;
+	}
+	if (this->_425 == 0) {
+		this->func_ov054_0215797c(&data_ov054_02171780);
+	} else {
+		this->_424 = (settings >> 24) & 0xf;
+		this->func_ov054_0215797c(&data_ov054_02171778);
+	}
+	return 1;
 }
 
 void *Object62::create()

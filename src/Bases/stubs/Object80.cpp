@@ -1,5 +1,7 @@
 #include "Object80.hpp"
 
+extern bool (Object80::*data_ov054_02171728)();
+
 extern bool (Object80::*data_ov054_02171738)();
 
 s32 Object80::onDestroy()
@@ -37,6 +39,33 @@ bool Object80::onUpdate_0()
 	this->destroyInactive(0);
 	if (this->_528 != 0) {
 		this->collider.updatePosition();
+	}
+	return true;
+}
+
+bool Object80::func_ov054_02153ff8()
+{
+	if (this->_534 == 0) {
+		this->_534++;
+	} else if (this->_534 != -1) {
+		if (!this->func_ov054_02154208() && (this->_334 & data_0208af3c) == 0) {
+			data_ov000_020ca2d4[this->_51c] = 0;
+			this->_528 = 0;
+			this->func_ov054_02154360(&data_ov054_02171728);
+		}
+	}
+	return true;
+}
+
+bool Object80::func_ov054_02154090()
+{
+	if (this->_534 == 0) {
+		this->_534++;
+	} else if (this->_534 != -1) {
+		if ((this->_334 & data_0208af3c) != 0) {
+			this->_528 = 1;
+			this->func_ov054_02154360(&data_ov054_02171738);
+		}
 	}
 	return true;
 }

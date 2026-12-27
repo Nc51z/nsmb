@@ -127,6 +127,17 @@ void Object29::_21()
 	func_02012398(0x70, &this->position);
 }
 
+bool Object29::func_ov067_021764e8()
+{
+	s32 limit = data_ov000_020cae0c[data_02085a7c];
+	limit -= 0x30000;
+	if (this->position.y >= limit) {
+		this->position.y = limit;
+		return true;
+	}
+	return false;
+}
+
 void *Object29::create()
 {
 	return new Object29();

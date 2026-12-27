@@ -124,6 +124,43 @@ bool Object41::func_ov071_02177128()
 	return func_0200ae9c(&this->position, &rect, data_02085a7c) != 0;
 }
 
+bool Object41::func_ov071_02176fec()
+{
+	if (!this->isPlayerInZone((PlayerActor *)this, this->_5ac)) {
+		FxRect rect;
+		func_0201eef8(this->_5ac, &rect);
+		s32 right = rect.x + rect.halfWidth;
+		s32 bottom = rect.y - rect.halfHeight;
+		if (rect.y <= this->position.y) {
+			this->position.y = rect.y;
+		}
+		if (this->position.y <= bottom) {
+			this->position.y = bottom;
+		}
+		if (rect.x >= this->position.x) {
+			this->position.x = rect.x;
+		}
+		if (rect.x >= right) {
+			this->position.x = rect.x;
+		}
+		return true;
+	}
+	return false;
+}
+
+bool Object41::onHeapCreated()
+{
+	void *bmd = FS::Cache::getFile(0x4b4);
+	void *bca = FS::Cache::getFile(0x4b3);
+	if (!this->modelAnm.create(bmd, bca, 0, 0, 0)) {
+		return false;
+	}
+	if (this->animationCtrl.createCtrl(&this->modelAnm.drawable, FS::Cache::getFile(0x4b5), 0, this->modelAnm.texture)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object41::create()
 {
 	return new Object41();

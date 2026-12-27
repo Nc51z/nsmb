@@ -1,5 +1,9 @@
 #include "Object75.hpp"
 
+extern s16 data_ov079_0217c0d0[];
+extern s32 data_ov079_0217c124[];
+extern bool (Object75::*data_ov079_0217c1a0)();
+
 extern "C" bool func_020433f8(void *, s32, s32);
 
 extern s32 data_ov079_0217c0ec[];
@@ -126,6 +130,116 @@ bool Object75::onUpdate_defeated()
 	this->applyVelocity();
 	this->modelAnm.update();
 	this->destroyInactive(0);
+	return true;
+}
+
+bool Object75::_01()
+{
+	if (this->_e1c == 2) {
+		this->_e10 = 0;
+		FxRect rect;
+		rect.x = this->viewOffset.x << 12;
+		rect.y = this->viewOffset.y << 12;
+		rect.halfWidth = this->activeSize.x << 11;
+		rect.halfHeight = this->activeSize.y << 11;
+		if (func_0200ae9c(&this->position, &rect, data_02085a7c)) {
+			this->_e10 = 1;
+		}
+		return false;
+	}
+	return StageEntity::_01();
+}
+
+void Object75::func_ov079_0217af00()
+{
+	s32 step = (this->modelAnm.getFullFrame() + 0x1000) & -0x1000;
+	if (step == 0x6000 || step == 0x19000 || step == 0x2e000 || step == 0x42000) {
+		if (this->_e0c == step) {
+			return;
+		}
+		if (this->_e18 != 0) {
+			if (this->direction == 0) {
+				func_02012398(0x92, &this->_d28);
+			} else {
+				func_02012398(0x92, &this->position);
+			}
+		}
+		this->_e0c = step;
+	}
+}
+
+bool Object75::func_ov079_0217b024()
+{
+	FxRect rect;
+	func_0201eef8(this->_e25, &rect);
+	s32 zoneRight = rect.x + rect.halfWidth;
+	s32 left = this->position.x - (this->activeSize.x << 11);
+	s32 right = this->position.x + (this->activeSize.x << 11);
+	u8 outside = 0;
+	if (this->direction != 0) {
+		if (right <= rect.x) {
+			outside++;
+		}
+	} else if (left >= zoneRight) {
+		outside++;
+	}
+	if (outside != 0) {
+		this->position.x = this->_dfc;
+		return true;
+	}
+	return false;
+}
+
+void Object75::func_ov079_0217b0a0(u32 id)
+{
+	if (this->func_ov079_0217b110(id)) {
+		this->direction ^= 1;
+		this->rotation.y = data_ov079_0217c0d0[this->direction];
+		this->velocity.x = data_ov079_0217c124[this->direction];
+		if (this->direction != 0) {
+			this->position.z = 0;
+		} else {
+			this->position.z = 0x80000;
+		}
+		this->func_ov079_0217b660();
+	}
+}
+
+bool Object75::func_ov079_0217b110(u32 id)
+{
+	u8 outside = 0;
+	if (this->direction != 0) {
+		if (data_ov000_020cae1c[id] >= this->position.x + (this->activeSize.x << 11)) {
+			outside++;
+		}
+	} else if (data_ov000_020cae1c[id] + data_ov000_020cada4[id] <= this->position.x - (this->activeSize.x << 11)) {
+		outside++;
+	}
+	if (outside != 0) {
+		return true;
+	}
+	return false;
+}
+
+bool Object75::func_ov079_0217b968()
+{
+	if (this->_d00 == NULL) {
+		this->func_ov079_0217b9b4(data_ov079_0217c1a0);
+	}
+	return (this->*_d00)();
+}
+
+bool Object75::func_ov079_0217b9b4(bool (Object75::*arg0)())
+{
+	if (this->_d00 != arg0) {
+		if (this->_d00 != NULL) {
+			this->_e27 = -1;
+			(this->*_d00)();
+		}
+		this->_d00 = arg0;
+		this->_e27 = 0;
+		(this->*_d00)();
+	}
 	return true;
 }
 

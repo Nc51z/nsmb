@@ -57,6 +57,34 @@ bool Object86::func_ov054_02159d0c()
 	return false;
 }
 
+s32 Object86::onUpdate()
+{
+	this->func_ov054_02159d98();
+	this->collider.updatePosition();
+	this->_412 = 0;
+	this->_413 = 0;
+	this->_405 = -1;
+	this->_406 = -1;
+	this->_407 = -1;
+	this->_408 = -1;
+	return 1;
+}
+
+bool Object86::func_ov054_02159c94()
+{
+	if (this->_4ab == 0) {
+		this->_4ab++;
+	} else if (this->_4ab != -1) {
+		this->func_ov054_02159d0c();
+		if ((this->_48c & data_0208af3c) != 0) {
+			this->_4a6 = 1;
+		} else {
+			this->_4a6 = 0;
+		}
+	}
+	return true;
+}
+
 void *Object86::create()
 {
 	return new Object86();

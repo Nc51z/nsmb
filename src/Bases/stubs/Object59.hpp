@@ -35,6 +35,7 @@ public:
 	virtual s32 onCreate();
 	void func_ov066_02175d78(StageEntity *);
 	void func_ov066_02175d8c(PlayerBase *, u32);
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object59, 0x414);
 

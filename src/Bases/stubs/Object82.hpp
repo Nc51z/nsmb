@@ -15,7 +15,14 @@ NTR_SIZE_GUARD(Unk_ov111_0218a638, 0x400);
 // MainProfileTable slot 82  |  ov111  |  profile @ 0x0218a518
 class Object82 : public Unk_ov111_0218a638 {
 public:
-	u8 _pad0[0x1c];
+	u8 _pad_400[0x5];
+	s8 _405; // 0x405
+	s8 _406; // 0x406
+	s8 _407; // 0x407
+	s8 _408; // 0x408
+	u8 _pad_409[0x9];
+	u8 _412; // 0x412
+	u8 _pad_413[0x9];
 	Collider collider; // 0x41c
 	s32 _488; // 0x488
 	s32 _48c; // 0x48c
@@ -42,6 +49,8 @@ public:
 	void func_ov111_0218a1b4();
 	void func_ov111_0218a160();
 	virtual s32 onDestroy();
+	inline bool isState(bool (Object82::**state)()) { return this->_4b4 == state; }
+	virtual bool onUpdate_0();
 };
 NTR_SIZE_GUARD(Object82, 0x4dc);
 

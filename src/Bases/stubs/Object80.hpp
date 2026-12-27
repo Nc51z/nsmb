@@ -10,7 +10,8 @@ public:
 	bool (Object80::**_4a0)(); // 0x4a0
 	Collider collider; // 0x4a4
 	Vec2_32 _510; // 0x510
-	u8 _pad_51c[0xc];
+	s32 _51c; // 0x51c
+	u8 _pad_520[0x8];
 	u16 _528; // 0x528
 	u8 _pad_52a[0xa];
 	s8 _534; // 0x534
@@ -29,6 +30,7 @@ public:
 	void func_ov054_02154318();
 
 	virtual bool onUpdate_0();
+	bool func_ov054_02154208();
 };
 NTR_SIZE_GUARD(Object80, 0x538);
 

@@ -38,6 +38,7 @@ public:
 	virtual void _22();
 	virtual void _21();
 	static bool loadResources();
+	bool func_ov067_021764e8();
 };
 NTR_SIZE_GUARD(Object29, 0x4d4);
 

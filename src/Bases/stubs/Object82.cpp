@@ -74,6 +74,21 @@ void Object82::func_ov111_0218a160()
 	this->collider.init(this, (Collider **)&this->_488, 0, 0, (u32)&this->_4a4);
 }
 
+bool Object82::onUpdate_0()
+{
+	this->func_ov111_0218a280();
+	this->collider.updatePosition();
+	this->_412 = 0;
+	this->_405 = -1;
+	this->_406 = -1;
+	this->_407 = -1;
+	this->_408 = -1;
+	if (this->isState(&data_ov111_0218a760)) {
+		this->destroyInactive(0);
+	}
+	return true;
+}
+
 void *Object82::create()
 {
 	return new Object82();

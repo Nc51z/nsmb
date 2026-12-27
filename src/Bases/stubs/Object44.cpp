@@ -20,6 +20,25 @@ bool Object44::onHeapCreated()
 	return func_ov057_021727b0(&this->_460);
 }
 
+bool Object44::func_ov057_02172f4c(s32 arg0)
+{
+	return (this->*_478)(arg0);
+}
+
+bool Object44::func_ov057_02172f88(bool (Object44::*arg0)(s32), s32 arg1)
+{
+	if (this->_478 != arg0) {
+		if (this->_478 != NULL) {
+			this->_488 = -1;
+			(this->*_478)(arg1);
+		}
+		this->_478 = arg0;
+		this->_488 = 0;
+		(this->*_478)(arg1);
+	}
+	return true;
+}
+
 void *Object44::create()
 {
 	return new Object44();

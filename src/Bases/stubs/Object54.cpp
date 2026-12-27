@@ -118,6 +118,31 @@ bool Object54::func_ov068_021774b8(bool (Object54::*arg0)(s32), s32 arg1)
 	return true;
 }
 
+bool Object54::func_ov068_02177454(s32 arg0)
+{
+	if (this->_580 != 0) {
+		u16 angle = (u16)this->rotation.x + 0x800;
+		if (angle > 0x8000) {
+			angle = 0x8000;
+		}
+		this->rotation.x = angle;
+	}
+	return (this->*_52c)(arg0);
+}
+
+bool Object54::onHeapCreated()
+{
+	void *bmd = FS::Cache::getFile(0x590);
+	void *bca = FS::Cache::getFile(0x58f);
+	if (!this->_3f4.create(bmd, bca, 0, 0, 0)) {
+		return false;
+	}
+	if (this->_49c.create(FS::Cache::getFile(0x591), 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
 void *Object54::create()
 {
 	return new Object54();

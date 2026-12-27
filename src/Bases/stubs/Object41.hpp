@@ -53,6 +53,8 @@ public:
 	bool func_ov071_02175cc4();
 	bool func_ov071_0217707c(PlayerActor *);
 	bool func_ov071_02177128();
+	bool func_ov071_02176fec();
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object41, 0x5b0);
 

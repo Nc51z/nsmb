@@ -13,11 +13,14 @@ public:
 	Model model; // 0x714
 	u8 _pad1[0x4];
 	Vec3_32 _7a8; // 0x7a8
-	u8 _pad2[0x14];
+	u8 _pad_7b8[0xc];
+	bool (Object45::*_7c4)(s32); // 0x7c4
 	ModelAnm modelAnm; // 0x7cc
 	Vec3_32 _874; // 0x874
 	Vec3_32 _884; // 0x884
-	u8 _pad3[0x14];
+	u8 _pad_894[0xc];
+	s8 _8a0; // 0x8a0
+	u8 _pad_8a1[0x7];
 
 	static void *create();
 	inline Object45() {};
@@ -26,6 +29,8 @@ public:
 	static bool loadResources();
 
 	void func_ov057_02175128();
+	bool func_ov057_02175268(bool (Object45::*)(s32), s32);
+	bool func_ov057_0217522c(s32);
 };
 NTR_SIZE_GUARD(Object45, 0x8a8);
 
