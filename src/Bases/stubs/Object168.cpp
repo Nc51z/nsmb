@@ -14,8 +14,8 @@ bool Object168::loadResources()
 
 bool Object168::func_ov020_02130a38()
 {
-	if (this->_8b4 == 0) {
-		this->_8b4++;
+	if (this->updateStep == 0) {
+		this->updateStep++;
 	}
 	return true;
 }
@@ -47,3 +47,22 @@ void *Object168::create()
 
 // 0x02133090
 ActorProfile Object168_Profile = { Object168::create, 168, 207, Object168::loadResources };
+
+bool Object168::switchState(StateFunction function, u32 arg)
+{
+	if (this->updateFunction != function) {
+		if (this->updateFunction) {
+			this->updateStep = -1;
+			(this->*updateFunction)(arg);
+		}
+		this->updateFunction = function;
+		this->updateStep = 0;
+		(this->*updateFunction)(arg);
+	}
+	return true;
+}
+
+void Object168::updateState(u32 arg)
+{
+	(this->*updateFunction)(arg);
+}

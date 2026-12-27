@@ -6,9 +6,15 @@
 // MainProfileTable slot 111  |  ov033  |  profile @ 0x021446d0
 class Object111 : public StageEntity {
 public:
+	typedef bool (Object111::*StateFunction)();
+
 	u8 _pad_3f2[0x11];
 	u8 _403; // 0x403
-	u8 _pad_404[0x26];
+	u8 _pad_404[0x1];
+	s8 updateStep; // 0x405
+	u8 _pad_406[0x2];
+	StateFunction updateFunction; // 0x408
+	u8 _pad_410[0x1c];
 	CollisionManager collisionManager; // 0x42c
 	u8 _pad1[0x10];
 	Vec3_32 _4f4[120]; // 0x4f4
@@ -31,6 +37,9 @@ public:
 	virtual bool _01();
 	virtual void _11();
 	void func_ov033_02142e20();
+
+	bool switchState(StateFunction);
+	void updateState();
 };
 NTR_SIZE_GUARD(Object111, 0x17c8);
 

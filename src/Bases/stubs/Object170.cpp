@@ -10,13 +10,13 @@ bool Object170::loadResources()
 
 bool Object170::func_ov048_021478e0()
 {
-	if (this->_504 == 0) {
-		this->_504++;
+	if (this->updateStep == 0) {
+		this->updateStep++;
 		this->minVelocity.x = 0;
 		this->minVelocity.y = -0x2000;
 		this->minVelocity.z = 0;
 		this->accelV = -0x300;
-	} else if (this->_504 != -1) {
+	} else if (this->updateStep != -1) {
 		this->updateVerticalVelocity();
 		this->func_ov000_0209c85c();
 	}
@@ -44,3 +44,22 @@ void *Object170::create()
 
 // 0x02148920
 ActorProfile Object170_Profile = { Object170::create, 170, 209, Object170::loadResources };
+
+bool Object170::switchState(StateFunction function, u32 arg)
+{
+	if (this->updateFunction != function) {
+		if (this->updateFunction) {
+			this->updateStep = -1;
+			(this->*updateFunction)(arg);
+		}
+		this->updateFunction = function;
+		this->updateStep = 0;
+		(this->*updateFunction)(arg);
+	}
+	return true;
+}
+
+void Object170::updateState(u32 arg)
+{
+	(this->*updateFunction)(arg);
+}

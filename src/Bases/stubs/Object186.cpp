@@ -37,3 +37,22 @@ void *Object186::create()
 
 // 0x021821a0
 ActorProfile Object186_Profile = { Object186::create, 186, 231, Object186::loadResources };
+
+bool Object186::switchState(StateFunction function, u32 arg)
+{
+	if (this->updateFunction != function) {
+		if (this->updateFunction) {
+			this->updateStep = -1;
+			(this->*updateFunction)(arg);
+		}
+		this->updateFunction = function;
+		this->updateStep = 0;
+		(this->*updateFunction)(arg);
+	}
+	return true;
+}
+
+void Object186::updateState(u32 arg)
+{
+	(this->*updateFunction)(arg);
+}

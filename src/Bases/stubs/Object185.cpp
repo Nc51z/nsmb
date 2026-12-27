@@ -34,3 +34,22 @@ void *Object185::create()
 
 // 0x0218e0d0
 ActorProfile Object185_Profile = { Object185::create, 185, 226, Object185::loadResources };
+
+bool Object185::switchState(StateFunction function)
+{
+	if (this->updateFunction != function) {
+		if (this->updateFunction) {
+			this->updateStep = -1;
+			(this->*updateFunction)();
+		}
+		this->updateFunction = function;
+		this->updateStep = 0;
+		(this->*updateFunction)();
+	}
+	return true;
+}
+
+void Object185::updateState()
+{
+	(this->*updateFunction)();
+}

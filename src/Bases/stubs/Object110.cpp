@@ -28,11 +28,11 @@ bool Object110::loadResources()
 
 bool Object110::func_ov068_02178c78()
 {
-	if (this->_5a0 == 0) {
+	if (this->updateStep == 0) {
 		this->_3f4.init(0, 0, 0x800, 0);
 		this->_52c.init(0, 0, 0x800, 0);
-		this->_5a0++;
-	} else if (this->_5a0 != -1) {
+		this->updateStep++;
+	} else if (this->updateStep != -1) {
 		this->func_ov068_02178d24();
 		this->_3f4.frameController.update();
 		this->_52c.update();
@@ -48,3 +48,17 @@ void *Object110::create()
 
 // 0x02179420
 ActorProfile Object110_Profile = { Object110::create, 110, 128, Object110::loadResources };
+
+bool Object110::switchState(StateFunction function, u32 arg)
+{
+	if (this->updateFunction != function) {
+		if (this->updateFunction) {
+			this->updateStep = -1;
+			(this->*updateFunction)(arg);
+		}
+		this->updateFunction = function;
+		this->updateStep = 0;
+		(this->*updateFunction)(arg);
+	}
+	return true;
+}

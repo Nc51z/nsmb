@@ -34,3 +34,23 @@ void *Object96::create()
 
 // 0x02145200
 ActorProfile Object96_Profile = { Object96::create, 96, 244, Object96::loadResources };
+
+bool Object96::switchState(StateFunction function, u32 arg)
+{
+	if (this->updateFunction != function) {
+		if (this->updateFunction) {
+			this->updateStep = -1;
+			(this->*updateFunction)(arg);
+		}
+		this->prevFunction = this->updateFunction;
+		this->updateFunction = function;
+		this->updateStep = 0;
+		(this->*updateFunction)(arg);
+	}
+	return true;
+}
+
+void Object96::updateState(u32 arg)
+{
+	(this->*updateFunction)(arg);
+}

@@ -6,8 +6,14 @@
 // MainProfileTable slot 96  |  ov034  |  profile @ 0x02145200
 class Object96 : public StageEntity {
 public:
+	typedef bool (Object96::*StateFunction)(u32);
+
 	ModelAnm _3f4;
-	u8 _pad0[0x1c];
+	StateFunction updateFunction; // 0x49c
+	StateFunction prevFunction; // 0x4a4
+	u8 _pad_4ac[0x9];
+	s8 updateStep; // 0x4b5
+	u8 _pad_4b6[0x2];
 	
 	static void *create();
 	inline Object96() {};
@@ -18,6 +24,9 @@ public:
 	static bool loadResources();
 
 	virtual bool onHeapCreated();
+
+	bool switchState(StateFunction, u32);
+	void updateState(u32);
 };
 
 extern ActorProfile Object96_Profile;

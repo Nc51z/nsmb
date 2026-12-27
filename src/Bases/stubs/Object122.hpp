@@ -7,9 +7,14 @@
 // MainProfileTable slot 122  |  ov035  |  profile @ 0x02143c18
 class Object122 : public StageEntity {
 public:
+	typedef bool (Object122::*StateFunction)(u32);
+
 	ModelAnm _3f4;
 	Animation _49c;
-	u8 _pad0[0x14];
+	StateFunction updateFunction; // 0x4bc
+	u8 _pad_4c4[0x4];
+	s16 updateStep; // 0x4c8
+	u8 _pad_4ca[0x6];
 	
 	static void *create();
 	inline Object122() {};
@@ -25,6 +30,9 @@ public:
 
 	virtual void _21();
 	virtual bool onHeapCreated();
+
+	bool switchState(StateFunction, u32);
+	void updateState(u32);
 };
 
 extern ActorProfile Object122_Profile;

@@ -6,7 +6,11 @@
 // MainProfileTable slot 105  |  ov090  |  profile @ 0x02185478
 class Object105 : public StageEntity {
 public:
-	u8 _pad0[0x10];
+	typedef bool (Object105::*StateFunction)(u32);
+	u8 _pad_3f2[0x2];
+	StateFunction updateFunction; // 0x3f4
+	s16 updateStep; // 0x3fc
+	u8 _pad_3fe[0x6];
 	Vec3_32 _404; // 0x404
 	Vec3_32 _414; // 0x414
 	u8 _pad1[0x4];
@@ -26,6 +30,8 @@ public:
 	virtual s32 onDestroy();
 	virtual void pendingDestroy();
 	static bool loadResources();
+
+	bool switchState(StateFunction, u32);
 };
 NTR_SIZE_GUARD(Object105, 0x62c);
 

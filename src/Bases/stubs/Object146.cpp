@@ -30,3 +30,22 @@ void *Object146::create()
 
 // 0x02141ce4
 ActorProfile Object146_Profile = { Object146::create, 146, 169, NULL };
+
+bool Object146::switchState(StateFunction function)
+{
+	if (this->updateFunction != function) {
+		if (this->updateFunction) {
+			this->updateStep = -1;
+			(this->*updateFunction)();
+		}
+		this->updateFunction = function;
+		this->updateStep = 0;
+		(this->*updateFunction)();
+	}
+	return true;
+}
+
+void Object146::updateState()
+{
+	(this->*updateFunction)();
+}

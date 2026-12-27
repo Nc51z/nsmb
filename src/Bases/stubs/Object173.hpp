@@ -6,11 +6,14 @@
 // MainProfileTable slot 173  |  ov089  |  profile @ 0x0217fa50
 class Object173 : public Unk_ov010_021257d0 {
 public:
+	typedef bool (Object173::*StateFunction)(u32);
+
 	u8 _pad0[0xc];
 	RotatingPlatform rotatingPlatform; // 0x430
 	Vec3_32 _4a0; // 0x4a0
-	u8 _pad_4b0[0xc];
-	s8 _4bc; // 0x4bc
+	StateFunction updateFunction; // 0x4b0
+	u8 _pad_4b8[0x4];
+	s8 updateStep; // 0x4bc
 	u8 _pad_4bd[0x3];
 
 	static void *create();
@@ -19,6 +22,9 @@ public:
 
 	virtual s32 onDestroy();
 	bool func_ov089_0217de74();
+
+	bool switchState(StateFunction, u32);
+	void updateState(u32);
 };
 NTR_SIZE_GUARD(Object173, 0x4c0);
 

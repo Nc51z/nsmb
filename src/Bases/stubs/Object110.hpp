@@ -9,12 +9,15 @@
 // MainProfileTable slot 110  |  ov068  |  profile @ 0x02179420
 class Object110 : public StageEntity {
 public:
+	typedef bool (Object110::*StateFunction)(u32);
+
 	ModelAnm _3f4;
 	Model _49c;
 	AnimationCtrl _52c;
 	Animation _558;
-	u8 _pad_578[0x28];
-	s8 _5a0; // 0x5a0
+	StateFunction updateFunction; // 0x578
+	u8 _pad_580[0x20];
+	s8 updateStep; // 0x5a0
 	u8 _pad_5a1[0x3];
 
 	static void *create();
@@ -29,6 +32,8 @@ public:
 
 	bool func_ov068_02178c78();
 	void func_ov068_02178d24();
+
+	bool switchState(StateFunction, u32);
 };
 
 extern ActorProfile Object110_Profile;

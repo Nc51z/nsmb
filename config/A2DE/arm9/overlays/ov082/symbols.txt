@@ -37,8 +37,8 @@ func_ov082_0217b294 kind:function(arm,size=0xf8) addr:0x0217b294
 func_ov082_0217b38c kind:function(arm,size=0x174) addr:0x0217b38c
 func_ov082_0217b500 kind:function(arm,size=0xfc) addr:0x0217b500
 func_ov082_0217b5fc kind:function(arm,size=0x108) addr:0x0217b5fc
-func_ov082_0217b704 kind:function(arm,size=0x3c) addr:0x0217b704
-func_ov082_0217b740 kind:function(arm,size=0xac) addr:0x0217b740
+_ZN9Object15511updateStateEv kind:function(arm,size=0x3c) addr:0x0217b704
+_ZN9Object15511switchStateEMS_FhvE kind:function(arm,size=0xac) addr:0x0217b740
 _ZN9Object1556createEv kind:function(arm,size=0x6c) addr:0x0217b7ec
 data_ov082_0217b858 kind:data(any) addr:0x0217b858
 data_ov082_0217b868 kind:data(any) addr:0x0217b868

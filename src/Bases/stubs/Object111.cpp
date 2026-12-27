@@ -44,3 +44,20 @@ void *Object111::create()
 
 // 0x021446d0
 ActorProfile Object111_Profile = { Object111::create, 111, 129, NULL /* TODO: 0x0214425c */ };
+
+bool Object111::switchState(StateFunction function)
+{
+	if (this->updateFunction) {
+		this->updateStep = -1;
+		(this->*updateFunction)();
+	}
+	this->updateFunction = function;
+	this->updateStep = 0;
+	(this->*updateFunction)();
+	return true;
+}
+
+void Object111::updateState()
+{
+	(this->*updateFunction)();
+}
