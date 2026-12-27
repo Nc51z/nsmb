@@ -30,6 +30,7 @@ public:
 	virtual void _12();
 	virtual void _16();
 	virtual void _15();
+	virtual s32 onDestroy();
 };
 NTR_SIZE_GUARD(Object94, 0x474);
 

@@ -1,6 +1,7 @@
 #include "Object20.hpp"
+#include "../Player/PlayerActor.hpp"
 
-extern void (Object20::*data_ov054_02172644)();
+extern bool (Object20::*data_ov054_02172644)();
 
 s32 Object20::onCreate() {
 
@@ -26,7 +27,7 @@ void Object20::func_ov054_021692ac()
 	(this->**_3f4)();
 }
 
-bool Object20::func_ov054_021692f4(void (Object20::**arg0)())
+bool Object20::func_ov054_021692f4(bool (Object20::**arg0)())
 {
 	if (this->_3f4 != arg0) {
 		if (this->_3f4 != NULL) {
@@ -38,6 +39,30 @@ bool Object20::func_ov054_021692f4(void (Object20::**arg0)())
 		(this->**_3f4)();
 	}
 	return true;
+}
+
+bool Object20::func_ov054_02169290()
+{
+	if (this->_41a == 0) {
+		this->_41a++;
+	}
+	return true;
+}
+
+void Object20::func_ov054_02167be4()
+{
+	if (func_020202a0() == 1) {
+		u8 view = ((PlayerActor *)Game::getPlayer(data_020887f0))->_2be;
+		if (view != this->_2be) {
+			this->destroy(false);
+		}
+	} else {
+		u8 view = ((PlayerActor *)Game::getPlayer(0))->_2be;
+		u8 otherView = ((PlayerActor *)Game::getPlayer(1))->_2be;
+		if (view != this->_2be && otherView != this->_2be) {
+			this->destroy(false);
+		}
+	}
 }
 
 void *Object20::create()
@@ -75,13 +100,13 @@ void *Object142::create()
 	return new Object142();
 }
 
-void (Object20::*data_ov054_02172644)() = &Object20::func_ov054_02169290;
-void (Object20::*data_ov054_02172634)() = &Object20::func_ov054_0216914c;
-void (Object20::*data_ov054_0217263c)() = &Object20::func_ov054_02169014;
-void (Object20::*data_ov054_0217262c)() = &Object20::func_ov054_02168e80;
-void (Object20::*data_ov054_0217265c)() = &Object20::func_ov054_02168c80;
-void (Object20::*data_ov054_02172654)() = &Object20::func_ov054_02168418;
-void (Object20::*data_ov054_0217264c)() = &Object20::func_ov054_0216821c;
+bool (Object20::*data_ov054_02172644)() = &Object20::func_ov054_02169290;
+bool (Object20::*data_ov054_02172634)() = &Object20::func_ov054_0216914c;
+bool (Object20::*data_ov054_0217263c)() = &Object20::func_ov054_02169014;
+bool (Object20::*data_ov054_0217262c)() = &Object20::func_ov054_02168e80;
+bool (Object20::*data_ov054_0217265c)() = &Object20::func_ov054_02168c80;
+bool (Object20::*data_ov054_02172654)() = &Object20::func_ov054_02168418;
+bool (Object20::*data_ov054_0217264c)() = &Object20::func_ov054_0216821c;
 
 // 0x02170820
 ActorProfile Object20_Profile = { Object20::create, 20, 27, NULL };

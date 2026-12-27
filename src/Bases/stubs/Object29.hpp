@@ -7,10 +7,11 @@
 class Object29 : public Unk_ov010_020cee34 {
 public:
 	u8 _pad_4b8[0x4];
-	void (Object29::**_4bc)(); // 0x4bc
+	bool (Object29::**_4bc)(); // 0x4bc
 	u8 _pad_4c0[0x8];
 	s32 _4c8; // 0x4c8
-	u8 _pad_4cc[0x5];
+	u16 _4cc; // 0x4cc
+	u8 _pad_4ce[0x3];
 	s8 _4d1; // 0x4d1
 	u8 _pad_4d2[0x2];
 
@@ -18,8 +19,8 @@ public:
 	inline Object29() {};
 	inline ~Object29() {};
 
-	void func_ov067_02175cfc();
-	void func_ov067_02176150();
+	bool func_ov067_02175cfc();
+	bool func_ov067_02176150();
 
 	virtual s32 onDestroy();
 	virtual void _24();
@@ -27,8 +28,12 @@ public:
 	virtual void pendingDestroy();
 
 	virtual bool onHeapCreated();
-	bool func_ov067_02176564(void (Object29::**)());
+	bool func_ov067_02176564(bool (Object29::**)());
 	void func_ov067_0217651c();
+
+	virtual bool onUpdate_0();
+	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
+	void func_ov067_02175a00();
 };
 NTR_SIZE_GUARD(Object29, 0x4d4);
 

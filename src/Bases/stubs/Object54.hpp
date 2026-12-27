@@ -34,7 +34,9 @@ public:
 	virtual void _15();
 
 	virtual bool onUpdate_9();
+	virtual s32 onDestroy();
 };
+NTR_SIZE_GUARD(Object54, 0x584);
 
 extern ActorProfile Object54_Profile;
 

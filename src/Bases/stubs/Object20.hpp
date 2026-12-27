@@ -6,7 +6,7 @@
 class Object20 : public StageEntity {
 public:
 	u8 _pad_3f2[0x2];
-	void (Object20::**_3f4)(); // 0x3f4
+	bool (Object20::**_3f4)(); // 0x3f4
 	u8 _pad_3f8[0x22];
 	s8 _41a; // 0x41a
 	u8 _pad_41b[0x1];
@@ -20,16 +20,18 @@ public:
 	virtual void pendingDestroy();
 	virtual bool onUpdate_0();
 
-	void func_ov054_0216821c();
-	void func_ov054_02168418();
-	void func_ov054_02168c80();
-	void func_ov054_02168e80();
-	void func_ov054_02169014();
-	void func_ov054_0216914c();
-	void func_ov054_02169290();
-	bool func_ov054_021692f4(void (Object20::**)());
+	bool func_ov054_0216821c();
+	bool func_ov054_02168418();
+	bool func_ov054_02168c80();
+	bool func_ov054_02168e80();
+	bool func_ov054_02169014();
+	bool func_ov054_0216914c();
+	bool func_ov054_02169290();
+	bool func_ov054_021692f4(bool (Object20::**)());
 	void func_ov054_021692ac();
+	void func_ov054_02167be4();
 };
+NTR_SIZE_GUARD(Object20, 0x41c);
 
 class Object137 : public Object20 {
 	public:

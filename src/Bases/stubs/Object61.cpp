@@ -1,6 +1,9 @@
 #include "Object61.hpp"
+#include "../Player/PlayerActor.hpp"
 
-extern void (Object61::*data_ov078_0217b5f0)();
+extern u16 data_ov078_0217b2e0[];
+
+extern bool (Object61::*data_ov078_0217b5f0)();
 
 s32 Object61::onUpdate()
 {
@@ -18,7 +21,7 @@ void Object61::func_ov078_0217b0d0()
 	(this->**_404)();
 }
 
-bool Object61::func_ov078_0217b118(void (Object61::**arg0)())
+bool Object61::func_ov078_0217b118(bool (Object61::**arg0)())
 {
 	if (this->_404 != arg0) {
 		if (this->_404 != NULL) {
@@ -32,12 +35,63 @@ bool Object61::func_ov078_0217b118(void (Object61::**arg0)())
 	return true;
 }
 
+void Object61::func_ov078_0217add4(s32 arg0, s32 arg1)
+{
+	if (arg1 == 0) {
+		if (this->_418 != 0) {
+			this->_418--;
+			return;
+		}
+		this->func_ov078_0217ae78(arg0);
+		this->_418 = data_ov078_0217b2e0[this->_41c & 7];
+		this->_41c++;
+	} else {
+		if (this->_41a != 0) {
+			this->_41a--;
+			return;
+		}
+		this->func_ov078_0217ae78(arg0);
+		this->_41a = data_ov078_0217b2e0[this->_41c & 7];
+		this->_41c++;
+	}
+}
+
+void Object61::func_ov078_0217ab34()
+{
+	if (func_020202a0() == 1) {
+		u8 view = ((PlayerActor *)Game::getPlayer(data_020887f0))->_2be;
+		if (view != this->_2be) {
+			this->destroy(true);
+		}
+	} else {
+		u8 view = ((PlayerActor *)Game::getPlayer(0))->_2be;
+		u8 otherView = ((PlayerActor *)Game::getPlayer(1))->_2be;
+		if (view != this->_2be && otherView != this->_2be) {
+			this->destroy(true);
+		}
+	}
+}
+
+bool Object61::func_ov078_0217b060(Actor *actor)
+{
+	FxRect rect;
+
+	func_0201eef8(this->_423, &rect);
+	s32 right = rect.x + rect.halfWidth;
+	s32 bottom = rect.y - rect.halfHeight;
+	Vec3_32 *pos = &actor->position;
+	if (rect.x <= pos->x && pos->x <= right && rect.y >= pos->y && pos->y >= bottom) {
+		return true;
+	}
+	return false;
+}
+
 void *Object61::create()
 {
 	return new Object61();
 }
 
-void (Object61::*data_ov078_0217b5f0)() = &Object61::func_ov078_0217ac18;
+bool (Object61::*data_ov078_0217b5f0)() = &Object61::func_ov078_0217ac18;
 
 // 0x0217b4c0
 ActorProfile Object61_Profile = { Object61::create, 61, 75, NULL /* TODO: 0x0217b1a4 */ };

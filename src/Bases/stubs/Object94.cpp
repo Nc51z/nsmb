@@ -1,4 +1,5 @@
 #include "Object94.hpp"
+#include "../Player/PlayerBase.hpp"
 
 void Object94::pendingDestroy()
 {
@@ -47,6 +48,17 @@ void Object94::_15()
 		this->_466 = this->_468;
 	}
 	this->_471 = 1;
+}
+
+s32 Object94::onDestroy()
+{
+	for (s32 i = 0; i < func_020202a0(); i++) {
+		PlayerBase *player = (PlayerBase *)Game::getPlayer(i);
+		if (player != NULL && player->linkedActor == this) {
+			player->func_ov011_0212bde0(this);
+		}
+	}
+	return 1;
 }
 
 void *Object94::create()

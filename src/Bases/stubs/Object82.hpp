@@ -19,7 +19,7 @@ public:
 	Collider collider; // 0x41c
 	u8 _pad1[0x1c];
 	Vec3_32 _4a4; // 0x4a4
-	void (Object82::**_4b4)(); // 0x4b4
+	bool (Object82::**_4b4)(); // 0x4b4
 	u8 _pad_4b8[0x20];
 	s8 _4d8; // 0x4d8
 	u8 _pad_4d9[0x3];
@@ -28,11 +28,12 @@ public:
 	inline Object82() {};
 	inline ~Object82() {};
 
-	void func_ov111_02189df8();
-	void func_ov111_02189e98();
-	void func_ov111_0218a124();
-	bool func_ov111_0218a2c8(void (Object82::**)());
+	bool func_ov111_02189df8();
+	bool func_ov111_02189e98();
+	bool func_ov111_0218a124();
+	bool func_ov111_0218a2c8(bool (Object82::**)());
 	void func_ov111_0218a280();
+	void func_ov111_0218a1b4();
 };
 NTR_SIZE_GUARD(Object82, 0x4dc);
 

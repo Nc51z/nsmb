@@ -9,6 +9,38 @@ bool Object90::loadResources()
 	return true;
 }
 
+bool Object90::func_ov027_0213cafc()
+{
+	return (this->*_544)();
+}
+
+bool Object90::func_ov027_0213cb38(bool (Object90::*arg0)())
+{
+	if (this->_544 != NULL) {
+		this->_550 = -1;
+		(this->*_544)();
+	}
+	this->_544 = arg0;
+	this->_550 = 0;
+	(this->*_544)();
+	return true;
+}
+
+bool Object90::onHeapCreated()
+{
+	void *bmd = FS::Cache::getFile(0x4ba);
+	void *bca = FS::Cache::getFile(0x4b9);
+	if (!this->modelAnm[0].create(bmd, bca, 0, 0, 0)) {
+		return false;
+	}
+	bmd = FS::Cache::getFile(0x4b8);
+	bca = FS::Cache::getFile(0x4b7);
+	if (!this->modelAnm[1].create(bmd, bca, 0, 0, 0)) {
+		return false;
+	}
+	return true;
+}
+
 void *Object90::create()
 {
 	return new Object90();

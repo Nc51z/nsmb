@@ -7,13 +7,19 @@
 class Object90 : public StageEntity {
 public:
 	ModelAnm modelAnm[2]; // 0x3f4
-	u8 _pad0[0x10];
+	bool (Object90::*_544)(); // 0x544
+	u8 _pad_54c[0x4];
+	s8 _550; // 0x550
+	u8 _pad_551[0x3];
 
 	static void *create();
 	inline Object90() {};
 	inline ~Object90() {};
 
 	static bool loadResources();
+	bool func_ov027_0213cb38(bool (Object90::*)());
+	bool func_ov027_0213cafc();
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object90, 0x554);
 

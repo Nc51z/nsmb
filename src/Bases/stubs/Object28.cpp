@@ -1,6 +1,10 @@
 #include "Object28.hpp"
 
-extern void (Object28::*data_ov025_02141e54)();
+extern u16 data_ov025_021413f8[];
+
+extern u16 data_ov025_02141e30;
+
+extern bool (Object28::*data_ov025_02141e54)();
 
 extern short data_ov025_021413f4;
 extern short data_ov025_021413fc;
@@ -91,7 +95,7 @@ void Object28::func_ov025_0213ec68()
 	(this->**_4d0)();
 }
 
-bool Object28::func_ov025_0213ecb0(void (Object28::**arg0)())
+bool Object28::func_ov025_0213ecb0(bool (Object28::**arg0)())
 {
 	if (this->_4d0 != arg0) {
 		if (this->_4d0 != NULL) {
@@ -105,6 +109,25 @@ bool Object28::func_ov025_0213ecb0(void (Object28::**arg0)())
 	return true;
 }
 
+bool Object28::loadResources()
+{
+	void *bmd = FS::Cache::loadFile(0x5bc, false);
+	if (bmd != NULL) {
+		Ns3dMaterialData *material = Ns_3dGetMaterial(Ns_3dGetMaterials(Ns_3dGetModel(Ns_3dGetModelList((Ns3dFileHeader *)bmd), 0)), 0);
+		data_ov025_02141e30 = material->paletteParam;
+	}
+	FS::Cache::loadFile(0x5bb, false);
+	return true;
+}
+
+void Object28::func_ov025_0213cff0()
+{
+	Ns3dMaterialData *material = this->modelAnm.getMaterialData(0);
+	s32 palette = data_ov025_021413f8[this->_d3c];
+	palette += data_ov025_02141e30;
+	material->paletteParam = palette;
+}
+
 void *Object28::create()
 {
 	return new Object28();
@@ -115,15 +138,15 @@ void *Object30::create()
 	return new Object30();
 }
 
-void (Object28::*data_ov025_02141e54)() = &Object28::func_ov025_0213e398;
-void (Object28::*data_ov025_02141e44)() = &Object28::func_ov025_0213df5c;
-void (Object28::*data_ov025_02141e4c)() = &Object28::func_ov025_0213ddf0;
-void (Object28::*data_ov025_02141e34)() = &Object28::func_ov025_0213dc38;
-void (Object28::*data_ov025_02141e3c)() = &Object28::func_ov025_0213db80;
-void (Object28::*data_ov025_02141e5c)() = &Object28::func_ov025_0213d98c;
+bool (Object28::*data_ov025_02141e54)() = &Object28::func_ov025_0213e398;
+bool (Object28::*data_ov025_02141e44)() = &Object28::func_ov025_0213df5c;
+bool (Object28::*data_ov025_02141e4c)() = &Object28::func_ov025_0213ddf0;
+bool (Object28::*data_ov025_02141e34)() = &Object28::func_ov025_0213dc38;
+bool (Object28::*data_ov025_02141e3c)() = &Object28::func_ov025_0213db80;
+bool (Object28::*data_ov025_02141e5c)() = &Object28::func_ov025_0213d98c;
 
 // 0x02141800
-ActorProfile Object28_Profile = { Object28::create, 28, 40, NULL /* TODO: 0x0213ed3c */ };
+ActorProfile Object28_Profile = { Object28::create, 28, 40, Object28::loadResources };
 
 // 0x0214180c
-ActorProfile Object30_Profile = { Object30::create, 30, 42, NULL /* TODO: 0x0213ed3c */ };
+ActorProfile Object30_Profile = { Object30::create, 30, 42, Object28::loadResources };

@@ -1,5 +1,7 @@
 #include "Object75.hpp"
 
+extern "C" bool func_020433f8(void *, s32, s32);
+
 extern s32 data_ov079_0217c0ec[];
 
 void Object75::pendingDestroy()
@@ -112,6 +114,19 @@ void Object75::func_ov079_0217b910()
 		this->velocity.x = data_ov079_0217c0ec[this->direction ^ 1];
 		this->activeCollider.unlink();
 	}
+}
+
+bool Object75::onUpdate_defeated()
+{
+	func_020433f8(&this->rotation.z, -0x8000, 0x400);
+	if (this->velocity.y < 0) {
+		func_020433f8(&this->rotation.x, -0x1000, 0x2a);
+	}
+	this->updateVerticalVelocity();
+	this->applyVelocity();
+	this->modelAnm.update();
+	this->destroyInactive(0);
+	return true;
 }
 
 void *Object75::create()

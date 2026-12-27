@@ -11,7 +11,7 @@ public:
 	u8 _pad0[0x30];
 	Model _42c; // 0x42c
 	Model _4bc; // 0x4bc
-	void (Object47::**_54c)(); // 0x54c
+	bool (Object47::**_54c)(); // 0x54c
 	u8 _pad_550[0x80];
 	Vec3_32 _5d0; // 0x5d0
 	Vec3_32 _5e0; // 0x5e0
@@ -25,13 +25,13 @@ public:
 
 	static void *create2();
 
-	void func_ov100_02188050();
-	void func_ov100_0218871c();
+	bool func_ov100_02188050();
+	bool func_ov100_0218871c();
 
 	virtual s32 onDestroy();
 	virtual void pendingDestroy();
 	static bool loadResources();
-	bool func_ov100_021889dc(void (Object47::**)());
+	bool func_ov100_021889dc(bool (Object47::**)());
 	void func_ov100_02188994();
 };
 NTR_SIZE_GUARD(Object47, 0x704);

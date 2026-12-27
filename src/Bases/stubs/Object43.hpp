@@ -10,7 +10,8 @@ public:
 	Model model; // 0x414
 	ModelAnm _4a4[3]; // 0x4a4
 	ModelAnm _69c; // 0x69c
-	u8 _pad0[0x20];
+	bool (Object43::*_744)(); // 0x744
+	u8 _pad_74c[0x18];
 	Collider _764; // 0x764
 	u8 _pad1[0x20];
 	Vec2_32 _7f0; // 0x7f0
@@ -51,6 +52,7 @@ public:
 	virtual void _26();
 	virtual void pendingDestroy();
 	void func_ov019_021309b8();
+	bool func_ov019_021364e0();
 };
 NTR_SIZE_GUARD(Object43, 0xdc8);
 

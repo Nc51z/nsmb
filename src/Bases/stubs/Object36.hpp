@@ -7,7 +7,7 @@
 class Object36 : public Unk_ov010_020cee34 {
 public:
 	u8 _pad_4b8[0x4];
-	void (Object36::**_4bc)(); // 0x4bc
+	bool (Object36::**_4bc)(); // 0x4bc
 	Model model; // 0x4c0
 	Vec3_32 _550; // 0x550
 	Vec3_32 _560; // 0x560
@@ -21,15 +21,15 @@ public:
 	inline Object36() {};
 	inline ~Object36() {};
 
-	void func_ov012_021300bc();
-	void func_ov012_02130104();
-	void func_ov012_021301e0();
-	void func_ov012_0213029c();
+	bool func_ov012_021300bc();
+	bool func_ov012_02130104();
+	bool func_ov012_021301e0();
+	bool func_ov012_0213029c();
 
 	virtual void pendingDestroy();
 	void func_ov012_0213085c();
 	void func_ov012_02130860();
-	bool func_ov012_02130734(void (Object36::**)());
+	bool func_ov012_02130734(bool (Object36::**)());
 	void func_ov012_021306ec();
 };
 NTR_SIZE_GUARD(Object36, 0x75c);

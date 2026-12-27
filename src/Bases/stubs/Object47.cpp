@@ -1,6 +1,6 @@
 #include "Object47.hpp"
 
-extern void (Object47::*data_ov100_021899c8)();
+extern bool (Object47::*data_ov100_021899c8)();
 
 extern "C" void func_ov010_020f6304();
 
@@ -30,7 +30,7 @@ void Object47::func_ov100_02188994()
 	(this->**_54c)();
 }
 
-bool Object47::func_ov100_021889dc(void (Object47::**arg0)())
+bool Object47::func_ov100_021889dc(bool (Object47::**arg0)())
 {
 	if (this->_54c != arg0) {
 		if (this->_54c != NULL) {
@@ -54,8 +54,8 @@ void *Object47::create2()
 	return new Object47();
 }
 
-void (Object47::*data_ov100_021899c8)() = &Object47::func_ov100_0218871c;
-void (Object47::*data_ov100_021899c0)() = &Object47::func_ov100_02188050;
+bool (Object47::*data_ov100_021899c8)() = &Object47::func_ov100_0218871c;
+bool (Object47::*data_ov100_021899c0)() = &Object47::func_ov100_02188050;
 
 // 0x02189780
 ActorProfile Object48_Profile = { Object47::create2, 48, 62, NULL /* TODO: 0x02188a68 */ };

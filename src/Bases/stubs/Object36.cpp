@@ -1,6 +1,6 @@
 #include "Object36.hpp"
 
-extern void (Object36::*data_ov012_02132508)();
+extern bool (Object36::*data_ov012_02132508)();
 
 void Object36::pendingDestroy()
 {
@@ -22,7 +22,7 @@ void Object36::func_ov012_021306ec()
 	(this->**_4bc)();
 }
 
-bool Object36::func_ov012_02130734(void (Object36::**arg0)())
+bool Object36::func_ov012_02130734(bool (Object36::**arg0)())
 {
 	if (this->_4bc != arg0) {
 		if (this->_4bc != NULL) {
@@ -41,10 +41,10 @@ void *Object36::create()
 	return new Object36();
 }
 
-void (Object36::*data_ov012_02132508)() = &Object36::func_ov012_0213029c;
-void (Object36::*data_ov012_02132510)() = &Object36::func_ov012_021301e0;
-void (Object36::*data_ov012_02132500)() = &Object36::func_ov012_02130104;
-void (Object36::*data_ov012_02132518)() = &Object36::func_ov012_021300bc;
+bool (Object36::*data_ov012_02132508)() = &Object36::func_ov012_0213029c;
+bool (Object36::*data_ov012_02132510)() = &Object36::func_ov012_021301e0;
+bool (Object36::*data_ov012_02132500)() = &Object36::func_ov012_02130104;
+bool (Object36::*data_ov012_02132518)() = &Object36::func_ov012_021300bc;
 
 // 0x021320a0
 ActorProfile Object36_Profile = { Object36::create, 36, 49, NULL /* TODO: 0x02130864 */ };

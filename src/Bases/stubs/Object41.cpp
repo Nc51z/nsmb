@@ -1,6 +1,6 @@
 #include "Object41.hpp"
 
-extern void (Object41::*data_ov071_021799a8)();
+extern bool (Object41::*data_ov071_021799a8)();
 
 extern short data_ov071_0217912c;
 extern short data_ov071_02179130;
@@ -80,7 +80,7 @@ void Object41::func_ov071_02177394()
 	(this->**_548)();
 }
 
-bool Object41::func_ov071_021773dc(void (Object41::**arg0)())
+bool Object41::func_ov071_021773dc(bool (Object41::**arg0)())
 {
 	if (this->_548 != arg0) {
 		if (this->_548 != NULL) {
@@ -104,9 +104,9 @@ void *Object42::create()
 	return new Object42();
 }
 
-void (Object41::*data_ov071_021799a8)() = &Object41::func_ov071_021763ac;
-void (Object41::*data_ov071_021799b0)() = &Object41::func_ov071_02176298;
-void (Object41::*data_ov071_021799a0)() = &Object41::func_ov071_02176184;
+bool (Object41::*data_ov071_021799a8)() = &Object41::func_ov071_021763ac;
+bool (Object41::*data_ov071_021799b0)() = &Object41::func_ov071_02176298;
+bool (Object41::*data_ov071_021799a0)() = &Object41::func_ov071_02176184;
 
 // 0x02179378
 ActorProfile Object41_Profile = { Object41::create, 41, 55, Object41::loadResources };

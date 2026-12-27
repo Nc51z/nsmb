@@ -1,6 +1,6 @@
 #include "Object64.hpp"
 
-extern void (Object64::*data_ov022_0213c680)();
+extern bool (Object64::*data_ov022_0213c680)();
 
 s32 Object64::onUpdate()
 {
@@ -23,7 +23,7 @@ void Object64::func_ov022_0213c388()
 	(this->**_3f4)();
 }
 
-bool Object64::func_ov022_0213c3d0(void (Object64::**arg0)())
+bool Object64::func_ov022_0213c3d0(bool (Object64::**arg0)())
 {
 	if (this->_3f4 != arg0) {
 		if (this->_3f4 != NULL) {
@@ -42,7 +42,7 @@ void *Object64::create()
 	return new Object64();
 }
 
-void (Object64::*data_ov022_0213c680)() = &Object64::func_ov022_0213c034;
+bool (Object64::*data_ov022_0213c680)() = &Object64::func_ov022_0213c034;
 
 // 0x0213c548
 ActorProfile Object64_Profile = { Object64::create, 64, 78, Object64::loadResources };

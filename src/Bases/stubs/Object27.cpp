@@ -1,6 +1,6 @@
 #include "Object27.hpp"
 
-extern void (Object27::*data_ov042_02152828)();
+extern bool (Object27::*data_ov042_02152828)();
 
 extern "C" bool func_0201c01c(void *);
 
@@ -74,7 +74,7 @@ void Object27::func_ov042_0214a7dc()
 	(this->**_5c4)();
 }
 
-bool Object27::func_ov042_0214a824(void (Object27::**arg0)())
+bool Object27::func_ov042_0214a824(bool (Object27::**arg0)())
 {
 	if (this->_5c4 != arg0) {
 		if (this->_5c4 != NULL) {
@@ -98,7 +98,7 @@ void *Object238::create()
 	return new Object238();
 }
 
-void (Object27::*data_ov042_02152828)() = &Object27::func_ov042_02149af0;
+bool (Object27::*data_ov042_02152828)() = &Object27::func_ov042_02149af0;
 
 // 0x02151fb0
 ActorProfile Object27_Profile = { Object27::create, 27, 38, Object27::loadResources };

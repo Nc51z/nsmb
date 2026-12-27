@@ -30,6 +30,23 @@ bool Object81::onHeapCreated()
 	return false;
 }
 
+bool Object81::func_ov035_02142fbc()
+{
+	return (this->*_49c)();
+}
+
+bool Object81::func_ov035_02142ff8(bool (Object81::*arg0)())
+{
+	if (this->_49c != NULL) {
+		this->_4b9 = -1;
+		(this->*_49c)();
+	}
+	this->_49c = arg0;
+	this->_4b9 = 0;
+	(this->*_49c)();
+	return true;
+}
+
 void *Object81::create()
 {
 	return new Object81();

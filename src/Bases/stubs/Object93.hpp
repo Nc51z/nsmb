@@ -7,7 +7,7 @@
 class Object93 : public Unk_ov010_02123dc4 {
 public:
 	u8 _pad_49c[0x4];
-	void (Object93::**_4a0)(); // 0x4a0
+	bool (Object93::**_4a0)(); // 0x4a0
 	u8 _pad_4a4[0x4];
 	Vec3_32 _4a8; // 0x4a8
 	Vec3_32 _4b8; // 0x4b8
@@ -21,16 +21,16 @@ public:
 	inline Object93() {};
 	inline ~Object93() {};
 
-	void func_ov040_021455f0();
-	void func_ov040_0214560c();
-	void func_ov040_02145dec();
+	bool func_ov040_021455f0();
+	bool func_ov040_0214560c();
+	bool func_ov040_02145dec();
 
 	virtual bool onUpdate_0();
 	virtual void _12();
 	virtual void _21();
 	static bool loadResources();
 	void func_ov040_021461f4();
-	bool func_ov040_0214623c(void (Object93::**)());
+	bool func_ov040_0214623c(bool (Object93::**)());
 };
 NTR_SIZE_GUARD(Object93, 0x538);
 

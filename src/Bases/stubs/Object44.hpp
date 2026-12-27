@@ -22,6 +22,7 @@ public:
 	void func_ov057_02172e18(u32);
 	void func_ov057_02172e68(u32);
 };
+NTR_SIZE_GUARD(Object44, 0x48c);
 
 extern ActorProfile Object44_Profile;
 

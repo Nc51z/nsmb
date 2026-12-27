@@ -1,4 +1,5 @@
 #include "Object54.hpp"
+#include "../Player/PlayerBase.hpp"
 
 extern s16 data_ov068_02178f78[];
 
@@ -61,6 +62,17 @@ bool Object54::onUpdate_9()
 		this->minVelocity.x = this->velocity.x;
 	}
 	return true;
+}
+
+s32 Object54::onDestroy()
+{
+	for (s32 i = 0; i < func_020202a0(); i++) {
+		PlayerBase *player = (PlayerBase *)Game::getPlayer(i);
+		if (player != NULL && player->linkedActor == this) {
+			player->func_ov011_0212bde0(this);
+		}
+	}
+	return 1;
 }
 
 void *Object54::create()

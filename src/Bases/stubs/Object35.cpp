@@ -25,6 +25,16 @@ bool Object35::func_ov042_0214ded8()
 	return false;
 }
 
+bool Object35::onHeapCreated()
+{
+	void *bmd = FS::Cache::getFile(0xc70904d1);
+	void *bca = FS::Cache::getFile(0xc70804d0);
+	if (!this->_3f4.create(bmd, bca, 0, 0, 0)) {
+		return false;
+	}
+	return true;
+}
+
 void *Object35::create()
 {
 	return new Object35();

@@ -20,7 +20,9 @@ public:
 	static bool loadResources();
 
 	bool func_ov042_0214ded8();
+	virtual bool onHeapCreated();
 };
+NTR_SIZE_GUARD(Object35, 0x4bc);
 
 extern ActorProfile Object35_Profile;
 

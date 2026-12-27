@@ -1,6 +1,6 @@
 #include "Object67.hpp"
 
-extern void (Object67::*data_ov054_02171740)();
+extern bool (Object67::*data_ov054_02171740)();
 
 void Object67::_21()
 {
@@ -37,7 +37,7 @@ void Object67::func_ov054_02154d8c()
 	(this->**_4cc)();
 }
 
-bool Object67::func_ov054_02154dd4(void (Object67::**arg0)())
+bool Object67::func_ov054_02154dd4(bool (Object67::**arg0)())
 {
 	if (this->_4cc != arg0) {
 		if (this->_4cc != NULL) {
@@ -56,8 +56,8 @@ void *Object67::create()
 	return new Object67();
 }
 
-void (Object67::*data_ov054_02171740)() = &Object67::func_ov054_02154b44;
-void (Object67::*data_ov054_02171748)() = &Object67::func_ov054_02154918;
+bool (Object67::*data_ov054_02171740)() = &Object67::func_ov054_02154b44;
+bool (Object67::*data_ov054_02171748)() = &Object67::func_ov054_02154918;
 
 // 0x0216d01c
 ActorProfile Object67_Profile = { Object67::create, 67, 159, Object67::loadResources };

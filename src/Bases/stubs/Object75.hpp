@@ -58,6 +58,7 @@ public:
 	void func_ov079_0217b8ac();
 
 	virtual bool onHeapCreated();
+	virtual bool onUpdate_defeated();
 };
 NTR_SIZE_GUARD(Object75, 0xe28);
 

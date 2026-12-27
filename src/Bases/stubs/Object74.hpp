@@ -9,7 +9,7 @@ public:
 	u8 _pad0[0x4];
 	ActiveCollider _4bc; // 0x4bc
 	u8 _pad_56c[0x20];
-	void (Object74::**_58c)(); // 0x58c
+	bool (Object74::**_58c)(); // 0x58c
 	u8 _pad_590[0xc];
 	s32 _59c; // 0x59c
 	u8 _pad_5a0[0x8];
@@ -22,8 +22,8 @@ public:
 	inline Object74() {};
 	inline ~Object74() {};
 
-	void func_ov078_02179f74();
-	void func_ov078_0217a430();
+	bool func_ov078_02179f74();
+	bool func_ov078_0217a430();
 
 	virtual s32 onDestroy();
 	virtual void pendingDestroy();
@@ -43,8 +43,12 @@ public:
 
 	virtual bool onHeapCreated();
 	virtual void _23();
-	bool func_ov078_0217a94c(void (Object74::**)());
+	bool func_ov078_0217a94c(bool (Object74::**)());
 	void func_ov078_0217a904();
+
+	virtual bool onUpdate_0();
+	virtual bool onUpdate_defeated();
+	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
 };
 NTR_SIZE_GUARD(Object74, 0x5c0);
 
