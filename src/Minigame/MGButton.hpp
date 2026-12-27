@@ -293,3 +293,44 @@ inline void drawLayout(s32 index, s32 x, s32 y, s32 priority = 0)
 {
 	func_ov130_021262dc(data_02042590[index], x, y, -1, priority);
 }
+
+struct Unk_02088850 {
+	u8 _00[0x1d];
+	u8 _1d; // 0x1d
+};
+NTR_SIZE_GUARD(Unk_02088850, 0x1e);
+
+extern u8 data_02088800;
+extern u16 data_0208883c;
+extern Unk_02088850 *data_02088850;
+
+inline bool isSessionOpen()
+{
+	bool open = false;
+	if (Net::isConnected() && Net::connectionState != Net::CS_Unused) {
+		open = true;
+	}
+	return open;
+}
+
+inline void requestReset()
+{
+	data_0208883c |= 0x8000;
+}
+
+inline bool isLinked()
+{
+	return data_02088800 == 2;
+}
+
+inline Unk_02088850 *getPlayerInfo(s32 player)
+{
+	Unk_02088850 *info = &data_02088850[player];
+	return info->_1d != 0 ? info : 0;
+}
+
+inline void drawIcon(s32 index, s32 x, s32 y)
+{
+	s32 icon = index;
+	func_ov130_02126290(data_02042590[icon], x, y);
+}

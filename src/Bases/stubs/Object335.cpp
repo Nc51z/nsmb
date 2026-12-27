@@ -1,14 +1,7 @@
 #include "Object335.hpp"
 
-struct Unk_02088850 {
-	u8 _00[0x1d];
-	u8 _1d; // 0x1d
-};
-NTR_SIZE_GUARD(Unk_02088850, 0x1e);
-
 extern s32 data_0203996c; // frames since the last update
 extern s8 data_0203bcd4; // region
-extern Unk_02088850 *data_02088850;
 extern u8 data_0208b4c4;
 extern void *data_0208b5e4;
 extern const u8 data_ov130_02137c2c[4];
@@ -55,22 +48,10 @@ namespace Nitro
 void func_020626c4(u32, u32, u32, u32);
 }
 
-inline Unk_02088850 *getPlayerInfo(s32 player)
-{
-	Unk_02088850 *info = &data_02088850[player];
-	return info->_1d != 0 ? info : 0;
-}
-
 inline void drawScaled(s32 index, s32 x, s32 y, s32 palette = -1)
 {
 	s32 icon = index;
 	func_ov130_02125c28(0, data_02042590[icon], x, y, palette, 1, 0x1000, 0x1000, 0, -1);
-}
-
-inline void drawIcon(s32 index, s32 x, s32 y)
-{
-	s32 icon = index;
-	func_ov130_02126290(data_02042590[icon], x, y);
 }
 
 inline s32 playEffect(s32 handle, s32 effect)

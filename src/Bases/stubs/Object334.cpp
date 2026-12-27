@@ -1,14 +1,5 @@
 #include "Object334.hpp"
 
-struct Unk_02088850 {
-	u8 _00[0x1d];
-	u8 _1d; // 0x1d
-};
-NTR_SIZE_GUARD(Unk_02088850, 0x1e);
-
-extern u8 data_02088800;
-extern u16 data_0208883c;
-extern Unk_02088850 *data_02088850;
 extern u8 data_0203ab6c;
 extern u16 data_0203d2b0;
 extern u16 data_0208b5cc;
@@ -47,20 +38,6 @@ void func_020010a8();
 void func_020010e8();
 }
 
-inline bool isSessionOpen()
-{
-	bool open = false;
-	if (Net::isConnected() && Net::connectionState != Net::CS_Unused) {
-		open = true;
-	}
-	return open;
-}
-
-inline void requestReset()
-{
-	data_0208883c |= 0x8000;
-}
-
 inline u16 getRequests(u16 mask)
 {
 	return data_0208883c & mask;
@@ -69,17 +46,6 @@ inline u16 getRequests(u16 mask)
 inline bool isConnectionState(u32 state)
 {
 	return Net::connectionState == state;
-}
-
-inline bool isLinked()
-{
-	return data_02088800 == 2;
-}
-
-inline Unk_02088850 *getPlayerInfo(s32 player)
-{
-	Unk_02088850 *info = &data_02088850[player];
-	return info->_1d != 0 ? info : 0;
 }
 
 void Unk_ov130_02128a94::func_ov130_0212893c()
