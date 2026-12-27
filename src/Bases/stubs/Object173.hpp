@@ -12,7 +12,7 @@ public:
 	RotatingPlatform rotatingPlatform; // 0x430
 	Vec3_32 _4a0; // 0x4a0
 	StateFunction updateFunction; // 0x4b0
-	u8 _pad_4b8[0x4];
+	s32 _4b8; // 0x4b8
 	s8 updateStep; // 0x4bc
 	u8 _pad_4bd[0x3];
 
@@ -21,10 +21,16 @@ public:
 	inline ~Object173() {};
 
 	virtual s32 onDestroy();
-	bool func_ov089_0217de74();
+	bool func_ov089_0217de74(u32);
 
 	bool switchState(StateFunction, u32);
 	void updateState(u32);
+
+	virtual s32 onRender();
+	virtual bool onUpdate_0();
+	virtual s32 onCreate();
+	bool func_ov089_0217dee8(u32);
+	bool func_ov089_0217df40();
 };
 NTR_SIZE_GUARD(Object173, 0x4c0);
 
