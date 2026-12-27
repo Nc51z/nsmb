@@ -2,6 +2,9 @@
 #include "../Player/PlayerActor.hpp"
 #include "Object74.hpp"
 
+extern s32 data_ov078_0217b2c8[];
+extern s32 data_ov078_0217b2bc[];
+
 extern u16 data_ov078_0217b2e0[];
 
 extern bool (Object61::*data_ov078_0217b5f0)();
@@ -104,6 +107,18 @@ s32 Object61::onCreate()
 	this->_41e = 0;
 	this->func_ov078_0217b118(&data_ov078_0217b5f0);
 	return 1;
+}
+
+void Object61::func_ov078_0217afac()
+{
+	if (this->_41f == 0) {
+		return;
+	}
+	Vec3_32 pos(this->_3f4);
+	pos.x += data_ov078_0217b2c8[this->_41f - 1];
+	pos.y += data_ov078_0217b2bc[this->_420];
+	Actor::spawnActor(0x42, (this->_421 << 28) | 6, &pos, NULL, NULL, NULL);
+	this->_41f--;
 }
 
 void *Object61::create()

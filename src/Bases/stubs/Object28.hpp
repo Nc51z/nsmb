@@ -60,6 +60,10 @@ public:
 	void func_ov025_0213d280();
 	virtual bool onUpdate_defeated();
 	virtual void _21();
+	void func_ov025_0213d2c4();
+	virtual bool onUpdate_0();
+	virtual void _22();
+	virtual void _23();
 };
 NTR_SIZE_GUARD(Object28, 0xd50);
 

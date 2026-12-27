@@ -18,7 +18,9 @@ public:
 	ActiveCollider _a4c; // 0xa4c
 	ActiveCollider _afc; // 0xafc
 	ActiveCollider _bac; // 0xbac
-	u8 _pad_c5c[0xa4];
+	u8 _pad_c5c[0x10];
+	FxRect _c6c; // 0xc6c
+	u8 _pad_c7c[0x84];
 	bool (Object75::*_d00)(); // 0xd00
 	u8 _pad_d08[0x10];
 	Vec3_32 _d18; // 0xd18
@@ -35,15 +37,18 @@ public:
 	Vec3_32 _dc8; // 0xdc8
 	Vec3_32 _dd8; // 0xdd8
 	Vec3_32 _de8; // 0xde8
-	u8 _pad_df8[0x4];
+	s32 _df8; // 0xdf8
 	s32 _dfc; // 0xdfc
-	u8 _pad_e00[0xc];
+	s32 _e00; // 0xe00
+	s32 _e04; // 0xe04
+	u8 _pad_e08[0x4];
 	s32 _e0c; // 0xe0c
 	s32 _e10; // 0xe10
 	u8 _pad_e14[0x4];
 	s32 _e18; // 0xe18
 	s32 _e1c; // 0xe1c
-	u8 _pad_e20[0x5];
+	u8 _pad_e20[0x4];
+	u8 _e24; // 0xe24
 	u8 _e25; // 0xe25
 	u8 _pad_e26[0x1];
 	s8 _e27; // 0xe27
@@ -75,6 +80,8 @@ public:
 	void func_ov079_0217b0a0(u32);
 	bool func_ov079_0217b9b4(bool (Object75::*)());
 	bool func_ov079_0217b968();
+	bool func_ov079_0217ae58();
+	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
 };
 NTR_SIZE_GUARD(Object75, 0xe28);
 

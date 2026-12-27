@@ -1,6 +1,8 @@
 #include "Object28.hpp"
 #include "../Coin.hpp"
 
+extern bool (Object28::*data_ov025_02141e5c)();
+
 extern s32 data_ov025_02141440[];
 
 extern u16 data_ov025_021413f8[];
@@ -166,6 +168,88 @@ void Object28::_21()
 	this->minVelocity.y = -0x1000;
 	this->_42(data_ov025_02141440[this->_3e2], 0x1800, -0x100, 0);
 	func_02012398(0x70, &this->position);
+}
+
+bool Object28::onUpdate_0()
+{
+	this->func_ov025_0213ec68();
+	if (this->_d14 == 0 || (u32)(this->_d14 - 4) <= 2) {
+		if (this->_d40 != 0) {
+			this->rotation.z += 0x555;
+			this->_d28 += 0x555;
+			if ((u32)this->_d28 >= 0x10000) {
+				this->rotation.z = 0;
+				this->_d28 = 0;
+				this->_d40 = 0;
+			}
+		}
+	}
+	this->func_ov025_0213d2c4();
+	if (this->destroyInactive(0) && (u32)(this->_d14 - 4) <= 1) {
+		this->func_ov025_0213d280();
+	}
+	this->_d3e = 0;
+	if (this->_3d2 != 0) {
+		this->_3d2--;
+	}
+	return true;
+}
+
+bool Object28::func_ov025_0213db80()
+{
+	if (this->_d49 == 0) {
+		this->_d49++;
+		this->rotation.y = 0;
+		this->_d38 = 0;
+	} else if (this->_d49 != -1) {
+		s32 distanceX;
+		s32 distanceY;
+		this->getDistanceToPlayer((s32)&distanceX, (s32)&distanceY);
+		if ((distanceX < 0 ? -distanceX : distanceX) <= 0x58 && (distanceY < 0 ? -distanceY : distanceY) <= 0x60) {
+			if (distanceX < 0) {
+				this->direction = 0;
+			} else {
+				this->direction = 1;
+			}
+			this->func_ov025_0213ecb0(&data_ov025_02141e5c);
+		}
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+void Object28::_23()
+{
+	this->activeCollider.unlink();
+	this->modelAnm.setSpeed(0x800);
+	this->func_ov025_0213ebc4();
+	if (this->_d14 == 2) {
+		this->func_ov000_0209d694();
+		this->func_ov000_0209ab90(1, 0, 0x18000, this->linked_player);
+		func_02012398(0x70, &this->position);
+		this->minVelocity.y = -0x4000;
+		this->_42(data_ov025_02141440[this->direction], 0x3000, -0x300, 0);
+	} else {
+		this->func_ov000_0209d694();
+		this->func_ov000_0209ab90(1, 0, 0x18000, this->linked_player);
+		func_02012398(0x70, &this->position);
+		this->minVelocity.y = -0x1000;
+		this->_42(data_ov025_02141440[this->direction], 0x1800, -0x100, 0);
+	}
+}
+
+void Object28::_22()
+{
+	this->activeCollider.unlink();
+	this->modelAnm.setSpeed(0x800);
+	this->func_ov025_0213ebc4();
+	if (this->_d14 == 2) {
+		this->minVelocity.y = -0x4000;
+		this->_42(data_ov025_02141440[this->direction], 0x3000, -0x300, 0);
+	} else {
+		this->minVelocity.y = -0x1000;
+		this->_42(data_ov025_02141440[this->direction], 0x1800, -0x100, 0);
+	}
 }
 
 void *Object28::create()

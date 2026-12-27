@@ -10,7 +10,7 @@ public:
 	AnimationCtrl animationCtrl; // 0x544
 	bool (Object39::*_570)(s32); // 0x570
 	bool (Object39::*_578)(s32); // 0x578
-	u8 _pad_580[0x1c];
+	AcConfig _580; // 0x580
 	Vec3_32 _59c; // 0x59c
 	u32 _5ac; // 0x5ac
 	u32 _5b0; // 0x5b0
@@ -20,7 +20,8 @@ public:
 	s32 _5d4; // 0x5d4
 	u8 _pad_5d8[0x2];
 	u16 _5da; // 0x5da
-	u8 _pad_5dc[0x3];
+	u16 _5dc; // 0x5dc
+	s8 _5de; // 0x5de
 	s8 _5df; // 0x5df
 	u8 _5e0; // 0x5e0
 	u8 _5e1; // 0x5e1
@@ -45,6 +46,15 @@ public:
 
 	virtual bool onUpdate_0();
 	bool func_ov066_02176198();
+	PlayerBase *func_ov066_02176930(u32, s32 *, s32 *);
+	void func_ov066_02177fd8(u32);
+	bool func_ov066_02178468(s32);
+	virtual void _22();
+	virtual void _31();
+	virtual void _23();
+	virtual void _24();
+	virtual bool onHeapCreated();
+	virtual bool _01();
 };
 NTR_SIZE_GUARD(Object39, 0x5e4);
 

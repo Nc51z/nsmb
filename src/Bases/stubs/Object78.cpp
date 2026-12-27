@@ -109,6 +109,35 @@ void Object78::onStageComplete(PlayerActor *player)
 	this->destroy(true);
 }
 
+bool func_ov013_0213a008()
+{
+	FS::Cache::loadFile(0x578, false);
+	FS::Cache::loadFile(0x579, false);
+	FS::Cache::loadFile(0x57a, false);
+	FS::Cache::loadFile(0x57b, false);
+	return true;
+}
+
+bool func_ov013_0213a05c()
+{
+	FS::Cache::loadFile(0x578, false);
+	FS::Cache::loadFile(0x579, false);
+	return true;
+}
+
+s32 Object78::onRender()
+{
+	Vec3_32 pos(this->position);
+	Vec3_16 rot(this->rotation);
+	MTX::setTranslation(Game_modelMatrix, pos.x, pos.y, pos.z);
+	MTX::rotateY(Game_modelMatrix, rot.y);
+	MTX::rotateZ(Game_modelMatrix, rot.z);
+	this->model.matrix = Game_modelMatrix;
+	Ns_3dModelSetAllPolygonID(this->model.model, this->_4f2 + 5);
+	this->model.render(&this->scale);
+	return 1;
+}
+
 void *Object78::create()
 {
 	return new Object78();

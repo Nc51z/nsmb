@@ -1,5 +1,10 @@
 #include "Object37.hpp"
 
+extern "C" void func_ov010_020f982c(s32, u8);
+extern s32 data_ov024_0213f1b8[];
+extern bool (Object37::*data_ov024_0213fab8)();
+extern bool (Object37::*data_ov024_0213faa8)();
+
 extern bool (Object37::*data_ov024_0213fab0)();
 extern bool (Object37::*data_ov024_0213fa98)();
 extern "C" void func_ov000_020ab05c(CollisionManager *);
@@ -163,6 +168,60 @@ bool Object37::func_ov024_0213e04c()
 			this->func_ov024_0213e2d8(&data_ov024_0213fa98);
 		}
 		this->animationCtrl.update();
+	}
+	return true;
+}
+
+bool Object37::func_ov024_0213de60()
+{
+	if (this->_4f0 == 0) {
+		this->_4f0++;
+		this->velocity.y = 0;
+	} else if (this->_4f0 != -1) {
+		this->updateVerticalVelocity();
+		this->applyVelocity();
+		u32 contact = this->collisionMgr.func_ov000_020a917c();
+		if (contact != 0) {
+			if (this->_4e8 != 0) {
+				if ((contact & 0x400) != 0) {
+					this->velocity.y = 0;
+				}
+			}
+			if ((contact & 0x10000000) != 0) {
+				this->_4d0 = 1;
+				this->velocity.y = 0;
+				func_ov010_020f982c(3, this->_2be);
+				this->func_ov024_0213df50();
+				func_ov000_020ab05c(&this->collisionMgr);
+			} else {
+				this->func_ov024_0213e2d8(&data_ov024_0213fab8);
+				this->_4f1 = 0x40;
+				this->velocity.y = 0;
+				if (func_02012398(0x8a, &this->position)) {
+					func_ov010_020f982c(3, this->_2be);
+					this->func_ov024_0213df50();
+				}
+			}
+		}
+	}
+	return true;
+}
+
+bool Object37::func_ov024_0213e0cc()
+{
+	if (this->_4f0 == 0) {
+		this->_4f1 = 0;
+		this->_4f0++;
+		if (this->_4e4 != 0) {
+			this->_4d0 = 0x16002001;
+		}
+	} else if (this->_4f0 != -1) {
+		if (this->_4f1 != 0) {
+			this->_4f1--;
+		} else if (this->checkPlayersInOffset(data_ov024_0213f1b8[this->_4e4], 0x100000)) {
+			this->func_ov024_0213e2d8(&data_ov024_0213faa8);
+			this->velocity.y = 0;
+		}
 	}
 	return true;
 }

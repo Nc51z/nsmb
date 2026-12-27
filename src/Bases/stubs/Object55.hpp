@@ -16,7 +16,21 @@ public:
 	Vec3_32 _680; // 0x680
 	Vec3_16 _690; // 0x690
 	bool (Object55::**_69c)(); // 0x69c
-	u8 _pad_6a0[0x26];
+	bool (Object55::**_6a0)(); // 0x6a0
+	s32 _6a4; // 0x6a4
+	u8 _pad_6a8[0x4];
+	s16 _6ac; // 0x6ac
+	u16 _6ae; // 0x6ae
+	u16 _6b0; // 0x6b0
+	s16 _6b2; // 0x6b2
+	u8 _pad_6b4[0x8];
+	u16 _6bc; // 0x6bc
+	u8 _6be; // 0x6be
+	u8 _pad_6bf[0x2];
+	u8 _6c1; // 0x6c1
+	u8 _6c2; // 0x6c2
+	u8 _pad_6c3[0x2];
+	u8 _6c5; // 0x6c5
 	s8 _6c6; // 0x6c6
 	u8 _pad_6c7[0x1];
 
@@ -42,6 +56,15 @@ public:
 	void func_ov024_0213c5b4(void *);
 	virtual bool onHeapCreated();
 	void func_ov024_0213c520(Ns3dCmdFunc);
+	inline bool isState(bool (Object55::**state)()) { return this->_69c == state; }
+	u32 func_ov024_0213d1e8();
+	void func_ov024_0213cc5c();
+	void func_ov024_0213cd4c();
+	void func_ov024_0213c08c();
+	bool func_ov024_0213c664();
+	virtual bool onUpdate_0();
+	virtual void entityCollision();
+	virtual void postUpdate(u32);
 };
 NTR_SIZE_GUARD(Object55, 0x6c8);
 

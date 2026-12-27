@@ -1,4 +1,11 @@
 #include "Object75.hpp"
+#include "../Player/PlayerBase.hpp"
+
+static inline bool isInvincible(PlayerBase *player)
+{
+	return player->_79c != 0 || player->_7c1 != 0;
+}
+extern s32 data_ov079_0217c0e4[];
 
 extern s16 data_ov079_0217c0d0[];
 extern s32 data_ov079_0217c124[];
@@ -241,6 +248,51 @@ bool Object75::func_ov079_0217b9b4(bool (Object75::*arg0)())
 		(this->*_d00)();
 	}
 	return true;
+}
+
+bool Object75::func_ov079_0217ae58()
+{
+	if (this->_e27 == 0) {
+		this->_e27++;
+		this->modelAnm.init(1, 0, 0x1000, 0);
+		this->velocity.x = data_ov079_0217c124[this->direction];
+	} else if (this->_e27 != -1) {
+		this->applyVelocity();
+		if (this->_e24 != 0) {
+			this->func_ov079_0217b0a0(func_020205ec()->linked_player);
+		}
+		this->func_ov079_0217af00();
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+void Object75::func_ov079_0217b660()
+{
+	this->_c6c.x = data_ov079_0217c0e4[this->direction] + _FixedMul(this->_e00, this->rotation.y << 12);
+	s16 angle = this->rotation.y;
+	if (angle < 0) {
+		angle = -angle;
+	}
+	this->_c6c.halfWidth = this->_df8 + _FixedMul(this->_e04, angle << 12);
+	this->activeCollider.rect = this->_c6c;
+}
+
+void Object75::damagePlayer(ActiveCollider *collider, PlayerBase *player)
+{
+	if (isInvincible(player)) {
+		return;
+	}
+	if (this->_e18 == 0) {
+		if (player->getShellStatus() == 1) {
+			return;
+		}
+		if (player->virt_25(this, 0, 0x4000, 0)) {
+			this->_2cc = 0x78;
+		}
+	} else if (player->virt_25(this, 0, 0x4000, 0)) {
+		this->_2cc = 0x78;
+	}
 }
 
 void *Object75::create()

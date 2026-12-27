@@ -9,9 +9,11 @@ public:
 	u8 _pad0[0x4];
 	AnimationCtrl animationCtrl; // 0x4a0
 	bool (Object37::**_4cc)(); // 0x4cc
-	u8 _pad_4d0[0x14];
+	u32 _4d0; // 0x4d0
+	u8 _pad_4d4[0x10];
 	s32 _4e4; // 0x4e4
-	u8 _pad_4e8[0x8];
+	s32 _4e8; // 0x4e8
+	u8 _pad_4ec[0x4];
 	s8 _4f0; // 0x4f0
 	u8 _4f1; // 0x4f1
 	u8 _pad_4f2[0x2];

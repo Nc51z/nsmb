@@ -16,7 +16,9 @@ public:
 	Vec2_32 _4d8; // 0x4d8
 	u8 _pad_4e4[0xa];
 	s16 _4ee; // 0x4ee
-	u8 _pad_4f0[0x4];
+	u8 _pad_4f0[0x2];
+	s8 _4f2; // 0x4f2
+	u8 _pad_4f3[0x1];
 
 	static void *create();
 	inline Object78() {};
@@ -37,6 +39,7 @@ public:
 	virtual bool onHeapCreated();
 	void func_ov013_02139058();
 	virtual void onStageComplete(PlayerActor *);
+	virtual s32 onRender();
 };
 NTR_SIZE_GUARD(Object78, 0x4f4);
 

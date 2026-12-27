@@ -150,7 +150,7 @@ bool Goomba::func_ov010_020e13d0(s32)
 		this->rotation.y = 0;
 		this->_42c = 0x1e;
 		this->_3e4 = 1;
-		*(u16 *)this->activeCollider._pad_28 = 0;
+		this->activeCollider._28 = 0;
 	} else if (this->_45a != -1) {
 		if (this->_42c != 0) {
 			this->_42c--;
@@ -244,8 +244,8 @@ void Goomba::_36()
 void Goomba::onStomped()
 {
 	this->_2c6 |= 0xff0;
-	*(u16 *)&this->activeCollider._pad_28[0] &= ~0x402;
-	*(u16 *)&this->activeCollider._pad_28[2] |= 0x8000;
+	this->activeCollider._28 &= ~0x402;
+	this->activeCollider._2a |= 0x8000;
 }
 
 bool Goomba::playerCollision(ActiveCollider *self, ActiveCollider *other)
