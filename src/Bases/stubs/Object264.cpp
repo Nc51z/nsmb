@@ -117,13 +117,10 @@ s32 Unk_ov123_0218f564::onCreate()
 		this->func_ov123_0218ef60(&data_ov123_0218f820);
 		this->_4dc = 1;
 	} else if (this->_4d7 == 3) {
-		s32 theme = save.game.bottomScreenTheme;
+		s32 theme = getBottomScreenTheme();
 		this->_4dc = 0;
 		this->_4d2 = 0;
 		this->_4d4 = 1;
-		if (theme >= 5) {
-			theme = 0;
-		}
 		if (this->_4db == theme) {
 			this->_4dc = 1;
 		}

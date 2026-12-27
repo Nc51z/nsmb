@@ -731,7 +731,28 @@ struct UnkRect32 {
 	s32 w;
 	s32 h;
 };
-bool func_0201f184(u8, UnkRect32 *);
+struct UnkView_0201f184 {
+	u16 x;
+	u16 y;
+	u16 w;
+	u16 h;
+};
+UnkView_0201f184 *func_0201f184(u8, UnkRect32 *);
+// Camera limits given to func_ov000_020b2074 and func_ov000_020b3124
+struct Unk_ov000_020b2074 {
+	s16 left; // 0x0
+	s16 right; // 0x2
+	s16 top; // 0x4
+	s16 bottom; // 0x6
+	s16 _8; // 0x8
+	s16 _a; // 0xa
+	u16 viewTop; // 0xc
+	u16 viewBottom; // 0xe
+	u16 viewLeft; // 0x10
+	u16 viewRight; // 0x12
+	u16 flags; // 0x14
+};
+NTR_SIZE_GUARD(Unk_ov000_020b2074, 0x16);
 extern u32 data_ov000_020ca8d0;
 struct UnkEntry_020ca32c {
 	u32 id;

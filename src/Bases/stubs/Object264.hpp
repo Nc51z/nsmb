@@ -92,6 +92,15 @@ public:
 	virtual s32 onUpdate();
 	virtual s32 onCreate();
 
+	static inline s32 getBottomScreenTheme()
+	{
+		s32 theme = save.game.bottomScreenTheme;
+		if (theme >= 5) {
+			theme = 0;
+		}
+		return theme;
+	}
+
 	inline void applyScale()
 	{
 		this->_3f4.y = this->_3f4.x;

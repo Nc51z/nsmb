@@ -9,6 +9,8 @@ public:
 	inline Object276() {};
 	inline ~Object276() {};
 
+	virtual s32 onCreate();
+
 	virtual s32 onUpdate();
 };
 
