@@ -114,18 +114,18 @@ _ZN18Unk_ov008_020d1478C1Em kind:function(arm,size=0x80) addr:0x020d1478
 func_ov008_020d14f8 kind:function(arm,size=0x44) addr:0x020d14f8
 _ZN18Unk_ov008_020d0614D1Ev kind:function(arm,size=0x4) addr:0x020d153c
 _ZN18Unk_ov008_020d1478D1Ev kind:function(arm,size=0x4) addr:0x020d1540
-func_ov008_020d1544 kind:function(arm,size=0x70) addr:0x020d1544
-func_ov008_020d15b4 kind:function(arm,size=0x78) addr:0x020d15b4
-func_ov008_020d162c kind:function(arm,size=0x74) addr:0x020d162c
-func_ov008_020d16a0 kind:function(arm,size=0x2c) addr:0x020d16a0
+_ZN8WmCameraD1Ev kind:function(arm,size=0x70) addr:0x020d1544
+_ZN8WmCameraD0Ev kind:function(arm,size=0x78) addr:0x020d15b4
+_ZN8WmCamera19func_ov008_020d162cEv kind:function(arm,size=0x74) addr:0x020d162c
+_ZN8WmCamera19func_ov008_020d16a0Em kind:function(arm,size=0x2c) addr:0x020d16a0
 _ZN8WmCamera19func_ov008_020d16ccEv kind:function(arm,size=0x13c) addr:0x020d16cc
 _ZN8WmCamera19func_ov008_020d1808Ev kind:function(arm,size=0x48) addr:0x020d1808
 _ZN8WmCamera19func_ov008_020d1850Ev kind:function(arm,size=0x30) addr:0x020d1850
 _ZN8WmCamera19func_ov008_020d1880Ev kind:function(arm,size=0x4) addr:0x020d1880
-func_ov008_020d1884 kind:function(arm,size=0x374) addr:0x020d1884
-func_ov008_020d1bf8 kind:function(arm,size=0xd4) addr:0x020d1bf8
-func_ov008_020d1ccc kind:function(arm,size=0x2cc) addr:0x020d1ccc
-func_ov008_020d1f98 kind:function(arm,size=0x8c) addr:0x020d1f98
+_ZN8WmCamera8onUpdateEv kind:function(arm,size=0x374) addr:0x020d1884
+_ZN8WmCamera8onRenderEv kind:function(arm,size=0xd4) addr:0x020d1bf8
+_ZN8WmCamera8onCreateEv kind:function(arm,size=0x2cc) addr:0x020d1ccc
+_ZN8WmCamera6createEv kind:function(arm,size=0x8c) addr:0x020d1f98
 func_ov008_020d2024 kind:function(arm,size=0x88) addr:0x020d2024
 func_ov008_020d20ac kind:function(arm,size=0x124) addr:0x020d20ac
 func_ov008_020d21d0 kind:function(arm,size=0x94) addr:0x020d21d0
@@ -213,9 +213,9 @@ _ZN12WmController14isEntityAtNodeEhmPm kind:function(arm,size=0x30) addr:0x020db
 _ZN12WmController20canEntityTransitLinkEPN2WM8NodeLinkE kind:function(arm,size=0x6c) addr:0x020db0f8
 _ZN12WmController19canEntityStopAtNodeEPN2WM8NodeLinkE kind:function(arm,size=0x74) addr:0x020db164
 _ZN12WmController6createEv kind:function(arm,size=0x2c) addr:0x020db1d8
-func_ov008_020db204 kind:function(arm,size=0x40) addr:0x020db204
-func_ov008_020db244 kind:function(arm,size=0x48) addr:0x020db244
-func_ov008_020db28c kind:function(arm,size=0x54) addr:0x020db28c
+_ZN11WmCharacterD1Ev kind:function(arm,size=0x40) addr:0x020db204
+_ZN11WmCharacterD0Ev kind:function(arm,size=0x48) addr:0x020db244
+_ZN11WmCharacter13loadResourcesEv kind:function(arm,size=0x54) addr:0x020db28c
 func_ov008_020db2e0 kind:function(arm,size=0x74) addr:0x020db2e0
 func_ov008_020db354 kind:function(arm,size=0x2c) addr:0x020db354
 _ZN11WmCharacter19func_ov008_020db380Ev kind:function(arm,size=0x58) addr:0x020db380
@@ -226,13 +226,13 @@ _ZN11WmCharacter19func_ov008_020db498Ev kind:function(arm,size=0x2f8) addr:0x020
 _ZN11WmCharacter19func_ov008_020db790Ev kind:function(arm,size=0x34) addr:0x020db790
 _ZN11WmCharacter19func_ov008_020db7c4Ev kind:function(arm,size=0x30) addr:0x020db7c4
 _ZN11WmCharacter19func_ov008_020db7f4Ev kind:function(arm,size=0x4) addr:0x020db7f4
-func_ov008_020db7f8 kind:function(arm,size=0x48) addr:0x020db7f8
-func_ov008_020db840 kind:function(arm,size=0x1bc) addr:0x020db840
-func_ov008_020db9fc kind:function(arm,size=0x4) addr:0x020db9fc
-func_ov008_020dba00 kind:function(arm,size=0x1c) addr:0x020dba00
-func_ov008_020dba1c kind:function(arm,size=0xd4) addr:0x020dba1c
-func_ov008_020dbaf0 kind:function(arm,size=0x150) addr:0x020dbaf0
-func_ov008_020dbc40 kind:function(arm,size=0x48) addr:0x020dbc40
+_ZN11WmCharacter8onUpdateEv kind:function(arm,size=0x48) addr:0x020db7f8
+_ZN11WmCharacter8onRenderEv kind:function(arm,size=0x1bc) addr:0x020db840
+_ZN11WmCharacter14pendingDestroyEv kind:function(arm,size=0x4) addr:0x020db9fc
+_ZN11WmCharacter9onDestroyEv kind:function(arm,size=0x1c) addr:0x020dba00
+_ZN11WmCharacter13onHeapCreatedEv kind:function(arm,size=0xd4) addr:0x020dba1c
+_ZN11WmCharacter8onCreateEv kind:function(arm,size=0x150) addr:0x020dbaf0
+_ZN11WmCharacter6createEv kind:function(arm,size=0x48) addr:0x020dbc40
 
 _ZN13WmEntityModel13loadResourcesEv kind:function(arm,size=0xd8) addr:0x020dbc88
 _ZN13WmEntityModel4initEm kind:function(arm,size=0x70) addr:0x020dbd60
@@ -1030,7 +1030,6 @@ data_ov008_020e8994 kind:data(any) addr:0x020e8994
 UnknownProfile::ov008_020e8bec kind:data(any) addr:0x020e8bec
 @2507 kind:data(any) addr:0x020e8bf4 local
 data_ov008_020e8bfc kind:data(any) addr:0x020e8bfc
-data_ov008_020e8c00 kind:data(any) addr:0x020e8c00
 _ZTV8WmCamera kind:data(any) addr:0x020e8c3c
 data_ov008_020e8c8c kind:data(any) addr:0x020e8c8c
 @2541 kind:data(any) addr:0x020e9394 local
@@ -1107,7 +1106,6 @@ data_ov008_020e9880 kind:data(any) addr:0x020e9880
 @2584 kind:data(any) addr:0x020e98c4 local
 UnknownProfile::ov008_020e98cc kind:data(any) addr:0x020e98cc ambiguous
 data_ov008_020e98d8 kind:data(any) addr:0x020e98d8
-data_ov008_020e98dc kind:data(any) addr:0x020e98dc
 _ZTV11WmCharacter kind:data(any) addr:0x020e98e8
 
 _ZN13WmEntityModel8fileInfoE kind:data(word[4]) addr:0x020e9940
