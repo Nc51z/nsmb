@@ -25,7 +25,8 @@ public:
 	u16 _68a; // 0x68a
 	u16 _68c; // 0x68c
 	u16 _68e; // 0x68e
-	u8 _pad_690[0x6];
+	u16 _690; // 0x690
+	u8 _pad_692[0x4];
 	s8 _696; // 0x696
 	s8 _697; // 0x697
 	s8 _698; // 0x698
@@ -59,6 +60,10 @@ public:
 	virtual bool onUpdate_0();
 	void func_ov056_02174e50();
 	virtual bool onHeapCreated();
+	void func_ov056_02174b24();
+	void func_ov056_02174aa4();
+	void func_ov056_02174de4(u32);
+	void func_ov056_02174e90();
 };
 NTR_SIZE_GUARD(Object70, 0x69c);
 

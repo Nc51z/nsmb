@@ -10,12 +10,12 @@ extern u16 data_ov056_021752a0[];
 
 extern bool (Object68::*data_ov056_02175944)();
 
-void Object68::func_ov056_021738fc()
+void Object68::onStomped()
 {
 	this->activeCollider.unlink();
 }
 
-void Object68::func_ov056_02173a00()
+void Object68::entityCollision()
 {
 }
 
@@ -167,6 +167,34 @@ void Object68::func_ov056_02173850()
 	}
 }
 
+bool Object68::loadResources()
+{
+	Ns3dFileHeader *bmd = (Ns3dFileHeader *)FS::Cache::loadFile(0x514, false);
+	if (bmd != NULL) {
+		data_ov056_02175940 = Ns_3dGetMaterial(Ns_3dGetMaterials(Ns_3dGetModel(Ns_3dGetModelList(bmd), 0)), 0)->paletteParam;
+	}
+	FS::Cache::loadFile(0x513, false);
+	FS::Cache::loadFile(0x4db, false);
+	FS::Cache::loadFile(0x527, false);
+	return true;
+}
+
+void Object68::func_ov056_02173880(u16 arg0)
+{
+	if (this->func_ov056_0217377c() == -1) {
+		this->_5a2 = 1;
+		this->_580 = 0x2000;
+		this->_57c = 0x2000;
+	}
+	for (u8 i = 0; i < 3; i++) {
+		if (this->_594[i] == 0) {
+			this->_594[i] = arg0;
+			this->_59a[i] = this->_58e;
+			return;
+		}
+	}
+}
+
 void *Object68::create()
 {
 	return new Object68();
@@ -187,10 +215,10 @@ bool (Object68::*data_ov056_02175954)() = &Object68::func_ov056_021730c0;
 bool (Object68::*data_ov056_0217594c)() = &Object68::func_ov056_02172e18;
 
 // 0x02175478
-ActorProfile Object68_Profile = { Object68::create, 68, 80, NULL /* TODO: 0x02173ad8 */ };
+ActorProfile Object68_Profile = { Object68::create, 68, 80, Object68::loadResources };
 
 // 0x02175484
-ActorProfile Object88_Profile = { Object88::create, 88, 111, NULL /* TODO: 0x02173ad8 */ };
+ActorProfile Object88_Profile = { Object88::create, 88, 111, Object68::loadResources };
 
 // 0x02175490
-ActorProfile Object89_Profile = { Object89::create, 89, 112, NULL /* TODO: 0x02173ad8 */ };
+ActorProfile Object89_Profile = { Object89::create, 89, 112, Object68::loadResources };

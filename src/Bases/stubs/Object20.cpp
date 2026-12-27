@@ -11,8 +11,11 @@ s32 Object20::onDestroy() {
 	return true;
 }
 
-bool Object20::onUpdate_0() {
-
+bool Object20::onUpdate_0()
+{
+	this->func_ov054_021692ac();
+	this->func_ov054_02167be4();
+	return true;
 }
 
 void Object20::pendingDestroy() {

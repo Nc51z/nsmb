@@ -24,9 +24,9 @@ public:
 	u16 _590; // 0x590
 	u8 _pad_592[0x2];
 	u16 _594[3]; // 0x594
-	u8 _pad_59a[0x6];
+	u16 _59a[3]; // 0x59a
 	u16 _5a0; // 0x5a0
-	u8 _pad_5a2[0x2];
+	u16 _5a2; // 0x5a2
 	u16 _5a4; // 0x5a4
 	u8 _pad_5a6[0x5];
 	s8 _5ab; // 0x5ab
@@ -39,8 +39,8 @@ public:
 	bool func_ov056_021730c0();
 	bool func_ov056_0217336c();
 
-	void func_ov056_021738fc();
-	void func_ov056_02173a00();
+	virtual void onStomped();
+	virtual void entityCollision();
 
 	void func_ov056_02173090();
 
@@ -57,6 +57,8 @@ public:
 	void func_ov056_021736b4();
 	s32 func_ov056_021737ac();
 	void func_ov056_021729b8();
+	void func_ov056_02173880(u16);
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object68, 0x5ac);
 

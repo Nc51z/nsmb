@@ -12,7 +12,7 @@ public:
 	Vec3_32 _464; // 0x464
 	s32 _474; // 0x474
 	u16 _478; // 0x478
-	u8 _pad_47a[0x2];
+	u16 _47a; // 0x47a
 	s8 _47c; // 0x47c
 	s8 _47d; // 0x47d
 	u8 _pad_47e[0x2];
@@ -31,6 +31,7 @@ public:
 	virtual s32 onDestroy();
 	virtual bool onUpdate_0();
 	virtual s32 onRender();
+	void func_ov054_021674ec(PlayerActor *);
 };
 NTR_SIZE_GUARD(Object71, 0x484);
 

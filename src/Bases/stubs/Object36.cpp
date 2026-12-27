@@ -1,5 +1,11 @@
 #include "Object36.hpp"
 #include "Object236.hpp"
+#include "../Player/PlayerBase.hpp"
+
+static inline bool isMegaPlayer(PlayerBase *player)
+{
+	return player->powerup == 3;
+}
 
 extern bool (Object36::*data_ov012_02132508)();
 
@@ -75,6 +81,15 @@ bool Object36::func_ov012_0213029c()
 		this->modelAnm.update();
 	}
 	return true;
+}
+
+void Object36::func_ov012_0213082c(ActiveCollider *self, ActiveCollider *other)
+{
+	Object36 *owner = (Object36 *)self->owner;
+	PlayerBase *player = (PlayerBase *)other->owner;
+	if (!isMegaPlayer(player)) {
+		owner->_750 = 1;
+	}
 }
 
 void *Object36::create()

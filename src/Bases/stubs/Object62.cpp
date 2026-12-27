@@ -1,6 +1,8 @@
 #include "Object62.hpp"
 #include "../Player/PlayerActor.hpp"
 
+extern u16 data_ov054_0216c0b0[];
+
 extern bool (Object62::*data_ov054_02171780)();
 
 bool Object62::loadResources()
@@ -67,6 +69,27 @@ bool Object62::func_ov054_021578c4(Actor *actor)
 		return true;
 	}
 	return false;
+}
+
+void Object62::func_ov054_021576e8(PlayerBase *player)
+{
+	s8 id = player->linked_player;
+	if (this->_426[id] != 0) {
+		return;
+	}
+	this->_426[id] = 5;
+	this->_41c[id] = player;
+	this->_414[id] = data_ov054_0216c0b0[((Wifi::random() & 0x7fff) << 1) >> 15];
+}
+
+s32 Object62::func_ov054_02157898()
+{
+	for (s32 i = 0; i < 8; i++) {
+		if (this->_3f4[i] == 0) {
+			return i;
+		}
+	}
+	return -1;
 }
 
 void *Object62::create()

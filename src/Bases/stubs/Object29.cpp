@@ -1,6 +1,8 @@
 #include "Object29.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern s32 data_ov067_021766c8[];
+
 extern u16 data_ov067_021768a0;
 extern u16 data_ov067_02176698[];
 
@@ -90,6 +92,41 @@ void Object29::func_ov067_02175a00()
 	material->paletteParam = palette;
 }
 
+bool Object29::loadResources()
+{
+	Ns3dFileHeader *bmd = (Ns3dFileHeader *)FS::Cache::loadFile(0x4bf, false);
+	if (bmd != NULL) {
+		data_ov067_021768a0 = Ns_3dGetMaterial(Ns_3dGetMaterials(Ns_3dGetModel(Ns_3dGetModelList(bmd), 0)), 0)->paletteParam;
+	}
+	FS::Cache::loadFile(0x4be, false);
+	return true;
+}
+
+void Object29::_23()
+{
+	this->activeCollider.unlink();
+	this->func_ov000_0209d694();
+	this->func_ov000_0209ab90(1, 0, 0x18000, this->linked_player);
+	func_02012398(0x70, &this->position);
+	this->minVelocity.y = -0x1000;
+	this->_42(data_ov067_021766c8[this->direction], 0x1800, -0x100, 0);
+}
+
+void Object29::_22()
+{
+	this->activeCollider.unlink();
+	this->minVelocity.y = -0x1000;
+	this->_42(data_ov067_021766c8[this->direction], 0x1800, -0x100, 0);
+}
+
+void Object29::_21()
+{
+	this->activeCollider.unlink();
+	this->minVelocity.y = -0x1000;
+	this->_42(data_ov067_021766c8[this->_3e2], 0x1800, -0x100, 0);
+	func_02012398(0x70, &this->position);
+}
+
 void *Object29::create()
 {
 	return new Object29();
@@ -99,4 +136,4 @@ bool (Object29::*data_ov067_021768a4)() = &Object29::func_ov067_02176150;
 bool (Object29::*data_ov067_021768ac)() = &Object29::func_ov067_02175cfc;
 
 // 0x02176770
-ActorProfile Object29_Profile = { Object29::create, 29, 41, NULL /* TODO: 0x021765f0 */ };
+ActorProfile Object29_Profile = { Object29::create, 29, 41, Object29::loadResources };

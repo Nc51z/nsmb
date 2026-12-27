@@ -27,7 +27,8 @@ public:
 	u8 _pad_59c[0x6];
 	u16 _5a2; // 0x5a2
 	u16 _5a4; // 0x5a4
-	u8 _pad_5a6[0x7];
+	u8 _pad_5a6[0x6];
+	u8 _5ac; // 0x5ac
 	s8 _5ad; // 0x5ad
 	u8 _pad_5ae[0x2];
 
@@ -49,6 +50,9 @@ public:
 	bool func_ov071_021770a0();
 	bool func_ov071_021773dc(bool (Object41::**)());
 	void func_ov071_02177394();
+	bool func_ov071_02175cc4();
+	bool func_ov071_0217707c(PlayerActor *);
+	bool func_ov071_02177128();
 };
 NTR_SIZE_GUARD(Object41, 0x5b0);
 

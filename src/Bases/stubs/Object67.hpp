@@ -12,7 +12,12 @@ public:
 	Vec3_32 _4d0; // 0x4d0
 	Vec3_32 _4e0; // 0x4e0
 	Vec3_32 _4f0; // 0x4f0
-	u8 _pad_500[0x1e];
+	u8 _pad_500[0x8];
+	s32 _508; // 0x508
+	s32 _50c; // 0x50c
+	u8 _pad_510[0x8];
+	u16 _518; // 0x518
+	u8 _pad_51a[0x4];
 	s8 _51e; // 0x51e
 	u8 _pad_51f[0x1];
 
@@ -30,6 +35,10 @@ public:
 	void func_ov054_02154c4c();
 	bool func_ov054_02154dd4(bool (Object67::**)());
 	void func_ov054_02154d8c();
+	inline bool isState(bool (Object67::**state)()) { return this->_4cc == state; }
+	virtual s32 onDestroy();
+	virtual bool onUpdate_0();
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object67, 0x520);
 

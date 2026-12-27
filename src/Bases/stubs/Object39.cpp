@@ -1,4 +1,8 @@
 #include "Object39.hpp"
+#include "Object40.hpp"
+#include "../Player/PlayerBase.hpp"
+
+extern u8 data_ov000_020caccc[2];
 
 void Object39::pendingDestroy()
 {
@@ -55,10 +59,65 @@ void Object39::_21()
 	func_02022b64(0xca, &this->position);
 }
 
+bool Object39::loadResources()
+{
+	FS::Cache::loadFile(0x55f, false);
+	FS::Cache::loadFile(0x561, false);
+	FS::Cache::loadFile(0x55e, false);
+	FS::Cache::loadFile(0x560, false);
+	FS::Cache::loadFile(0x562, false);
+	Object40::loadResources();
+	return true;
+}
+
+s32 Object39::onDestroy()
+{
+	if ((this->settings & 0x10) != 0) {
+		StageEntity *parent = (StageEntity *)ProcessManager::getObjectByID(this->_5b0);
+		if (parent != NULL) {
+			parent->_2cc = 0xff;
+		}
+	}
+	if (this->_5ac != 0) {
+		StageEntity *child = (StageEntity *)ProcessManager::getObjectByID(this->_5ac);
+		if (child != NULL) {
+			child->destroy(false);
+		}
+	}
+	if (this->_5e2 != -1) {
+		PlayerBase *player = (PlayerBase *)Game::getPlayer(this->_5e2);
+		this->_5e2 = -1;
+		player->_780 &= ~0x100000;
+		*(u32 *)player->_pad9 = 0;
+		data_ov000_020caccc[player->linked_player] = 0;
+	}
+	return 1;
+}
+
+bool Object39::func_ov066_02178598(s32 arg0)
+{
+	return (this->*_570)(arg0);
+}
+
+bool Object39::func_ov066_021785cc(bool (Object39::*arg0)(s32), s32 arg1)
+{
+	if (this->_570 != arg0) {
+		if (this->_570 != NULL) {
+			this->_5df = -1;
+			(this->*_570)(arg1);
+		}
+		this->_578 = this->_570;
+		this->_570 = arg0;
+		this->_5df = 0;
+		(this->*_570)(arg1);
+	}
+	return true;
+}
+
 void *Object39::create()
 {
 	return new Object39();
 }
 
 // 0x02178af0
-ActorProfile Object39_Profile = { Object39::create, 39, 53, NULL /* TODO: 0x021787ac */ };
+ActorProfile Object39_Profile = { Object39::create, 39, 53, Object39::loadResources };

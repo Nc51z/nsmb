@@ -1,4 +1,5 @@
 #include "Object71.hpp"
+#include "../Player/PlayerActor.hpp"
 
 extern u32 data_ov054_0216f71c[];
 
@@ -53,6 +54,15 @@ bool Object71::onUpdate_0()
 	this->_47d = -1;
 	this->destroyInactive(0);
 	return true;
+}
+
+void Object71::func_ov054_021674ec(PlayerActor *player)
+{
+	if ((BOOL)(player->actorType == 1) != FALSE) {
+		s8 id = player->linked_player;
+		(&this->_47c)[id] = id;
+		this->_47a = 4;
+	}
 }
 
 void *Object71::create()

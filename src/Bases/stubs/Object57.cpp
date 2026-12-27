@@ -1,4 +1,10 @@
 #include "Object57.hpp"
+#include "../Player/PlayerBase.hpp"
+
+static inline bool isInvincible(PlayerBase *player)
+{
+	return player->_79c != 0 || player->_7c1 != 0;
+}
 
 extern bool (Object57::*data_ov048_02148b80)();
 
@@ -59,6 +65,48 @@ bool Object57::onUpdate_0()
 		this->_3d2--;
 	}
 	return true;
+}
+
+bool Object57::func_ov048_021482ec(s32 offsetY)
+{
+	if (func_ov000_020a6d18(this->position.x, this->position.y + offsetY) == 0x10000004) {
+		return true;
+	}
+	if (data_ov000_020cace0[data_02085a7c] == 2 && data_ov000_020cae0c[data_02085a7c] > this->position.y + offsetY) {
+		return true;
+	}
+	return false;
+}
+
+void Object57::func_ov048_021483ec()
+{
+	for (u8 i = 0; i < 8; i++) {
+		if (this->_488[i] != 0) {
+			this->_4a8[i]++;
+			if (this->_4a8[i] >= 3) {
+				this->_4a8[i] = 0;
+				this->_4b8[i]++;
+				if (this->_4b8[i] >= 4) {
+					this->_488[i] = 0;
+				}
+			}
+		}
+	}
+}
+
+void Object57::_31()
+{
+	((PlayerBase *)Game::getPlayer(this->linked_player))->virt_25(this, 0, 0x4000, 0);
+}
+
+void Object57::damagePlayer(ActiveCollider *collider, PlayerBase *player)
+{
+	if (isInvincible(player)) {
+		return;
+	}
+	if (player->virt_25(this, 0, 0x4000, 0) && func_020202a0() == 1) {
+		this->_3d2 = 2;
+	}
 }
 
 void *Object57::create()

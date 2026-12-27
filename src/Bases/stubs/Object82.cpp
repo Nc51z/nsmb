@@ -1,5 +1,7 @@
 #include "Object82.hpp"
 
+extern bool (Object82::*data_ov111_0218a760)();
+
 extern bool (Object82::*data_ov111_0218a770)();
 
 void Object82::func_ov111_0218a280()
@@ -32,6 +34,44 @@ bool Object82::func_ov111_0218a124()
 		this->func_ov111_0218a1b4();
 	}
 	return true;
+}
+
+s32 Object82::onDestroy()
+{
+	this->collider.unlink();
+	return 1;
+}
+
+bool Object82::func_ov111_02189df8()
+{
+	if (this->_4d8 == 0) {
+		this->_4d8++;
+	} else if (this->_4d8 != -1) {
+		if (this->_4c8 == 0) {
+			if (this->_4cc != 0) {
+				this->_4cc--;
+				this->func_ov111_0218a1b4();
+			} else {
+				this->_4b8 -= 0x2000;
+				if (this->_4b8 <= 0) {
+					this->_4b8 = 0;
+					this->func_ov111_0218a2c8(&data_ov111_0218a760);
+				} else {
+					this->func_ov111_0218a1b4();
+				}
+			}
+		} else {
+			this->func_ov111_0218a1b4();
+		}
+		this->func_ov111_0218a160();
+	}
+	return true;
+}
+
+void Object82::func_ov111_0218a160()
+{
+	this->_48c = this->_4b8 + 0x10000;
+	this->collider.init(this, (Collider **)&this->_488, 0, 0, (u32)&this->_4a4);
 }
 
 void *Object82::create()

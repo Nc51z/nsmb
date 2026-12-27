@@ -9,7 +9,9 @@ class Object54 : public StageEntity {
 public:
 	ModelAnm _3f4;
 	Model _49c;
-	u8 _pad_52c[0x2c];
+	bool (Object54::*_52c)(s32); // 0x52c
+	bool (Object54::*_534)(s32); // 0x534
+	u8 _pad_53c[0x1c];
 	s32 _558; // 0x558
 	u8 _pad_55c[0x8];
 	s32 _564; // 0x564
@@ -20,7 +22,8 @@ public:
 	u16 _57e; // 0x57e
 	u8 _580; // 0x580
 	u8 _581; // 0x581
-	u8 _pad_582[0x2];
+	s8 _582; // 0x582
+	u8 _pad_583[0x1];
 	static void *create();
 	inline Object54() {};
 	inline ~Object54() {};
@@ -35,6 +38,10 @@ public:
 
 	virtual bool onUpdate_9();
 	virtual s32 onDestroy();
+	virtual void _42(u32, u32, u32, u8);
+	virtual void _11();
+	bool func_ov068_021774b8(bool (Object54::*)(s32), s32);
+	virtual void _19();
 };
 NTR_SIZE_GUARD(Object54, 0x584);
 

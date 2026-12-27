@@ -7,12 +7,17 @@
 // MainProfileTable slot 86  |  ov054  |  profile @ 0x0216dd40
 class Object86 : public Object257 {
 public:
-	u8 _pad0[0x1c];
+	u8 _pad_400[0x12];
+	u8 _412; // 0x412
+	u8 _413; // 0x413
+	u8 _pad_414[0x8];
 	Collider collider; // 0x41c
 	bool (Object86::**_488)(); // 0x488
 	u8 _pad_48c[0x8];
 	Vec3_32 _494; // 0x494
-	u8 _pad_4a4[0x7];
+	u8 _pad_4a4[0x4];
+	u16 _4a8; // 0x4a8
+	u8 _pad_4aa[0x1];
 	s8 _4ab; // 0x4ab
 
 	static void *create();
@@ -26,6 +31,8 @@ public:
 	virtual s32 onDestroy();
 	bool func_ov054_02159de0(bool (Object86::**)());
 	void func_ov054_02159d98();
+	virtual s32 onRender();
+	bool func_ov054_02159d0c();
 };
 NTR_SIZE_GUARD(Object86, 0x4ac);
 

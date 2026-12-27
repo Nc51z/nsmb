@@ -24,7 +24,7 @@ public:
 	u16 _5a2[3]; // 0x5a2
 	u8 _pad_5a8[0x6];
 	u16 _5ae; // 0x5ae
-	u8 _pad_5b0[0x2];
+	u16 _5b0; // 0x5b0
 	u16 _5b2; // 0x5b2
 	u8 _pad_5b4[0x6];
 	u16 _5ba; // 0x5ba
@@ -61,6 +61,10 @@ public:
 	void func_ov054_0215d7e8(void *);
 	void func_ov054_0215d754(Ns3dCmdFunc);
 	void func_ov054_0215d44c();
+	void func_ov054_0215db94();
+	void func_ov054_0215dda4(u16);
+	virtual void onMegaGroundPound();
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object69, 0x5c0);
 

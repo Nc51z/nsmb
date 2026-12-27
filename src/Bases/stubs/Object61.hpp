@@ -12,7 +12,11 @@ public:
 	u16 _418; // 0x418
 	u16 _41a; // 0x41a
 	u16 _41c; // 0x41c
-	u8 _pad_41e[0x5];
+	u8 _41e; // 0x41e
+	u8 _41f; // 0x41f
+	u8 _420; // 0x420
+	u8 _421; // 0x421
+	u8 _pad_422[0x1];
 	u8 _423; // 0x423
 	u8 _pad_424[0x2];
 	s8 _426; // 0x426
@@ -32,6 +36,8 @@ public:
 	void func_ov078_0217ae78(s32);
 	void func_ov078_0217add4(s32, s32);
 	bool func_ov078_0217b060(Actor *);
+	virtual s32 onCreate();
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object61, 0x428);
 

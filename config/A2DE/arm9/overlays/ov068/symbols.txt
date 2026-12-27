@@ -1,7 +1,7 @@
 _ZN8Object54D1Ev kind:function(arm,size=0x78) addr:0x021759a0
 _ZN8Object54D0Ev kind:function(arm,size=0x80) addr:0x02175a18
 _ZN8Object543_30Ev kind:function(arm,size=0xf8) addr:0x02175a98
-_ZN8Object543_42Emmmm kind:function(arm,size=0x28) addr:0x02175b90
+_ZN8Object543_42Emmmh kind:function(arm,size=0x28) addr:0x02175b90
 _ZN8Object543_11Ev kind:function(arm,size=0x38) addr:0x02175bb8
 _ZN8Object543_21Ev kind:function(arm,size=0xcc) addr:0x02175bf0
 _ZN8Object549onDestroyEv kind:function(arm,size=0x5c) addr:0x02175cbc
@@ -29,7 +29,7 @@ _ZN8Object5410onUpdate_9Ev kind:function(arm,size=0x4c) addr:0x021771b0
 _ZN8Object543_17Ev kind:function(arm,size=0x120) addr:0x021771fc
 func_ov068_0217731c kind:function(arm,size=0x138) addr:0x0217731c
 func_ov068_02177454 kind:function(arm,size=0x64) addr:0x02177454
-func_ov068_021774b8 kind:function(arm,size=0xfc) addr:0x021774b8
+_ZN8Object5419func_ov068_021774b8EMS_FhlEl kind:function(arm,size=0xfc) addr:0x021774b8
 _ZN8Object546createEv kind:function(arm,size=0x48) addr:0x021775b4
 _ZN9Object147D1Ev kind:function(arm,size=0x90) addr:0x021775fc
 _ZN9Object147D0Ev kind:function(arm,size=0x98) addr:0x0217768c

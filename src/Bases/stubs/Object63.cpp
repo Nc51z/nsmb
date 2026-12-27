@@ -1,5 +1,6 @@
 #include "Object63.hpp"
 #include "../Player/PlayerActor.hpp"
+#include "Object117.hpp"
 
 extern u16 data_ov080_0217d2f0[];
 
@@ -85,6 +86,21 @@ bool Object63::func_ov080_0217be58(Actor *actor)
 	return false;
 }
 
+bool Object63::loadResources()
+{
+	Object117::loadResources();
+	return true;
+}
+
+s32 Object63::onCreate()
+{
+	this->_410 = this->settings >> 8;
+	this->visible = false;
+	this->collisionType = 1;
+	this->func_ov080_0217bf10(&data_ov080_0217db10);
+	return 1;
+}
+
 void *Object63::create()
 {
 	return new Object63();
@@ -93,4 +109,4 @@ void *Object63::create()
 bool (Object63::*data_ov080_0217db10)() = &Object63::func_ov080_0217bad0;
 
 // 0x0217d810
-ActorProfile Object63_Profile = { Object63::create, 63, 77, NULL /* TODO: 0x0217bf9c */ };
+ActorProfile Object63_Profile = { Object63::create, 63, 77, Object63::loadResources };

@@ -1,4 +1,7 @@
 #include "Object70.hpp"
+#include "../Player/PlayerBase.hpp"
+
+extern "C" s32 func_ov010_020e69a4(u32, Vec3_32 *, s32, u8, Vec3_32 *);
 
 extern s16 data_ov000_020c4ed0[];
 extern s16 data_ov000_020c4ed0[];
@@ -129,6 +132,50 @@ void Object70::func_ov056_02174e50()
 	if (this->rotateToTarget((s16 *)data_ov000_020c4ec8, data_ov000_020c4ed0)) {
 		this->_68c = 0;
 	}
+}
+
+void Object70::func_ov056_02174aa4()
+{
+	if ((this->_2cc == 0x7c || this->_2cc == 0x34) && this->_68c == 0 && this->_68a == 0) {
+		if (this->modelAnm.animID != 0) {
+			this->modelAnm.init(0, 0, 0x1000, 0);
+		}
+		this->_68a = 1;
+		this->_690 = 1;
+	}
+	this->func_ov056_02174b24();
+}
+
+void Object70::func_ov056_02174d98(u32)
+{
+	if (this->_696 >= 0) {
+		((PlayerBase *)Game::getPlayer(this->_696))->func_ov011_0212bbcc();
+		this->_696 = -1;
+	}
+	if (this->_697 >= 0) {
+		((PlayerBase *)Game::getPlayer(this->_697))->func_ov011_0212bbcc();
+		this->_697 = -1;
+	}
+}
+
+void Object70::func_ov056_02174de4(u32 id)
+{
+	PlayerBase *player = (PlayerBase *)Game::getPlayer(id);
+	if ((*(u32 *)((u8 *)player + 0x24c) & 0x1f40) != 0 && player->_2be == this->_2be) {
+		(&this->_696)[id] = id;
+		player->velH = 0;
+		player->func_ov011_0212bf64();
+	} else {
+		(&this->_696)[id] = -1;
+	}
+}
+
+void Object70::func_ov056_02174e90()
+{
+	Vec3_32 pos(this->_630);
+	Vec3_32 scale(0x1000);
+	func_ov010_020e69a4(2, &pos, 0, this->direction, &scale);
+	func_02012398(0x135, &this->position);
 }
 
 void *Object70::create()

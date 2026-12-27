@@ -1,5 +1,6 @@
 #include "Object59.hpp"
 #include "../Player/PlayerActor.hpp"
+#include "Object39.hpp"
 
 extern bool (Object59::*data_ov066_02178c20)();
 
@@ -60,6 +61,71 @@ bool Object59::func_ov066_02175ec4(Actor *actor)
 		return true;
 	}
 	return false;
+}
+
+s32 Object59::onCreate()
+{
+	u32 settings = this->settings;
+	this->_40c = settings & 0xf;
+	this->_40e = (settings >> 4) & 0xf;
+	this->_40d = settings >> 8;
+	this->visible = false;
+	this->collisionType = 1;
+	this->func_ov066_02175f7c(&data_ov066_02178c20);
+	return 1;
+}
+
+void Object59::func_ov066_02175d78(StageEntity *player)
+{
+	if (player != NULL) {
+		player->_2ca = 1;
+	}
+}
+
+void Object59::func_ov066_02175d8c(PlayerBase *player, u32 second)
+{
+	if (this->_2cc != 0) {
+		return;
+	}
+	if (second == 0) {
+		if (this->_3f8 != 0) {
+			return;
+		}
+		if (this->_408 != 0) {
+			this->_408--;
+			return;
+		}
+		this->_400 = this->func_ov066_02175e28(player)->guid;
+		this->_408 = 0x80;
+	} else {
+		if (this->_3fc != 0) {
+			return;
+		}
+		if (this->_40a != 0) {
+			this->_40a--;
+			return;
+		}
+		this->_404 = this->func_ov066_02175e28(player)->guid;
+		this->_40a = 0x80;
+	}
+}
+
+StageEntity *Object59::func_ov066_02175e28(PlayerBase *player)
+{
+	Vec3_32 pos(0, this->position.y, 0x80000);
+	s8 id = player->linked_player;
+	u32 settings = this->_40e | 0x110;
+	if (this->_40c == 0) {
+		settings |= 0x2000;
+	} else {
+		settings |= id << 12;
+	}
+	pos.x = data_ov000_020cae1c[id] + data_ov000_020cada4[id] + 0x8000;
+	StageEntity *actor = StageEntity::func_ov000_0209c178(0x28, settings, &pos);
+	if (actor != NULL) {
+		((Object39 *)actor)->_5b0 = this->guid;
+	}
+	return actor;
 }
 
 void *Object59::create()

@@ -1,5 +1,10 @@
 #include "Object86.hpp"
 
+extern u8 data_ov054_0216c130[];
+extern bool (Object86::*data_ov054_021717c0)();
+extern bool (Object86::*data_ov054_021717b8)();
+extern "C" void func_ov010_020cefd0(void *);
+
 extern bool (Object86::*data_ov054_021717c8)();
 
 s32 Object86::onDestroy()
@@ -28,6 +33,28 @@ bool Object86::func_ov054_02159de0(bool (Object86::**arg0)())
 		(this->**_488)();
 	}
 	return true;
+}
+
+s32 Object86::onRender()
+{
+	drawSprite(data_ov011_0212f180[data_ov054_0216c130[this->_4a8 & 1]], this->position.x, this->position.y + (this->_3f4.y << 3), 0x20, 0, 0, &this->_3f4, 0, 0, 0);
+	return 1;
+}
+
+bool Object86::func_ov054_02159d0c()
+{
+	if (this->_412 != 0 && this->_488 == &data_ov054_021717c8) {
+		this->func_ov054_02159de0(&data_ov054_021717c0);
+		return true;
+	}
+	if (this->_413 == 2 && this->_488 == &data_ov054_021717c8) {
+		this->func_ov054_02159de0(&data_ov054_021717b8);
+		return true;
+	}
+	if (this->_413 == 1) {
+		func_ov010_020cefd0(this);
+	}
+	return false;
 }
 
 void *Object86::create()

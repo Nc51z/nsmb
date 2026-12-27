@@ -17,10 +17,16 @@ class Object82 : public Unk_ov111_0218a638 {
 public:
 	u8 _pad0[0x1c];
 	Collider collider; // 0x41c
-	u8 _pad1[0x1c];
+	s32 _488; // 0x488
+	s32 _48c; // 0x48c
+	u8 _pad_490[0x14];
 	Vec3_32 _4a4; // 0x4a4
 	bool (Object82::**_4b4)(); // 0x4b4
-	u8 _pad_4b8[0x20];
+	s32 _4b8; // 0x4b8
+	u8 _pad_4bc[0xc];
+	s32 _4c8; // 0x4c8
+	s32 _4cc; // 0x4cc
+	u8 _pad_4d0[0x8];
 	s8 _4d8; // 0x4d8
 	u8 _pad_4d9[0x3];
 
@@ -34,6 +40,8 @@ public:
 	bool func_ov111_0218a2c8(bool (Object82::**)());
 	void func_ov111_0218a280();
 	void func_ov111_0218a1b4();
+	void func_ov111_0218a160();
+	virtual s32 onDestroy();
 };
 NTR_SIZE_GUARD(Object82, 0x4dc);
 

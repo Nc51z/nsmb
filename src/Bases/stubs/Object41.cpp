@@ -1,4 +1,5 @@
 #include "Object41.hpp"
+#include "../Player/PlayerActor.hpp"
 
 extern bool (Object41::*data_ov071_021799a8)();
 
@@ -92,6 +93,35 @@ bool Object41::func_ov071_021773dc(bool (Object41::**arg0)())
 		(this->**_548)();
 	}
 	return true;
+}
+
+bool Object41::func_ov071_02175cc4()
+{
+	FxRect rect;
+	rect.x = this->viewOffset.x << 12;
+	rect.y = this->viewOffset.y << 12;
+	rect.halfWidth = this->activeSize.x << 11;
+	rect.halfHeight = this->activeSize.y << 11;
+	if (!StageEntity::func_ov000_0209ae88(&this->position, &rect, this->_2be)) {
+		return false;
+	}
+	this->destroy(this->_3e4);
+	return true;
+}
+
+bool Object41::func_ov071_0217707c(PlayerActor *player)
+{
+	return this->isPlayerInZone(player, this->_5ac) != false;
+}
+
+bool Object41::func_ov071_02177128()
+{
+	FxRect rect;
+	rect.x = this->viewOffset.x << 12;
+	rect.y = this->viewOffset.y << 12;
+	rect.halfWidth = this->renderSize.x << 11;
+	rect.halfHeight = this->renderSize.y << 11;
+	return func_0200ae9c(&this->position, &rect, data_02085a7c) != 0;
 }
 
 void *Object41::create()

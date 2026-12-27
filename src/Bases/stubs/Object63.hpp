@@ -29,6 +29,8 @@ public:
 	void func_ov080_0217bd28(s32);
 	bool func_ov080_0217be58(Actor *);
 	void func_ov080_0217bc84(s32, s32);
+	virtual s32 onCreate();
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object63, 0x414);
 

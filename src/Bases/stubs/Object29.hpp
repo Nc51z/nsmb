@@ -34,6 +34,10 @@ public:
 	virtual bool onUpdate_0();
 	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
 	void func_ov067_02175a00();
+	virtual void _23();
+	virtual void _22();
+	virtual void _21();
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object29, 0x4d4);
 

@@ -14,7 +14,9 @@ public:
 	Collider collider; // 0x570
 	ActiveCollider _5dc; // 0x5dc
 	ActiveCollider _68c; // 0x68c
-	u8 _pad_73c[0x1f];
+	u8 _pad_73c[0x14];
+	u16 _750; // 0x750
+	u8 _pad_752[0x9];
 	s8 _75b; // 0x75b
 
 	static void *create();
@@ -34,6 +36,7 @@ public:
 	void func_ov012_0213042c();
 	virtual s32 onDestroy();
 	static bool loadResources();
+	static void func_ov012_0213082c(ActiveCollider *, ActiveCollider *);
 };
 NTR_SIZE_GUARD(Object36, 0x75c);
 
