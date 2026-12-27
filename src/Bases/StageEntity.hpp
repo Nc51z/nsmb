@@ -174,7 +174,8 @@ public:
 	u8 _3d2; /* 0x3D2 */
 	u8 Pad5[0x3];
 	u8 *_3d8; /* 0x3D8 */
-	u8 _pad4[0x2];
+	u8 _3dc; /* 0x3DC */
+	u8 _3dd; /* 0x3DD */
 	u8 _3de; /* 0x3DE */
 	u8 _3df; /* 0x3DF */
 	u8 _3e0; /* 0x3E0 */
