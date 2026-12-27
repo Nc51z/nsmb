@@ -485,7 +485,7 @@ void Item::func_ov010_020d3144(s32 index)
 bool Item::func_ov010_020d438c()
 {
 	this->applyVelocity();
-	if (this->_568 - 0x8000 <= this->position.y) {
+	if (this->position.y >= this->_568 - 0x8000) {
 		if (this->_57c != 3) {
 			this->activeCollider.link();
 		}
