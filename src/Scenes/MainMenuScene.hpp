@@ -16,12 +16,15 @@ struct SaveState {
 	u32 currentWorld;
 };
 
+class Actor;
 class TitleScreenCutscene
 {
       public:
 	u32 _00;
 	s32 step; /* 0x04: current step of the title screen cutscene */
-	u8 _pad0[0x28];
+	u8 _pad0[0x10];
+	Actor *_18;
+	u8 _pad3[0x14];
 	void *_30;
 	void *_34;
 	u8 _pad1[0x8c];
