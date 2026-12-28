@@ -10,14 +10,25 @@ struct Point224 {
 };
 
 struct UnkRoundPlatform {
-	u8 _pad_00[0x3c];
+	u8 _pad_00[0x10];
+	struct UnkRoundRider *riders; // 0x10
+	u8 _pad_14[0x28];
 	s32 speed; // 0x3c
+	u8 _pad_40[0xe];
+	u16 flags; // 0x4e
+	u8 _pad_50[0x5];
+	u8 _55; // 0x55
+	u8 _pad_56[0x6];
+	s32 x; // 0x5c
+	s32 y; // 0x60
 };
 
 struct UnkRoundRider {
 	u32 _0; // 0x00
 	Actor *actor; // 0x04
-	u8 _pad_08[0x14];
+	u8 _pad_08[0x4];
+	UnkRoundRider *next; // 0x0c
+	u8 _pad_10[0xc];
 	s32 distance; // 0x1c
 };
 
@@ -60,6 +71,7 @@ public:
 	virtual bool onHeapCreated();
 	s32 func_ov119_0218dde8(s32 x);
 	virtual s32 onCreate();
+	virtual bool onUpdate_0();
 	virtual s32 onRender();
 	virtual s32 onDestroy();
 	bool func_ov119_0218cc74(s32 i);

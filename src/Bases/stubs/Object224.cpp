@@ -1,14 +1,26 @@
 #include "Object224.hpp"
+#include "../Player/PlayerBase.hpp"
 
 extern "C" {
+	void func_0201b420(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, u8);
 	bool func_0201c01c(void *);
+	bool func_0201c080(void *);
 	void func_ov000_020acf50(u32, s16, u32);
+	bool func_ov010_020f9fdc(void *, u32);
 	void func_ov010_020fa33c(void *, u8, Vec3_32 *, Vec3_32 *, s32 *, u32, u32);
 }
 extern u32 data_02085abc;
 extern u8 data_ov000_020cace8;
 extern u32 data_ov119_0218e110[];
 extern s32 data_ov119_0218e124[];
+extern u8 data_ov119_0218e0e0[];
+extern s8 data_ov119_0218e0e4[];
+extern s16 data_ov119_0218e0e8[];
+extern s16 data_ov119_0218e0f0[];
+extern s16 data_ov119_0218e0f8[];
+extern s32 data_ov119_0218e100[];
+extern AcConfig data_ov119_0218e14c;
+extern s32 data_ov000_020cae60[];
 extern s32 data_ov119_0218e138[];
 
 void Object224::pendingDestroy()
@@ -98,7 +110,7 @@ s32 Object224::onCreate()
 		}
 		this->swingTimers[i] = ((Wifi::random() & 0x7fff) * 15) >> 15;
 		if (i != 0) {
-						this->segments[i].x = this->segments[i - 1].x - data_ov119_0218e124[this->types[i - 1]];
+			this->segments[i].x = this->segments[i - 1].x - data_ov119_0218e124[this->types[i - 1]];
 			this->segments[i].y = this->func_ov119_0218dde8(this->segments[i].x);
 			this->segments[i].z = this->position.z;
 		} else {
@@ -114,6 +126,210 @@ s32 Object224::onCreate()
 	}
 	this->collisionType = 1;
 	return 1;
+}
+
+bool Object224::onUpdate_0()
+{
+	s32 x = this->segments[0].x + 0x50000;
+	if (x < data_ov000_020cae60[1]) {
+		if (x > data_ov000_020cae1c[0] + data_ov000_020cada4[0]) {
+			func_ov000_020acf50(data_ov000_020cad40, x >> 12, 0);
+		}
+	} else {
+		func_ov000_020acf50(data_ov000_020cad40, 0, 0);
+	}
+	if ((u16)(((u16 *)&this->_3f4)[0x15] & 8) == 0 && this->_2cd == 0) {
+		this->waveCount++;
+		if (this->waveCount > 2) {
+			this->waveCount = 0;
+			if (this->nextWaveType == 0) {
+				this->waveType = 1;
+			} else {
+				this->waveType = 0;
+			}
+		} else {
+			this->waveType = 0;
+		}
+		this->_2cd = data_ov119_0218e0e0[this->waveType];
+		this->waveAngleSpeed = data_ov119_0218e0e8[this->waveType];
+	}
+	if (func_ov010_020f9fdc(&this->_3f4, 0)) {
+		if ((u16)(((u16 *)&this->_3f4)[0x16] & 0x400) != 0) {
+			this->nextWaveType = 3;
+		} else {
+			this->nextWaveType = 0;
+		}
+	}
+	this->position.x = this->_424.x;
+	this->position.y = this->_424.y;
+	this->position.z = this->_424.z;
+	this->waveAngle += this->waveAngleSpeed;
+	if (this->waveAngle < 0) {
+		this->waveAngle = 0;
+		this->waveAngleSpeed = 0;
+	}
+	if (this->waveAngle != 0) {
+		this->waveHeights[this->waveIndex] = _FixedMul(data_ov119_0218e100[this->waveType], _FixedSinCosTbl[(this->waveAngle >> 4) * 2]) >> 12;
+		this->waveTypes[this->waveIndex] = this->waveType;
+	} else {
+		this->waveHeights[this->waveIndex] = 0;
+		this->waveTypes[this->waveIndex] = 3;
+	}
+	s32 i;
+	s16 *height;
+	UnkRoundRider *rider;
+	for (i = 0; i < 29; i++) {
+		this->swingTimers[i]++;
+		s32 index = (s16)(this->waveIndex - i * 8);
+		if (index < 0) {
+			index = (s16)(index + 232);
+		}
+		if (i != 0) {
+			s32 last = i - 1;
+			this->segments[i].x = this->segments[last].x - data_ov119_0218e124[this->types[last]];
+			this->segments[i].y = this->func_ov119_0218dde8(this->segments[i].x) + (this->waveHeights[index] << 12);
+			height = &this->waveHeights[index];
+		} else {
+			this->segments[i].x = this->position.x;
+			this->segments[i].y = this->_424.y + (this->waveHeights[index] << 12);
+			height = &this->waveHeights[index];
+		}
+		if (this->swingTimers[i] & 0x10) {
+			this->segments[i].y += 0x800;
+		} else {
+			this->segments[i].y -= 0x800;
+		}
+		this->wasVisible[(u32)i] = this->isVisible[(u32)i];
+		this->isVisible[(u32)i] = this->func_ov119_0218cc74(i);
+		if (this->wasVisible[(u32)i] == 0 && this->isVisible[(u32)i] != 0) {
+			this->_1c44[i].unlink();
+			func_0201c01c(&this->_bdc[i]);
+			if (i == 0) {
+				func_0201c01c(&this->_bdc[29]);
+			}
+		} else if (this->wasVisible[(u32)i] != 0 && this->isVisible[(u32)i] == 0) {
+			s32 y = this->offsets[i].y;
+			s32 x = this->offsets[i].x;
+			func_0201b420(&this->_bdc[i], this, data_ov119_0218e138[this->types[i]], x, y, x, y, -0x4000, 0, 0x10000, 1);
+			this->_bdc[i]._55 = 0xb;
+			this->_bdc[i].flags = 0x11;
+			func_0201c080(&this->_bdc[i]);
+			if (i == 0) {
+				s32 headY = this->offsets[(u32)i].y - 0x2000;
+				s32 headX = this->offsets[(u32)i].x + 0x2e000;
+				func_0201b420(&this->_bdc[29], this, 0x12000, headX, headY, headX, headY, -0x4000, 0, 0x10000, 1);
+				this->_bdc[29]._55 = 0xb;
+				this->_bdc[29].flags = 0x11;
+				func_0201c080(&this->_bdc[29]);
+			}
+			this->_1c44[i].init(this, data_ov119_0218e14c, 0);
+			this->_1c44[i].link();
+		}
+		this->offsets[i] = this->segments[i].sub(&this->position);
+		if (this->isVisible[(u32)i] == 0) {
+			s32 y = this->offsets[i].y;
+			s32 x = this->offsets[i].x;
+			this->_bdc[i].setPosition(x, y);
+			rider = this->_bdc[i].riders;
+			if (rider != NULL) {
+				s32 previous = index - 8;
+				do {
+					Actor *actor = rider->actor;
+					if (actor != NULL) {
+						s32 wave = previous;
+						u8 type = this->waveTypes[index];
+						this->_bdc[i].flags &= ~0x40;
+						if (previous < 0) {
+							wave += 232;
+						}
+						bool isPlayer = actor->actorType == 1;
+						if (isPlayer) {
+							if (type == 2) {
+								if (*height > this->waveHeights[wave] && *height << 12 > data_ov119_0218e100[type] >> 1) {
+									((PlayerBase *)actor)->func_ov011_0212beb8(data_ov119_0218e0f8[type], data_ov119_0218e0e4[type], 0, 1, 0);
+								}
+								this->_bdc[i].flags |= 0x40;
+							}
+						} else {
+							if (type == 2) {
+								if (*height > this->waveHeights[wave] && *height << 12 > data_ov119_0218e100[type] >> 1) {
+									actor->velocity.y = data_ov119_0218e0f0[type];
+								}
+								this->_bdc[i].flags |= 0x40;
+							}
+						}
+					}
+					rider = rider->next;
+				} while (rider != NULL);
+			}
+			((Platform *)&this->_bdc[i])->update();
+			((Platform *)&this->_bdc[i])->resolveCollision();
+			if (i == 0) {
+				this->_bdc[29].setPosition(this->offsets[i].x + 0x2e000, this->offsets[i].y - 0x2000);
+				rider = this->_bdc[29].riders;
+				if (rider != NULL) {
+					s32 previous = index - 8;
+					do {
+						Actor *actor = rider->actor;
+						if (actor != NULL) {
+							s32 wave = previous;
+							u8 type = this->waveTypes[index];
+							this->_bdc[29].flags &= ~0x40;
+							if (previous < 0) {
+								wave += 232;
+							}
+							bool isPlayer = actor->actorType == 1;
+							if (isPlayer) {
+								if (type == 2) {
+									if (*height > this->waveHeights[wave] && *height << 12 > data_ov119_0218e100[type] >> 1) {
+										((PlayerBase *)actor)->func_ov011_0212beb8(data_ov119_0218e0f8[type], data_ov119_0218e0e4[type], 0, 1, 0);
+									}
+									this->_bdc[29].flags |= 0x40;
+								}
+							} else {
+								if (type == 2) {
+									if (*height > this->waveHeights[wave] && *height << 12 > data_ov119_0218e100[type] >> 1) {
+										actor->velocity.y = data_ov119_0218e0f0[type];
+									}
+									this->_bdc[29].flags |= 0x40;
+								}
+							}
+						}
+						rider = rider->next;
+					} while (rider != NULL);
+				}
+				((Platform *)&this->_bdc[29])->update();
+				((Platform *)&this->_bdc[29])->resolveCollision();
+			}
+			y = this->offsets[i].y;
+			s32 radius = data_ov119_0218e138[this->types[(u32)i]];
+			x = this->offsets[i].x;
+			this->_1c44[i].rect.x = x;
+			this->_1c44[i].rect.y = y - radius + 0x8000;
+			radius = data_ov119_0218e138[this->types[(u32)i]];
+			this->_1c44[i].rect.halfWidth = radius;
+			this->_1c44[i].rect.halfHeight = radius;
+			this->_1c44[i].resetCollisionState();
+		}
+		this->lastSegments[i].x = this->segments[i].x;
+		this->lastSegments[i].y = this->segments[i].y;
+		this->lastSegments[i].z = this->segments[i].z;
+	}
+	this->modelAnm.update();
+	if (this->blinkTimer != 0) {
+		this->blinkTimer--;
+	} else {
+		this->animationCtrl.update();
+		if (this->animationCtrl.finished()) {
+			this->animationCtrl.setFrame(0);
+			this->blinkTimer = 0x60;
+		}
+	}
+	this->waveIndex++;
+	if (this->waveIndex >= 232) {
+		this->waveIndex -= 232;
+	}
+	return true;
 }
 
 s32 Object224::onRender()
