@@ -69,6 +69,7 @@ public:
 	static void func_ov008_020d24b0(struct RenderState* state);
 	void func_ov008_020d24c8();
 	bool func_ov008_020d29a0();
+	void func_ov008_020d2694(BOOL showParticles);
 	void func_ov008_020d2b68();
 	bool func_ov008_020d2be4();
 	bool func_ov008_020d2c54();
@@ -213,7 +214,7 @@ public:
 	u32 unk20E8;
 	u32 unk20EC;
 	u32 unk20F0;
-	u32 unk20F4;
+	fx32 unk20F4;
 	fx32 lastHeights[2];
 
 	u32 entityTypes[2];
@@ -230,7 +231,7 @@ public:
 	u32 unk2210; // Related to music-based tree animation
 	u32 unk2214;
 	u32 unk2218;
-	u32 taskStep;
+	s32 taskStep;
 	s32 unk2220;
 	u32 unk2224;
 	s32 envParticleIDs[2];

@@ -22,6 +22,13 @@ struct RenderState {
 extern const u8 data_ov008_020e2e3c[5];
 extern const u8 data_ov008_020e2e44[];
 extern u32 data_ov008_020e93ec[];
+extern u32 data_ov008_020e955c[4];
+extern u32 data_ov008_020e95a8[8];
+extern u32 data_ov008_020e95e8[][3];
+extern s32 data_ov008_020e960c[];
+extern s32 data_ov008_020e9760[];
+extern s32 data_ov008_020e97f0[];
+extern s8 data_ov008_020e5a2c;
 extern u32 data_ov008_020e943c[];
 extern u32 data_ov008_020e952c[];
 extern fx32 data_ov008_020e956c[];
@@ -29,19 +36,28 @@ extern s32 data_ov008_020e95c8[];
 extern u8 data_ov008_020ee388;
 extern u8 data_ov008_020ee38c;
 extern bool data_ov008_020ee394;
+extern u8 data_ov008_020ee398;
+extern u8 data_ov008_020ee39c;
+extern u8 data_ov008_020ee3a0;
+extern u8 data_ov008_020ee3a4;
 extern u8 data_ov008_020ee3a8;
 extern bool data_ov008_020ee3ac;
 extern u8 data_ov008_020ee3b0;
 extern s32 data_ov008_020ee3c4;
 extern BOOL data_ov008_020ee3d0;
+extern fx32 data_ov008_020ee3dc;
 extern fx32 data_ov008_020ee3e0;
 extern fx32 data_ov008_020ee3e8;
+extern fx32 data_ov008_020ee3ec;
+extern void* data_ov008_020ee3f4;
+extern fx32 data_ov008_020ee410;
 extern BOOL data_ov008_020ee414;
 extern Mat4x3 data_ov000_020caa54;
 extern LevelStates data_02085acc;
 extern u32 data_02085a9c;
 
 namespace WM {
+	extern u32 dialogMsgID;
 	extern u32 wxFlags;
 }
 
@@ -53,6 +69,17 @@ namespace Nitro {
 
 extern "C" {
 void func_02012314(u32, u32);
+s32 func_02012a20();
+void* func_02014a9c();
+void func_02016268(void*, u32);
+s32 func_02044120(Vec3_32*, const Vec3_32*, s32, s32, s32);
+u8* func_ov008_020cdc30(u32 messageID, BOOL, void* bmg);
+s32 func_ov008_020cdcf8();
+s32 func_ov008_020cdec0();
+u32 func_ov008_020ce12c(u32);
+void func_ov008_020ce22c();
+u32 func_ov008_020ce298(u32 world);
+void func_ov008_020ced20();
 s32 func_020201b8(u32);
 void func_02022a50(u32, Vec3_32*, fx32*, s32);
 u32 func_02022890(u32, u32, Vec3_32*, u32, u32, u32, u32);
@@ -133,6 +160,8 @@ WmController::WmController() {}
 
 WmController::~WmController() {}
 
+
+void func_020122d0(u32, u32, u32);
 
 static inline u16 pressedKeys() {
 	return Input::consoleKeys[Input::localConsoleID][0];
@@ -255,15 +284,16 @@ void WmController::func_ov008_020d24c8() {
 	s32 count = 0;
 	u32 world = save.game.currentWorld;
 	for (s32 i = 0; i < (s32)wxNodeCount; i++) {
+		u8 index = i;
 		Node* node = &wxNodes[i];
 		if (node->type == NT_ToadHousePurple || node->type == NT_Arrow) {
 			continue;
 		}
-		if ((u8)(save.game.nodeStates[world][(u8)i] & NS_Completed)) {
+		if ((u8)(save.game.nodeStates[world][index] & NS_Completed)) {
 			continue;
 		}
 		u32 state = 1;
-		NodeLink* link = node->links;
+		NodeLink* link = wxNodes[i].links;
 		while (true) {
 			if (link->node == 0xff) {
 				break;
@@ -275,7 +305,10 @@ void WmController::func_ov008_020d24c8() {
 			link++;
 		}
 		if (this->nodeStates[i] != 3 && state == 3 && (u16)(node->flag & NF_Course)) {
-			Vec3_32 pos(wxPoints[i].x << 12, wxPoints[i].y << 12, wxPoints[i].z << 12);
+			Vec3_32 pos;
+			pos.x = wxPoints[i].x << 12;
+			pos.y = wxPoints[i].y << 12;
+			pos.z = wxPoints[i].z << 12;
 			this->nodeParticles[count][0] = func_02022890(this->nodeParticles[count][0], 26, &pos, 0, 0, 0, 0);
 			count++;
 			if (count >= 2) {
@@ -328,16 +361,84 @@ bool WmController::func_ov008_020d29a0() {
 
 }
 
+// Updates the state of each level, with particles on the ones just unlocked.
+void WmController::func_ov008_020d2694(BOOL showParticles) {
+
+	Vec3_32 pos;
+	u32 world = save.game.currentWorld;
+	for (s32 i = 0; i < (s32)wxNodeCount; i++) {
+		u8 index = i;
+		Node* node = &wxNodes[i];
+		u8 type = node->type;
+		if (type == NT_ToadHousePurple) {
+			if ((u8)(save.game.nodeStates[world][index] & NS_Completed)) {
+				this->nodeStates[i] = 0;
+			} else {
+				this->nodeStates[i] = 4;
+			}
+			continue;
+		}
+		if (type == NT_Arrow) {
+			if (this->toadHouseStates[this->unk22F1] & 0x10) {
+				this->nodeStates[i] = 3;
+				if (this->unk22F0) {
+					this->unk22F0 = 0;
+					pos.x = wxPoints[i].x << 12;
+					pos.y = wxPoints[i].y << 12;
+					pos.z = wxPoints[i].z << 12;
+					func_02022b64(25, &pos);
+					func_02012398(0x32, NULL);
+				}
+			} else {
+				this->nodeStates[i] = 2;
+			}
+			continue;
+		}
+		if ((u8)(save.game.nodeStates[world][index] & NS_Completed)) {
+			if (!(save.game.completion & 1) && (u8)(type - NT_ToadHouseRed) <= NT_ToadHouseYellow - NT_ToadHouseRed) {
+				this->nodeStates[i] = 1;
+			} else {
+				this->nodeStates[i] = 0;
+			}
+			continue;
+		}
+		u32 state = 1;
+		NodeLink* link = wxNodes[i].links;
+		while (true) {
+			if (link->node == 0xff) {
+				break;
+			}
+			if ((u8)(save.game.pathStates[world][link->path] & PS_Unlocked)) {
+				state = 3;
+				if ((save.game.completion & 1) && (u8)(type - NT_ToadHouseRed) <= NT_ToadHouseYellow - NT_ToadHouseRed) {
+					state = 0;
+				}
+				break;
+			}
+			link++;
+		}
+		if (showParticles && this->nodeStates[i] != 3 && state == 3 && (u16)(node->flag & NF_Course)) {
+			pos.x = wxPoints[i].x << 12;
+			pos.y = wxPoints[i].y << 12;
+			pos.z = wxPoints[i].z << 12;
+			func_02022b64(25, &pos);
+			func_02012398(0x32, NULL);
+		}
+		this->nodeStates[i] = state;
+	}
+
+}
+
 // Looks for a map enemy on the current node.
 void WmController::func_ov008_020d2b68() {
 
 	u32 world = save.game.currentWorld;
 	u8 type = 0xff;
-	u8 node = save.game.currentWorldNode;
+	u32 node = save.game.currentWorldNode;
 	Entity* entities = wxEntities;
 	for (s32 i = 0; i < 2; i++) {
-		if (node == save.game.mapEntities[world][i].node) {
-			type = entities[i].type;
+		if ((u8)node == save.game.mapEntities[world][i].node) {
+			type = wxEntities[i].type;
 		}
 	}
 	data_ov008_020ee3a8 = type;
@@ -445,6 +546,114 @@ void WmController::issueTask(u32 taskID) {
 
 }
 
+// Unlocks the infinite lives.
+void WmController::func_ov008_020d3304() {
+
+	if (!data_ov008_020ee3d0) {
+		return;
+	}
+	Vec3_32 pos;
+	Vec3_32 target;
+	switch (this->taskStep) {
+
+	case 0:
+	case 3:
+		this->unk2220--;
+		if (this->unk2220 % 18 < 9) {
+			data_ov008_020ee3a0 = 1;
+		} else {
+			data_ov008_020ee3a0 = 0;
+		}
+		if (this->unk2220 == 0) {
+			data_ov008_020ee3a0 = 0;
+			this->taskStep = 1;
+		}
+		break;
+
+	case 1: {
+		pos.x = data_ov008_020ee3e8;
+		pos.y = data_ov008_020ee3dc;
+		pos.z = this->unk20E4;
+		target.x = this->unk20E8;
+		target.y = this->unk20F0;
+		target.z = this->unk20EC;
+		s32 distance = func_02044120(&pos, &target, this->unk1ED4.x, this->unk1ED4.y, this->unk1ED4.z);
+		data_ov008_020ee3e8 = pos.x;
+		data_ov008_020ee3dc = pos.y;
+		this->unk20E4 = pos.z;
+		if (distance == 0) {
+			this->unk2220 = 1;
+			this->taskStep = 2;
+		}
+		break;
+	}
+
+	case 2:
+		this->unk2220--;
+		if (this->unk2220 == 0) {
+			save.game.completion |= 0x80;
+			data_ov008_020ee3a0 = 2;
+			data_ov008_020ee410 = 0;
+			this->currentPlayerModel().init(WmPlayerModel::A_CoinComp, FALSE);
+			func_02011e7c(0x1d, 0);
+			this->taskStep = 4;
+		}
+		break;
+
+	case 4:
+		data_ov008_020ee410 = _FixedMul(_FixedSin(this->unk2220), 0x14c0);
+		this->unk2220 += 0x19a;
+		if (this->unk2220 >= 0x4000) {
+			this->taskStep = 5;
+		}
+		break;
+
+	case 5: {
+		fx32 scale = _FixedMul(_FixedSin(this->unk2220), 0x14c0);
+		data_ov008_020ee410 = scale;
+		this->unk2220 += 0x19a;
+		if (scale <= 0x1000) {
+			data_ov008_020ee410 = 0x1000;
+			this->unk2220 = 60;
+			this->taskStep = 6;
+		}
+		break;
+	}
+
+	case 6:
+		this->unk2220--;
+		if (this->unk2220 == 0) {
+			this->taskStep = 7;
+		}
+		break;
+
+	case 7: {
+		pos.x = data_ov008_020ee3e8;
+		pos.y = data_ov008_020ee3dc;
+		pos.z = this->unk20E4;
+		target.x = this->cursorPosition.x;
+		target.y = 0x1000;
+		target.z = 0;
+		s32 distance = func_02044120(&pos, &target, this->unk1ED4.x, this->unk1ED4.y, this->unk1ED4.z);
+		data_ov008_020ee3e8 = pos.x;
+		data_ov008_020ee3dc = pos.y;
+		this->unk20E4 = pos.z;
+		if (distance == 0) {
+			this->currentPlayerModel().init(WmPlayerModel::A_Wait, FALSE);
+			if (!this->func_ov008_020d2c90()) {
+				if (!this->func_ov008_020d2cc8()) {
+					this->treeMusicSyncStart = 1;
+				}
+				this->issueTask(Idle);
+			}
+		}
+		break;
+	}
+
+	}
+
+}
+
 void WmController::func_ov008_020d36fc() {
 
 	this->unk20E8 = getNodeX(save.game.currentWorldNode);
@@ -454,6 +663,136 @@ void WmController::func_ov008_020d36fc() {
 	this->playerDirection = 0;
 	this->unk2220 = 90;
 	this->taskStep = 0;
+
+}
+
+// Shows the bridge of the last world.
+void WmController::func_ov008_020d3774() {
+
+	switch (this->taskStep) {
+
+	case 0:
+		if (this->unk2220 != 0) {
+			this->unk2220--;
+			if (this->unk2220 == 0) {
+				this->unk2220 = 180;
+				this->taskStep = 1;
+			}
+		}
+		break;
+
+	case 1:
+		this->unk20F4 += 0x80;
+		if (this->unk20F4 > 0x3000) {
+			this->unk20F4 = 0x3000;
+		}
+		if (this->unk2220 != 0) {
+			this->unk2220--;
+			if (this->unk2220 == 0) {
+				this->bridgeFlags |= 6;
+				this->taskStep = 2;
+				for (s32 i = 0; i < 8; i++) {
+					func_02022b64(data_ov008_020e95a8[i], &this->unk2040);
+				}
+			}
+		}
+		break;
+
+	case 2:
+		this->unk20F4 -= 0x80;
+		if (this->unk20F4 < 0x2000) {
+			this->unk20F4 = 0x2000;
+		}
+		data_ov008_020ee3e8 += 0x1000;
+		if (data_ov008_020ee3e8 >= 0x190000) {
+			data_ov008_020ee3e8 = 0x190000;
+			this->unk2220 = 60;
+			this->taskStep = 3;
+		}
+		break;
+
+	case 3:
+		if (this->bridgeFlags & 8) {
+			this->taskStep = 4;
+			this->unk2220 = 60;
+		}
+		break;
+
+	case 4:
+		this->unk20F4 -= 0x200;
+		if (this->unk20F4 < 0) {
+			this->unk20F4 = 0;
+		}
+		if (this->unk2220 != 0) {
+			this->unk2220--;
+			if (this->unk2220 == 0) {
+				this->unk20F4 = 0;
+				this->taskStep = 5;
+			}
+		}
+		break;
+
+	case 5:
+		data_ov008_020ee3e8 -= 0x2000;
+		if (data_ov008_020ee3e8 <= this->cursorPosition.x) {
+			data_ov008_020ee3e8 = this->cursorPosition.x;
+			this->unk2220 = 10;
+			this->taskStep = 6;
+		}
+		break;
+
+	case 6:
+		if (this->unk2220 != 0) {
+			this->unk2220--;
+			if (this->unk2220 == 0) {
+				WM::state |= 1;
+				this->issueTask(Task14);
+			}
+		}
+		break;
+
+	}
+
+	if (this->bridgeFlags & 4) {
+		this->bridgeModel.update();
+		if (this->bridgeModel.finished()) {
+			this->bridgeFlags |= 8;
+		}
+		switch (this->bridgeModel.getFrame()) {
+		case 2:
+		case 18:
+		case 34:
+		case 50:
+			func_02012398(0x24, NULL);
+			break;
+		case 183:
+		case 199:
+		case 215:
+		case 231:
+			func_02012398(0x22, NULL);
+			break;
+		}
+	}
+
+	data_ov008_020ee3ec = this->unk20F4;
+	if (this->taskStep < 4) {
+		if (this->unk22EF < 127) {
+			this->unk22EF += 2;
+			if (this->unk22EF > 127) {
+				this->unk22EF = 127;
+			}
+		}
+	} else if (this->unk20F4 == 0) {
+		if (this->unk22EF != 0) {
+			this->unk22EF -= 2;
+			if ((s8)this->unk22EF < 0) {
+				this->unk22EF = 0;
+			}
+		}
+	}
+	if (this->unk22EF) {
+		func_020122d0(0x28, 0, this->unk22EF);
+	}
 
 }
 
@@ -467,11 +806,227 @@ void WmController::func_ov008_020d3b1c() {
 
 }
 
+// Asks the player to pay the star coins of a sign.
+void WmController::func_ov008_020d3b44() {
+	s32 answer;
+
+	switch (this->taskStep) {
+
+	case 0: {
+		this->timer--;
+		if (this->timer != 0) {
+			return;
+		}
+		u32 price = this->unk2268;
+		u8* work = (u8*)func_02014a9c();
+		func_02016268(work + 0x1628, price);
+		if (this->unk22EE) {
+			data_ov008_020ee398 = 2;
+			WM::dialogMsgID = -1;
+			func_ov008_020cdc30(6, TRUE, data_ov008_020ee3f4);
+			data_ov008_020ee39c = 1;
+		} else {
+			data_ov008_020ee398 = 4;
+			func_ov008_020cdc30(10, FALSE, data_ov008_020ee3f4);
+		}
+		func_02012398(0xe6, NULL);
+		this->taskStep = 1;
+		break;
+	}
+
+	case 1:
+		data_ov008_020ee3e0 += 0x200;
+		if (data_ov008_020ee3e0 >= 0x1000) {
+			data_ov008_020ee3e0 = 0x1000;
+			this->taskStep = 2;
+		}
+		break;
+
+	case 2:
+		if (this->unk22EE) {
+			u16 repeated = Input::consoleKeysRepeated[0];
+			u8 selection = data_ov008_020ee3a4;
+			answer = 0;
+			if (((repeated & 0x10) && selection == 0) || ((Input::consoleKeysRepeated[0] & 0x20) && selection == 1)) {
+				func_02012398(0xe5, NULL);
+				selection ^= 1;
+				data_ov008_020ee3a4 = selection;
+			}
+			u16 keys = pressedKeys();
+			if (keys & 1) {
+				func_02012398(0xe9, NULL);
+				if (selection) {
+					answer = 2;
+				} else {
+					answer = 1;
+				}
+			} else if (keys & 2) {
+				func_02012398(0xe9, NULL);
+				answer = 2;
+			}
+			if (answer == 1) {
+				func_02012398(0xe7, NULL);
+				this->taskStep = 3;
+				this->unk220C = 1;
+			} else if (answer == 2) {
+				func_02012398(0xe7, NULL);
+				this->taskStep = 3;
+				this->unk220C = 0;
+			}
+		} else {
+			u16 keys2 = pressedKeys();
+			if ((keys2 & 1) || (keys2 & 2)) {
+				func_02012398(0xe9, NULL);
+				this->taskStep = 3;
+				this->unk220C = 0;
+			}
+		}
+		break;
+
+	case 3:
+		data_ov008_020ee3e0 -= 0x200;
+		if (data_ov008_020ee3e0 <= 0) {
+			data_ov008_020ee3e0 = 0;
+			data_ov008_020ee398 = 0;
+			data_ov008_020ee39c = 0;
+			if (this->unk220C) {
+				data_ov008_020ee3e8 = getNodeX(save.game.currentWorldNode);
+				this->issueTask(SignRemove);
+			} else {
+				data_ov008_020ee3d0 = TRUE;
+				this->issueTask(Idle);
+			}
+		}
+		break;
+
+	}
+
+}
+
 void WmController::func_ov008_020d3e58() {
 
 	this->timer = 30;
 	data_ov008_020ee3e0 = 0;
 	this->taskStep = 0;
+
+}
+
+// Removes a sign and opens its path.
+void WmController::func_ov008_020d3e7c() {
+
+	Vec3_32 pos;
+	Vec3_32 target;
+	switch (this->taskStep) {
+
+	case 0:
+		this->timer--;
+		if (this->timer == 0) {
+			this->timer = 40;
+			save.game.pathStates[save.game.currentWorld][(u8)this->unk2218] |= 0xa0;
+			save.game.starCoinsSpent = func_ov008_020cdec0();
+			func_ov008_020cdcf8();
+			this->taskStep = 1;
+		}
+		break;
+
+	case 1:
+		this->timer--;
+		if (this->timer == 0) {
+			this->taskStep = 2;
+		}
+		break;
+
+	case 2: {
+		pos.x = data_ov008_020ee3e8;
+		pos.y = data_ov008_020ee3dc;
+		pos.z = this->unk20E4;
+		target.x = this->unk20E8;
+		target.y = this->unk20F0;
+		target.z = this->unk20EC;
+		s32 distance = func_02044120(&pos, &target, this->unk1ED4.x, this->unk1ED4.y, this->unk1ED4.z);
+		data_ov008_020ee3e8 = pos.x;
+		data_ov008_020ee3dc = pos.y;
+		this->unk20E4 = pos.z;
+		if (distance == 0) {
+			func_02012398(0x25, NULL);
+			this->taskStep = 3;
+		}
+		break;
+	}
+
+	case 3:
+		this->signBoneAnims[this->unk2214].update();
+		if (this->signBoneAnims[this->unk2214].frameController.finished()) {
+			func_02022b64(0, &this->signPos[this->unk2214]);
+			func_02022b64(1, &this->signPos[this->unk2214]);
+			func_ov008_020cdcf8();
+			this->signStates[this->unk2214] = 0;
+			for (s32 i = 0; i < 2; i++) {
+				this->nodeParticles[i][0] = 0;
+				this->nodeParticles[i][1] = 0;
+			}
+			this->unk2220 = 60;
+			this->taskStep = 4;
+			func_02012398(0x26, NULL);
+			func_02012398(0x31, NULL);
+		}
+		break;
+
+	case 4: {
+		this->func_ov008_020d24c8();
+		this->unk2220--;
+		if (this->unk2220 == 0) {
+			this->func_ov008_020d2694(TRUE);
+			this->unk2220 = 20;
+			this->taskStep = 5;
+		}
+		break;
+	}
+
+	case 5:
+		this->unk2220--;
+		if (this->unk2220 == 0) {
+			func_02012398(0x21, NULL);
+			this->unk22E7 = 0;
+			this->timer = 1;
+			this->taskStep = 6;
+		}
+		break;
+
+	case 6:
+		if (this->func_ov008_020d4d00()) {
+			this->unk2220 = 30;
+			this->taskStep = 7;
+		}
+		break;
+
+	case 7:
+		this->unk2220--;
+		if (this->unk2220 == 0) {
+			this->taskStep = 8;
+		}
+		break;
+
+	case 8: {
+		pos.x = data_ov008_020ee3e8;
+		pos.y = data_ov008_020ee3dc;
+		pos.z = this->unk20E4;
+		target.x = this->cursorPosition.x;
+		target.y = 0x1000;
+		target.z = 0;
+		s32 distance = func_02044120(&pos, &target, this->unk1ED4.x, this->unk1ED4.y, this->unk1ED4.z);
+		data_ov008_020ee3e8 = pos.x;
+		data_ov008_020ee3dc = pos.y;
+		this->unk20E4 = pos.z;
+		if (distance == 0) {
+			data_ov008_020ee3d0 = TRUE;
+			this->func_ov008_020d2cc8();
+			this->issueTask(Idle);
+		}
+		break;
+	}
+
+	}
 
 }
 
@@ -573,12 +1128,13 @@ void WmController::func_ov008_020d45c0() {}
 
 // Free camera, moved with L and R.
 void WmController::func_ov008_020d45c4() {
+	u32 world;
 
 	data_ov008_020ee414 = TRUE;
 	data_ov008_020ee394 = false;
 	BOOL finished = FALSE;
 	this->manualCameraState = 3;
-	u32 world = save.game.currentWorld;
+	world = save.game.currentWorld;
 	if (pressedKeys() & 0xcfb) {
 		finished = TRUE;
 	} else {
@@ -611,10 +1167,166 @@ void WmController::func_ov008_020d45c4() {
 
 void WmController::func_ov008_020d4784() {}
 
+// Shows the arrow toad house.
+void WmController::func_ov008_020d4788() {
+
+	Vec3_32 pos;
+	if (data_ov008_020ee3d0) {
+		switch (this->taskStep) {
+
+		case 0:
+			this->timer--;
+			if (this->timer == 0) {
+				this->taskStep = 1;
+			}
+			break;
+
+		case 1:
+			if (!Math::expLerp(&data_ov008_020ee3e8, this->unk1FB0[this->unk22F1].x, this->unk1ED4.x, this->unk1ED4.y, this->unk1ED4.z)) {
+				this->timer = 30;
+				this->taskStep = 2;
+			}
+			break;
+
+		case 2:
+			this->timer--;
+			if (this->timer == 0) {
+				pos = this->unk1FB0[this->unk22F1];
+				u32 type = save.game.nodeStates[save.game.currentWorld][0] & NS_ToadHouseType;
+				for (s32 i = 0; i < 3; i++) {
+					func_02022b64(data_ov008_020e95e8[type][i], &pos);
+				}
+				this->unk220C = 0;
+				this->taskStep = 3;
+				func_02012398(0x1f, NULL);
+			}
+			break;
+
+		case 3:
+			if (data_ov008_020e9760[this->unk220C] != -1) {
+				this->unk2030.x = data_ov008_020e9760[this->unk220C];
+				this->unk2030.y = data_ov008_020e97f0[this->unk220C];
+				this->unk2030.z = data_ov008_020e9760[this->unk220C];
+				this->unk220C++;
+			} else {
+				this->unk2030.set(0x1000);
+				this->toadHouseStates[this->unk22F1] |= 0x10;
+				this->timer = 30;
+				this->taskStep = 4;
+			}
+			break;
+
+		case 4:
+			this->timer--;
+			if (this->timer == 20) {
+				this->func_ov008_020d2694(TRUE);
+			}
+			if (this->timer == 0) {
+				this->taskStep = 5;
+			}
+			break;
+
+		case 5:
+			if (!Math::expLerp(&data_ov008_020ee3e8, this->cursorPosition.x, this->unk1ED4.x, this->unk1ED4.y, this->unk1ED4.z)) {
+				this->timer = 1;
+				this->taskStep = 6;
+			}
+			break;
+
+		case 6:
+			this->timer--;
+			if (this->timer == 0) {
+				this->func_ov008_020d2cc8();
+				if (!this->func_ov008_020d2c54()) {
+					this->issueTask(Idle);
+				}
+			}
+			break;
+
+		}
+	}
+
+}
+
 void WmController::func_ov008_020d4a5c() {
 
 	this->timer = 10;
 	this->taskStep = 0;
+
+}
+
+// Closes the visited toad houses.
+void WmController::func_ov008_020d4a74() {
+
+	if (!data_ov008_020ee3d0) {
+		return;
+	}
+	switch (this->taskStep) {
+
+	case 0:
+		this->timer--;
+		if (this->timer != 0) {
+			return;
+		}
+		for (s32 i = 0; i < 8; i++) {
+			if (this->toadHouseStates[i] & 4) {
+				u8 type = wxNodes[wxToadHouses[i].node].type;
+				s32 color = -1;
+				if (type == NT_Arrow) {
+					color = save.game.nodeStates[save.game.currentWorld][0] & NS_ToadHouseType;
+				} else if (type >= NT_ToadHouseRed && type <= NT_ToadHouseYellow) {
+					color = type - NT_ToadHouseRed;
+				}
+				if (color >= 0) {
+					for (s32 j = 0; j < 3; j++) {
+						func_02022b64(data_ov008_020e95e8[color][j], &this->unk1FB0[i]);
+					}
+				}
+			}
+		}
+		this->unk220C = 0;
+		this->taskStep = 1;
+		func_02012398(0x20, NULL);
+		break;
+
+	case 1: {
+		fx32 scale = data_ov008_020e960c[this->unk220C];
+		if (scale != -1) {
+			this->unk2030.set(scale);
+			this->unk220C++;
+			return;
+		}
+		this->unk2030.set(0);
+		for (s32 i = 0; i < 8; i++) {
+			if (this->toadHouseStates[i] & 4) {
+				if (this->toadHouseStates[i] & 8) {
+					this->toadHouseStates[i] = 0;
+				} else {
+					this->toadHouseStates[i] &= ~1;
+				}
+			}
+		}
+		this->taskStep = 2;
+		this->timer = 30;
+		break;
+	}
+
+	case 2:
+		this->timer--;
+		if (this->timer != 0) {
+			return;
+		}
+		this->func_ov008_020d2694(TRUE);
+		if (this->func_ov008_020d2c90()) {
+			return;
+		}
+		if (this->func_ov008_020d2c54()) {
+			return;
+		}
+		this->issueTask(Idle);
+		break;
+
+	}
 
 }
 
@@ -659,6 +1371,103 @@ bool WmController::func_ov008_020d4d00() {
 
 }
 
+// Shows the paths opened by the last level.
+void WmController::func_ov008_020d4e34() {
+
+	if (!data_ov008_020ee3d0) {
+		return;
+	}
+	if (!this->unk22FA) {
+		return;
+	}
+	Vec3_32 pos;
+	Vec3_32 target;
+	switch (this->taskStep) {
+
+	case 0: {
+		pos.x = data_ov008_020ee3e8;
+		pos.y = data_ov008_020ee3dc;
+		pos.z = this->unk20E4;
+		target.x = this->unk20E8;
+		target.y = this->unk20F0;
+		target.z = this->unk20EC;
+		s32 distance = func_02044120(&pos, &target, this->unk1ED4.x, this->unk1ED4.y, this->unk1ED4.z);
+		data_ov008_020ee3e8 = pos.x;
+		data_ov008_020ee3dc = pos.y;
+		this->unk20E4 = pos.z;
+		if (distance == 0) {
+			for (s32 i = 0; i < 2; i++) {
+				this->nodeParticles[i][0] = 0;
+				this->nodeParticles[i][1] = 0;
+			}
+			this->unk2220 = 60;
+			this->taskStep = 1;
+			func_02012398(0x31, NULL);
+		}
+		break;
+	}
+
+	case 1: {
+		this->func_ov008_020d24c8();
+		this->unk2220--;
+		if (this->unk2220 == 0) {
+			this->func_ov008_020d2694(TRUE);
+			this->unk2220 = 20;
+			this->taskStep = 2;
+		}
+		break;
+	}
+
+	case 2:
+		this->unk2220--;
+		if (this->unk2220 == 0) {
+			func_02012398(0x21, NULL);
+			this->unk22E7 = 0;
+			this->timer = 1;
+			this->taskStep = 3;
+		}
+		break;
+
+	case 3:
+		if (this->func_ov008_020d4d00()) {
+			this->unk2220 = 30;
+			this->taskStep = 4;
+		}
+		break;
+
+	case 4:
+		this->unk2220--;
+		if (this->unk2220 == 0) {
+			this->taskStep = 5;
+		}
+		break;
+
+	case 5: {
+		pos.x = data_ov008_020ee3e8;
+		pos.y = data_ov008_020ee3dc;
+		pos.z = this->unk20E4;
+		target.x = this->cursorPosition.x;
+		target.y = 0x1000;
+		target.z = 0;
+		s32 distance = func_02044120(&pos, &target, this->unk1ED4.x, this->unk1ED4.y, this->unk1ED4.z);
+		data_ov008_020ee3e8 = pos.x;
+		data_ov008_020ee3dc = pos.y;
+		this->unk20E4 = pos.z;
+		if (distance == 0) {
+			if (!this->func_ov008_020d2c90() && !this->func_ov008_020d2cf8()) {
+				this->func_ov008_020d2cc8();
+				if (!this->func_ov008_020d2c54()) {
+					this->issueTask(Idle);
+				}
+			}
+		}
+		break;
+	}
+
+	}
+
+}
+
 void WmController::func_ov008_020d511c() {
 
 	this->func_ov008_020d5140(this->unk22F2);
@@ -670,11 +1479,12 @@ void WmController::func_ov008_020d511c() {
 void WmController::func_ov008_020d5140(u32 point) {
 
 	u32 node = save.game.currentWorldNode;
+	fx32 target = wxPoints[point].x << 12;
 	if (wxNodes[node].unk6) {
 		node = wxNodes[node].unk6;
 	}
 	fx32 start = wxPoints[node].x << 12;
-	fx32 distance = (wxPoints[point].x << 12) - start;
+	fx32 distance = target - start;
 	if (distance > 0) {
 		this->unk20E8 = start + distance / 2;
 		distance = distance / 2;
@@ -744,7 +1554,7 @@ void WmController::func_ov008_020d58f4(u32 entity) {
 
 	this->entityModels[entity].init(1);
 	if (wxNodes[save.game.mapEntities[save.game.currentWorld][entity].node].links->flag & LF_Reverse) {
-		this->entityUnk2090[entity] = this->entityCursor[entity].getFrameCount() << 12;
+		this->entityUnk2090[entity] = this->entityCursor[entity].frameController.getFrameCount() << 12;
 	} else {
 		this->entityUnk2090[entity] = 0;
 	}
@@ -759,12 +1569,12 @@ void WmController::func_ov008_020d59a8(u32 entity, NodeLink* link) {
 	this->entityCursor[entity].init(wxPaths[link->path].animID, FrameCtrl::Standard, 0xc00, 0);
 	save.game.mapEntities[save.game.currentWorld][entity].node = link->node;
 	if (link->flag & LF_Reverse) {
-		this->entityUnk2090[entity] = this->entityCursor[entity].getFrameCount() << 12;
+		this->entityUnk2090[entity] = this->entityCursor[entity].frameController.getFrameCount() << 12;
 		this->entityUnk20A0[entity] = 0;
 		this->entityDirs[entity] = 1;
 	} else {
 		this->entityUnk2090[entity] = 0;
-		this->entityUnk20A0[entity] = this->entityCursor[entity].getFrameCount() << 12;
+		this->entityUnk20A0[entity] = this->entityCursor[entity].frameController.getFrameCount() << 12;
 		this->entityDirs[entity] = 0;
 	}
 
@@ -819,7 +1629,11 @@ void WmController::func_ov008_020d5b28() {
 			return;
 		}
 		u8 fort = this->fortAnim->flag & AF_ModelType;
-		this->towerCastleModels[fort].init((this->fortStates[fort] & 0x40) ? 3 : 2, FrameCtrl::Standard, 0x1000, 0);
+		u32 animID = 2;
+		if (this->fortStates[fort] & 0x40) {
+			animID = 3;
+		}
+		this->towerCastleModels[fort].init(animID, FrameCtrl::Standard, 0x1000, 0);
 		this->fortStates[fort] |= 8;
 		this->func_ov008_020d2024(fort);
 		func_02012398(0x1d, NULL);
@@ -857,6 +1671,87 @@ void WmController::func_ov008_020d5d4c() {
 	this->timer = 30;
 	this->unk22EF = 0;
 	this->taskStep = 0;
+
+}
+
+// The player walks out of a tower or a castle.
+void WmController::func_ov008_020d5e64() {
+
+	switch (this->taskStep) {
+
+	case 0: {
+		if (!data_ov008_020ee3d0) {
+			return;
+		}
+		BOOL open = FALSE;
+		if (!(WM::state & 0x200)) {
+			open = TRUE;
+		}
+		if ((u16)(wxNodes[save.game.currentWorldNode].flag & NF_Final)) {
+			if (!(WM::state & 0x400)) {
+				open = TRUE;
+			}
+		} else {
+			open = TRUE;
+		}
+		if (open) {
+			u8 fort = this->fortAnim->flag & AF_ModelType;
+			u32 animID = 2;
+			if (this->fortStates[fort] & 0x40) {
+				animID = 3;
+			}
+			this->towerCastleModels[fort].init(animID, FrameCtrl::Standard, 0x1000, 0);
+			this->fortStates[fort] |= 8;
+		}
+		data_ov008_020ee388 = 1;
+		this->taskStep = 1;
+		break;
+	}
+
+	case 1: {
+		if (this->fortAnim->flag & AF_PeachSfxJump) {
+			if (this->fortScale != 0) {
+				this->fortScale -= 0x40;
+			}
+		} else if (this->fortAnim->flag & 8) {
+			if (this->fortScale < 0x1000) {
+				this->fortScale += 0x40;
+			}
+		}
+		fx32 size = this->fortScale;
+		this->playerPowerupScale.set(_FixedMul(data_ov008_020e956c[func_020201b8(0)], size));
+		if (!this->func_ov008_020d63e4(0)) {
+			return;
+		}
+		u32 nextWorld = func_ov008_020ce298(save.game.currentWorld);
+		this->fortAnim++;
+		if ((u16)(wxNodes[save.game.currentWorldNode].flag & NF_Final) && (WM::state & 0x100) && ((WM::state & 0x200) || !(u16)(save.game.worldStates[nextWorld] & WS_Visited))) {
+			if (this->fortAnim->path != 0xff) {
+				this->func_ov008_020d6284();
+				this->taskStep = 1;
+				func_02022b64(data_ov008_020e943c[this->playerPowerupMini], &this->cursorPosition);
+				return;
+			}
+		}
+		if (this->fortAnim->path != 0xff) {
+			func_02012398(0x16, NULL);
+			func_02022b64(data_ov008_020e943c[this->playerPowerupMini], &this->cursorPosition);
+		}
+		this->func_ov008_020d6384();
+		if ((u16)(wxNodes[save.game.currentWorldNode].flag & NF_Final) && (WM::state & 0x100) && ((WM::state & 0x200) || !(u16)(save.game.worldStates[nextWorld] & WS_Visited))) {
+			func_ov008_020ce22c();
+		} else {
+			this->func_ov008_020d2cc8();
+			this->issueTask(Idle);
+		}
+		this->taskStep = 2;
+		break;
+	}
+
+	case 2:
+		break;
+
+	}
 
 }
 
@@ -977,9 +1872,8 @@ void WmController::func_ov008_020d65dc() {
 	}
 	s32 count = 0;
 	if (this->taskID == Walk) {
-		Node* node = &wxNodes[this->currentNode];
-		if ((u16)(node->flag & NF_Fork)) {
-			NodeLink* link = node->links;
+		if ((u16)(wxNodes[this->currentNode].flag & NF_Fork)) {
+			NodeLink* link = wxNodes[this->currentNode].links;
 			while (true) {
 				if (link->node == 0xff) {
 					break;
@@ -1072,6 +1966,116 @@ void WmController::func_ov008_020d6a14() {
 
 void WmController::func_ov008_020d6a40() {
 	this->timer = 20;
+}
+
+// Waits for the player's choice.
+void WmController::func_ov008_020d6a50() {
+
+	u32 world = save.game.currentWorld;
+	if (!data_ov008_020ee3d0) {
+		return;
+	}
+	data_ov008_020ee414 = TRUE;
+	if (this->musicPlayReq) {
+		this->musicPlayReq = 0;
+		this->unk22F6 = 0;
+		func_02011e7c(func_ov008_020ce12c(world), 0);
+	}
+	if (data_ov008_020e5a2c != -1) {
+		return;
+	}
+	if (pressedKeys() & 8) {
+		func_ov008_020ced20();
+		return;
+	}
+	if (this->func_ov008_020d29a0()) {
+		return;
+	}
+	u16 keys = pressedKeys();
+	if ((keys & 0x200) || (keys & 0x100)) {
+		data_ov008_020ee3d0 = FALSE;
+		this->issueTask(CameraMove);
+		fx32 x = this->cursorPosition.x;
+		data_ov008_020ee3e8 = x;
+		if (x < func_ov008_020ce1b4(world)) {
+			data_ov008_020ee3e8 = func_ov008_020ce1b4(world);
+			return;
+		}
+		x = data_ov008_020ee3e8;
+		if (x > func_ov008_020ce184(world)) {
+			data_ov008_020ee3e8 = func_ov008_020ce184(world);
+		}
+		return;
+	}
+	u32 held = data_02087650[Input::localConsoleID][0] & 0xf0;
+	if (held || (keys & 1)) {
+		if (this->unk2204 != 0) {
+			this->unk2204--;
+			held = pressedKeys() & 0xf0;
+		}
+		if (held & 0x10) {
+			this->playerDirection = 1;
+		} else if (held & 0x20) {
+			this->playerDirection = 3;
+		} else if (held & 0x40) {
+			this->playerDirection = 2;
+		} else if (held & 0x80) {
+			this->playerDirection = 0;
+		}
+		NodeLink* link = wxNodes[save.game.currentWorldNode].links;
+		u32 currentWorld = save.game.currentWorld;
+		while (true) {
+			if (link->node == 0xff) {
+				return;
+			}
+			BOOL chosen = FALSE;
+			u8 direction = link->flag & LF_Direction;
+			u32 key = data_ov008_020e955c[direction];
+			if (link->flag & LF_Pipe) {
+				if (data_02087650[Input::localConsoleID][1] & 1) {
+					chosen = TRUE;
+				}
+			} else if (held == key) {
+				chosen = TRUE;
+			}
+			if (chosen) {
+				u32 path = link->path;
+				if ((u8)(save.game.pathStates[currentWorld][path] & PS_Unlocked)) {
+					this->nextLink = link;
+					this->unk2204 = 16;
+					data_ov008_020ee3d0 = FALSE;
+					this->issueTask(Walk);
+					return;
+				}
+				if ((u8)(wxPaths[path].flag & PF_Sign)) {
+					this->unk2268 = wxPaths[path].price;
+					if (this->unk2268 > func_02012a20()) {
+						data_ov008_020ee3d0 = FALSE;
+						this->unk22EE = 0;
+						this->playerDirection = direction;
+						this->issueTask(SignPrompt);
+					} else {
+						for (s32 i = 0; i < 5; i++) {
+							if (path == wxSigns[i].path) {
+								this->unk2214 = i;
+								this->unk2218 = path;
+								data_ov008_020ee3d0 = FALSE;
+								this->unk22EE = 1;
+								this->unk22F2 = link->node;
+								this->playerDirection = direction;
+								this->issueTask(SignPrompt);
+								break;
+							}
+						}
+					}
+				}
+			}
+			link++;
+		}
+	} else {
+		this->unk2204 = 16;
+	}
+
 }
 
 void WmController::func_ov008_020d6e1c() {

@@ -133,7 +133,7 @@ _ZN12WmController19func_ov008_020d2264El kind:function(arm,size=0x150) addr:0x02
 _ZN12WmController19func_ov008_020d23b4EPS_P11RenderState kind:function(arm,size=0xfc) addr:0x020d23b4
 _ZN12WmController19func_ov008_020d24b0EP11RenderState kind:function(arm,size=0x18) addr:0x020d24b0
 _ZN12WmController19func_ov008_020d24c8Ev kind:function(arm,size=0x1cc) addr:0x020d24c8
-func_ov008_020d2694 kind:function(arm,size=0x30c) addr:0x020d2694
+_ZN12WmController19func_ov008_020d2694El kind:function(arm,size=0x30c) addr:0x020d2694
 _ZN12WmController19func_ov008_020d29a0Ev kind:function(arm,size=0x1c8) addr:0x020d29a0
 _ZN12WmController19func_ov008_020d2b68Ev kind:function(arm,size=0x7c) addr:0x020d2b68
 _ZN12WmController19func_ov008_020d2be4Ev kind:function(arm,size=0x70) addr:0x020d2be4
@@ -489,7 +489,6 @@ data_ov008_020e2dac kind:data(any) addr:0x020e2dac
 data_ov008_020e2dd0 kind:data(any) addr:0x020e2dd0
 data_ov008_020e2dfc kind:data(any) addr:0x020e2dfc
 data_ov008_020e2e3c kind:data(any) addr:0x020e2e3c
-data_ov008_020e2e41 kind:data(any) addr:0x020e2e41
 data_ov008_020e2e44 kind:data(any) addr:0x020e2e44
 _ZN2WM16entityPlttOfsTblE kind:data(any) addr:0x020e2e54
 data_ov008_020e2e58 kind:data(any) addr:0x020e2e58
