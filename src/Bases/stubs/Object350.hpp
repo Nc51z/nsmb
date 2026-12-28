@@ -62,7 +62,7 @@ public:
 	u16 _2d38[36]; // 0x2d38
 	u16 _2d80; // 0x2d80
 	u16 _2d82; // 0x2d82
-	u8 _pad_2d84[0x2];
+	u16 _2d84; // 0x2d84
 	u16 _2d86; // 0x2d86
 	u8 _pad_2d88[0x32];
 	u8 _2dba[36]; // 0x2dba
@@ -88,6 +88,7 @@ public:
 	static void *create();
 	inline Object350() {};
 	inline ~Object350() {};
+	void func_ov128_020e7220();
 
 	void func_ov128_020e65e0();
 	void func_ov128_020e6610();

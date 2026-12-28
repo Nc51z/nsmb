@@ -339,3 +339,21 @@ void *Object350::create()
 
 // 0x02100000
 ObjectProfile Object350_Profile = { Object350::create, 350, 350 };
+
+void Object350::func_ov128_020e7220()
+{
+	if (this->_2d84 != 0) {
+		this->_2d84--;
+		if ((s16)this->_2d84 < 0) {
+			this->_2d84 = 0;
+		}
+	} else {
+		for (s32 i = 0; i < this->_2b78; i++) {
+			this->_2dba[i] = 1;
+			this->_2dde[i] ^= 1;
+			this->_2e4a[i] = 1;
+		}
+		this->_2e9f = 2;
+		this->_2d84 = 0x20;
+	}
+}
