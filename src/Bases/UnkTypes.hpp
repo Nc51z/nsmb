@@ -877,7 +877,8 @@ NTR_SIZE_GUARD(Unk_ov129_02114ec0, 0x48);
 
 class Unk_ov129_02114ebc {
 public:
-	u32 _pad[0x1];
+	s16 x;
+	s16 y;
 
 	Unk_ov129_02114ebc();
 	~Unk_ov129_02114ebc();
