@@ -77,11 +77,12 @@ s32 Object224::onCreate()
 	} else {
 		this->nextWaveType = 0;
 	}
-	for (s32 i = 0; i < 232; i++) {
+	s32 i;
+	for (i = 0; i < 232; i++) {
 		this->waveHeights[i] = 0;
 		this->waveTypes[i] = 3;
 	}
-	for (s32 i = 0; i < 29; i++) {
+	for (i = 0; i < 29; i++) {
 		this->isVisible[i] = 1;
 		s32 type = i & 3;
 		if (type != 0) {
@@ -97,8 +98,7 @@ s32 Object224::onCreate()
 		}
 		this->swingTimers[i] = ((Wifi::random() & 0x7fff) * 15) >> 15;
 		if (i != 0) {
-			u32 previous = i - 1;
-			this->segments[i].x = this->segments[previous].x - data_ov119_0218e124[this->types[previous]];
+						this->segments[i].x = this->segments[i - 1].x - data_ov119_0218e124[this->types[i - 1]];
 			this->segments[i].y = this->func_ov119_0218dde8(this->segments[i].x);
 			this->segments[i].z = this->position.z;
 		} else {
@@ -110,7 +110,7 @@ s32 Object224::onCreate()
 		this->lastSegments[i].x = this->segments[i].x;
 		this->lastSegments[i].y = this->segments[i].y;
 		this->lastSegments[i].z = this->segments[i].z;
-		this->offsets[i] = this->segments[i].sub((Vec3_32s *)&this->position.x);
+		this->offsets[i] = this->segments[i].sub(&this->position);
 	}
 	this->collisionType = 1;
 	return 1;
