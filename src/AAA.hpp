@@ -49,10 +49,10 @@ namespace Nitro
 {
 void func_01ff9010();
 void func_020580b0(u32, u32);
-void *func_02061ee4();
+u32 func_02061ee4();
 void *func_02061f2c();
 void *func_02061f84();
-void *func_02061ff8();
+u32 func_02061ff8();
 void func_02062310(u32, u32, u32, u32, u32);
 void func_02063a88(u32, u32, u32);
 void func_02067258(const void *, void *);
