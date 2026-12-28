@@ -113,10 +113,19 @@ NTR_SIZE_GUARD(Unk_ov079_0217bf1c, 0xdf8);
 
 class Unk_ov043_02147060 {
 public:
-	u32 _pad[0x2e];
+	Vec3_32 target; // 0x00
+	s32 gravity[7]; // 0x10
+	s32 lastHeight[7]; // 0x2c
+	s32 speedX[7]; // 0x48
+	s32 speedY[7]; // 0x64
+	s32 duration[7]; // 0x80
+	s32 time[7]; // 0x9c
 
 	Unk_ov043_02147060();
 	~Unk_ov043_02147060();
+
+	bool func_ov043_02146ec0(Vec3_32 *, s32);
+	void func_ov043_02146f88(Vec3_32 *, Vec3_32 &, s32, s32, s32);
 };
 NTR_SIZE_GUARD(Unk_ov043_02147060, 0xb8);
 
