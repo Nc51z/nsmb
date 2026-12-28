@@ -110,7 +110,7 @@ u32 func_ov008_020da724();
 void func_0204d98c(BOOL);
 char* strcpy(char*, const char*);
 void func_ov008_020ced20();
-s32 func_020201b8(u32);
+u8 func_020201b8(u32);
 void func_02022a50(u32, Vec3_32*, fx32*, s32);
 u32 func_02022890(u32, u32, Vec3_32*, u32, u32, u32, u32);
 bool func_0201ec88(u32);
@@ -206,6 +206,10 @@ static inline s32 Math_abs(s32 value) {
 
 static inline s16 sinTbl(s32 index) {
 	return _FixedSinCosTbl[index];
+}
+
+static inline Ns3dDrawable* getDrawable(Model& model) {
+	return &model.drawable;
 }
 
 static inline fx32 getNodeX(u32 node) {
@@ -2691,6 +2695,7 @@ s32 WmController::onUpdate() {
 
 bool WmController::onHeapCreated() {
 
+	s32 i;
 	u32 world = save.game.currentWorld;
 	u32 worldModelFileID = func_ov008_020ce214(world, 0);
 	u32 cursorAnimFileID = func_ov008_020ce214(world, 1);
@@ -2724,7 +2729,7 @@ bool WmController::onHeapCreated() {
 		}
 	}
 
-	for (s32 i = 0; i < 2; i++) {
+	for (i = 0; i < 2; i++) {
 		if (!this->playerModels[i].create(i, func_020201b8(0), 1)) {
 			return false;
 		}
@@ -2732,9 +2737,10 @@ bool WmController::onHeapCreated() {
 	if (!this->playerCursor.create(FS::Cache::getFile(0x629), FS::Cache::getFile(cursorAnimFileID), 0, 0, 0)) {
 		return false;
 	}
-	for (s32 i = 0; i < 2; i++) {
-		this->entityTypes[i] = wxEntities[i].type;
-		if (!this->entityModels[i].create(wxEntities[i].type)) {
+	for (i = 0; i < 2; i++) {
+		u32 type = wxEntities[i].type;
+		this->entityTypes[i] = type;
+		if (!this->entityModels[i].create(type)) {
 			return false;
 		}
 		if (!this->entityCursor[i].create(FS::Cache::getFile(0x629), FS::Cache::getFile(cursorAnimFileID), 0, 0, 0)) {
@@ -2758,14 +2764,14 @@ bool WmController::onHeapCreated() {
 		}
 	}
 	if (this->towerModelFileID) {
-		for (s32 i = 0; i < 2; i++) {
+		for (i = 0; i < 2; i++) {
 			if (!this->towerCastleModels[i].create(FS::Cache::getFile(this->towerModelFileID), FS::Cache::getFile(towerAnimFileID), 0, 0, 0)) {
 				return false;
 			}
 		}
 	}
 	if (this->castleModelFileID) {
-		for (s32 i = 2; i < 4; i++) {
+		for (i = 2; i < 4; i++) {
 			if (i == 3 && world == 7) {
 				if (!this->towerCastleModels[i].create(FS::Cache::getFile(0x67c), FS::Cache::getFile(0x67b), 0, 0, 0)) {
 					return false;
@@ -2778,26 +2784,26 @@ bool WmController::onHeapCreated() {
 		}
 	}
 
-	for (s32 i = 0; i < 4; i++) {
+	for (i = 0; i < 4; i++) {
 		if (!this->nodeModels[i].create(FS::Cache::getFile(0x624), 0, 0)) {
 			return false;
 		}
-		if (!this->nodeTexAnims[i].createCtrl(&this->nodeModels[i].drawable, FS::Cache::getFile(0x625), 0, this->nodeModels[i].texture)) {
+		if (!this->nodeTexAnims[i].createCtrl(getDrawable(this->nodeModels[i]), FS::Cache::getFile(0x625), i, this->nodeModels[i].texture)) {
 			return false;
 		}
 	}
-	for (s32 i = 0; i < 5; i++) {
+	for (i = 0; i < 5; i++) {
 		if (!this->signModels[i].create(FS::Cache::getFile(0x621), 0, 0)) {
 			return false;
 		}
-		if (!this->signBoneAnims[i].createCtrl(&this->signModels[i].drawable, FS::Cache::getFile(0x620), 0, NULL)) {
+		if (!this->signBoneAnims[i].createCtrl(getDrawable(this->signModels[i]), FS::Cache::getFile(0x620), 0, NULL)) {
 			return false;
 		}
-		if (!this->signTexAnims[i].createCtrl(&this->signModels[i].drawable, FS::Cache::getFile(0x622), 0, this->signModels[i].texture)) {
+		if (!this->signTexAnims[i].createCtrl(getDrawable(this->signModels[i]), FS::Cache::getFile(0x622), 0, this->signModels[i].texture)) {
 			return false;
 		}
 	}
-	for (s32 i = 0; i < 4; i++) {
+	for (i = 0; i < 4; i++) {
 		if (!this->toadHouseModels[i].create(FS::Cache::getFile(func_ov008_020ce214(world, data_ov008_020e954c[i])), 0, 0)) {
 			return false;
 		}
