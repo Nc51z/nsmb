@@ -461,6 +461,17 @@ void Object371::func_ov129_021128a4(u32, u32)
 	}
 }
 
+s32 Object371::func_ov129_02111414()
+{
+	s32 value = 0;
+	for (s32 i = 0; i < 0x18; i++) {
+		if (this->_820[i]._10 != 0) {
+			value = this->_820[i]._13 != 2 ? (value + 1) : value;
+		}
+	}
+	return value != 0 ? 1 : 0;
+}
+
 void *Object371::create()
 {
 	return new Object371();

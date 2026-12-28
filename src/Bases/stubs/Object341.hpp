@@ -75,7 +75,10 @@ public:
 	u8 _31a6[120]; // 0x31a6
 	u8 _321e[120]; // 0x321e
 	u8 _3296[120]; // 0x3296
-	u8 _pad_330e[0x5];
+	u8 _pad_330e[0x2];
+	u8 _3310; // 0x3310
+	u8 _pad_3311[0x1];
+	u8 _3312; // 0x3312
 	u8 _3313; // 0x3313
 	u8 _pad_3314[0x4];
 
@@ -115,6 +118,10 @@ public:
 	void func_ov128_020d68f0(u32);
 	void func_ov128_020d7ad0(u32, u32);
 	bool func_ov128_020d8f8c();
+
+	void func_ov128_020d8e20(u32);
+	void func_ov128_020d8a88();
+	void func_ov128_020d89ec();
 };
 NTR_SIZE_GUARD(Object341, 0x3318);
 

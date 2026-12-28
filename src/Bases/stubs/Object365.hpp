@@ -76,6 +76,22 @@ struct Object365_1060 {
 };
 NTR_SIZE_GUARD(Object365_1060, 0x8);
 
+struct Object365_ec0 {
+	s32 _00; // 0x00
+	s32 _04; // 0x04
+	u8 _pad_08[0x4];
+	u16 _0c; // 0x0c
+	u8 _pad_0e[0x2];
+	u8 _10; // 0x10
+	u8 _11; // 0x11
+	u8 _12; // 0x12
+	u8 _13; // 0x13
+	u8 _14; // 0x14
+	u8 _15; // 0x15
+	u8 _pad_16[0x2];
+};
+NTR_SIZE_GUARD(Object365_ec0, 0x18);
+
 class Object365 : public Unk_ov129_020b9754 {
 public:
 	typedef void (Object365::*StateFunc)();
@@ -107,7 +123,9 @@ public:
 	u8 _eb9; // 0xeb9
 	u8 _eba; // 0xeba
 	u8 _ebb; // 0xebb
-	u8 _pad_ebc[0x1a4];
+	u8 _pad_ebc[0x4];
+	Object365_ec0 _ec0[16]; // 0xec0
+	u8 _pad_1040[0x20];
 	Object365_1060 _1060[4]; // 0x1060
 	s32 _1080; // 0x1080
 	s32 _1084; // 0x1084
@@ -175,6 +193,8 @@ public:
 	void func_ov129_020dc18c();
 	void func_ov129_020dc024();
 	void func_ov129_020dbcd4();
+
+	void func_ov129_020dbfc4();
 };
 NTR_SIZE_GUARD(Object365, 0x10a0);
 

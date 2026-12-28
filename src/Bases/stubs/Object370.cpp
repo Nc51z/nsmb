@@ -1,5 +1,7 @@
 #include "Object370.hpp"
 
+extern u8 *data_02088854;
+
 extern Object370::StateFunc1 data_ov129_0212228c[];
 extern Object370::StateFunc1 data_ov129_021222a4[];
 extern Object370::StateFunc1 data_ov129_021222bc[];
@@ -473,6 +475,28 @@ void Object370::func_ov129_020f8350(u32, u32)
 		if (this->_1bc[i]._38 != 0) {
 			value = (this->*data_ov129_02122334[this->_1bc[i]._39])(i);
 		}
+	}
+}
+
+void Object370::func_ov129_020f7914()
+{
+	for (s32 i = 0; i < 4; i++) {
+		if ((data_02088854[i] & 2) != 0) {
+			this->_e7c[i]._34 = 1;
+			this->_e7c[i]._36 = 0;
+			this->_e7c[i]._3b = 0;
+			this->_e7c[i]._32 = 0x10;
+			this->_e7c[i]._02c = 0;
+			this->_e7c[i]._014 = 0;
+			this->_e7c[i]._018 = 0;
+			this->_e7c[i]._03c = 0;
+			this->_e7c[i]._03d = 0;
+			this->_e7c[i]._03e = 0;
+			this->_e7c[i]._3f = 0;
+		}
+	}
+	for (s32 i = 0; i < 4; i++) {
+		this->_14e6[i] = 0;
 	}
 }
 

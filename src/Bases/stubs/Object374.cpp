@@ -1,5 +1,11 @@
 #include "Object374.hpp"
 
+extern u8 *data_02088854;
+extern Object374::StateFunc data_ov129_02118ecc;
+extern Object374::StateFunc data_ov129_02118f0c;
+extern Object374::StateFunc data_ov129_02118f4c;
+extern Object374::StateFunc data_ov129_02118f74;
+
 extern Object374::StateFunc data_ov129_02118ef4;
 extern Object374::StateFunc data_ov129_02118f44;
 
@@ -215,6 +221,89 @@ void Unk_ov129_020cca04::func_ov129_020ccc14()
 void Unk_ov129_020cca04::func_ov129_020ccc60()
 {
 	this->_01c = 0;
+}
+
+void Object374::func_ov129_020ca334()
+{
+	if (this->_82a8 > 0) {
+		this->_82a8--;
+	} else {
+		for (s32 i = 0; i < 4; i++) {
+			if ((data_02088854[i] & 2) != 0 && this->_82ac[i] == 1) {
+				this->_82cc[i].x -= 0x4000;
+				if (this->_82cc[i].x <= 0x10000) {
+					this->_82cc[i].x = 0x10000;
+					this->_8348 = data_ov129_02118f0c;
+				}
+			}
+		}
+	}
+}
+
+void Object374::func_ov129_020ca5a8()
+{
+	for (s32 i = 0; i < 4; i++) {
+		if ((data_02088854[i] & 2) != 0 && this->_82ac[i] == 1) {
+			this->_82cc[i].x += 0x4000;
+			if (this->_82cc[i].x >= 0x80000) {
+				this->_82cc[i].x = 0x80000;
+				this->_8348 = data_ov129_02118ecc;
+			}
+		}
+	}
+}
+
+void Object374::func_ov129_020cad04()
+{
+	if (this->_8240 > 0) {
+		this->_8240--;
+		if (this->_8240 == 0x3c) {
+			for (s32 i = 0; i < 4; i++) {
+				if ((data_02088854[i] & 2) != 0) {
+					this->_8338[i] = 1;
+				}
+			}
+		}
+	} else {
+		this->_8348 = data_ov129_02118f74;
+	}
+}
+
+void Object374::func_ov129_020cc64c()
+{
+	this->_8238 = 0;
+	this->_8348 = data_ov129_02118f4c;
+	this->_8224[4] = 0;
+	this->_823c = 4;
+	for (s32 i = 0; i < 4; i++) {
+		this->_8334[i] = 0;
+		this->_8338[i] = 0;
+		this->_8304[i] = 0x78000;
+		this->_8314[i] = 0x78000;
+		this->_833c[i] = 1;
+		this->_82ac[i] = 0;
+	}
+	this->_8240 = 0;
+	this->_8244 = this->_0bc;
+	this->_8248 = this->_0bc - 1;
+	this->_824c = 0;
+	this->_82c0 = 0;
+	this->_8340 = 0;
+	s32 value = this->_8248;
+	s32 value2 = 1;
+	for (s32 i = 0; i < 4; i++) {
+		if ((data_02088854[i] & 2) != 0) {
+			this->_82cc[i].x = 0x10000;
+			if (i == data_020887f0) {
+				this->_82cc[i].y = 0x10000;
+			} else {
+				this->_82cc[i].y = this->func_ov129_020c9e38(i) - 0x10000;
+			}
+		}
+		value = data_020887f0;
+	}
+	this->func_ov129_020cc39c();
+	this->func_ov129_020cc3d0();
 }
 
 void *Object374::create()

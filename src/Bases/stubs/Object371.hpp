@@ -188,6 +188,8 @@ NTR_SIZE_GUARD(Object371, 0xae0);
 	void func_ov129_02110840();
 	void func_ov129_021112d0();
 	void func_ov129_021128a4(u32, u32);
+
+	s32 func_ov129_02111414();
 };
 
 extern ObjectProfile Object371_Profile;

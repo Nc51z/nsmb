@@ -487,6 +487,16 @@ bool Object344::func_ov128_020cb768(u32, u32)
 	return true;
 }
 
+bool Object344::func_ov128_020cb2ac()
+{
+	for (s32 i = 0; i < 0x70; i++) {
+		if (this->_2520[i]._38 == 1 && this->_2520[i]._37 == 6) {
+			return true;
+		}
+	}
+	return false;
+}
+
 void *Object344::create()
 {
 	return new Object344();

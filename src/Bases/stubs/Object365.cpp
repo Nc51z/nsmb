@@ -1,5 +1,8 @@
 #include "Object365.hpp"
 
+extern u8 *data_02088854;
+extern "C" bool func_ov129_020c03d4(s32, s32);
+
 extern Object365::StateFunc1 data_ov129_02121e0c[];
 extern Object365::StateFunc1 data_ov129_02121e2c[];
 extern Object365::StateFunc1 data_ov129_02121e54[];
@@ -394,6 +397,61 @@ bool Object365::func_ov129_020deb2c()
 	this->func_ov129_020dc024();
 	this->func_ov129_020dbcd4();
 	return true;
+}
+
+void Object365::func_ov129_020dbfc4()
+{
+	for (s32 i = 0; i < 4; i++) {
+		if ((data_02088854[i] & 2) != 0) {
+			this->_1060[i]._04 = 1;
+		}
+	}
+}
+
+void Object365::func_ov129_020dc5d4()
+{
+	for (s32 i = 0; i < 0x10; i++) {
+		if (this->_ec0[i]._10 != 0) {
+			if (this->_ec0[i]._12 == 0) {
+				this->_ec0[i]._0c--;
+				if ((s16)this->_ec0[i]._0c <= 0) {
+					this->_ec0[i]._0c = 0x30;
+					this->_ec0[i]._12++;
+				}
+			} else if (this->_ec0[i]._12 == 1) {
+				this->_ec0[i]._0c--;
+				if ((s16)this->_ec0[i]._0c <= 0) {
+					this->_ec0[i]._0c = 0;
+					this->_ec0[i]._12++;
+				}
+			} else {
+				s32 value3;
+				if (this->_ec0[i]._14 != 0) {
+					this->_ec0[i]._15++;
+					s32 value2 = this->_ec0[i]._15;
+					if (this->_ec0[i]._15 >= 8) {
+						this->_ec0[i]._14--;
+						bool value = func_ov129_020c03d4(this->_ec0[i]._13, 1);
+						this->_ec0[i]._15 = 0;
+						value2 = value;
+					}
+					value3 = value2;
+				} else {
+					this->_ec0[i]._10 = 0;
+					this->_ec0[i]._11 = 0;
+					value3 = 0;
+				}
+			}
+		}
+	}
+}
+
+void Object365::func_ov129_020dc748()
+{
+	for (s32 i = 0; i < 0x10; i++) {
+		this->_ec0[i]._10 = 0;
+		this->_ec0[i]._11 = 0;
+	}
 }
 
 void *Object365::create()

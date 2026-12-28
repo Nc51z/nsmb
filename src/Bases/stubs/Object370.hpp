@@ -38,7 +38,9 @@ struct Object370_e7c {
 	s32 _08; // 0x08
 	s32 _0c; // 0x0c
 	s32 _10; // 0x10
-	u8 _pad_14[0x10];
+	s32 _014; // 0x014
+	s32 _018; // 0x018
+	u8 _pad_01c[0x8];
 	s32 _24; // 0x24
 	u8 _pad_028[0x4];
 	s32 _02c; // 0x02c
@@ -51,7 +53,9 @@ struct Object370_e7c {
 	u8 _39; // 0x39
 	u8 _pad_3a[0x1];
 	u8 _3b; // 0x3b
-	u8 _pad_3c[0x3];
+	u8 _03c; // 0x03c
+	u8 _03d; // 0x03d
+	u8 _03e; // 0x03e
 	u8 _3f; // 0x3f
 };
 NTR_SIZE_GUARD(Object370_e7c, 0x40);
@@ -135,7 +139,8 @@ public:
 	u8 _14e2; // 0x14e2
 	u8 _14e3; // 0x14e3
 	u8 _14e4; // 0x14e4
-	u8 _pad_14e5[0x5];
+	u8 _pad_14e5[0x1];
+	u8 _14e6[4]; // 0x14e6
 	u8 _14ea[127]; // 0x14ea
 	u8 _1569[127]; // 0x1569
 	u8 _15e8[127]; // 0x15e8
@@ -187,6 +192,8 @@ public:
 	void func_ov129_020f7894();
 	void func_ov129_020f8350(u32, u32);
 	bool func_ov129_020f6704(u32);
+
+	void func_ov129_020f7914();
 };
 NTR_SIZE_GUARD(Object370, 0x16e8);
 

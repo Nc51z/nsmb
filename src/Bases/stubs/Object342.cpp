@@ -489,6 +489,26 @@ void Object342::func_ov128_020e0420(u32, u32)
 	}
 }
 
+void Object342::func_ov128_020dda08()
+{
+	if (this->_3af4 == 0) {
+		this->_3a70[0]._16 = 1;
+		this->_3a70[0]._18 = 0;
+		this->_3a70[0]._10 = 0;
+		this->_3a70[0]._14 = (((u32)((0x7fff & ((u32)func_020442b0(data_0208b5e8) >> 16)) << 5) >> 15) << 3) + 0x200;
+		s32 value = 0;
+		for (s32 i = 0; i < 4; i++) {
+			if (this->_3a8c[i]._08 != 0) {
+				value++;
+			}
+		}
+		if (value == 1) {
+			this->_3a70[0]._14 = (((u32)((0x7fff & ((u32)func_020442b0(data_0208b5e8) >> 16)) << 5) >> 15) << 2) + 0x200;
+		}
+		this->_3af4++;
+	}
+}
+
 void *Object342::create()
 {
 	return new Object342();

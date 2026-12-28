@@ -1,5 +1,9 @@
 #include "Object364.hpp"
 
+extern u8 *data_02088854;
+extern Object364::StateFunc data_ov129_02119c4c;
+extern "C" bool func_ov129_020c0428(s32, s32);
+
 extern s32 data_ov129_02118554;
 extern s32 data_ov129_0211855c;
 extern s32 data_ov129_02118564;
@@ -60,6 +64,31 @@ void Object364::func_ov129_020dfaa4()
 {
 	this->_242e++;
 	this->_2448 = data_ov129_02119c7c;
+}
+
+void Object364::func_ov129_020df258()
+{
+	this->_2410 = 0x78;
+	this->_2400 = 0;
+	this->_23ff = 1;
+	this->_2448 = data_ov129_02119c4c;
+	for (s32 i = 0; i < 4; i++) {
+		if ((data_02088854[i] & 2) != 0) {
+			if (this->_23fc == 1) {
+				if (this->_2420 != i) {
+					this->_2434[i] = 0;
+				} else {
+					this->_2434[i] = 1;
+					func_ov129_020c0428(i, 1);
+				}
+			} else if (this->_2420 != i) {
+				this->_2434[i] = 1;
+			} else {
+				this->_2434[i] = 0;
+				func_ov129_020c0428(i, -1);
+			}
+		}
+	}
 }
 
 void *Object364::create()

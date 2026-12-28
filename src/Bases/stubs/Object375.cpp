@@ -1,5 +1,7 @@
 #include "Object375.hpp"
 
+extern "C" bool func_02010f68(s32, s32);
+
 extern Object375::StateFunc1 data_ov129_0212239c[];
 extern Object375::StateFunc1 data_ov129_021223d0[];
 extern Object375::StateFunc data_ov129_021223f0[];
@@ -401,6 +403,21 @@ void Object375::func_ov129_020fbffc()
 		this->func_ov129_020fae50();
 		this->func_ov129_020fade4();
 		this->func_ov129_020fa9d0();
+	}
+}
+
+void Object375::func_ov129_020f9de8()
+{
+	if (this->_be4 >= 2) {
+		s32 value = 0;
+		for (s32 i = 0; i < 4; i++) {
+			if (func_02010f68(i, this->_c0.slot)) {
+				value = value + 1;
+			}
+		}
+		if (value != 0) {
+			this->func_ov129_020fa0ec();
+		}
 	}
 }
 
