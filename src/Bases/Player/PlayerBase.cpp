@@ -449,7 +449,7 @@ bool PlayerBase::virt_44()
 {
 	return false;
 }
-bool PlayerBase::virt_45()
+bool PlayerBase::virt_45(u32)
 {
 	return false;
 }
@@ -490,7 +490,7 @@ void PlayerBase::func_ov011_0212bfec()
 {
 }
 
-void PlayerBase::func_ov011_0212bfe8()
+void PlayerBase::func_ov011_0212bfe8(Vec3_32 *)
 {
 }
 

@@ -155,7 +155,7 @@ class PlayerBase : public StageActor
 	virtual bool virt_42();
 	virtual bool virt_43();
 	virtual bool virt_44();
-	virtual bool virt_45();
+	virtual bool virt_45(u32);
 	virtual bool virt_46();
 	virtual bool virt_47(s32, Vec3_16 *, Vec3_32 *);
 	virtual u32 virt_48();
@@ -164,7 +164,7 @@ class PlayerBase : public StageActor
 	virtual bool virt_51();
 	virtual Vec3_32 func_ov011_0212bff0();
 	virtual void func_ov011_0212bfec();
-	virtual void func_ov011_0212bfe8();
+	virtual void func_ov011_0212bfe8(Vec3_32 *);
 	virtual void func_ov011_0212bfe4();
 	virtual bool func_ov011_0212bfdc();
 	virtual bool func_ov011_0212bfd4();
