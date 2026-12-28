@@ -6,11 +6,20 @@
 // MainProfileTable slot 339  |  ov126  |  profile @ 0x0209a840
 class Object339 : public MGScene {
 public:
-	u8 _pad0[0x3c0];
+	u8 _pad_064[0x300];
+	u8 _364; // 0x364
+	u8 _pad_365[0xbf];
 
 	static void *create();
 	Object339();
 	inline ~Object339() {};
+
+	void func_ov126_02098e60();
+	void func_ov126_02099484();
+	void func_ov126_020994fc();
+	bool func_ov126_02099810();
+	void func_ov126_02099500();
+	void func_ov126_02099510(u32);
 };
 NTR_SIZE_GUARD(Object339, 0x424);
 

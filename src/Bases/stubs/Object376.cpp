@@ -1,5 +1,37 @@
 #include "Object376.hpp"
 
+extern "C" bool func_ov129_020b9cc0();
+
+extern "C" bool func_ov129_02114024()
+{
+	if (func_ov129_020b9cc0()) {
+		return true;
+	}
+	return false;
+}
+
+extern "C" bool func_ov129_021141a8()
+{
+	return true;
+}
+
+void Object376::func_ov129_02114678()
+{
+}
+
+void Object376::func_ov129_0211483c()
+{
+	this->_29e0--;
+	if (this->_29e0 == 0) {
+		this->func_ov129_021147fc();
+	}
+}
+
+extern "C" bool func_ov129_021148a0()
+{
+	return true;
+}
+
 void *Object376::create()
 {
 	return new Object376();

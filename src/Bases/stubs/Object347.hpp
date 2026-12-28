@@ -11,6 +11,11 @@ public:
 	static void *create();
 	Object347();
 	inline ~Object347() {};
+
+	void func_ov128_020f1ecc(u32);
+	bool func_ov128_020f075c();
+	void func_ov128_020efe70();
+	bool func_ov128_020efa74();
 };
 NTR_SIZE_GUARD(Object347, 0x7bb8);
 

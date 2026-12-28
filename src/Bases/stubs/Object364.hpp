@@ -14,11 +14,16 @@ public:
 	Unk_ov129_020bcb58 _23cc; // 0x23cc
 	Vec2_32 _23e0; // 0x23e0
 	Vec2_32 _23ec; // 0x23ec
-	u8 _pad0[0x58];
+	u8 _pad_23f8[0x14];
+	s32 _240c; // 0x240c
+	u8 _pad_2410[0x40];
 
 	static void *create();
 	inline Object364() {};
 	inline ~Object364() {};
+
+	void func_ov129_020df0ac();
+	void func_ov129_020dfbe4(u32);
 };
 NTR_SIZE_GUARD(Object364, 0x2450);
 

@@ -17,6 +17,8 @@ public:
 	static void *create();
 	inline Object383() {};
 	inline ~Object383() {};
+
+	void func_ov129_020eff54();
 };
 NTR_SIZE_GUARD(Object383, 0x35f0);
 

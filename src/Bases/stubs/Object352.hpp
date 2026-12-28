@@ -34,6 +34,9 @@ public:
 	inline Object352() {};
 NTR_SIZE_GUARD(Object352, 0x3e74);
 	inline ~Object352() {};
+
+	void func_ov128_020ecb90();
+	void func_ov128_020ed85c();
 };
 
 extern ObjectProfile Object352_Profile;

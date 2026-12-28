@@ -18,6 +18,11 @@ public:
 	static void *create();
 	Object361();
 	inline ~Object361() {};
+
+	bool func_ov129_02105ae0();
+	void func_ov129_02105b84();
+	void func_ov129_02103550();
+	bool func_ov129_0210411c();
 };
 NTR_SIZE_GUARD(Object361, 0xc54c);
 

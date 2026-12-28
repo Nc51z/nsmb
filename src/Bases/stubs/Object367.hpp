@@ -11,6 +11,14 @@ public:
 	static void *create();
 	inline Object367() {};
 	inline ~Object367() {};
+
+	void func_ov129_020d0d88();
+	void func_ov129_020d12d4();
+	void func_ov129_020d22e4();
+	bool func_ov129_020d2d80();
+	void func_ov129_020d1190();
+	void func_ov129_020d2898();
+	void func_ov129_020d0f54();
 };
 NTR_SIZE_GUARD(Object367, 0x182c);
 

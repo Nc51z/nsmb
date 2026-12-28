@@ -1,5 +1,67 @@
 #include "Object380.hpp"
 
+extern u8 data_ov129_02122468;
+extern "C" bool func_ov127_020996ac(s32);
+extern "C" bool func_ov127_0209987c(s32, s32, s32, s32, s32, s32);
+extern "C" bool func_ov129_020b9678();
+extern "C" bool func_ov129_020b9690();
+extern "C" bool func_ov129_020c0428(void *, s32);
+extern "C" bool func_ov130_021232a8(s32);
+
+void Object380::func_ov129_020fca68()
+{
+}
+
+void Object380::func_ov129_020fdbd0(u32 arg0)
+{
+	func_ov129_020c0428(this, (s16)arg0);
+}
+
+extern "C" void func_ov129_020fdbe4()
+{
+	if (data_ov129_02122468 == 0) {
+		data_ov129_02122468 = 1;
+		func_ov130_021232a8(0x91);
+	}
+}
+
+void Object380::func_ov129_020fdcac(u32 arg0)
+{
+	this->_0cc = arg0;
+	func_ov127_020996ac(0x2f);
+	func_ov127_0209987c(0x15, 0x80, 0xb8, 0, -1, 4);
+}
+
+void Object380::func_ov129_020fdcec(u32 arg0)
+{
+	this->_0cc = arg0;
+	func_ov127_020996ac(0x2f);
+	func_ov127_0209987c(this->_0c8 + 0x1c, 0x80, 0xb8, 0, -1, 4);
+}
+
+void Object380::func_ov129_020fe018()
+{
+	this->_120 = 0x40;
+	this->_128.x = -0x1000;
+	this->_128.y = -0x3000;
+}
+
+extern "C" bool func_ov129_020ff5b4()
+{
+	if (func_ov129_020b9678()) {
+		return true;
+	}
+	return false;
+}
+
+extern "C" bool func_ov129_020ff5d4()
+{
+	if (func_ov129_020b9690()) {
+		return true;
+	}
+	return false;
+}
+
 void *Object380::create()
 {
 	return new Object380();

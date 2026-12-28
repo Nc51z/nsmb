@@ -20,6 +20,15 @@ public:
 	static void *create();
 	inline Object379() {};
 	inline ~Object379() {};
+
+	void func_ov129_020d964c(u32);
+	void func_ov129_020d9658(u32);
+	void func_ov129_020d9670(u32);
+	void func_ov129_020d96b8(u32);
+	void func_ov129_020da80c();
+	void func_ov129_020dac40();
+	void func_ov129_020db444();
+	bool func_ov129_020daba8();
 };
 NTR_SIZE_GUARD(Object379, 0x1a34);
 

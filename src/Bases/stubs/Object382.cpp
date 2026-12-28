@@ -1,5 +1,46 @@
 #include "Object382.hpp"
 
+void Object382::func_ov129_02108c9c()
+{
+	if (this->func_ov129_02108d40()) {
+		this->func_ov129_02108c78();
+	}
+}
+
+void Object382::func_ov129_02109bf4()
+{
+}
+
+void Object382::func_ov129_02109e04()
+{
+}
+
+bool Object382::func_ov129_0210b1e8()
+{
+	if ((this->_258 & 8) == 0) {
+		return true;
+	}
+	return false;
+}
+
+void Object382::func_ov129_0210baf8()
+{
+}
+
+extern "C" bool func_ov129_0210c544()
+{
+	return true;
+}
+
+extern "C" bool func_ov129_0210c694()
+{
+	return true;
+}
+
+void Object382::func_ov129_0210c954()
+{
+}
+
 void *Object382::create()
 {
 	return new Object382();

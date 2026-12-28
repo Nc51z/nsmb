@@ -20,6 +20,8 @@ public:
 	static void *create();
 	inline Object360() {};
 	inline ~Object360() {};
+
+	void func_ov129_020e6510();
 };
 NTR_SIZE_GUARD(Object360, 0x2a34);
 

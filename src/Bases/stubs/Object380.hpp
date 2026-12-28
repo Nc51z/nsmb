@@ -6,7 +6,12 @@
 // MainProfileTable slot 380  |  ov129  |  profile @ 0x0211b294
 class Object380 : public Unk_ov129_020b9754 {
 public:
-	u8 _pad0[0x68];
+	u8 _pad_0c0[0x8];
+	s32 _0c8; // 0x0c8
+	s32 _0cc; // 0x0cc
+	u8 _pad_0d0[0x50];
+	s32 _120; // 0x120
+	u8 _pad_124[0x4];
 	Vec2_32 _128; // 0x128
 	Vec2_32 _134[5]; // 0x134
 	u8 _pad1[0x4];
@@ -32,6 +37,12 @@ public:
 	static void *create();
 	inline Object380() {};
 	inline ~Object380() {};
+
+	void func_ov129_020fca68();
+	void func_ov129_020fdbd0(u32);
+	void func_ov129_020fdcac(u32);
+	void func_ov129_020fdcec(u32);
+	void func_ov129_020fe018();
 };
 NTR_SIZE_GUARD(Object380, 0x37cc);
 
