@@ -52,6 +52,13 @@ extern s32 data_ov128_020fe5bc;
 extern s32 data_ov128_020fe5c0;
 extern const s32 data_ov128_020fb2cc;
 extern MGSprite *data_ov127_020b2e08[];
+extern u32 data_0208b5e8; // random number generator
+extern MGSprite *data_ov127_020b3f74;
+extern MGSprite *data_ov127_020b3f80;
+extern MGSprite *data_ov127_020b4574[];
+extern MGSprite *data_ov128_021042d0[];
+extern MGSprite *data_ov128_02104348[];
+extern const LineLevel data_ov128_020fb4a0[];
 extern u8 data_0208b4c4; // local player
 extern s32 data_ov128_02104848;
 extern s32 data_ov128_02104850;
@@ -222,6 +229,13 @@ extern "C" {
 	bool func_020435a8(u8 *, s32, s32);
 	Vec2_16 func_02044280(const Vec2_16 *, const Vec2_16 *);
 	bool func_02045cd0(Vec2_32 *);
+	s32 func_ov130_02123120(s32, s32, s32, s32, s32, s32, s32, s32);
+	void func_ov127_02099044(Unk_ov127_02099be0 *, s32, s32, s32, s32, s32, s32);
+	void func_ov127_020992bc(Unk_ov127_02099be0 *, s32, s32, s32);
+	void func_ov127_02099af0(s32);
+	void func_ov127_0209a024(MGSprite *, s32, s32, s32, s32);
+	void *func_02044a6c(u32);
+	u32 func_020442b0(void *);
 	s32 func_02045d74(const Vec2_32 *, const s32 *);
 	s32 func_02045e10(const Vec2_32 *);
 	void func_02045f14(Vec2_32 *, s32);
@@ -305,6 +319,16 @@ inline u8 *getMainObjTiles()
 inline u8 *getSubObjTiles()
 {
 	return (u8 *)0x6600000;
+}
+
+inline u32 randomBelow(s32 limit)
+{
+	return (((func_020442b0(&data_0208b5e8) >> 16) & 0x7fff) * limit) >> 15;
+}
+
+inline bool isTouchReleased(s32 player)
+{
+	return data_0208b4c8[player].pressed == 0 && data_0208b4c8[player].triggered != 0;
 }
 
 inline s16 abs16(s16 value)
@@ -971,7 +995,7 @@ void Unk_ov128_020bb3b4::func_ov128_020bafe4(u32 x, u32 y, u32 palette)
 	}
 }
 
-void Unk_ov128_020bb3b4::func_ov128_020bb07c()
+void Unk_ov128_020bb3b4::func_ov128_020bb07c(s32 x, s32 y, s32 palette)
 {
 	this->func_ov128_020ba334(this->_0a8);
 }
@@ -4287,11 +4311,1178 @@ Unk_ov128_020c492c::Unk_ov128_020c492c()
 	this->visible = 0;
 }
 
+bool Object345::_17()
+{
+	return (this->settings & 0xff) == 1;
+}
+
+void Object345::_14()
+{
+}
+
+// Shuffles the open goals
+void Object345::func_ov128_020c4b08(s32 goals)
+{
+	if (goals > 4) {
+		goals = 4;
+	}
+	for (s32 i = 0; i < goals; i++) {
+		this->goals[i] = 1;
+	}
+	for (s32 i = goals; i < 4; i++) {
+		this->goals[i] = 0;
+	}
+	for (s32 i = 0; i < 4; i++) {
+		s32 other = randomBelow(4);
+		s32 goal = this->goals[i];
+		this->goals[i] = this->goals[other];
+		this->goals[other] = goal;
+	}
+}
+
+// Forgets the line being drawn
+void Object345::func_ov128_020c4bc4()
+{
+	for (s32 x = 0; x < 256; x++) {
+		for (s32 row = 0; row < 344; row++) {
+			u8 *cell = &this->sketch[x * 344 + row];
+			if (*cell != 0) {
+				*cell = 0;
+			}
+		}
+	}
+	this->func_ov128_020c68d8();
+	this->lineStarted = 0;
+}
+
+void Object345::virt_48(s32 x, s32 y, s32 color, s32 size)
+{
+	if (this->checking == 1) {
+		if (this->isWall(x, y + 192)) {
+			this->blocked = 1;
+		}
+		if (x != this->pen.x || y != this->pen.y) {
+			if (x == this->pen.x - 1 && y == this->pen.y - 1) {
+				if (this->isWall(x + 1, y + 192)) {
+					this->blocked = 1;
+				} else if (this->isWall(x, y + 193)) {
+					this->blocked = 1;
+				}
+			} else if (x == this->pen.x + 1 && y == this->pen.y - 1) {
+				if (this->isWall(x - 1, y + 192)) {
+					this->blocked = 1;
+				} else if (this->isWall(x, y + 193)) {
+					this->blocked = 1;
+				}
+			} else if (x == this->pen.x - 1 && y == this->pen.y + 1) {
+				if (this->isWall(x + 1, y + 192)) {
+					this->blocked = 1;
+				} else if (this->isWall(x, y + 191)) {
+					this->blocked = 1;
+				}
+			} else if (x == this->pen.x + 1 && y == this->pen.y + 1) {
+				if (this->isWall(x - 1, y + 192)) {
+					this->blocked = 1;
+				} else if (this->isWall(x, y + 191)) {
+					this->blocked = 1;
+				}
+			}
+		}
+		this->pen.x = x;
+		this->pen.y = y;
+		return;
+	}
+	if (this->drawingLine == 1) {
+		Unk_ov127_02099be0::virt_48(x, y, color, 4);
+		if (x < 0 || x >= 256 || y < -192 || y >= 152) {
+			return;
+		}
+		this->tiles[x * 344 + (y + 192)] = this->color;
+		return;
+	}
+	if (this->lineFinished == 1) {
+		Unk_ov127_02099be0::virt_48(x, y, color, 2);
+		return;
+	}
+	s32 row = y + 192;
+	if (this->drawingRopes) {
+		Unk_ov127_02099be0::virt_48(x, y, color, 4);
+		if (x >= 0 && x < 256 && row >= 0 && row < 344) {
+			this->tiles[x * 344 + row] = this->color;
+		}
+	} else {
+		if (x < 0 || x >= 256 || row < 0 || row >= 344) {
+			Unk_ov127_02099be0::virt_48(x, y, color, 4);
+			return;
+		}
+		if (x == 32 || x == 96 || x == 160 || x == 224) {
+			if (!this->lineStarted) {
+				this->lineStarted = 1;
+				this->lineStart.x = x;
+				this->lineStart.y = y;
+				this->lineEnd.x = x;
+				this->lineEnd.y = y;
+				return;
+			}
+			if (this->lineFinished) {
+				return;
+			}
+			if (x == this->lineStart.x) {
+				this->lineEnd.y = y;
+			} else {
+				this->lineFinished = 1;
+				this->lineEnd.x = x;
+				this->lineEnd.y = y;
+			}
+			return;
+		}
+		if (!this->lineStarted) {
+			Unk_ov127_02099be0::virt_48(x, y, color, 2);
+			return;
+		}
+		if ((this->sketch[x * 344 + row] != 0 && this->color != this->sketch[x * 344 + row]) ||
+		    (this->tiles[x * 344 + row] != 0 && this->color != this->tiles[x * 344 + row])) {
+			this->lineStarted = 0;
+			this->lineFinished = 1;
+			return;
+		}
+	}
+	Unk_ov127_02099be0::virt_48(x, y, color, 2);
+	this->sketch[x * 344 + row] = this->color;
+}
+
+// Touching a corner of the screen makes the characters go faster
+void Object345::func_ov128_020c5090()
+{
+	if (isTouchTriggered(data_0208b4c4)) {
+		this->cornerTouched = 0;
+		this->cornerTimer = 0;
+	}
+	if (data_0208b4c8[data_0208b4c4].pressed != 0) {
+		s32 x = data_0208b4c8[data_0208b4c4].x;
+		s32 y = data_0208b4c8[data_0208b4c4].y;
+		if ((x >= 0 && x < 16 && y >= 64 && y < 128) || (x >= 240 && x < 256 && y >= 64 && y < 128)) {
+			if (this->cornerTimer < 5) {
+				this->cornerTimer++;
+				this->fast = 0;
+			} else {
+				this->fast = 1;
+			}
+			this->cornerTouched = 1;
+		} else {
+			this->fast = 0;
+			this->cornerTouched = 0;
+			this->cornerTimer = 0;
+		}
+	} else {
+		this->fast = 0;
+		this->cornerTimer = 0;
+	}
+}
+
+inline void Object345::playBlocked()
+{
+	if (!this->cornerTouched && !this->_36e1) {
+		func_ov130_021232bc(9);
+	}
+}
+
+inline void Object345::cancelLine()
+{
+	this->func_ov128_020c4bc4();
+	this->lineStart.x = -1;
+	this->lineStart.y = -1;
+	this->lineEnd.x = -1;
+	this->lineEnd.y = -1;
+}
+
+// Draws with the stylus
+void Object345::func_ov128_020c51b4()
+{
+	if (this->color >= 255) {
+		return;
+	}
+	if (this->_36e1 == 1) {
+		return;
+	}
+	s32 lastX = this->lastTouch.x;
+	s32 lastY = this->lastTouch.y;
+	if (data_0208b4c8[data_0208b4c4].pressed != 0) {
+		s32 x = data_0208b4c8[data_0208b4c4].x;
+		s32 y = data_0208b4c8[data_0208b4c4].y;
+		if (x < 0 || x >= 256 || y < 0 || y >= this->height) {
+			return;
+		}
+		if (this->cornerTouched) {
+			return;
+		}
+		this->lastTouch.x = x;
+		this->lastTouch.y = y;
+		if (this->firstTouch.x == -1 || this->firstTouch.y == -1) {
+			this->firstTouch.x = x;
+			this->firstTouch.y = y;
+			func_ov130_02123270(107, this->firstTouch.x << 12);
+		}
+		if (lastX == -1 && lastY == -1) {
+			return;
+		}
+		if (lastX == this->lastTouch.x && lastY == this->lastTouch.y) {
+			this->touchHeld = 1;
+			return;
+		}
+		func_ov127_02099044(this, lastX, lastY, this->lastTouch.x, this->lastTouch.y, this->penSize, 1);
+		if (this->touchHeld == 1) {
+			this->drawSound = func_ov130_02123120(this->drawSound, 1, 109, 4, 0, 0, func_ov130_02123200(this->lastTouch.x << 12), 0);
+		} else {
+			this->drawSound = func_ov130_02123120(this->drawSound, 1, 108, 4, 0, 0, func_ov130_02123200(this->lastTouch.x << 12), 0);
+		}
+		return;
+	}
+	if (isTouchReleased(data_0208b4c4)) {
+		if (this->firstTouch.x != -1 && this->firstTouch.y != -1 && lastX != -1 && lastY != -1) {
+			if (!this->lineStarted) {
+				if (abs32(lastX - this->firstTouch.x) >= 16 || abs32(lastY - this->firstTouch.y) >= 16) {
+					if (lastX >= 33 && lastX <= 63) {
+						if (this->firstTouch.x >= 65 && this->firstTouch.x <= 95) {
+							this->lineStart.x = 96;
+							this->lineStart.y = this->firstTouch.y;
+							this->lineEnd.x = 32;
+							this->lineEnd.y = this->lastTouch.y;
+						}
+					} else if (lastX >= 65 && lastX <= 95) {
+						if (this->firstTouch.x >= 33 && this->firstTouch.x <= 63) {
+							this->lineStart.x = 32;
+							this->lineStart.y = this->firstTouch.y;
+							this->lineEnd.x = 96;
+							this->lineEnd.y = this->lastTouch.y;
+						}
+					} else if (lastX >= 97 && lastX <= 127) {
+						if (this->firstTouch.x >= 129 && this->firstTouch.x <= 159) {
+							this->lineStart.x = 160;
+							this->lineStart.y = this->firstTouch.y;
+							this->lineEnd.x = 96;
+							this->lineEnd.y = this->lastTouch.y;
+						}
+					} else if (lastX >= 129 && lastX <= 159) {
+						if (this->firstTouch.x >= 97 && this->firstTouch.x <= 127) {
+							this->lineStart.x = 96;
+							this->lineStart.y = this->firstTouch.y;
+							this->lineEnd.x = 160;
+							this->lineEnd.y = this->lastTouch.y;
+						}
+					} else if (lastX >= 161 && lastX <= 191) {
+						if (this->firstTouch.x >= 193 && this->firstTouch.x <= 223) {
+							this->lineStart.x = 224;
+							this->lineStart.y = this->firstTouch.y;
+							this->lineEnd.x = 160;
+							this->lineEnd.y = this->lastTouch.y;
+						}
+					} else if (lastX >= 193 && lastX <= 223) {
+						if (this->firstTouch.x >= 161 && this->firstTouch.x <= 191) {
+							this->lineStart.x = 160;
+							this->lineStart.y = this->firstTouch.y;
+							this->lineEnd.x = 224;
+							this->lineEnd.y = this->lastTouch.y;
+						}
+					}
+					if (this->lineStart.x >= 0 && this->lineEnd.x >= 0) {
+						bool failed = !this->func_ov128_020c5bcc(Vec2_32(this->lineStart.x, this->lineStart.y), Vec2_32(this->lineEnd.x, this->lineEnd.y));
+						if (failed) {
+							this->lineStarted = 1;
+							this->lineFinished = 1;
+						}
+					}
+				}
+			} else if (!this->lineFinished) {
+				s32 lastOffset = lastX - this->lineStart.x;
+				s32 firstOffset = this->firstTouch.x - this->lineStart.x;
+				if (abs32(lastOffset) >= abs32(firstOffset)) {
+					if (abs32(lastOffset) >= 32) {
+						if (lastX < this->lineStart.x) {
+							this->lineEnd.x = this->lineStart.x - 64;
+						} else {
+							this->lineEnd.x = this->lineStart.x + 64;
+						}
+						this->lineStart.y = this->lineEnd.y;
+						this->lineEnd.y = this->lastTouch.y;
+					}
+				} else {
+					if (abs32(firstOffset) >= 32) {
+						if (this->firstTouch.x < this->lineStart.x) {
+							this->lineEnd.x = this->lineStart.x - 64;
+						} else {
+							this->lineEnd.x = this->lineStart.x + 64;
+						}
+						this->lineEnd.y = this->firstTouch.y;
+					}
+				}
+				if (this->lineStart.x >= 0 && this->lineEnd.x >= 0) {
+					bool failed = !this->func_ov128_020c5bcc(Vec2_32(this->lineStart.x, this->lineStart.y), Vec2_32(this->lineEnd.x, this->lineEnd.y));
+					if (failed) {
+						this->lineFinished = 1;
+					}
+				}
+			}
+		}
+		if (!this->lineStarted || !this->lineFinished) {
+			this->playBlocked();
+			this->cancelLine();
+			return;
+		}
+		if (this->lineEnd.x == this->lineStart.x) {
+			this->func_ov128_020c68d8();
+			for (s32 x = 0; x < 256; x++) {
+				for (s32 row = 0; row < 344; row++) {
+					this->sketch[x * 344 + row] = 0;
+				}
+			}
+		} else {
+			Vec2_32 start(this->lineStart.x, this->lineStart.y);
+			Vec2_32 end(this->lineEnd.x, this->lineEnd.y);
+			if (start.x < end.x) {
+				start.x += 2;
+				end.x -= 2;
+			} else {
+				start.x -= 2;
+				end.x += 2;
+			}
+			bool obstructed = this->func_ov128_020c5bcc(Vec2_32(start.x, start.y), Vec2_32(end.x, end.y)) == 1;
+			if (obstructed) {
+				this->playBlocked();
+				this->cancelLine();
+				return;
+			}
+			u8 cell;
+			if (this->lineStart.x < this->lineEnd.x) {
+				cell = this->tiles[this->lineEnd.x * 344 + this->lineEnd.y + 536];
+				if (cell == 0) {
+					cell = this->tiles[this->lineStart.x * 344 + this->lineStart.y - 152];
+				}
+			} else {
+				cell = this->tiles[this->lineEnd.x * 344 + this->lineEnd.y - 152];
+				if (cell == 0) {
+					cell = this->tiles[this->lineStart.x * 344 + this->lineStart.y + 536];
+				}
+			}
+			if (cell == 0) {
+				this->func_ov128_020c4bc4();
+				this->drawingLine = 1;
+				func_ov127_02099044(this, start.x, start.y, end.x, end.y, this->penSize, 1);
+				if (start.x < end.x) {
+					func_ov127_02099044(this, start.x - 1, start.y, start.x - 1, start.y, this->penSize, 1);
+					func_ov127_02099044(this, end.x + 1, end.y, end.x + 1, end.y, this->penSize, 1);
+				} else {
+					func_ov127_02099044(this, start.x + 1, start.y, start.x + 1, start.y, this->penSize, 1);
+					func_ov127_02099044(this, end.x - 1, end.y, end.x - 1, end.y, this->penSize, 1);
+				}
+				this->drawingLine = 0;
+				this->func_ov128_020c6918();
+				this->color++;
+				func_ov130_021232a8(110);
+			} else {
+				this->playBlocked();
+				this->cancelLine();
+				return;
+			}
+		}
+	}
+	this->lastTouch.x = -1;
+	this->lastTouch.y = -1;
+	this->firstTouch.x = -1;
+	this->firstTouch.y = -1;
+	this->lineStarted = 0;
+	this->lineFinished = 0;
+	this->touchHeld = 0;
+}
+
+// Returns whether a line crosses an existing one
+bool Object345::func_ov128_020c5bcc(const Vec2_32 &start, const Vec2_32 &end)
+{
+	this->blocked = 0;
+	this->checking = 1;
+	this->pen.x = start.x;
+	this->pen.y = start.y;
+	func_ov127_02099044(this, start.x, start.y, end.x, end.y, this->penSize, 1);
+	this->checking = 0;
+	return this->blocked;
+}
+
+// Moves a character along the line it follows
+bool Object345::func_ov128_020c5c44(s32 index, s32 direction)
+{
+	s32 x = this->positions[index].x;
+	s32 row = this->positions[index].y + 192;
+	switch (direction) {
+	case 0:
+		x--;
+		row--;
+		break;
+	case 1:
+		row--;
+		break;
+	case 2:
+		x++;
+		row--;
+		break;
+	case 3:
+		x--;
+		break;
+	case 4:
+		x++;
+		break;
+	case 5:
+		x--;
+		row++;
+		break;
+	case 6:
+		row++;
+		break;
+	case 7:
+		x++;
+		row++;
+		break;
+	default:
+		return false;
+	}
+	if (this->lineColors[index] >= 2) {
+		if (this->tiles[x * 344 + row] != this->lineColors[index]) {
+			return false;
+		}
+		this->directions[index] = direction;
+		this->positions[index].x = x;
+		this->positions[index].y = row - 192;
+		return true;
+	}
+	if (this->tiles[x * 344 + row] < 2) {
+		return false;
+	}
+	this->directions[index] = direction;
+	this->lineColors[index] = this->tiles[x * 344 + row];
+	this->positions[index].x = x;
+	this->positions[index].y = row - 192;
+	s32 pitch = (this->positions[index].y + 212) * 500 / (this->height + 212);
+	func_ov130_021231c8(0x14d, 6, 0, pitch, func_ov130_02123200(this->positions[index].x << 12));
+	return true;
+}
+
+// Back on a rope
+inline void Object345::turn(s32 index, s32 step, s32 pitch)
+{
+	this->positions[index].x += step;
+	this->directions[index] = 6;
+	this->lineColors[index] = 1;
+	func_ov130_021231c8(0x14e, 6, 0, pitch, func_ov130_02123200(this->positions[index].x << 12));
+}
+
+void Object345::func_ov128_020c5e28()
+{
+	for (s32 i = 0; i < this->count; i++) {
+		if (this->delays[i] > 0) {
+			this->delays[i]--;
+		}
+	}
+	for (s32 i = 0; i < this->count; i++) {
+		if (this->delays[i] > 0) {
+			continue;
+		}
+		if (this->positions[i].y > this->height) {
+			if (this->arrived[i] == 1) {
+				continue;
+			}
+			s32 safe = 0;
+			switch (this->positions[i].x) {
+			case 32:
+				if (this->goals[0] == 1) {
+					safe = 1;
+				} else {
+					this->wallHit[0] = 1;
+				}
+				break;
+			case 96:
+				if (this->goals[1] == 1) {
+					safe = 1;
+				} else {
+					this->wallHit[1] = 1;
+				}
+				break;
+			case 160:
+				if (this->goals[2] == 1) {
+					safe = 1;
+				} else {
+					this->wallHit[2] = 1;
+				}
+				break;
+			case 224:
+				if (this->goals[3] == 1) {
+					safe = 1;
+				} else {
+					this->wallHit[3] = 1;
+				}
+				break;
+			}
+			if (safe == 1) {
+				func_ov130_02123270(111, this->positions[i].x << 12);
+				func_ov130_02123270(0x14f, this->positions[i].x << 12);
+				this->arrived[i] = 1;
+				this->arrivedCount++;
+				if (this->arrivedCount >= this->count) {
+					this->round++;
+					this->catches++;
+					if (this->catches > 9999) {
+						this->catches = 9999;
+					}
+					switch (data_ov128_020fb4a0[this->level].acceleration) {
+					case 0:
+						break;
+					case 1:
+						if (this->round % 2 == 0) {
+							this->speed += 5;
+						}
+						break;
+					case 2:
+						this->speed += 5;
+						break;
+					}
+					if (this->speed > 100) {
+						this->speed = 100;
+					}
+					if (this->round >= 5) {
+						this->resultTimer = 60;
+						this->state = 2;
+						this->won = 1;
+						return;
+					}
+					this->state = 0;
+					return;
+				}
+			} else {
+				func_ov130_02123270(112, this->positions[i].x << 12);
+				this->resultTimer = 60;
+				this->state = 2;
+				this->lost = 1;
+				return;
+			}
+			continue;
+		}
+		if (this->positions[i].y < -192 || this->positions[i].y >= 152) {
+			this->positions[i].y++;
+			continue;
+		}
+		if (this->lineColors[i] <= 1) {
+			this->positions[i].y++;
+			if (!this->func_ov128_020c5c44(i, 3)) {
+				this->func_ov128_020c5c44(i, 4);
+			}
+			continue;
+		}
+		s32 pitch = (this->positions[i].y + 212) * 500 / (this->height + 212);
+		switch (this->directions[i]) {
+		case 0:
+			if (this->positions[i].x == 33 || this->positions[i].x == 97 || this->positions[i].x == 161 || this->positions[i].x == 225) {
+				this->turn(i, -1, pitch);
+			} else if (!this->func_ov128_020c5c44(i, 0) && !this->func_ov128_020c5c44(i, 1) && !this->func_ov128_020c5c44(i, 3) && !this->func_ov128_020c5c44(i, 5) && !this->func_ov128_020c5c44(i, 2)) {
+				this->directions[i] = 7;
+			}
+			break;
+		case 1:
+			if (!this->func_ov128_020c5c44(i, 1) && !this->func_ov128_020c5c44(i, 0) && !this->func_ov128_020c5c44(i, 2) && !this->func_ov128_020c5c44(i, 3) && !this->func_ov128_020c5c44(i, 4)) {
+				this->directions[i] = 6;
+			}
+			break;
+		case 2:
+			if (this->positions[i].x == 31 || this->positions[i].x == 95 || this->positions[i].x == 159 || this->positions[i].x == 223) {
+				this->turn(i, 1, pitch);
+			} else if (!this->func_ov128_020c5c44(i, 2) && !this->func_ov128_020c5c44(i, 1) && !this->func_ov128_020c5c44(i, 4) && !this->func_ov128_020c5c44(i, 0) && !this->func_ov128_020c5c44(i, 7)) {
+				this->directions[i] = 5;
+			}
+			break;
+		case 3:
+			if (this->positions[i].x == 33 || this->positions[i].x == 97 || this->positions[i].x == 161 || this->positions[i].x == 225) {
+				this->turn(i, -1, pitch);
+			} else if (!this->func_ov128_020c5c44(i, 3) && !this->func_ov128_020c5c44(i, 0) && !this->func_ov128_020c5c44(i, 5) && !this->func_ov128_020c5c44(i, 1) && !this->func_ov128_020c5c44(i, 6)) {
+				this->directions[i] = 4;
+			}
+			break;
+		case 4:
+			if (this->positions[i].x == 31 || this->positions[i].x == 95 || this->positions[i].x == 159 || this->positions[i].x == 223) {
+				this->turn(i, 1, pitch);
+			} else if (!this->func_ov128_020c5c44(i, 4) && !this->func_ov128_020c5c44(i, 2) && !this->func_ov128_020c5c44(i, 7) && !this->func_ov128_020c5c44(i, 1) && !this->func_ov128_020c5c44(i, 6)) {
+				this->directions[i] = 3;
+			}
+			break;
+		case 5:
+			if (this->positions[i].x == 33 || this->positions[i].x == 97 || this->positions[i].x == 161 || this->positions[i].x == 225) {
+				this->turn(i, -1, pitch);
+			} else if (!this->func_ov128_020c5c44(i, 5) && !this->func_ov128_020c5c44(i, 6) && !this->func_ov128_020c5c44(i, 3) && !this->func_ov128_020c5c44(i, 0) && !this->func_ov128_020c5c44(i, 7)) {
+				this->directions[i] = 2;
+			}
+			break;
+		case 6:
+			if (!this->func_ov128_020c5c44(i, 6) && !this->func_ov128_020c5c44(i, 5) && !this->func_ov128_020c5c44(i, 7) && !this->func_ov128_020c5c44(i, 3) && !this->func_ov128_020c5c44(i, 4)) {
+				this->directions[i] = 1;
+			}
+			break;
+		case 7:
+			if (this->positions[i].x == 31 || this->positions[i].x == 95 || this->positions[i].x == 159 || this->positions[i].x == 223) {
+				this->turn(i, 1, pitch);
+			} else if (!this->func_ov128_020c5c44(i, 7) && !this->func_ov128_020c5c44(i, 6) && !this->func_ov128_020c5c44(i, 4) && !this->func_ov128_020c5c44(i, 5) && !this->func_ov128_020c5c44(i, 2)) {
+				this->directions[i] = 0;
+			}
+			break;
+		}
+	}
+}
+
+// Saves the drawing
+void Object345::func_ov128_020c68d8()
+{
+	u8 *screen = (u8 *)Nitro::func_02061ff8();
+	Nitro::func_02066e7c(screen, (u8 *)Nitro::func_02061ff8() + 0xc000, 0x6000);
+	screen = (u8 *)G2S_GetBG1ScrPtr();
+	Nitro::func_02066e7c(screen, (u8 *)G2S_GetBG1ScrPtr() + 0x6000, 0x6000);
+}
+
+// Restores the drawing
+void Object345::func_ov128_020c6918()
+{
+	u8 *saved = (u8 *)Nitro::func_02061ff8() + 0xc000;
+	Nitro::func_02066e7c(saved, (void *)Nitro::func_02061ff8(), 0x6000);
+	saved = (u8 *)G2S_GetBG1ScrPtr() + 0x6000;
+	Nitro::func_02066e7c(saved, G2S_GetBG1ScrPtr(), 0x6000);
+}
+
+// Prepares a round
+void Object345::func_ov128_020c6950()
+{
+	this->_36e1 = 0;
+	if (this->count == 1) {
+		if (this->round == 0) {
+			s32 other = randomBelow(4);
+			s32 column = this->columns[0];
+			this->columns[0] = this->columns[other];
+			this->columns[other] = column;
+		} else {
+			s32 other = randomBelow(3) + 1;
+			s32 column = this->columns[0];
+			this->columns[0] = this->columns[other];
+			this->columns[other] = column;
+		}
+	} else {
+		bool same = true;
+		u8 used[4];
+		u8 previous[4];
+		for (s32 i = 0; i < 4; i++) {
+			previous[i] = 0;
+		}
+		for (s32 i = 0; i < this->count; i++) {
+			previous[this->columns[i]] = 1;
+		}
+		do {
+			for (s32 i = 0; i < 4; i++) {
+				used[i] = 0;
+			}
+			for (s32 i = 0; i < 4; i++) {
+				this->columns[i] = i;
+			}
+			for (s32 i = 0; i < 4; i++) {
+				s32 other = randomBelow(4);
+				s32 column = this->columns[i];
+				this->columns[i] = this->columns[other];
+				this->columns[other] = column;
+			}
+			for (s32 i = 0; i < this->count; i++) {
+				used[this->columns[i]] = 1;
+			}
+			if (this->round == 0) {
+				same = false;
+			} else {
+				for (s32 i = 0; i < 4; i++) {
+					if (used[i] != previous[i]) {
+						same = false;
+						break;
+					}
+				}
+			}
+		} while (same == true);
+	}
+	for (s32 i = 0; i < 4; i++) {
+		this->delays[i] = i * data_ov128_020fb4a0[this->level].delay * 60;
+		this->positions[i].x = this->columns[i] * 64 + 32;
+		this->positions[i].y = -212;
+		this->directions[i] = -1;
+		this->lineColors[i] = 0;
+		this->arrived[i] = 0;
+	}
+	this->arrivedCount = 0;
+	this->roundTimer = 0;
+}
+
+struct LinePoint {
+	s32 x;
+	s32 y;
+};
+
+// Prepares a level
+void Object345::func_ov128_020c6c00()
+{
+	s32 random = 0;
+	this->won = 0;
+	this->lost = 0;
+	if (this->catches > 9999) {
+		this->catches = 9999;
+	}
+	s32 level = this->_064;
+	if (level >= 10) {
+		random = 1;
+		level = randomBelow(5) + 4;
+		if (level == this->level) {
+			level = 9;
+		}
+	}
+	this->level = level;
+	this->count = data_ov128_020fb4a0[this->level].count;
+	this->speed = (data_ov128_020fb4a0[this->level].speed - 1) * 5 + 11;
+	if (this->_064 >= 19) {
+		this->speed += (this->_064 / 10 - 1) * 5;
+		if (this->speed > 100) {
+			this->speed = 100;
+		}
+	}
+	MIi_CpuClear16(0, (void *)Nitro::func_02061ff8(), 0x6000);
+	MIi_CpuClear16(0, G2S_GetBG1ScrPtr(), 0x6000);
+	this->lineStart.x = -1;
+	this->lineStart.y = -1;
+	this->lineEnd.x = -1;
+	this->lineEnd.y = -1;
+	this->lastTouch.x = -1;
+	this->lastTouch.y = -1;
+	this->firstTouch.x = -1;
+	this->firstTouch.y = -1;
+	this->lineStarted = 0;
+	this->lineFinished = 0;
+	this->checking = 0;
+	this->blocked = 0;
+	this->touchHeld = 0;
+	this->drawSound = 0;
+	for (s32 i = 0; i < 4; i++) {
+		this->columns[i] = i;
+	}
+	this->round = 0;
+	this->func_ov128_020c6950();
+	this->func_ov128_020c4b08(data_ov128_020fb4a0[this->level].goals);
+	func_ov127_02099af0(32);
+	this->drawingRopes = 1;
+	this->color = 1;
+	for (s32 x = 0; x < 256; x++) {
+		for (s32 row = 0; row < 344; row++) {
+			this->sketch[x * 344 + row] = 0;
+			this->tiles[x * 344 + row] = 0;
+		}
+	}
+	func_ov127_02099044(this, 32, -212, 32, this->height, this->penSize, 1);
+	func_ov127_02099044(this, 96, -212, 96, this->height, this->penSize, 1);
+	func_ov127_02099044(this, 160, -212, 160, this->height, this->penSize, 1);
+	func_ov127_02099044(this, 224, -212, 224, this->height, this->penSize, 1);
+	this->color++;
+	LinePoint lines[11] = {
+		{ 32, -135 }, { 160, -135 }, { 96, -90 }, { 32, -45 }, { 160, -45 }, { 96, -120 },
+		{ 32, -105 }, { 160, -105 }, { 32, -75 }, { 160, -75 }, { 96, -60 },
+	};
+	s32 hidden[11];
+	for (s32 i = 0; i < 11; i++) {
+		hidden[i] = 0;
+	}
+	if (random == 1) {
+		switch (data_ov128_020fb4a0[this->level].lines) {
+		case 0:
+			break;
+		case 1:
+			hidden[randomBelow(5)] = 1;
+			break;
+		case 2:
+			s32 amount = randomBelow(3) + 1;
+			for (s32 i = 0; i < amount; i++) {
+				hidden[randomBelow(11)] = 1;
+			}
+			break;
+		}
+	}
+	switch (data_ov128_020fb4a0[this->level].lines) {
+	case 0:
+		break;
+	case 1:
+		for (s32 i = 0; i < 5; i++) {
+			if (hidden[i] == 0) {
+				func_ov127_02099044(this, lines[i].x, lines[i].y - 32, lines[i].x + 64, lines[i].y - 32, this->penSize, 1);
+			}
+		}
+		break;
+	case 2:
+	case 3:
+		for (s32 i = 0; i < 11; i++) {
+			if (hidden[i] == 0) {
+				func_ov127_02099044(this, lines[i].x, lines[i].y - 32, lines[i].x + 64, lines[i].y - 32, this->penSize, 1);
+			}
+		}
+		break;
+	}
+	this->color++;
+	switch (data_ov128_020fb4a0[this->level].walls) {
+	case 0:
+		break;
+	case 1:
+		func_ov127_02099044(this, 96, 45, 160, 45, this->penSize, 1);
+		func_ov127_02099044(this, 32, 90, 96, 90, this->penSize, 1);
+		func_ov127_02099044(this, 160, 90, 224, 90, this->penSize, 1);
+		break;
+	}
+	this->drawingRopes = 0;
+	this->color++;
+	for (s32 x = 0; x < 256; x++) {
+		for (s32 row = 0; row < 344; row++) {
+			this->sketch[x * 344 + row] = 0;
+		}
+	}
+	this->func_ov128_020c6918();
+	this->_3674 = 1;
+	REG_BLDCNT = 0;
+	REG_BLDCNT_SUB = 0;
+	func_ov127_0209987c(14, 128, 96, 1, -1, 16);
+	this->startTimer = 60;
+	this->state = 1;
+	for (s32 i = 0; i < 4; i++) {
+		this->wallTimers[i] = 0;
+		this->wallFrames[i] = 0;
+		this->wallHit[i] = 0;
+		this->goalTimers[i] = 0;
+		this->goalFrames[i] = 0;
+	}
+	this->_36c0 = 0;
+	this->messageTimer = 0;
+	this->cornerTimer = 0;
+	this->fast = 0;
+	this->_36e1 = 0;
+	this->cornerTouched = 0;
+	for (s32 i = 0; i < 4; i++) {
+		this->goalPositions[i].x = (i * 64 + 32) << 12;
+		this->goalPositions[i].y = 0xb0000;
+		this->goalSpeeds[i].x = 0;
+		this->goalSpeeds[i].y = 0;
+	}
+	this->endTimer = 0;
+	for (s32 i = 0; i < 128; i++) {
+		this->stars[i].active = 0;
+		this->stars[i].frame = 0;
+	}
+}
+
+struct WallFrames {
+	s32 frames[13];
+};
+
+struct GoalDurations {
+	s32 durations[14];
+};
+
+void Object345::func_ov128_020c7328()
+{
+	WallFrames frames = { 0, 1, 2, 3, 2, 1, 0, 1, 2, 3, 2, 1, 0 };
+	for (s32 i = 0; i < 4; i++) {
+		if (this->goals[i] != 0) {
+			this->goalTimers[i]++;
+			if (this->goalTimers[i] >= 6) {
+				this->goalTimers[i] = 0;
+				this->goalFrames[i]++;
+				if (this->goalFrames[i] >= 14) {
+					this->goalFrames[i] = 0;
+				}
+			}
+			func_ov127_0209a024(data_ov127_020b4574[this->goalFrames[i]], this->goalPositions[i].x >> 12, (this->goalPositions[i].y >> 12) - 4, -1, 0);
+		} else {
+			if (!this->wallHit[i]) {
+				this->wallTimers[i]++;
+				if (this->wallFrames[i] >= 12) {
+					if (this->wallTimers[i] >= 6) {
+						this->wallTimers[i] = 0;
+						this->wallFrames[i] = 0;
+					}
+				} else if (this->wallTimers[i] >= 4) {
+					this->wallTimers[i] = 0;
+					this->wallFrames[i]++;
+				}
+			} else {
+				this->wallTimers[i]++;
+				if (this->wallFrames[i] >= 12) {
+					if (this->wallTimers[i] >= 5) {
+						this->wallTimers[i] = 0;
+						this->wallFrames[i] = 0;
+					}
+				} else if (this->wallTimers[i] >= 2) {
+					this->wallTimers[i] = 0;
+					this->wallFrames[i]++;
+				}
+			}
+			WallFrames copy = frames;
+			func_ov127_0209a024(data_ov128_021042d0[copy.frames[this->wallFrames[i]]], i * 64 + 32, 184, -1, 0);
+		}
+	}
+	for (s32 i = 0; i < this->count; i++) {
+		func_ov127_0209a024(data_ov127_020b3f74, this->positions[i].x, this->positions[i].y, -1, 0);
+	}
+	func_ov127_0209a024(data_ov127_020b3f80, 8, 96, -1, 0);
+	func_ov127_0209a024(data_ov127_020b3f80, 248, 96, -1, 0);
+}
+
+s32 Object345::onRender()
+{
+	this->func_ov128_020bb07c(224, 20, 1);
+	if (this->state == 3 && this->messageTimer == 0) {
+		data_0208b594 &= ~1;
+		data_0208b590 &= ~1;
+		if (this->won == 1) {
+			GoalDurations durations = { 2, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1 };
+			for (s32 i = 0; i < 4; i++) {
+				if (this->goals[i] != 0) {
+					this->goalTimers[i]++;
+					GoalDurations copy = durations;
+					if (this->goalTimers[i] >= copy.durations[i]) {
+						this->goalTimers[i] = 0;
+						this->goalFrames[i]++;
+						if (this->goalFrames[i] >= 14) {
+							this->goalFrames[i] = 0;
+						}
+					}
+					func_ov127_0209a024(data_ov127_020b4574[this->goalFrames[i]], this->goalPositions[i].x >> 12, (this->goalPositions[i].y >> 12) - 4, -1, 0);
+				}
+			}
+			for (s32 i = 0; i < 128; i++) {
+				if (this->stars[i].active) {
+					func_ov127_0209a024(data_ov128_02104348[this->stars[i].frame / 4], this->stars[i].position.x >> 12, this->stars[i].position.y >> 12, -1, 0);
+				}
+			}
+		}
+		return true;
+	}
+	data_0208b594 |= 1;
+	data_0208b590 |= 1;
+	this->func_ov128_020c7328();
+	return true;
+}
+
+s32 Object345::onUpdate()
+{
+	switch (this->state) {
+	case 0:
+		if (this->won == 1) {
+			this->func_ov128_020c6c00();
+		} else if (this->lost == 1) {
+			this->func_ov128_020c6c00();
+		} else {
+			this->func_ov128_020c6950();
+		}
+		this->state = 1;
+	case 1: {
+		this->func_ov128_020c5090();
+		this->func_ov128_020c51b4();
+		if (this->fast == 1) {
+			this->distance += 100;
+		} else {
+			this->distance += this->speed;
+		}
+		s32 steps = this->distance / 16;
+		this->distance &= 15;
+		if (this->roundTimer > 0) {
+			this->roundTimer--;
+			if (this->roundTimer == 0) {
+				if (this->lost == 1) {
+					this->resultTimer = 60;
+					this->state = 2;
+				} else if (this->round < 5) {
+					this->state = 0;
+				} else {
+					this->resultTimer = 60;
+					this->state = 2;
+					this->won = 1;
+				}
+			}
+		}
+		for (s32 i = 0; i < steps && this->state == 1; i++) {
+			this->func_ov128_020c5e28();
+		}
+		if (this->startTimer > 0) {
+			this->startTimer--;
+			if (this->startTimer <= 0) {
+				func_ov127_020996ac(14);
+				if (this->blinkCount == 0) {
+					this->blinking = 1;
+					this->blinkCount = 1;
+					this->blinkTimer = 0;
+				}
+			}
+		}
+		func_ov128_020b949c(this->catches);
+		this->_0a8 = this->catches;
+		break;
+	}
+	case 2:
+		this->fast = 0;
+		if (this->resultTimer > 0) {
+			this->resultTimer--;
+		}
+		if (this->resultTimer != 0) {
+			break;
+		}
+		this->blinking = 0;
+		if (this->won == 1) {
+			this->state = 3;
+			func_ov128_020ba26c(0);
+		} else {
+			this->state = 3;
+			func_ov128_020ba26c(18);
+			this->messageTimer = 180;
+			this->endTimer = 0;
+		}
+		break;
+	case 3:
+		if (this->messageTimer > 0) {
+			this->messageTimer--;
+		}
+		if (this->messageTimer < 120 && isTouchTriggered(data_0208b4c4)) {
+			this->messageTimer = 0;
+		}
+		if (this->won == 1) {
+			this->endTimer++;
+			for (s32 i = 0; i < 4; i++) {
+				this->goalSpeeds[i].y -= 0x100;
+				this->goalPositions[i].x += this->goalSpeeds[i].x;
+				this->goalPositions[i].y += this->goalSpeeds[i].y;
+			}
+			for (s32 i = 0; i < 128; i++) {
+				if (this->stars[i].active) {
+					this->stars[i].position.x += this->stars[i].speed.x;
+					this->stars[i].position.y += this->stars[i].speed.y;
+					s32 length = func_02045e10(&this->stars[i].speed) * 7 / 8;
+					if (func_02045cd0(&this->stars[i].speed) != 0) {
+						func_02045f14(&this->stars[i].speed, length);
+					}
+					this->stars[i].frame++;
+					if (this->stars[i].frame >= 16) {
+						this->stars[i].active = 0;
+					}
+				}
+			}
+			for (s32 i = 0; i < 4; i++) {
+				if (this->goals[i] == 0) {
+					continue;
+				}
+				for (s32 j = 0; j < 128; j++) {
+					if (this->stars[j].active == 1) {
+						continue;
+					}
+					u16 angle = randomBelow(0x10000);
+					u16 elevation = randomBelow(0x4000);
+					s32 cosElevation = _FixedCos(elevation);
+					s32 cosAngle = _FixedCos(angle);
+					s32 sinAngle = _FixedSin(angle);
+					this->stars[j].position.x = _FixedMul(cosElevation, _FixedMul(cosAngle, 0x8000));
+					this->stars[j].position.y = _FixedMul(cosElevation, _FixedMul(sinAngle, 0x8000));
+					s32 speedX = _FixedMul(cosElevation, _FixedMul(cosAngle, 0x1000));
+					s32 speedY = _FixedMul(cosElevation, _FixedMul(sinAngle, 0x1000));
+					this->stars[j].position.x += this->goalPositions[i].x;
+					this->stars[j].position.y += this->goalPositions[i].y;
+					this->stars[j].speed.x = speedX;
+					this->stars[j].speed.y = speedY;
+					this->stars[j].speed.y -= 0x400;
+					this->stars[j].active = 1;
+					this->stars[j].frame = 0;
+					break;
+				}
+			}
+		}
+		break;
+	}
+	return true;
+}
+
+void Object345::virt_4c(s32 lost)
+{
+	if (lost == 0) {
+		if (this->_064 < 1999) {
+			this->_064++;
+			if (this->_064 > 9998) {
+				this->_064 = 9998;
+			}
+		}
+	} else {
+		this->catches = 0;
+		this->_064 = 0;
+		if (this->_064 > 9998) {
+			this->_064 = 9998;
+		}
+		func_ov128_020b949c(this->catches);
+		this->_0a8 = this->catches;
+	}
+	this->func_ov128_020c6c00();
+}
+
+s32 Object345::onCreate()
+{
+	this->sketch = (u8 *)func_02044a6c(0x15800);
+	this->tiles = (u8 *)func_02044a6c(0x15800);
+	this->height = 152;
+	this->penSize = 2;
+	func_02006674(1);
+	REG_BG0CNT = (REG_BG0CNT & 0x43) | 0x2c18;
+	REG_BG0CNT &= ~0x40;
+	REG_BG0OFS = 0;
+	REG_BG0CNT = (REG_BG0CNT & ~3) | 1;
+	MIi_CpuClear16(0, (void *)Nitro::func_02061ff8(), 0x6000);
+	REG_BG0CNT_SUB = (REG_BG0CNT_SUB & 0x43) | 0x2c18;
+	REG_BG0CNT_SUB &= ~0x40;
+	REG_BG0OFS_SUB = 0;
+	REG_BG0CNT_SUB = (REG_BG0CNT_SUB & ~3) | 1;
+	MIi_CpuClear16(0, G2S_GetBG1ScrPtr(), 0x6000);
+	func_ov127_020992bc(this, 1, 0, 2);
+	REG_BG3CNT = (REG_BG3CNT & 0x43) | 0xe10;
+	REG_BG3CNT &= ~0x40;
+	REG_BG3OFS = 0;
+	REG_BG3CNT = (REG_BG3CNT & ~3) | 3;
+	FS::loadFileLZ77(0xe203, (void *)Nitro::func_02061e84());
+	void *palette = FS::loadExtFile(0xe204);
+	func_02007684(palette, 0x1a0);
+	Nitro_::func_02063af0((u16 *)palette, 0x60, 0x1a0);
+	FS::unloadFile(palette);
+	FS::loadFileLZ77(0xe205, (void *)Nitro::func_020620ac());
+	REG_BG3CNT_SUB = (REG_BG3CNT_SUB & 0x43) | 0xe10;
+	REG_BG3CNT_SUB &= ~0x40;
+	REG_BG3OFS_SUB = 0;
+	REG_BG3CNT_SUB = (REG_BG3CNT_SUB & ~3) | 3;
+	FS::loadFileLZ77(0xe203, (void *)Nitro::func_02061e34());
+	palette = FS::loadExtFile(0xe204);
+	Nitro::func_02063a88((u32)palette, 0x60, 0x1a0);
+	FS::unloadFile(palette);
+	FS::loadFileLZ77(0xe202, (void *)Nitro::func_0206202c());
+	REG_BLDCNT = 0;
+	REG_BLDCNT_SUB = 0;
+	data_0208b594 |= 9;
+	data_0208b590 |= 9;
+	FS::loadFileLZ77(0xe200, getMainObjTiles());
+	FS::loadFileLZ77(0xe200, getSubObjTiles());
+	palette = FS::loadExtFile(0xe201);
+	Nitro::func_02063a20(palette, 0, 0x100);
+	Nitro::func_020639b8(palette, 0, 0x100);
+	FS::unloadFile(palette);
+	this->level = 0;
+	this->catches = this->_064 * 5;
+	this->func_ov128_020c6c00();
+	return true;
+}
+
 void Object345::postDestroy(u32 arg0)
 {
 	if (arg0 == 2) {
-		func_02044a50(this->_25f0);
-		func_02044a50(this->_25f4);
+		func_02044a50((s32)this->sketch);
+		func_02044a50((s32)this->tiles);
 		Unk_ov128_020bb3b4::postDestroy(arg0);
 	}
 }

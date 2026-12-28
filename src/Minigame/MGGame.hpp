@@ -18,8 +18,8 @@ public:
 
 	virtual void postCreate(u32 reason);
 	virtual void postDestroy(u32 reason);
-	virtual void virt_48();
-	virtual void virt_4c();
+	virtual void virt_48(s32 x, s32 y, s32 color, s32 size); // draws a point of a line
+	virtual void virt_4c(s32 lost);
 	virtual bool virt_50(s32 arg0);
 	virtual void virt_54();
 	virtual bool virt_58() = 0;
@@ -189,7 +189,7 @@ public:
 	void func_ov128_020baf94(s32 amount);
 	void func_ov128_020bafbc(s32 amount);
 	void func_ov128_020bafe4(u32 x, u32 y, u32 palette);
-	void func_ov128_020bb07c();
+	void func_ov128_020bb07c(s32 x, s32 y, s32 palette);
 
 	inline void playLivesSound();
 };
