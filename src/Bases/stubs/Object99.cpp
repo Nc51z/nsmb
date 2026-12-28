@@ -12,8 +12,8 @@ void func_02059e90(Ns3dModelData *, u32);
 }
 
 extern "C" {
-	bool func_02043604(s16 *, s16, s32, s32);
-	s16 func_02043b6c(s32, s32);
+	bool func_02043604(s16 *, s32, s32, s32);
+	s32 func_02043b6c(s32, s32);
 	void func_ov081_02179b68(Actor *, u8);
 }
 
@@ -123,7 +123,6 @@ bool Object99::func_ov081_0217a1f8(u32)
 		this->activeCollider.unlink();
 		this->headCollider.unlink();
 		this->modelAnm.init(1, 0x40000000, 0x800, 0);
-		this->_3e4 = 1;
 		if (this->givesCoins) {
 			if (this->object_id == 99) {
 				this->coinsLeft = 1;
@@ -133,6 +132,7 @@ bool Object99::func_ov081_0217a1f8(u32)
 		} else {
 			this->coinsLeft = 0;
 		}
+		this->_3e4 = 1;
 		this->updateStep++;
 	} else if (this->updateStep != -1) {
 		this->updateVerticalVelocity();
@@ -193,8 +193,10 @@ s32 Object99::onCreate()
 bool Object99::onUpdate_0()
 {
 	this->updateState(0);
-	this->activeCollider.rect.x = this->headPosition.x - this->position.x;
-	this->activeCollider.rect.y = this->headPosition.y - this->position.y;
+	s32 x = this->headPosition.x - this->position.x;
+	s32 y = this->headPosition.y - this->position.y;
+	this->activeCollider.rect.x = x;
+	this->activeCollider.rect.y = y;
 	this->destroyInactive(0);
 	this->headCollider.resetCollisionState();
 	return true;
@@ -288,6 +290,7 @@ void Object99::_22()
 
 void Object99::stopVelocity()
 {
+	Game::getPlayer(this->linked_player);
 	this->func_ov000_0209ab90(1, 0, 0x18000, this->linked_player);
 	func_02012398(123, &this->position);
 	this->switchState(&Object99::func_ov081_0217a1f8, 0);
@@ -315,7 +318,8 @@ void Object99::_23()
 
 void func_ov081_02179b68(Actor *actor, u8 coinsLeft)
 {
-	Vec3_32 coinPosition(actor->position);
+	const Vec3_32 *source = &actor->position;
+	Vec3_32 coinPosition(*source);
 	coinPosition.x -= 0x8000;
 	s32 type;
 	if (actor->object_id == 99 || actor->object_id == 101) {
