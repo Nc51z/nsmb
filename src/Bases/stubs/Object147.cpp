@@ -29,7 +29,7 @@ extern "C" {
 	void func_ov000_020a4758(ActiveCollider *, s16, s32, s32);
 	bool func_ov000_020a8d20(CollisionManager *);
 	void func_ov000_020a8de8(CollisionManager *, Vec2_32 *);
-	void func_ov000_020a9030(CollisionManager *, u8);
+	void func_ov000_020a9030(CollisionManager *, u8, u8);
 }
 
 static inline void wrapTransform(Vec3_32 &position, Vec3_16 &rotation)
@@ -266,7 +266,7 @@ s32 Object147::onCreate()
 	this->collisionMgr.func_ov000_020ab010(this, data_ov068_02178ff0, data_ov068_02178ff0, data_ov068_02178ff0, 0);
 	this->_4a4.set(this->position.x + data_ov068_0217904c[this->surface], this->position.y + data_ov068_0217905c[this->surface], this->position.z);
 	this->collisionMgr._18 = &this->_4a4;
-	func_ov000_020a9030(&this->collisionMgr, data_ov068_02178fdc[this->surface]);
+	func_ov000_020a9030(&this->collisionMgr, data_ov068_02178fdc[this->surface], this->reversed);
 	this->rotation.x = this->collisionMgr._8c;
 	if (this->reversed == 0) {
 		this->rotation.x = -this->rotation.x;
