@@ -20,7 +20,7 @@ public:
 	u16 _430; // 0x430
 	u16 _432; // 0x432
 	u16 _434; // 0x434
-	u8 _pad_436[0x2];
+	u16 _436; // 0x436
 	u8 _438; // 0x438
 	u8 _439; // 0x439
 	u8 _43a; // 0x43a
@@ -46,6 +46,7 @@ public:
 	virtual s32 onCreate();
 	void func_ov025_0213c544();
 	void func_ov025_0213c628(StageEntity *, StageEntity *, s32);
+	void func_ov025_0213c7ec(Actor *);
 };
 NTR_SIZE_GUARD(Object60, 0x440);
 

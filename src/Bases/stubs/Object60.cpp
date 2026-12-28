@@ -2,6 +2,12 @@
 #include "../Player/PlayerActor.hpp"
 #include "Object28.hpp"
 
+extern u16 data_ov025_021413d8[];
+static inline bool isMega(PlayerActor *player)
+{
+	return player->_7a9 == 6;
+}
+
 extern s32 data_ov025_021413e0[];
 
 extern u8 data_ov025_021413d4[];
@@ -241,6 +247,247 @@ void Object60::func_ov025_0213c628(StageEntity *player, StageEntity *other, s32 
 		pos.x = data_ov000_020cae1c[index] + 0x80000;
 		pos.y = -0x10000 - Game::cameraY[index];
 		actor->assignView(&pos);
+	}
+}
+
+bool Object60::func_ov025_0213c13c()
+{
+	if (this->_43c == 0) {
+		this->_43c++;
+		this->_432 = 8;
+		this->_420 = 0;
+		this->_436 = 0;
+	} else if (this->_43c != -1) {
+		PlayerActor *player;
+		PlayerActor *other;
+		bool waiting = false;
+		if (func_020202a0() == 1) {
+			player = (PlayerActor *)func_020205ec();
+		} else {
+			player = (PlayerActor *)Game::getPlayer(0);
+			other = (PlayerActor *)Game::getPlayer(1);
+		}
+		if (this->_428 != 0) {
+			if (this->_428 == 1 && this->_436 != 0) {
+				this->_436--;
+				waiting = true;
+			}
+			if (!waiting) {
+				this->func_ov025_0213c7ec(player);
+			}
+		}
+		if (player->position.x - this->_400.x >= 0) {
+			this->func_ov025_0213c544();
+		} else {
+			this->_432++;
+			this->_400.x = player->position.x;
+			if (func_020202a0() != 1) {
+				this->_410.x = other->position.x;
+			}
+		}
+		s32 limit;
+		if (this->_43b != 6) {
+			limit = 0x80000;
+		} else {
+			limit = 0xc0000;
+		}
+		if (this->_432 != 0) {
+			this->_432--;
+		}
+		if (this->_432 == 0 || this->_420 > limit) {
+			u8 timeout = 0;
+			if (this->_432 == 0) {
+				timeout++;
+			}
+			if (this->_43b != 6) {
+				this->_432 = ((this->random() >> 16) & 0x3f) + 0x140;
+			} else {
+				this->_432 = ((this->random() >> 16) & 0x1f) + 0x240;
+			}
+			this->_420 = 0;
+			if (func_020202a0() == 1) {
+				bool active = true;
+				player = (PlayerActor *)func_020205ec();
+				if (isMega(player) && timeout == 0) {
+					active = false;
+				}
+				if (active && this->func_ov025_0213cdec(player)) {
+					if (this->_43b != 6) {
+						if ((this->_434 & 7) == 5) {
+							this->_428 = 2;
+						} else {
+							this->_428 = 1;
+						}
+					} else {
+						if ((this->_434 & 7) == 5) {
+							this->_428 = 2;
+						} else {
+							this->_428 = 3;
+						}
+					}
+					this->_42e = 0;
+					this->_430 = 0;
+					this->_436 = data_ov025_021413d8[((Wifi::random() & 0x7fff) << 2) >> 15];
+					this->func_ov025_0213c7ec(player);
+				}
+			} else {
+				player = (PlayerActor *)Game::getPlayer(0);
+				other = (PlayerActor *)Game::getPlayer(1);
+				u8 players = 0;
+				if (this->func_ov025_0213cdec(player)) {
+					players |= 1;
+				}
+				if (this->func_ov025_0213cdec(other)) {
+					players |= 2;
+				}
+				if (timeout == 0) {
+					if (isMega(player)) {
+						players &= ~1;
+					}
+					if (isMega(other)) {
+						players &= ~2;
+					}
+				}
+				if (players != 0) {
+					if (players == 3) {
+						u8 row = (this->random() >> 18) & 2;
+						this->func_ov025_0213c628((StageEntity *)player, (StageEntity *)other, row);
+						this->func_ov025_0213c628((StageEntity *)other, (StageEntity *)player, (u8)(row + 1));
+					} else {
+						if (players == 2) {
+							player = other;
+						}
+						if (this->_43b != 6) {
+							if ((this->_434 & 7) == 5) {
+								this->_428 = 2;
+							} else {
+								this->_428 = 1;
+							}
+						} else {
+							if ((this->_434 & 7) == 5) {
+								this->_428 = 2;
+							} else {
+								this->_428 = 3;
+							}
+						}
+						this->_42e = 0;
+						this->_430 = 0;
+						this->_436 = data_ov025_021413d8[((Wifi::random() & 0x7fff) << 2) >> 15];
+						this->func_ov025_0213c7ec(player);
+					}
+				}
+			}
+		}
+	}
+	return true;
+}
+
+void Object60::func_ov025_0213c7ec(Actor *player)
+{
+	u32 right;
+	u8 i;
+	bool falling;
+	u8 slot;
+	u8 lane;
+	falling = false;
+	Vec3_32 pos(0, 0, 0x80000);
+	s32 view = player->linked_player;
+	u8 side = ((StageEntity *)player)->direction;
+	s32 velocity = player->velH;
+	slot = ((Wifi::random() & 0x7fff) << 2) >> 15;
+	if ((this->_42e & (1 << slot)) != 0) {
+		slot = slot - 1;
+		if ((s8)slot < 0) {
+			slot = 3;
+		}
+		for (i = 0; i < 4; i++) {
+			if ((this->_42e & (1 << slot)) == 0) {
+				break;
+			}
+			slot = slot - 1;
+			if ((s8)slot < 0) {
+				slot = 3;
+			}
+		}
+	}
+	lane = ((Wifi::random() & 0x7fff) * 9) >> 15;
+	if ((this->_430 & (1 << lane)) != 0) {
+		lane = lane - 1;
+		if ((s8)lane < 0) {
+			lane = 8;
+		}
+		for (i = 0; i < 8; i++) {
+			if ((this->_430 & (1 << lane)) == 0) {
+				break;
+			}
+			lane = lane - 1;
+			if ((s8)lane < 0) {
+				lane = 8;
+			}
+		}
+	}
+	if (this->_43b != 6) {
+		if (side != 0) {
+			right = 0;
+			pos.x = data_ov000_020cae1c[view] - 0x10000 - (slot << 16);
+		} else {
+			right = 1;
+			pos.x = data_ov000_020cae1c[view] + data_ov000_020cada4[view] + 0x8000 + (slot << 16);
+		}
+	} else {
+		if (velocity <= -0x800) {
+			falling = true;
+		}
+		right = 1;
+		pos.x = data_ov000_020cae1c[view] + data_ov000_020cada4[view] + 0x8000 + (slot << 16);
+	}
+	u8 height = ((Wifi::random() & 0x7fff) * 9) >> 15;
+	u32 speed;
+	if (falling) {
+		speed = 0;
+	} else {
+		if (this->_428 == 1) {
+			speed = 0;
+		} else if (this->_428 == 2) {
+			speed = ((Wifi::random() & 0x7fff) * 2) >> 15;
+		} else {
+			speed = 1;
+		}
+		if ((this->_42a & (1 << height)) != 0) {
+			height = height - 2;
+			if ((s8)height < 0) {
+				height = 8;
+			}
+			for (i = 0; i < 9; i++) {
+				if ((this->_42a & (1 << height)) == 0) {
+					break;
+				}
+				height = height - 1;
+				if ((s8)height < 0) {
+					height = 8;
+				}
+			}
+		}
+	}
+	this->_42e |= 1 << slot;
+	this->_430 |= 1 << lane;
+	this->_42a |= 1 << height;
+	pos.y = -0x20000 - (Game::cameraY[view] + (lane << 16));
+	StageEntity *actor = (StageEntity *)Actor::spawnActor(0x1c, this->_43b | (right << 31) | (speed << 12), &pos, NULL, NULL, NULL);
+	if (actor != NULL) {
+		pos.x = data_ov000_020cae1c[view] + 0x80000;
+		pos.y = -0x10000 - Game::cameraY[view];
+		actor->assignView(&pos);
+	}
+	if (this->_428 != 0) {
+		this->_428--;
+	}
+	if (this->_428 == 0) {
+		this->_42c = (this->_42c + 1) & 1;
+		this->_434++;
+		if (this->_42c == 0) {
+			this->_42a = 0;
+		}
 	}
 }
 
