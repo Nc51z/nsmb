@@ -16,7 +16,6 @@ public:
 	RenderFunction renderFunction; // 0x6e8
 	StateFunction updateFunction; // 0x6f0
 	UnkPath _6f8; // 0x6f8
-	u8 _pad_760[0xc];
 	Vec3_32 _76c; // 0x76c
 	u32 _77c; // 0x77c
 	s16 _780; // 0x780

@@ -208,33 +208,111 @@ public:
 	Vec2_32 _44; // 0x044
 	Vec2_32 _50; // 0x050
 	Vec2_32 _5c; // 0x05c
+	u8 _pad1[0x6];
+	u8 _6e; // 0x06e
+	u8 _6f; // 0x06f
+	u8 _70; // 0x070
+	u8 _pad2[0x3];
 
 	inline UnkPath() {};
 	inline ~UnkPath() {};
 };
-NTR_SIZE_GUARD(UnkPath, 0x68);
+NTR_SIZE_GUARD(UnkPath, 0x74);
 
+struct WheelPlatformInfo {
+	s32 height; // 0x000
+	s32 right; // 0x004
+	s32 left; // 0x008
+	s16 angle; // 0x00c
+	u8 _pad0[0x2];
+};
+
+struct WheelInfo {
+	WheelPlatformInfo *platforms; // 0x000
+	u8 platformCount; // 0x004
+	u8 _pad0[0x3];
+};
+
+// Wheel of platforms that follows a path
 class Unk_ov100_02188fe8 : public StageEntity {
 public:
-	UnkPath _3f4; // 0x3f4
+	UnkPath path; // 0x3f4
+	WheelInfo *info; // 0x468
+	RotatingPlatform *platforms; // 0x46c
+	StageActor *riders[2]; // 0x470
+	u8 _478; // 0x478
+	u8 linked; // 0x479
+	u8 _pad_47a[0x2];
 
 	inline Unk_ov100_02188fe8() {};
 	~Unk_ov100_02188fe8();
+
+	virtual s32 onCreate();
+	virtual s32 onDestroy();
+	virtual bool onUpdate_0();
+
+	StageActor **func_ov100_02185720();
+	void func_ov100_0218581c();
+	void func_ov100_02185828(WheelInfo *, RotatingPlatform *);
 };
-NTR_SIZE_GUARD(Unk_ov100_02188fe8, 0x45c);
+NTR_SIZE_GUARD(Unk_ov100_02188fe8, 0x47c);
 
 class Unk_ov100_021891cc : public Unk_ov100_02188fe8 {
 public:
-	u8 _pad_45c[0x10];
-	s32 _46c; // 0x46c
-	u8 _pad_470[0x9];
-	u8 _479; // 0x479
-	u8 _pad_47a[0x2];
-	Vec3_32 _47c; // 0x47c
+	typedef bool (Unk_ov100_021891cc::*StateFunction)(u32);
+
+	Vec3_32 startPosition; // 0x47c
+	StateFunction updateFunction; // 0x48c
+	s16 rotationSpeed; // 0x494
+	s16 size; // 0x496
+	s16 growthLeft; // 0x498
+	u16 growthPhase; // 0x49a
+	s8 updateStep; // 0x49c
+	u8 hasEvent; // 0x49d
+	u8 _49e; // 0x49e
+	u8 pauseTime; // 0x49f
+	u8 pauseTimer; // 0x4a0
+	u8 platformIndex; // 0x4a1
+	u8 growthState; // 0x4a2
+	u8 _pad_4a3;
 
 	inline Unk_ov100_021891cc() {};
+
+	inline bool isStopped()
+	{
+		bool stopped = false;
+		if (this->hasEvent && !(data_0208af3c & this->_334)) {
+			stopped = true;
+		}
+		return stopped;
+	}
+
+	virtual s32 onCreate();
+	virtual bool onUpdate_0();
+
+	bool switchState(StateFunction, u32);
+	void updateState(u32);
+	bool func_ov100_02185f20(u32);
+	bool func_ov100_0218606c(u32);
+	bool func_ov100_021860f4(u32);
+	bool func_ov100_0218621c(u32);
+	bool func_ov100_021862e4(u32);
+	bool func_ov100_0218636c(u32);
+	bool func_ov100_021864a4(u32);
+	bool func_ov100_0218656c(u32);
+	bool func_ov100_021865f4(u32);
+	bool func_ov100_021866a0(u32);
+	s32 func_ov100_02186728();
+	void func_ov100_02186778();
+	void func_ov100_0218678c();
+	void func_ov100_02186820();
+	void func_ov100_0218688c();
+	void func_ov100_021868b0();
+	void func_ov100_021868d0();
+	void func_ov100_021868f8();
+	void func_ov100_021869dc();
 };
-NTR_SIZE_GUARD(Unk_ov100_021891cc, 0x48c);
+NTR_SIZE_GUARD(Unk_ov100_021891cc, 0x4a4);
 
 class Unk_ov096_02186ce4 {
 public:
