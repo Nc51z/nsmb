@@ -137,7 +137,7 @@ s32 Object39::onDestroy()
 		PlayerBase *player = (PlayerBase *)Game::getPlayer(this->_5e2);
 		this->_5e2 = -1;
 		player->_780 &= ~0x100000;
-		*(u32 *)player->_pad9 = 0;
+		player->_754 = 0;
 		data_ov000_020caccc[player->linked_player] = 0;
 	}
 	return 1;

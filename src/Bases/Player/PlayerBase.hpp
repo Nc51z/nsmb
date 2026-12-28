@@ -29,7 +29,7 @@ class PlayerBase : public StageActor
 	Vec3_32 _724;
 	Vec3_32 _734;
 	Vec3_32 _744;
-	u8 _pad9[0x4];
+	u32 _754;
 	s32 _758;
 	u8 _pad98[0x18];
 
