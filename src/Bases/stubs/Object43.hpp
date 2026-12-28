@@ -66,13 +66,20 @@ public:
 	s32 _868; // 0x868
 	u8 _pad_86c[0x4];
 	s32 _870; // 0x870
-	u8 _pad_874[0x2e];
+	s32 _874; // 0x874
+	u8 _pad_878[0x20];
+	s32 _898; // 0x898
+	s32 _89c; // 0x89c
+	u8 _pad_8a0[0x2];
 	u16 _8a2; // 0x8a2
 	s16 _8a4; // 0x8a4
 	u16 _8a6; // 0x8a6
-	u8 _pad_8a8[0x4];
+	u8 _8a8; // 0x8a8
+	u8 _8a9; // 0x8a9
+	u8 _8aa; // 0x8aa
+	u8 _pad_8ab[0x1];
 	u8 _8ac; // 0x8ac
-	u8 _pad_8ad[0x1];
+	u8 _8ad; // 0x8ad
 	u8 _8ae; // 0x8ae
 	u8 _pad_8af[0x1];
 	s8 _8b0; // 0x8b0
@@ -81,7 +88,7 @@ public:
 	u8 _8b3; // 0x8b3
 	u8 _8b4; // 0x8b4
 	u8 _8b5; // 0x8b5
-	u8 _pad_8b6[0x1];
+	u8 _8b6; // 0x8b6
 	u8 _8b7; // 0x8b7
 	u8 _8b8; // 0x8b8
 	u8 _8b9; // 0x8b9
@@ -93,11 +100,12 @@ public:
 	u8 _8bf; // 0x8bf
 	u8 _8c0; // 0x8c0
 	u8 _8c1; // 0x8c1
-	u8 _pad_8c2[0x1];
+	u8 _8c2; // 0x8c2
 	u8 _8c3; // 0x8c3
-	u8 _pad_8c4[0x2];
+	u8 _8c4; // 0x8c4
+	u8 _8c5; // 0x8c5
 	u8 _8c6; // 0x8c6
-	u8 _pad_8c7[0x1];
+	u8 _8c7; // 0x8c7
 	u8 _8c8; // 0x8c8
 	u8 _pad_8c9[0x3];
 	u32 _8cc[8]; // 0x8cc
@@ -114,7 +122,8 @@ public:
 	s8 _940[3]; // 0x940
 	u8 _pad_943[0x1];
 	s16 _944[3]; // 0x944
-	u8 _pad_94a[0x6];
+	u8 _pad_94a[0x3];
+	u8 _94d[3]; // 0x94d
 	u8 _950[3]; // 0x950
 	u8 _pad_953[0x1];
 	Vec2_32 _954[3]; // 0x954
@@ -191,6 +200,9 @@ public:
 	void func_ov019_021357b4();
 	void func_ov019_02135920();
 	void func_ov019_02135aa0();
+	void func_ov019_021353fc();
+	void func_ov019_02135ff4();
+	void func_ov019_02135bf4();
 };
 NTR_SIZE_GUARD(Object43, 0xdc8);
 
