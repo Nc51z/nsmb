@@ -51,6 +51,12 @@ public:
 	virtual bool onUpdate_0();
 	virtual bool onUpdate_5();
 	bool func_ov068_02175fc0(PlayerBase *);
+	virtual void entityCollision();
+	virtual void _17(PlayerBase *);
+	virtual void _18();
+	bool func_ov068_0217731c(s32);
+	bool func_ov068_02176914(s32);
+	bool func_ov068_021767c0(s32);
 };
 NTR_SIZE_GUARD(Object54, 0x584);
 
