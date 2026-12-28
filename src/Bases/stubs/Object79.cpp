@@ -332,8 +332,9 @@ s32 Object79::onRender()
 
 s32 Object79::onCreate()
 {
+	s32 i;
 	Object79Settings options = *(Object79Settings *)&this->settings;
-	for (s32 i = 0; i < 4; i++) {
+	for (i = 0; i < 4; i++) {
 		this->_678[i] = NULL;
 	}
 	if (options.id != 0xff) {
@@ -370,7 +371,7 @@ s32 Object79::onCreate()
 	this->_718 = this->position.y - 0x8000;
 	func_0201bc50(&this->rotatingPlatform[0], this, &data_ov047_021482bc[this->direction], &this->scale);
 	func_0201bd60(&this->rotatingPlatform[1], this, 0, 0, 0, 0, 0, 0, 0, NULL);
-	for (s32 i = 0; i < 2; i++) {
+	for (i = 0; i < 2; i++) {
 		func_0201b918(&this->segmentPlatform[i], this, 0, 0, 0, 0);
 	}
 	this->segmentPlatform[0].type = 3;
@@ -386,13 +387,13 @@ s32 Object79::onCreate()
 	this->_678[1]->flags |= 0x800;
 	this->_678[2]->flags |= 0xc00;
 	this->_678[3]->flags |= 0x400;
-	for (s32 i = 0; i < 4; i++) {
+	for (i = 0; i < 4; i++) {
 		this->_678[i]->unk54[1] = 0xb;
 	}
 	if (data_ov000_020ca2cc == 0 || (data_0208af3c & data_ov000_020ca2cc) != 0) {
 		this->rotation.y = data_ov047_02148260[this->direction];
 		this->_708 = 2;
-		for (s32 i = 0; i < 4; i++) {
+		for (i = 0; i < 4; i++) {
 			func_0201c080(this->_678[i]);
 		}
 	} else {

@@ -2,6 +2,13 @@
 #include "../Player/PlayerBase.hpp"
 #include "../Player/PlayerActor.hpp"
 
+extern s32 data_ov079_0217c114[];
+extern s32 data_ov079_0217c11c[];
+extern s32 data_ov079_0217c0f4[];
+extern s32 data_ov079_0217c0fc[];
+extern s32 data_ov079_0217c104[];
+extern s32 data_ov079_0217c10c[];
+
 extern bool (Object75::*data_ov079_0217c188)();
 
 extern s32 data_ov079_0217c134[];
@@ -446,6 +453,91 @@ bool Object75::func_ov079_0217a9d8()
 		this->modelAnm.update();
 	}
 	return true;
+}
+
+bool Object75::func_ov079_0217ab18()
+{
+	if (this->_e27 == 0) {
+		this->_e27++;
+		this->modelAnm.init(0, 0, 0x800, 0);
+		if (this->_e14 == 0) {
+			this->velocity.x = data_ov079_0217c114[this->direction];
+		} else {
+			this->velocity.x = data_ov079_0217c11c[this->direction];
+		}
+		this->velocity.y = 0;
+		this->velocity.z = 0;
+	} else if (this->_e27 != -1) {
+		if (this->_2cc == 0) {
+			StageEntity *player = func_020205ec();
+			Vec3_32 *position = &player->position;
+			Vec3_32 target(*position);
+			if (this->direction == 0) {
+				s32 distance = target.x - this->_d28.x;
+				if (distance < 0) {
+					distance = -distance;
+				}
+				if (distance >= 0x100000) {
+					if (this->_e14 == 0) {
+						this->velocity.x = data_ov079_0217c0f4[this->direction];
+					} else {
+						this->velocity.x = data_ov079_0217c0fc[this->direction];
+					}
+					this->velocity.y = 0;
+				} else if (this->position.x + 0x20000 >= target.x) {
+					if (this->_e14 == 0) {
+						this->velocity.x = data_ov079_0217c104[this->direction];
+					} else {
+						this->velocity.x = data_ov079_0217c10c[this->direction];
+					}
+					if (this->_de8.y >= target.y) {
+						this->velocity.y -= 0x100;
+						if (this->velocity.y <= -0x800) {
+							this->velocity.y = -0x800;
+						}
+					} else {
+						this->velocity.y += 0x100;
+						if (this->velocity.y >= 0x800) {
+							this->velocity.y = 0x800;
+						}
+					}
+				} else {
+					if (this->_e14 == 0) {
+						this->velocity.x = data_ov079_0217c114[this->direction];
+					} else {
+						this->velocity.x = data_ov079_0217c11c[this->direction];
+					}
+					this->velocity.y = 0;
+				}
+			}
+			this->applyVelocity();
+		}
+		this->collisionMgr.func_01ffe778(0, 0);
+		if (this->_e24 != 0) {
+			this->func_ov079_0217b024();
+		}
+		this->func_ov079_0217af00();
+		this->func_ov079_0217b188();
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+bool Object75::func_ov079_0217af9c(PlayerActor *player, u32 zone)
+{
+	if (StageEntity::isPlayerInZone(player, zone)) {
+		return true;
+	}
+	FxRect rect;
+	func_0201eef8(zone, &rect);
+	s32 right = rect.x + rect.halfWidth;
+	s32 bottom = rect.y - rect.halfHeight;
+	Vec3_32 *position = &player->position;
+	Vec3_32 pos(*position);
+	if (rect.x <= pos.x && pos.x <= right && rect.y >= pos.y && pos.y >= bottom) {
+		return true;
+	}
+	return false;
 }
 
 void *Object75::create()

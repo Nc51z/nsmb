@@ -45,7 +45,7 @@ public:
 	u8 _pad_e08[0x4];
 	s32 _e0c; // 0xe0c
 	s32 _e10; // 0xe10
-	u8 _pad_e14[0x4];
+	s32 _e14; // 0xe14
 	s32 _e18; // 0xe18
 	s32 _e1c; // 0xe1c
 	u8 _pad_e20[0x2];
@@ -91,6 +91,7 @@ public:
 	bool func_ov079_0217a8b4();
 	bool func_ov079_0217ad40();
 	bool func_ov079_0217a9d8();
+	bool func_ov079_0217ab18();
 };
 NTR_SIZE_GUARD(Object75, 0xe28);
 

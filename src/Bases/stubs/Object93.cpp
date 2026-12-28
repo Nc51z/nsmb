@@ -2,6 +2,14 @@
 #include "../Player/PlayerBase.hpp"
 #include "Object115.hpp"
 
+extern "C" void func_ov010_020facfc(u32, u32, u32, u32);
+extern "C" void func_ov000_020acf50(u32, s16, u32);
+extern "C" bool func_020129b0();
+extern u32 data_ov000_020ca8c0;
+extern s32 data_ov000_020cacf4;
+extern u8 data_ov000_020cac70;
+extern u8 data_ov000_020cac80;
+
 extern s32 data_ov040_021464e4[][3];
 extern s32 data_ov040_021464e8[][3];
 extern s32 data_ov040_021464ec[][3];
@@ -239,6 +247,201 @@ bool Object93::func_ov040_02145dec()
 			this->func_ov040_02146118();
 			this->rotation.y += 0x800;
 			this->func_ov040_021460bc();
+		}
+	}
+	return true;
+}
+
+bool Object93::func_ov040_0214560c()
+{
+	if (this->_535 == 0) {
+		this->_535++;
+		this->_504 = 0x50;
+		this->rotation.y = 0;
+		this->_530 = 0;
+		this->_51c = 0;
+		func_ov010_020facfc(0xc00, 0x1e, 0, 0);
+	} else if (this->_535 != -1) {
+		if (((PlayerBase *)Game::getPlayer(data_ov000_020ca298))->_7b0 != 0) {
+			this->_536 = 0;
+		}
+		switch (this->_530) {
+		case 0:
+			if ((data_ov000_020ca8c0 & 0x80000) != 0) {
+				data_ov000_020ca8c0 |= 0x20000;
+				if (!func_020129b0() || this->_518 == 0 || this->_518 == 2) {
+					this->_4b8 = this->_4c8;
+					this->_4b8.x += 0x10000;
+					this->_4b8.y += 0x40000;
+					Vec3_32 target(this->_4b8); // not used afterwards
+					if ((this->settings & 1) != 0) {
+						this->_50c = (data_ov000_020cae1c[0] + (data_ov000_020cada4[0] + 0xa0000)) & 0xffff000;
+					} else {
+						this->_50c = (data_ov000_020cae1c[0] + data_ov000_020cada4[0]) & 0xffff000;
+					}
+					if (this->_518 != 5) {
+						switch (this->_518) {
+						case 1:
+						case 2:
+							this->_4b8.y += 0x10000;
+						case 0:
+						case 3:
+						case 4:
+						default:
+							this->_532 = 0;
+							this->_504 = 0x44;
+							this->_530 = 2;
+							break;
+						}
+					} else {
+						this->_504 = 0x44;
+						this->_530 = 0x29;
+					}
+				} else {
+					this->_530 = 0x1e;
+				}
+			}
+			break;
+		case 2:
+			this->_504--;
+			if (this->_504 == 0) {
+				if (this->_532 == 0) {
+					data_ov000_020ca8c0 |= 0x4000000;
+					data_ov000_020ca8d0 |= 0x8000;
+				}
+				this->_504 = 8;
+				bool done = false;
+				switch (this->_518) {
+				case 0:
+					done = this->func_ov040_02145d04(4);
+					break;
+				case 1:
+					done = this->func_ov040_02145d04(5);
+					break;
+				case 2:
+					done = this->func_ov040_02145d04(5);
+					break;
+				case 3:
+					done = this->func_ov040_02145d04(4);
+					break;
+				case 4:
+					done = this->func_ov040_02145d04(4);
+					break;
+				case 5:
+				case 6:
+				case 7:
+				case 8:
+					break;
+				}
+				if (done) {
+					this->_504 = 0x1f;
+					this->_530 = 0x28;
+				}
+			}
+			break;
+		case 0x28:
+			this->_504--;
+			if (this->_504 == 0) {
+				func_ov010_020facfc(0x1000, 0x14, 0, 0);
+				data_ov000_020cacf4 = this->_50c;
+				data_ov000_020cac70 = 1;
+				if (this->_518 != 5) {
+					this->_504 = 0x1e;
+				} else {
+					this->_504 = 0xa;
+				}
+				this->_530 = 3;
+			}
+			break;
+		case 0x29:
+			this->_504--;
+			if (this->_504 == 0) {
+				data_ov000_020ca8c0 |= 0x4000000;
+				this->_504 = 8;
+				this->_530 = 0x28;
+			}
+			break;
+		case 3:
+			this->_504--;
+			if (this->_504 == 0) {
+				data_ov000_020ca8c0 |= 0x40000;
+				this->_530 = 4;
+			}
+			break;
+		case 4:
+			if (data_ov000_020cae1c[0] >= this->_50c - 0x50000) {
+				data_ov000_020ca8c0 &= ~0x40000;
+				if (!func_020129b0()) {
+					this->_530 = 5;
+				} else {
+					this->_504 = 0x1e;
+					this->_530 = 0xa;
+				}
+			}
+			break;
+		case 5:
+			if (data_ov000_020cae1c[0] >= this->_50c - 0x38000) {
+				data_ov000_020ca8c0 |= 0x200000;
+				this->_530 = 6;
+			}
+			break;
+		case 6:
+			if (this->_50c == data_ov000_020cae1c[0]) {
+				func_ov000_020acf50(data_ov000_020cad40, this->_50c >> 12, 1);
+				func_ov000_020acf50(data_ov000_020cad40, (this->_50c >> 12) + 0x100, 0);
+				data_ov000_020cac80 = 1;
+				func_ov010_020facfc(0xc00, 0x14, 0, 0);
+				this->_530 = 7;
+				this->_504 = 0x12c;
+			}
+			break;
+		case 7:
+			if ((data_ov000_020ca8c0 & 0x100000) != 0) {
+				data_ov000_020ca8c0 |= 0x10;
+				this->_530 = 0x14;
+			}
+			break;
+		case 0xa:
+			this->_504--;
+			if (this->_504 == 0) {
+				Vec3_32 pos = Vec3_32(((PlayerBase *)Game::getPlayer(0))->position);
+				func_02012398(0x197, &pos);
+				((Object115 *)ProcessManager::getNextObjectByObjectID(0x73, NULL))->_568 = 1;
+				this->_504 = 0x3c;
+				this->_530 = 0xb;
+			}
+			break;
+		case 0xb:
+			this->_504--;
+			if (this->_504 == 0) {
+				data_ov000_020ca8c0 |= 0x40000;
+				this->_504 = 0x78;
+				this->_530 = 0xc;
+			}
+			break;
+		case 0xc:
+			this->_504--;
+			if (this->_504 == 0) {
+				data_ov000_020ca8c0 |= 0x10;
+				this->_530 = 0x14;
+			}
+			break;
+		case 0x14:
+			break;
+		case 0x1e:
+			if ((data_ov000_020ca8c0 & 0x20000) == 0) {
+				this->_504 = 0x5a;
+				this->_530 = 0x1f;
+			}
+			break;
+		case 0x1f:
+			this->_504--;
+			if (this->_504 == 0) {
+				GlobalFader.fadingMode = 3;
+				data_ov000_020ca8c0 |= 0x10;
+				this->_530 = 0x14;
+			}
+			break;
 		}
 	}
 	return true;
