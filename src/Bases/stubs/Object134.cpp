@@ -98,7 +98,12 @@ bool Object134::func_ov123_0218cbbc()
 	if (this->updateStep == 0) {
 		this->updateStep++;
 	} else if (this->updateStep != -1) {
-		if (this->getActorCount(68) + this->getActorCount(88) + this->getActorCount(89) + this->getActorCount(70) + this->getActorCount(91) == 0) {
+		s32 count0 = this->getActorCount(68);
+		s32 count1 = this->getActorCount(88);
+		s32 count2 = this->getActorCount(89);
+		s32 count3 = this->getActorCount(70);
+		s32 count4 = this->getActorCount(91);
+		if (count0 + count1 + count2 + count3 + count4 == 0) {
 			this->switchState(&data_ov123_0218f7a8);
 		}
 	}
