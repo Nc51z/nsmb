@@ -44,6 +44,7 @@ public:
 	Actor *func_ov035_021424fc(s32 *, s32 *);
 	bool func_ov035_021427b8();
 	bool func_ov035_02142568();
+	bool func_ov035_02142944();
 };
 NTR_SIZE_GUARD(Object81, 0x4bc);
 
