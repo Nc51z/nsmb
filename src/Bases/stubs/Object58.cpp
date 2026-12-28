@@ -179,6 +179,36 @@ void Object58::func_ov042_021471c4(Actor *player)
 	Actor::spawnActor(0x1b, 3, &pos, NULL, NULL, NULL);
 }
 
+bool Object58::func_ov042_021470b0()
+{
+	if (this->_40d == 0) {
+		this->_40d++;
+		this->_404 = 0x1f;
+	} else if (this->_40d != -1) {
+		Actor *player = (Actor *)func_020205ec();
+		if (this->func_ov042_021472c4(player)) {
+			if (this->_404 != 0) {
+				this->_404--;
+			}
+			if (this->_404 == 0x1e) {
+				s8 id = player->linked_player;
+				s32 x = data_ov000_020cae1c[id] + data_ov000_020cada4[id] + 0x40000;
+				Vec3_32 pos;
+				pos.x = x;
+				pos.y = player->position.y;
+				pos.z = 0;
+				func_02012398(0x68, &pos);
+			}
+			if (this->_404 == 0) {
+				u32 delay = (StageEntity::random() >> 16) & 0x3f;
+				this->_404 = delay + 0xf0;
+				this->func_ov042_021471c4(player);
+			}
+		}
+	}
+	return true;
+}
+
 void *Object58::create()
 {
 	return new Object58();

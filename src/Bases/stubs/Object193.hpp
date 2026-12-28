@@ -26,9 +26,17 @@ public:
 	u8 _pad4[0x8];
 	Vec3_32 _6d8; // 0x6d8
 	StateFunction updateFunction; // 0x6e8
-	u8 _pad_6f0[0x1c];
+	s32 _6f0; // 0x6f0
+	s32 _6f4; // 0x6f4
+	s32 _6f8; // 0x6f8
+	s32 _6fc; // 0x6fc
+	s32 _700; // 0x700
+	s32 _704; // 0x704
+	s16 _708; // 0x708
+	u16 _70a; // 0x70a
 	s8 updateStep; // 0x70c
-	u8 _pad_70d[0x3];
+	u8 _70d; // 0x70d
+	u8 _pad_70e[0x2];
 
 	static void *create();
 	inline Object193() {};
@@ -36,14 +44,31 @@ public:
 
 	static bool loadResources();
 	void func_ov090_02182c94();
-	bool func_ov090_021830a4();
+	void func_ov090_021830a4();
 
 	virtual bool onHeapCreated();
 
 	virtual s32 onDestroy();
 
+	void func_ov090_02182450();
+	bool func_ov090_021827d4(u32);
+	bool func_ov090_02182840(u32);
+	bool func_ov090_021828fc(u32);
+	bool func_ov090_02182970(u32);
+	bool func_ov090_02182a24(u32);
+	bool func_ov090_02182a90(u32);
+	bool func_ov090_02182b60(u32);
+	bool func_ov090_02182bd4(u32);
+	void func_ov090_02182cac();
+	bool func_ov090_0218306c(PlatformManager *);
+	s32 func_ov090_021830f4(u16);
+
 	bool switchState(StateFunction, u32);
 	void updateState(u32);
+
+	virtual s32 onRender();
+	virtual bool onUpdate_0();
+	virtual s32 onCreate();
 };
 NTR_SIZE_GUARD(Object193, 0x710);
 

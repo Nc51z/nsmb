@@ -24,9 +24,18 @@ public:
 	UnkRope_189 _544; // 0x544
 	Vec3_32 _6c8; // 0x6c8
 	StateFunction updateFunction; // 0x6d8
-	u8 _pad_6e0[0x1c];
+	s32 baseHeight; // 0x6e0
+	s32 swingHeight; // 0x6e4
+	s32 minHeight; // 0x6e8
+	s32 halfWidth; // 0x6ec
+	s32 platformHeight; // 0x6f0
+	s16 phaseSpeed; // 0x6f4
+	u16 phase; // 0x6f6
+	u16 maxTilt; // 0x6f8
+	u16 tilt; // 0x6fa
 	s8 updateStep; // 0x6fc
-	u8 _pad_6fd[0x3];
+	u8 ropeType; // 0x6fd
+	u8 _pad_6fe[0x2];
 
 	static void *create();
 	inline Object189() {};
@@ -35,6 +44,16 @@ public:
 	static bool loadResources();
 
 	virtual s32 onDestroy();
+	virtual s32 onRender();
+	virtual bool onUpdate_0();
+	virtual s32 onCreate();
+	virtual bool onHeapCreated();
+
+	void func_ov090_0217f0cc();
+	bool func_ov090_0217f754(u32);
+	bool func_ov090_0217f78c(u32);
+	bool func_ov090_0217f7e4();
+	void func_ov090_0217f82c(Vec2_32 *, u16);
 
 	bool switchState(StateFunction, u32);
 	void updateState(u32);

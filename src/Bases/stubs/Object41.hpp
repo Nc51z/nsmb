@@ -6,7 +6,9 @@
 // MainProfileTable slot 41  |  ov071  |  profile @ 0x02179378
 class Object41 : public Unk_ov010_020cee34 {
 public:
-	u8 _pad0[0x4];
+	u8 _4b8; // 0x4b8
+	u8 _4b9; // 0x4b9
+	u8 _pad_4ba[0x2];
 	AnimationCtrl animationCtrl; // 0x4bc
 	FxRect _4e8; // 0x4e8
 	Vec3_32 _4f8; // 0x4f8
@@ -15,14 +17,16 @@ public:
 	Vec3_32 _528; // 0x528
 	Vec3_32 _538; // 0x538
 	bool (Object41::**_548)(); // 0x548
-	u8 _pad_54c[0x4];
+	s32 _54c; // 0x54c
 	s32 _550; // 0x550
-	u8 _pad_554[0x4];
+	s32 _554; // 0x554
 	s32 _558; // 0x558
 	u8 _pad_55c[0x4];
 	s32 _560; // 0x560
 	s32 _564; // 0x564
-	u8 _pad_568[0xc];
+	u32 _568; // 0x568
+	s32 _56c; // 0x56c
+	s32 _570; // 0x570
 	s32 _574; // 0x574
 	s32 _578; // 0x578
 	s32 _57c; // 0x57c
@@ -31,14 +35,19 @@ public:
 	s32 _588; // 0x588
 	s32 _58c; // 0x58c
 	s32 _590; // 0x590
-	u8 _pad_594[0x6];
+	s16 _594; // 0x594
+	u16 _596; // 0x596
+	u16 _598; // 0x598
 	u16 _59a; // 0x59a
-	u8 _pad_59c[0x6];
+	u16 _59c; // 0x59c
+	u16 _59e; // 0x59e
+	u16 _5a0; // 0x5a0
 	u16 _5a2; // 0x5a2
 	u16 _5a4; // 0x5a4
 	u16 _5a6; // 0x5a6
 	u16 _5a8; // 0x5a8
-	u8 _pad_5aa[0x2];
+	u8 _5aa; // 0x5aa
+	u8 _5ab; // 0x5ab
 	u8 _5ac; // 0x5ac
 	s8 _5ad; // 0x5ad
 	u8 _pad_5ae[0x2];
@@ -68,10 +77,15 @@ public:
 	virtual bool onHeapCreated();
 	inline bool isState(bool (Object41::**state)()) { return this->_548 == state; }
 	void func_ov071_021765fc();
+	bool func_ov071_02176a20();
 	virtual bool onUpdate_0();
 	void func_ov071_02176ee4();
 	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
 	void func_ov071_02176e24();
+	void func_ov071_02176528();
+	void func_ov071_02176758(u32);
+	void func_ov071_021771c4();
+	virtual s32 onCreate();
 };
 NTR_SIZE_GUARD(Object41, 0x5b0);
 

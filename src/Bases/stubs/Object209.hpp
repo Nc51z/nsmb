@@ -15,10 +15,6 @@ public:
 	Collider _51c; // 0x51c
 	Collider _588; // 0x588
 	UnkPath path; // 0x5f4
-	u8 _pad_65c[0x7];
-	u8 pathFlags; // 0x663
-	u8 isPathPaused; // 0x664
-	u8 _pad_665[0x3];
 	Vec3_32 previousPosition; // 0x668
 	u8 isRiding[2]; // 0x678
 	u8 _pad_67a[0x2];

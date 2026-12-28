@@ -21,7 +21,8 @@ class Unk_ov010_020cee34 : public StageEntity {
 public:
 	ModelAnm modelAnm; // 0x3f4
 	s8 _49c; // 0x49c
-	u8 _pad0[0x3];
+	u8 _pad0[0x1];
+	s16 _49e; // 0x49e
 	Vec2_32 _4a0; // 0x4a0
 	Vec2_32 _4ac; // 0x4ac
 
@@ -41,23 +42,6 @@ public:
 };
 NTR_SIZE_GUARD(Unk_ov010_02123dc4, 0x49c);
 
-class Unk_ov019_0213700c {
-public:
-	u32 _pad[0x8];
-
-	Unk_ov019_0213700c();
-};
-NTR_SIZE_GUARD(Unk_ov019_0213700c, 0x20);
-
-class Unk_ov057_021754ac {
-public:
-	u32 _pad[0xe];
-
-	Unk_ov057_021754ac();
-	~Unk_ov057_021754ac();
-};
-NTR_SIZE_GUARD(Unk_ov057_021754ac, 0x38);
-
 class Unk_ov087_0217e420 {
 public:
 	u32 _pad[0x8];
@@ -76,57 +60,44 @@ public:
 };
 NTR_SIZE_GUARD(Unk_0200ac90, 0x2c);
 
-class Unk_ov079_0217bf1c : public Unk_ov010_020cee34 {
-public:
-	u8 _pad0[0x14];
-	ActiveCollider _4cc; // 0x4cc
-	ActiveCollider _57c; // 0x57c
-	ActiveCollider _62c; // 0x62c
-	ActiveCollider _6dc; // 0x6dc
-	ActiveCollider _78c; // 0x78c
-	ActiveCollider _83c; // 0x83c
-	ActiveCollider _8ec; // 0x8ec
-	ActiveCollider _99c; // 0x99c
-	ActiveCollider _a4c; // 0xa4c
-	ActiveCollider _afc; // 0xafc
-	ActiveCollider _bac; // 0xbac
-	u8 _pad1[0xbc];
-	Vec3_32 _d18; // 0xd18
-	Vec3_32 _d28; // 0xd28
-	Vec3_32 _d38; // 0xd38
-	Vec3_32 _d48; // 0xd48
-	Vec3_32 _d58; // 0xd58
-	Vec3_32 _d68; // 0xd68
-	Vec3_32 _d78; // 0xd78
-	Vec3_32 _d88; // 0xd88
-	Vec3_32 _d98; // 0xd98
-	Vec3_32 _da8; // 0xda8
-	Vec3_32 _db8; // 0xdb8
-	Vec3_32 _dc8; // 0xdc8
-	Vec3_32 _dd8; // 0xdd8
-	Vec3_32 _de8; // 0xde8
-
-	Unk_ov079_0217bf1c();
-	~Unk_ov079_0217bf1c();
-};
-NTR_SIZE_GUARD(Unk_ov079_0217bf1c, 0xdf8);
-
 class Unk_ov043_02147060 {
 public:
-	u32 _pad[0x2e];
+	Vec3_32 target; // 0x00
+	s32 gravity[7]; // 0x10
+	s32 lastHeight[7]; // 0x2c
+	s32 speedX[7]; // 0x48
+	s32 speedY[7]; // 0x64
+	s32 duration[7]; // 0x80
+	s32 time[7]; // 0x9c
 
 	Unk_ov043_02147060();
 	~Unk_ov043_02147060();
+
+	bool func_ov043_02146ec0(Vec3_32 *, s32);
+	void func_ov043_02146f88(Vec3_32 *, Vec3_32 &, s32, s32, s32);
 };
 NTR_SIZE_GUARD(Unk_ov043_02147060, 0xb8);
 
 class Unk_ov054_02162628 {
 public:
-	u32 _pad[0x18];
+	ModelAnm *model; // 0x000
+	Unk_0200ac90 _004; // 0x004
+	Vec3_32 position; // 0x030
+	Vec3_32 scale; // 0x040
+	s32 timer; // 0x050
+	u16 rotation; // 0x054
+	u8 active; // 0x056
+	u8 _057;
+	u8 shrinking; // 0x058
+	u8 _pad_059[3];
 
 	Unk_ov054_02162628();
+	inline ~Unk_ov054_02162628() {};
+
+	void func_ov054_021623a0();
+	bool func_ov054_021624bc();
 };
-NTR_SIZE_GUARD(Unk_ov054_02162628, 0x60);
+NTR_SIZE_GUARD(Unk_ov054_02162628, 0x5c);
 
 class Unk_ov010_021256bc : public StageEntity {
 public:
@@ -195,40 +166,119 @@ public:
 	Vec2_32 _44; // 0x044
 	Vec2_32 _50; // 0x050
 	Vec2_32 _5c; // 0x05c
+	u8 _pad1[0x6];
+	u8 _6e; // 0x06e
+	u8 _6f; // 0x06f
+	u8 _70; // 0x070
+	u8 _pad2[0x3];
 
 	inline UnkPath() {};
 	inline ~UnkPath() {};
 };
-NTR_SIZE_GUARD(UnkPath, 0x68);
+NTR_SIZE_GUARD(UnkPath, 0x74);
 
+struct WheelPlatformInfo {
+	s32 height; // 0x000
+	s32 right; // 0x004
+	s32 left; // 0x008
+	s16 angle; // 0x00c
+	u8 _pad0[0x2];
+};
+
+struct WheelInfo {
+	WheelPlatformInfo *platforms; // 0x000
+	u8 platformCount; // 0x004
+	u8 _pad0[0x3];
+};
+
+// Wheel of platforms that follows a path
 class Unk_ov100_02188fe8 : public StageEntity {
 public:
-	UnkPath _3f4; // 0x3f4
+	UnkPath path; // 0x3f4
+	WheelInfo *info; // 0x468
+	RotatingPlatform *platforms; // 0x46c
+	StageActor *riders[2]; // 0x470
+	u8 _478; // 0x478
+	u8 linked; // 0x479
+	u8 _pad_47a[0x2];
 
 	inline Unk_ov100_02188fe8() {};
 	~Unk_ov100_02188fe8();
+
+	virtual s32 onCreate();
+	virtual s32 onDestroy();
+	virtual bool onUpdate_0();
+
+	StageActor **func_ov100_02185720();
+	void func_ov100_0218581c();
+	void func_ov100_02185828(WheelInfo *, RotatingPlatform *);
 };
-NTR_SIZE_GUARD(Unk_ov100_02188fe8, 0x45c);
+NTR_SIZE_GUARD(Unk_ov100_02188fe8, 0x47c);
 
 class Unk_ov100_021891cc : public Unk_ov100_02188fe8 {
 public:
-	u8 _pad_45c[0x10];
-	s32 _46c; // 0x46c
-	u8 _pad_470[0x9];
-	u8 _479; // 0x479
-	u8 _pad_47a[0x2];
-	Vec3_32 _47c; // 0x47c
+	typedef bool (Unk_ov100_021891cc::*StateFunction)(u32);
+
+	Vec3_32 startPosition; // 0x47c
+	StateFunction updateFunction; // 0x48c
+	s16 rotationSpeed; // 0x494
+	s16 size; // 0x496
+	s16 growthLeft; // 0x498
+	u16 growthPhase; // 0x49a
+	s8 updateStep; // 0x49c
+	u8 hasEvent; // 0x49d
+	u8 _49e; // 0x49e
+	u8 pauseTime; // 0x49f
+	u8 pauseTimer; // 0x4a0
+	u8 platformIndex; // 0x4a1
+	u8 growthState; // 0x4a2
+	u8 _pad_4a3;
 
 	inline Unk_ov100_021891cc() {};
+
+	inline bool isStopped()
+	{
+		bool stopped = false;
+		if (this->hasEvent && !(data_0208af3c & this->_334)) {
+			stopped = true;
+		}
+		return stopped;
+	}
+
+	virtual s32 onCreate();
+	virtual bool onUpdate_0();
+
+	bool switchState(StateFunction, u32);
+	void updateState(u32);
+	bool func_ov100_02185f20(u32);
+	bool func_ov100_0218606c(u32);
+	bool func_ov100_021860f4(u32);
+	bool func_ov100_0218621c(u32);
+	bool func_ov100_021862e4(u32);
+	bool func_ov100_0218636c(u32);
+	bool func_ov100_021864a4(u32);
+	bool func_ov100_0218656c(u32);
+	bool func_ov100_021865f4(u32);
+	bool func_ov100_021866a0(u32);
+	s32 func_ov100_02186728();
+	void func_ov100_02186778();
+	void func_ov100_0218678c();
+	void func_ov100_02186820();
+	void func_ov100_0218688c();
+	void func_ov100_021868b0();
+	void func_ov100_021868d0();
+	void func_ov100_021868f8();
+	void func_ov100_021869dc();
 };
-NTR_SIZE_GUARD(Unk_ov100_021891cc, 0x48c);
+NTR_SIZE_GUARD(Unk_ov100_021891cc, 0x4a4);
 
 class Unk_ov096_02186ce4 {
 public:
 	RotatingPlatform platform; // 0x000
 	Vec2_32 _70; // 0x070
 	Vec2_32 _7c; // 0x07c
-	u8 _pad_88[0x4];
+	u16 _88; // 0x088
+	u8 _pad_8a[0x2];
 
 	inline Unk_ov096_02186ce4() {};
 };
@@ -882,7 +932,8 @@ NTR_SIZE_GUARD(Unk_ov129_02114ec0, 0x48);
 
 class Unk_ov129_02114ebc {
 public:
-	u32 _pad[0x1];
+	s16 x;
+	s16 y;
 
 	Unk_ov129_02114ebc();
 	~Unk_ov129_02114ebc();

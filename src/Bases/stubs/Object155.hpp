@@ -18,9 +18,9 @@ public:
 	Vec3_32 _56c; // 0x56c
 	Vec3_32 _57c; // 0x57c
 	Vec2_32 _58c; // 0x58c
-	u8 _pad_598[0x2];
-	u8 _59a; // 0x59a
-	u8 _pad_59b[0x1];
+	s16 targetAngle; // 0x598
+	u8 hidden; // 0x59a
+	u8 hasHammer; // 0x59b
 	s8 updateStep; // 0x59c
 	u8 _pad_59d[0x3];
 
@@ -33,9 +33,24 @@ public:
 	static bool loadResources();
 
 	virtual bool _01();
+	virtual s32 onCreate();
+	virtual bool onHeapCreated();
+	virtual bool onUpdate_0();
+	virtual s32 onRender();
+	virtual void _11();
+	virtual void onStomped();
+	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
 
 	bool switchState(StateFunction);
 	void updateState();
+	inline bool isState(StateFunction function) { return this->updateFunction == function; };
+	bool func_ov082_0217a6ac();
+	bool func_ov082_0217ada8(PlayerBase *);
+	bool func_ov082_0217b100();
+	bool func_ov082_0217b294();
+	bool func_ov082_0217b38c();
+	bool func_ov082_0217b500();
+	bool func_ov082_0217b5fc();
 };
 NTR_SIZE_GUARD(Object155, 0x5a0);
 

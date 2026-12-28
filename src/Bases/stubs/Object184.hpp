@@ -19,10 +19,6 @@ public:
 	u8 _pad_48c[0x1c];
 	PolePendulum pendulum; // 0x4a8
 	UnkPath path; // 0x504
-	u8 _pad_56c[0x7];
-	u8 _573; // 0x573
-	u8 _574; // 0x574
-	u8 _pad_575[0x3];
 	Vec3_16 _578; // 0x578
 	StateFunction updateFunction; // 0x584
 	s32 _58c; // 0x58c

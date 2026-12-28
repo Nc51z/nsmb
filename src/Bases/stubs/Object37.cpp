@@ -1,5 +1,13 @@
 #include "Object37.hpp"
 
+extern const AcConfig data_ov024_0213f1f8;
+extern const AcConfig data_ov024_0213f214;
+extern u8 data_ov024_0213f1d8[];
+extern u8 data_ov024_0213f1e8[];
+extern u8 data_ov024_0213f1c8[];
+extern s32 data_ov024_0213f1c0[];
+extern bool (Object37::*data_ov024_0213fa90)();
+
 extern "C" void func_ov010_020f982c(s32, u8);
 extern s32 data_ov024_0213f1b8[];
 extern bool (Object37::*data_ov024_0213fab8)();
@@ -221,6 +229,70 @@ bool Object37::func_ov024_0213e0cc()
 		} else if (this->checkPlayersInOffset(data_ov024_0213f1b8[this->_4e4], 0x100000)) {
 			this->func_ov024_0213e2d8(&data_ov024_0213faa8);
 			this->velocity.y = 0;
+		}
+	}
+	return true;
+}
+
+s32 Object37::onCreate()
+{
+	if (!this->prepareResourcesSafe(0x60, Memory_gameHeap)) {
+		return false;
+	}
+	this->position.y -= 0x4000;
+	this->_4e4 = 0;
+	this->_4e8 = this->settings & 0xf;
+	if (this->object_id == 0x25) {
+		this->activeCollider.init(this, data_ov024_0213f1f8, 0);
+		this->collisionMgr.func_ov000_020ab010(this, data_ov024_0213f1d8, data_ov024_0213f1e8, 0, 0);
+		this->scale.set(0xb33, 0xb33, 0xb33);
+		this->centerOffset.set(0, 0x12000, 0);
+		this->activeSize.x = 0x20;
+		this->activeSize.y = 0x40;
+		this->viewOffset.x = 0;
+		this->viewOffset.y = 0;
+		this->renderSize.x = 0x20;
+		this->renderSize.y = 0x40;
+	} else {
+		this->_4e4 = 1;
+		this->_4d0 = 0x16002001;
+		this->_4d4 = -0x1f000;
+		this->_4d8 = 0x1f000;
+		this->_4dc = 0x1000;
+		this->activeCollider.init(this, data_ov024_0213f214, 0);
+		this->collisionMgr.func_ov000_020ab010(this, &this->_4d0, data_ov024_0213f1c8, 0, 0);
+		this->scale.set(0x1666, 0x1666, 0x1666);
+		this->centerOffset.set(0, 0x24000, 0);
+	}
+	this->activeCollider.link();
+	this->_49d = 0xff;
+	this->_49c = 0;
+	this->_484.x = 0;
+	this->_484.y = 0;
+	this->_490.x = 0;
+	this->_490.y = 0;
+	this->minVelocity.set(0, -0x8000, 0);
+	this->accelV = -0x400;
+	this->func_ov024_0213e2d8(&data_ov024_0213faa0);
+	return true;
+}
+
+bool Object37::func_ov024_0213dfa8()
+{
+	if (this->_4f0 == 0) {
+		this->_4f0++;
+		this->_4ec = 8;
+		this->_4ee = 0;
+	} else if (this->_4f0 != -1) {
+		if (this->_4ec != 0) {
+			this->_4ec--;
+			if ((this->_4ec & 2) != 0) {
+				this->_4ee ^= 1;
+				this->_490.x = data_ov024_0213f1c0[this->_4ee];
+			}
+		} else {
+			this->_490.x = 0;
+			this->func_ov024_0213e2d8(&data_ov024_0213fa90);
 		}
 	}
 	return true;

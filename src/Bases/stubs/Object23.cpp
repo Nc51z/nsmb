@@ -1,6 +1,19 @@
 #include "Object23.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern s32 data_ov032_021438fc[];
+extern s32 data_ov032_021438cc[];
+extern s32 data_ov032_0214387c[];
+extern s32 data_ov032_0214388c[];
+extern s32 data_ov032_021438dc[];
+extern s32 data_ov032_021438ec[];
+extern s32 data_ov032_0214389c[];
+extern s32 data_ov032_021438bc[];
+extern s16 data_ov032_02143858[];
+extern const AcConfig data_ov032_0214391c;
+extern "C" void func_ov032_0214257c(void *);
+extern bool (Object23::*data_ov032_02143980)(s32);
+
 extern "C" void func_02043604(s16 *, s32, s32, s32);
 extern s16 data_ov032_02143938[];
 extern s16 data_ov032_02143850[];
@@ -294,6 +307,46 @@ bool Object23::func_ov032_021433c4()
 		return true;
 	}
 	return false;
+}
+
+s32 Object23::onCreate()
+{
+	if (!this->prepareResourcesSafe(0x80, Memory_gameHeap)) {
+		return false;
+	}
+	if (this->object_id == 0x17) {
+		this->_598 = 0;
+	} else if (this->object_id == 0x18) {
+		this->_598 = 1;
+	} else if (this->object_id == 0x19) {
+		this->_598 = 2;
+	} else if (this->object_id == 0x1a) {
+		this->_598 = 3;
+	}
+	this->centerOffset.set(data_ov032_021438fc[this->_598], data_ov032_021438cc[this->_598], 0);
+	this->_4c4.x = this->position.x + data_ov032_0214387c[this->_598];
+	this->_4c4.y = this->position.y + data_ov032_0214388c[this->_598];
+	this->_4d0.x = this->position.x + data_ov032_021438dc[this->_598];
+	this->_4d0.y = this->position.y + data_ov032_021438ec[this->_598];
+	this->_596 = this->settings & 1;
+	this->_594 = 0;
+	this->modelAnm.setCommandCallback(func_ov032_0214257c, NULL, 6, 2);
+	this->modelAnm.drawable.userData = this;
+	this->position.z = -0x100000;
+	this->scale.set(0x1000, 0x1000, 0x1000);
+	this->activeCollider.init(this, data_ov032_0214391c, 0);
+	this->activeCollider.link();
+	this->_4dc.init(this, data_ov032_0214391c, 0);
+	u8 kind = this->_598;
+	this->_4dc.rect.x = data_ov032_0214391c.rect.x + data_ov032_0214389c[kind];
+	this->_4dc.rect.y = data_ov032_0214391c.rect.y + data_ov032_021438bc[kind];
+	this->_4dc.link();
+	this->func_ov032_02143468();
+	this->rotation.z = data_ov032_02143858[this->_598];
+	this->accelV = 0;
+	this->func_ov032_0214353c(data_ov032_02143980, 0);
+	this->collisionType &= ~6;
+	return true;
 }
 
 void *Object23::create()

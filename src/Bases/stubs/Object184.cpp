@@ -99,9 +99,9 @@ bool Object184::onUpdate_0()
 	}
 	this->updateState(0);
 	s16 speed = this->_59e;
-	if (this->_5a2 && (this->_573 & 1)) {
-		this->_573 &= ~1;
-		this->_574 = 1;
+	if (this->_5a2 && (this->path._6f & 1)) {
+		this->path._6f &= ~1;
+		this->path._70 = 1;
 		speed = -speed;
 		this->_59e = speed;
 		this->_5a3 = 8;
@@ -111,7 +111,7 @@ bool Object184::onUpdate_0()
 	} else {
 		this->_5a3--;
 		if (this->_5a3 == 0) {
-			this->_574 = 0;
+			this->path._70 = 0;
 		}
 	}
 	this->pendulum.angle = this->_590;
