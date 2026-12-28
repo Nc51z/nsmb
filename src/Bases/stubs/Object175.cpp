@@ -159,8 +159,9 @@ void Object175::func_ov086_0217e054()
 	RotatingPlatform *platform = this->rotatingPlatform;
 	RotatingPlatform *end = platform + 3;
 	do {
-		platform->center.x = _FixedCos((u16)angle) * radius;
-		platform->center.y = _FixedSin((u16)angle) * radius;
+		s32 cosine = _FixedCos((u16)angle);
+		s32 sine = _FixedSin((u16)angle);
+		platform->center = Vec2_32(cosine * radius, sine * radius);
 		angle += 0x5555;
 		platform++;
 	} while (platform < end);

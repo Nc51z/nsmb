@@ -259,8 +259,12 @@ s32 Object121::onCreate()
 
 extern "C" bool func_ov054_021634f4(ActiveCollider *self, ActiveCollider *other)
 {
+	Object121 *owner;
+	Vec2_32 *offsets;
+	u32 index;
+	s32 linkedPlayer;
 	StageActor *actor = (StageActor *)other->owner;
-	Object121 *owner = (Object121 *)self->owner;
+	owner = (Object121 *)self->owner;
 	if (actor->actorType == 1) {
 		PlayerBase *player = (PlayerBase *)actor;
 		if (StageEntity::isBelowPlayer(owner->position.y, self, player->linked_player)) {
@@ -269,15 +273,16 @@ extern "C" bool func_ov054_021634f4(ActiveCollider *self, ActiveCollider *other)
 		if ((player->powerup == 3 ? true : false) || (data_0208b350[player->linked_player] ? true : false)) {
 			s32 index = owner->func_ov054_02162be0(self);
 			if (index != -1) {
-				Vec2_32 *offsets = owner->_b6c;
 				Vec3_32 position;
 				setFlag(owner->hitFlags, 1 << index);
+				offsets = owner->_b6c;
 				position.set(offsets[index].x, offsets[index].y, 0x80000);
 				func_02012398(376, &position);
 				func_02012398(66, &position);
 				position.x -= owner->position.x;
 				position.y -= owner->position.y;
-				owner->func_ov000_0209ab90(1, position.x, position.y, player->linked_player);
+				linkedPlayer = player->linked_player;
+				owner->func_ov000_0209ab90(1, position.x, position.y, linkedPlayer);
 			}
 			self->_1c6 |= 2;
 			return true;
@@ -285,7 +290,7 @@ extern "C" bool func_ov054_021634f4(ActiveCollider *self, ActiveCollider *other)
 		player->virt_25(owner, 0, 0x4000, 0);
 	} else if (actor->actorType == 2) {
 		if (actor->object_id == 240 || actor->object_id == 149) {
-			s32 index = owner->func_ov054_02162be0(self);
+			index = owner->func_ov054_02162be0(self);
 			if (index != -1) {
 				setFlag(owner->hitFlags, 1 << index);
 				func_02012398(66, &owner->position);

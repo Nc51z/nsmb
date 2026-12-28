@@ -142,8 +142,7 @@ void Object192::func_ov049_02147c94(Vec2_32 center, s32 height)
 	platforms[0].center.y = center.y;
 	s32 x = this->_594 + center.x;
 	s32 y = height + center.y;
-	platforms[1].center.x = x;
-	platforms[1].center.y = y;
+	platforms[1].center = Vec2_32(x, y);
 	platforms[2].center.x = -x;
 	platforms[2].center.y = y;
 }

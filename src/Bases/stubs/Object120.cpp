@@ -526,7 +526,8 @@ void Object120::onStomped()
 	}
 	PlayerBase *player = (PlayerBase *)Game::getPlayer(0);
 	player->virt_20(player->_6bc->_20 + 0x480, 0, 1, 1, 0);
-	s32 speed = player->position.x < this->position.x ? -0x1000 : 0x1000;
+	Vec3_32 target(this->position);
+	s32 speed = player->position.x < target.x ? -0x1000 : 0x1000;
 	player->velH = speed;
 	player->velocity.x = speed;
 }

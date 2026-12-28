@@ -122,8 +122,9 @@ bool Object184::onUpdate_0()
 
 s32 Object184::onCreate()
 {
-	s32 length;
+	u32 size;
 	s32 tiles;
+	u32 length;
 	u32 moving;
 	s32 divisor;
 	u32 settings;
@@ -138,7 +139,7 @@ s32 Object184::onCreate()
 	this->_5a1 = 0;
 	this->_596 = 0;
 	settings = this->settings;
-	u32 size = settings & 7;
+	size = settings & 7;
 	tiles = size + 4;
 	divisor = tiles << 12;
 	this->_592 = size * 0xffe0 + 0x200;
