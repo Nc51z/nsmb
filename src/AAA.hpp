@@ -251,6 +251,7 @@ class Fader
 	void func_02007bd8();
 	void func_02007bfc();
 	void func_02007c44();
+	void step();
 };
 extern Fader GlobalFader;
 
@@ -583,9 +584,9 @@ extern u32 data_02085a88;
 u32 func_02011d40();
 void func_02011e3c(u32);
 void func_020131fc(u32, u32);
-void func_02012e08(u32, u32, Save *);
+u32 func_02012e08(u32, u32, Save *);
 u32 func_02012934(u32);
-void func_02012ee0(u32, Save *);
+u32 func_02012ee0(u32, Save *);
 void func_0200a42c(s32 *value, s32 count);
 void func_0200a3d0(s32 *value, s32 count);
 u32 func_02011e7c(u32, u32);

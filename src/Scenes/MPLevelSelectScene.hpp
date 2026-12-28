@@ -10,22 +10,37 @@ class Unknwon2 {
 
 class Unknwon {
 	public:
+	u8 _pad0[0xb0];
 	Unknwon();
 	~Unknwon();
+
+	void func_02017e14(u32 *messageID);
+	void func_02018060();
+	void func_020180c0(u32);
 };
 
 class MPLevelSelectScene : public Scene
 {
       public:
-	u8 _64;
-	u8 _pad0[0x7];
+	u8 step;	  // 0x64
+	u8 selectedRow;	  // 0x65
+	s8 timer;	  // 0x66
+	u8 _pad0[0x1];
+	bool canceled;	  // 0x68
+	u8 _pad1[0x3];
 	Unknwon2 b;
 	u32 _70;
 	Unknwon a;
-	u8 _pad1[0xb4];
-	Vec2_32 _12c;
-	Vec2_32 _138;
-    s16 _144;
+	void *tilemap;	  // 0x124
+	u32 tilemapSize;  // 0x128
+	Vec2_32 scroll;	  // 0x12c
+	Vec2_32 _138;	  // 0x138: copy of scroll used by the VBlank
+	s16 _144;	  // 0x144
+
+	inline void updateScroll() {
+		this->_138.x = this->scroll.x;
+		this->_138.y = this->scroll.y;
+	}
 
 	MPLevelSelectScene();
 	MPLevelSelectScene(u32);
@@ -34,8 +49,7 @@ class MPLevelSelectScene : public Scene
 	void func_ov052_02155c9c();
 	void func_ov052_02155ba8();
 	void func_ov052_02155b00();
-	u32 func_ov052_02155540();
-	bool func_ov052_0215552();
+	void func_ov052_021554dc();
 	void func_ov052_02155210();
 	void func_ov052_021551e4();
 	void func_ov052_0215515c();
