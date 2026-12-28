@@ -139,7 +139,7 @@ class PlayerBase : public StageActor
 	virtual bool virt_26();
 	virtual bool virt_27(Vec2_32 *);
 	virtual bool virt_28();
-	virtual bool virt_29();
+	virtual bool virt_29(Vec2_32 *, u32);
 	virtual bool virt_30();
 	virtual bool virt_31(StageEntity *);
 	virtual bool virt_32();
