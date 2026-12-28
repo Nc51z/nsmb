@@ -21,7 +21,8 @@ class Unk_ov010_020cee34 : public StageEntity {
 public:
 	ModelAnm modelAnm; // 0x3f4
 	s8 _49c; // 0x49c
-	u8 _pad0[0x3];
+	u8 _pad0[0x1];
+	s16 _49e; // 0x49e
 	Vec2_32 _4a0; // 0x4a0
 	Vec2_32 _4ac; // 0x4ac
 
