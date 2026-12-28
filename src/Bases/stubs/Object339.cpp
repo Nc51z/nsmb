@@ -54,6 +54,14 @@ void Object339::func_ov126_02099794()
 	}
 }
 
+void Object339::func_ov126_02099770()
+{
+	if (this->_408 != 0) {
+		FS::unloadFile((void*)this->_408);
+		this->_408 = 0;
+	}
+}
+
 void *Object339::create()
 {
 	return new Object339();
