@@ -1,9 +1,9 @@
 #include "Object143.hpp"
 #include "../Player/PlayerActor.hpp"
 
-extern AcConfig data_ov025_02141508;
-extern s32 data_ov025_021414e0[];
-extern s32 data_ov025_021414f4[];
+extern const AcConfig data_ov025_02141508;
+extern const s32 data_ov025_021414e0[];
+extern const s32 data_ov025_021414f4[];
 extern u8 data_ov025_021414bc[];
 extern u8 data_ov025_021414c8[];
 extern u8 data_ov025_021414d4[];
@@ -168,7 +168,7 @@ bool Object143::func_ov025_021404c0(u32)
 				} else {
 					this->blockedTimer = 32;
 				}
-				target = ((PlayerBase *)this->getDistanceToPlayer((s32)&distance, 0))->func_ov011_0212bbdc();
+				target = ((PlayerBase *)this->getDistanceToPlayer(0, (s32)&distance))->func_ov011_0212bbdc();
 				if ((absolute(distance) < 0x30 && this->blocked != 0 && this->blockedTimer == 0) || this->position.y < target.y + 0x10000) {
 					this->switchState(&Object143::func_ov025_021402fc, 0);
 					return true;
@@ -225,7 +225,7 @@ bool Object143::func_ov025_021402fc(u32)
 void Object143::linkColliders()
 {
 	for (s32 i = 0; i < this->partCount; i++) {
-		this->colliderConfig = data_ov025_02141508;
+		this->setColliderConfig(data_ov025_02141508);
 		this->colliderConfig.rect.halfWidth = data_ov025_021414f4[i];
 		this->colliderConfig.rect.halfHeight = data_ov025_021414e0[i];
 		if (i != 0) {
@@ -240,6 +240,7 @@ void Object143::linkColliders()
 
 void Object143::func_ov025_02140004()
 {
+	s32 i;
 	this->collisionMgr.func_ov000_020ab010(this, data_ov025_021414c8, data_ov025_021414bc, data_ov025_021414d4, 0);
 	this->scale.set(0x1000);
 	this->centerOffset.x = 0;
@@ -253,14 +254,14 @@ void Object143::func_ov025_02140004()
 	this->minVelocity.x = 0;
 	this->minVelocity.y = 0;
 	this->minVelocity.z = 0;
-	for (s32 i = 0; i < 48; i++) {
+	for (i = 0; i < 48; i++) {
 		this->positions[i] = this->position;
 	}
-	for (s32 i = 0; i < 48; i++) {
+	for (i = 0; i < 48; i++) {
 		this->animations[i] = 1;
 		this->frames[i] = 0;
 	}
-	for (s32 i = 0; i < 48; i++) {
+	for (i = 0; i < 48; i++) {
 		this->rotations[i] = this->rotation.z;
 	}
 	if (this->visible) {
@@ -271,16 +272,16 @@ void Object143::func_ov025_02140004()
 		count = this->partCount;
 		this->partCount = 5;
 	}
-	for (s32 i = 0; i < this->partCount; i++) {
-		if (i == 0) {
-			this->positionIndex[i] = 0;
-			this->animationIndex[i] = 0;
-			this->rotationIndex[i] = 0;
-		} else {
+	for (i = 0; i < this->partCount; i++) {
+		if (i != 0) {
 			u8 index = 40 - (i - 1) * 8;
 			this->positionIndex[i] = index;
 			this->animationIndex[i] = index;
 			this->rotationIndex[i] = index;
+		} else {
+			this->positionIndex[i] = 0;
+			this->animationIndex[i] = 0;
+			this->rotationIndex[i] = 0;
 		}
 	}
 	if (this->object_id == 145) {
@@ -348,8 +349,10 @@ void Object143::func_ov025_0213fcd0()
 		this->partPositions[i] = this->positions[this->positionIndex[i]];
 		this->partAnimations[i] = this->animations[this->animationIndex[i]];
 		this->partFrames[i] = this->frames[this->animationIndex[i]];
-		this->colliders[i].rect.x = this->partPositions[i].x - this->partPositions[0].x;
-		this->colliders[i].rect.y = this->partPositions[i].y - this->partPositions[0].y;
+		s32 offsetX = this->partPositions[i].x - this->partPositions[0].x;
+		s32 offsetY = this->partPositions[i].y - this->partPositions[0].y;
+		this->colliders[i].rect.x = offsetX;
+		this->colliders[i].rect.y = offsetY;
 		this->modelAnm[i].init(this->partAnimations[i], 0x40000000, 0x800, 0);
 		this->modelAnm[i].setFullFrame(this->partFrames[i]);
 	}
@@ -373,11 +376,8 @@ bool Object143::onUpdate_0()
 {
 	s32 speed = 0x800;
 	if (this->visible) {
-		if (data_02088bd8 & 0x20) {
-			this->scale.y += 0x20;
-		} else {
-			this->scale.y -= 0x20;
-		}
+		s32 height = this->scale.y;
+		this->scale.y = (data_02088bd8 & 0x20) ? height + 0x20 : height - 0x20;
 		if (this->object_id == 145) {
 			if (this->splitDelay != 0) {
 				this->splitDelay--;
@@ -401,7 +401,7 @@ bool Object143::onUpdate_0()
 					if (this->partCount == 5) {
 						this->splitDelay = 64;
 					} else {
-						this->colliderConfig = data_ov025_02141508;
+						this->setColliderConfig(data_ov025_02141508);
 						this->colliderConfig.rect.halfWidth = data_ov025_021414f4[this->partCount];
 						this->colliderConfig.rect.halfHeight = data_ov025_021414e0[this->partCount];
 						this->colliders[this->partCount].init(this, this->colliderConfig, 0);

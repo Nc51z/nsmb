@@ -42,6 +42,20 @@ public:
 	inline Object143() {};
 	inline ~Object143() {};
 
+	inline void setColliderConfig(const AcConfig &config)
+	{
+		this->colliderConfig.rect.x = config.rect.x;
+		this->colliderConfig.rect.y = config.rect.y;
+		this->colliderConfig.rect.halfWidth = config.rect.halfWidth;
+		this->colliderConfig.rect.halfHeight = config.rect.halfHeight;
+		this->colliderConfig.group = config.group;
+		this->colliderConfig.attack = config.attack;
+		this->colliderConfig.detectGroups = config.detectGroups;
+		this->colliderConfig.detectAttacks = config.detectAttacks;
+		this->colliderConfig.options = config.options;
+		this->colliderConfig.callback = config.callback;
+	}
+
 	inline void popPart()
 	{
 		this->colliders[this->hitPart].unlink();
