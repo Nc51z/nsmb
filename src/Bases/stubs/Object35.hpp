@@ -60,6 +60,8 @@ public:
 	bool func_ov042_0214d744(s32);
 	static void func_ov042_0214be5c(ActiveCollider *, ActiveCollider *);
 	static void func_ov042_0214c3c8(ActiveCollider *, ActiveCollider *);
+	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
+	virtual s32 onRender();
 };
 NTR_SIZE_GUARD(Object35, 0x4bc);
 

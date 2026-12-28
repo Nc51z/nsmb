@@ -2,6 +2,26 @@
 #include "../Player/PlayerBase.hpp"
 #include "Object43.hpp"
 
+extern bool (Object35::*data_ov042_02152398)(s32);
+extern u32 data_02088bd8;
+
+extern bool (Object35::*data_ov042_02152378)(s32);
+extern bool (Object35::*data_ov042_021523a8)(s32);
+extern bool (Object35::*data_ov042_021523b0)(s32);
+extern bool (Object35::*data_ov042_021523c0)(s32);
+extern bool (Object35::*data_ov042_02152420)(s32);
+extern bool (Object35::*data_ov042_02152410)(s32);
+extern bool (Object35::*data_ov042_02152390)(s32);
+extern bool (Object35::*data_ov042_021523f0)(s32);
+namespace Nitro
+{
+void func_02059e90(Ns3dModelData *, u32);
+}
+static inline bool isInState(Object35 *actor, bool (Object35::*state)(s32))
+{
+	return actor->_49c == state;
+}
+
 extern bool (Object35::*data_ov042_02152408)(s32);
 extern bool (Object35::*data_ov042_02152418)(s32);
 
@@ -648,6 +668,163 @@ void Object35::func_ov042_0214c3c8(ActiveCollider *self, ActiveCollider *other)
 			((PlayerBase *)target)->virt_25(entity, 0, 0x4000, 0);
 		}
 	}
+}
+
+void Object35::damagePlayer(ActiveCollider *collider, PlayerBase *player)
+{
+	if (this->_4b7 != 0) {
+		return;
+	}
+	u8 side = (u32)(collider->_3c & 0x80000000) >> 31;
+	if (isInState(this, data_ov042_02152378) || isInState(this, data_ov042_021523a8) || isInState(this, data_ov042_021523b0)) {
+		if (this->func_ov000_020a0048(player)) {
+			return;
+		}
+		this->direction = side;
+		this->func_ov042_0214d8c8();
+		this->_4b4 = player->linked_player;
+		this->_4b6 = 0;
+		this->func_ov042_0214e150(data_ov042_021523c0, 0);
+		return;
+	}
+	switch (this->func_ov000_0209a80c(collider, 0x480, 1, 0)) {
+	case 1:
+		if (isInState(this, data_ov042_02152420)) {
+			s32 step = data_ov000_020c4ec4[this->direction ^ 1];
+			this->collisionMgr.func_01ffe778(&step, 0);
+		}
+		this->velocity.set(0, 0, 0);
+		this->_4b4 = player->linked_player;
+		this->func_ov042_0214e150(data_ov042_02152410, 0);
+		break;
+	case 0:
+		if (player->getShellStatus() == 1) {
+			if ((side == 0 && player->velH > 0) || (side != 0 && player->velH < 0)) {
+				player->velH = 0;
+			}
+			if (this->direction != side && isInState(this, data_ov042_02152390)) {
+				this->func_ov042_0214e150(data_ov042_021523f0, 0);
+			}
+		} else {
+			player->virt_25(this, 0, 0x4000, 0);
+		}
+		break;
+	}
+}
+
+void Object35::func_ov042_0214c118(ActiveCollider *self, ActiveCollider *other)
+{
+	Object35 *entity = (Object35 *)self->owner;
+	StageEntity *target = (StageEntity *)other->owner;
+	u8 side = entity->isBehindTarget(target);
+	const Vec2_32 *from = &self->_30;
+	entity->_390 = *from;
+	const Vec2_32 *to = &other->_30;
+	entity->_39c = *to;
+	if (target->actorType == 2) {
+		if ((other->_28 & 0x400) == 0) {
+			if ((u8)(self->_a5 & 1) == 0) {
+				return;
+			}
+			if ((u16)(other->_2a & 0x8000) != 0) {
+				return;
+			}
+			if (other->_25 != 0) {
+				return;
+			}
+			entity->direction = side;
+			if ((side ^ ((u32)(entity->velocity.x & 0x80000000) >> 31)) == 0) {
+				return;
+			}
+			entity->velocity.x = -entity->velocity.x;
+			entity->minVelocity.x = -entity->minVelocity.x;
+			func_02012398(0x16f, &entity->position);
+			return;
+		}
+		if (entity->_4b9 != 0 && target->object_id == 0x2b) {
+			entity->func_ov042_0214bdf8();
+			return;
+		}
+		target->_3ee = side ^ 1;
+		target->linkPlayer(entity->_4b4);
+		target->collisionType |= CT_Entity;
+		if (target->_3de != 2) {
+			if (target->_3de == 0) {
+				target->func_ov000_0209ab90(1, 0, 0x18000, entity->_4b4);
+			} else if (target->_3de == 1) {
+				target->func_ov000_0209aa04(4, 0, 0x18000, entity->_4b4);
+			}
+			func_02012398(0x70, &entity->position);
+		}
+		self->_1c6 |= 2;
+	} else if (target->actorType == 1) {
+		if (StageEntity::isBelowPlayer(entity->position.y, self, target->linked_player)) {
+			return;
+		}
+		if (entity->_3c6[target->linked_player] != 0) {
+			return;
+		}
+		entity->_3c6[target->linked_player] = 5;
+		if (entity->playerCollision(self, other)) {
+			self->_1c6 |= 2;
+			return;
+		}
+		if ((u16)(other->_1c0 & 2) != 0) {
+			return;
+		}
+		if (((PlayerBase *)target)->getShellStatus() == 1 && (side ^ ((u32)(entity->velocity.x & 0x80000000) >> 31)) != 0) {
+			entity->velocity.x = -entity->velocity.x;
+			entity->minVelocity.x = -entity->minVelocity.x;
+			entity->direction = side;
+		}
+		entity->damagePlayer(self, (PlayerBase *)target);
+	}
+}
+
+s32 Object35::onRender()
+{
+	if (this->_4b7 != 0) {
+		Object43 *holder = (Object43 *)ProcessManager::getObjectByID(this->_4ac);
+		if (holder != NULL) {
+			Vec3_32 *position = &holder->_83c;
+			this->position.x = position->x;
+			this->position.y = position->y;
+			this->position.z = position->z;
+			Vec3_16 *rotation = &holder->_84c;
+			this->rotation.x = rotation->x;
+			this->rotation.y = rotation->y;
+			this->rotation.z = rotation->z;
+		}
+	}
+	Vec3_32 pos(this->position);
+	Vec3_16 rot(this->rotation);
+	if (isInState(this, data_ov042_02152398)) {
+		return true;
+	}
+	Actor::wrapPosition(&pos, &rot, 1);
+	this->applyFireballWiggle();
+	MTX::setTranslation(Game_modelMatrix, pos.x, pos.y, pos.z);
+	MTX::rotateY(Game_modelMatrix, rot.y);
+	MTX::translate(Game_modelMatrix, 0, 0x6000, 0);
+	MTX::rotateX(Game_modelMatrix, rot.x);
+	MTX::translate(Game_modelMatrix, 0, -0x6000, 0);
+	this->_3f4.matrix = Game_modelMatrix;
+	if (this->_4b2 != 0) {
+		if (this->_4b2 < 0x3c) {
+			if ((data_02088bd8 & 2) != 0) {
+				Nitro::func_02059e90(this->_3f4.model, 1);
+				this->_3f4.render((Vec3_32s *)&this->_35c.x);
+				Nitro::func_02059e90(this->_3f4.model, 0);
+			} else {
+				this->_3f4.render((Vec3_32s *)&this->_35c.x);
+			}
+		} else {
+			this->_3f4.render((Vec3_32s *)&this->_35c.x);
+		}
+	} else {
+		this->_3f4.render((Vec3_32s *)&this->_35c.x);
+	}
+	return true;
 }
 
 void *Object35::create()
