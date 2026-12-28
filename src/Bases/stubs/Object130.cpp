@@ -115,22 +115,26 @@ void Object130::updateState(u32 arg)
 
 bool Object130::rotate(u32)
 {
-	if (this->updateStep != -1) {
-		if (this->updateStep == 0) {
-			this->updateStep++;
-		} else {
-			this->rotation.z += this->_4d4;
-			this->updateEnds();
-		}
+	switch (this->updateStep) {
+	case -1:
+		break;
+	case 0:
+		this->updateStep++;
+		break;
+	default:
+		this->rotation.z += this->_4d4;
+		this->updateEnds();
+		break;
 	}
 	return true;
 }
 
 void Object130::updateEnds()
 {
-	s32 index = (u16)this->rotation.z >> 4;
-	s16 cosine = _FixedSinCosTbl[index * 2 + 1];
-	s16 sine = _FixedSinCosTbl[index * 2];
+	s32 index = ((u16)this->rotation.z >> 4) * 2;
+	s32 next = index + 1;
+	s16 cosine = _FixedSinCosTbl[next];
+	s16 sine = _FixedSinCosTbl[index];
 	s32 x = fixedMul(data_ov101_02187430[0], cosine);
 	s32 y = fixedMul(data_ov101_02187430[0], sine);
 	this->activeCollider.rect.x = x;
