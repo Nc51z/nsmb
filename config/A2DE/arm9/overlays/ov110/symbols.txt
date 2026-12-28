@@ -8,7 +8,7 @@ _ZN9Object12419func_ov110_02189de0Ev kind:function(arm,size=0x98) addr:0x02189de
 _ZN9Object12419func_ov110_02189e78Ev kind:function(arm,size=0x84) addr:0x02189e78
 _ZN9Object12419func_ov110_02189efcEv kind:function(arm,size=0x94) addr:0x02189efc
 _ZN9Object12419func_ov110_02189f90Ev kind:function(arm,size=0x1b8) addr:0x02189f90
-func_ov110_0218a148 kind:function(arm,size=0x164) addr:0x0218a148
+_ZN9Object12419func_ov110_0218a148Em kind:function(arm,size=0x164) addr:0x0218a148
 _ZN9Object12419func_ov110_0218a2acEv kind:function(arm,size=0x40) addr:0x0218a2ac
 _ZN9Object12419func_ov110_0218a2ecEm kind:function(arm,size=0xb0) addr:0x0218a2ec
 _ZN9Object1243_24Ev kind:function(arm,size=0x4) addr:0x0218a39c
@@ -18,7 +18,7 @@ _ZN9Object1249onStompedEv kind:function(arm,size=0x4) addr:0x0218a3a8
 _ZN9Object1243_26Ev kind:function(arm,size=0x50) addr:0x0218a3ac
 _ZN9Object12412damagePlayerEP14ActiveColliderP10PlayerBase kind:function(arm,size=0x1a8) addr:0x0218a3fc
 _ZN9Object12419func_ov110_0218a5a4Ev kind:function(arm,size=0x48) addr:0x0218a5a4
-func_ov110_0218a5ec kind:function(arm,size=0x8c) addr:0x0218a5ec
+_ZN9Object12411switchStateEPMS_FhvE kind:function(arm,size=0x8c) addr:0x0218a5ec
 _ZN9Object12413loadResourcesEv kind:function(arm,size=0x24) addr:0x0218a678
 _ZN9Object1246createEv kind:function(arm,size=0x88) addr:0x0218a69c
 data_ov110_0218a724 kind:data(any) addr:0x0218a724
