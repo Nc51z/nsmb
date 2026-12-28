@@ -1314,8 +1314,8 @@ void StageEntity::_15()
 	this->activeCollider._2c = damageEntityCallback;
 }
 
-// Hit a block and spawn its content
-bool StageEntity::func_ov000_0209e7d0(s32 x, s32 y, u32 tile, u32 mode, u32 side, u8 hidden, s32 playerID, u32 view)
+// Hit a block and spawn its extra
+bool StageEntity::func_ov000_0209e7d0(s32 x, s32 y, u32 tile, u32 mode, u8 side, u8 hidden, s8 playerID, u8 view)
 {
 	s32 blockX = x;
 	x &= data_02085aa4;
@@ -1325,37 +1325,44 @@ bool StageEntity::func_ov000_0209e7d0(s32 x, s32 y, u32 tile, u32 mode, u32 side
 		}
 		return false;
 	}
-	u32 extra = 0;
-	u32 special = 0;
-	BOOL keepsItem = FALSE;
-	Vec3_32 pos;
-	u32 viewBits = (view << 24) & 0x3000000;
-	u32 sideBits = side << 18;
 	u32 tileId;
-	u32 item;
-	PlayerBase *player = (PlayerBase *)Game::getPlayer(playerID);
-	const Vec3_32 *playerPos = &player->position;
-	u32 direction = func_ov000_0209ec28(player, blockX + 0x8000, playerPos->x, side, view, 0);
+	u32 direction;
+	u32 extra;
+	u32 special;
+	BOOL keepsItem;
+	u32 sideBits;
+	u32 viewBits;
+	u32 original;
+	PlayerBase *player;
+	const Vec3_32 *playerPos;
+	Vec3_32 pos;
+	keepsItem = special = extra = 0;
+	viewBits = (view << 24) & 0x3000000;
+	original = tile;
+	sideBits = side << 18;
+	player = (PlayerBase *)Game::getPlayer(playerID);
+	playerPos = &player->position;
+	direction = func_ov000_0209ec28(player, blockX + 0x8000, playerPos->x, side, view, 0);
 	if (mode == 1) {
 		u32 index = tile & 0x3f;
 		tileId = data_ov000_020c2010[index];
-		item = data_ov000_020c20f0[index];
-		if ((item == 0xf || item == 0x1f) && hidden == 0) {
+		tile = data_ov000_020c20f0[index];
+		if ((tile == 0xf || tile == 0x1f) && hidden == 0) {
 			func_ov000_020af30c(data_ov000_020cad40, ((u32)x << 4) >> 0x10, (u16)-(y >> 0xc), 0, 0x39);
-			if (item == 0xf) {
+			if (tile == 0xf) {
 				func_ov000_0209eefc(x, y, side, 0, view, playerID, 0);
 			} else {
 				func_ov000_0209ee64(x, y, side, 0, view, playerID, 0);
 			}
 			return false;
 		}
-		if (item == 4) {
+		if (tile == 4) {
 			extra = func_ov000_0209ece4(x, y);
 			keepsItem = TRUE;
 			if (extra != 0) {
 				if ((extra & 0xff) >= 10) {
 					keepsItem = FALSE;
-					item = 8;
+					tile = 8;
 				}
 				extra = 0x8000;
 			}
@@ -1365,35 +1372,39 @@ bool StageEntity::func_ov000_0209e7d0(s32 x, s32 y, u32 tile, u32 mode, u32 side
 		func_ov000_0209eefc(x, y, side, 1, view, playerID, 0);
 		return false;
 	} else {
-		u32 index = tile & 0x3f;
-		if (index == 0x10 || index == 0x11) {
+		switch (tile & 0x3f) {
+		case 0x10:
+		case 0x11:
 			special = 0x100;
-			item = data_ov000_020c21e0[index];
-			tileId = data_ov000_020c2170[index];
+			tile &= 0x3f;
+			tileId = data_ov000_020c2170[tile];
+			tile = data_ov000_020c21e0[tile];
 			direction = func_ov000_0209ec28(player, blockX + 0x8000, playerPos->x, side, view, 1);
-		} else {
-			item = data_ov000_020c21e0[index];
+			break;
+		default:
+			u32 index = tile & 0x3f;
+			tile = data_ov000_020c21e0[index];
 			tileId = data_ov000_020c2170[index];
-			if (item == 0x1b) {
-				item = isInvincible(player) ? 1 : 2;
+			if (tile == 0x1b) {
+				tile = isInvincible(player) ? 1 : 2;
 			}
+			break;
 		}
 	}
 	if (player->powerup == 4 && !keepsItem) {
-		func_ov000_020af30c(data_ov000_020cad40, ((u32)x << 4) >> 0x10, (u16)-(y >> 0xc), 0x13, tileId);
+		func_ov000_020af30c(data_ov000_020cad40, (u16)(x >> 0xc), (u16)-(y >> 0xc), 0x13, tileId);
 	} else {
 		func_ov000_020af30c(data_ov000_020cad40, ((u32)x << 4) >> 0x10, (u16)-(y >> 0xc), 0, 0);
 	}
 	pos.x = x;
 	pos.y = y;
 	pos.z = 0;
-	u32 settings = sideBits | (viewBits | ((extra | (special | (((item & 0x1f) | (direction << 31)) | ((mode & 7) << 5)))) | (playerID << 16)));
-	settings |= tile >= 0x30 ? 0x800000 : 0;
+	u32 settings = (original >= 0x30 ? 0x800000 : 0) | (sideBits | (viewBits | ((extra | (special | (((tile & 0x1f) | (direction << 31)) | ((mode & 7) << 5)))) | (playerID << 16))));
 	Unk_ov010_02124048 *spawned = (Unk_ov010_02124048 *)Actor::spawnActor(0xf0, settings, &pos, 0, 0, 0);
 	if (spawned != NULL) {
 		spawned->_41a = tileId;
 	}
-	if (item == 3 || item == 0xf) {
+	if (tile == 3 || tile == 0xf) {
 		return false;
 	}
 	return true;
@@ -1434,7 +1445,7 @@ bool StageEntity::func_ov000_0209e660(s32 x, s32 y, u32 tile, u32 mode, u8 param
 	return true;
 }
 
-void StageEntity::func_ov000_0209ee64(s32 x, s32 y, u32 param_3, u32 param_4, u8 param_5, s8 player_id, u16 param_7)
+void StageEntity::func_ov000_0209ee64(s32 x, s32 y, u8 param_3, u32 param_4, u8 param_5, s8 player_id, u16 param_7)
 {
 	Vec3_32 pos;
 	pos.x = x;
@@ -1453,7 +1464,7 @@ void StageEntity::func_ov000_0209ee64(s32 x, s32 y, u32 param_3, u32 param_4, u8
 	func_02012398(0x177, &pos);
 }
 
-void StageEntity::func_ov000_0209eefc(s32 x, s32 y, u32 param_3, u32 param_4, u8 param_5, s8 player_id, u16 param_7)
+void StageEntity::func_ov000_0209eefc(s32 x, s32 y, u8 param_3, u32 param_4, u8 param_5, s8 player_id, u16 param_7)
 {
 	Vec3_32 pos;
 	pos.x = x;
@@ -1502,7 +1513,7 @@ u32 StageEntity::func_ov000_0209ece4(u32 a, u32 b)
 	return 0;
 }
 
-bool StageEntity::func_ov000_0209ec28(PlayerBase *player, s32 a, s32 b, u32 mode, u8 param_5, u8 param_6)
+bool StageEntity::func_ov000_0209ec28(PlayerBase *player, s32 a, s32 b, u8 mode, u8 param_5, u8 param_6)
 {
 	if (data_02085a98 == 1) {
 		b &= data_02085aa4;
