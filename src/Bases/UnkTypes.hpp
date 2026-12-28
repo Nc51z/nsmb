@@ -228,7 +228,8 @@ public:
 	RotatingPlatform platform; // 0x000
 	Vec2_32 _70; // 0x070
 	Vec2_32 _7c; // 0x07c
-	u8 _pad_88[0x4];
+	u16 _88; // 0x088
+	u8 _pad_8a[0x2];
 
 	inline Unk_ov096_02186ce4() {};
 };

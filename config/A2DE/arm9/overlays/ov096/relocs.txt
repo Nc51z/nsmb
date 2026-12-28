@@ -155,7 +155,7 @@ from:0x02186600 kind:load to:0x02188340 module:overlay(96)
 from:0x02186604 kind:load to:0x02188370 module:overlay(96)
 from:0x02186608 kind:load to:0x02003080 module:main
 from:0x0218660c kind:load to:0x02188354 module:overlay(96)
-from:0x02186610 kind:load to:0x02188374 module:overlay(96)
+from:0x02186610 kind:load to:0x02188370 add:0x4 module:overlay(96)
 from:0x02186634 kind:arm_call to:0x0201c080 module:main
 from:0x02186670 kind:arm_call to:0x0201c01c module:main
 from:0x02186708 kind:arm_call to:0x0209c590 module:overlay(0)
