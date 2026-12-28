@@ -7,15 +7,18 @@
 class UnkRope_193 {
 public:
 	Texture texture; // 0x000
-	u8 _pad_08[0xc];
+	u32 parameters[2]; // 0x008
+	s16 top; // 0x010
+	s16 bottom; // 0x012
 	UnkRopePoints points; // 0x014
-	u8 _pad_178[0x4];
 	Vec3_32 _17c; // 0x17c
+	s32 topHeight; // 0x18c
+	s32 height; // 0x190
 
 	inline UnkRope_193() {};
 	inline ~UnkRope_193() {};
 };
-NTR_SIZE_GUARD(UnkRope_193, 0x18c);
+NTR_SIZE_GUARD(UnkRope_193, 0x194);
 
 class Object193 : public Unk_ov010_021256bc {
 public:
@@ -23,7 +26,6 @@ public:
 
 	RotatingPlatform rotatingPlatform[3]; // 0x3f4
 	UnkRope_193 _544; // 0x544
-	u8 _pad4[0x8];
 	Vec3_32 _6d8; // 0x6d8
 	StateFunction updateFunction; // 0x6e8
 	s32 _6f0; // 0x6f0

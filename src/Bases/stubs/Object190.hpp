@@ -19,7 +19,6 @@ class Object190 : public Unk_ov010_021256bc {
 public:
 	RotatingPlatform rotatingPlatform[3]; // 0x3f4
 	Object190Rope rope; // 0x544
-	u8 _pad_6c0[0x4];
 	Vec3_32 pivot; // 0x6c4
 	Vec2_32 pivotOffset; // 0x6d4
 	s32 halfWidth; // 0x6e0

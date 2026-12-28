@@ -7,7 +7,9 @@
 class Object194Rope {
 public:
 	Texture texture; // 0x000
-	u8 _pad_08[0xc];
+	u32 parameters[2]; // 0x008
+	s16 top; // 0x010
+	s16 bottom; // 0x012
 	UnkRopePoints points; // 0x014
 
 	inline Object194Rope() {};
@@ -24,7 +26,6 @@ class Object194 : public Unk_ov010_021256bc {
 public:
 	RotatingPlatform rotatingPlatform; // 0x3f4
 	Object194Rope rope; // 0x464
-	u8 _pad_5dc[0x4];
 	Object194Rider riders[2]; // 0x5e0
 	Vec3_32 ropePosition; // 0x5e4
 	s32 wobble; // 0x5f4

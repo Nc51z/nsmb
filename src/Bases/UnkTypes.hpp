@@ -1118,12 +1118,13 @@ public:
 	u8 _pad_88[0x20];
 	UnkVec2Entry _a8[9]; // 0x0a8
 	Vec2_32 _138[3]; // 0x138
-	u8 _pad_15c[0x8];
+	s32 _15c[2]; // 0x15c
+	s32 length; // 0x164
 
 	inline UnkRopePoints() {};
 	inline ~UnkRopePoints() {};
 };
-NTR_SIZE_GUARD(UnkRopePoints, 0x164);
+NTR_SIZE_GUARD(UnkRopePoints, 0x168);
 
 struct PendulumRider {
 	StageActor *owner; // 0x000
