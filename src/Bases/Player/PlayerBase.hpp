@@ -22,7 +22,6 @@ class PlayerBase : public StageActor
 	u8 _pad10[0xc];
 	s32 _6cc;
 	SpinClass spin;
-	u8 _pad11[0x10];
 	BlendColor _6f4;
 	u8 _pad12[0x17];
 	BlendColor _70c;
