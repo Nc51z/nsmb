@@ -80,8 +80,8 @@ bool Object162::func_ov010_020dc298(u32)
 			from = -from;
 			to = -to;
 		}
-		s32 step = ((x - from) >> 4) + 0x200;
 		s32 stepEnd = ((to - x) >> 4) + 0x200;
+		s32 step = ((x - from) >> 4) + 0x200;
 		if (step >= stepEnd) {
 			step = stepEnd;
 		}
@@ -169,8 +169,7 @@ bool Object162::onUpdate_0()
 	}
 	this->updateState(0);
 	this->func_ov010_020db360();
-	this->rotatingPlatform.center.x = this->halfWidth + this->offset;
-	this->rotatingPlatform.center.y = 0;
+	this->rotatingPlatform.center = Vec2_32(this->halfWidth + this->offset, 0);
 	this->centerOffset.set(this->halfWidth + this->offset, 0, 0);
 	this->rotatingPlatform.update();
 	return true;

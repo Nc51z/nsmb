@@ -242,7 +242,8 @@ void Unk_ov010_021257d0::func_ov010_020db360()
 		} else {
 			u16 angle = this->_42c + 0x1000;
 			this->_42c = angle;
-			size = 0x1000 - fixedMul(amplitude, _FixedSinCosTbl[(angle >> 4) * 2 + 1]);
+			size = 0x1000;
+			size -= fixedMul(amplitude, _FixedSinCosTbl[(angle >> 4) * 2 + 1]);
 		}
 		this->_42a = amplitude;
 		this->_428 = size;
@@ -318,14 +319,14 @@ void func_ov010_020db118(TextureVec3 *sprite, u8 flags)
 void func_ov010_020daf10(TextureVec3 *sprite, Vec3_32 *position, Vec3_32 *offset, s32 width, u16 angle)
 {
 	func_ov010_020f5e48(position, &sprite->_020, angle);
+	s32 y = offset->y;
 	s32 x = offset->x;
-	s16 top = offset->y >> 6;
-	s16 bottom = (offset->y - 0x10000) >> 6;
+	s16 top = y >> 6;
+	s16 bottom = (y - 0x10000) >> 6;
 	func_ov010_020f5d4c(sprite->parameters[0]);
 	s16 left = x >> 6;
 	x += 0x10000;
 	s16 right = x >> 6;
-	s32 middle = width - 0x20000;
 	beginQuads();
 	textureCoord(0);
 	vertex(left, top, 0);
@@ -336,11 +337,12 @@ void func_ov010_020daf10(TextureVec3 *sprite, Vec3_32 *position, Vec3_32 *offset
 	textureCoord(0x100);
 	vertexXY(right, top);
 	endVertices();
-	if (middle > 0) {
+	if (width - 0x20000 > 0) {
 		func_ov010_020f5d4c(sprite->parameters[1]);
 		left = right;
-		s16 coord = (width - 0x20000) >> 8;
-		x += width - 0x20000;
+		s32 middle = width - 0x20000;
+		s16 coord = middle >> 8;
+		x += middle;
 		right = x >> 6;
 		beginQuads();
 		textureCoord(0);
@@ -376,8 +378,9 @@ void func_ov010_020daee4(TextureVec3 *sprite, s32 size)
 	} else {
 		sprite->_020.x = size << 6;
 	}
-	sprite->_020.y = size << 6;
-	sprite->_020.z = size << 6;
+	size <<= 6;
+	sprite->_020.y = size;
+	sprite->_020.z = size;
 }
 
 bool func_ov010_020daecc()
@@ -389,8 +392,12 @@ bool func_ov010_020daecc()
 s32 Unk_ov010_021256bc::onCreate()
 {
 	this->collisionType = 1;
-	u32 index = data_ov010_02129434 & 0x1f;
-	this->position.z = 0x40000 - (index << 12);
-	data_ov010_02129434 = (index + 1) & 0x1f;
+	s32 index = data_ov010_02129434;
+	s32 z = 0x40000;
+	index &= 0x1f;
+	z -= index << 12;
+	index++;
+	this->position.z = z;
+	data_ov010_02129434 = index & 0x1f;
 	return 1;
 }
