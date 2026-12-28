@@ -111,7 +111,7 @@ public:
 	u16 _28;
 	u16 _2a;
 	void *_2c;
-	u8 _pad_30[10];
+	Vec2_32 _30;
 	s32 _3c;
 	s32 _40;
 	u8 _pad_44[0x8];
@@ -128,7 +128,9 @@ public:
 	u8 _a5;
 	u8 _1c6;
 	s8 _a7;
-	u8 _pad_a8[8];
+	u8 _pad_a8[2];
+	u8 _aa;
+	u8 _pad_ab[5];
 
 	ActiveCollider();
 	virtual ~ActiveCollider();

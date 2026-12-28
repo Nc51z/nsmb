@@ -35,3 +35,17 @@ void *Object121::create()
 
 // 0x02170130
 ActorProfile Object121_Profile = { Object121::create, 121, 140, Object121::loadResources };
+
+bool Object121::switchState(StateFunction function)
+{
+	if (this->updateFunction != function) {
+		if (this->updateFunction) {
+			this->updateStep = -1;
+			(this->*updateFunction)();
+		}
+		this->updateFunction = function;
+		this->updateStep = 0;
+		(this->*updateFunction)();
+	}
+	return true;
+}

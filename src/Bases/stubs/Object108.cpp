@@ -23,3 +23,22 @@ void *Object108::create()
 
 // 0x02177620
 ActorProfile Object108_Profile = { Object108::create, 108, 124, NULL /* TODO: 0x02176e7c */ };
+
+bool Object108::switchState(StateFunction function, u32 arg)
+{
+	if (this->updateFunction != function) {
+		if (this->updateFunction) {
+			this->updateStep = -1;
+			(this->*updateFunction)(arg);
+		}
+		this->updateFunction = function;
+		this->updateStep = 0;
+		(this->*updateFunction)(arg);
+	}
+	return true;
+}
+
+void Object108::updateState(u32 arg)
+{
+	(this->*updateFunction)(arg);
+}

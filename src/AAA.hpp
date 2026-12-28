@@ -66,6 +66,7 @@ void func_02060d78(u32, u32, u32);
 void func_02066edc(u32, void *, u32);
 void *func_02062264();
 void func_020622ec(void*, u32, u32);
+void func_02062418(void *);
 } // namespace Nitro
 
 
