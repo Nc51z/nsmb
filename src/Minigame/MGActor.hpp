@@ -152,7 +152,5 @@ public:
 	void func_ov128_020c3134();
 	void func_ov128_020c3334();
 	bool func_ov128_020c3350();
-
-	inline void wobble();
 };
 NTR_SIZE_GUARD(Unk_ov128_020c492c, 0x344);

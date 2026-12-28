@@ -103,10 +103,10 @@ void func_02059fd0(Ns3dModelData *, u32);
 void func_0205a010(Ns3dModelData *, u32);
 s32 Math_func_01ffce30(const Vec3_32s *, const Vec3_32s *);
 void func_02063b4c();
-void func_02063ba4(const void *, u32, u32);
+void func_02063ba4(void *, u32, u32);
 void func_02063c18();
 void func_02063c60();
-void func_02063cd0(const void *, u32, u32);
+void func_02063cd0(void *, u32, u32);
 void func_02063e34();
 s32 Math_func_01ffc918(s32);
 void Math_func_01ffcb30(const Vec3_32s *, Vec3_32s *);
@@ -3648,6 +3648,13 @@ inline u32 packNormal(s32 x, s32 y, s32 z)
 	return (x >> 3 & 0x3ff) | (y >> 3 & 0x3ff) << 10 | (z >> 3 & 0x3ff) << 20;
 }
 
+inline void setVector(Vec3_32s *vector, s32 x, s32 y, s32 z)
+{
+	vector->x = x;
+	vector->y = y;
+	vector->z = z;
+}
+
 inline void sendVertex(const Vec3_32s *vertex)
 {
 	REG_VTX_16 = (u16)(vertex->x >> 8) | (u16)(vertex->y >> 8) << 16;
@@ -3709,8 +3716,9 @@ extern "C" bool func_ov128_020c26c8(Unk_ov128_020c218c *actors, s32 count)
 		if (!data_ov128_02104ca8[i].func_ov128_020c1e44()) {
 			return false;
 		}
+		Unk_ov128_020c218c *actor = &data_ov128_02104ca8[i];
 		if (i < 5) {
-			data_ov128_02104de8[i] = &data_ov128_02104ca8[i];
+			data_ov128_02104de8[i] = actor;
 		}
 	}
 	return true;
@@ -3718,10 +3726,10 @@ extern "C" bool func_ov128_020c26c8(Unk_ov128_020c218c *actors, s32 count)
 
 void Unk_ov128_020c492c::func_ov128_020c2740(const Vec3_32 *point, const Vec3_32 *direction)
 {
-	Vec3_32s *vertex = this->restVertices;
-	s32 *weight = this->weights;
-	const s32 *factor = data_ov128_020fb39c;
 	s32 speed = -dot(direction, &this->normal);
+	const s32 *factor = data_ov128_020fb39c;
+	s32 *weight = this->weights;
+	Vec3_32s *vertex = this->restVertices;
 	for (s32 i = 0; i < 4; i++) {
 		for (s32 j = 0; j < 4; j++) {
 			Vec3_32s offset;
@@ -3745,12 +3753,8 @@ void Unk_ov128_020c492c::func_ov128_020c2840()
 		for (s32 j = 0; j < 4; j++) {
 			Vec3_32s horizontal;
 			Vec3_32s vertical;
-			horizontal.x = 0;
-			horizontal.y = 0;
-			horizontal.z = 0;
-			vertical.x = 0;
-			vertical.y = 0;
-			vertical.z = 0;
+			setVector(&horizontal, 0, 0, 0);
+			setVector(&vertical, 0, 0, 0);
 			if (j == 0) {
 				Nitro::Math_func_01ffce74(vertex, vertex + 1, &horizontal);
 			} else if (j == 3) {
@@ -3864,8 +3868,13 @@ void Unk_ov128_020c492c::func_ov128_020c2f00()
 	this->state = &Unk_ov128_020c492c::func_ov128_020c2ea0;
 }
 
-inline void Unk_ov128_020c492c::wobble()
+void Unk_ov128_020c492c::func_ov128_020c2f1c()
 {
+	if (FrameCounter & 1) {
+		if (func_020435a8(&this->alpha, 0, 1)) {
+			this->visible = 0;
+		}
+	}
 	this->angle += this->angleSpeed;
 	s32 wave = -_FixedSin(this->angle);
 	s32 x = _FixedMul(this->normal.x, wave);
@@ -3886,16 +3895,6 @@ inline void Unk_ov128_020c492c::wobble()
 			weight++;
 		}
 	}
-}
-
-void Unk_ov128_020c492c::func_ov128_020c2f1c()
-{
-	if (FrameCounter & 1) {
-		if (func_020435a8(&this->alpha, 0, 1)) {
-			this->visible = 0;
-		}
-	}
-	this->wobble();
 	this->func_ov128_020c2840();
 }
 
@@ -3907,7 +3906,26 @@ void Unk_ov128_020c492c::func_ov128_020c3118()
 void Unk_ov128_020c492c::func_ov128_020c3134()
 {
 	this->func_ov128_020c3350();
-	this->wobble();
+	this->angle += this->angleSpeed;
+	s32 wave = -_FixedSin(this->angle);
+	s32 x = _FixedMul(this->normal.x, wave);
+	s32 y = _FixedMul(this->normal.y, wave);
+	Vec3_32s *rest = this->restVertices;
+	Vec3_32s *vertex = this->vertices;
+	s32 *weight = this->weights;
+	for (s32 i = 0; i < 4; i++) {
+		for (s32 j = 0; j < 4; j++) {
+			vertex->x = rest->x;
+			vertex->y = rest->y;
+			vertex->z = rest->z;
+			vertex->x += _FixedMul(*weight, x);
+			vertex->y += _FixedMul(*weight, y);
+			func_02043464(weight, 0, 0x100);
+			rest++;
+			vertex++;
+			weight++;
+		}
+	}
 	this->func_ov128_020c2840();
 	if (this->index == 3) {
 		return;
