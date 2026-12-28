@@ -279,6 +279,21 @@ void Object348::func_ov128_020cefb4(u32 arg0)
 	this->_2f94[arg0]._08 = 0x18;
 }
 
+void Object348::func_ov128_020d01b8(u32 arg0)
+{
+	if (this->_2520[arg0]._10 != 0) {
+		this->_2520[arg0]._10--;
+		s32 value = (s16)this->_2520[arg0]._10;
+		if ((s16)this->_2520[arg0]._10 < 0) {
+			this->_2520[arg0]._10 = 0;
+			value = 0;
+		}
+	} else {
+		this->_2520[arg0]._15 = 1;
+		this->_2520[arg0]._19 = 1;
+	}
+}
+
 void *Object348::create()
 {
 	return new Object348();

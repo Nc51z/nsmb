@@ -1,5 +1,7 @@
 #include "Object344.hpp"
 
+extern "C" void func_ov128_020ba26c(s32);
+
 extern s32 data_ov128_020fb5d8[];
 
 extern s32 data_ov127_020b3748[];
@@ -339,6 +341,59 @@ void Object344::func_ov128_020c8600(u32 arg0)
 	this->_4170[arg0]._04 = data_ov128_020fb5d8[arg0] << 12;
 	this->_4170[arg0]._08 = 0;
 	this->_4170[arg0]._0e = 0;
+}
+
+void Object344::func_ov128_020cb058()
+{
+	this->func_ov128_020caa4c();
+	if (this->_41a4 != 0) {
+		this->_41a4--;
+		if ((s16)this->_41a4 < 0) {
+			this->_41a4 = 0;
+		}
+	} else {
+		for (s32 i = 0; i < 0x70; i++) {
+			s32 value2 = this->_2520[i]._38;
+			if (this->_2520[i]._38 == 2) {
+				s32 value = this->_2520[i]._37;
+				if (this->_2520[i]._37 == 6) {
+					if (this->_2520[i]._3b == 4) {
+						this->_2520[i]._38 = 0;
+						this->_2520[i]._39 = 0;
+					}
+					value = this->_2520[i]._3b;
+				}
+				value2 = value;
+			}
+		}
+		if (this->_41b1 != 0) {
+			this->_41a4 = 0x60;
+			this->_4190 = 4;
+			this->_4194 = 0;
+			func_ov128_020b949c(this->_41a8 + func_ov128_020b952c());
+		} else {
+			func_ov128_020b949c(this->_41a8 + func_ov128_020b952c());
+			this->_4190 = 2;
+			this->_4194 = 0;
+			this->_41b1 = 0;
+			this->_41b4 = 0;
+		}
+		this->_41b2 = 0;
+		this->_41a8 = 0;
+		func_02023bbc(0, 0);
+	}
+}
+
+void Object344::func_ov128_020cb52c()
+{
+	if (this->_41a4 != 0) {
+		this->_41a4--;
+		if ((s16)this->_41a4 <= 0) {
+			this->_41a4 = 0;
+			func_ov128_020ba26c(0x10);
+			this->blinking = 0;
+		}
+	}
 }
 
 void *Object344::create()

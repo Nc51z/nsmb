@@ -202,6 +202,19 @@ public:
 	bool func_ov128_020deda4(u32);
 	void func_ov128_020dd1f8();
 	bool func_ov128_020dd18c();
+	void func_ov128_020ddd6c();
+
+	void func_ov128_020dcc94();
+	void func_ov128_020dd590(u32);
+	void func_ov128_020dd884(u32);
+	void func_ov128_020dde0c();
+	void func_ov128_020df048(u32);
+	bool func_ov128_020e0f2c();
+	void func_ov128_020ddc64(u32, u32, u32, u32, u32);
+	void func_ov128_020ddad4();
+	void func_ov128_020dd308();
+	void func_ov128_020deb24();
+	void func_ov128_020dcc0c();
 };
 NTR_SIZE_GUARD(Object342, 0x3af8);
 

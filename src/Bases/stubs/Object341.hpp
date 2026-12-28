@@ -18,9 +18,22 @@ struct Object341_2660 {
 };
 NTR_SIZE_GUARD(Object341_2660, 0x18);
 
+struct Object341_2520 {
+	s32 _00; // 0x00
+	s32 _04; // 0x04
+	s32 _08; // 0x08
+	u16 _0c; // 0x0c
+	u8 _pad_0e[0x2];
+	u8 _10; // 0x10
+	u8 _11; // 0x11
+	u8 _12; // 0x12
+	u8 _pad_13[0x1];
+};
+NTR_SIZE_GUARD(Object341_2520, 0x14);
+
 class Object341 : public Unk_ov128_020bb3b4 {
 public:
-	u8 _pad_2520[0x140];
+	Object341_2520 _2520[16]; // 0x2520
 	Object341_2660 _2660[2]; // 0x2660
 	s32 _2690; // 0x2690
 	s32 _2694; // 0x2694
@@ -53,7 +66,8 @@ public:
 	u16 _302c; // 0x302c
 	u8 _pad_302e[0x79];
 	u8 _30a7[14]; // 0x30a7
-	u8 _pad_30b5[0x79];
+	u8 _30b5; // 0x30b5
+	u8 _pad_30b6[0x78];
 	u8 _312e[120]; // 0x312e
 	u8 _pad_31a6[0x78];
 	u8 _321e[120]; // 0x321e
@@ -88,6 +102,11 @@ public:
 	void func_ov128_020d77ec(u32);
 	void func_ov128_020d7900(u32);
 	bool func_ov128_020d7a00(u32);
+
+	void func_ov128_020d65f8(u32);
+	void func_ov128_020d6be4();
+	void func_ov128_020d6de0();
+	void func_ov128_020d7b34(u32);
 };
 NTR_SIZE_GUARD(Object341, 0x3318);
 

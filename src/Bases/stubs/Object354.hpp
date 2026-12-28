@@ -132,7 +132,8 @@ public:
 	u8 _2adf; // 0x2adf
 	u8 _2ae0; // 0x2ae0
 	u8 _2ae1; // 0x2ae1
-	u8 _pad_2ae2[0x2];
+	u8 _2ae2; // 0x2ae2
+	u8 _pad_2ae3[0x1];
 	u8 _2ae4; // 0x2ae4
 	u8 _pad_2ae5[0x1];
 	u8 _2ae6; // 0x2ae6
@@ -186,6 +187,10 @@ public:
 	void func_ov128_020eb7b0(u32);
 	void func_ov128_020ead40(u32);
 	void func_ov128_020eab90(u32);
+
+	void func_ov128_020ea674();
+	void func_ov128_020ea718();
+	void func_ov128_020eb0dc(u32);
 };
 NTR_SIZE_GUARD(Object354, 0x2ae8);
 

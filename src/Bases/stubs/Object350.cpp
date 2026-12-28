@@ -1,5 +1,9 @@
 #include "Object350.hpp"
 
+extern s32 data_ov127_020b396c[];
+extern s32 data_ov127_020b3dec[];
+extern "C" bool func_ov128_020b8ecc(s32, s32, s32, s32, s32, s32, s32);
+
 extern s32 data_ov128_021000fc[];
 extern s32 data_ov128_02102e2c[];
 extern s32 data_ov128_02102e9c;
@@ -329,6 +333,39 @@ void Object350::func_ov128_020e62e8()
 	for (s32 i = 0; i < 0x40; i++) {
 		this->_2568[i]._10 = 0;
 		this->_2568[i]._15 = 0;
+	}
+}
+
+void Object350::func_ov128_020e6a4c()
+{
+	if (this->_2536 != 0) {
+		if (this->_2535 != 4) {
+			s32 value = this->_2520 >> 12;
+			s32 value2 = this->_2524 >> 12;
+			func_ov128_020b8ecc(value, value2, this->_2e9e, -1, -1, 0, 0);
+			s32 value3 = 1;
+			if (this->_2e9e >= 2) {
+				value3 = 0;
+			}
+			func_ov127_0209a024(data_ov127_020b396c[value3], value + 0x2c, value2, -1, -1);
+		} else {
+			func_ov127_02099dc8(data_ov127_020b3dec[this->_2537], this->_2520 >> 12, this->_2524 >> 12, -1, -1);
+		}
+	}
+}
+
+void Object350::func_ov128_020e6c24()
+{
+	if (this->_2530 != 0) {
+		this->_2530--;
+		s32 value = (s16)this->_2530;
+		if ((s16)this->_2530 < 0) {
+			this->_2530 = 0;
+			value = 0;
+		}
+	} else {
+		this->_2528 = -0x3000;
+		this->_2535 = 3;
 	}
 }
 

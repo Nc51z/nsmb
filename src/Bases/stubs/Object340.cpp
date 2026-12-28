@@ -269,6 +269,40 @@ s32 Object340::func_ov128_020db0bc()
 	return this->_3378 == 4 ? 1 : 0;
 }
 
+void Object340::func_ov128_020d96d8(u32 arg0)
+{
+	if (this->_332c[arg0]._0e != 0) {
+		this->_332c[arg0]._0e--;
+		s32 value = (s16)this->_332c[arg0]._0e;
+		if ((s16)this->_332c[arg0]._0e < 0) {
+			this->_332c[arg0]._0e = 0;
+			value = 0;
+		}
+	} else {
+		this->_332c[arg0]._00 = 0xc000;
+		this->_332c[arg0]._04 = 0xc000;
+		this->_332c[arg0]._11 = 1;
+		this->_332c[arg0]._12 = 1;
+		this->_332c[arg0]._08 = 0xc00;
+	}
+}
+
+void Object340::func_ov128_020da330()
+{
+	if (this->_3386 != 0) {
+		this->_3386--;
+		if ((s16)this->_3386 <= 0) {
+			this->func_ov128_020d9744();
+		}
+	} else {
+		for (s32 i = 0; i < 0x14; i++) {
+			this->_314c[i]._14 = 2;
+		}
+		this->_337c = 0;
+		this->_3378 = 2;
+	}
+}
+
 void *Object340::create()
 {
 	return new Object340();
