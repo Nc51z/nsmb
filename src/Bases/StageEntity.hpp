@@ -233,7 +233,7 @@ public:
 	static void simpleCallback(ActiveCollider *, ActiveCollider *);
 	static bool spawnBrokenPipe(s32, s32, u32, u32, u8, u8, s8);
 	static u8 func_ov000_0209aad0(Vec3_32 *, u32, u32);
-	u32 random();
+	static u32 random();
 	s32 tryAttachToPlayerHands(s32, s32, s32);
 	void attachToPlayerHands(s32, s32, s32);
 	void func_ov000_0209c85c();
