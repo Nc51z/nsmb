@@ -494,24 +494,6 @@ public:
 };
 NTR_SIZE_GUARD(Unk_ov001_020cd098, 0x8);
 
-class Unk_ov130_021276fc {
-public:
-	u32 _pad[0x11];
-
-	Unk_ov130_021276fc();
-	~Unk_ov130_021276fc();
-};
-NTR_SIZE_GUARD(Unk_ov130_021276fc, 0x44);
-
-class Unk_ov130_021275b8 {
-public:
-	u32 _pad[0x15];
-
-	Unk_ov130_021275b8();
-	~Unk_ov130_021275b8();
-};
-NTR_SIZE_GUARD(Unk_ov130_021275b8, 0x54);
-
 class Unk_ov127_0209d2b8 {
 public:
 	u8 _pad_000[0xa0];
