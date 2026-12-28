@@ -695,16 +695,20 @@ void func_ov008_020dfe5c(s32 y, const u8 *text, u32)
 
 void func_ov008_020e00a0()
 {
-	s32 i;
-	s32 j;
+
 	s32 palette;
+	s32 i;
+	u32 drawn;
 	s32 fading;
-	u32 drawn = TRUE;
+	s32 j;
+
+	drawn = TRUE;
 	for (i = 0; i < 6; i++) {
 		if (data_ov008_020ee8dc[i].state != 0) {
 			for (j = data_ov008_020ee8dc[i].first; j <= data_ov008_020ee8dc[i].last; j++) {
 				data_ov008_020e9c68[2] = (data_ov008_020e9c68[2] & ~0x3ff) | ((u16)data_ov008_020eec64[j] & 0x3ff);
-				fading = (data_ov008_020ee924[j] >> 2) + data_ov008_020ee9a4[j];
+				fading = data_ov008_020ee924[j] >> 2;
+				fading += data_ov008_020ee9a4[j];
 				palette = data_ov008_020ee8dc[i].palette;
 				if (fading >= 7) {
 					fading = 7;

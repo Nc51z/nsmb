@@ -121,7 +121,7 @@ void WmPlayerModel::render(Mat4x3* mtx, Vec3_32* scale) {
 
 }
 
-void WmPlayerModel::update(u8 moveState) {
+void WmPlayerModel::update(u32 moveState) {
 
 	if (moveState == 0)
 		model.update();

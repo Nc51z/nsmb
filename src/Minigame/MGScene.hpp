@@ -27,6 +27,7 @@ class MGScene : public Object
 	MGScene();
 
 	static void func_02024ab8();
+	static void func_020246f4();
 	static void func_02024ee0();
 	static void func_02024ee8();
 	static void func_02024e94();
