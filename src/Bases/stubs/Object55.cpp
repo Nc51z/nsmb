@@ -1,6 +1,12 @@
 #include "Object55.hpp"
 #include "../Player/PlayerActor.hpp"
 
+extern "C" void func_02045abc(Vec3_32 *, s32);
+static inline s32 absolute(s32 value)
+{
+	return value < 0 ? -value : value;
+}
+
 extern const AcConfig data_ov024_0213f178;
 extern const AcConfig data_ov024_0213f15c;
 extern u32 data_ov024_0213f108[];
@@ -33,7 +39,7 @@ struct NodeCallbackState {
 };
 extern s32 data_ov024_0213f0e4[];
 extern s32 data_ov024_0213f0f4[];
-extern s16 data_ov024_0213f0e0;
+extern s16 data_ov024_0213f0e0[];
 extern s16 data_ov024_0213f0dc[];
 extern s16 data_ov024_0213f0d8[];
 extern s16 data_ov024_0213f194[];
@@ -235,7 +241,7 @@ void Object55::func_ov024_0213cc5c()
 		this->_660.y = 0x2000;
 		this->_690.y = this->rotation.y;
 		this->_6c2 = 0;
-		this->_6b2 = data_ov024_0213f0e0;
+		this->_6b2 = data_ov024_0213f0e0[0];
 	} else if (frame > 7) {
 		this->func_ov024_0213cd4c();
 		this->_690.x += this->_6b2;
@@ -541,6 +547,97 @@ s32 Object55::onCreate()
 	this->minVelocity.y = -0x4000;
 	this->minVelocity.z = 0;
 	this->func_ov024_0213d6dc(&data_ov024_0213fa88);
+	return true;
+}
+
+bool Object55::func_ov024_0213c710()
+{
+	if (this->_6c6 == 0) {
+		this->_6c6++;
+		this->_6c3 = 0;
+		this->_6bf = 0;
+		this->_6c0 = 1;
+		this->_2cc = 0x20;
+		this->_6c4 = 0;
+		this->_6b8 = 0;
+	} else if (this->_6c6 == -1) {
+		this->_6ae = 0;
+		this->activeCollider._28 |= 0x400;
+		this->activeCollider._2a &= ~0x8000;
+	} else {
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		this->func_ov024_0213d1e8();
+		if (this->_2cc == 0) {
+			this->_6c0 = 0;
+			if (this->_6c3 != 0) {
+				this->_650 = this->_670;
+			} else {
+				Vec3_32 delta = this->_670.sub((Vec3_32s *)&this->_650.x);
+				delta.z = 0;
+				delta = this->tryNormalizeVec3(&delta);
+				func_02045abc(&delta, 0x2000);
+				this->_650.x += delta.x;
+				this->_650.y += delta.y;
+				s32 distanceX = absolute(this->_670.x - this->_650.x);
+				s32 distanceY = absolute(this->_670.y - this->_650.y);
+				if (distanceX < 0x4000 && distanceY < 0x4000) {
+					this->_6c3 = 1;
+				}
+			}
+			if (this->_690.x != 0) {
+				this->_690.x += 0x800;
+				if (this->_690.x >= -0x400 && this->_690.x < 0x400) {
+					this->_690.x = 0;
+				}
+			}
+		} else if (this->_2cc != 0) {
+			this->_6c4++;
+			this->func_ov024_0213cd4c();
+			this->_690.x += data_ov024_0213f0e0[(this->_6c4 >> 2) & 1];
+		}
+		u8 falling;
+		if (this->position.y - this->_650.y < 0x10000) {
+			falling = 0;
+			if (this->_6c3 == 0 && (u32)(this->modelAnm.frameController.currentFrame << 4) >> 16 == 0x37) {
+				falling = 1;
+			}
+		} else {
+			falling = 1;
+		}
+		if (falling == 0 && this->_6b8 == 0) {
+			this->_6b8 = 1;
+			func_02012398(0x8e, &this->position);
+			this->modelAnm.init(1, 0x40000000, 0x800, 0);
+		}
+		if ((u32)(this->modelAnm.frameController.currentFrame << 4) >> 16 >= 0x38) {
+			this->_6c1 = 0;
+		}
+		if (this->_6b8 != 0 && this->modelAnm.frameController.finished() == 1) {
+			if (this->_6a0 == &data_ov024_0213fa80) {
+				this->func_ov024_0213d6dc(this->_6a0);
+			} else if (this->_6a0 == &data_ov024_0213fa70) {
+				if (this->direction == this->func_ov000_0209acd4(&this->position)) {
+					this->func_ov024_0213d6dc(&data_ov024_0213fa88);
+				} else {
+					this->func_ov024_0213d6dc(&data_ov024_0213fa80);
+				}
+			} else {
+				if (this->direction == this->func_ov000_0209acd4(&this->position)) {
+					this->func_ov024_0213d6dc(this->_6a0);
+				} else {
+					this->func_ov024_0213d6dc(&data_ov024_0213fa80);
+				}
+			}
+			this->_3e9 = 0;
+		}
+		if (falling == 0 && this->_6b8 != 0) {
+			this->modelAnm.frameController.update();
+		}
+		if (this->_6c0 == 0) {
+			this->_4bc.frameController.update();
+		}
+	}
 	return true;
 }
 

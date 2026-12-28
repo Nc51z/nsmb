@@ -27,14 +27,16 @@ public:
 	s16 _6b2; // 0x6b2
 	u16 _6b4; // 0x6b4
 	u16 _6b6; // 0x6b6
-	u8 _pad_6b8[0x2];
+	u16 _6b8; // 0x6b8
 	u16 _6ba; // 0x6ba
 	u16 _6bc; // 0x6bc
 	u8 _6be; // 0x6be
-	u8 _pad_6bf[0x2];
+	u8 _6bf; // 0x6bf
+	u8 _6c0; // 0x6c0
 	u8 _6c1; // 0x6c1
 	u8 _6c2; // 0x6c2
-	u8 _pad_6c3[0x2];
+	u8 _6c3; // 0x6c3
+	u8 _6c4; // 0x6c4
 	u8 _6c5; // 0x6c5
 	s8 _6c6; // 0x6c6
 	u8 _pad_6c7[0x1];

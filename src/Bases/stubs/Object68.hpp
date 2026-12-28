@@ -16,7 +16,7 @@ public:
 	Vec3_16 _570; // 0x570
 	s32 _57c; // 0x57c
 	s16 _580; // 0x580
-	u8 _pad_582[0x2];
+	u16 _582; // 0x582
 	u16 _584; // 0x584
 	u16 _586; // 0x586
 	u16 _588; // 0x588
@@ -24,13 +24,14 @@ public:
 	u16 _58c; // 0x58c
 	u16 _58e; // 0x58e
 	u16 _590; // 0x590
-	u8 _pad_592[0x2];
+	u16 _592; // 0x592
 	u16 _594[3]; // 0x594
 	u16 _59a[3]; // 0x59a
 	u16 _5a0; // 0x5a0
 	u16 _5a2; // 0x5a2
 	u16 _5a4; // 0x5a4
-	u8 _pad_5a6[0x4];
+	u16 _5a6; // 0x5a6
+	u16 _5a8; // 0x5a8
 	u8 _5aa; // 0x5aa
 	s8 _5ab; // 0x5ab
 
@@ -65,6 +66,7 @@ public:
 	void func_ov056_02173000(s32);
 	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
 	virtual s32 onCreate();
+	void func_ov056_02172768();
 };
 NTR_SIZE_GUARD(Object68, 0x5ac);
 
