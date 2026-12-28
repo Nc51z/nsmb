@@ -19,9 +19,9 @@ void Object43::pendingDestroy()
 {
 }
 
-bool Object43::func_ov019_021364e0()
+void Object43::func_ov019_021364e0()
 {
-	return (this->*_744)();
+	(this->*_744)();
 }
 
 void *Object43::create()
@@ -29,7 +29,7 @@ void *Object43::create()
 	return new Object43();
 }
 
-void (Object43::*data_ov019_02137580[8])() = {
+void (Object43::*data_ov019_02137580[8])(s32) = {
     &Object43::func_ov019_0213454c,
     &Object43::func_ov019_02134480,
     &Object43::func_ov019_02134320,
@@ -41,7 +41,7 @@ void (Object43::*data_ov019_02137580[8])() = {
 };
 
 // 0x02137458
-ActorProfile Object43_Profile = { Object43::create, 43, 57, NULL /* TODO: 0x02135160 */ };
+ActorProfile Object43_Profile = { Object43::create, 43, 57, Object43::loadResources };
 
 Object43::Object43()
 {

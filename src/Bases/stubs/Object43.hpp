@@ -3,6 +3,32 @@
 #include "../../AAA.hpp"
 #include "../UnkTypes.hpp"
 
+// Horizontal camera follower
+class Unk_ov019_0213700c {
+public:
+	Actor *target; // 0x0
+	s32 current; // 0x4
+	s32 goal; // 0x8
+	s32 offset; // 0xc
+	s32 speed; // 0x10
+	s32 maxSpeed; // 0x14
+	s32 acceleration; // 0x18
+	s8 view; // 0x1c
+	u8 reached; // 0x1d
+	u8 locked; // 0x1e
+	u8 _pad_01f[0x1];
+
+	Unk_ov019_0213700c();
+	bool func_ov019_02136d7c();
+	void func_ov019_02136e78();
+	void func_ov019_02136f0c();
+	void func_ov019_02136f18();
+	void func_ov019_02136f2c(s32, s32);
+	void func_ov019_02136f38(s32);
+	void func_ov019_02136f58(Actor *, s32, s32, s32, s32, s8);
+};
+NTR_SIZE_GUARD(Unk_ov019_0213700c, 0x20);
+
 // MainProfileTable slot 43  |  ov019  |  profile @ 0x02137458
 class Object43 : public StageEntity {
 public:
@@ -10,7 +36,7 @@ public:
 	Model model; // 0x414
 	ModelAnm _4a4[3]; // 0x4a4
 	ModelAnm _69c; // 0x69c
-	bool (Object43::*_744)(); // 0x744
+	void (Object43::*_744)(); // 0x744
 	u8 _pad_74c[0x18];
 	Collider _764; // 0x764
 	u8 _pad1[0x20];
@@ -38,21 +64,21 @@ public:
 	Object43();
 	inline ~Object43() {};
 
-	void func_ov019_021332ec();
-	void func_ov019_02133510();
-	void func_ov019_0213386c();
-	void func_ov019_02133924();
-	void func_ov019_02133ccc();
-	void func_ov019_02134320();
-	void func_ov019_02134480();
-	void func_ov019_0213454c();
+	void func_ov019_021332ec(s32);
+	void func_ov019_02133510(s32);
+	void func_ov019_0213386c(s32);
+	void func_ov019_02133924(s32);
+	void func_ov019_02133ccc(s32);
+	void func_ov019_02134320(s32);
+	void func_ov019_02134480(s32);
+	void func_ov019_0213454c(s32);
 
 	virtual void _37();
 	virtual void _36();
 	virtual void _26();
 	virtual void pendingDestroy();
 	void func_ov019_021309b8();
-	bool func_ov019_021364e0();
+	void func_ov019_021364e0();
 };
 NTR_SIZE_GUARD(Object43, 0xdc8);
 

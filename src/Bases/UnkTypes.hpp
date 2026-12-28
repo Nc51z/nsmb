@@ -39,14 +39,6 @@ public:
 };
 NTR_SIZE_GUARD(Unk_ov010_02123dc4, 0x49c);
 
-class Unk_ov019_0213700c {
-public:
-	u32 _pad[0x8];
-
-	Unk_ov019_0213700c();
-};
-NTR_SIZE_GUARD(Unk_ov019_0213700c, 0x20);
-
 class Unk_ov057_021754ac {
 public:
 	u32 _pad[0xe];
