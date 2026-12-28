@@ -153,7 +153,7 @@ bool Object103::onCollision(ActiveCollider *collider, ActiveCollider *otherColli
 	Actor *other = otherCollider->owner;
 	self = (Object103 *)collider->owner;
 	if (other->actorType == 1) {
-		if (StageEntity::isBelowPlayer(self->position.y, collider, (s8)other->linked_player)) {
+		if (StageEntity::isBelowPlayer(self->position.y, collider, other->linked_player)) {
 			return true;
 		}
 		if (self->playerCollision(collider, otherCollider)) {

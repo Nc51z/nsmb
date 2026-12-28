@@ -2624,7 +2624,7 @@ bool StageEntity::setGroundPoundCollision(PlayerActor *player)
 	return true;
 }
 
-bool StageEntity::isBelowPlayer(s32 posY, ActiveCollider *collider, u8 player_id)
+bool StageEntity::isBelowPlayer(s32 posY, ActiveCollider *collider, s8 player_id)
 {
 	return -((posY + collider->rect.y) - collider->rect.halfHeight) < (int)Game::cameraY[player_id];
 }
