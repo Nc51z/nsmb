@@ -1,5 +1,9 @@
 #include "ov129_020b8920.hpp"
 
+extern "C" bool func_ov127_02099ae0();
+extern "C" bool func_ov129_020bcaf0(void *, s32);
+extern "C" void func_ov129_020c0160(void *, s32);
+
 extern u8 *data_02088854;
 extern u8 data_0208b5f8;
 extern s32 data_ov129_02114f6c[];
@@ -586,4 +590,43 @@ extern "C" bool func_ov129_020c8f1c(s32 arg0)
 	data_0208b590 |= 1;
 	func_ov129_020c8b20(arg0);
 	return true;
+}
+
+
+extern "C" bool func_ov129_020bcaf0(void *object, s32 arg0)
+{
+	Unk_ov129_020bbff0 *self = (Unk_ov129_020bbff0 *)object;
+	self->_00e = 0x80;
+	self->_010 = 0x60;
+	self->_013 = arg0;
+	self->_012 = 0;
+	self->_004 = 5;
+	self->_008 = 1;
+	self->_000 = 0xb4;
+	return func_ov127_0209987c(0x19, self->_00e, self->_010 - 8, self->_008, -1, 0);
+}
+
+extern "C" void func_ov129_020c0160(void *object, s32 arg0)
+{
+	Unk_ov129_020c0160 *self = (Unk_ov129_020c0160 *)object;
+	self->_0f8 = 1;
+	self->_0f9 = self->_0f8;
+	s32 value = arg0;
+	for (s32 i = 0; i < 4; i++) {
+		if ((data_02088854[i] & 2) != 0) {
+			s32 value4 = value;
+			if (self->_01c[i]._09 == 1) {
+				bool value2 = func_ov127_02099ae0();
+				self->_01c[i]._00 = -((0xc0000 - self->_01c[i]._00) + (value2 << 12));
+				self->_01c[i]._09 = 0xff;
+				s32 value3 = 0xc0000 - self->_06c[i]._00;
+				self->_06c[i]._00 = -(value3 + (value2 << 12));
+				self->_06c[i]._09 = 0xff;
+				value4 = value3;
+			}
+			value = value4;
+		}
+	}
+	self->_010 = 0x1000;
+	self->_014 = arg0 + (func_ov127_02099ae0() << 12);
 }

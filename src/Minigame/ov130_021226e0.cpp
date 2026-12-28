@@ -1,5 +1,8 @@
 #include "ov130_021226e0.hpp"
 
+extern "C" bool func_ov130_02122f84(s32, s32);
+extern "C" bool func_ov130_02123384(void *, s32, s32, s32, s32);
+
 extern s32 data_0203996c;
 extern u8 data_ov130_02137f63[];
 extern s8 data_ov130_0213859c;
@@ -116,4 +119,21 @@ void Unk_ov130_02125750::func_ov130_021259e8()
 			}
 		}
 	}
+}
+
+
+extern "C" bool func_ov130_02122f74(s32 arg0)
+{
+	return func_ov130_02122f84(arg0, 1);
+}
+
+extern "C" bool func_ov130_021231c8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+	return func_ov130_02123314(1, arg0, arg1, arg2, arg3, arg4);
+}
+
+extern "C" bool func_ov130_02123314(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
+{
+	func_ov130_02122f30(data_ov130_0213965c, arg0, arg1);
+	return func_ov130_02123384(data_ov130_0213965c, arg2, arg3, arg4, arg5);
 }

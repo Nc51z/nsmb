@@ -70,3 +70,17 @@ public:
 	u8 _pad_000[0x60];
 };
 
+class Unk_ov127_0209d094 {
+public:
+	u8 _pad_000[0xa0];
+	s32 _0a0; // 0x0a0
+	s32 _0a4; // 0x0a4
+	s32 _0a8; // 0x0a8
+	s32 _0ac; // 0x0ac
+	s32 _0b0; // 0x0b0
+	s32 _0b4; // 0x0b4
+	u8 _pad_0b8[0xc];
+	u16 _0c4; // 0x0c4
+	u8 _pad_0c6[0x2];
+};
+

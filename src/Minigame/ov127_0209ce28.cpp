@@ -1,5 +1,7 @@
 #include "ov127_0209ce28.hpp"
 
+extern "C" void func_ov127_0209dc5c(void *);
+
 extern u8 data_ov127_020b8754;
 extern "C" bool func_ov127_0209d094(void *);
 extern "C" bool func_ov130_02124a70(s32, s32, s32, s32, s32, s32);
@@ -78,4 +80,18 @@ void Unk_ov127_020a38cc::func_ov127_020a432c()
 void Unk_ov127_020a38cc::func_ov127_020a47e8()
 {
 	this->_020 = 0;
+}
+
+
+extern "C" void func_ov127_0209dc5c(void *object)
+{
+	Unk_ov127_0209d094 *self = (Unk_ov127_0209d094 *)object;
+	self->_0a0 = 0x200;
+	self->_0a4 = 0x9600;
+	self->_0a8 = -0x22f00;
+	self->_0ac = -0x100;
+	self->_0b0 = 0x10500;
+	self->_0b4 = 0x1ee00;
+	self->_0c4 = 0xbb0;
+	func_ov127_0209d094(self);
 }
