@@ -7,11 +7,7 @@ extern u8 data_02085b20;
 extern s16 _FixedSinCosTbl[];
 
 extern "C" {
-	bool func_ov097_0218629c(Object188Wave *, s32, s32);
-	void func_ov097_02186308(Object188Wave *);
-	void func_ov097_0218633c(Object188Wave *, s32);
-	void func_ov097_021863d8(Texture *, Vec3_32 *, s16 *, u8, s32, u32);
-	void func_ov097_02186b70(Texture *);
+	void func_ov010_020f5f90(void *, void *, u32, u32, u32);
 }
 
 static inline s32 scaleBy(s64 factor, s32 value)
@@ -29,13 +25,12 @@ static inline bool isType(StageActor *actor, u32 type)
 	return actor->actorType == type;
 }
 
-extern "C" bool func_ov097_02186bbc(void *);
-
-extern "C" void func_ov097_02186c0c();
+extern const u16 data_ov097_021886d0[];
+extern const u16 data_ov097_021886d6[];
 
 bool Object188::loadResources()
 {
-	func_ov097_02186c0c();
+	Object188Tiles::loadResources();
 	return true;
 }
 
@@ -47,7 +42,7 @@ s32 Object188::onDestroy()
 
 bool Object188::onHeapCreated()
 {
-	return func_ov097_02186bbc(&this->texture[0]);
+	return this->tiles.load();
 }
 
 void *Object188::create()
@@ -76,7 +71,7 @@ s32 Object188::onRender()
 	Actor::wrapPosition(&position, 0, 1);
 	Nitro::func_02062418(&data_02085b20);
 	bool hidden = !active;
-	func_ov097_021863d8(this->texture, &position, this->heights, this->heightCount, this->left, hidden);
+	this->tiles.render(&position, this->heights, this->heightCount, this->left, hidden);
 	if (data_02085a98 == 1) {
 		if (position.x >> 19) {
 			position.x -= 0x100000;
@@ -84,7 +79,7 @@ s32 Object188::onRender()
 			position.x += 0x100000;
 		}
 		Nitro::func_02062418(&data_02085b20);
-		func_ov097_021863d8(this->texture, &position, this->heights, this->heightCount, this->left, hidden);
+		this->tiles.render(&position, this->heights, this->heightCount, this->left, hidden);
 	}
 	return 1;
 }
@@ -146,7 +141,7 @@ bool Object188::onUpdate_0()
 		if (!wave->isState(data_ov097_02188968)) {
 			this->collisionMgr.func_ov000_020aa990(0);
 		}
-		func_ov097_02186308(wave);
+		wave->update();
 	}
 	this->collider.updatePosition();
 	return true;
@@ -158,7 +153,7 @@ s32 Object188::onCreate()
 		return 0;
 	}
 	this->collisionType = 1;
-	func_ov097_02186b70(this->texture);
+	this->tiles.init();
 	u32 length = (this->settings & 0xf) + 1;
 	s32 left = -length << 15;
 	this->left = left;
@@ -174,7 +169,7 @@ s32 Object188::onCreate()
 	Object188Wave *wave = this->waves;
 	Object188Wave *end = wave + 1;
 	for (; wave < end; wave++) {
-		func_ov097_0218633c(wave, 0);
+		wave->reset(0);
 	}
 	return 1;
 }
@@ -186,7 +181,7 @@ void Object188::func_ov097_021872d0()
 			s32 player = manager->_25e;
 			if ((u32)player < 2) {
 				s32 x = manager->_18->x;
-				if (func_ov097_0218629c(this->waves, x + 0x3000 - this->position.x, player)) {
+				if (this->waves->raise(x + 0x3000 - this->position.x, player)) {
 					this->bottomSensor[1] = x + 0x3000 - this->position.x;
 					this->collisionMgr.func_ov000_020ab010(this, 0, this->bottomSensor, 0, 0);
 					this->collisionMgr._25e = player;
@@ -238,4 +233,89 @@ void Object188::func_ov097_021872d0()
 			} while (++wave < end);
 		}
 	}
+}
+
+void Object188Tiles::loadResources()
+{
+	const u16 *file = data_ov097_021886d0;
+	do {
+		FS::Cache::loadFile(*file, false);
+		file++;
+	} while (file < data_ov097_021886d6);
+}
+
+bool Object188Tiles::load()
+{
+	Texture *texture = this->texture;
+	const u16 *file = data_ov097_021886d0;
+	do {
+		if (!texture->load(FS::Cache::getFile(*file))) {
+			return false;
+		}
+		texture++;
+		file++;
+	} while (file < data_ov097_021886d6);
+	return true;
+}
+
+void Object188Tiles::init()
+{
+	u32 (*parameter)[2] = this->parameters;
+	Texture *texture = this->texture;
+	Texture *end = texture + 3;
+	do {
+		func_ov010_020f5f90(texture, parameter, 0x10000, 0, 0);
+		texture++;
+		parameter++;
+	} while (texture < end);
+}
+
+void Object188Wave::updateIdle()
+{
+}
+
+void Object188Wave::updateActive()
+{
+	s32 speed = this->_0c - 0x200;
+	s32 height = this->height + speed;
+	this->_0c = speed;
+	this->height = height;
+	if (height <= 0) {
+		this->stop();
+	}
+}
+
+void Object188Wave::stop()
+{
+	this->height = 0;
+	this->function = &Object188Wave::updateIdle;
+}
+
+void Object188Wave::start()
+{
+	this->_0c = 0x1000;
+	this->function = &Object188Wave::updateActive;
+}
+
+void Object188Wave::reset(s32 x)
+{
+	this->x = x;
+	this->playerID = -1;
+	this->stop();
+}
+
+void Object188Wave::update()
+{
+	(this->*function)();
+}
+
+bool Object188Wave::raise(s32 x, s32 player)
+{
+	bool idle = this->isState(&Object188Wave::updateIdle);
+	if (idle) {
+		this->x = x;
+		this->playerID = player;
+		this->start();
+	}
+	return idle;
 }

@@ -14,15 +14,32 @@ struct Object188Wave {
 	s8 playerID; // 0x014
 	u8 _pad_15[0x3];
 
-	bool isState(StateFunction &state) { return !(this->function != state); }
+	bool isState(const StateFunction &state) { return !(this->function != state); }
+
+	bool raise(s32, s32);
+	void update();
+	void reset(s32);
+	void start();
+	void stop();
+	void updateActive();
+	void updateIdle();
 };
 NTR_SIZE_GUARD(Object188Wave, 0x18);
+
+struct Object188Tiles {
+	Texture texture[3]; // 0x00
+	u32 parameters[3][2]; // 0x18
+
+	static void loadResources();
+	bool load();
+	void init();
+	void render(Vec3_32 *, s16 *, u8, s32, u32);
+};
 
 class Object188 : public StageEntity {
 public:
 	s32 bottomSensor[3]; // 0x3f4
-	Texture texture[3]; // 0x400
-	u8 _pad1[0x18];
+	Object188Tiles tiles; // 0x400
 	Collider collider; // 0x430
 	Object188Wave waves[1]; // 0x49c
 	s16 heights[66]; // 0x4b4
