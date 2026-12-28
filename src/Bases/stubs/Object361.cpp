@@ -1,5 +1,10 @@
 #include "Object361.hpp"
 
+extern Object361::StateTest1 data_ov129_02122480[];
+extern Object361::StateFunc1 data_ov129_02122498[];
+extern Object361::StateFunc1 data_ov129_021224b0[];
+extern Object361::StateTest1 data_ov129_021224d0[];
+
 extern s32 data_ov129_0211e5a0[];
 extern "C" void func_ov127_02099e54(s32, s32, s32, s32);
 extern "C" void func_ov127_02099fd0(s32, s32, s32, s32);
@@ -281,6 +286,33 @@ void Unk_ov129_021065fc::func_ov129_02107674()
 	this->_074 = this->_068;
 	this->_020 = this->_014;
 	this->_024 = this->_018;
+}
+
+void Object361::func_ov129_02108008(u32 arg0, u32)
+{
+	(this->*data_ov129_021224b0[this->_be44[arg0]._1c])(arg0);
+	(this->*data_ov129_02122480[this->_be44[arg0]._1d])(arg0);
+}
+
+void Object361::func_ov129_02108468(u32 arg0)
+{
+	(this->*data_ov129_021224d0[this->_be44[arg0]._1c])(arg0);
+}
+
+void Object361::func_ov129_0210851c(u32, u32)
+{
+	for (s32 i = 0; i < 0x32; i++) {
+		if (this->_be44[i]._1a != 0) {
+			(this->*data_ov129_02122498[this->_be44[i]._1b])(i);
+			if (((this->_be44[i]._04 - this->_f3c[data_020887f0].y) >> 12) >= 0xc8) {
+				this->_be44[i]._00 = ((u32)((0x7fff & ((u32)func_020442b0(data_0208b5e8) >> 16)) << 5) >> 15) << 15;
+				this->_be44[i]._04 = this->_f3c[data_020887f0].y - 0x8000;
+				this->_be44[i]._1c = 0;
+				this->_be44[i]._1b = 0;
+				this->_be44[i]._1d = 0;
+			}
+		}
+	}
 }
 
 void *Object361::create()

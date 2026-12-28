@@ -1,5 +1,11 @@
 #include "Object340.hpp"
 
+extern Object340::StateTest data_ov128_02105fb4[];
+extern Object340::StateFunc data_ov128_02105fd4[];
+extern Object340::StateFunc1 data_ov128_02105ffc[];
+extern "C" void func_ov127_0209eb84(void *);
+extern "C" void func_ov128_020bfce0();
+
 extern "C" bool func_ov127_0209e7d0(void *);
 
 extern s32 data_ov128_020fb864[];
@@ -301,6 +307,28 @@ void Object340::func_ov128_020da330()
 		this->_337c = 0;
 		this->_3378 = 2;
 	}
+}
+
+void Object340::func_ov128_020d9a00(u32, u32)
+{
+	for (s32 i = 0; i < 0x14; i++) {
+		if (this->_314c[i]._13 != 0) {
+			(this->*data_ov128_02105ffc[this->_314c[i]._14])(i);
+		}
+	}
+}
+
+void Object340::func_ov128_020daf3c()
+{
+	(this->*data_ov128_02105fb4[this->_337c])();
+}
+
+bool Object340::func_ov128_020db1e4(u32, u32)
+{
+	(this->*data_ov128_02105fd4[this->_3378])();
+	func_ov128_020bfce0();
+	func_ov127_0209eb84(&this->_2ddc);
+	return true;
 }
 
 void *Object340::create()

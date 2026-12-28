@@ -52,6 +52,8 @@ public:
 
 class Object361 : public Unk_ov129_020ba238 {
 public:
+	typedef void (Object361::*StateFunc1)(u32);
+	typedef bool (Object361::*StateTest1)(u32);
 	u8 _pad0[0x30];
 	Vec2_32 _f3c[4]; // 0xf3c
 	u8 _pad_f6c[0x98];
@@ -86,6 +88,10 @@ public:
 	void func_ov129_02107dfc(u32);
 	void func_ov129_02108150(u32);
 	void func_ov129_02108258(u32);
+
+	void func_ov129_02108008(u32, u32);
+	void func_ov129_02108468(u32);
+	void func_ov129_0210851c(u32, u32);
 };
 NTR_SIZE_GUARD(Object361, 0xc54c);
 

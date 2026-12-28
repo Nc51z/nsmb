@@ -1,5 +1,10 @@
 #include "Object347.hpp"
 
+extern Object347::StateTest1 data_ov128_0210651c[];
+extern Object347::StateFunc1 data_ov128_02106534[];
+extern Object347::StateFunc1 data_ov128_0210654c[];
+extern Object347::StateTest1 data_ov128_0210656c[];
+
 extern u8 data_0208b5e8[];
 extern s32 data_ov128_02104178[];
 extern "C" bool func_020442b0(void *);
@@ -261,6 +266,33 @@ void Object347::func_ov128_020f2cb0(u32 arg0)
 			}
 		} else {
 			this->_74b0[arg0]._1c = 3;
+		}
+	}
+}
+
+void Object347::func_ov128_020f2a60(u32 arg0, u32)
+{
+	(this->*data_ov128_0210654c[this->_74b0[arg0]._1c])(arg0);
+	(this->*data_ov128_0210651c[this->_74b0[arg0]._1d])(arg0);
+}
+
+void Object347::func_ov128_020f2ec0(u32 arg0)
+{
+	(this->*data_ov128_0210656c[this->_74b0[arg0]._1c])(arg0);
+}
+
+void Object347::func_ov128_020f2f74(u32, u32)
+{
+	for (s32 i = 0; i < 0x32; i++) {
+		if (this->_74b0[i]._1a != 0) {
+			(this->*data_ov128_02106534[this->_74b0[i]._1b])(i);
+			if (((this->_74b0[i]._04 - this->_5c28) >> 12) >= 0xc8) {
+				this->_74b0[i]._00 = ((u32)((0x7fff & ((u32)func_020442b0(data_0208b5e8) >> 16)) << 5) >> 15) << 15;
+				this->_74b0[i]._04 = this->_5c28 - 0x8000;
+				this->_74b0[i]._1c = 0;
+				this->_74b0[i]._1b = 0;
+				this->_74b0[i]._1d = 0;
+			}
 		}
 	}
 }

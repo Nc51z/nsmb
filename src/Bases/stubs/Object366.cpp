@@ -1,5 +1,7 @@
 #include "Object366.hpp"
 
+extern Object366::StateTest data_ov129_02121ffc[];
+
 extern "C" bool func_ov127_0209de3c(void *);
 extern "C" bool func_ov127_0209df2c(void *);
 extern "C" bool func_ov129_020b91cc(s32);
@@ -101,6 +103,11 @@ void Object366::func_ov129_020eb6e8()
 	} else {
 		this->_106c++;
 	}
+}
+
+void Object366::func_ov129_020ebe88()
+{
+	(this->*data_ov129_02121ffc[this->_106c])();
 }
 
 void *Object366::create()

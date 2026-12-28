@@ -68,6 +68,15 @@ void Unk_ov128_020f76d8::func_ov128_020f7844()
 	this->_018 = 0;
 }
 
+void Unk_ov128_020f76d8::func_ov128_020f7818(Vec2_32 *arg0, Vec2_32 *arg1)
+{
+	this->_004 = arg0->x;
+	this->_008 = arg0->y;
+	this->_010 = arg1->x;
+	this->_014 = arg1->y;
+	this->_018 = 1;
+}
+
 void *Object357::create()
 {
 	return new Object357();

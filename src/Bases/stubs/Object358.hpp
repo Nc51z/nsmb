@@ -6,7 +6,20 @@
 // MainProfileTable slot 358  |  ov129  |  profile @ 0x02119e1c
 class Unk_ov129_020e0be8 {
 public:
-	u8 _pad_000[0x30];
+	u8 _pad_000[0x8];
+	s32 _008; // 0x008
+	s32 _00c; // 0x00c
+	u16 _010; // 0x010
+	u8 _pad_012[0x2];
+	s32 _014; // 0x014
+	u8 _pad_018[0x8];
+	s16 _020; // 0x020
+	u8 _pad_022[0x6];
+	s32 _028; // 0x028
+	s32 _02c; // 0x02c
+
+	void func_ov129_020e0d3c(Vec2_32 *, u32);
+	void func_ov129_020e0f00(Vec2_32 *, u32);
 };
 
 class Object358 : public Unk_ov129_020b9754 {

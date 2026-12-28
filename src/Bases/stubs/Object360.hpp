@@ -6,7 +6,23 @@
 // MainProfileTable slot 360  |  ov129  |  profile @ 0x0211a01c
 class Unk_ov129_020e5bb0 {
 public:
-	u8 _pad_000[0x48];
+	u8 _pad_000[0x8];
+	s32 _008; // 0x008
+	s32 _00c; // 0x00c
+	s16 _010; // 0x010
+	u8 _pad_012[0x2];
+	s32 _014; // 0x014
+	u8 _pad_018[0x8];
+	s16 _020; // 0x020
+	u8 _pad_022[0x6];
+	s32 _028; // 0x028
+	s32 _02c; // 0x02c
+	u16 _030; // 0x030
+	u8 _pad_032[0x16];
+
+	void func_ov129_020e5ed0(Vec2_32 *, u32, u32);
+	void func_ov129_020e6040(Vec2_32 *, u32, u32);
+	void func_ov129_020e61cc(Vec2_32 *, u32, u32);
 };
 
 class Object360 : public Unk_ov129_020ba238 {

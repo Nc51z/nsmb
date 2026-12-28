@@ -78,6 +78,8 @@ public:
 	u8 _pad_019[0x3];
 
 	void func_ov128_020f7844();
+
+	void func_ov128_020f7818(Vec2_32 *, Vec2_32 *);
 };
 
 class Unk_ov128_020f7750 {

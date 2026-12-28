@@ -6,7 +6,14 @@
 // MainProfileTable slot 349  |  ov128  |  profile @ 0x020feea8
 class Unk_ov128_020cbcec {
 public:
-	u8 _pad_000[0x40];
+	u8 _pad_000[0x2c];
+	s32 _02c; // 0x02c
+	s32 _030; // 0x030
+	u8 _pad_034[0x7];
+	u8 _03b; // 0x03b
+	u8 _pad_03c[0x4];
+
+	void func_ov128_020cbf94(u32);
 };
 NTR_SIZE_GUARD(Unk_ov128_020cbcec, 0x40);
 

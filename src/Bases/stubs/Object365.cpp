@@ -1,5 +1,12 @@
 #include "Object365.hpp"
 
+extern Object365::StateFunc1 data_ov129_02121e0c[];
+extern Object365::StateFunc1 data_ov129_02121e2c[];
+extern Object365::StateFunc1 data_ov129_02121e54[];
+extern Object365::StateFunc data_ov129_02121e7c[];
+extern "C" void func_ov129_020bc9f4(void *);
+extern "C" void func_ov129_020c0afc(void *);
+
 extern s32 data_ov127_020b3fa4[];
 extern s32 data_ov127_020b6ef0[];
 extern u16 data_ov129_02115680[];
@@ -351,6 +358,42 @@ void Object365::func_ov129_020dd19c()
 			}
 		}
 	}
+}
+
+void Object365::func_ov129_020dcb10()
+{
+	if (this->_eb8 != 0) {
+		(this->*data_ov129_02121e0c[this->_ebb])(0);
+	}
+}
+
+void Object365::func_ov129_020dd01c()
+{
+	if (this->_e9c != 0) {
+		(this->*data_ov129_02121e54[this->_e9d])(0);
+	}
+}
+
+void Object365::func_ov129_020dd904(u32, u32)
+{
+	for (s32 i = 0; i < 0x18; i++) {
+		(this->*data_ov129_02121e2c[this->_710[i]._14])(i);
+	}
+}
+
+bool Object365::func_ov129_020deb2c()
+{
+	func_ov129_020bc9f4(&this->_1fc);
+	(this->*data_ov129_02121e7c[this->_1080])();
+	func_ov129_020c0afc(&this->_100);
+	this->func_ov129_020dd01c();
+	this->func_ov129_020dcb10();
+	this->func_ov129_020dd19c();
+	this->func_ov129_020dc5d4();
+	this->func_ov129_020dc18c();
+	this->func_ov129_020dc024();
+	this->func_ov129_020dbcd4();
+	return true;
 }
 
 void *Object365::create()

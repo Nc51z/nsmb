@@ -1,5 +1,10 @@
 #include "Object341.hpp"
 
+extern Object341::StateTest1 data_ov128_02105ee4[];
+extern Object341::StateFunc1 data_ov128_02105f14[];
+extern Object341::StateFunc data_ov128_02105f2c[];
+extern Object341::StateFunc1 data_ov128_02105f4c[];
+
 extern u8 data_0208b5e8[];
 extern s32 data_ov128_020fb7d4[];
 extern s32 data_ov128_020fb7e4[];
@@ -328,6 +333,33 @@ void Object341::func_ov128_020d6de0()
 			value4 = value3;
 		}
 	}
+}
+
+void Object341::func_ov128_020d5f88()
+{
+	if (this->_26b4 != 0) {
+		(this->*data_ov128_02105f14[this->_26b5])(0);
+	}
+}
+
+void Object341::func_ov128_020d68f0(u32 arg0)
+{
+	(this->*data_ov128_02105ee4[this->_2660[arg0]._17])(arg0);
+}
+
+void Object341::func_ov128_020d7ad0(u32, u32)
+{
+	for (s32 i = 0; i < 0x78; i++) {
+		if (this->_31a6[i] != 0) {
+			(this->*data_ov128_02105f4c[this->_30b6[i]])(i);
+		}
+	}
+}
+
+bool Object341::func_ov128_020d8f8c()
+{
+	(this->*data_ov128_02105f2c[this->_2e38])();
+	return true;
 }
 
 void *Object341::create()

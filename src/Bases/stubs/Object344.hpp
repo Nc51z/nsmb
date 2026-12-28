@@ -72,6 +72,9 @@ NTR_SIZE_GUARD(Object344_4170, 0x10);
 
 class Object344 : public Unk_ov128_020bb3b4 {
 public:
+	typedef void (Object344::*StateFunc)();
+	typedef void (Object344::*StateFunc1)(u32);
+	typedef bool (Object344::*StateTest1)(u32);
 	Object344_2520 _2520[112]; // 0x2520
 	Object344_4120 _4120[2]; // 0x4120
 	Object344_4140 _4140[2]; // 0x4140
@@ -155,6 +158,14 @@ public:
 
 	void func_ov128_020cb058();
 	void func_ov128_020cb52c();
+
+	void func_ov128_020c8844();
+	void func_ov128_020c8ab4(u32, u32);
+	void func_ov128_020c9098(u32);
+	void func_ov128_020ca324(u32);
+	void func_ov128_020caa04(u32);
+	bool func_ov128_020cb768(u32, u32);
+	void func_ov128_020c83cc();
 };
 NTR_SIZE_GUARD(Object344, 0x41b8);
 

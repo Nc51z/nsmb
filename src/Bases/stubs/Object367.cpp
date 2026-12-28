@@ -1,5 +1,10 @@
 #include "Object367.hpp"
 
+extern Object367::StateFunc1 data_ov129_02121c90[];
+extern Object367::StateTest1 data_ov129_02121cc0[];
+extern Object367::StateFunc1 data_ov129_02121ce0[];
+extern Object367::StateFunc1 data_ov129_02121d00[];
+
 extern s32 data_ov129_02115180[];
 
 extern "C" bool func_ov130_021232a8(s32);
@@ -237,6 +242,38 @@ void Object367::func_ov129_020d10a4(u32 arg0, u32 arg1)
 	this->_1750[arg0]._08 = 0;
 	this->_1750[arg0]._0e = 0;
 	this->_1750[arg0]._0f = arg1;
+}
+
+void Object367::func_ov129_020d0ea4(u32, u32)
+{
+	for (s32 i = 0; i < 8; i++) {
+		(this->*data_ov129_02121c90[this->_1790[i]._0c])(i);
+	}
+}
+
+void Object367::func_ov129_020d13e4(u32, u32)
+{
+	for (s32 i = 0; i < 4; i++) {
+		if (this->_1710[i]._0d != 0) {
+			(this->*data_ov129_02121ce0[this->_1710[i]._0c])(i);
+		}
+	}
+}
+
+void Object367::func_ov129_020d2004(u32 arg0)
+{
+	(this->*data_ov129_02121cc0[this->_0c0[arg0]._3b])(arg0);
+}
+
+void Object367::func_ov129_020d2974(u32, u32)
+{
+	for (s32 i = 0; i < 0x54; i++) {
+		if (this->_0c0[i]._38 != 0) {
+			(this->*data_ov129_02121d00[this->_0c0[i]._37])(i);
+			this->func_ov129_020d1c74(i);
+		}
+	}
+	this->func_ov129_020d26f4();
 }
 
 void *Object367::create()

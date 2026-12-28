@@ -1,5 +1,11 @@
 #include "Object344.hpp"
 
+extern Object344::StateFunc1 data_ov128_02105b0c[];
+extern Object344::StateFunc1 data_ov128_02105b2c[];
+extern Object344::StateFunc1 data_ov128_02105b6c[];
+extern Object344::StateTest1 data_ov128_02105b8c[];
+extern Object344::StateFunc data_ov128_02105bb4[];
+
 extern "C" void func_ov128_020ba26c(s32);
 
 extern s32 data_ov128_020fb5d8[];
@@ -394,6 +400,91 @@ void Object344::func_ov128_020cb52c()
 			this->blinking = 0;
 		}
 	}
+}
+
+void Object344::func_ov128_020c8844()
+{
+	if (this->_416d != 0) {
+		(this->*data_ov128_02105b2c[this->_416c])(0);
+	}
+}
+
+void Object344::func_ov128_020c8ab4(u32, u32)
+{
+	for (s32 i = 0; i < 2; i++) {
+		if (this->_4140[i]._0d != 0) {
+			(this->*data_ov128_02105b6c[this->_4140[i]._0c])(i);
+		}
+	}
+}
+
+void Object344::func_ov128_020c8de0(u32, u32)
+{
+	for (s32 i = 0; i < 2; i++) {
+		if (this->_4120[i]._0d != 0) {
+			(this->*data_ov128_02105b0c[this->_4120[i]._0c])(i);
+		}
+	}
+}
+
+void Object344::func_ov128_020c9098(u32 arg0)
+{
+	for (s32 i = 0; i < 0x70; i++) {
+		if (this->_2520[i]._38 != 0 && i != arg0) {
+			if (this->_2520[arg0]._3a == 0) {
+				if (this->_2520[i]._37 != 5) {
+					this->_2520[i]._37 = 3;
+					this->_2520[i]._30 = 0x20;
+				}
+			} else {
+				if (this->_2520[i]._37 == 5 && (this->_2520[i]._36 + 1) == this->_2520[arg0]._3a) {
+					this->_2520[i]._37 = 3;
+					this->_2520[i]._30 = 0x20;
+				}
+				if (this->_2520[i]._37 <= 1) {
+					this->_2520[i]._37 = 3;
+					this->_2520[i]._30 = 0x20;
+				}
+			}
+		}
+	}
+	if (this->_41b1 == 0) {
+		this->_41b1 = this->_2520[arg0]._3a + 1;
+		this->_41a4 = 0x60;
+		this->_4190 = 3;
+		this->_4194 = 0;
+	}
+}
+
+void Object344::func_ov128_020ca324(u32 arg0)
+{
+	(this->*data_ov128_02105b8c[this->_2520[arg0]._3b])(arg0);
+}
+
+void Object344::func_ov128_020caa04(u32 arg0)
+{
+	if (this->_2520[arg0]._30 != 0) {
+		this->_2520[arg0]._30--;
+	} else {
+		this->_2520[arg0]._39 = 1;
+		this->_2520[arg0]._34 = 1;
+		this->_2520[arg0]._37 = 1;
+	}
+}
+
+bool Object344::func_ov128_020cb768(u32, u32)
+{
+	if (this->_41aa != 0) {
+		this->_41aa--;
+		if ((s16)this->_41aa <= 0) {
+			this->_41aa = 0;
+		}
+	} else {
+		(this->*data_ov128_02105bb4[this->_4190])();
+		this->func_ov128_020c8584();
+		this->func_ov128_020c83cc();
+	}
+	return true;
 }
 
 void *Object344::create()

@@ -1,5 +1,9 @@
 #include "Object368.hpp"
 
+extern Object368::StateTest1 data_ov129_02121d38[];
+extern Object368::StateFunc1 data_ov129_02121d48[];
+extern Object368::StateFunc data_ov129_02121d58[];
+
 void Object368::func_ov129_020d4740()
 {
 }
@@ -174,6 +178,32 @@ void Object368::func_ov129_020d4744(u32 arg0)
 		this->_518[arg0]._0d = 0;
 		this->_0c0[arg0]._3d = 0;
 	}
+}
+
+void Object368::func_ov129_020d3b68(u32, u32)
+{
+	for (s32 i = 0; i < 2; i++) {
+		if (this->_4c0[i]._28 != 0) {
+			if (this->_4c0[i]._24 != 0) {
+				this->_4c0[i]._24--;
+			}
+			(this->*data_ov129_02121d48[this->_4c0[i]._2a])(i);
+			this->func_ov129_020d35a4(i);
+		}
+	}
+}
+
+void Object368::func_ov129_020d46fc(u32 arg0)
+{
+	(this->*data_ov129_02121d38[this->_0c0[arg0]._33])(arg0);
+}
+
+bool Object368::func_ov129_020d4e54(u32, u32)
+{
+	(this->*data_ov129_02121d58[this->_664])();
+	this->func_ov129_020d30f0();
+	this->func_ov129_020d325c();
+	return true;
 }
 
 void *Object368::create()

@@ -24,7 +24,15 @@ NTR_SIZE_GUARD(Unk_ov128_020d59f8, 0x30);
 // MainProfileTable slot 346  |  ov128  |  profile @ 0x020ff3a8
 class Unk_ov128_020d4bb4 {
 public:
-	u8 _pad_000[0x30];
+	u8 _pad_000[0x8];
+	s32 _008; // 0x008
+	s32 _00c; // 0x00c
+	u8 _pad_010[0x1a];
+	s16 _02a; // 0x02a
+	s16 _02c; // 0x02c
+	u8 _pad_02e[0x2];
+
+	void func_ov128_020d4bb4();
 };
 
 class Object346 : public Unk_ov128_020fde88 {

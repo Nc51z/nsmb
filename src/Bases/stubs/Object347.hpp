@@ -36,6 +36,8 @@ public:
 
 class Object347 : public Unk_ov128_020bb3b4 {
 public:
+	typedef void (Object347::*StateFunc1)(u32);
+	typedef bool (Object347::*StateTest1)(u32);
 	u8 _pad_2520[0x3708];
 	s32 _5c28; // 0x5c28
 	u8 _pad_5c2c[0x1884];
@@ -64,6 +66,10 @@ public:
 	void func_ov128_020f2854(u32);
 	void func_ov128_020f2ba8(u32);
 	void func_ov128_020f2cb0(u32);
+
+	void func_ov128_020f2a60(u32, u32);
+	void func_ov128_020f2ec0(u32);
+	void func_ov128_020f2f74(u32, u32);
 };
 NTR_SIZE_GUARD(Object347, 0x7bb8);
 

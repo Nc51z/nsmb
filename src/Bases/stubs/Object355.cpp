@@ -1,5 +1,9 @@
 #include "Object355.hpp"
 
+extern Object355::StateFunc1 data_ov128_021065ac[];
+extern Object355::StateFunc data_ov128_021065cc[];
+extern Object355::StateFunc1 data_ov128_021065ec[];
+
 extern s32 data_ov128_020fbd68[];
 extern "C" bool func_ov127_020996ac(s32);
 extern "C" void func_ov128_020ba26c(s32);
@@ -422,6 +426,35 @@ void Object355::func_ov128_020f7ba4()
 			}
 		}
 	}
+}
+
+void Object355::func_ov128_020f8490(u32, u32)
+{
+	for (s32 i = 0; i < 0x18; i++) {
+		if (this->_2618[i]._28 != 0) {
+			(this->*data_ov128_021065ac[this->_2618[i]._2e])(i);
+			this->func_ov128_020f8004(i);
+		}
+	}
+}
+
+void Object355::func_ov128_020fa20c()
+{
+	if (this->_25d9 != 0) {
+		this->func_ov128_020f9b78(0);
+		(this->*data_ov128_021065ec[this->_25d8])(0);
+		this->func_ov128_020f9480(0);
+		this->func_ov128_020f9934(0);
+		this->func_ov128_020f9864(0);
+	}
+}
+
+bool Object355::func_ov128_020fab9c(u32, u32)
+{
+	(this->*data_ov128_021065cc[this->_2b20])();
+	this->func_ov128_020f8838();
+	this->func_ov128_020f7ba4();
+	return true;
 }
 
 void *Object355::create()

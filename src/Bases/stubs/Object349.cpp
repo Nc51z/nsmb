@@ -33,6 +33,13 @@ bool Object349::func_ov128_020cd108()
 	return true;
 }
 
+void Unk_ov128_020cbcec::func_ov128_020cbf94(u32 arg0)
+{
+	this->_02c = ((arg0 * 0x28) + 0x2c) << 12;
+	this->_030 = 0x80000;
+	this->_03b = 7;
+}
+
 void *Object349::create()
 {
 	return new Object349();

@@ -1,5 +1,10 @@
 #include "Object348.hpp"
 
+extern Object348::StateFunc1 data_ov128_02105c5c[];
+extern Object348::StateFunc1 data_ov128_02105c74[];
+extern Object348::StateFunc1 data_ov128_02105c94[];
+extern Object348::StateFunc data_ov128_02105cbc[];
+
 extern s32 data_ov127_020b3fa4[];
 extern u16 data_ov128_020fb66c[];
 extern "C" void func_ov127_0209a2d8(s32, s32, s32, s32);
@@ -292,6 +297,38 @@ void Object348::func_ov128_020d01b8(u32 arg0)
 		this->_2520[arg0]._15 = 1;
 		this->_2520[arg0]._19 = 1;
 	}
+}
+
+void Object348::func_ov128_020ce8ec()
+{
+	if (this->_313c != 0) {
+		(this->*data_ov128_02105c74[this->_313f])(0);
+	}
+}
+
+void Object348::func_ov128_020cedcc()
+{
+	if (this->_3120 != 0) {
+		(this->*data_ov128_02105c94[this->_3121])(0);
+	}
+}
+
+void Object348::func_ov128_020cf848(u32, u32)
+{
+	for (s32 i = 0; i < 0x18; i++) {
+		(this->*data_ov128_02105c5c[this->_2980[i]._14])(i);
+	}
+}
+
+bool Object348::func_ov128_020d0b7c(u32, u32)
+{
+	(this->*data_ov128_02105cbc[this->_3144])();
+	this->func_ov128_020cedcc();
+	this->func_ov128_020ce8ec();
+	this->func_ov128_020cef58();
+	this->func_ov128_020cf384();
+	this->func_ov128_020ce324();
+	return true;
 }
 
 void *Object348::create()

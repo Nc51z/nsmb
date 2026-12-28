@@ -1,5 +1,12 @@
 #include "Object350.hpp"
 
+extern Object350::StateFunc1 data_ov128_02106304[];
+extern Object350::StateFunc1 data_ov128_02106368[];
+extern Object350::StateFunc data_ov128_02106388[];
+extern Object350::StateFunc data_ov128_021063a8[];
+extern Object350::StateFunc data_ov128_021063d0[];
+extern "C" void func_ov128_020ba26c(s32);
+
 extern s32 data_ov127_020b396c[];
 extern s32 data_ov127_020b3dec[];
 extern "C" bool func_ov128_020b8ecc(s32, s32, s32, s32, s32, s32, s32);
@@ -367,6 +374,74 @@ void Object350::func_ov128_020e6c24()
 		this->_2528 = -0x3000;
 		this->_2535 = 3;
 	}
+}
+
+void Object350::func_ov128_020e67dc()
+{
+	if (this->_2552 != 0) {
+		(this->*data_ov128_02106304[this->_2553])(0);
+	}
+}
+
+void Object350::func_ov128_020e6d08()
+{
+	if (this->_2534 != 0) {
+		(this->*data_ov128_021063a8[this->_2535])();
+	}
+}
+
+void Object350::func_ov128_020e737c(u32, u32)
+{
+	(this->*data_ov128_02106388[this->_2e9f])();
+	this->func_ov128_020e6938();
+}
+
+void Object350::func_ov128_020e8510(u32, u32)
+{
+	for (s32 i = 0; i < this->_2b78; i++) {
+		(this->*data_ov128_02106368[this->_2dba[i]])(i);
+	}
+	if (this->_2d80 != 0) {
+		this->_2d80--;
+		if ((s16)this->_2d80 <= 0) {
+			this->_2d80 = 0;
+			func_ov128_020ba26c(0x12);
+			this->blinking = 0;
+			this->_2ea2 = 0;
+			this->func_ov128_020e6b44();
+		}
+	}
+}
+
+void Object350::func_ov128_020e8840()
+{
+	this->func_ov128_020e6d08();
+	this->_2ea8 = 1;
+	this->func_ov128_020e73c4();
+	for (s32 i = 0; i < this->_2b78; i++) {
+		(this->*data_ov128_02106368[this->_2dba[i]])(i);
+	}
+}
+
+void Object350::func_ov128_020e8980()
+{
+	this->func_ov128_020e78c4();
+	this->func_ov128_020e6d08();
+	this->_2ea8 = 0;
+	for (s32 i = 0; i < this->_2b78; i++) {
+		(this->*data_ov128_02106368[this->_2dba[i]])(i);
+	}
+	this->func_ov128_020e7824();
+	this->func_ov128_020e7798();
+	this->func_ov128_020e6d78();
+}
+
+bool Object350::func_ov128_020e8c00(u32, u32)
+{
+	(this->*data_ov128_021063d0[this->_2b68])();
+	this->func_ov128_020e67dc();
+	this->func_ov128_020e6144();
+	return true;
 }
 
 void *Object350::create()

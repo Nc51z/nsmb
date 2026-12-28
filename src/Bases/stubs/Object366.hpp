@@ -6,6 +6,7 @@
 // MainProfileTable slot 366  |  ov129  |  profile @ 0x0211a460
 class Object366 : public Unk_ov129_02118440 {
 public:
+	typedef bool (Object366::*StateTest)();
 	Unk_ov127_0209f010 _97c; // 0x97c
 	Unk_ov129_020c0bdc _cec; // 0xcec
 	u8 _pad0[0x40];
@@ -44,6 +45,8 @@ public:
 	void func_ov129_020ebd5c();
 
 	void func_ov129_020eb6e8();
+
+	void func_ov129_020ebe88();
 };
 NTR_SIZE_GUARD(Object366, 0x10a4);
 
