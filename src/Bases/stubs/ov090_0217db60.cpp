@@ -199,12 +199,15 @@ void func_ov090_0217de58(UnkRopePoints *points, s32 length, u32 count, s32 width
 
 void func_ov090_0217dea4(UnkRopePoints *points, u16 angle)
 {
-	s32 length = points->length;
+	s32 length;
+	length = points->length;
 	s32 index = ((u16)(angle + 0x4000) >> 4) * 2;
-	points->_138[0].x = scaleBy(length, _FixedSinCosTbl[index + 1]);
+	s32 next = index + 1;
+	points->_138[0].x = scaleBy(length, _FixedSinCosTbl[next]);
 	points->_138[0].y = scaleBy(length, _FixedSinCosTbl[index]);
 	s32 bottom = -length;
-	if (data_ov000_020cadb4[data_02085a7c] == 0x1000) {
+	s32 shown = data_ov000_020cadb4[data_02085a7c];
+	if (shown == 0x1000) {
 		bottom -= 0x2000;
 	} else {
 		bottom -= 0x4000;
@@ -267,23 +270,27 @@ UnkRope_189::~UnkRope_189()
 
 void func_ov090_0217e190(Object194Rope *cap, Vec3_32 *position, s32 wobble)
 {
+	s32 offset;
+	s16 top;
+	s32 coord;
+	s16 bottom;
 	func_ov010_020f5d70(position, data_ov010_0212acf0);
 	func_ov010_020f5d4c(cap->parameters);
 	beginQuadStrip();
-	s16 top = cap->top;
-	s16 bottom = cap->bottom;
+	bottom = cap->bottom;
 	s16 x = -0xc00;
+	top = cap->top;
 	textureCoord(0);
 	vertex(x, top, 0);
 	textureCoord(0x1800000);
 	vertexXY(x, bottom);
-	x += 0x600;
 	u16 angle = 0x2000;
-	s32 coord = 0x180;
+	coord = 0x180;
+	x += 0x600;
 	for (s32 i = 0; i < 4; i++) {
-		s32 offset = scaleBy(wobble, _FixedSinCosTbl[(angle >> 4) * 2]) >> 6;
+		offset = scaleBy(wobble, _FixedSinCosTbl[(angle >> 4) * 2]) >> 6;
 		textureCoord((u16)(s16)coord);
-		vertexXY(x, top + offset);
+		vertexXY(x, offset + top);
 		textureCoord((u16)(s16)coord | 0x1800000);
 		vertexXY(x, bottom - offset);
 		x += 0x600;
@@ -363,11 +370,11 @@ void func_ov090_0217e4f0(UnkRope_193 *cap, Vec3_32 *position, s32 width)
 	func_ov010_020f5d70(position, data_ov010_0212acf0);
 	func_ov010_020f5d4c(cap->parameters);
 	s32 left = -width >> 1;
-	s32 right = width + left;
+	width += left;
 	s16 x0 = (left - 0x10000) >> 6;
 	s16 x1 = left >> 6;
-	s16 x2 = right >> 6;
-	s16 x3 = (right + 0x10000) >> 6;
+	s16 x2 = width >> 6;
+	s16 x3 = (width + 0x10000) >> 6;
 	beginQuads();
 	s16 top = cap->top;
 	s16 bottom = cap->bottom;
@@ -459,8 +466,11 @@ void func_ov090_0217e75c(UnkRope_193 *rope, s32 width)
 
 void func_ov090_0217e7ec(UnkRope_193 *rope, Vec3_32 *position, s32 top, s32 bottom)
 {
-	s32 height = top - bottom;
-	rope->_17c = *position;
+	s32 height = top;
+	rope->_17c.x = position->x;
+	rope->_17c.y = position->y;
+	rope->_17c.z = position->z;
+	height -= bottom;
 	rope->topHeight = top;
 	rope->height = height + 0x8000;
 	func_ov090_0217e66c(rope, top, height);
