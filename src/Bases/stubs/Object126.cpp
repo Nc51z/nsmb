@@ -320,10 +320,8 @@ bool Object126::func_ov077_0217a3d8()
 		func_ov000_020a9030(&this->collisionManager, 0, this->direction);
 		this->collisionManager._18 = &this->_678;
 		u8 index = this->direction << 1;
-		s32 stepX = data_ov077_0217c690[index][0];
-		s32 stepY = data_ov077_0217c694[index][0];
-		s32 x = this->position.x - stepX;
-		s32 y = this->position.y - stepY;
+		s32 x = this->position.x - data_ov077_0217c690[index][0];
+		s32 y = this->position.y - data_ov077_0217c694[index][0];
 		s32 i;
 		for (i = 56; i < 72; i++) {
 			this->_688[i].x = this->position.x;
@@ -337,8 +335,8 @@ bool Object126::func_ov077_0217a3d8()
 				this->_688[i].y = y;
 				this->_c90[i].x = x;
 				this->_c90[i].y = y;
-				x += scaleBy(0xa80, stepX);
-				y += scaleBy(0xa80, stepY);
+				x += scaleBy(0xa80, data_ov077_0217c690[index][0]);
+				y += scaleBy(0xa80, data_ov077_0217c694[index][0]);
 			}
 		} else {
 			for (; i > 0; i--) {
@@ -346,8 +344,8 @@ bool Object126::func_ov077_0217a3d8()
 				this->_688[i].y = y;
 				this->_c90[i].x = x;
 				this->_c90[i].y = y;
-				x += scaleBy(0xa80, stepX);
-				y += scaleBy(0xa80, stepY);
+				x += scaleBy(0xa80, data_ov077_0217c690[index][0]);
+				y += scaleBy(0xa80, data_ov077_0217c694[index][0]);
 			}
 		}
 		this->bodyIndex = 64;
@@ -384,8 +382,8 @@ bool Object126::func_ov077_0217a3d8()
 		this->updateStep++;
 	} else if (this->updateStep != -1) {
 		if (!(this->lastAngle & 0x4000)) {
-			s32 size = absolute(this->_1370[0].x - this->_1370[2].x);
 			s32 offset = this->_1370[0].x - this->position.x;
+			s32 size = absolute(this->_1370[0].x - this->_1370[2].x);
 			if (!(this->lastAngle & 0x8000)) {
 				if (this->direction == 0) {
 					offset -= 0x4000;
@@ -406,8 +404,8 @@ bool Object126::func_ov077_0217a3d8()
 			this->_1298.rect.halfWidth = size;
 			this->_1298.rect.halfHeight = 0x4000;
 		} else {
-			s32 size = absolute(this->_1370[0].y - this->_1370[2].y);
 			s32 offset = this->_1370[0].y - this->position.y;
+			s32 size = absolute(this->_1370[0].y - this->_1370[2].y);
 			if (!(this->lastAngle & 0x8000)) {
 				if (this->direction == 0) {
 					offset -= 0x4000;
