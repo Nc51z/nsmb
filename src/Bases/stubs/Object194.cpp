@@ -122,7 +122,7 @@ s32 Object194::onCreate()
 		left += 0x4000;
 		flags |= 0x100;
 	}
-	this->rotatingPlatform.init(this, 0, 0, (height >> 1) + 0xc000, right, left, 0, 0);
+	this->rotatingPlatform.init(this, 0, height >> 1, (height >> 1) + 0xc000, right, left, 0, 0);
 	this->rotatingPlatform.flags = flags;
 	this->rotatingPlatform.link();
 	func_ov090_0217e478(&this->rope, height);
