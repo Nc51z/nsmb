@@ -132,8 +132,8 @@ void MGScene::postDestroy(u32 state)
 	}
 	if (data_020887e0) {
 		func_ov130_021229d4();
+		func_0200e61c();
 	}
-	func_0200e61c();
 	Base::postDestroy(state);
 }
 

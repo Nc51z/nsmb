@@ -1275,7 +1275,7 @@ from:0x020c33a4 kind:load to:0x02121ae4 module:overlay(129)
 from:0x020c33a8 kind:load to:0x02121adc module:overlay(129)
 from:0x020c33ac kind:load to:0x020391f0 add:0x8 module:main
 from:0x020c33b0 kind:load to:0x02039200 add:0x8 module:main
-from:0x020c33b4 kind:load to:0x020b1cc0 module:overlay(127)
+from:0x020c33b4 kind:load to:0x020b1cb8 add:0x8 module:overlay(127)
 from:0x020c33c0 kind:arm_call to:0x020a4f78 module:overlay(127)
 from:0x020c33e8 kind:arm_call to:0x021253f8 module:overlay(130)
 from:0x020c33f4 kind:load to:0x02118990 module:overlay(129)

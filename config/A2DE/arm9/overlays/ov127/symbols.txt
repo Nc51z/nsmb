@@ -290,8 +290,8 @@ func_ov127_020a4e04 kind:function(arm,size=0x11c) addr:0x020a4e04
 __arraydtor$2 kind:function(arm,size=0x24) addr:0x020a4f20 local
 _ZN7MGUnk28D1Ev kind:function(arm,size=0x14) addr:0x020a4f44
 _ZN7MGUnk28C1Ev kind:function(arm,size=0x14) addr:0x020a4f58
-func_ov127_020a4f6c kind:function(arm,size=0xc) addr:0x020a4f6c
-func_ov127_020a4f78 kind:function(arm,size=0x24) addr:0x020a4f78
+_ZN18Unk_ov127_020a4f787virt_10Ev kind:function(arm,size=0xc) addr:0x020a4f6c
+_ZN18Unk_ov127_020a4f78C2Ev kind:function(arm,size=0x24) addr:0x020a4f78
 func_ov127_020a4f9c kind:function(arm,size=0x18) addr:0x020a4f9c
 func_ov127_020a4fb4 kind:function(arm,size=0x3c) addr:0x020a4fb4
 func_ov127_020a4ff0 kind:function(arm,size=0x22c) addr:0x020a4ff0
@@ -508,7 +508,7 @@ data_ov127_020b1c84 kind:data(any) addr:0x020b1c84
 data_ov127_020b1c8c kind:data(any) addr:0x020b1c8c
 data_ov127_020b1c94 kind:data(any) addr:0x020b1c94
 data_ov127_020b1ca8 kind:data(any) addr:0x020b1ca8
-data_ov127_020b1cc0 kind:data(any) addr:0x020b1cc0
+_ZTV18Unk_ov127_020a4f78 kind:data(any) addr:0x020b1cb8
 data_ov127_020b1cd4 kind:data(any) addr:0x020b1cd4
 data_ov127_020b1cdc kind:data(any) addr:0x020b1cdc
 data_ov127_020b1ce4 kind:data(any) addr:0x020b1ce4

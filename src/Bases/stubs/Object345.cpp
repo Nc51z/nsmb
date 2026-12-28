@@ -99,6 +99,10 @@ namespace Nitro
 u32 func_02060f04();
 u32 func_02060f14();
 void func_020580b0(u32, u32);
+void func_02059fd0(Ns3dModelData *, u32);
+void func_0205a010(Ns3dModelData *, u32);
+s32 Math_func_01ffce30(const Vec3_32s *, const Vec3_32s *);
+void Math_func_01ffce74(const Vec3_32s *, const Vec3_32s *, Vec3_32s *);
 void func_020580c4(u32, s16, s16, s16);
 void func_020611b4();
 void func_020611c8();
@@ -123,6 +127,56 @@ inline MGProfile *getProfile(u16 id)
 	return (MGProfile *)CurrentProfileTable[id];
 }
 
+struct Unk_0204430c {
+	void *_00;
+	void *file; // 0x04
+
+	void func_0204430c();
+};
+extern Unk_0204430c data_ov128_02104cbc;
+extern Unk_0204430c data_ov128_02104cc4;
+extern Unk_0204430c data_ov128_02104ccc;
+extern Unk_0204430c data_ov128_02104cd4;
+extern Unk_0204430c data_ov128_02104cdc;
+extern Unk_0204430c data_ov128_02104ce4;
+extern Unk_0204430c data_ov128_02104cec;
+extern Unk_0204430c data_ov128_02104cf4;
+extern Unk_0204430c data_ov128_02104cfc;
+extern Unk_0204430c data_ov128_02104d04;
+extern Unk_0204430c data_ov128_02104d14;
+extern Unk_0204430c data_ov128_02104d1c;
+extern Unk_0204430c data_ov128_02104d24;
+extern void *data_ov128_02104c58;
+extern void *data_ov128_02104c60;
+extern void *data_ov128_02104c64;
+extern void *data_ov128_02104c68;
+extern void *data_ov128_02104c6c;
+extern void *data_ov128_02104c7c;
+extern void *data_ov128_02104c80;
+extern void *data_ov128_02104c84;
+extern void *data_ov128_02104c88;
+extern void *data_ov128_02104c8c;
+extern void *data_ov128_02104cac;
+extern void *data_ov128_02104cb0;
+extern s32 data_ov128_02104c5c;
+extern s32 data_ov128_02104c70;
+extern s32 data_ov128_02104c74;
+extern s32 data_ov128_02104c78;
+extern s32 data_ov128_02104c90;
+extern s32 data_ov128_02104c94;
+extern s32 data_ov128_02104c98;
+extern s32 data_ov128_02104c9c;
+extern s32 data_ov128_02104ca0;
+extern s32 data_ov128_02104ca4;
+extern s32 data_ov128_02104cb4[2]; // height of the platforms
+extern s16 data_ov128_02104c54;
+extern Unk_ov128_020c218c *data_ov128_02104ca8;
+extern s32 data_ov128_020fe614;
+extern void **data_ov128_020fe6c8[];
+extern const Vec3_32s data_ov128_020fb2ec;
+extern const Vec3_32s data_ov128_020fb2f8[];
+extern const Vec3_32 data_0208b748;
+
 extern "C" {
 	void func_0201846c(s32, s32, s32, s32, s32);
 	void func_020090d0(void *);
@@ -133,6 +187,21 @@ extern "C" {
 	bool func_02043464(s32 *, s32, s32);
 	void func_02044280(Vec2_16 *, const Vec2_16 *, const Vec2_16 *);
 	void func_02044a50(s32);
+	bool func_020433f8(s16 *, s32, s16);
+	s32 func_0200e6a4();
+	s32 func_02022890(s32, s32, const Vec3_32 *, const Vec3_16s *, s32, s32, s32);
+	void func_02043604(s16 *, s32, s32, s32);
+	void func_02045760(Vec3_32 *, s32);
+	void func_02045808(Vec3_32 *, s32);
+	Vec3_32 func_02045b24(const Vec3_32 *, s32);
+	void func_ov127_0209ce28(Unk_ov127_0209d2b8 *, const s32 *, s16 *);
+	void func_ov127_0209cf5c(void *, const s32 *, s32 *, s32 *);
+	void func_ov127_020a4bf4();
+	void func_ov127_020a4e04(s32, s32);
+	void func_ov128_020ece30(s32, s16);
+	void *func_ov130_021249cc(Unk_0204430c *);
+	void *func_ov130_02124a00(Unk_0204430c *);
+	void func_ov130_02123270(s32, s32);
 	Vec2_32 func_02045f60(const Vec2_32 *, s32);
 	Vec2_32 func_02045fb8(const Vec2_32 *, const s32 *);
 	void func_02022be4();
@@ -2718,6 +2787,794 @@ extern "C" void func_ov128_020bfdc8()
 	data_ov128_0210487c = 0;
 	data_ov128_020fe5c0 = 0;
 	data_ov128_0210484c = 0;
+}
+
+inline Ns3dAnimationData *getAnimation(const Unk_0204430c &resource)
+{
+	return Ns_3dGetAnimation((Ns3dFileHeader *)resource.file, 0);
+}
+
+inline void Unk_ov128_020c218c::setAnimation(void *bca, u32 type)
+{
+	this->model.setAnimation(bca, 0, type, 0x800, 0);
+}
+
+inline void Unk_ov128_020c218c::resetAnimation(void *bca, u32 type)
+{
+	this->model.setAnimation(bca, 0, type, 0x800, 0);
+	this->model.frameController.currentFrame = 0;
+}
+
+inline void Unk_ov128_020c218c::bounceBack()
+{
+	this->resetAnimation(*data_ov128_020fe6c8[this->bounceSound], 0x40000000);
+	func_ov128_020bb608(0, this->bounceSound, this->position.x);
+}
+
+inline s32 dot(const Vec3_32 *a, const Vec3_32s *b)
+{
+	return Nitro::Math_func_01ffce30(a, b);
+}
+
+inline void addVectors(Vec3_32 *a, const Vec3_32s *b, Vec3_32 *result)
+{
+	Nitro::Math_AddVec3_32s(a, b, result);
+}
+
+inline void subtract(Vec3_32 *vector, const Vec3_32s &other)
+{
+	Nitro::Math_func_01ffce74(vector, &other, vector);
+}
+
+inline void add(Vec3_32 *vector, const Vec3_32s &other)
+{
+	Nitro::Math_AddVec3_32s(vector, &other, vector);
+}
+
+inline s32 playEffect(s32 handle, s32 effect, s32 x, s32 y, s32 z, const Vec3_16s *rotation = 0)
+{
+	Vec3_32 position(x, y, z);
+	return func_02022890(handle, effect, &position, rotation, 0, 0, 0);
+}
+
+Vec3_32 &Unk_ov128_020c218c::getVelocity()
+{
+	return this->velocity;
+}
+
+bool Unk_ov128_020c218c::virt_0c()
+{
+	return this->state != &Unk_ov128_020c218c::func_ov128_020c12e8 && this->state != &Unk_ov128_020c218c::func_ov128_020c1d98;
+}
+
+Vec3_32 &Unk_ov128_020c218c::getPrevPosition()
+{
+	return this->prevPosition;
+}
+
+Vec3_32 &Unk_ov128_020c218c::getPosition()
+{
+	return this->position;
+}
+
+void Unk_ov128_020c218c::func_ov128_020bffb8()
+{
+	this->model.render(&data_ov128_020fb2ec);
+}
+
+void Unk_ov128_020c218c::func_ov128_020bffdc()
+{
+	MTX::setTranslation(Game_modelMatrix, this->position.x, this->position.y, this->position.z);
+	MTX::rotateY(Game_modelMatrix, this->rotation.y);
+	this->model.matrix = Game_modelMatrix;
+}
+
+void Unk_ov128_020c218c::func_ov128_020c002c()
+{
+	this->prevPosition = this->position;
+	if (this->state != 0) {
+		(this->*this->state)();
+	}
+	this->func_ov128_020c014c();
+	if (this->velocity.y > _FixedMul(this->_54, 0xb4b) && this->model.animation == getAnimation(data_ov128_02104cf4)) {
+		this->effect = playEffect(this->effect, 8, this->position.x, this->position.y, this->position.z);
+	}
+	this->func_ov128_020bffdc();
+	this->model.frameController.update();
+}
+
+void Unk_ov128_020c218c::func_ov128_020c014c()
+{
+	func_02043464(&this->velocity.y, data_ov128_02104c70, this->gravity);
+	addVectors(&this->position, &this->velocity, &this->position);
+}
+
+void Unk_ov128_020c218c::func_ov128_020c0188()
+{
+	if (this->position.y >= -0x120000) {
+		return;
+	}
+	this->velocity.y = 0;
+	this->func_ov128_020c1dac();
+}
+
+void Unk_ov128_020c218c::func_ov128_020c01bc()
+{
+	if (this->state == &Unk_ov128_020c218c::func_ov128_020c1d98 || this->state == &Unk_ov128_020c218c::func_ov128_020c02b4) {
+		return;
+	}
+	this->gravity = 0x100;
+	this->velocity.x = 0;
+	this->velocity.y = 0x2000;
+	func_ov130_021232a8(0x155);
+	this->resetAnimation(data_ov128_02104c60, 0);
+	this->state = &Unk_ov128_020c218c::func_ov128_020c0188;
+}
+
+void Unk_ov128_020c218c::func_ov128_020c02b4()
+{
+	if (this->position.y <= data_ov128_02104cb4[this->platform]) {
+		this->position.y = data_ov128_02104cb4[this->platform];
+		this->velocity.y = 0;
+	}
+	if (this->model.animation == getAnimation(data_ov128_02104ccc)) {
+		func_02043604(&this->rotation.y, 0, 2, 0x1000);
+		if (this->model.frameController.finished()) {
+			this->setAnimation(data_ov128_02104c58, 0);
+		}
+		return;
+	}
+	if (this->position.x > 0) {
+		func_02043464(&this->velocity.x, 0x4000, 0x800);
+		func_0204354c(&this->rotation.y, 0x4000, 0x1000);
+	} else {
+		func_02043464(&this->velocity.x, -0x4000, 0x800);
+		func_0204354c(&this->rotation.y, -0x4000, 0x1000);
+	}
+	if (this->position.x <= 0x90000 && this->position.x >= -0x90000) {
+		return;
+	}
+	func_ov130_02123270(0x14c, 0x100000);
+	func_02043464(&data_ov128_02104ca0, 0x270f, 1);
+	data_ov128_02104c9c--;
+	data_ov128_02104c90--;
+	s32 x;
+	s32 y;
+	if (this->position.y > 0) {
+		func_ov127_0209cf5c(data_ov128_0210439c, &this->position.x, &x, &y);
+		y -= func_ov127_02099ae0() + 192;
+	} else {
+		func_ov127_0209cf5c(data_ov128_0210438c, &this->position.x, &x, &y);
+	}
+	y -= 32;
+	func_ov128_020ece30(y << 12, data_ov128_02104ca0);
+	if (++data_ov128_02104ca4 >= 6) {
+		data_ov128_02104ca4 = 0;
+	}
+	const Vec3_32s &start = data_ov128_020fb2f8[data_ov128_02104ca4];
+	this->position.x = start.x;
+	this->position.y = start.y;
+	this->position.z = start.z;
+	this->velocity = data_0208b748;
+	this->func_ov128_020c1dac();
+}
+
+void Unk_ov128_020c218c::func_ov128_020c0524()
+{
+	this->position.y = data_ov128_02104cb4[this->platform];
+	this->velocity.x = 0;
+	this->velocity.y = 0;
+	func_ov128_020bb608(0, 16, this->position.x);
+	this->setAnimation(data_ov128_02104cb0, 0x40000000);
+	data_ov128_02104c90++;
+	this->state = &Unk_ov128_020c218c::func_ov128_020c02b4;
+	this->func_ov128_020c02b4();
+}
+
+void Unk_ov128_020c218c::func_ov128_020c05c0()
+{
+	func_02043464(&this->position.y, data_ov128_02104cb4[this->platform], 0x4000);
+	if (this->position.x > 0) {
+		func_020433f8(&this->rotation.y, 0x4000, 0x1000);
+	} else {
+		func_020433f8(&this->rotation.y, -0x4000, 0x1000);
+	}
+	this->velocity.x = 0;
+	this->velocity.y = 0;
+	if (this->model.animation == getAnimation(data_ov128_02104cdc) && this->model.frameController.finished()) {
+		if (this->platform == data_ov128_02104c54) {
+			this->func_ov128_020c0524();
+		} else {
+			this->func_ov128_020c18f4();
+		}
+	}
+}
+
+void Unk_ov128_020c218c::func_ov128_020c0680()
+{
+	this->velocity = data_0208b748;
+	this->setAnimation(data_ov128_02104c80, 0x40000000);
+	func_ov128_020bb608(0, 23, this->position.x);
+	this->state = &Unk_ov128_020c218c::func_ov128_020c05c0;
+	this->position.y += 0x20000;
+	this->func_ov128_020c05c0();
+}
+
+void Unk_ov128_020c218c::func_ov128_020c0718()
+{
+	if (this->position.x > 0) {
+		if (this->position.y <= data_ov128_02104cb4[this->platform]) {
+			if (this->platform == data_ov128_02104c54) {
+				this->func_ov128_020c0524();
+			} else {
+				this->func_ov128_020c18f4();
+			}
+			func_ov130_02123270(0x143, this->position.x + 0x80000);
+		} else if (this->position.y >= data_ov128_02104cb4[1] + 0x30000) {
+			if (this->platform == 1) {
+				this->position.y = data_ov128_02104cb4[1] + 0x30000;
+			}
+		}
+	} else if (this->position.y <= data_ov128_02104cb4[0]) {
+		func_ov130_02123270(0x143, this->position.x + 0x80000);
+		this->func_ov128_020c1cd4();
+		return;
+	}
+	if (this->position.x > 0x70000) {
+		this->position.x = 0x70000;
+		this->velocity.x = 0;
+	} else if (this->position.x < -0x70000) {
+		this->position.x = -0x70000;
+		this->velocity.x = 0;
+	}
+}
+
+void Unk_ov128_020c218c::func_ov128_020c0800()
+{
+	this->state = &Unk_ov128_020c218c::func_ov128_020c0718;
+	this->func_ov128_020c0718();
+}
+
+void Unk_ov128_020c218c::func_ov128_020c0824()
+{
+	if (this->velocity.y <= 0) {
+		this->func_ov128_020c1628();
+		return;
+	}
+	if (this->model.animation == getAnimation(data_ov128_02104cf4)) {
+		if (this->model.frameController.passing(12) || this->model.frameController.passing(24)) {
+			func_ov130_02123270(0x144, this->position.x + 0x80000);
+		}
+	}
+	func_ov127_0209ce28(data_ov128_0210438c, &this->position.x, this->_64);
+	if ((this->position.x < -0x5c000 && this->velocity.x < 0) || (this->position.x > 0x5c000 && this->velocity.x > 0)) {
+		if (this->position.y > data_ov128_02104cb4[0]) {
+			this->platform = 0;
+			this->func_ov128_020c0800();
+			return;
+		}
+		if (this->position.y > data_ov128_02104cb4[0] - 0x20000) {
+			if (this->position.x > 0) {
+				this->platform = 0;
+				this->func_ov128_020c0680();
+				return;
+			}
+		} else if (this->position.x > 0 && this->position.y < data_ov128_02104cb4[1] + 0x30000) {
+			if (this->position.y > data_ov128_02104cb4[1]) {
+				this->platform = 1;
+				this->func_ov128_020c0800();
+				return;
+			}
+			if (this->position.y > data_ov128_02104cb4[1] - 0x20000) {
+				this->platform = 1;
+				this->func_ov128_020c0680();
+				return;
+			}
+		}
+		if (this->velocity.y > 0) {
+			this->bounceSound = 2;
+			this->bounceBack();
+		}
+		func_ov130_02123270(0x142, this->position.x + 0x80000);
+		this->velocity.x *= -1;
+	} else if (this->collision == 3) {
+		this->virt_10();
+		this->velocity.x *= -1;
+	}
+	if (this->velocity.x > 0x4000) {
+		func_020433f8(&this->rotation.y, 0x6000, 0xc00);
+	} else if (this->velocity.x < -0x4000) {
+		func_020433f8(&this->rotation.y, -0x6000, 0xc00);
+	} else {
+		func_020433f8(&this->rotation.y, (s16)this->velocity.x, 0xc00);
+	}
+}
+
+inline s32 clamp(s32 value, s32 low, s32 high)
+{
+	if (value < low) {
+		return low;
+	}
+	if (value > high) {
+		return high;
+	}
+	return value;
+}
+
+inline s32 max(s32 a, s32 b)
+{
+	if (a >= b) {
+		b = a;
+	}
+	return b;
+}
+
+void Unk_ov128_020c218c::func_ov128_020c0abc()
+{
+	s32 height = this->_18;
+	s32 distance = abs32(this->_14);
+	Vec3_32 normal(this->getNormal());
+	subtract(&this->velocity, func_02045b24(&normal, _FixedMul(dot(&this->velocity, &normal), 0x1400)));
+	s32 ratio = FixedDiv(height, height + distance);
+	this->gravity = data_ov128_02104c5c;
+	Vec3_16s angle;
+	angle.x = normal.x;
+	angle.y = normal.y;
+	angle.z = normal.z;
+	playEffect(0, 6, this->position.x, this->position.y, this->position.z, &angle);
+	playEffect(0, 7, this->position.x, this->position.y, this->position.z, &angle);
+	this->effect = playEffect(this->effect, 8, this->position.x, this->position.y, this->position.z);
+	add(&this->velocity, func_02045b24(&normal, _FixedMul(ratio, data_ov128_02104c78)));
+	this->velocity.x = clamp(this->velocity.x, -0x1000, 0x1000);
+	this->velocity.y = max(this->velocity.y, data_ov128_02104c78 >> 1);
+	this->_54 = this->velocity.y;
+	this->virt_10();
+	if (this->bounceSound != 0) {
+		this->bounceSound = 0;
+	} else {
+		this->bounceSound = 1;
+	}
+	this->resetAnimation(data_ov128_02104c6c, 0x40000000);
+	func_ov128_020bb608(0, 4, this->position.x);
+	func_ov130_02123270(0x144, this->position.x + 0x80000);
+	this->_74 = 0;
+	this->state = &Unk_ov128_020c218c::func_ov128_020c0824;
+	this->func_ov128_020c0824();
+}
+
+void Unk_ov128_020c218c::func_ov128_020c0db8()
+{
+	if (this->velocity.y <= 0) {
+		this->func_ov128_020c1628();
+		return;
+	}
+	func_ov127_0209ce28(data_ov128_0210438c, &this->position.x, this->_64);
+	if ((this->position.x < -0x5c000 && this->velocity.x < 0) || (this->position.x > 0x5c000 && this->velocity.x > 0)) {
+		if (this->position.y > data_ov128_02104cb4[0]) {
+			this->platform = 0;
+			this->func_ov128_020c0800();
+			return;
+		}
+		if (this->position.y > data_ov128_02104cb4[0] - 0x20000) {
+			if (this->position.x > 0) {
+				this->platform = 0;
+				this->func_ov128_020c0680();
+				return;
+			}
+		} else if (this->position.x > 0 && this->position.y < data_ov128_02104cb4[1] + 0x30000) {
+			if (this->position.y > data_ov128_02104cb4[1]) {
+				this->platform = 1;
+				this->func_ov128_020c0800();
+				return;
+			}
+			if (this->position.y > data_ov128_02104cb4[1] - 0x20000) {
+				this->platform = 1;
+				this->func_ov128_020c0680();
+				return;
+			}
+		}
+		if (this->velocity.y > 0) {
+			this->bounceSound = 2;
+			this->bounceBack();
+		}
+		func_ov130_02123270(0x142, this->position.x + 0x80000);
+		this->velocity.x *= -1;
+	} else if (this->collision == 3) {
+		this->virt_10();
+		this->velocity.x *= -1;
+	}
+	if (this->velocity.x > 0x4000) {
+		func_020433f8(&this->rotation.y, 0x4000, 0xc00);
+	} else if (this->velocity.x < -0x4000) {
+		func_020433f8(&this->rotation.y, -0x4000, 0xc00);
+	} else {
+		func_020433f8(&this->rotation.y, (s16)this->velocity.x, 0xc00);
+	}
+}
+
+void Unk_ov128_020c218c::func_ov128_020c0ff0()
+{
+	s32 height = this->_18;
+	s32 distance = abs32(this->_14);
+	Vec3_32 normal(this->getNormal());
+	subtract(&this->velocity, func_02045b24(&normal, _FixedMul(dot(&this->velocity, &normal), 0x1200)));
+	s32 ratio = FixedDiv(height, height + distance);
+	this->gravity = data_ov128_02104c5c;
+	add(&this->velocity, func_02045b24(&normal, _FixedMul(ratio, data_ov128_02104c74)));
+	this->velocity.x = clamp(this->velocity.x, -0x1000, 0x1000);
+	this->velocity.y = max(this->velocity.y, data_ov128_02104c74 >> 2);
+	this->virt_10();
+	if (this->bounceSound != 0) {
+		this->bounceSound = 0;
+	} else {
+		this->bounceSound = 1;
+	}
+	this->bounceBack();
+	this->state = &Unk_ov128_020c218c::func_ov128_020c0db8;
+	this->func_ov128_020c0db8();
+}
+
+void Unk_ov128_020c218c::func_ov128_020c11e4()
+{
+	this->gravity = data_ov128_02104c5c;
+	this->velocity.x = data_ov128_02104c98 + func_0200e6a4();
+	if (this->position.x > 0) {
+		this->velocity.x = -this->velocity.x;
+	}
+	this->velocity.y += _FixedMul(data_ov128_02104c74, 0x800);
+	this->virt_10();
+	this->bounceSound = 0;
+	this->bounceBack();
+	this->state = &Unk_ov128_020c218c::func_ov128_020c0db8;
+	this->func_ov128_020c0db8();
+}
+
+void Unk_ov128_020c218c::func_ov128_020c12e8()
+{
+	this->timer--;
+	if (this->timer == 0) {
+		func_ov127_020a4e04(this->_64[0], 192);
+		data_ov128_02104c9c--;
+		func_02043464(&data_ov128_020fe614, 0, 1);
+		func_ov130_021232a8(245);
+		this->func_ov128_020c1dac();
+		return;
+	}
+	this->velocity.x = _FixedMul(this->velocity.x, 0xc00);
+	if (this->position.x < -0x6c000) {
+		this->position.x = -0x6c000;
+	} else if (this->position.x > 0x6c000) {
+		this->position.x = 0x6c000;
+	}
+}
+
+void Unk_ov128_020c218c::func_ov128_020c13a8()
+{
+	if (data_ov128_020fe614 > 1) {
+		func_ov130_02123270(0x156, this->position.x + 0x80000);
+	} else {
+		func_ov130_021232a8(0x155);
+	}
+	this->setAnimation(data_ov128_02104c60, 0);
+	this->timer = 40;
+	this->state = &Unk_ov128_020c218c::func_ov128_020c12e8;
+}
+
+void Unk_ov128_020c218c::func_ov128_020c143c()
+{
+	if (this->collision == 1) {
+		this->func_ov128_020c0ff0();
+		return;
+	}
+	if (this->collision == 2) {
+		this->func_ov128_020c0abc();
+		return;
+	}
+	func_ov127_0209ce28(data_ov128_0210438c, &this->position.x, this->_64);
+	if ((this->position.x < -0x5c000 && this->velocity.x < 0) || (this->position.x > 0x5c000 && this->velocity.x > 0)) {
+		if (this->position.y > data_ov128_02104cb4[0]) {
+			this->platform = 0;
+			this->func_ov128_020c0800();
+			return;
+		}
+		if (this->position.y > data_ov128_02104cb4[0] - 0x20000) {
+			if (this->position.x > 0) {
+				this->platform = 0;
+				this->func_ov128_020c0680();
+				return;
+			}
+		} else if (this->position.x > 0 && this->position.y < data_ov128_02104cb4[1] + 0x30000) {
+			if (this->position.y > data_ov128_02104cb4[1]) {
+				this->platform = 1;
+				this->func_ov128_020c0800();
+				return;
+			}
+			if (this->position.y > data_ov128_02104cb4[1] - 0x20000) {
+				this->platform = 1;
+				this->func_ov128_020c0680();
+				return;
+			}
+		}
+		func_ov130_02123270(0x142, this->position.x + 0x80000);
+		this->velocity.x *= -1;
+	} else if (this->collision == 3) {
+		this->virt_10();
+		this->velocity.x *= -1;
+	}
+	if (this->velocity.x > 0x4000) {
+		func_020433f8(&this->rotation.y, 0x4000, 0xc00);
+	} else if (this->velocity.x < -0x8000) {
+		func_020433f8(&this->rotation.y, -0x4000, 0xc00);
+	} else {
+		func_020433f8(&this->rotation.y, (s16)this->velocity.x, 0xc00);
+	}
+	if (this->position.y < -0xc8000) {
+		this->func_ov128_020c13a8();
+	}
+}
+
+void Unk_ov128_020c218c::func_ov128_020c1628()
+{
+	this->state = &Unk_ov128_020c218c::func_ov128_020c143c;
+	this->func_ov128_020c143c();
+}
+
+void Unk_ov128_020c218c::func_ov128_020c164c()
+{
+	this->position.y = data_ov128_02104cb4[this->platform];
+	if (this->position.x >= 0x5bff8) {
+		return;
+	}
+	data_ov128_02104c90--;
+	this->func_ov128_020c11e4();
+}
+
+void Unk_ov128_020c218c::func_ov128_020c16a0()
+{
+	this->gravity = 0;
+	this->position.y = data_ov128_02104cb4[this->platform];
+	this->position.z = 0;
+	this->velocity.x = -0x1800;
+	this->velocity.y = 0;
+	this->velocity.z = 0;
+	this->rotation.y = -0x4000;
+	this->setAnimation(data_ov128_02104c58, 0);
+	this->state = &Unk_ov128_020c218c::func_ov128_020c164c;
+}
+
+void Unk_ov128_020c218c::func_ov128_020c1730()
+{
+	this->position.y = data_ov128_02104cb4[this->platform];
+	if (this->model.animation == getAnimation(data_ov128_02104d24) && this->model.frameController.finished()) {
+		this->setAnimation(data_ov128_02104c58, 0);
+		return;
+	}
+	if (this->model.animation == getAnimation(data_ov128_02104cbc)) {
+		if (this->velocity.x > 0) {
+			if (this->position.x <= 0x70000) {
+				return;
+			}
+			this->position.x = 0x70000;
+			this->velocity.x = 0;
+			this->setAnimation(data_ov128_02104c7c, 0x40000000);
+			return;
+		}
+		if (func_020433f8(&this->rotation.y, 0x4000, 0x800)) {
+			this->velocity.x = 0x1000;
+		}
+		return;
+	}
+	if (this->model.animation == getAnimation(data_ov128_02104cec) && this->model.frameController.finished()) {
+		this->setAnimation(data_ov128_02104c8c, 0x40000000);
+		return;
+	}
+	if (this->model.animation == getAnimation(data_ov128_02104d14) && this->model.frameController.finished()) {
+		this->func_ov128_020c16a0();
+	}
+}
+
+void Unk_ov128_020c218c::func_ov128_020c18f4()
+{
+	this->gravity = 0;
+	this->position.y = data_ov128_02104cb4[this->platform];
+	this->position.z = 0;
+	this->velocity.x = 0;
+	this->velocity.y = 0;
+	this->velocity.z = 0;
+	if (this->state == &Unk_ov128_020c218c::func_ov128_020c0718) {
+		this->setAnimation(data_ov128_02104c64, 0x40000000);
+	} else {
+		this->setAnimation(data_ov128_02104c58, 0);
+	}
+	data_ov128_02104c90++;
+	this->state = &Unk_ov128_020c218c::func_ov128_020c1730;
+}
+
+void Unk_ov128_020c218c::func_ov128_020c19e8()
+{
+	this->position.y = data_ov128_02104cb4[0];
+	if (this->position.x <= -0x5c008) {
+		return;
+	}
+	this->func_ov128_020c11e4();
+}
+
+void Unk_ov128_020c218c::func_ov128_020c1a24()
+{
+	this->gravity = 0;
+	this->position.y = data_ov128_02104cb4[0];
+	this->position.z = 0;
+	this->prevPosition = this->position;
+	this->velocity.x = 0x1800;
+	this->velocity.y = 0;
+	this->velocity.z = 0;
+	this->rotation.y = 0x4000;
+	this->setAnimation(data_ov128_02104c58, 0);
+	if (this->state != &Unk_ov128_020c218c::func_ov128_020c1b08) {
+		data_ov128_02104c9c++;
+	}
+	this->state = &Unk_ov128_020c218c::func_ov128_020c19e8;
+}
+
+void Unk_ov128_020c218c::func_ov128_020c1b08()
+{
+	this->position.y = data_ov128_02104cb4[0];
+	if (this->model.animation == getAnimation(data_ov128_02104d24) && this->model.frameController.finished()) {
+		this->setAnimation(data_ov128_02104c58, 0);
+		return;
+	}
+	if (this->model.animation == getAnimation(data_ov128_02104cbc)) {
+		if (this->velocity.x < 0) {
+			if (this->position.x >= -0x70000) {
+				return;
+			}
+			this->position.x = -0x70000;
+			this->velocity.x = 0;
+			this->setAnimation(data_ov128_02104c7c, 0x40000000);
+			return;
+		}
+		if (func_020433f8(&this->rotation.y, -0x4000, 0x800)) {
+			this->velocity.x = -0x1000;
+		}
+		return;
+	}
+	if (this->model.animation == getAnimation(data_ov128_02104cec) && this->model.frameController.finished()) {
+		this->setAnimation(data_ov128_02104c8c, 0x40000000);
+		return;
+	}
+	if (this->model.animation == getAnimation(data_ov128_02104d14) && this->model.frameController.finished()) {
+		this->func_ov128_020c1a24();
+	}
+}
+
+void Unk_ov128_020c218c::func_ov128_020c1cd4()
+{
+	this->gravity = 0;
+	this->position.y = data_ov128_02104cb4[0];
+	this->position.z = 0;
+	this->velocity.x = 0;
+	this->velocity.y = 0;
+	this->velocity.z = 0;
+	this->setAnimation(data_ov128_02104c64, 0x40000000);
+	this->state = &Unk_ov128_020c218c::func_ov128_020c1b08;
+}
+
+bool Unk_ov128_020c218c::func_ov128_020c1d4c()
+{
+	return this->state == &Unk_ov128_020c218c::func_ov128_020c1d98;
+}
+
+void Unk_ov128_020c218c::func_ov128_020c1d98()
+{
+	this->position.y = data_ov128_02104cb4[0];
+}
+
+void Unk_ov128_020c218c::func_ov128_020c1dac()
+{
+	this->position.y = data_ov128_02104cb4[0];
+	this->position.x = -0x90000;
+	this->position.z = 0;
+	this->velocity = data_0208b748;
+	this->gravity = 0;
+	this->setAnimation(data_ov128_02104c58, 0);
+	this->state = &Unk_ov128_020c218c::func_ov128_020c1d98;
+}
+
+bool Unk_ov128_020c218c::func_ov128_020c1e44()
+{
+	void *bmd = func_ov130_02124a00(&data_ov128_02104d1c);
+	data_ov128_02104cac = func_ov130_021249cc(&data_ov128_02104ce4);
+	data_ov128_02104c84 = func_ov130_021249cc(&data_ov128_02104cfc);
+	data_ov128_02104c68 = func_ov130_021249cc(&data_ov128_02104cc4);
+	data_ov128_02104c80 = func_ov130_021249cc(&data_ov128_02104cdc);
+	data_ov128_02104cb0 = func_ov130_021249cc(&data_ov128_02104ccc);
+	data_ov128_02104c58 = func_ov130_021249cc(&data_ov128_02104cbc);
+	data_ov128_02104c88 = func_ov130_021249cc(&data_ov128_02104cd4);
+	data_ov128_02104c64 = func_ov130_021249cc(&data_ov128_02104d24);
+	data_ov128_02104c7c = func_ov130_021249cc(&data_ov128_02104cec);
+	data_ov128_02104c8c = func_ov130_021249cc(&data_ov128_02104d14);
+	data_ov128_02104c6c = func_ov130_021249cc(&data_ov128_02104cf4);
+	data_ov128_02104c60 = func_ov130_021249cc(&data_ov128_02104d04);
+	bool created = this->model.create(bmd, data_ov128_02104c58, 0, 0, 0);
+	this->bounceSound = 0;
+	if (data_ov128_0210438c != 0) {
+		func_ov127_0209ce28(data_ov128_0210438c, &this->position.x, this->_64);
+	}
+	this->gravity = 0;
+	Nitro::func_0205a010(this->model.model, 0x6bff);
+	Nitro::func_02059fd0(this->model.model, 0x21d);
+	this->func_ov128_020c1dac();
+	return created;
+}
+
+Unk_ov128_020c218c::~Unk_ov128_020c218c()
+{
+	data_ov128_02104d1c.func_0204430c();
+	data_ov128_02104ce4.func_0204430c();
+	data_ov128_02104cfc.func_0204430c();
+	data_ov128_02104cc4.func_0204430c();
+	data_ov128_02104cdc.func_0204430c();
+	data_ov128_02104ccc.func_0204430c();
+	data_ov128_02104cbc.func_0204430c();
+	data_ov128_02104cd4.func_0204430c();
+	data_ov128_02104d24.func_0204430c();
+	data_ov128_02104cec.func_0204430c();
+	data_ov128_02104d14.func_0204430c();
+	data_ov128_02104cf4.func_0204430c();
+	data_ov128_02104d04.func_0204430c();
+	data_ov128_02104cac = 0;
+	data_ov128_02104c84 = 0;
+	data_ov128_02104c68 = 0;
+	data_ov128_02104c80 = 0;
+	data_ov128_02104cb0 = 0;
+	data_ov128_02104c58 = 0;
+	data_ov128_02104c88 = 0;
+	data_ov128_02104c64 = 0;
+	data_ov128_02104c7c = 0;
+	data_ov128_02104c8c = 0;
+	data_ov128_02104c6c = 0;
+	data_ov128_02104c60 = 0;
+}
+
+Unk_ov128_020c218c::Unk_ov128_020c218c()
+{
+}
+
+extern "C" bool func_ov128_020c21d4()
+{
+	for (s32 i = 0; i < data_ov128_02104c94; i++) {
+		if (data_ov128_02104ca8[i].state != &Unk_ov128_020c218c::func_ov128_020c1d98) {
+			return false;
+		}
+	}
+	return true;
+}
+
+extern "C" void func_ov128_020c225c()
+{
+	data_ov128_02104c5c = 0x100;
+	data_ov128_02104c70 = -0x4800;
+	for (s32 i = 0; i < data_ov128_02104c94; i++) {
+		data_ov128_02104ca8[i].func_ov128_020c01bc();
+		data_ov128_02104ca8[i].func_ov128_020bffdc();
+	}
+}
+
+extern "C" void func_ov128_020c22e4()
+{
+	Vec3_32 light(0, 0, -0xff8);
+	func_02045808(&light, 0x2000);
+	func_02045760(&light, 0);
+	Nitro::func_020580b0(0, 0x7fff);
+	Nitro::func_020580c4(0, light.x, light.y, light.z);
+	Vec3_32 light2(0, 0, -0xff8);
+	func_02045808(&light2, -0x2000);
+	Nitro::func_020580b0(0, 0x7fff);
+	Nitro::func_020580c4(0, light2.x, light2.y, light2.z);
+	for (s32 i = 0; i < data_ov128_02104c94; i++) {
+		data_ov128_02104ca8[i].func_ov128_020bffb8();
+	}
+	func_ov127_020a4bf4();
 }
 
 void Object345::postDestroy(u32 arg0)

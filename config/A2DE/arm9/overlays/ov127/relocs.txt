@@ -1485,7 +1485,7 @@ from:0x020a4f3c kind:load to:0x020b882c module:overlay(127)
 from:0x020a4f40 kind:load to:0x020a4f44 module:overlay(127)
 from:0x020a4f54 kind:load to:0x020391e0 add:0x8 module:main
 from:0x020a4f68 kind:load to:0x020391e0 add:0x8 module:main
-from:0x020a4f94 kind:load to:0x020b1cc0 module:overlay(127)
+from:0x020a4f94 kind:load to:0x020b1cb8 add:0x8 module:overlay(127)
 from:0x020a4f98 kind:load to:0x02039200 add:0x8 module:main
 from:0x020a4fb0 kind:load to:0x020b88a4 module:overlay(127)
 from:0x020a4fdc kind:arm_call to:0x0206cfd8 module:autoload(2)

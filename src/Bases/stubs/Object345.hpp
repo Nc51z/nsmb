@@ -2,6 +2,7 @@
 #include "../StageEntity.hpp"
 #include "../../AAA.hpp"
 #include "../UnkTypes.hpp"
+#include "../../Minigame/MGActor.hpp"
 #include "../../Minigame/MGButton.hpp"
 
 // Icon that flies between the time counter and the middle of the screen
