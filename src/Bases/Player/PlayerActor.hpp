@@ -25,6 +25,7 @@ class PlayerActor : public PlayerBase
 {
       public:
 	typedef bool (PlayerActor::*State)(void *arg);
+	typedef void (PlayerActor::*Action)();
 
 	u8 _pad0[0x48];
 	ActiveCollider _814;
@@ -43,28 +44,66 @@ class PlayerActor : public PlayerBase
 	State state; // 0x980
 	State previousState; // 0x988
 	State transition; // 0x990: doors, pipes, goal... replaces the state while it returns true
-	State moveControl; // 0x998: computes the target speed from the buttons
+	Action moveControl; // 0x998: computes the target speed from the buttons
 	State substate; // 0x9a0
 	u32 animationStart; // 0x9a8
 	u32 animationBlend; // 0x9ac
 	u32 _9b0;
 	u8 _pad4[0x10];
 	u32 _9c4;
-	u8 _pad5[0x204];
+	s32 _9c8; // 0x9c8
+	s32 _9cc; // 0x9cc
+	u8 _pad_9d0[0x3c];
+	s32 _a0c; // 0xa0c
+	s32 _a10; // 0xa10
+	u8 _pad_a14[0xc4];
+	s32 _ad8; // 0xad8
+	u8 _pad_adc[0x8];
+	s32 _ae4; // 0xae4
+	u8 _pad_ae8[0x28];
+	s32 _b10; // 0xb10
+	s32 _b14; // 0xb14
+	u8 _pad_b18[0x38];
+	s16 _b50; // 0xb50
+	s16 _b52; // 0xb52
+	s16 _b54; // 0xb54
+	u8 _pad_b56[0xa];
+	s16 _b60; // 0xb60
+	u8 _pad_b62[0x6];
+	s16 _b68; // 0xb68
+	u8 _pad_b6a[0x26];
+	u16 _b90; // 0xb90
+	u8 _pad_b92[0xc];
+	s8 _b9e; // 0xb9e
+	u8 _pad_b9f[0x1];
+	s8 _ba0; // 0xba0
+	u8 _pad_ba1[0x5];
+	s8 _ba6; // 0xba6
+	s8 _ba7; // 0xba7
+	u8 _pad_ba8[0x5];
+	s8 _bad; // 0xbad
+	u8 _pad_bae[0x2];
+	u8 _bb0; // 0xbb0
+	s8 _bb1; // 0xbb1
+	u8 _pad_bb2[0x11];
+	s8 _bc3; // 0xbc3
+	u8 _pad_bc4[0x6];
+	u8 _bca; // 0xbca
+	u8 _pad_bcb[0x1];
 
 	PlayerActor();
 	bool func_ov010_0210d3bc(void *);
 	void func_ov010_02104428();
 	void func_ov010_02104474(Vec3_32 *);
 	void func_ov010_02104a74(Actor *, u32, u32, u32);
-	void func_ov010_02102108();
+	bool func_ov010_02102108();
 	void func_ov010_02102aec(u32);
 	~PlayerActor();
 
 	inline BOOL isState(State s) { return this->state == s; }
 	inline BOOL isPreviousState(State s) { return this->previousState == s; }
 	inline BOOL isTransition(State s) { return this->transition == s; }
-	inline BOOL isMoveControl(State s) { return this->moveControl == s; }
+	inline BOOL isMoveControl(Action s) { return this->moveControl == s; }
 	inline BOOL isSubstate(State s) { return this->substate == s; }
 	inline BOOL hasPowerup(s8 p) { return this->powerup == p; }
 
@@ -72,7 +111,7 @@ class PlayerActor : public PlayerBase
 
 	bool setState(State, void *);
 	bool setTransition(State, void *);
-	void setMoveControl(State);
+	void setMoveControl(Action);
 	void setSubstate(State);
 	void setAnimation(u32, u32, u32, s32, u16);
 	void updateAnimation();
@@ -83,10 +122,10 @@ class PlayerActor : public PlayerBase
 	u16 getCurrentAnimationFrame();
 	void setCurrentAnimationFrame(u16);
 	bool func_ov010_020fddac(void *);
-	bool func_ov010_02106a84(void *);
-	bool func_ov010_02106a90(void *);
-	bool func_ov010_02106b54(void *);
-	bool func_ov010_02106c04(void *);
+	void func_ov010_02106a84();
+	void func_ov010_02106a90();
+	void func_ov010_02106b54();
+	void func_ov010_02106c04();
 	bool func_ov010_0210b090(void *);
 	bool func_ov010_0210b5ec(void *);
 	bool func_ov010_0210bef0(void *);
@@ -150,31 +189,31 @@ class PlayerActor : public PlayerBase
 	bool func_ov010_0211b4fc(void *);
 	bool func_ov010_0211b5c8(void *);
 	bool func_ov010_0211c1b8(void *);
-	bool func_ov010_0211c2e8(void *);
+	void func_ov010_0211c2e8();
 	bool func_ov010_0211c318(void *);
-	bool func_ov010_0211c398(void *);
+	void func_ov010_0211c398();
 	bool func_ov010_0211c3d0(void *);
 	bool func_ov010_0211c434(void *);
-	bool func_ov010_0211c5d4(void *);
+	void func_ov010_0211c5d4();
 	bool func_ov010_0211c61c(void *);
-	bool func_ov010_0211c8b8(void *);
-	bool func_ov010_0211c8dc(void *);
-	bool func_ov010_0211c8f4(void *);
+	void func_ov010_0211c8b8();
+	void func_ov010_0211c8dc();
+	void func_ov010_0211c8f4();
 	bool func_ov010_0211c9f0(void *);
 	bool func_ov010_0211cf44(void *);
-	bool func_ov010_0211d1ac(void *);
+	void func_ov010_0211d1ac();
 	bool func_ov010_0211d1f0(void *);
 	bool func_ov010_0211d3c8(void *);
 	bool func_ov010_0211d53c(void *);
-	bool func_ov010_0211d7a4(void *);
+	void func_ov010_0211d7a4();
 	bool func_ov010_0211d7e8(void *);
 	bool func_ov010_0211d9c0(void *);
 	bool func_ov010_0211db34(void *);
-	bool func_ov010_0211dcdc(void *);
+	void func_ov010_0211dcdc();
 	bool func_ov010_0211dd10(void *);
 	bool func_ov010_0211decc(void *);
 	bool func_ov010_0211e024(void *);
-	bool func_ov010_0211e234(void *);
+	void func_ov010_0211e234();
 	bool func_ov010_0211e268(void *);
 	bool func_ov010_0211e44c(void *);
 	bool func_ov010_0211e670(void *);
@@ -194,5 +233,143 @@ class PlayerActor : public PlayerBase
 	bool func_ov010_0211f680(void *);
 	bool func_ov010_0211f6c8(void *);
 	bool func_ov010_0211f710(void *);
+
+	virtual s32 onDestroy();
+	virtual void pendingDestroy();
+	virtual bool func_ov011_0212bfc4();
+	virtual u32 virt_49();
+	virtual bool virt_46();
+	virtual bool virt_44();
+	virtual void incPosX(u32);
+	virtual void setPosX(u32);
+	void func_ov010_020fd0f0();
+	void func_ov010_020fdf24(u32, u32);
+	void func_ov010_020fe0e0();
+	void func_ov010_020fe96c();
+	void func_ov010_020febf8();
+	void func_ov010_020febfc();
+	void func_ov010_020fec84();
+	void func_ov010_020ff838();
+	void func_ov010_021002a0(u32, u32);
+	bool func_ov010_021017a4();
+	void func_ov010_02101a94(u32, u32);
+	void func_ov010_02104018();
+	void func_ov010_021041b4();
+	void func_ov010_02104c9c();
+	void func_ov010_02104e20();
+	void func_ov010_02106998(s32);
+	void func_ov010_021071e0();
+	void func_ov010_02108dc8(u32);
+	void func_ov010_02108de4(s32);
+	void func_ov010_0210b44c();
+	void func_ov010_0210b49c();
+	void func_ov010_0210b52c();
+	void func_ov010_0210b588();
+	void func_ov010_0210bcc4();
+	bool func_ov010_0210bdd4();
+	void func_ov010_0210be4c();
+	void func_ov010_0210be6c();
+	void func_ov010_0210c044(u32);
+	void func_ov010_0210c0e4(u32);
+	void func_ov010_0210c184();
+	void func_ov010_0210c1fc(u32);
+	void func_ov010_0210c258(u32);
+	void func_ov010_0210c2b4(u32);
+	void func_ov010_0210c31c();
+	void func_ov010_0210d9e4();
+	void func_ov010_0210e580();
+	void func_ov010_0210e5c8();
+	void func_ov010_0210e5fc(u32);
+	void func_ov010_0210e70c(u32);
+	void func_ov010_0210f62c();
+	void func_ov010_0210f8c0(u32);
+	bool func_ov010_02111120();
+	void func_ov010_02111710();
+	s32 func_ov010_0211184c();
+	void func_ov010_021128b4();
+	void func_ov010_02112980();
+	void func_ov010_02114248();
+	void func_ov010_02114770();
+	void func_ov010_02114780();
+	void func_ov010_02114d9c();
+	void func_ov010_02115918();
+	void func_ov010_02115c30();
+	void func_ov010_02115d88();
+	void func_ov010_02115e84();
+	bool func_ov010_02115ed4(u32);
+	void func_ov010_02116f70();
+	void func_ov010_02116fc4();
+	void func_ov010_02117018();
+	bool func_ov010_021171fc();
+	void func_ov010_02117204();
+	bool func_ov010_0211761c(u32);
+	void func_ov010_02117800(u32);
+	void func_ov010_021179e8();
+	void func_ov010_021179f4();
+	void func_ov010_02117a20();
+	void func_ov010_02117a2c();
+	void func_ov010_02117a58();
+	void func_ov010_02117a8c();
+	void func_ov010_02117ab8();
+	void func_ov010_02117ae4();
+	void func_ov010_02117b2c();
+	void func_ov010_02117b74();
+	void func_ov010_02117b80();
+	void func_ov010_02117cf8();
+	bool func_ov010_02117d34();
+	void func_ov010_02117d5c();
+	void func_ov010_02117d68();
+	void func_ov010_02117e64();
+	bool func_ov010_02117f9c();
+	void func_ov010_02117fd4();
+	void func_ov010_02118024();
+	void func_ov010_02118030();
+	void func_ov010_0211807c();
+	bool func_ov010_021180c0(u32);
+	void func_ov010_0211810c();
+	bool func_ov010_02118128(u32);
+	void func_ov010_0211cac0();
+	void func_ov010_0211cd50();
+	void func_ov010_0211f020();
+	bool func_ov010_02120498();
+	void func_ov010_021205d4();
+	void func_ov010_021207d8(u32);
+	void func_ov010_021207fc();
+	void func_ov010_02120844(u32, u32);
+	bool func_ov010_020fe028();
+	bool func_ov010_020fe084();
+	bool func_ov010_020fec28();
+	bool func_ov010_020fecb0();
+	void func_ov010_0210407c();
+	bool func_ov010_02100260(u32, u32);
+	bool func_ov010_02101968(u32, u32);
+	bool func_ov010_0210125c();
+	bool func_ov010_02101658();
+	bool func_ov010_02101484();
+	bool func_ov010_02100fe0();
+	bool func_ov010_021011b8();
+	void func_ov010_0210200c();
+	bool func_ov010_02102534();
+	void func_ov010_0211f0f4();
+	void func_ov010_0211f1d0();
+	bool func_ov010_02104ccc(u32);
+	void func_ov010_02108e10();
+	bool func_ov010_0210b518();
+	bool func_ov010_0210b568();
+	bool func_ov010_0210b484();
+	bool func_ov010_0210c134();
+	bool func_ov010_0210c280();
+	bool func_ov010_0210c094();
+	bool func_ov010_0210c224();
+	void func_ov010_021145a8();
+	bool func_ov010_02114dd8(u32);
+	bool func_ov010_02115fb0(u32);
+	bool func_ov010_02117854(u32);
+	bool func_ov010_02105e7c(u32, u32);
+	bool func_ov010_0210618c();
+	bool func_ov010_0211c918();
+	void func_ov010_02108c94();
+	void func_ov010_02107e44(u32);
+	bool func_ov010_02103074(u32);
 };
 NTR_SIZE_GUARD(PlayerActor, 0xbcc);
