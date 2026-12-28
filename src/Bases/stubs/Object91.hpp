@@ -6,11 +6,20 @@
 // MainProfileTable slot 91  |  ov036  |  profile @ 0x02143770
 class Object91 : public Unk_ov010_020cee34 {
 public:
-	u8 _pad_4b8[0x14];
+	u8 _4b8; // 0x4b8
+	u8 _4b9; // 0x4b9
+	u8 _pad_4ba[0x2];
+	FxRect _4bc; // 0x4bc
 	bool (Object91::**_4cc)(); // 0x4cc
-	u8 _pad_4d0[0xc];
+	bool (Object91::**_4d0)(); // 0x4d0
+	s32 _4d4; // 0x4d4
+	s32 _4d8; // 0x4d8
 	s32 _4dc; // 0x4dc
-	u8 _pad_4e0[0x10];
+	s32 _4e0; // 0x4e0
+	s32 _4e4; // 0x4e4
+	s32 _4e8; // 0x4e8
+	u16 _4ec; // 0x4ec
+	u16 _4ee; // 0x4ee
 	u16 _4f0; // 0x4f0
 	u16 _4f2; // 0x4f2
 	u16 _4f4; // 0x4f4
@@ -48,6 +57,7 @@ public:
 	bool func_ov036_02142fb8();
 	inline bool isState(bool (Object91::**state)()) { return this->_4cc == state; }
 	virtual void entityCollision();
+	virtual s32 onCreate();
 };
 NTR_SIZE_GUARD(Object91, 0x4fc);
 

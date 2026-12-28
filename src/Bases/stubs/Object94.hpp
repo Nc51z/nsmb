@@ -22,12 +22,15 @@ public:
 	u16 _464; // 0x464
 	u16 _466; // 0x466
 	u16 _468; // 0x468
-	u8 _pad_46a[0x4];
+	u8 _46a; // 0x46a
+	u8 _pad_46b[0x1];
+	u8 _46c; // 0x46c
+	u8 _46d; // 0x46d
 	u8 _46e; // 0x46e
-	u8 _pad_46f[0x1];
+	u8 _46f; // 0x46f
 	u8 _470; // 0x470
 	u8 _471; // 0x471
-	u8 _pad_472[0x1];
+	u8 _472; // 0x472
 	s8 _473; // 0x473
 
 	static void *create();
@@ -52,12 +55,24 @@ public:
 	bool func_ov010_020e0558(bool (Object94::*)());
 	virtual void _19();
 	bool func_ov010_020e04d0();
-	virtual void func_ov010_020de5ec(PlayerBase *);
+	virtual bool func_ov010_020de5ec(PlayerBase *);
 	bool func_ov010_020dfb94();
 	void func_ov010_020de11c();
 	bool func_ov010_020de770(PlayerBase *);
 	virtual bool onUpdate_0();
 	virtual bool onUpdate_5();
+	inline bool isState(bool (Object94::*state)()) { return this->_40c == state; }
+	virtual void _21();
+	virtual void entityCollision();
+	bool func_ov010_020df548();
+	bool func_ov010_020df644();
+	bool func_ov010_020df8b4();
+	bool func_ov010_020dfe60();
+	bool func_ov010_020dffb0();
+	bool func_ov010_020e036c();
+	bool func_ov010_020df9f8();
+	virtual void _30();
+	virtual s32 onRender();
 };
 NTR_SIZE_GUARD(Object94, 0x474);
 

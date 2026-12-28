@@ -1,4 +1,35 @@
 #include "Object68.hpp"
+#include "../Player/PlayerBase.hpp"
+
+extern "C" void func_0200b26c(Mat4x3 *, Mat4x3 *);
+// Joint being animated by a model
+struct NodeJoint {
+	u32 flags; // 0x00
+	u8 _pad_4[0x24];
+	Mat4x3 matrix; // 0x28
+};
+// Model being rendered
+struct NodeModel {
+	u8 _pad_0[0x2c];
+	Object68 *owner; // 0x2c
+};
+// Rendering state given to the command callbacks of a model
+struct NodeRenderState {
+	u8 *command; // 0x00
+	NodeModel *model; // 0x04
+	u8 _pad_8[0xac];
+	NodeJoint *joint; // 0xb4
+};
+
+extern "C" void func_ov056_02172da4(void *);
+extern u32 data_ov056_021752cc[];
+extern u32 data_ov056_021752c0[];
+extern const AcConfig data_ov056_021752d8;
+extern bool (Object68::*data_ov056_02175954)();
+extern bool (Object68::*data_ov056_0217594c)();
+
+extern "C" s32 func_ov010_020e69a4(u32, Vec3_32 *, s32, u8, Vec3_32 *);
+extern s16 data_ov056_02175294[];
 
 extern s16 data_ov000_020c4ed0[];
 extern s16 data_ov000_020c4ed0[];
@@ -193,6 +224,170 @@ void Object68::func_ov056_02173880(u16 arg0)
 			return;
 		}
 	}
+}
+
+void Object68::func_ov056_02173000(s32 speed)
+{
+	this->velocity.x = speed;
+	if (this->_5aa == 0 && ((StageEntity::random() >> 16) & 0x80) != 0) {
+		this->velocity.y = 0x3000;
+	}
+	if (this->_2cd == 0) {
+		this->_590++;
+		this->_2cd = 0x10;
+	}
+	u16 step = this->_588 & 0xbf;
+	this->_588++;
+	if (step != 0x1f) {
+		return;
+	}
+	if (this->_5a0 != 0) {
+		return;
+	}
+	this->func_ov056_02173880(0x10);
+}
+
+bool Object68::func_ov056_02172e18()
+{
+	if (this->_5ab == 0) {
+		this->modelAnm.init(0, 0, 0x1000, 0);
+		this->_590 = (StageEntity::random() >> 16) & 3;
+		this->_588 = 0;
+		this->_5aa = 0;
+		this->_5ab++;
+	} else if (this->_5ab != -1) {
+		this->_5aa++;
+		if ((this->_5aa & 0xf) == 0) {
+			u8 previous = this->direction;
+			this->direction = this->func_ov000_0209acd4(&this->position);
+			if (previous != this->direction) {
+				this->_5a0 = 1;
+			}
+		}
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (this->collisionMgr.func_ov000_020a917c() != 0) {
+			this->velocity.y = 0;
+		}
+		this->collisionMgr.func_01ffe778(0, 0);
+		if (this->_590 == 1) {
+			this->func_ov056_02173000(0x800);
+		} else if (this->_590 == 3) {
+			this->func_ov056_02173000(-0x800);
+		} else {
+			this->func_ov056_02173090();
+		}
+		this->_590 &= 3;
+		if (this->func_ov056_021737ac() != -1) {
+			Vec3_32 pos(this->_560);
+			Vec3_32 scale(0x1000, 0x1000, 0x1000);
+			func_ov010_020e69a4(0, &pos, 0, this->direction, &scale);
+		}
+		this->_570.z = data_ov056_02175294[this->direction];
+		this->func_ov056_021736b4();
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+void Object68::damagePlayer(ActiveCollider *collider, PlayerBase *player)
+{
+	if (this->_340 == 2) {
+		return;
+	}
+	s32 result = this->func_ov000_0209a80c(collider, 0x480, 1, 0);
+	if (result != 0) {
+		if (result != 2) {
+			this->_42(0, 0, -0x300, 1);
+			this->func_ov000_0209cfc4((StageEntity *)player);
+		}
+		return;
+	}
+	if (player->getShellStatus() == 1) {
+		return;
+	}
+	if (player->virt_25(this, 0, 0x4000, 0)) {
+		this->direction = this->isInFrontOfTarget(player);
+		this->rotation.y = data_ov000_020c4ec8[this->direction];
+	}
+}
+
+s32 Object68::onCreate()
+{
+	if (this->object_id == 0x44) {
+		this->_58e = 0;
+	} else if (this->object_id == 0x58) {
+		this->_58e = 1;
+	} else {
+		this->_58e = 2;
+	}
+	if (!this->prepareResourcesSafe(0x80, Memory_gameHeap)) {
+		return false;
+	}
+	this->func_ov056_02172d7c(func_ov056_02172da4);
+	this->func_ov056_02172e10(this);
+	this->direction = this->func_ov000_0209acd4(&this->position);
+	this->rotation.y = data_ov000_020c4ec8[this->direction];
+	this->_570.x = 0;
+	this->_570.y = 0;
+	this->_570.z = 0;
+	this->_5a0 = 0;
+	this->_580 = 0;
+	this->_57c = 0;
+	this->_5a2 = 0;
+	this->_5a4 = 0;
+	this->scale.set(0x1000, 0x1000, 0x1000);
+	this->collisionMgr.func_ov000_020ab010(this, data_ov056_021752c0, 0, data_ov056_021752cc, 0);
+	this->activeCollider.init(this, data_ov056_021752d8, 0);
+	this->activeCollider.link();
+	this->_4a0.x = 0;
+	this->_4a0.y = 0xe000;
+	this->_4ac.x = 0;
+	this->_4ac.y = -0x1000;
+	this->activeSize.x = 0x10;
+	this->activeSize.y = 0x28;
+	this->viewOffset.x = 0;
+	this->viewOffset.y = 0xe;
+	this->renderSize.x = 0x10;
+	this->renderSize.y = 0x28;
+	this->_4b9 = 0xff;
+	this->_4b8 = 0;
+	this->_49c = -1;
+	this->_58c = this->_58e;
+	this->velocity.x = 0;
+	this->velocity.y = 0;
+	this->velocity.z = 0;
+	this->_3de = 1;
+	if (this->_58e == 0) {
+		this->func_ov056_02173a4c(&data_ov056_02175944);
+	} else if (this->_58e == 1) {
+		this->func_ov056_02173a4c(&data_ov056_02175954);
+	} else {
+		s16 spin = data_ov056_02175294[this->direction];
+		this->_570.x = 0;
+		this->_570.y = 0x4000;
+		this->_570.z = spin;
+		this->func_ov056_02173a4c(&data_ov056_0217594c);
+	}
+	return true;
+}
+
+extern "C" void func_ov056_02172da4(void *param)
+{
+	NodeRenderState *state = (NodeRenderState *)param;
+	if (state->command[1] != 2) {
+		return;
+	}
+	Object68 *self = state->model->owner;
+	if (self == NULL) {
+		return;
+	}
+	if (self->_5a2 == 0) {
+		return;
+	}
+	state->joint->flags &= ~2;
+	MTX::setRotationY(Game_modelMatrix, self->_580);
+	func_0200b26c(&Game_modelMatrix, &state->joint->matrix);
 }
 
 void *Object68::create()

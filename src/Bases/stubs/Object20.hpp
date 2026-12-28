@@ -7,7 +7,20 @@ class Object20 : public StageEntity {
 public:
 	u8 _pad_3f2[0x2];
 	bool (Object20::**_3f4)(); // 0x3f4
-	u8 _pad_3f8[0x22];
+	u64 _3f8; // 0x3f8
+	u64 _400; // 0x400
+	u32 _408; // 0x408
+	u16 _40c; // 0x40c
+	u16 _40e; // 0x40e
+	u8 _pad_410[0x2];
+	u8 _412; // 0x412
+	u8 _413; // 0x413
+	u8 _414; // 0x414
+	u8 _415; // 0x415
+	u8 _416; // 0x416
+	u8 _417; // 0x417
+	u8 _418; // 0x418
+	u8 _419; // 0x419
 	s8 _41a; // 0x41a
 	u8 _pad_41b[0x1];
 
@@ -30,6 +43,7 @@ public:
 	bool func_ov054_021692f4(bool (Object20::**)());
 	void func_ov054_021692ac();
 	void func_ov054_02167be4();
+	bool func_ov054_02168bac();
 };
 NTR_SIZE_GUARD(Object20, 0x41c);
 

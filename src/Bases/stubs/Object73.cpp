@@ -1,4 +1,24 @@
 #include "Object73.hpp"
+#include "../Player/PlayerBase.hpp"
+
+extern s32 data_ov034_02144fa0[];
+extern Vec3_32 data_ov034_02144fc8;
+extern s32 data_ov034_02144fc0[];
+
+extern s16 data_0208b350[];
+extern s16 data_ov000_020c4ed0[];
+extern "C" void func_ov010_020f982c(u32, u8);
+extern bool (Object73::*data_ov034_021454cc)();
+extern bool (Object73::*data_ov034_0214551c)();
+extern bool (Object73::*data_ov034_02145524)();
+
+extern bool (Object73::*data_ov034_021454f4)();
+extern bool (Object73::*data_ov034_02145504)();
+
+extern s16 data_ov034_02144f9c[];
+extern bool (Object73::*data_ov034_021454dc)();
+extern bool (Object73::*data_ov034_021454fc)();
+extern bool (Object73::*data_ov034_021454d4)();
 
 extern s32 data_ov034_02144fb8[];
 extern bool (Object73::*data_ov034_021454e4)();
@@ -208,6 +228,377 @@ void Object73::func_ov034_02144d6c()
 		func_02022b64(0x1f, &pos);
 		func_02022b64(0x20, &pos);
 	}
+}
+
+bool Object73::func_ov034_021439a8()
+{
+	if (this->_518 == 0) {
+		this->_518++;
+		this->_506 = 0x100;
+		this->_510 = 0;
+		this->_512 = 0;
+		this->activeCollider.rect = this->_4cc;
+	} else if (this->_518 != -1) {
+		this->func_ov034_02144794();
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (this->collisionMgr.func_ov000_020a917c() != 0) {
+			this->velocity.y = 0;
+		}
+		if (this->_506 != 0) {
+			this->_506--;
+			if (this->_506 < 0x22) {
+				this->_512++;
+				if (this->_512 >= 2) {
+					this->_512 = 0;
+					this->_510 ^= 1;
+				}
+				this->rotation.y += data_ov034_02144f9c[this->_510];
+			}
+		} else {
+			this->func_ov034_02144e5c(&data_ov034_021454dc);
+		}
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+bool Object73::func_ov034_02143f0c()
+{
+	if (this->_518 == 0) {
+		this->_518++;
+		this->_506 = 0x100;
+		this->_510 = 0;
+		this->_512 = 0;
+		this->_504 = 0;
+	} else if (this->_518 != -1) {
+		this->func_ov034_02144794();
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (this->collisionMgr.func_ov000_020a917c() != 0) {
+			this->velocity.y = 0;
+		}
+		this->collisionMgr.func_01ffe778(0, 0);
+		if (this->_506 != 0) {
+			this->_506--;
+			if (this->_506 < 0x22) {
+				this->_512++;
+				if (this->_512 >= 2) {
+					this->_512 = 0;
+					this->_510 ^= 1;
+				}
+				this->_504 += data_ov034_02144f9c[this->_510];
+			}
+		} else {
+			this->_504 = 0;
+			this->func_ov034_02144e5c(&data_ov034_021454fc);
+		}
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+void Object73::func_ov034_02144c08(s32 side)
+{
+	Vec3_32 pos(this->position);
+	pos.x += this->activeCollider.rect.x;
+	pos.y += this->activeCollider.rect.y;
+	if (this->_4fc == 0) {
+		func_02022b64(5, &pos);
+		func_02022b64(6, &pos);
+		func_02022b64(7, &pos);
+		func_02022b64(8, &pos);
+	} else {
+		func_02022b64(1, &pos);
+		func_02022b64(2, &pos);
+		func_02022b64(3, &pos);
+		func_02022b64(4, &pos);
+	}
+	Vec3_32 spawnPos(this->position.x + data_ov034_02144fb8[this->direction], this->position.y + 0x4000, 0);
+	Actor::spawnActor(0x42, 3, &spawnPos, NULL, NULL, NULL);
+	this->func_ov000_0209ab90(1, 0, 0x18000, side);
+	func_02012398(0x8b, &this->position);
+	this->func_ov034_02144e5c(&data_ov034_021454d4);
+	this->visible = false;
+	this->activeCollider.unlink();
+}
+
+bool Object73::func_ov034_021438b4()
+{
+	if (this->_518 == 0) {
+		this->_518++;
+		this->rotation.y = 0;
+		this->modelAnm.init(2, 0x40000000, 0x800, 0);
+		this->activeCollider._1c6 |= 1;
+	} else if (this->_518 != -1) {
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (this->collisionMgr.func_ov000_020a917c() != 0) {
+			this->velocity.y = 0;
+		}
+		this->rotation.x -= 0x100;
+		if (this->rotation.x <= 0) {
+			this->rotation.x = 0;
+		}
+		if (this->modelAnm.finished() && this->rotation.x == 0) {
+			this->func_ov034_02144e5c(&data_ov034_021454f4);
+		}
+		this->_4ac.y = this->rotation.x << 1;
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+bool Object73::func_ov034_02143db0()
+{
+	if (this->_518 == 0) {
+		this->_518++;
+		this->modelAnm.init(2, 0x40000000, 0x800, 0);
+		this->_506 = 0;
+	} else if (this->_518 != -1) {
+		if (this->_506 != 0) {
+			this->func_ov034_021449c4();
+		}
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (this->collisionMgr.func_ov000_020a917c() != 0) {
+			this->velocity.y = 0;
+		}
+		this->collisionMgr.func_01ffe778(0, 0);
+		this->rotation.x -= 0x100;
+		if (this->rotation.x <= 0) {
+			this->rotation.x = 0;
+		}
+		if (this->_506 == 0 && this->rotation.x < 0x2000) {
+			this->_506++;
+			this->activeCollider.rect = this->_4bc;
+		}
+		if (this->modelAnm.finished() && this->rotation.x == 0) {
+			this->func_ov034_02144e5c(&data_ov034_0214550c);
+		}
+		if (this->_4fc == 0) {
+			this->_4ac.y = this->rotation.x;
+		}
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+bool Object73::func_ov034_02144030()
+{
+	if (this->_518 == 0) {
+		this->_518++;
+		this->accelV = -0x300;
+		this->velocity.x = 0;
+		this->_506 = 0;
+		this->_50c = 0;
+	} else if (this->_518 != -1) {
+		if (this->_506 != 0) {
+			this->func_ov034_02144794();
+		} else {
+			this->func_ov034_021449c4();
+		}
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (this->collisionMgr.func_ov000_020a917c() != 0) {
+			this->velocity.y = 0;
+		}
+		this->collisionMgr.func_01ffe778(0, 0);
+		this->rotation.x += 0x400;
+		if (this->_506 == 0 && this->rotation.x >= 0x3000) {
+			this->_50c = 1;
+			this->_506 = 1;
+			if (this->rotation.y > 0) {
+				this->activeCollider.rect = this->_4cc;
+			} else {
+				this->activeCollider.rect = this->_4dc;
+			}
+		}
+		if (this->rotation.x >= 0x4000) {
+			this->rotation.x = 0x4000;
+			this->func_ov034_02144e5c(&data_ov034_02145504);
+			this->func_ov034_02144d6c();
+			func_02012398(0x8a, &this->position);
+		}
+		if (this->_4fc == 0) {
+			this->_4ac.y = -this->rotation.x;
+		}
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+bool Object73::func_ov034_02143ad0()
+{
+	if (this->_518 == 0) {
+		this->_518++;
+		this->_50c = 0;
+		this->accelV = -0x300;
+		this->activeCollider.rect = this->_4bc;
+	} else if (this->_518 != -1) {
+		if (this->_50c == 0) {
+			this->func_ov034_02144980();
+		} else {
+			this->func_ov034_02144794();
+		}
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (this->collisionMgr.func_ov000_020a917c() != 0) {
+			this->velocity.y = 0;
+		}
+		this->rotation.x += 0x400;
+		if (this->rotation.x >= 0x3000) {
+			this->_50c = 1;
+			this->activeCollider._1c6 &= ~1;
+			this->activeCollider.rect = this->_4cc;
+		}
+		if (this->rotation.x >= 0x4000) {
+			this->rotation.x = 0x4000;
+			this->func_ov034_02144e5c(&data_ov034_021454cc);
+			this->func_ov034_02144d6c();
+			func_ov010_020f982c(3, this->_2be);
+			func_02012398(0x8a, &this->position);
+		}
+		this->_4ac.y = _FixedMul(this->rotation.x, this->scale.y);
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+bool Object73::func_ov034_021443b8()
+{
+	if (this->_518 == 0) {
+		this->_518++;
+		this->velocity.x = 0;
+		this->direction ^= 1;
+		this->modelAnm.frameController.speed = 0x800;
+	} else if (this->_518 != -1) {
+		this->func_ov034_021449c4();
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (this->collisionMgr.func_ov000_020a917c() != 0) {
+			this->velocity.y = 0;
+		}
+		this->collisionMgr.func_01ffe778(0, 0);
+		if (this->rotateToTarget((s16 *)data_ov000_020c4ec8, data_ov000_020c4ed0)) {
+			if (this->_516 != 0) {
+				this->func_ov034_02144e5c(&data_ov034_02145524);
+			} else {
+				this->func_ov034_02144e5c(&data_ov034_0214550c);
+			}
+		}
+		this->func_ov034_021446c4();
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+bool Object73::func_ov034_02144800(u32 side)
+{
+	u32 result = this->func_ov000_0209a23c(0, 4, side);
+	PlayerBase *player = (PlayerBase *)this->_2d4[side].actor;
+	if ((BOOL)(data_0208b350[player->linked_player] != 0) != FALSE) {
+		this->func_ov034_02144c08(side);
+	} else if ((BOOL)(player->powerup == 3) != FALSE) {
+		this->func_ov034_02144c08(side);
+		func_020200d4((s8)side, 10);
+	} else {
+		if ((result & 8) != 0) {
+			if ((player->_778 & 0x800000) == 0) {
+				player->_778 |= 0x40;
+				return false;
+			}
+			this->func_ov034_02144c08(side);
+			return true;
+		}
+		if (this->_4ec != &data_ov034_021454cc && this->_4ec != &data_ov034_02145504 && (result & 4) != 0) {
+			player->virt_25(this, 0, 0x4000, 0);
+		}
+		if (this->_4ec == &data_ov034_021454e4 || this->_4ec == &data_ov034_02145514) {
+			player->virt_25(this, 0, 0x4000, 0);
+		}
+	}
+	return false;
+}
+
+bool Object73::func_ov034_02144a6c(u32 side)
+{
+	PlayerBase *player = (PlayerBase *)this->_2d4[side].actor;
+	if ((BOOL)(data_0208b350[player->linked_player] != 0) != FALSE) {
+		this->func_ov034_02144c08(side);
+	} else if ((BOOL)(player->powerup == 3) != FALSE) {
+		this->func_ov034_02144c08(side);
+		func_020200d4((s8)side, 10);
+	} else if (this->_4ec != &data_ov034_021454fc && player->virt_25(this, 0, 0x4000, 0)) {
+		if ((BOOL)(this->_4ec == &data_ov034_0214550c) != FALSE || (BOOL)(this->_4ec == &data_ov034_021454c4) != FALSE || (BOOL)(this->_4ec == &data_ov034_02145524) != FALSE || (BOOL)(this->_4ec == &data_ov034_0214551c) != FALSE) {
+			this->direction = this->func_ov000_0209acd4(&this->position);
+			if ((BOOL)(this->_4ec == &data_ov034_021454c4) != FALSE) {
+				this->func_ov034_02144e5c(&data_ov034_0214550c);
+			}
+			this->rotation.y = data_ov000_020c4ec8[this->direction];
+		}
+	}
+	return false;
+}
+
+void Object73::func_ov034_021446c4()
+{
+	if (this->_4ec == &data_ov034_02145524) {
+		if (this->_2cc != 0) {
+			return;
+		}
+		s32 frame = (u16)(this->modelAnm.frameController.currentFrame >> 12) + 1;
+		if (frame != 4 && frame != 5 && frame != 0x22 && frame != 0x23) {
+			return;
+		}
+		this->_2cc = 3;
+		func_02012398(0x89, &this->position);
+		return;
+	}
+	if (this->_2cc != 0) {
+		return;
+	}
+	s32 frame = (u16)(this->modelAnm.frameController.currentFrame >> 12) + 1;
+	if (frame == 4 || frame == 0x22) {
+		this->_2cc = 2;
+		func_02012398(0x89, &this->position);
+	}
+}
+
+bool Object73::func_ov034_02144278()
+{
+	if (this->_518 == 0) {
+		this->_518++;
+		this->modelAnm.frameController.speed = 0x2000;
+		this->velocity.x = data_ov034_02144fa0[this->direction];
+		this->_516 = 0;
+	} else if (this->_518 != -1) {
+		this->func_ov034_021449c4();
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (this->collisionMgr.func_ov000_020a917c() != 0) {
+			this->velocity.y = 0;
+		} else {
+			this->position.x = this->lastPosition.x;
+		}
+		if (this->func_ov034_0214467c(&data_ov034_02144fc8)) {
+			this->position.x = this->lastPosition.x;
+			this->func_ov034_02144e5c(&data_ov034_021454c4);
+		}
+		if (this->collisionMgr.func_01ffe778(0, 0) != 0) {
+			this->func_ov034_02144e5c(&data_ov034_021454c4);
+		}
+		s32 index = 0;
+		if (!this->_500 && this->_4fc) {
+			index = 1;
+		}
+		if (this->checkPlayersInOffset(data_ov034_02144fc0[index])) {
+			this->func_ov034_02144e5c(&data_ov034_0214551c);
+		}
+		this->func_ov034_021446c4();
+		this->modelAnm.update();
+	}
+	return true;
 }
 
 void *Object73::create()

@@ -15,7 +15,7 @@ public:
 	ActiveCollider _4dc; // 0x4dc
 	u8 _pad_58c[0x8];
 	s16 _594; // 0x594
-	u8 _pad_596[0x1];
+	u8 _596; // 0x596
 	u8 _597; // 0x597
 	u8 _598; // 0x598
 	u8 _599; // 0x599
@@ -51,6 +51,7 @@ public:
 	void func_ov032_02142dec();
 	bool func_ov032_021433c4();
 	void func_ov032_02141fd4();
+	virtual s32 onCreate();
 };
 NTR_SIZE_GUARD(Object23, 0x59c);
 

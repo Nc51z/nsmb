@@ -9,13 +9,17 @@ public:
 	ModelAnm _3f4;  // 0x3f4
 	bool (Object35::*_49c)(s32); // 0x49c
 	bool (Object35::*_4a4)(s32); // 0x4a4
-	u8 _pad_4ac[0x6];
+	u32 _4ac; // 0x4ac
+	u8 _pad_4b0[0x2];
 	u16 _4b2; // 0x4b2
 	s8 _4b4; // 0x4b4
 	u8 _pad_4b5[0x1];
 	s8 _4b6; // 0x4b6
 	u8 _4b7; // 0x4b7
-	u8 _pad_4b8[0x4];
+	u8 _4b8; // 0x4b8
+	u8 _4b9; // 0x4b9
+	u8 _4ba; // 0x4ba
+	u8 _pad_4bb[0x1];
 	
 	static void *create();
 	inline Object35() {};
@@ -47,6 +51,15 @@ public:
 	bool func_ov042_0214d344(s32);
 	virtual bool onUpdate_5();
 	bool func_ov042_0214e018(s32);
+	virtual void _21();
+	virtual s32 onCreate();
+	bool func_ov042_0214d1e0(s32);
+	bool func_ov042_0214dd64(s32);
+	bool func_ov042_0214defc(s32);
+	bool func_ov042_0214db38(s32);
+	bool func_ov042_0214d744(s32);
+	static void func_ov042_0214be5c(ActiveCollider *, ActiveCollider *);
+	static void func_ov042_0214c3c8(ActiveCollider *, ActiveCollider *);
 };
 NTR_SIZE_GUARD(Object35, 0x4bc);
 

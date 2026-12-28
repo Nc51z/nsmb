@@ -1,5 +1,8 @@
 #include "Object86.hpp"
 
+extern Collider *data_ov054_0216dd4c;
+extern "C" bool func_ov010_020cee6c(void *);
+
 extern u8 data_ov054_0216c130[];
 extern bool (Object86::*data_ov054_021717c0)();
 extern bool (Object86::*data_ov054_021717b8)();
@@ -179,6 +182,37 @@ void Object86::func_ov054_02159bc4()
 			this->setTimedEvent((u8)this->_4a4, 0, 1, 0, 0);
 		}
 	}
+}
+
+s32 Object86::onCreate()
+{
+	this->scale.x = 0x1000;
+	this->scale.y = 0x1000;
+	this->scale.z = 0x1000;
+	this->_494.x = this->scale.x;
+	this->_494.y = this->scale.y;
+	this->_494.z = this->scale.z;
+	this->collider.init(this, &data_ov054_0216dd4c, 0, 0, (u32)&this->_494);
+	this->collider.link();
+	this->_3dd = 1;
+	this->_400 = this->position.y;
+	func_ov010_020cee6c(this);
+	this->func_ov054_02159de0(&data_ov054_021717c8);
+	this->_48c = 0;
+	if (data_ov000_020ca2a4.bytes[0] != 0) {
+		this->_4a4 = data_ov000_020ca2a4.bytes[0] - 1;
+		this->_48c = (u64)1 << this->_4a4;
+		if ((this->_48c & data_0208af3c) != 0) {
+			this->_4a6 = 1;
+		} else {
+			this->_4a6 = 0;
+		}
+	} else {
+		this->_4a6 = 0;
+	}
+	this->_4a8 = 0;
+	Object86::onRender();
+	return true;
 }
 
 void *Object86::create()

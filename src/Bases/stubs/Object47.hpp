@@ -59,6 +59,7 @@ public:
 	virtual bool preUpdate();
 
 	virtual bool onHeapCreated();
+	virtual s32 onCreate();
 };
 NTR_SIZE_GUARD(Object47, 0x704);
 

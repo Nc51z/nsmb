@@ -1,6 +1,18 @@
 #include "Object91.hpp"
 #include "../Player/PlayerActor.hpp"
 
+extern const AcConfig data_ov036_02143590;
+extern u8 data_ov036_02143584[];
+extern u8 data_ov036_02143578[];
+extern bool (Object91::*data_ov036_021438a0)();
+
+extern s32 data_ov036_02143560[];
+extern s32 data_ov036_02143570[];
+extern s32 data_ov036_02143568[];
+extern "C" void func_020226e4(s32, s32, s32);
+extern bool (Object91::*data_ov036_021438d0)();
+extern bool (Object91::*data_ov036_021438e8)();
+
 extern bool (Object91::*data_ov036_021438d8)();
 
 extern bool (Object91::*data_ov036_021438c8)();
@@ -219,6 +231,319 @@ bool Object91::func_ov036_02142ae4()
 		}
 		this->collisionMgr.func_01ffe778(0, 0);
 		this->_3eb = this->_4f9;
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+bool Object91::func_ov036_021422c0()
+{
+	if (this->_4fa == 0) {
+		this->_4fa++;
+		this->_4f6 = 0x20;
+	} else if (this->_4fa != -1) {
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (this->updateBottomSensors()) {
+			this->velocity.y = 0;
+			this->func_ov036_0214302c();
+		}
+		this->collisionMgr.func_01ffe778(0, 0);
+		if (this->_4f4 == 0) {
+			if (this->_4f6 != 0) {
+				this->_4f6--;
+			} else if (this->direction != this->func_ov000_0209acd4(&this->position) || this->_4d0 == &data_ov036_021438c8) {
+				this->func_ov036_02143474(&data_ov036_021438c8);
+				this->modelAnm.init(1, 0x40000000, 0x800, 0);
+			} else if (this->checkPlayersInOffset(this->_4dc, 0x50000)) {
+				this->modelAnm.init(0, 0, 0x800, 0);
+				this->func_ov036_02143474(&data_ov036_021438e0);
+			} else {
+				this->func_ov036_02143474(&data_ov036_021438a8);
+			}
+			this->modelAnm.update();
+		}
+	}
+	return true;
+}
+
+bool Object91::func_ov036_02142420()
+{
+	if (this->_4fa == 0) {
+		this->_4fa++;
+		this->minVelocity.set(0, -0x4000, 0);
+		this->modelAnm.init(2, 0, 0x800, 0);
+	} else if (this->_4fa != -1) {
+		if (this->_4ec == 0 && this->_3eb != 0) {
+			this->_4e8 -= 0x80;
+			if (this->_4e8 <= 0x80) {
+				this->_4e8 = 0x80;
+			}
+			this->accelH = this->_4e8;
+		}
+		this->updateHorizontalVelocity();
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		BOOL landed = FALSE;
+		if (this->updateBottomSensors()) {
+			landed = TRUE;
+			if (this->_4ec != 0) {
+				this->velocity.x = this->_4e0;
+				this->accelH = this->_4e4;
+			}
+			this->_4ec = 0;
+			this->velocity.y = 0;
+			this->func_ov036_0214302c();
+		}
+		if (this->collisionMgr.func_01ffe778(0, 0)) {
+			this->velocity.x = -this->velocity.x;
+		}
+		if (this->_4ec == 0 && this->velocity.x == 0) {
+			this->_4f4 = 0;
+			this->func_ov036_02143474(&data_ov036_021438b8);
+			this->activeCollider._26 |= 3;
+		}
+		if (landed) {
+			func_020226e4(this->position.x, this->position.y, this->position.z + 0x10000);
+		}
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+bool Object91::func_ov036_02142724()
+{
+	if (this->_4fa == 0) {
+		this->_4fa++;
+		this->minVelocity.set(0, -0x4000, 0);
+		if (this->_3eb != 0) {
+			this->accelH = 0x80;
+		} else {
+			this->_4d4 = 0x1000;
+		}
+	} else if (this->_4fa != -1) {
+		this->updateHorizontalVelocity();
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (this->updateBottomSensors()) {
+			this->velocity.y = 0;
+			this->func_ov036_0214302c();
+		} else {
+			this->velocity.y = 0;
+			this->position.x = this->lastPosition.x;
+			this->collisionMgr.func_ov000_020a917c();
+			this->_3eb = this->_4f8;
+			this->func_ov036_02143474(&data_ov036_021438c8);
+			this->velocity.x = 0;
+			this->_4ee = 1;
+			if (this->_4f2 == 0) {
+				this->_4f2 = 0x1e;
+			}
+		}
+		if (this->collisionMgr.func_01ffe778(0, 0)) {
+			this->_3eb = this->_4f8;
+			this->func_ov036_02143474(&data_ov036_021438c8);
+			this->velocity.x = 0;
+			this->_4ee = 1;
+			if (this->_4f2 == 0) {
+				this->_4f2 = 0x6d;
+			}
+		}
+		if (this->_3eb == 0) {
+			this->_4d4 -= 0x200;
+			if (this->_4d4 < 0x800) {
+				this->_4d4 = 0x800;
+			}
+			this->modelAnm.frameController.speed = this->_4d4;
+		}
+		if (this->velocity.x == 0 && this->isState(&data_ov036_021438d0)) {
+			this->_4f4 = 0;
+			this->func_ov036_02143474(&data_ov036_021438b8);
+		}
+		if (this->_3eb == 0) {
+			this->modelAnm.update();
+		}
+	}
+	return true;
+}
+
+bool Object91::func_ov036_021428fc()
+{
+	if (this->_4fa == 0) {
+		this->_4fa++;
+		this->minVelocity.set(data_ov036_02143560[this->direction], -0x4000, 0);
+		this->accelH = data_ov036_02143570[this->_3eb];
+	} else if (this->_4fa != -1) {
+		this->updateHorizontalVelocity();
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (this->updateBottomSensors()) {
+			this->velocity.y = 0;
+			this->func_ov036_0214302c();
+		} else {
+			this->velocity.y = 0;
+			this->position.x = this->lastPosition.x;
+			this->collisionMgr.func_ov000_020a917c();
+			this->_3eb = this->_4f8;
+			this->func_ov036_02143474(&data_ov036_021438c8);
+			this->velocity.x = 0;
+			this->_4ee = 1;
+			if (this->_4f2 == 0) {
+				this->_4f2 = 0x1e;
+			}
+		}
+		if (this->collisionMgr.func_01ffe778(0, 0)) {
+			this->_3eb = this->_4f8;
+			this->func_ov036_02143474(&data_ov036_021438c8);
+			this->velocity.x = 0;
+			this->_4ee = 1;
+			if (this->_4f2 == 0) {
+				this->_4f2 = 0x6d;
+			}
+		}
+		if (!this->checkPlayersInOffset(this->_4dc, 0x50000) && this->isState(&data_ov036_021438d8)) {
+			this->func_ov036_02143474(&data_ov036_021438d0);
+		}
+		if (this->direction != this->func_ov000_0209acd4(&this->position) && this->isState(&data_ov036_021438d8)) {
+			this->func_ov036_02143474(&data_ov036_021438d0);
+		}
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+bool Object91::func_ov036_02142c74()
+{
+	if (this->_4fa == 0) {
+		this->_4fa++;
+		this->_4dc = 0x90000;
+		this->modelAnm.init(0, 0, 0x800, 0);
+		if (this->_3eb != 0) {
+			this->modelAnm.frameController.speed = 0x1000;
+			this->velocity.x = 0;
+			this->minVelocity.set(data_ov036_02143568[this->direction], -0x4000, 0);
+			this->accelH = 0x100;
+		} else {
+			this->velocity.set(data_ov036_02143568[this->direction], 0, 0);
+		}
+	} else if (this->_4fa != -1) {
+		if (this->_3eb != 0) {
+			this->updateHorizontalVelocity();
+		}
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (this->updateBottomSensors()) {
+			this->velocity.y = 0;
+			this->func_ov036_0214302c();
+		} else {
+			this->velocity.y = 0;
+			this->position.x = this->lastPosition.x;
+			this->collisionMgr.func_ov000_020a917c();
+			this->_3eb = this->_4f8;
+			this->func_ov036_02143474(&data_ov036_021438c8);
+			this->velocity.x = 0;
+			this->_4ee = 1;
+		}
+		if (this->collisionMgr.func_01ffe778(0, 0)) {
+			this->_3eb = this->_4f8;
+			this->func_ov036_02143474(&data_ov036_021438c8);
+			this->velocity.x = 0;
+			this->_4ee = 1;
+		}
+		if (this->_4f0 == 0 && this->_4f2 == 0) {
+			if (this->func_ov036_02142f74() && this->isState(&data_ov036_021438a8)) {
+				if (this->direction != this->func_ov000_0209acd4(&this->position)) {
+					this->func_ov036_02143474(&data_ov036_021438e8);
+				} else {
+					this->func_ov036_02143474(&data_ov036_021438e0);
+				}
+			}
+		}
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+s32 Object91::onCreate()
+{
+	if (!this->prepareResourcesSafe(0x80, Memory_gameHeap)) {
+		return false;
+	}
+	this->scale.x = 0x1000;
+	this->scale.y = 0x1000;
+	this->scale.z = 0x1000;
+	this->direction = this->func_ov000_0209acd4(&this->position);
+	this->rotation.y = data_ov000_020c4ec8[this->direction];
+	this->centerOffset.set(0, (s32)((this->scale.y * 0xc000LL + 0x800) >> 12), 0);
+	this->activeCollider.init(this, data_ov036_02143590, 0);
+	this->activeCollider.link();
+	this->_4bc.y = (s32)((this->scale.y * 0xc000LL + 0x800) >> 12);
+	this->_4bc.halfWidth = (s32)((this->scale.x * 0xd000LL + 0x800) >> 12);
+	this->_4bc.halfHeight = (s32)((this->scale.y * 0xc000LL + 0x800) >> 12);
+	this->_4bc.x = (s32)((0x800 - (s64)(this->rotation.y << 12)) >> 12);
+	this->activeCollider.rect = this->_4bc;
+	this->collisionMgr.func_ov000_020ab010(this, data_ov036_02143578, 0, data_ov036_02143584, 0);
+	this->_4a0.x = 0;
+	this->_4a0.y = 0x10000;
+	this->_4ac.x = 0;
+	this->_4ac.y = -0x1000;
+	this->_4b9 = 0xff;
+	this->_4b8 = 0;
+	this->_49c = -1;
+	this->minVelocity.set(0x2000, -0x4000, 0);
+	this->accelV = -0x300;
+	this->activeSize.x = 0x80;
+	this->activeSize.y = 0x40;
+	this->viewOffset.x = 0;
+	this->viewOffset.y = 0x20;
+	this->renderSize.x = 0;
+	this->renderSize.y = 0;
+	this->_4d8 = this->position.y;
+	this->_4ec = 0;
+	this->_4f4 = 0;
+	this->_4ee = 0;
+	this->_4f0 = 0;
+	this->_4f2 = 0;
+	this->updateBottomSensors();
+	this->func_ov036_02143474(&data_ov036_021438a0);
+	return true;
+}
+
+bool Object91::func_ov036_021425bc()
+{
+	if (this->_4fa == 0) {
+		this->_4fa++;
+		this->direction ^= 1;
+		this->_4ee = 0;
+		if (this->_3eb != 0) {
+			this->minVelocity.x = 0;
+		} else {
+			this->velocity.x = 0;
+		}
+	} else if (this->_4fa != -1) {
+		if (this->_3eb != 0) {
+			this->updateHorizontalVelocity();
+		}
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (this->updateBottomSensors()) {
+			this->velocity.y = 0;
+			this->func_ov036_0214302c();
+		} else if (this->_3eb != 0) {
+			this->velocity.y = 0;
+			this->position.x = this->lastPosition.x;
+		}
+		this->collisionMgr.func_01ffe778(0, 0);
+		if (this->rotateToTarget((s16 *)data_ov000_020c4ec8, data_ov000_020c4ed0)) {
+			if (this->_4ee != 0) {
+				this->_4f0 = 0x10;
+			} else {
+				this->_4f0 = 0;
+			}
+			this->func_ov036_02143474(&data_ov036_021438a8);
+		}
+		this->_4bc.x = (s32)((0x800 - (s64)(this->rotation.y << 12)) >> 12);
+		this->activeCollider.rect = this->_4bc;
 		this->modelAnm.update();
 	}
 	return true;

@@ -8,7 +8,7 @@ class Object90 : public StageEntity {
 public:
 	ModelAnm modelAnm[2]; // 0x3f4
 	bool (Object90::*_544)(); // 0x544
-	u8 _pad_54c[0x2];
+	s16 _54c; // 0x54c
 	u8 _54e; // 0x54e
 	s8 _54f; // 0x54f
 	s8 _550; // 0x550
@@ -24,11 +24,14 @@ public:
 	virtual bool onHeapCreated();
 	virtual bool onUpdate_0();
 	virtual void onStomped();
-	void func_ov027_0213bff8(PlayerBase *);
+	bool func_ov027_0213bff8(PlayerBase *);
 	bool func_ov027_0213c73c();
 	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
 	bool func_ov027_0213c4fc();
 	virtual s32 onCreate();
+	virtual s32 onRender();
+	bool func_ov027_0213c5a0();
+	inline bool isState(bool (Object90::*state)()) { return this->_544 == state; }
 };
 NTR_SIZE_GUARD(Object90, 0x554);
 

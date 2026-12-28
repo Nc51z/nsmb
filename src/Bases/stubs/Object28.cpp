@@ -1,5 +1,27 @@
 #include "Object28.hpp"
 #include "../Coin.hpp"
+#include "../Player/PlayerBase.hpp"
+
+extern "C" u8 func_02043674(void *, s32, s32, s32, s32);
+extern "C" BOOL func_ov000_020a8d20(CollisionManager *);
+extern "C" void func_ov000_020a4758(ActiveCollider *, s32, s32, s32);
+extern "C" void func_ov010_020ceae0(void *);
+extern bool (Object28::*data_ov025_02141e34)();
+
+extern u32 data_02088bd8;
+extern s32 data_ov025_02141430[];
+extern s32 data_ov025_02141400[];
+extern s32 data_ov025_02141420[];
+extern s32 data_ov025_02141438[];
+extern s32 data_ov025_02141448[];
+extern s32 data_ov025_02141410[];
+extern s32 data_ov025_02141450[];
+extern "C" s32 func_02043b6c(s32, s32);
+extern "C" bool func_020433f8(s16 *, s32, s32);
+static inline bool isInvincible(PlayerBase *player)
+{
+	return player->_79c != 0 || player->_7c1 != 0;
+}
 
 extern bool (Object28::*data_ov025_02141e5c)();
 
@@ -51,7 +73,7 @@ bool Object28::onHeapCreated()
 	return false;
 }
 
-void Object28::func_ov025_0213e604(u32, u32)
+void Object28::func_ov025_0213e604()
 {
 	if (data_02088b94[2] > 0) {
 		this->_d40 = 1;
@@ -249,6 +271,291 @@ void Object28::_22()
 	} else {
 		this->minVelocity.y = -0x1000;
 		this->_42(data_ov025_02141440[this->direction], 0x1800, -0x100, 0);
+	}
+}
+
+bool Object28::func_ov025_0213d98c()
+{
+	if (this->_d49 == 0) {
+		this->_d49++;
+		this->_d38 = 1;
+		this->velocity.set(0, 0, 0);
+		this->minVelocity.x = data_ov025_02141430[this->direction];
+		this->accelH = 0x80;
+	} else if (this->_d49 != -1) {
+		if ((data_02088bd8 & 7) == 0) {
+			u8 side = this->_d4c & 1;
+			this->velocity.y += data_ov025_02141400[side];
+			if (side == 0) {
+				if (this->velocity.y <= data_ov025_02141420[side]) {
+					this->velocity.y = data_ov025_02141420[side];
+					this->_d4c++;
+				}
+			} else {
+				if (this->velocity.y >= data_ov025_02141420[side]) {
+					this->velocity.y = data_ov025_02141420[side];
+					this->_d4c++;
+				}
+			}
+		}
+		Vec3_32 dir(this->velocity);
+		dir.z = 0;
+		dir = this->tryNormalizeVec3(&dir);
+		s16 angle;
+		if (this->direction != 0) {
+			angle = func_02043b6c(dir.x, -dir.y) + 0x4000;
+		} else {
+			angle = func_02043b6c(dir.x, dir.y) - 0x4000;
+		}
+		if (this->_d18 == 0) {
+			func_020433f8(&this->rotation.x, angle, 0x100);
+		} else {
+			func_020433f8(&this->rotation.x, angle, 0x40);
+		}
+		this->updateHorizontalVelocity();
+		this->applyVelocity();
+		this->func_ov025_0213e62c();
+		this->func_ov025_0213ec24();
+		this->func_ov025_0213e604();
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+bool Object28::func_ov025_0213e398()
+{
+	if (this->_d49 == 0) {
+		this->_d49++;
+	} else if (this->_d49 != -1) {
+		if ((data_02088bd8 & 7) == 0) {
+			u8 side = this->_d4c & 1;
+			if (this->_d43 != 0) {
+				this->velocity.y += data_ov025_02141400[side];
+				if (side == 0) {
+					if (this->velocity.y <= data_ov025_02141420[side]) {
+						this->velocity.y = data_ov025_02141420[side];
+						this->_d4c++;
+					}
+				} else {
+					if (this->velocity.y >= data_ov025_02141420[side]) {
+						this->velocity.y = data_ov025_02141420[side];
+						this->_d4c++;
+					}
+				}
+			} else if (this->_d20 != 0) {
+				this->velocity.y += data_ov025_02141438[side];
+				if (this->velocity.y == data_ov025_02141448[side]) {
+					this->_d4c++;
+				}
+			} else {
+				this->velocity.y += data_ov025_02141410[side];
+				if (this->velocity.y == data_ov025_02141450[side]) {
+					this->_d4c++;
+				}
+			}
+		}
+		if (this->_d3c == 0 && this->_d43 == 0) {
+			this->velocity.y = 0;
+		}
+		if (this->_d4b == 0) {
+			Vec3_32 dir(this->velocity);
+			dir.z = 0;
+			dir = this->tryNormalizeVec3(&dir);
+			s16 angle;
+			if (this->direction != 0) {
+				angle = func_02043b6c(dir.x, -dir.y) + 0x4000;
+			} else {
+				angle = func_02043b6c(dir.x, dir.y) - 0x4000;
+			}
+			if (this->_d18 == 0) {
+				func_020433f8(&this->rotation.x, angle, 0x100);
+			} else {
+				func_020433f8(&this->rotation.x, angle, 0x40);
+			}
+			this->func_ov025_0213e604();
+		}
+		this->applyVelocity();
+		this->func_ov025_0213e670();
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+void Object28::func_ov025_0213d2c4()
+{
+	Vec3_32 pos;
+	if (this->_d4a != 0) {
+		pos.x = this->position.x;
+		pos.y = this->position.y;
+		pos.z = this->position.z;
+		Actor *child = Actor::spawnActor(0x42, 8, &pos, NULL, NULL, NULL);
+		if (child != NULL) {
+			this->_4bc[this->_d4a - 1] = child->guid;
+		}
+		this->_d4a--;
+	}
+	if (this->_d14 == 4 || this->_d14 == 5) {
+		this->_4ec[this->_d2c] = this->position.x;
+		this->_8ec[this->_d2c] = this->position.y;
+		this->_d2c++;
+		if (this->_d2c >= 0x100) {
+			this->_d2c = 0;
+		}
+		for (s32 i = 0; i < 5; i++) {
+			if (this->_4bc[i] != 0) {
+				Actor *child = (Actor *)ProcessManager::getObjectByID(this->_4bc[i]);
+				if (child == NULL) {
+					this->_4bc[i] = 0;
+				} else {
+					u16 index = this->_d2c - this->_d2e[i];
+					if ((s16)index < 0) {
+						index += 0x100;
+					}
+					pos.x = this->_4ec[index];
+					pos.y = this->_8ec[index] - 0x8000;
+					pos.z = this->position.z;
+					child->position.x = pos.x;
+					child->position.y = pos.y;
+					child->position.z = pos.z;
+				}
+			}
+		}
+		if (!this->_01()) {
+			this->_3e4 = 1;
+		}
+	}
+}
+
+bool Object28::func_ov025_0213dc38()
+{
+	if (this->_d49 == 0) {
+		this->_d49++;
+		this->accelV = -0x300;
+		this->velocity.set(data_ov025_02141440[this->direction], 0x3000, 0);
+		this->minVelocity.y = -0x4000;
+	} else if (this->_d49 != -1) {
+		Vec3_32 dir(this->velocity);
+		dir.z = 0;
+		dir = this->tryNormalizeVec3(&dir);
+		s16 angle;
+		if (this->direction != 0) {
+			angle = func_02043b6c(dir.x, -dir.y) + 0x4000;
+		} else {
+			angle = func_02043b6c(dir.x, dir.y) - 0x4000;
+		}
+		if (this->_d18 == 0) {
+			func_020433f8(&this->rotation.x, angle, 0x100);
+		} else {
+			func_020433f8(&this->rotation.x, angle, 0x40);
+		}
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (this->position.y <= data_ov000_020cae0c[data_02085a7c]) {
+			this->position.y = data_ov000_020cae0c[data_02085a7c];
+			s32 x;
+			s32 y;
+			this->getDistanceToPlayer((s32)&x, (s32)&y);
+			if ((x < 0 ? -x : x) + 0x40 < 0x80) {
+				this->velocity.y = 0x6000;
+			} else {
+				this->velocity.y = 0x3000;
+			}
+		}
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+s32 Object28::onRender()
+{
+	if (this->_d14 != 3) {
+		func_ov010_020ceae0(this);
+	} else {
+		Vec3_32 pos(this->position);
+		Vec3_16 rot(this->rotation);
+		if (this->_3d2 != 0) {
+			rot.y = this->_49e;
+		}
+		pos.y += 0x8000;
+		this->applyFireballWiggle();
+		this->wrapPosition((u32)&pos, (u32)&rot, 1);
+		MTX::setTranslation(Game_modelMatrix, pos.x, pos.y, pos.z);
+		MTX::rotateY(Game_modelMatrix, rot.y);
+		MTX::translate(Game_modelMatrix, 0, this->_4a0.y, 0);
+		if (this->direction != 0) {
+			MTX::rotateX(Game_modelMatrix, rot.x);
+		} else {
+			MTX::rotateX(Game_modelMatrix, -rot.x);
+		}
+		MTX::translate(Game_modelMatrix, 0, -this->_4a0.y, 0);
+		MTX::rotateZ(Game_modelMatrix, rot.z);
+		this->modelAnm.matrix = Game_modelMatrix;
+		this->modelAnm.render((Vec3_32s *)&this->_35c.x);
+	}
+	return true;
+}
+
+bool Object28::func_ov025_0213ddf0()
+{
+	if (this->_d49 == 0) {
+		this->_d49++;
+		this->_4e8 = data_ov000_020c4ec4[this->direction] << 11;
+		this->_d3a = 0;
+	} else if (this->_d49 != -1) {
+		if (this->_d3a == 0) {
+			u16 angle = this->collisionMgr._8c;
+			this->velocity.x = _FixedMul(this->_4e8, _FixedCos(angle));
+			this->velocity.y = _FixedMul(this->_4e8, _FixedSin(angle));
+			this->velocity.z = 0;
+			this->applyVelocity();
+			this->_d42 = (((u16)this->rotation.x + 0x2000) & 0xc000) >> 14;
+			if (!func_ov000_020a8d20(&this->collisionMgr)) {
+				this->_d3a = 1;
+			}
+			func_02043674(&this->rotation.x, (s16)angle, 8, 0x2000, 0x100);
+			func_ov000_020a4758(&this->activeCollider, this->rotation.x, 0, 0x8000);
+		} else if (func_ov000_020a8d20(&this->collisionMgr)) {
+			this->_d3a = 0;
+		}
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+void Object28::damagePlayer(ActiveCollider *collider, PlayerBase *player)
+{
+	if (this->isState(&data_ov025_02141e34)) {
+		if (this->_340 == 2) {
+			return;
+		}
+		s32 result = this->func_ov000_0209a80c(collider, 0x480, 1, 0);
+		if (result != 0) {
+			if (result == 2) {
+				return;
+			}
+			this->_42(0, 0, -0x300, 1);
+			this->func_ov000_0209cfc4((StageEntity *)player);
+			return;
+		}
+		if (!player->virt_25(this, 0, 0x4000, 0)) {
+			return;
+		}
+		u8 side = this->isInFrontOfTarget(player);
+		this->_3d2 = 2;
+		this->_49e = (&data_ov025_021413f4)[side];
+	} else {
+		if (isInvincible(player)) {
+			return;
+		}
+		if (player->getShellStatus() == 1) {
+			return;
+		}
+		if (!player->virt_25(this, 0, 0x4000, 0)) {
+			return;
+		}
+		u8 side = this->isInFrontOfTarget(player);
+		this->_3d2 = 2;
+		this->_49e = (&data_ov025_021413f4)[side];
 	}
 }
 

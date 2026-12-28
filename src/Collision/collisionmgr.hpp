@@ -16,7 +16,8 @@ class CollisionManager
 	Vec2_32 _64;
 	Vec2_32 _70;
 	u32 _rawr;
-	u8 _pad3[0xe];
+	u8 _pad3[0xc];
+	u16 _8c;
 	s8 _25e;
 	u8 _pad4[40];
 	u8 _b7;

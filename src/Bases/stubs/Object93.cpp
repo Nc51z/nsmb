@@ -149,6 +149,21 @@ bool Object93::func_ov040_02146118()
 	return false;
 }
 
+bool Object93::func_ov040_02145d04(u32 count)
+{
+	func_ov000_020af30c(data_ov000_020cad40, (u16)(this->_4b8.x >> 12), (u16)(-this->_4b8.y >> 12), 0, 0);
+	StageEntity::func_ov000_0209ee64(this->_4b8.x, this->_4b8.y, 2, 1, 0, 3, 7);
+	Vec3_32 pos(this->_4b8);
+	pos.z = this->position.z;
+	func_02022220(&pos);
+	this->_4b8.y -= 0x10000;
+	this->_532++;
+	if (this->_532 >= count) {
+		return true;
+	}
+	return false;
+}
+
 void *Object93::create()
 {
 	return new Object93();

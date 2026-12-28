@@ -1,6 +1,10 @@
 #include "Object78.hpp"
 #include "../Player/PlayerActor.hpp"
 
+extern s8 data_ov013_0213bbc8;
+extern const AcConfig data_ov013_0213b6c0;
+extern s32 data_ov013_0213b680[];
+
 extern s32 data_ov013_0213b6a8[];
 extern s32 data_ov013_0213b6ac[];
 
@@ -136,6 +140,31 @@ s32 Object78::onRender()
 	Ns_3dModelSetAllPolygonID(this->model.model, this->_4f2 + 5);
 	this->model.render(&this->scale);
 	return 1;
+}
+
+s32 Object78::onCreate()
+{
+	if (!this->prepareResourcesSafe(0x60, Memory_gameHeap)) {
+		return false;
+	}
+	data_ov013_0213bbc8 = (s8)(data_ov013_0213bbc8 + 1) % 5;
+	this->_4f2 = data_ov013_0213bbc8;
+	this->activeCollider.init(this, data_ov013_0213b6c0, 0);
+	this->activeCollider.link();
+	this->velocity.x = data_ov013_0213b680[this->direction];
+	this->velocity.y = 0;
+	this->velocity.z = 0;
+	this->_2c6 = 0x2ff0;
+	this->activeSize.x = 0x30;
+	this->activeSize.y = 4;
+	this->viewOffset.x = 0;
+	this->viewOffset.y = 0;
+	this->renderSize.x = 0x30;
+	this->renderSize.y = 4;
+	this->_4bc = 0;
+	this->_4c0 = 0;
+	this->func_ov013_02139088();
+	return true;
 }
 
 void *Object78::create()
