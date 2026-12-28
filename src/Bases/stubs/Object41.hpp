@@ -86,6 +86,7 @@ public:
 	void func_ov071_02176758(u32);
 	void func_ov071_021771c4();
 	virtual s32 onCreate();
+	virtual s32 onRender();
 };
 NTR_SIZE_GUARD(Object41, 0x5b0);
 
