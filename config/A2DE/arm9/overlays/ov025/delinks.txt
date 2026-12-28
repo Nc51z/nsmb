@@ -23,13 +23,9 @@ src/Bases/stubs/Object301.cpp:
     .text       start:0x0213eea8 end:0x0213f074
     .data       start:0x02141a50 end:0x02141b78
 
-src/Bases/stubs/Object144.cpp:
-    .text       start:0x02140ad8 end:0x02140c70
-    .data       start:0x02141ba0 end:0x02141bb8
-
 src/Bases/stubs/Object143.cpp:
-    .text       start:0x02140c70 end:0x02140d3c
-    .data       start:0x02141bb8 end:0x02141bc4
+    .text       start:0x0213f074 end:0x02140d3c
+    .data       start:0x02141ba0 end:0x02141ce4
 
 src/Bases/stubs/Object146.cpp:
     .text       start:0x02140d3c end:0x021413d4
