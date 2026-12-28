@@ -321,10 +321,13 @@ NTR_SIZE_GUARD(Unk_0201b4dc, 0x8c);
 
 class Unk_ov088_0217e550 {
 public:
-	u32 _pad[0xd];
+	Texture texture; // 0x000
+	u8 _pad_08[0x18];
+	Vec3_32 _020; // 0x020
+	u8 _pad_30[0x4];
 
-	Unk_ov088_0217e550();
-	~Unk_ov088_0217e550();
+	inline Unk_ov088_0217e550() {};
+	inline ~Unk_ov088_0217e550() {};
 };
 NTR_SIZE_GUARD(Unk_ov088_0217e550, 0x34);
 
