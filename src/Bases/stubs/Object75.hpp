@@ -6,7 +6,13 @@
 // MainProfileTable slot 75  |  ov079  |  profile @ 0x0217c1c0
 class Object75 : public Unk_ov010_020cee34 {
 public:
-	u8 _pad0[0x14];
+	u8 _4b8; // 0x4b8
+	u8 _4b9; // 0x4b9
+	u8 _pad_4ba[0x2];
+	u32 _4bc; // 0x4bc
+	s32 _4c0; // 0x4c0
+	s32 _4c4; // 0x4c4
+	s32 _4c8; // 0x4c8
 	ActiveCollider _4cc; // 0x4cc
 	ActiveCollider _57c; // 0x57c
 	ActiveCollider _62c; // 0x62c
@@ -47,13 +53,13 @@ public:
 	s32 _dfc; // 0xdfc
 	s32 _e00; // 0xe00
 	s32 _e04; // 0xe04
-	u8 _pad_e08[0x4];
+	s32 _e08; // 0xe08
 	s32 _e0c; // 0xe0c
 	s32 _e10; // 0xe10
 	s32 _e14; // 0xe14
 	s32 _e18; // 0xe18
 	s32 _e1c; // 0xe1c
-	u8 _pad_e20[0x2];
+	u16 _e20; // 0xe20
 	u16 _e22; // 0xe22
 	u8 _e24; // 0xe24
 	u8 _e25; // 0xe25
@@ -98,6 +104,7 @@ public:
 	bool func_ov079_0217a9d8();
 	bool func_ov079_0217ab18();
 	void func_ov079_0217b558(Vec3_32 *, Vec3_32 *, s32, s32, s32, s32);
+	virtual s32 onCreate();
 };
 NTR_SIZE_GUARD(Object75, 0xe28);
 
