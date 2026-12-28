@@ -33,7 +33,16 @@ extern u32 data_ov008_020e943c[];
 extern u32 data_ov008_020e952c[];
 extern fx32 data_ov008_020e956c[];
 extern s32 data_ov008_020e95c8[];
+extern bool data_ov008_020ee384;
+extern s32 data_ov008_020e96d0[][9];
+extern u8 data_ov053_0216e73c[];
+extern u8 data_ov053_0216e75c[];
 extern u8 data_ov008_020ee388;
+extern u32 data_ov008_020e9508[3];
+extern Vec3_32 data_ov008_020ee48c;
+extern u32 data_02085ac4;
+extern u8 data_02085ac8;
+extern s32 data_02088b94[];
 extern u8 data_ov008_020ee38c;
 extern bool data_ov008_020ee394;
 extern u8 data_ov008_020ee398;
@@ -67,6 +76,11 @@ namespace Nitro {
 	void func_0205a094(Ns3dModelData*, u32, u32);
 }
 
+namespace Layout {
+void drawCellMain(u32 cellIdx, const void* oamAttrs, u32 oamFlags, u8 palette, u8 affineSet, const Vec2_32* scale, u16 rot, const s16* rotCenter,
+	u32 oamSettings, s32 x, s32 y);
+}
+
 extern "C" {
 void func_02012314(u32, u32);
 s32 func_02012a20();
@@ -79,6 +93,7 @@ s32 func_ov008_020cdec0();
 u32 func_ov008_020ce12c(u32);
 void func_ov008_020ce22c();
 u32 func_ov008_020ce298(u32 world);
+u32 func_ov008_020ce0d4(u32);
 void func_ov008_020ced20();
 s32 func_020201b8(u32);
 void func_02022a50(u32, Vec3_32*, fx32*, s32);
@@ -102,8 +117,11 @@ bool func_ov008_020daa18(u32 world, WM::NodeLink* link);
 
 using namespace WM;
 
-Vec3_32 data_ov008_020ee63c(0x40c000, 0x8000, 0xc000);
-Vec3_32 data_ov008_020ee64c(0x434000, 0x8000, 0xc000);
+// Flames of the last castle
+Vec3_32 data_ov008_020ee63c[2] = {
+	Vec3_32(0x40c000, 0x8000, 0xc000),
+	Vec3_32(0x434000, 0x8000, 0xc000),
+};
 WmController::TaskFunc data_ov008_020ee65c[20] = {
 	&WmController::func_ov008_020d6e1c,
 	&WmController::func_ov008_020d6a40,
@@ -165,6 +183,14 @@ void func_020122d0(u32, u32, u32);
 
 static inline u16 pressedKeys() {
 	return Input::consoleKeys[Input::localConsoleID][0];
+}
+
+static inline s32 Math_abs(s32 value) {
+	return value < 0 ? -value : value;
+}
+
+static inline s16 sinTbl(s32 index) {
+	return _FixedSinCosTbl[index];
 }
 
 static inline fx32 getNodeX(u32 node) {
@@ -522,6 +548,78 @@ bool WmController::func_ov008_020d2d7c(fx32 target) {
 		}
 		this->issueTask(PathUnlock);
 		return true;
+	}
+	return false;
+
+}
+
+// Starts the scene played after a tower or a castle, or the move to the next world.
+bool WmController::func_ov008_020d2e00() {
+
+	bool spawn = false;
+	u32 world = save.game.currentWorld;
+	u16 worldState = save.game.worldStates[world];
+	if (!(u16)(worldState & 2)) {
+		save.game.worldStates[world] |= 2;
+		this->exitInteractionType = 0;
+		spawn = true;
+	} else if ((WM::state & 0x100) && !data_02085ac8) {
+		u16 flag = wxNodes[save.game.currentWorldNode].flag;
+		if ((u16)(flag & NF_Tower) && !(u16)(worldState & 4)) {
+			save.game.worldStates[world] |= 0x104;
+			this->exitInteractionType = 1;
+			spawn = true;
+		} else if ((u16)(flag & NF_Castle) && !(u16)(worldState & 8)) {
+			save.game.worldStates[world] |= 0x208;
+			this->exitInteractionType = 2;
+			spawn = true;
+		} else if ((u16)(flag & NF_Tower2) && !(u16)(worldState & 0x10)) {
+			save.game.worldStates[world] |= 0x410;
+			this->exitInteractionType = 3;
+			spawn = true;
+		} else if ((u16)(flag & NF_FinalCastle) && !(u16)(worldState & 0x20)) {
+			save.game.worldStates[world] |= 0x820;
+			this->exitInteractionType = 4;
+			spawn = true;
+		}
+	}
+
+	if (spawn) {
+		if (Actor::spawnActor(320, this->exitInteractionType, NULL, NULL, NULL, NULL)) {
+			if (!this->unk22EB) {
+				WM::state |= 1;
+			}
+			this->unk22EB = 0;
+			Actor::spawnActor(320, this->exitInteractionType | 0x10000000, NULL, NULL, NULL, NULL);
+			this->issueTask(Task14);
+			return true;
+		}
+	} else {
+		if ((WM::state & 0x100) && !data_02085ac8) {
+			u16 flag = wxNodes[save.game.currentWorldNode].flag;
+			if ((u16)(flag & NF_Tower) && !(u16)(save.game.worldStates[world] & 0x100)) {
+				save.game.worldStates[world] |= 0x100;
+				this->unk22E0[3] = 2;
+			} else if ((u16)(flag & NF_Castle) && !(u16)(save.game.worldStates[world] & 0x200)) {
+				save.game.worldStates[world] |= 0x200;
+				this->unk22E0[3] = 2;
+			} else if ((u16)(flag & NF_Tower2) && !(u16)(save.game.worldStates[world] & 0x400)) {
+				save.game.worldStates[world] |= 0x400;
+				this->unk22E0[3] = 2;
+			} else if ((u16)(flag & NF_FinalCastle) && !(u16)(save.game.worldStates[world] & 0x800)) {
+				save.game.worldStates[world] |= 0x800;
+				this->unk22E0[3] = 2;
+			}
+		}
+		if ((u16)(wxNodes[save.game.currentWorldNode].flag & NF_Final) && (WM::state & 0x100)) {
+			u32 nextWorld = func_ov008_020ce298(world);
+			if ((WM::state & 0x200) || !(u16)(save.game.worldStates[nextWorld] & WS_Visited)) {
+				data_02085ac4 = nextWorld | 0x3000;
+				WM::state |= 0x400;
+				this->issueTask(Task15);
+				return true;
+			}
+		}
 	}
 	return false;
 
@@ -1530,6 +1628,124 @@ void WmController::func_ov008_020d5294() {
 
 }
 
+// Moves the map enemies.
+void WmController::func_ov008_020d52f0() {
+
+	if (!data_ov008_020ee3d0) {
+		return;
+	}
+
+	BOOL done = TRUE;
+	BOOL hammerBroStep = FALSE;
+	BOOL blockStep = FALSE;
+	for (s32 i = 0; i < 2; i++) {
+		if (this->entityDirs[i] < 0) {
+			continue;
+		}
+		if (this->entityUnk2090[i] == this->entityUnk20A0[i]) {
+			continue;
+		}
+		BOOL arrived = FALSE;
+		this->entityNoRotY[i] = 1;
+		if (this->entityTypes[i] == ET_HammerBro) {
+			fx32 height = this->entityRenderPos[i].y;
+			fx32 step = height - this->lastHeights[i];
+			this->lastHeights[i] = height;
+			if (this->unk22D6[i]) {
+				if (Math_abs(step) < 16) {
+					func_02022b64(data_ov008_020e943c[0], &this->entityRenderPos[i]);
+					this->unk22D6[i] = 0;
+				}
+			} else {
+				if (step > 16) {
+					func_02022b64(data_ov008_020e943c[0], &this->entityRenderPos[i]);
+					this->unk22D6[i] = 1;
+				} else {
+					this->stepParticles[i] = func_02022890(this->stepParticles[i], data_ov008_020e93ec[0], &this->entityRenderPos[i], 0, 0, 0, 0);
+				}
+				if (this->entityModels[i].model.frameController.currentFrame == 0x1000 || this->entityModels[i].model.frameController.currentFrame == 0xe000) {
+					hammerBroStep = TRUE;
+				}
+			}
+		} else {
+			if (this->entityModels[i].model.frameController.currentFrame == 0x1000 || this->entityModels[i].model.frameController.currentFrame == 0xf000) {
+				blockStep = TRUE;
+			}
+		}
+
+		// The enemies out of the screen are faster.
+		u32 node = save.game.mapEntities[save.game.currentWorld][i].node;
+		fx32 cameraX = data_ov008_020ee48c.x;
+		if (Math_abs(cameraX - this->entityRenderPos[i].x) >> 12 < 192) {
+			this->entitySpeed[i] = 0xc00;
+		} else {
+			s32 distance = (Math_abs(cameraX - getNodeX(node)) >> 12) - 192;
+			if (distance < 0) {
+				distance = 0;
+			}
+			this->entitySpeed[i] = (distance / 64 + 1) * 0xc00;
+		}
+
+		if (this->entityDirs[i]) {
+			this->entityUnk2090[i] -= this->entitySpeed[i];
+			if (this->entityUnk2090[i] > this->entityUnk20A0[i]) {
+				done = FALSE;
+			} else {
+				this->entityUnk2090[i] = this->entityUnk20A0[i];
+				arrived = TRUE;
+			}
+		} else {
+			this->entityUnk2090[i] += this->entitySpeed[i];
+			if (this->entityUnk2090[i] < this->entityUnk20A0[i]) {
+				done = FALSE;
+			} else {
+				this->entityUnk2090[i] = this->entityUnk20A0[i];
+				arrived = TRUE;
+			}
+		}
+
+		if (arrived) {
+			s32 step = this->unk22DC[i];
+			if (step < 2 && this->entityStates[i][step] != 0xff) {
+				u8 link = this->entityStates[i][step];
+				this->unk22DC[i]++;
+				this->func_ov008_020d59a8(i, &wxNodes[node].links[link]);
+				done = FALSE;
+			} else {
+				if (this->entityTypes[i] == ET_HammerBro) {
+					this->entityModels[i].init(1);
+					if (this->entityUnk20A8[i] < 0) {
+						this->entityRotY[i] = -0x4000;
+					} else {
+						this->entityRotY[i] = 0x4000;
+					}
+					this->entityUnk2298[i] = 0;
+				}
+				this->entityNoRotY[i] = 0;
+			}
+		}
+	}
+
+	if (hammerBroStep) {
+		func_02012398(25, NULL);
+	}
+	if (blockStep) {
+		func_02012398(28, NULL);
+	}
+	if (!done) {
+		return;
+	}
+	this->func_ov008_020d2b68();
+	if (!this->func_ov008_020d2cf8()) {
+		this->func_ov008_020d2cc8();
+		if (!this->func_ov008_020d2c54()) {
+			this->issueTask(Idle);
+		}
+	}
+	WM::state &= ~ST_EntityMove;
+
+}
+
 void WmController::func_ov008_020d582c() {
 
 	moveEntities();
@@ -2083,6 +2299,380 @@ void WmController::func_ov008_020d6e1c() {
 }
 
 void WmController::pendingDestroy() {}
+
+s32 WmController::onRender() {
+
+	Mat4x3 playerMtx;
+	Mat4x3 worldMtx;
+	s32 i;
+	Vec3_32 pos;
+	Vec3_32 modelScale(0x1000, 0x1000, 0x1000);
+	u32 world = save.game.currentWorld;
+
+	MTX::setTranslation(Game_modelMatrix, this->position);
+	this->playerCursor.matrix = Game_modelMatrix;
+	this->playerCursor.render(&this->scale);
+	this->playerCursor.getNodeMatrix(0, &Game_modelMatrix);
+	playerMtx = Game_modelMatrix;
+	this->cursorPosition.x = Game_modelMatrix.v[3][0];
+	this->cursorPosition.y = Game_modelMatrix.v[3][1];
+	this->cursorPosition.z = Game_modelMatrix.v[3][2];
+
+	if (data_ov008_020ee3ac || this->taskID == CameraMove || this->taskID == CameraReturn || this->taskID == PathUnlock ||
+		this->taskID == SignRemove || this->taskID == Task18 || this->taskID == Task19 || this->taskID == Th2) {
+		data_ov008_020ee48c.set(data_ov008_020ee3e8, 0, this->unk20E4);
+	} else {
+		data_ov008_020ee48c.set(this->cursorPosition.x, 0, 0);
+	}
+
+	// Arrows of the manual camera
+	if (this->manualCameraState & 1) {
+		Layout::drawCellMain(8, data_ov053_0216e73c, 0, 0, 0, NULL, 0, NULL, 0, this->arrowScale.x, 0);
+	}
+	if (this->manualCameraState & 2) {
+		Layout::drawCellMain(9, data_ov053_0216e75c, 0, 0, 0, NULL, 0, NULL, 0, -this->arrowScale.x, 0);
+	}
+
+	MTX::setTranslation(Game_modelMatrix, this->position);
+	this->worldModel.matrix = Game_modelMatrix;
+	this->worldModel.render(&this->scale);
+	worldMtx = Game_modelMatrix;
+
+	if (data_ov008_020ee388) {
+		MTX::multiply(playerMtx, Game_modelMatrix, Game_modelMatrix);
+		if (!(this->unk20C8 & 1) && this->pathReversed) {
+			MTX::rotateY(Game_modelMatrix, -0x8000);
+		}
+		playerMtx = Game_modelMatrix;
+		if (this->playerDirection != 0xff) {
+			for (i = 0; i < 9; i++) {
+				playerMtx.a[i] = data_ov008_020e96d0[this->playerDirection][i];
+			}
+		}
+		this->currentPlayerModel().render(&playerMtx, &this->playerPowerupScale);
+	}
+
+	for (i = 0; i < 2; i++) {
+		if (this->entityDirs[i] < 0) {
+			continue;
+		}
+		Mat4x3 renderMtx;
+		Mat4x3 entityMtx;
+		MTX::setTranslation(Game_modelMatrix, this->position);
+		this->entityCursor[i].matrix = Game_modelMatrix;
+		this->entityCursor[i].render(&this->scale);
+		this->entityCursor[i].getNodeMatrix(0, &Game_modelMatrix);
+		pos.x = Game_modelMatrix.v[3][0];
+		pos.y = Game_modelMatrix.v[3][1];
+		pos.z = Game_modelMatrix.v[3][2];
+		MTX::multiply(Game_modelMatrix, worldMtx, Game_modelMatrix);
+		if (this->entityDirs[i]) {
+			MTX::rotateY(Game_modelMatrix, -0x8000);
+		}
+		entityMtx = Game_modelMatrix;
+		MTX::setTranslation(Game_modelMatrix, pos);
+		MTX::translate(Game_modelMatrix, this->entityOffset[i]);
+		MTX::translate(Game_modelMatrix, this->entityPosition[i]);
+		if (!this->entityNoRotY[i] || wxEntities[i].type == ET_FlyingBlock) {
+			MTX::rotateY(Game_modelMatrix, this->entityRotY[i]);
+			renderMtx = Game_modelMatrix;
+		} else {
+			fx32 m00 = entityMtx.s.m00;
+			fx32 m01 = entityMtx.s.m01;
+			fx32 m02 = entityMtx.s.m02;
+			fx32 m10 = entityMtx.s.m10;
+			fx32 m11 = entityMtx.s.m11;
+			fx32 m12 = entityMtx.s.m12;
+			fx32 m20 = entityMtx.s.m20;
+			fx32 m21 = entityMtx.s.m21;
+			fx32 m22 = entityMtx.s.m22;
+			renderMtx = Game_modelMatrix;
+			renderMtx.s.m00 = m00;
+			renderMtx.s.m01 = m01;
+			renderMtx.s.m02 = m02;
+			renderMtx.s.m10 = m10;
+			renderMtx.s.m11 = m11;
+			renderMtx.s.m12 = m12;
+			renderMtx.s.m20 = m20;
+			renderMtx.s.m21 = m21;
+			renderMtx.s.m22 = m22;
+		}
+		Vec3_32s* renderPos = &this->entityRenderPos[i];
+		renderPos->x = renderMtx.v[3][0];
+		renderPos->y = renderMtx.v[3][1];
+		renderPos->z = renderMtx.v[3][2];
+		this->entityModels[i].render(renderMtx, modelScale, this->entityOffset[i]);
+	}
+
+	if (this->treeModelFileID) {
+		this->treeModel.render(worldMtx, &this->scale);
+	}
+
+	for (i = 0; i < (s32)wxNodeCount; i++) {
+		if (!(u16)(wxNodes[i].flag & NF_Course)) {
+			continue;
+		}
+		if (this->nodeStates[i] == 4) {
+			continue;
+		}
+		pos.x = wxPoints[i].x << 12;
+		pos.y = wxPoints[i].y << 12;
+		pos.z = wxPoints[i].z << 12;
+		MTX::setTranslation(Game_modelMatrix, pos);
+		this->nodeModels[this->nodeStates[i]].render(Game_modelMatrix, &this->scale);
+	}
+
+	for (i = 0; i < 5; i++) {
+		if (this->signStates[i]) {
+			MTX::setTranslation(Game_modelMatrix, this->signPos[i]);
+			MTX::rotate(Game_modelMatrix, this->signRot[i]);
+			this->signModels[i].render(Game_modelMatrix, &this->scale);
+		}
+	}
+
+	for (i = 0; i < 8; i++) {
+		if (!this->toadHouseStates[i]) {
+			continue;
+		}
+		MTX::setTranslation(Game_modelMatrix, this->unk1FB0[i]);
+		u32 node = wxToadHouses[i].node;
+		if (node) {
+			if (this->toadHouseStates[i] & 2) {
+				this->toadHouseModels[3].render(Game_modelMatrix, &this->scale);
+			}
+			if (this->toadHouseStates[i] & 1) {
+				u8 type = wxNodes[node].type;
+				if (type >= NT_ToadHouseRed && type <= NT_ToadHouseYellow) {
+					if (this->toadHouseStates[i] & 4) {
+						modelScale.x = this->unk2030.x;
+						modelScale.y = this->unk2030.y;
+						modelScale.z = this->unk2030.z;
+					} else {
+						modelScale.x = this->scale.x;
+						modelScale.y = this->scale.y;
+						modelScale.z = this->scale.z;
+					}
+					this->toadHouseModels[type - NT_ToadHouseRed].render(Game_modelMatrix, &modelScale);
+				}
+			}
+			if (this->toadHouseStates[i] & 0x20) {
+				this->toadHouseModels[4].render(Game_modelMatrix, &modelScale);
+			}
+		} else {
+			if (this->toadHouseStates[i] & 1) {
+				if (this->toadHouseStates[i] & 4) {
+					modelScale.x = this->unk2030.x;
+					modelScale.y = this->unk2030.y;
+					modelScale.z = this->unk2030.z;
+				} else {
+					modelScale.x = this->scale.x;
+					modelScale.y = this->scale.y;
+					modelScale.z = this->scale.z;
+				}
+				this->toadHouseModels[3].render(Game_modelMatrix, &modelScale);
+				this->toadHouseModels[getNodeState(world, 0, 3)].render(Game_modelMatrix, &modelScale);
+			}
+		}
+	}
+
+	for (i = 0; i < 4; i++) {
+		if (this->fortStates[i] & 1) {
+			MTX::setTranslation(Game_modelMatrix, this->unk1EE4[i]);
+			this->towerCastleModels[i].render(Game_modelMatrix, &this->scale);
+		}
+	}
+
+	if (this->bridgeFlags & 2) {
+		MTX::setTranslation(Game_modelMatrix, this->unk2040);
+		this->bridgeModel.render(Game_modelMatrix, &this->scale);
+	}
+	return 1;
+
+}
+
+s32 WmController::onUpdate() {
+
+	s32 i;
+	Vec3_32 pos;
+
+	data_ov008_020ee414 = FALSE;
+	if (data_ov008_020ee384) {
+		return 1;
+	}
+	this->func_ov008_020d3240();
+	this->playerCursor.frameController.currentFrame = this->playerCursorFrame;
+
+	for (i = 0; i < 2; i++) {
+		if (this->envParticleIDs[i] != -1) {
+			this->envEmitterIDs[i] = func_02022890(this->envEmitterIDs[i], this->envParticleIDs[i], &this->position, 0, 0, 0, 0);
+		}
+	}
+	for (i = 0; i < 2; i++) {
+		for (s32 j = 0; j < 3; j++) {
+			this->flamesEmitterIDs[i][j] = func_02022890(this->flamesEmitterIDs[i][j], data_ov008_020e9508[j], &data_ov008_020ee63c[i], 0, 0, 0, 0);
+		}
+	}
+
+	if (this->worldMatAnimFileID) {
+		this->worldMatAnim.update();
+	}
+	if (this->worldTexSRTFileID) {
+		this->worldTexSRT.update();
+	}
+	if (this->worldTexAnimFileID) {
+		this->worldTexAnim.update();
+	}
+
+	// The trees move with the music.
+	if (this->treeModelFileID) {
+		if (this->treeMusicSyncStart) {
+			if (data_02088b94[2] == 1) {
+				if (this->treeBoneAnimFileID) {
+					this->treeBoneAnim.init(0, FrameCtrl::Standard, 0x1000, 0);
+					this->treeBoneAnim.setFrame(0);
+				}
+				if (this->treeTexAnimFileID) {
+					this->treeTexAnim.init(0, FrameCtrl::Standard, 0x1000, 0);
+					this->treeTexAnim.setFrame(0);
+				}
+			}
+		} else {
+			if (data_02088b94[2] == 1) {
+				this->treeMusicSyncStart = 1;
+			} else {
+				if (this->treeBoneAnimFileID && this->treeBoneAnim.frameController.finished()) {
+					this->treeBoneAnim.init(0, FrameCtrl::Standard, 0x1000, 0);
+					this->treeBoneAnim.setFrame(0);
+				}
+				if (this->treeTexAnimFileID && this->treeTexAnim.frameController.finished()) {
+					this->treeTexAnim.init(0, FrameCtrl::Standard, 0x1000, 0);
+					this->treeTexAnim.setFrame(0);
+				}
+			}
+		}
+		if (!this->unk22F6) {
+			if (this->treeBoneAnimFileID) {
+				this->treeBoneAnim.update();
+			}
+			if (this->treeTexAnimFileID) {
+				this->treeTexAnim.update();
+			}
+		}
+	}
+
+	for (i = 0; i < 4; i++) {
+		this->nodeTexAnims[i].update();
+	}
+
+	for (i = 0; i < 4; i++) {
+		if (this->fortStates[i] & 0x1e) {
+			if (this->fortStates[i] & 2) {
+				if (GlobalFader.isComplete()) {
+					this->towerCastleModels[i].frameController.update();
+					if (this->fortStates[i] & 0x20) {
+						this->fortStates[i] &= ~0x20;
+						func_02012398(29, NULL);
+					}
+					u32 landFrame = 20;
+					u32 frame = this->towerCastleModels[i].frameController.getFrame();
+					if (i >= 2) {
+						landFrame = 21;
+					}
+					if (landFrame == frame) {
+						pos = this->unk1EE4[i];
+						pos.y += 0x3c000;
+						func_02022b64(24, &pos);
+						func_02022b64(2, &pos);
+						func_02012398(35, NULL);
+					} else if (frame == 35) {
+						if (save.game.currentWorld != 7 || save.game.currentWorldNode != 6) {
+							WM::state |= 1;
+						}
+					}
+					if (this->towerCastleModels[i].frameController.finished()) {
+						this->unk22FA = 1;
+						this->fortStates[i] &= ~2;
+						this->fortStates[i] |= 4;
+						this->towerCastleModels[i].init(1, 0, 0x1000, 0);
+						if ((u16)(wxNodes[save.game.currentWorldNode].flag & NF_W8Castle)) {
+							data_ov008_020ee3e8 = this->cursorPosition.x;
+							this->issueTask(Task18);
+						}
+					}
+				}
+			} else {
+				this->towerCastleModels[i].frameController.update();
+				if ((this->fortStates[i] & 0x18) && this->towerCastleModels[i].frameController.finished()) {
+					this->fortStates[i] &= ~0x1e;
+					if (this->fortStates[i] & 0x40) {
+						this->towerCastleModels[i].init(1, 0, 0x1000, 0);
+						this->fortStates[i] |= 4;
+					} else {
+						this->towerCastleModels[i].init(0, FrameCtrl::Standard, 0x1000, 0);
+					}
+				}
+			}
+		}
+	}
+
+	this->currentPlayerModel().update(this->unk20C8);
+
+	for (i = 0; i < 2; i++) {
+		if (this->entityDirs[i] < 0) {
+			continue;
+		}
+		this->entityCursor[i].frameController.currentFrame = this->entityUnk2090[i];
+		this->entityModels[i].update();
+		if (this->entityNoRotY[i]) {
+			continue;
+		}
+		if (wxEntities[i].type == ET_FlyingBlock) {
+			this->entityUnk2298[i] += 0x200;
+			u16 angle = this->entityUnk2298[i];
+			fx32 size = func_ov008_020ce0d4(1);
+			this->entityPosition[i].x = _FixedMul(size, _FixedCos(angle));
+			this->entityPosition[i].z = _FixedMul(size / 2, _FixedSin(angle));
+		} else {
+			if (this->entityUnk2298[i] != 0) {
+				if (this->entityRotY[i] == 0 && this->unk2294[i] != 0) {
+					this->unk2294[i]--;
+				} else {
+					this->entityRotY[i] += this->entityUnk2298[i];
+				}
+				if (this->entityUnk2298[i] < 0) {
+					if (this->entityRotY[i] < -0x4000) {
+						this->entityRotY[i] = -0x4000;
+						this->entityUnk2298[i] = 0;
+					}
+				} else {
+					if (this->entityRotY[i] > 0x4000) {
+						this->entityRotY[i] = 0x4000;
+						this->entityUnk2298[i] = 0;
+					}
+				}
+			} else {
+				this->entityPosition[i].x += this->entityUnk20A8[i];
+				if (this->entityUnk20A8[i] < 0) {
+					if (this->entityPosition[i].x < -0xf000) {
+						this->entityPosition[i].x = -0xf000;
+						this->entityUnk20A8[i] = 0xc00;
+						this->entityUnk2298[i] = 0x400;
+						this->unk2294[i] = 0;
+					}
+				} else {
+					if (this->entityPosition[i].x > 0xf000) {
+						this->entityPosition[i].x = 0xf000;
+						this->entityUnk20A8[i] = -0xc00;
+						this->entityUnk2298[i] = -0x400;
+						this->unk2294[i] = 0;
+					}
+				}
+			}
+		}
+	}
+	return 1;
+
+}
 
 s32 WmController::onDestroy() {
 	return 1;

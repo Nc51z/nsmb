@@ -59,6 +59,8 @@ public:
 
 	static void* create();
 
+	virtual s32 onUpdate() override;
+	virtual s32 onRender() override;
 	virtual s32 onDestroy() override;
 	virtual void pendingDestroy() override;
 
@@ -78,6 +80,7 @@ public:
 	bool func_ov008_020d2cf8();
 	bool func_ov008_020d2d40();
 	bool func_ov008_020d2d7c(fx32 target);
+	bool func_ov008_020d2e00();
 	void func_ov008_020d3240();
 	bool func_ov008_020d4d00();
 	void func_ov008_020d5140(u32 point);
@@ -188,11 +191,10 @@ public:
 	s32 entityDirs[2];
 	u32 unk2088;
 	u32 unk208C;
-	u32 entityUnk2090[2];
-	u32 unk2098;
-	u32 unk209C;
-	u32 entityUnk20A0[2];
-	u32 entityUnk20A8[2];
+	fx32 entityUnk2090[2];
+	fx32 entitySpeed[2];
+	fx32 entityUnk20A0[2];
+	fx32 entityUnk20A8[2];
 	BOOL pathReversed;
 	u32 unk20B4;
 
@@ -253,8 +255,8 @@ public:
 	u32 castleModelFileID;
 
 	s16 entityRotY[2];
-	u16 unk2294[2];
-	u16 entityUnk2298[2];
+	s16 unk2294[2];
+	s16 entityUnk2298[2];
 
 	u16 cursorAngle;
 	u16 unk229E;
