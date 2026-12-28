@@ -11,10 +11,12 @@ public:
 	bool (Object65::**_4b0)(); // 0x4b0
 	ActiveCollider _4b4[32]; // 0x4b4
 	Vec3_32 _1ab4[32]; // 0x1ab4
-	u8 _pad_1cb4[0x6];
+	u8 _pad_1cb4[0x4];
+	s16 _1cb8; // 0x1cb8
 	u16 _1cba; // 0x1cba
 	u16 _1cbc; // 0x1cbc
-	u8 _pad_1cbe[0x4];
+	u16 _1cbe; // 0x1cbe
+	u16 _1cc0; // 0x1cc0
 	s8 _1cc2; // 0x1cc2
 	u8 _pad_1cc3[0x1];
 
@@ -34,6 +36,7 @@ public:
 	virtual bool onHeapCreated();
 	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
 	virtual s32 onRender();
+	virtual s32 onCreate();
 };
 NTR_SIZE_GUARD(Object65, 0x1cc4);
 

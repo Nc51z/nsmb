@@ -1,6 +1,8 @@
 #include "Object65.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern const AcConfig data_ov024_0213f230;
+
 static inline void setRectPosition(FxRect &rect, s32 x, s32 y)
 {
 	rect.x = x;
@@ -125,6 +127,51 @@ s32 Object65::onRender()
 			this->model.render(&this->scale);
 		}
 	}
+	return true;
+}
+
+s32 Object65::onCreate()
+{
+	if (!this->prepareResourcesSafe(0x60, Memory_gameHeap)) {
+		return false;
+	}
+	this->position.z = 0x80000;
+	u32 options = this->settings;
+	this->_1cb8 = 0;
+	this->_1cbc = (options >> 4) & 0xf;
+	this->_1cbe = (options >> 8) & 0xf;
+	this->_1cc0 = (options >> 12) & 1;
+	this->_1cba = options & 0xf;
+	this->scale.set(0x1000);
+	u8 i;
+	u16 count = this->_1cba;
+	if (this->_1cbc == 1) {
+		count *= 2;
+	}
+	this->activeCollider.init(this, data_ov024_0213f230, 0);
+	this->activeCollider.rect.x = 0;
+	this->activeCollider.rect.y = 0x8000;
+	this->activeCollider.rect.halfWidth = 0x8000;
+	this->activeCollider.rect.halfHeight = 0x8000;
+	this->activeCollider.link();
+	for (i = 0; i < count; i++) {
+		this->_4b4[i].init(this, data_ov024_0213f230, 0);
+		this->_4b4[i].link();
+	}
+	s32 radius = 0xc;
+	for (i = 0; i < this->_1cba; i++) {
+		u16 current = this->_1cb8;
+		this->_1ab4[i].x = radius * _FixedCos(current);
+		this->_1ab4[i].y = radius * _FixedSin(current);
+		if (this->_1cbc == 1) {
+			s16 angle = this->_1cb8 + 0x8000;
+			u16 opposite = angle;
+			this->_1ab4[i + this->_1cba].x = radius * _FixedCos(opposite);
+			this->_1ab4[i + this->_1cba].y = radius * _FixedSin(opposite);
+		}
+		radius += 0xc;
+	}
+	this->func_ov024_0213ef68(&data_ov024_0213fac0);
 	return true;
 }
 
