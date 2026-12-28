@@ -1,23 +1,24 @@
 #include "Object192.hpp"
 #include "../Player/PlayerActor.hpp"
+#include "GeometryPorts.hpp"
 
 extern Mat4x3 data_02085b20;
 extern const AcConfig data_ov049_02147f5c;
 extern "C" {
-	void func_ov049_02147094(void *, s32);
-	void func_ov049_021470bc(void *, void *);
+	extern u8 data_ov010_0212acf0[];
+	void func_ov010_020f5d4c(void *);
+	void func_ov010_020f5d70(Vec3_32 *, void *);
+	void func_ov010_020f5f90(void *, void *, u32, u32, u32);
+	u32 func_ov010_020f5fc4(void *, u32);
+	u32 func_ov010_020f5ff0(void *, u32);
 	bool func_ov010_020dae94(void *);
-	void func_ov049_02147174(void *, s32, s32, s32);
 	void func_02022134(s32, void *);
 }
 
 extern "C" bool func_0201c01c(void *);
 extern "C" bool func_0201c080(void *);
 
-extern "C" bool func_ov049_021471a0(void *);
-
 extern "C" bool func_ov010_020daecc();
-extern "C" void func_ov049_021471c4();
 
 s32 Object192::onDestroy()
 {
@@ -31,7 +32,7 @@ void Object192::func_ov049_02147ea8()
 
 bool Object192::loadResources()
 {
-	func_ov049_021471c4();
+	Object192Sprite::loadResources();
 	return func_ov010_020daecc();
 }
 
@@ -52,7 +53,7 @@ void Object192::damagePlayer(ActiveCollider *, PlayerBase *)
 
 bool Object192::onHeapCreated()
 {
-	return func_ov049_021471a0(&this->texturePair);
+	return this->sprite.load();
 }
 
 void Object192::func_ov049_02147ce4()
@@ -110,7 +111,7 @@ bool Object192::onUpdate_0()
 		return true;
 	}
 	this->updateState(0);
-	func_ov049_02147094(&this->texturePair, this->_588);
+	this->sprite.setHeight(this->_588);
 	RotatingPlatform *platforms = this->rotatingPlatform;
 	platforms[0].update();
 	platforms[1].update();
@@ -122,7 +123,7 @@ void Object192::func_ov049_02147e78()
 {
 	Nitro::func_01ff9010();
 	Nitro::func_02062418(&data_02085b20);
-	func_ov049_021470bc(&this->texturePair, &this->position);
+	this->sprite.render(&this->position);
 }
 
 void Object192::func_ov049_02147d38(ActiveCollider *collider, ActiveCollider *other)
@@ -272,7 +273,7 @@ s32 Object192::onCreate()
 	platforms[2].flags |= 0x4400;
 	this->func_ov049_02147c94(Vec2_32(0, half), half + 0x21000);
 	s32 baseHeight = (s32)tiles << 16;
-	func_ov049_02147174(&this->texturePair, maxHeight > height ? maxHeight : height, baseHeight, width);
+	this->sprite.init(maxHeight > height ? maxHeight : height, baseHeight, width);
 	this->_598 = 0;
 	this->activeCollider.init(this, data_ov049_02147f5c, 0);
 	if (maxHeight > baseHeight) {
@@ -382,4 +383,170 @@ bool Object192::func_ov049_021478ec(u32 arg)
 		}
 	}
 	return true;
+}
+
+void Object192Sprite::loadResources()
+{
+	Object192Cap::loadResources();
+	Object192Stem::loadResources();
+}
+
+bool Object192Sprite::load()
+{
+	if (!this->cap.load()) {
+		return false;
+	}
+	return this->stem.load();
+}
+
+void Object192Sprite::init(s32 length, s32 height, s32 width)
+{
+	this->length = length;
+	this->height = height;
+	this->cap.init((height >> 1) + 0x10000, width);
+	this->stem.init();
+}
+
+void Object192Sprite::render(const Vec3_32 *position)
+{
+	GEOMETRY_PORT(0x04000444) = 0;
+	{
+		Vec3_32 capPosition(*position);
+		capPosition.y += this->height >> 1;
+		this->cap.render(&capPosition);
+	}
+	GEOMETRY_PORT(0x04000448) = 1;
+	Vec3_32 stemPosition(*position);
+	stemPosition.z -= 0x400;
+	this->stem.render(&stemPosition, this->length, this->height);
+}
+
+void Object192Sprite::setHeight(s32 height)
+{
+	this->cap.setHeight((height >> 1) + 0x10000);
+	this->height = height;
+}
+
+void Object192Stem::loadResources()
+{
+	FS::Cache::loadFile(0x541, false);
+}
+
+bool Object192Stem::load()
+{
+	if (this->texture.load(FS::Cache::getFile(0x541))) {
+		return true;
+	}
+	return false;
+}
+
+void Object192Stem::init()
+{
+	u32 image = func_ov010_020f5ff0(&this->texture, 0);
+	this->topImage = image;
+	this->stemImage = (image & 0xfc700000) | (((image & 0xffff) + 0x20) & 0xffff) | 0x820000;
+	this->palette = func_ov010_020f5fc4(&this->texture, 0);
+}
+
+void Object192Stem::render(Vec3_32 *position, s32 length, s32 height)
+{
+	func_ov010_020f5d70(position, data_ov010_0212acf0);
+	s16 coord = length >> 8;
+	s16 y = height >> 6;
+	GEOMETRY_PORT(0x040004ac) = this->palette;
+	GEOMETRY_PORT(0x040004a8) = this->stemImage;
+	beginQuads();
+	textureCoord((u16)coord << 16);
+	vertex(-0x200, 0, 0);
+	textureCoord((u16)coord << 16 | 0x100);
+	vertexXY(0x200, 0);
+	textureCoord(0x100);
+	vertexXY(0x200, y);
+	textureCoord(0);
+	vertexXY(-0x200, y);
+	endVertices();
+	s16 top = y + 0x400;
+	GEOMETRY_PORT(0x040004a8) = this->topImage;
+	beginQuads();
+	textureCoord(0x1000000);
+	vertexXY(-0x200, y);
+	textureCoord(0x1000100);
+	vertexXY(0x200, y);
+	textureCoord(0x100);
+	vertexXY(0x200, top);
+	textureCoord(0);
+	vertexXY(-0x200, top);
+	endVertices();
+}
+
+void Object192Cap::loadResources()
+{
+	FS::Cache::loadFile(0x533, false);
+}
+
+bool Object192Cap::load()
+{
+	if (this->texture.load(FS::Cache::getFile(0x533))) {
+		return true;
+	}
+	return false;
+}
+
+void Object192Cap::setHeight(s32 height)
+{
+	this->top = (height + 0x11000) >> 6;
+	this->bottom = (height - 0x7000) >> 6;
+}
+
+void Object192Cap::init(s32 height, s32 width)
+{
+	this->setHeight(height);
+	s32 x = ((u32)(-width << 15) >> 6) - 0x400;
+	this->left = x;
+	x += 0x400;
+	this->right = x + (width << 10);
+	func_ov010_020f5f90(&this->texture, this->parameters, 0x50000, 0, 0);
+}
+
+void Object192Cap::render(Vec3_32 *position)
+{
+	func_ov010_020f5d70(position, data_ov010_0212acf0);
+	func_ov010_020f5d4c(this->parameters);
+	beginQuads();
+	s16 top = this->top;
+	s16 bottom = this->bottom;
+	s16 x = this->left;
+	s16 next = x + 0x400;
+	textureCoord(0);
+	vertex(x, top, 0);
+	textureCoord(0x1800000);
+	vertexXY(x, bottom);
+	textureCoord(0x1800100);
+	vertexXY(next, bottom);
+	textureCoord(0x100);
+	vertexXY(next, top);
+	s16 right = this->right;
+	x = next;
+	while (x < right) {
+		textureCoord(0x100);
+		vertexXY(x, top);
+		s16 next = x + 0x400;
+		textureCoord(0x1800100);
+		vertexXY(x, bottom);
+		textureCoord(0x1800200);
+		vertexXY(next, bottom);
+		textureCoord(0x200);
+		vertexXY(next, top);
+		x = next;
+	}
+	next = x + 0x400;
+	textureCoord(0x700);
+	vertexXY(x, top);
+	textureCoord(0x1800700);
+	vertexXY(x, bottom);
+	textureCoord(0x1800800);
+	vertexXY(next, bottom);
+	textureCoord(0x800);
+	vertexXY(next, top);
+	endVertices();
 }
