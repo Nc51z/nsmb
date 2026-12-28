@@ -112,7 +112,7 @@ void Actor::postRender(u32 a)
 	Base::postRender(a);
 }
 
-u32 Actor::getActorCount(u8 a)
+u32 Actor::getActorCount(u16 a)
 {
 	Base *prev;
 	u32 i = 0;

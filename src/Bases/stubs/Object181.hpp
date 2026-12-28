@@ -10,8 +10,13 @@ public:
 	RotatingPlatform rotatingPlatform[4]; // 0x534
 
 	static void *create();
+	static bool loadResources();
 	inline Object181() {};
 	inline ~Object181() {};
+
+	virtual s32 onCreate();
+	virtual s32 onRender();
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object181, 0x6f4);
 

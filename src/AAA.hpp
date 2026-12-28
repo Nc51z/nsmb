@@ -240,6 +240,7 @@ class Fader
 	u8 fadingType; /* 5C2 */
 	u8 _5c3;
 	u8 _5c4;
+	u8 _5c5;
 
 	static Fader *current;
 
@@ -252,6 +253,7 @@ class Fader
 	bool func_02007c68();
 	void func_02007df0(u32);
 	bool func_02007cb0();
+	void func_02007b90();
 	void func_02007bd8();
 	void func_02007bfc();
 	void func_02007c44();

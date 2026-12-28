@@ -4,6 +4,8 @@
 #include "Object35.hpp"
 #include "../Player/PlayerActor.hpp"
 
+extern s32 data_ov019_0213705c[];
+
 extern "C" bool func_01fff93c(CollisionManager *, u32);
 extern "C" s32 func_0200acc4(u32);
 extern s32 data_ov019_0213706c[];
@@ -1777,6 +1779,18 @@ void Object43::func_ov019_02135aa0()
 		return;
 	}
 	this->func_ov019_021366b8(data_ov019_02137348);
+}
+
+void Object43::func_ov019_021329c0(StageEntity *entity)
+{
+	Game::getPlayer(0);
+	Vec2_32 speed;
+	s32 factor = (((Wifi::random() & 0x7fff) * 5) >> 15) + 5;
+	factor *= data_ov000_020c4ec4[this->_8bb];
+	speed.set(factor * 0x500 + data_ov019_0213705c[this->_8bb], 0x3800);
+	entity->direction = this->_8bb;
+	entity->rotation.y = this->_84c.y;
+	entity->velocity.set(speed.x, speed.y, 0);
 }
 
 void *Object43::create()

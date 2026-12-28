@@ -322,7 +322,7 @@ s32 Object113::onCreate()
 	this->minVelocity.z = 0;
 	this->_4b9 = 0xff;
 	this->_4b8 = 0;
-	*(s8 *)&this->Unk_ov010_020cee34::_pad0[0] = -1;
+	this->Unk_ov010_020cee34::_49c = -1;
 	this->_3e9 = 1;
 	this->_57e = 0;
 	this->_580 = 0;
@@ -1388,8 +1388,8 @@ bool Object113::func_ov028_0213f328()
 			this->_5c0 = 1;
 		}
 		if (this->_5ac == 0) {
-			player->velH = 0;
 			player->st1 |= 0x80;
+			player->velH = 0;
 			if (player->collisionMgr._rawr & 0x1f40) {
 				func_ov010_0211f34c(player);
 				data_ov000_020ca880 |= 1;

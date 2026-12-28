@@ -974,7 +974,7 @@ void Object126::damagePlayer(ActiveCollider *collider, PlayerBase *player)
 
 void Object126::func_ov077_0217c0e8()
 {
-	Vec3_32s step;
+	Vec3_32 step;
 	step.x = (this->position.x - this->_1350.x) / 3;
 	step.y = (this->position.y - this->_1350.y) / 3;
 	s32 z;

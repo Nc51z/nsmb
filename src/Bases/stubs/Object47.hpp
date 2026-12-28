@@ -8,7 +8,9 @@
 class Object47 : public StageEntity {
 public:
 	Texture texture; // 0x3f4
-	u8 _pad0[0x30];
+	u8 _pad_3fc[0x2c];
+	s16 _428; // 0x428
+	u8 _pad_42a[0x2];
 	Model _42c; // 0x42c
 	Model _4bc; // 0x4bc
 	bool (Object47::**_54c)(); // 0x54c
@@ -19,14 +21,16 @@ public:
 	s32 _5f0[2]; // 0x5f0
 	s32 _5f8[2]; // 0x5f8
 	s32 _600[2]; // 0x600
-	u8 _pad_608[0xc0];
+	s32 _608[16]; // 0x608
+	s32 _648[16]; // 0x648
+	s32 _688[16]; // 0x688
 	s16 _6c8[16]; // 0x6c8
 	u8 _pad_6e8[0x4];
 	s32 _6ec; // 0x6ec
-	u8 _pad_6f0[0x4];
+	u32 _6f0; // 0x6f0
 	s16 _6f4; // 0x6f4
 	u16 _6f6; // 0x6f6
-	u8 _pad_6f8[0x2];
+	u16 _6f8; // 0x6f8
 	u16 _6fa; // 0x6fa
 	u8 _6fc[2]; // 0x6fc
 	s8 _6fe; // 0x6fe
@@ -60,6 +64,8 @@ public:
 
 	virtual bool onHeapCreated();
 	virtual s32 onCreate();
+	void func_ov100_021882d0();
+	virtual s32 onRender();
 };
 NTR_SIZE_GUARD(Object47, 0x704);
 

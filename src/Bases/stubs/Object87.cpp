@@ -1,5 +1,13 @@
 #include "Object87.hpp"
 #include "../Player/PlayerBase.hpp"
+#include "../Player/PlayerActor.hpp"
+
+extern "C" void func_ov010_0211f274(PlayerBase *, u32);
+extern bool (PlayerActor::*data_ov054_0216d3a4)();
+static inline bool isState(PlayerActor *player, bool (PlayerActor::*state)())
+{
+	return player->state == state;
+}
 
 extern "C" void func_0201e864(u32, u32);
 extern "C" void func_0201e744(u32);
@@ -122,6 +130,54 @@ void Object87::func_ov054_021564c0(PlayerBase *player)
 	}
 	func_0201e35c(data_0208b084, player->linked_player);
 	player->func_ov011_0212bfec();
+}
+
+bool Object87::func_ov054_02156274()
+{
+	if ((u16)(this->activeCollider._1c0 & 1) != 0) {
+		PlayerActor *player = (PlayerActor *)func_ov000_020a3d68(&this->activeCollider);
+		if (this->_40c == 0 && player->powerup == 3) {
+			return false;
+		}
+		if (this->_416 == 1 && (player->_778 & 0x10000) == 0) {
+			return false;
+		}
+		if (player->_7b0 != 0) {
+			return false;
+		}
+		if (this->_416 != 3 && this->_41e != 0) {
+			this->_420 = 2;
+			func_ov010_0211f274(player, 1);
+			this->actorCategory &= ~4;
+			data_ov000_020ca8d0 |= 1;
+			this->func_ov054_021564c0(this->_404);
+			return true;
+		}
+		if (isState(player, data_ov054_0216d3a4)) {
+			if (this->_41c == 0) {
+				this->_41a = 0x58;
+				this->_41c = 2;
+				this->_420 = 1;
+				this->_404 = player;
+				func_ov010_0211f274(player, 1);
+				this->actorCategory &= ~4;
+				data_ov000_020ca8d0 |= 1;
+			}
+		} else if (this->_41c == 0) {
+			this->_41a = 0xa;
+			this->_41c = 3;
+			this->_420 = 1;
+			this->_404 = player;
+			func_ov010_0211f274(player, 1);
+			this->actorCategory &= ~4;
+			data_ov000_020ca8d0 |= 1;
+			Vec3_32 *position = &player->position;
+			Vec3_32 pos(*position);
+			func_02012290(0x16a, &pos);
+		}
+		return true;
+	}
+	return false;
 }
 
 void *Object87::create()

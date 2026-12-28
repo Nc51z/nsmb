@@ -20,10 +20,15 @@ public:
 	ActiveCollider _bac; // 0xbac
 	u8 _pad_c5c[0x10];
 	FxRect _c6c; // 0xc6c
-	u8 _pad_c7c[0x80];
+	FxRect _c7c[6]; // 0xc7c
+	u8 _pad_cdc[0x10];
+	FxRect _cec; // 0xcec
 	Actor *_cfc; // 0xcfc
 	bool (Object75::*_d00)(); // 0xd00
-	u8 _pad_d08[0x10];
+	s32 _d08; // 0xd08
+	s32 _d0c; // 0xd0c
+	s32 _d10; // 0xd10
+	s32 _d14; // 0xd14
 	Vec3_32 _d18; // 0xd18
 	Vec3_32 _d28; // 0xd28
 	Vec3_32 _d38; // 0xd38
@@ -45,7 +50,7 @@ public:
 	u8 _pad_e08[0x4];
 	s32 _e0c; // 0xe0c
 	s32 _e10; // 0xe10
-	u8 _pad_e14[0x4];
+	s32 _e14; // 0xe14
 	s32 _e18; // 0xe18
 	s32 _e1c; // 0xe1c
 	u8 _pad_e20[0x2];
@@ -91,6 +96,8 @@ public:
 	bool func_ov079_0217a8b4();
 	bool func_ov079_0217ad40();
 	bool func_ov079_0217a9d8();
+	bool func_ov079_0217ab18();
+	void func_ov079_0217b558(Vec3_32 *, Vec3_32 *, s32, s32, s32, s32);
 };
 NTR_SIZE_GUARD(Object75, 0xe28);
 

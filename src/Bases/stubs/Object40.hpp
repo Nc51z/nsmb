@@ -58,7 +58,7 @@ public:
 
 	static void *create();
 	static bool loadResources();
-	static void func_ov042_0214e420(Vec3_32 *, u32);
+	static Object40 *func_ov042_0214e420(Vec3_32 *, u32);
 	inline Object40() {};
 	inline ~Object40() {};
 

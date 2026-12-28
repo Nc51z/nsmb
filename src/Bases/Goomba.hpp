@@ -5,25 +5,33 @@ class Goomba : public StageEntity
 {
 public:
 	bool (Goomba::*_3f4)(s32); // 0x3f4
-	u8 _pad_3fc[0x10];
+	FxRect _3fc; // 0x3fc
 	s32 _40c; // 0x40c
-	u8 _pad_410[0xc];
+	s32 _410; // 0x410
+	s32 _414; // 0x414
+	u8 _pad_418[0x4];
 	s32 _41c; // 0x41c
 	s32 _420; // 0x420
 	u8 _pad_424[0x4];
 	s32 _428; // 0x428
 	s16 _42c; // 0x42c
-	u8 _pad_42e[0x12];
+	u8 _pad_42e[0x6];
+	u16 _434; // 0x434
+	u8 _pad_436[0xa];
 	u16 _440; // 0x440
 	u16 _442; // 0x442
 	u16 _444; // 0x444
 	u16 _446; // 0x446
-	u8 _pad_448[0xa];
+	u16 _448; // 0x448
+	u16 _44a; // 0x44a
+	u16 _44c; // 0x44c
+	u16 _44e; // 0x44e
+	u16 _450; // 0x450
 	u16 _452; // 0x452
 	u16 _454; // 0x454
 	u16 _456; // 0x456
 	u8 _458; // 0x458
-	u8 _pad_459[0x1];
+	u8 _459; // 0x459
 	s8 _45a; // 0x45a
 	u8 _pad_45b[0x1];
 
@@ -49,6 +57,9 @@ public:
 	bool func_ov010_020e0f60(s32);
 	bool func_ov010_020e0d98(s32);
 	virtual void _46(PlayerBase *, s32);
+	virtual void entityCollision();
+	bool func_ov010_020e1060(s32);
+	virtual s32 onCreate();
 };
 NTR_SIZE_GUARD(Goomba, 0x45c);
 

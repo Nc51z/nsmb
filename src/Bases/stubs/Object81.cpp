@@ -2,6 +2,18 @@
 #include "Object122.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern s32 data_ov035_02143a08[];
+extern s32 data_ov035_02143a00[];
+extern bool (Object81::*data_ov035_02143ad0)();
+extern bool (Object81::*data_ov035_02143ac8)();
+extern bool (Object81::*data_ov035_02143ac0)();
+extern bool (Object81::*data_ov035_02143a88)();
+extern bool (Object81::*data_ov035_02143a90)();
+
+extern bool (Object81::*data_ov035_02143ab0)();
+extern bool (Object81::*data_ov035_02143a80)();
+extern bool (Object81::*data_ov035_02143aa8)();
+
 extern const s16 data_ov000_020c4ed0[];
 extern bool (Object81::*data_ov035_02143ae8)();
 extern bool (Object81::*data_ov035_02143aa0)();
@@ -322,6 +334,129 @@ bool Object81::func_ov035_021427b8()
 			return true;
 		}
 		this->modelAnm.update();
+	}
+	return true;
+}
+
+bool Object81::func_ov035_02142568()
+{
+	if (this->_4b9 == 0) {
+		data_ov000_020ca294 = 1;
+		this->modelAnm.init(4, 0x40000000, 0x1000, 0);
+		this->modelAnm.frameController.currentFrame = 0;
+		this->_4b6 = 0x30;
+		this->_4b9++;
+	} else if (this->_4b9 == -1) {
+		data_ov000_020ca294 = 0;
+	} else {
+		this->modelAnm.update();
+		if (this->modelAnm.frameController.finished()) {
+			if ((this->settings & 1) != 0) {
+				if (this->_4b6 != 0) {
+					this->_4b6--;
+				} else {
+					this->_4b6 = 0x30;
+					this->modelAnm.frameController.currentFrame = 0;
+				}
+			} else {
+				s32 x;
+				s32 y;
+				u8 offscreen = 0;
+				s8 index = this->func_ov035_021424fc(&x, &y)->linked_player;
+				if (this->position.x < data_ov000_020cae1c[index] || data_ov000_020cae1c[index] + data_ov000_020cada4[index] < this->position.x) {
+					offscreen = 1;
+				}
+				if (this->_4b5 != 0) {
+					this->func_ov035_02142ff8(data_ov035_02143ab0);
+				} else {
+					u8 side;
+					if (offscreen != 0) {
+						side = (u32)(x & 0x80000000) >> 31;
+					} else if (y <= 0) {
+						side = (u32)(x & 0x80000000) >> 31;
+					} else {
+						side = ((Wifi::random() & 0x7fff) << 1) >> 15;
+					}
+					if (this->direction == side) {
+						this->func_ov035_02142ff8(data_ov035_02143a80);
+					} else {
+						this->func_ov035_02142ff8(data_ov035_02143aa8);
+					}
+				}
+			}
+		} else if (this->modelAnm.frameController.currentFrame == 0x45000) {
+			Vec3_32 pos(this->position);
+			pos.y -= 0x8000;
+			Actor::spawnActor(0x7a, 0, &pos, NULL, NULL, NULL);
+			this->_4b4++;
+		}
+	}
+	return true;
+}
+
+bool Object81::func_ov035_02142944()
+{
+	s32 x;
+	s32 y;
+	Actor *player;
+	u8 offscreen = 0;
+	player = this->func_ov035_021424fc(&x, &y);
+	s8 index = player->linked_player;
+	if (this->position.x < data_ov000_020cae1c[index] || data_ov000_020cae1c[index] + data_ov000_020cada4[index] < this->position.x) {
+		offscreen = 1;
+	}
+	if (this->_4b9 == 0) {
+		this->modelAnm.init(0, 0x40000000, 0x1000, 0);
+		this->modelAnm.frameController.currentFrame = 0;
+		if (y > 0) {
+			this->velocity.x = data_ov000_020c4ec4[this->direction] << 13;
+			this->accelH = 0x80;
+		} else if (offscreen != 0) {
+			s32 speed = data_ov035_02143a08[this->direction];
+			this->velocity.x = speed + player->velocity.x;
+			this->accelH = 0x110;
+		} else {
+			s32 speed = data_ov035_02143a00[this->direction];
+			this->velocity.x = speed + player->velocity.x;
+			this->accelH = ((((Wifi::random() & 0x7fff) * 0x11) >> 15) << 4) + 0x100;
+		}
+		s32 speed = this->velocity.x;
+		if (speed < 0) {
+			speed = -speed;
+		}
+		if (speed > 0x6000) {
+			this->velocity.x = data_ov035_02143a08[this->direction];
+		}
+		this->minVelocity.x = 0;
+		this->_4b4 = 0;
+		this->_4b5 = 0;
+		this->_4b9++;
+	} else if (this->_4b9 != -1) {
+		if (this->position.y == this->lastPosition.y) {
+			this->updateHorizontalVelocity();
+			this->position.x += this->velocity.x;
+			if (this->collisionMgr.func_01ffe778(0, 0) != 0) {
+				this->_4b5 = 1;
+				this->velocity.x = 0;
+			}
+		}
+		this->modelAnm.update();
+		if (this->modelAnm.frameController.finished() && this->velocity.x == 0) {
+			if (this->_4b5 != 0) {
+				this->func_ov035_02142ff8(data_ov035_02143ad0);
+			} else if (offscreen != 0) {
+				u8 side = (u32)(x & 0x80000000) >> 31;
+				if (this->direction != side) {
+					this->func_ov035_02142ff8(data_ov035_02143ac8);
+				} else {
+					this->func_ov035_02142ff8(data_ov035_02143ac0);
+				}
+			} else if (data_ov000_020ca294 != 0) {
+				this->func_ov035_02142ff8(data_ov035_02143a88);
+			} else {
+				this->func_ov035_02142ff8(data_ov035_02143a90);
+			}
+		}
 	}
 	return true;
 }

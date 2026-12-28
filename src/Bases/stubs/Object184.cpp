@@ -1,24 +1,26 @@
 #include "Object184.hpp"
+#include "GeometryPorts.hpp"
 #include "../Player/PlayerActor.hpp"
 
 extern Mat4x3 data_02085b20;
 extern u16 data_02087660[];
 extern "C" {
 	void func_0201a3e4(void *);
-	void func_ov097_02187620(void *, void *, s32);
 	void func_ov010_020ea140(void *);
 	void func_0201a020(void *, s32);
 	void func_0201a1fc(void *);
 	void func_0201a2f8(void *, void *, s32, s32, s32, s32, s32, s32, void *, s32, s32);
 	void func_0201a448(void *);
 	void func_ov010_020ea010(void *);
-	void func_ov097_0218775c(void *, s32);
+	void func_ov010_020f5f90(void *, void *, u32, u32, u32);
+	void func_ov010_020f5ddc(Vec3_32 *, void *, s32);
+	void func_ov010_020f5d4c(void *);
 	s32 func_ov010_020f4984(s32, s32);
 	void func_0200b26c(void *, void *);
 }
 
-extern "C" void func_ov097_02187810();
-extern "C" bool func_ov097_021877e0(void *);
+extern u8 data_ov010_0212acf0[];
+
 extern "C" {
 Vec2_32 func_ov010_020ea120(void *);
 void func_ov010_020ea18c(void *, Vec2_32 *, s32, s32);
@@ -29,7 +31,7 @@ extern s16 data_ov097_021886e4[];
 bool Object184::loadResources()
 {
 	FS::Cache::loadFile(0x5fd, false);
-	func_ov097_02187810();
+	Object184Rope::loadResources();
 	return true;
 }
 
@@ -82,7 +84,7 @@ s32 Object184::onRender()
 	position.y &= -0x1000;
 	Nitro::func_01ff9010();
 	Nitro::func_02062418(&data_02085b20);
-	func_ov097_02187620(&this->_484, &position, (u16)this->rotation.z);
+	this->rope.render(&position, (u16)this->rotation.z);
 	return 1;
 }
 
@@ -122,8 +124,9 @@ bool Object184::onUpdate_0()
 
 s32 Object184::onCreate()
 {
-	s32 length;
+	u32 size;
 	s32 tiles;
+	u32 length;
 	u32 moving;
 	s32 divisor;
 	u32 settings;
@@ -138,7 +141,7 @@ s32 Object184::onCreate()
 	this->_5a1 = 0;
 	this->_596 = 0;
 	settings = this->settings;
-	u32 size = settings & 7;
+	size = settings & 7;
 	tiles = size + 4;
 	divisor = tiles << 12;
 	this->_592 = size * 0xffe0 + 0x200;
@@ -163,7 +166,7 @@ s32 Object184::onCreate()
 	this->_578.x = 0;
 	this->_578.y = 0;
 	this->_578.z = 0;
-	func_ov097_0218775c(&this->_484, length - 0x8000);
+	this->rope.init(length - 0x8000);
 	if (!moving) {
 		this->_59e = 0x400;
 	} else {
@@ -322,7 +325,7 @@ bool Object184::onHeapCreated()
 	if (!this->model.create(FS::Cache::getFile(0x5fd), 0, 0)) {
 		return false;
 	}
-	return func_ov097_021877e0(&this->_484);
+	return this->rope.load();
 }
 
 void Object184::func_ov097_021883dc(void *context)
@@ -337,4 +340,67 @@ void Object184::func_ov097_021883dc(void *context)
 	MTX::rotateY(Game_modelMatrix, self->_578.y);
 	MTX::rotateX(Game_modelMatrix, self->_578.x);
 	func_0200b26c(&Game_modelMatrix, state->_b4 + 10);
+}
+
+void Object184Rope::loadResources()
+{
+	FS::Cache::loadFile(0x5f7, false);
+}
+
+bool Object184Rope::load()
+{
+	if (this->texture.load(FS::Cache::getFile(0x5f7))) {
+		return true;
+	}
+	return false;
+}
+
+void Object184Rope::setLength(s32 length)
+{
+	this->length = length >> 6;
+	s16 pixels = length >> 7;
+	u32 coord = (u16)pixels << 16;
+	this->startCoord = coord;
+	this->endCoord = coord | 0x100;
+}
+
+void Object184Rope::initTexture()
+{
+	func_ov010_020f5f90(&this->texture, this->parameters[0], 0x20000, 0, 0);
+	func_ov010_020f5f90(&this->texture, this->parameters[1], 0, 1, 1);
+}
+
+void Object184Rope::init(s32 length)
+{
+	this->setLength(length);
+	this->initTexture();
+}
+
+void Object184Rope::render(Vec3_32 *position, s32 angle)
+{
+	func_ov010_020f5ddc(position, data_ov010_0212acf0, angle);
+	s16 bottom = -this->length;
+	func_ov010_020f5d4c(this->parameters[0]);
+	beginQuads();
+	textureCoord(0);
+	vertex(-0x100, 0, 0);
+	textureCoord(this->startCoord);
+	vertexXY(-0x100, bottom);
+	textureCoord(this->endCoord);
+	vertexXY(0x100, bottom);
+	textureCoord(0x100);
+	vertexXY(0x100, 0);
+	endVertices();
+	func_ov010_020f5d4c(this->parameters[1]);
+	s16 end = bottom - 0x200;
+	beginQuads();
+	textureCoord(0);
+	vertex(-0x100, bottom, 0);
+	textureCoord(0x1000000);
+	vertexXY(-0x100, end);
+	textureCoord(0x1000100);
+	vertexXY(0x100, end);
+	textureCoord(0x100);
+	vertexXY(0x100, bottom);
+	endVertices();
 }

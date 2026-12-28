@@ -48,6 +48,7 @@ class PlayerActor : public PlayerBase
 	PlayerActor();
 	bool func_ov010_0210d3bc();
 	void func_ov010_02104428();
+	void func_ov010_02104474(Vec3_32 *);
 	void func_ov010_02104a74(Actor *, u32, u32, u32);
 	void func_ov010_02102108();
 	void func_ov010_02102aec(u32);

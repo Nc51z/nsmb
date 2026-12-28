@@ -32,6 +32,8 @@ public:
 	virtual s32 onRender();
 	bool func_ov027_0213c5a0();
 	inline bool isState(bool (Object90::*state)()) { return this->_544 == state; }
+
+	bool func_ov027_0213c814();
 };
 NTR_SIZE_GUARD(Object90, 0x554);
 

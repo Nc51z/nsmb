@@ -10,12 +10,12 @@ src/Bases/stubs/Object179.cpp:
     .data       start:0x021892d8 end:0x021893f8
 
 src/Bases/stubs/Object180.cpp:
-    .text       start:0x02187084 end:0x02187160
-    .data       start:0x021893f8 end:0x02189404
+    .text       start:0x02186e38 end:0x02187160
+    .data       start:0x021893f8 end:0x02189518
 
 src/Bases/stubs/Object181.cpp:
-    .text       start:0x021873a0 end:0x0218747c
-    .data       start:0x02189518 end:0x02189524
+    .text       start:0x02187160 end:0x0218747c
+    .data       start:0x02189518 end:0x02189650
 
 src/Bases/stubs/Object164.cpp:
     .text       start:0x0218747c end:0x02187b30

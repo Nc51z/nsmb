@@ -28,7 +28,7 @@ class Actor : public Object
 	u8 actorCategory; // 0x11F
 
 	void linkPlayer(s32);
-	u32 getActorCount(u8);
+	u32 getActorCount(u16);
 	void applyVelocity();
 	void updateVerticalVelocity();
 	void updateHorizontalVelocity();

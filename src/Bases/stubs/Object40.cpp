@@ -74,9 +74,9 @@ static inline bool isShellStatus(u8 status, u8 expected)
 	return status == expected;
 }
 
-void Object40::func_ov042_0214e420(Vec3_32 *position, u32 settings)
+Object40 *Object40::func_ov042_0214e420(Vec3_32 *position, u32 settings)
 {
-	Actor::spawnActor(40, (settings & 0x1113) | 0x8000, position, NULL, NULL, NULL);
+	return (Object40 *)Actor::spawnActor(40, (settings & 0x1113) | 0x8000, position, NULL, NULL, NULL);
 }
 
 bool Object40::_01()

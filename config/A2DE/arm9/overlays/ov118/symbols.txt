@@ -62,8 +62,8 @@ _ZN9Object21010onUpdate_0Ev kind:function(arm,size=0xbc) addr:0x0218eba4
 _ZN9Object2109onDestroyEv kind:function(arm,size=0x24) addr:0x0218ec60
 _ZN9Object21013onHeapCreatedEv kind:function(arm,size=0x38) addr:0x0218ec84
 _ZN9Object2106createEv kind:function(arm,size=0xa0) addr:0x0218ecbc
-func_ov118_0218ed5c kind:function(arm,size=0x190) addr:0x0218ed5c
-func_ov118_0218eeec kind:function(arm,size=0xc) addr:0x0218eeec
+_ZN16Object199Surface6renderEP7Vec3_32P7Vec2_32S3_S3_ kind:function(arm,size=0x190) addr:0x0218ed5c
+_ZN16Object199Surface9setBottomEl kind:function(arm,size=0xc) addr:0x0218eeec
 _ZN9Object199D1Ev kind:function(arm,size=0xcc) addr:0x0218eef8
 _ZN9Object199D0Ev kind:function(arm,size=0xd4) addr:0x0218efc4
 _ZN18Unk_ov118_0218f880D1Ev kind:function(arm,size=0x14) addr:0x0218f098
@@ -85,11 +85,11 @@ _ZN9Object19919func_ov118_0218f708El kind:function(arm,size=0x98) addr:0x0218f70
 _ZN9Object1996createEv kind:function(arm,size=0xd0) addr:0x0218f7a0
 _ZN18Unk_ov118_0218f870C1Ev kind:function(arm,size=0x10) addr:0x0218f870
 _ZN18Unk_ov118_0218f880C1Ev kind:function(arm,size=0x14) addr:0x0218f880
-func_ov118_0218f894 kind:function(arm,size=0x60) addr:0x0218f894
-func_ov118_0218f8f4 kind:function(arm,size=0xe0) addr:0x0218f8f4
-func_ov118_0218f9d4 kind:function(arm,size=0x38) addr:0x0218f9d4
-func_ov118_0218fa0c kind:function(arm,size=0x60) addr:0x0218fa0c
-func_ov118_0218fa6c kind:function(arm,size=0x4) addr:0x0218fa6c
+_ZN18Unk_ov118_0218f87011getPositionEP7Vec2_32 kind:function(arm,size=0x60) addr:0x0218f894
+_ZN18Unk_ov118_0218f8707triggerEPK7Vec2_32ml kind:function(arm,size=0xe0) addr:0x0218f8f4
+_ZN18Unk_ov118_0218f8705resetEl kind:function(arm,size=0x38) addr:0x0218f9d4
+_ZN18Unk_ov118_0218f87010updateFallEv kind:function(arm,size=0x60) addr:0x0218fa0c
+_ZN18Unk_ov118_0218f87010updateIdleEv kind:function(arm,size=0x4) addr:0x0218fa6c
 data_ov118_0218fa70 kind:data(any) addr:0x0218fa70
 data_ov118_0218fa8c kind:data(any) addr:0x0218fa8c
 data_ov118_0218fa90 kind:data(any) addr:0x0218fa90

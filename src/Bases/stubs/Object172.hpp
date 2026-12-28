@@ -9,14 +9,22 @@ struct PlatformHandle_172 {
 };
 
 // MainProfileTable slot 172  |  ov106  |  profile @ 0x0218ad60
+struct Object172Rope {
+	Texture texture; // 0x0
+	u32 parameters[2]; // 0x8
+
+	static void loadResources();
+	bool load();
+	void render(Vec3_32 *, s32, s32);
+};
+
 class Object172 : public Unk_ov010_021256bc {
 public:
 	typedef bool (Object172::*StateFunction)(u32);
 	typedef void (Object172::*RenderFunction)();
 
 	Model model; // 0x3f4
-	Texture texture; // 0x484
-	u8 _48c[8]; // 0x48c
+	Object172Rope rope; // 0x484
 	RenderFunction renderFunction; // 0x494
 	StateFunction updateFunction; // 0x49c
 	PlatformHandle_172 platforms[2]; // 0x4a4

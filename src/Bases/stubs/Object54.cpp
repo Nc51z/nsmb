@@ -1,6 +1,37 @@
 #include "Object54.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern const AcConfig data_ov068_02178fb4;
+extern u32 data_ov000_020ca2c0;
+extern u32 data_ov000_020ca2c4[];
+extern SensorArea data_ov068_02178f80;
+extern SensorArea data_ov068_02178f8c;
+extern SensorArea data_ov068_02178f98;
+extern bool (Object54::*data_ov068_02179120)(s32);
+extern bool (Object54::*data_ov068_02179170)(s32);
+extern bool (Object54::*data_ov068_02179178)(s32);
+extern bool (Object54::*data_ov068_02179158)(s32);
+extern bool (Object54::*data_ov068_021790f0)(s32);
+static inline void copySensor(SensorArea &to, const SensorArea &from)
+{
+	to.flags = from.flags;
+	to.start = from.start;
+	to.end = from.end;
+}
+static inline void copyConfig(AcConfig &to, const AcConfig &from)
+{
+	to.rect.x = from.rect.x;
+	to.rect.y = from.rect.y;
+	to.rect.halfWidth = from.rect.halfWidth;
+	to.rect.halfHeight = from.rect.halfHeight;
+	to.group = from.group;
+	to.attack = from.attack;
+	to.detectGroups = from.detectGroups;
+	to.detectAttacks = from.detectAttacks;
+	to.options = from.options;
+	to.callback = from.callback;
+}
+
 extern s16 data_ov068_02178f7c[];
 extern u8 data_ov068_02178fa4[];
 extern u8 data_ov000_020c1fa8[];
@@ -448,6 +479,93 @@ s32 Object54::onRender()
 	} else {
 		this->_3f4.matrix = Game_modelMatrix;
 		this->_3f4.render((Vec3_32s *)&this->_35c.x);
+	}
+	return true;
+}
+
+s32 Object54::onCreate()
+{
+	if (!this->prepareResourcesSafe(0x80, Memory_gameHeap)) {
+		return false;
+	}
+	this->_2bc = 1;
+	this->_3c0 = 1;
+	this->scale.set(0x1000);
+	this->direction = this->func_ov000_0209acd4(&this->position);
+	this->centerOffset.set(0, 0x8000, 0);
+	this->_34c = 0x6f;
+	this->_581 = this->settings & 3;
+	if ((this->_581 & 1) != 0) {
+		this->_580 = 1;
+		this->rotation.x = -0x8000;
+		this->rotation.y = data_ov068_02178f74[this->direction];
+	} else {
+		this->rotation.y = data_ov000_020c4ec8[this->direction];
+	}
+	copySensor(this->_558, data_ov068_02178f80);
+	copySensor(this->_564, data_ov068_02178f8c);
+	copySensor(this->_570, data_ov068_02178f98);
+	this->collisionMgr.func_ov000_020ab010(this, &this->_564, &this->_558, &this->_570, 0);
+	this->collisionMgr._64.x = this->position.x;
+	copyConfig(this->_53c, data_ov068_02178fb4);
+	this->activeCollider.init(this, this->_53c, 0);
+	this->activeCollider.link();
+	if ((this->_581 & 2) != 0) {
+		this->_581 = 2;
+		this->velocity.y = 0;
+		this->func_ov068_021774b8(data_ov068_02179120, 0);
+	} else if (this->_581 == 0) {
+		this->func_ov068_021774b8(data_ov068_02179170, 0);
+	} else {
+		this->position.y += 0x4000;
+		this->func_ov068_021774b8(data_ov068_02179178, 0);
+	}
+	return true;
+}
+
+bool Object54::func_ov068_02176f04(s32 arg)
+{
+	if (this->_582 == 0) {
+		this->_581 = 1;
+		this->_3f4.init(0, 0, 0x1c00, 0);
+		this->velocity.x = data_ov068_02178f7c[this->direction];
+		this->rotation.y = data_ov068_02178f74[this->direction];
+		this->minVelV = 0x4000;
+		this->_57e = 0;
+		this->_582++;
+	} else if (this->_582 != -1) {
+		Vec2_32 distance;
+		u32 flags = data_ov000_020ca2c0;
+		if (((flags & 0xa) != 0 && ((1 << this->_2be) & data_ov000_020ca2c4[0]) != 0) || ((flags & 0x14) != 0 && ((1 << this->_2be) & data_ov000_020ca2c4[1]) != 0)) {
+			this->onMegaGroundPound();
+			return true;
+		}
+		this->StepVelocityYClamped();
+		this->func_ov000_0209c85c();
+		PlayerBase *player = (PlayerBase *)this->getDistanceToPlayer((s32)&distance.x, (s32)&distance.y);
+		this->collisionMgr.func_ov000_020aa990(0);
+		this->collisionMgr.func_01ffe778(0, 0);
+		if ((this->collisionMgr._rawr & 0xe000) != 0) {
+			this->_57e = 1;
+			this->velocity.y = 0;
+		} else if (this->_57e != 0) {
+			this->_57e = 0;
+			this->position = this->lastPosition;
+			this->func_ov068_021774b8(data_ov068_02179158, 0);
+			return true;
+		} else {
+			this->_17(player);
+			return true;
+		}
+		if ((this->collisionMgr._rawr & (0x15 << this->direction)) != 0) {
+			this->func_ov068_021774b8(data_ov068_021790f0, 0);
+			return true;
+		}
+		if (distance.x > -0x40 && distance.x < 0x40) {
+			this->_17(player);
+			return true;
+		}
+		this->_3f4.update();
 	}
 	return true;
 }
