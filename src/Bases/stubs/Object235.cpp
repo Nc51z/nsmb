@@ -247,21 +247,24 @@ void Object235::resizeRight()
 
 void Object235::resizeLeft()
 {
-	this->activeCollider.rect.x = fixedMul(data_ov101_021873bc[1].rect.x, this->scale.x);
-	this->activeCollider.rect.halfWidth = fixedMul(data_ov101_021873bc[1].rect.halfWidth, this->scale.x);
-	this->activeCollider.rect.halfHeight = fixedMul(data_ov101_021873bc[1].rect.halfHeight, this->scale.x);
+	const FxRect *rect = &data_ov101_021873bc[1].rect;
+	this->activeCollider.rect.x = fixedMul(rect->x, this->scale.x);
+	this->activeCollider.rect.halfWidth = fixedMul(rect->halfWidth, this->scale.x);
+	this->activeCollider.rect.halfHeight = fixedMul(rect->halfHeight, this->scale.x);
 }
 
 void Object235::resizeUp()
 {
-	this->activeCollider.rect.y = fixedMul(data_ov101_021873bc[2].rect.y, this->scale.x);
-	this->activeCollider.rect.halfWidth = fixedMul(data_ov101_021873bc[2].rect.halfWidth, this->scale.x);
-	this->activeCollider.rect.halfHeight = fixedMul(data_ov101_021873bc[2].rect.halfHeight, this->scale.x);
+	const FxRect *rect = &data_ov101_021873bc[2].rect;
+	this->activeCollider.rect.y = fixedMul(rect->y, this->scale.x);
+	this->activeCollider.rect.halfWidth = fixedMul(rect->halfWidth, this->scale.x);
+	this->activeCollider.rect.halfHeight = fixedMul(rect->halfHeight, this->scale.x);
 }
 
 void Object235::resizeDown()
 {
-	this->activeCollider.rect.y = fixedMul(data_ov101_021873bc[3].rect.y, this->scale.x);
-	this->activeCollider.rect.halfWidth = fixedMul(data_ov101_021873bc[3].rect.halfWidth, this->scale.x);
-	this->activeCollider.rect.halfHeight = fixedMul(data_ov101_021873bc[3].rect.halfHeight, this->scale.x);
+	const FxRect *rect = &data_ov101_021873bc[3].rect;
+	this->activeCollider.rect.y = fixedMul(rect->y, this->scale.x);
+	this->activeCollider.rect.halfWidth = fixedMul(rect->halfWidth, this->scale.x);
+	this->activeCollider.rect.halfHeight = fixedMul(rect->halfHeight, this->scale.x);
 }
