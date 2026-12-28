@@ -2610,6 +2610,30 @@ extern "C" void func_ov128_020bf620()
 	data_ov128_0210484c = func_ov128_020bf384;
 }
 
+// Selects the next icon, waiting `delay` frames
+inline void selectNextIcon(s32 delay)
+{
+	if (data_ov128_02104884 != data_ov128_02104860 - 1) {
+		data_ov128_02104884++;
+		data_ov128_02104854 = delay;
+		return;
+	}
+	data_ov128_02104844 = 1;
+	data_ov128_0210484c = 0;
+}
+
+inline void selectNextIcon()
+{
+	s32 last = data_ov128_02104860 - 1;
+	data_ov128_02104858 = 0;
+	if (data_ov128_02104884 != last) {
+		data_ov128_02104884++;
+		return;
+	}
+	data_ov128_02104844 = 1;
+	data_ov128_0210484c = 0;
+}
+
 extern "C" void func_ov128_020bf6b8()
 {
 	if (data_ov128_02104860 <= data_ov128_02104884) {
@@ -2634,14 +2658,7 @@ extern "C" void func_ov128_020bf6b8()
 	} else {
 		Vec2_32 destination((data_ov128_02104884 * 16 + 8) << 12, (-func_ov127_02099ae0() - 16) << 12);
 		data_ov128_02104894[data_ov128_02104884].func_ov128_020be8c0(destination);
-		s32 last = data_ov128_02104860 - 1;
-		data_ov128_02104858 = 0;
-		if (data_ov128_02104884 != last) {
-			data_ov128_02104884++;
-			return;
-		}
-		data_ov128_02104844 = 1;
-		data_ov128_0210484c = 0;
+		selectNextIcon();
 	}
 }
 
@@ -2656,13 +2673,7 @@ extern "C" void func_ov128_020bf87c()
 	Vec2_32 destination((data_ov128_02104884 * 16 + 8) << 12, (-func_ov127_02099ae0() - 16) << 12);
 	data_ov128_02104894[data_ov128_02104884].func_ov128_020be8c0(destination);
 	func_ov130_021232a8(0x111);
-	if (data_ov128_02104884 != data_ov128_02104860 - 1) {
-		data_ov128_02104884++;
-		data_ov128_02104854 = 24;
-		return;
-	}
-	data_ov128_02104844 = 1;
-	data_ov128_0210484c = 0;
+	selectNextIcon(24);
 }
 
 extern "C" void func_ov128_020bf984()
@@ -3124,7 +3135,7 @@ void Unk_ov128_020c218c::func_ov128_020c0abc()
 	playEffect(0, 6, this->position.x, this->position.y, this->position.z, &angle);
 	playEffect(0, 7, this->position.x, this->position.y, this->position.z, &angle);
 	this->effect = playEffect(this->effect, 8, this->position.x, this->position.y, this->position.z);
-	add(&this->velocity, func_02045b24(&normal, _FixedMul(ratio, data_ov128_02104c78)));
+	add(&this->velocity, func_02045b24(&normal, _FixedMul(data_ov128_02104c78, ratio)));
 	this->velocity.x = clamp(this->velocity.x, -0x1000, 0x1000);
 	this->velocity.y = max(this->velocity.y, data_ov128_02104c78 >> 1);
 	this->_54 = this->velocity.y;
@@ -3200,7 +3211,7 @@ void Unk_ov128_020c218c::func_ov128_020c0ff0()
 	subtract(&this->velocity, func_02045b24(&normal, _FixedMul(dot(&this->velocity, &normal), 0x1200)));
 	s32 ratio = FixedDiv(height, height + distance);
 	this->gravity = data_ov128_02104c5c;
-	add(&this->velocity, func_02045b24(&normal, _FixedMul(ratio, data_ov128_02104c74)));
+	add(&this->velocity, func_02045b24(&normal, _FixedMul(data_ov128_02104c74, ratio)));
 	this->velocity.x = clamp(this->velocity.x, -0x1000, 0x1000);
 	this->velocity.y = max(this->velocity.y, data_ov128_02104c74 >> 2);
 	this->virt_10();
