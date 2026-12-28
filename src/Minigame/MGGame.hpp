@@ -37,8 +37,8 @@ class Unk_ov128_020be0d4 {
 public:
 	typedef void (Unk_ov128_020be0d4::*State)();
 
-	State update; // 0x00
-	State _08; // 0x08
+	State begin; // 0x00
+	State update; // 0x08
 	State render; // 0x10
 	s32 state; // 0x18
 	s32 timer; // 0x1c
@@ -50,6 +50,61 @@ public:
 	void func_ov128_020bdd98();
 	void func_ov128_020bddf0();
 	void func_ov128_020bde4c(s32 state);
+
+	// States
+	void func_ov128_020bc1f8();
+	void func_ov128_020bc24c();
+	void func_ov128_020bc3c4();
+	void func_ov128_020bc424();
+	void func_ov128_020bc4d4();
+	void func_ov128_020bc55c();
+	void func_ov128_020bc60c();
+	void func_ov128_020bc678();
+	void func_ov128_020bc774();
+	void func_ov128_020bc7e4();
+	void func_ov128_020bc83c();
+	void func_ov128_020bc8c8();
+	void func_ov128_020bc934();
+	void func_ov128_020bca44();
+	void func_ov128_020bcac8();
+	void func_ov128_020bcc10();
+	void func_ov128_020bcc34();
+	void func_ov128_020bcc40();
+	void func_ov128_020bcd50();
+	void func_ov128_020bcd9c();
+	void func_ov128_020bce54();
+	void func_ov128_020bcef0();
+	void func_ov128_020bcf5c();
+	void func_ov128_020bcfec();
+	void func_ov128_020bd088();
+	void func_ov128_020bd110();
+	void func_ov128_020bd134();
+	void func_ov128_020bd198();
+	void func_ov128_020bd288();
+	void func_ov128_020bd2ec();
+	void func_ov128_020bd358();
+	void func_ov128_020bd408();
+	void func_ov128_020bd54c();
+	void func_ov128_020bd5b8();
+	void func_ov128_020bd654();
+	void func_ov128_020bd6dc();
+	void func_ov128_020bd77c();
+	void func_ov128_020bd818();
+	void func_ov128_020bd8d0();
+	void func_ov128_020bd958();
+	void func_ov128_020bda68();
+	void func_ov128_020bdad4();
+	void func_ov128_020bdbdc();
+	void func_ov128_020bdc00();
+	void func_ov128_020bdd10();
+
+	inline void finish()
+	{
+		this->timer = 0;
+		this->state = -1;
+		this->_20 = 0;
+		this->_24 = 0;
+	}
 };
 NTR_SIZE_GUARD(Unk_ov128_020be0d4, 0x28);
 

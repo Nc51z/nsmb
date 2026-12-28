@@ -28,8 +28,6 @@ public:
 	inline Object345() {};
 	inline ~Object345() {};
 
-	void func_ov128_020bcc34();
-	bool func_ov128_020bcc10();
 	void postDestroy(u32 reason);
 };
 NTR_SIZE_GUARD(Object345, 0x3700);

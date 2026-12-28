@@ -284,9 +284,11 @@ public:
 	virtual void virt_00();
 	virtual void virt_01();
 	virtual void virt_02();
-	virtual void virt_03();
-	virtual void virt_04();
+	virtual void fadeIn(s32 duration, s32 arg1);
+	virtual void fadeOut(s32 duration, s32 arg1);
 	virtual bool isDone();
+	virtual bool isFadedOut();
+	virtual bool isFading();
 };
 extern Unk_0208b614 *data_0208b614;
 
