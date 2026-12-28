@@ -589,6 +589,17 @@ bool Object354::func_ov128_020ec524(u32, u32)
 	return true;
 }
 
+s32 Object354::func_ov128_020ea258()
+{
+	s32 value = 0;
+	for (s32 i = 0; i < 0x10; i++) {
+		if (this->_2920[i]._10 != 0) {
+			value = this->_2920[i]._13 != 2 ? (value + 1) : value;
+		}
+	}
+	return value != 0 ? 1 : 0;
+}
+
 void *Object354::create()
 {
 	return new Object354();

@@ -26,7 +26,7 @@ class Object358 : public Unk_ov129_020b9754 {
 public:
 	typedef void (Object358::*StateFunc)();
 	StateFunc _0c0; // 0x0c0
-	u8 _pad_0c8[0x4];
+	s32 _0c8; // 0x0c8
 	s32 _0cc; // 0x0cc
 	s32 _0d0; // 0x0d0
 	s32 _0d4; // 0x0d4
@@ -51,6 +51,12 @@ public:
 
 	void func_ov129_020e3590();
 	void func_ov129_020e3aa0();
+
+	void func_ov129_020e2efc();
+	void func_ov129_020e371c();
+	void func_ov129_020e3ac4();
+	bool func_ov129_020e37f8(u32);
+	bool func_ov129_020e36a4();
 };
 NTR_SIZE_GUARD(Object358, 0x1098);
 

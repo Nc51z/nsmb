@@ -6,11 +6,22 @@
 // MainProfileTable slot 378  |  ov129  |  profile @ 0x0211b838
 class Unk_ov129_0210f264 {
 public:
-	u8 _pad_000[0x24];
+	u8 _pad_000[0x4];
+	s32 _004; // 0x004
+	s32 _008; // 0x008
+	s32 _00c; // 0x00c
+	u8 _pad_010[0x4];
+	s32 _014; // 0x014
+	s32 _018; // 0x018
+	s32 _01c; // 0x01c
+	u16 _020; // 0x020
+	u16 _022; // 0x022
 	u8 _024; // 0x024
 	u8 _pad_025[0x3];
 
 	void func_ov129_0210f4dc();
+
+	void func_ov129_0210f438(Vec2_32 *, u32, Vec2_32 *);
 };
 NTR_SIZE_GUARD(Unk_ov129_0210f264, 0x28);
 
@@ -59,6 +70,8 @@ public:
 	void func_ov129_021102e8();
 
 	void func_ov129_021102bc(Vec2_32 *, Vec2_32 *);
+
+	void func_ov129_021101f4();
 };
 NTR_SIZE_GUARD(Unk_ov129_021101f4, 0x28);
 

@@ -1,5 +1,7 @@
 #include "Object379.hpp"
 
+extern "C" bool func_02043464(s32 *, s32, s32);
+
 extern "C" void func_ov129_020bc97c(void *, s32, s32);
 
 extern "C" bool func_02045ff4(void *, s32, s32);
@@ -72,6 +74,13 @@ void Unk_ov129_020d96d0::func_ov129_020d96d0(u32 arg0, u32 arg1)
 	}
 	this->_008 = 0x80000;
 	this->_00c = 0x12000;
+}
+
+void Object379::func_ov129_020dac78()
+{
+	if (func_02043464(&this->_1a08.y, -0x70000, 0x6000)) {
+		this->func_ov129_020dac4c();
+	}
 }
 
 void *Object379::create()

@@ -43,6 +43,8 @@ public:
 	u8 _pad_025[0x3];
 
 	void func_ov128_020f6c28();
+
+	void func_ov128_020f6cf0(Vec2_32 *, u32, Vec2_32 *);
 };
 NTR_SIZE_GUARD(Unk_ov128_020f6bb0, 0x28);
 
@@ -84,7 +86,14 @@ public:
 
 class Unk_ov128_020f7750 {
 public:
-	u8 _pad_000[0x28];
+	u8 _pad_000[0x4];
+	s32 _004; // 0x004
+	s32 _008; // 0x008
+	u8 _pad_00c[0xc];
+	u8 _018; // 0x018
+	u8 _pad_019[0xf];
+
+	void func_ov128_020f7750();
 };
 NTR_SIZE_GUARD(Unk_ov128_020f7750, 0x28);
 

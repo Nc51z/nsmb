@@ -1,5 +1,8 @@
 #include "Object357.hpp"
 
+extern s32 data_ov127_020b53c8;
+extern "C" bool func_ov127_02099dc8(s32, s32, s32, s32, s32);
+
 void Unk_ov128_020f6bb0::func_ov128_020f6c28()
 {
 	if (this->_024 != 0) {
@@ -75,6 +78,29 @@ void Unk_ov128_020f76d8::func_ov128_020f7818(Vec2_32 *arg0, Vec2_32 *arg1)
 	this->_010 = arg1->x;
 	this->_014 = arg1->y;
 	this->_018 = 1;
+}
+
+void Unk_ov128_020f6bb0::func_ov128_020f6cf0(Vec2_32 *arg0, u32 arg1, Vec2_32 *arg2)
+{
+	if (this->_024 != 1) {
+		this->_004 = arg0->x;
+		this->_008 = arg0->y;
+		this->_00c = arg1;
+		this->_014 = arg2->x;
+		this->_018 = arg2->y;
+		this->_014 = (this->_018 * ((this->_00c - this->_004) / 0x80)) / 0x1000;
+		this->_020 = ((u32)((0x7fff & ((u32)Wifi::random() >> 16)) << 12) >> 15) + 0x100;
+		this->_01c = 0x400;
+		this->_022 = 0;
+		this->_024 = 1;
+	}
+}
+
+void Unk_ov128_020f7750::func_ov128_020f7750()
+{
+	if (this->_018 != 0) {
+		func_ov127_02099dc8(data_ov127_020b53c8, this->_004 / 0x1000, this->_008 / 0x1000, -1, -1);
+	}
 }
 
 void *Object357::create()

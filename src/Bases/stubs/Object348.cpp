@@ -1,5 +1,9 @@
 #include "Object348.hpp"
 
+extern u8 data_0208b5e8[];
+extern s32 *data_ov128_02104384;
+extern "C" bool func_020442b0(void *);
+
 extern Object348::StateFunc1 data_ov128_02105c5c[];
 extern Object348::StateFunc1 data_ov128_02105c74[];
 extern Object348::StateFunc1 data_ov128_02105c94[];
@@ -329,6 +333,44 @@ bool Object348::func_ov128_020d0b7c(u32, u32)
 	this->func_ov128_020cf384();
 	this->func_ov128_020ce324();
 	return true;
+}
+
+void Object348::func_ov128_020d03b4()
+{
+	s32 value = 0;
+	for (s32 i = 0; i < 0x28; i++) {
+		this->_2520[i]._00 = ((((u32)((0x7fff & ((u32)func_020442b0(data_0208b5e8) >> 16)) << 3) >> 15) << 5) + 0x10) << 12;
+		this->_2520[i]._04 = -0xf0000;
+		this->_2520[i]._17 = 1;
+		this->_2520[i]._16 = 1;
+		this->_2520[i]._10 = ((i & 0xf) << 3) + (((u32)((0x7fff & ((u32)func_020442b0(data_0208b5e8) >> 16)) << 4) >> 15) << 4);
+		this->_2520[i]._14 = value + 3;
+		value = (u8)(value + 1) >= 3 ? 0 : (u8)(value + 1);
+	}
+}
+
+void Object348::func_ov128_020d06d4()
+{
+	if (this->_3148 != 0) {
+		this->_3148--;
+		if (this->_3148 < 0) {
+			this->_3148 = 0;
+		}
+	} else {
+		if ((data_ov128_02104384 != 0 ? data_ov128_02104384[39] : 0) != 0) {
+			this->_315f = 0;
+			this->func_ov128_020ce9bc();
+		}
+		this->_3148 = 0xc0;
+		this->_3144 = 5;
+		for (s32 i = 0; i < 0x18; i++) {
+			s32 value = 0;
+			if (this->_2980[i]._15 != 0) {
+				this->_2980[i]._1b = 9;
+				value = this->func_ov128_020ce444(i);
+			}
+		}
+	}
 }
 
 void *Object348::create()

@@ -1,5 +1,8 @@
 #include "Object353.hpp"
 
+extern "C" bool func_02043464(s32 *, s32, s32);
+extern "C" void func_ov127_020996ac(s32);
+
 extern Object353::StateFunc data_ov128_020ff25c;
 extern Object353::StateFunc data_ov128_020ff27c;
 extern Object353::StateFunc data_ov128_020ff28c;
@@ -43,6 +46,19 @@ void Object353::func_ov128_020d43d0()
 {
 	this->_252c = 0x4b0;
 	this->_2520 = data_ov128_020ff27c;
+}
+
+void Object353::func_ov128_020d43f8()
+{
+	if (func_02043464(&this->_2528, 0, 1)) {
+		func_ov127_020996ac(0x2f);
+		if (this->blinkCount == 0) {
+			this->blinking = 1;
+			this->blinkCount = 1;
+			this->blinkTimer = 0;
+		}
+		this->func_ov128_020d43d0();
+	}
 }
 
 void *Object353::create()
