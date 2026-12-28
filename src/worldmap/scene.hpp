@@ -276,6 +276,7 @@ public:
 	virtual inline ~WorldmapScene() {}
 
 	bool func_ov008_020d04fc();
+	void func_ov008_020d0534();
 	void func_ov008_020ce228();
 	void func_ov008_020ce330();
 	void func_ov008_020ce674();

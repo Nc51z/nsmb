@@ -150,7 +150,7 @@ void func_0200a814();
 void func_0200b580(const void*, const void*, s32, u32, u32);
 s32 func_02012a20();
 u8 func_02012a78(u32 world, u32 node);
-bool func_02012d98(u32);
+u32 func_02012d98(u32, Save*);
 bool func_0201ec88(u32);
 bool func_0201ed0c(u32);
 void func_0201f468(u32, s32*, s32*, s32*);
@@ -193,7 +193,6 @@ void func_ov008_020ce22c();
 u32 func_ov008_020ce298(u32 world);
 void func_ov008_020ce5ec();
 void func_ov008_020ced20();
-void func_ov008_020d0534();
 }
 Vec3_32 func_ov008_020ce0e4(u32);
 
@@ -676,7 +675,7 @@ void WorldmapScene::func_ov008_020ce330() {
 		if (this->saveTimer != 0) {
 			break;
 		}
-		if (func_02012d98(save.options.currentSlot)) {
+		if (func_02012d98(save.options.currentSlot, &save)) {
 			data_ov008_020ee398 = 4;
 			func_ov008_020cdc30(12, 0, data_ov008_020ee3f4);
 			data_02088f30 = 1;
@@ -733,7 +732,7 @@ void WorldmapScene::func_ov008_020ce674() {
 		data_ov008_020ee374 = 0;
 		this->saveStep = 0;
 		this->menuStep = 0;
-		func_ov008_020d0534();
+		this->func_ov008_020d0534();
 	}
 
 	switch (this->menuStep) {
@@ -849,7 +848,7 @@ void WorldmapScene::func_ov008_020ce674() {
 		case 1:
 			this->saveTimer--;
 			if (this->saveTimer == 0) {
-				if (func_02012d98(save.options.currentSlot)) {
+				if (func_02012d98(save.options.currentSlot, &save)) {
 					data_ov008_020ee398 = 4;
 					func_ov008_020cdc30(12, 0, data_ov008_020ee3f4);
 					data_02088f30 = 1;
@@ -1456,7 +1455,7 @@ bool WorldmapScene::func_ov008_020d04fc() {
 
 }
 
-void func_ov008_020d0534() {
+void WorldmapScene::func_ov008_020d0534() {
 	data_ov008_020ee3d4.func_ov008_020d0614();
 }
 
