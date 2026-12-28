@@ -110,7 +110,7 @@ void func_0204d98c(BOOL);
 char* strcpy(char*, const char*);
 void func_ov008_020ced20();
 u8 func_020201b8(u32);
-void func_02022a50(u32, Vec3_32*, fx32*, s32);
+void func_02022a50(u32, Vec3_32*, fx32*);
 u32 func_02022890(u32, u32, Vec3_32*, u32, u32, u32, u32);
 bool func_0201ec88(u32);
 bool func_ov011_0212cc8c(PlayerModel*, u32);
@@ -220,9 +220,9 @@ void WmController::func_ov008_020d2024(u32 fort) {
 
 	Vec3_32 pos = this->unk1EE4[fort];
 	if (fort == 3) {
-		fx32 size = 0x2f000;
 		pos.z -= 0x2d000;
-		func_02022a50(data_ov008_020e952c[fort], &pos, &size, pos.z);
+		fx32 size = 0x2f000;
+		func_02022a50(data_ov008_020e952c[fort], &pos, &size);
 	} else {
 		func_02022b64(data_ov008_020e952c[fort], &pos);
 	}
@@ -411,12 +411,20 @@ bool WmController::func_ov008_020d29a0() {
 // Updates the state of each level, with particles on the ones just unlocked.
 void WmController::func_ov008_020d2694(BOOL showParticles) {
 
+	NodeLink* link;
+	u32 state;
+	u8 type;
+	Node* node;
+	u8 index;
+	u32 world;
+	s32 i;
+
 	Vec3_32 pos;
-	u32 world = save.game.currentWorld;
-	for (s32 i = 0; i < (s32)wxNodeCount; i++) {
-		u8 index = i;
-		Node* node = &wxNodes[i];
-		u8 type = node->type;
+	world = save.game.currentWorld;
+	for (i = 0; i < (s32)wxNodeCount; i++) {
+		index = i;
+		node = &wxNodes[i];
+		type = node->type;
 		if (type == NT_ToadHousePurple) {
 			if ((u8)(save.game.nodeStates[world][index] & NS_Completed)) {
 				this->nodeStates[i] = 0;
@@ -442,22 +450,22 @@ void WmController::func_ov008_020d2694(BOOL showParticles) {
 			continue;
 		}
 		if ((u8)(save.game.nodeStates[world][index] & NS_Completed)) {
-			if (!(save.game.completion & 1) && (u8)(type - NT_ToadHouseRed) <= NT_ToadHouseYellow - NT_ToadHouseRed) {
+			if (!(save.game.completion & 1) && (type == NT_ToadHouseRed || type == NT_ToadHouseGreen || type == NT_ToadHouseYellow)) {
 				this->nodeStates[i] = 1;
 			} else {
 				this->nodeStates[i] = 0;
 			}
 			continue;
 		}
-		u32 state = 1;
-		NodeLink* link = wxNodes[i].links;
+		state = 1;
+		link = wxNodes[i].links;
 		while (true) {
 			if (link->node == 0xff) {
 				break;
 			}
 			if ((u8)(save.game.pathStates[world][link->path] & PS_Unlocked)) {
 				state = 3;
-				if ((save.game.completion & 1) && (u8)(type - NT_ToadHouseRed) <= NT_ToadHouseYellow - NT_ToadHouseRed) {
+				if ((save.game.completion & 1) && (type == NT_ToadHouseRed || type == NT_ToadHouseGreen || type == NT_ToadHouseYellow)) {
 					state = 0;
 				}
 				break;
@@ -1726,9 +1734,9 @@ void WmController::func_ov008_020d52f0() {
 		}
 
 		if (arrived) {
-			s32 step = this->unk22DC[i];
-			if (step < 2 && this->entityStates[i][step] != 0xff) {
-				u8 link = this->entityStates[i][step];
+			s32 index = this->unk22DC[i];
+			if (index < 2 && this->entityStates[i][index] != 0xff) {
+				u8 link = this->entityStates[i][index];
 				this->unk22DC[i]++;
 				this->func_ov008_020d59a8(i, &wxNodes[node].links[link]);
 				done = FALSE;
@@ -3273,21 +3281,30 @@ u32 WmController::func_ov008_020da724() {
 // Picks a random level of the cannon's target world.
 u32 func_ov008_020da730() {
 
-	u8 world = save.game.actorRespawnWorld;
-	u8 currentWorld = save.game.currentWorld;
-	u32 nodeCount = func_ov008_020cda7c(world);
-	u32 mask = 0;
-	u32 count = 0;
-	for (u32 i = 0; i < nodeCount; i++) {
+	u32 target;
+	u32 mask;
+	u8 currentWorld;
+	u8 world;
+	u32 n;
+	u32 i;
+	u32 count;
+	u32 nodeCount;
+
+	world = save.game.actorRespawnWorld;
+	currentWorld = save.game.currentWorld;
+	nodeCount = func_ov008_020cda7c(world);
+	mask = 0;
+	count = 0;
+	for (i = 0; i < nodeCount; i++) {
 		if (func_ov008_020da7f4(currentWorld, world, i)) {
 			mask |= 1 << i;
 			count++;
 		}
 	}
 	if (count) {
-		u32 target = count * (Wifi::random() & 0x7fff) >> 15;
-		u32 n = 0;
-		for (u32 i = 0; i < nodeCount; i++) {
+		target = count * (Wifi::random() & 0x7fff) >> 15;
+		n = 0;
+		for (i = 0; i < nodeCount; i++) {
 			if ((mask >> i) & 1) {
 				if (target == n) {
 					return (u8)i;
