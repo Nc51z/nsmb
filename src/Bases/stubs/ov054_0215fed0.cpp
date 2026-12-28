@@ -302,8 +302,8 @@ void func_ov054_02160cc4(UnkRope *rope, Vec3_32 *position, Vec2_32 *points, Vec2
 
 UnkVec2Entry *func_ov054_02160d10(UnkRope *rope, Vec2_32 *points, Vec2_32 *end, s32 *lengths, UnkVec2Entry *vertex, s32 offset)
 {
-	Vec2_32 *curveEnd;
 	s32 *distance;
+	Vec2_32 *curveEnd;
 	s32 span;
 	u32 start;
 	s32 total;
@@ -311,10 +311,10 @@ UnkVec2Entry *func_ov054_02160d10(UnkRope *rope, Vec2_32 *points, Vec2_32 *end, 
 	Vec2_32 *next;
 	start = offset - (lengths[0] >> 1);
 	do {
-		curveEnd = func_ov010_020f4800(points, 3 + points, rope->curve, 8, 0x200);
+		curveEnd = func_ov010_020f4800(points, points + 3, rope->curve, 8, 0x200);
 		span = (lengths[0] >> 1) + (lengths[1] >> 1);
 		point = rope->curve;
-		next = 1 + point;
+		next = point + 1;
 		total = 0;
 		distance = rope->distances;
 		while (next < curveEnd) {
@@ -326,10 +326,10 @@ UnkVec2Entry *func_ov054_02160d10(UnkRope *rope, Vec2_32 *points, Vec2_32 *end, 
 		point = rope->curve;
 		if (total < 0x100) {
 			do {
-				vertex->unk = offset;
 				vertex->pos.x = point->x;
 				vertex->pos.y = point->y;
 				point++;
+				vertex->unk = offset;
 				vertex++;
 			} while (point < curveEnd - 1);
 		} else {
@@ -342,7 +342,9 @@ UnkVec2Entry *func_ov054_02160d10(UnkRope *rope, Vec2_32 *points, Vec2_32 *end, 
 			do {
 				vertex->pos.x = point->x;
 				vertex->pos.y = point->y;
-				vertex->unk = scaleRatio(Nitro::Math_func_01ffc984(*distance, total), span) + offset;
+				s32 travelled = scaleRatio(Nitro::Math_func_01ffc984(*distance, total), span);
+				travelled += offset;
+				vertex->unk = travelled;
 				distance++;
 				vertex++;
 				point++;
@@ -381,9 +383,8 @@ void func_ov054_02161288(void *, UnkChainVertex *first, UnkChainVertex *last)
 
 UnkChainVertex *func_ov054_021612c8(UnkChain *chain, Vec2_32 *points, Vec2_32 *end, s32 *lengths, UnkChainVertex *vertex)
 {
-	u32 start;
-	s32 offset;
-	offset = 0;
+	s32 start;
+	s32 offset = 0;
 	s32 *distance;
 	Vec2_32 *point;
 	UnkChainVertex *previous;
@@ -392,11 +393,11 @@ UnkChainVertex *func_ov054_021612c8(UnkChain *chain, Vec2_32 *points, Vec2_32 *e
 	offset <<= 1;
 	s32 total;
 	do {
-		Vec2_32 *curveEnd = func_ov010_020f4800(points, 3 + points, chain->curve, 8, 0x200);
-		Vec2_32 *next = point + 1;
+		Vec2_32 *curveEnd = func_ov010_020f4800(points, points + 3, chain->curve, 8, 0x200);
 		s32 span = lengths[0] + lengths[1];
 		total = 0;
 		point = chain->curve;
+		Vec2_32 *next = point + 1;
 		distance = chain->distances;
 		while (next < curveEnd) {
 			total += func_02045ddc(point, &next->x);
