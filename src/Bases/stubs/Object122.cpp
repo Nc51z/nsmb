@@ -143,9 +143,10 @@ s32 Object122::onCreate()
 
 void Object122::func_ov035_02143428()
 {
-	Vec3_32 position = this->position;
+	Vec3_32 *source = &this->position;
+	Vec3_32 position = *source;
 	position.z = 0x200000;
-	func_02022220(&this->position); // the raised copy is never used
+	func_02022220(source); // the raised copy is never used
 	this->destroy(1);
 }
 
