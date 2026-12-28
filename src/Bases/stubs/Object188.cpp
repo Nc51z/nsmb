@@ -238,35 +238,36 @@ void Object188::func_ov097_021872d0()
 void Object188Tiles::loadResources()
 {
 	const u16 *file = data_ov097_021886d0;
+	const u16 *end = data_ov097_021886d6;
 	do {
 		FS::Cache::loadFile(*file, false);
 		file++;
-	} while (file < data_ov097_021886d6);
+	} while (file < end);
 }
 
 bool Object188Tiles::load()
 {
-	Texture *texture = this->texture;
 	const u16 *file = data_ov097_021886d0;
+	const u16 *end = data_ov097_021886d6;
+	Texture *texture = this->texture;
 	do {
-		if (!texture->load(FS::Cache::getFile(*file))) {
+		if (!(texture++)->load(FS::Cache::getFile(*file))) {
 			return false;
 		}
-		texture++;
 		file++;
-	} while (file < data_ov097_021886d6);
+	} while (file < end);
 	return true;
 }
 
 void Object188Tiles::init()
 {
-	u32 (*parameter)[2] = this->parameters;
 	Texture *texture = this->texture;
 	Texture *end = texture + 3;
+	u32 (*parameter)[2] = this->parameters;
 	do {
 		func_ov010_020f5f90(texture, parameter, 0x10000, 0, 0);
-		texture++;
 		parameter++;
+		texture++;
 	} while (texture < end);
 }
 
