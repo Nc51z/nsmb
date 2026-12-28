@@ -1,4 +1,14 @@
 #include "Object57.hpp"
+#include "../Player/PlayerBase.hpp"
+
+extern AcConfig data_ov048_02148704;
+
+static inline bool isInvincible(PlayerBase *player)
+{
+	return player->_79c != 0 || player->_7c1 != 0;
+}
+
+extern bool (Object57::*data_ov048_02148b80)();
 
 bool Object57::onUpdate_3()
 {
@@ -24,12 +34,123 @@ bool Object57::loadResources()
 	return true;
 }
 
+void Object57::func_ov048_021485ac()
+{
+	if (this->_3f4 == NULL) {
+		this->func_ov048_021485f4(&data_ov048_02148b80);
+	}
+	(this->**_3f4)();
+}
+
+bool Object57::func_ov048_021485f4(bool (Object57::**arg0)())
+{
+	if (this->_3f4 != arg0) {
+		if (this->_3f4 != NULL) {
+			this->_4d8 = -1;
+			(this->**_3f4)();
+		}
+		this->_3f4 = arg0;
+		this->_4d8 = 0;
+		(this->**_3f4)();
+	}
+	return true;
+}
+
+bool Object57::onUpdate_0()
+{
+	if (this->_4ca != 0) {
+		this->_4ca--;
+	}
+	this->func_ov048_021485ac();
+	this->destroyInactive(0);
+	if (this->_3d2 != 0) {
+		this->_3d2--;
+	}
+	return true;
+}
+
+bool Object57::func_ov048_021482ec(s32 offsetY)
+{
+	if (func_ov000_020a6d18(this->position.x, this->position.y + offsetY) == 0x10000004) {
+		return true;
+	}
+	if (data_ov000_020cace0[data_02085a7c] == 2 && data_ov000_020cae0c[data_02085a7c] > this->position.y + offsetY) {
+		return true;
+	}
+	return false;
+}
+
+void Object57::func_ov048_021483ec()
+{
+	for (u8 i = 0; i < 8; i++) {
+		if (this->_488[i] != 0) {
+			this->_4a8[i]++;
+			if (this->_4a8[i] >= 3) {
+				this->_4a8[i] = 0;
+				this->_4b8[i]++;
+				if (this->_4b8[i] >= 4) {
+					this->_488[i] = 0;
+				}
+			}
+		}
+	}
+}
+
+void Object57::_31()
+{
+	((PlayerBase *)Game::getPlayer(this->linked_player))->virt_25(this, 0, 0x4000, 0);
+}
+
+void Object57::damagePlayer(ActiveCollider *collider, PlayerBase *player)
+{
+	if (isInvincible(player)) {
+		return;
+	}
+	if (player->virt_25(this, 0, 0x4000, 0) && func_020202a0() == 1) {
+		this->_3d2 = 2;
+	}
+}
+
+s32 Object57::onCreate()
+{
+	this->position.z = 0x180000;
+	this->_478 = this->position.y;
+	this->_4c8 = 0;
+	this->scale.set(0x3f00);
+	this->activeCollider.init(this, data_ov048_02148704, 0);
+	this->activeCollider.link();
+	this->accelV = -0x200;
+	this->velocity.set(0, 0x4000, 0);
+	this->centerOffset.set(0, 0x8000, 0);
+	this->_4d6 = 0;
+	for (u8 i = 0; i < 8; i++) {
+		this->_488[i] = 0;
+	}
+	this->func_ov048_021485f4(&data_ov048_02148b80);
+	return 1;
+}
+
+void Object57::func_ov048_02148238()
+{
+	s32 view = data_02085a7c;
+	if (data_ov000_020cace0[view] != 2) {
+		return;
+	}
+	s32 surface = data_ov000_020cae0c[view];
+	if ((this->lastPosition.y <= surface && surface < this->position.y) || (this->position.y <= surface && surface < this->lastPosition.y)) {
+		func_ov054_021646e0(this->position.x, 1);
+		Vec3_32 pos;
+		pos.set(this->position.x, surface, this->position.z);
+		func_020221d8(&pos);
+	}
+}
+
 void *Object57::create()
 {
 	return new Object57();
 }
 
-void (Object57::*data_ov048_02148b80)() = &Object57::func_ov048_02147fd0;
+bool (Object57::*data_ov048_02148b80)() = &Object57::func_ov048_02147fd0;
 
 // 0x02148a48
 ActorProfile Object57_Profile = { Object57::create, 57, 71, Object57::loadResources };

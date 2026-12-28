@@ -5,7 +5,7 @@ extern "C" Mat4x3 data_02085b20;
 extern void (Object305::*data_ov009_020dbf3c[])();
 namespace Nitro
 {
-void func_02062418(Mat4x3 *);
+void func_02062418(void *);
 } // namespace Nitro
 
 s32 Object305::onDestroy()

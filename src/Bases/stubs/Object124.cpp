@@ -7,19 +7,19 @@ bool Object124::onUpdate_0()
 	return true;
 }
 
-void Object124::func_ov110_0218a39c()
+void Object124::_24()
 {
 }
 
-void Object124::func_ov110_0218a3a0()
+void Object124::_23()
 {
 }
 
-void Object124::func_ov110_0218a3a4()
+void Object124::_21()
 {
 }
 
-void Object124::func_ov110_0218a3a8()
+void Object124::onStomped()
 {
 }
 
