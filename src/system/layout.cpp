@@ -111,14 +111,14 @@ namespace Layout {
 
 	void drawCellMain(u32 cellIdx, const void *oamAttrs, u32 oamFlags, u8 palette, u8 affineSet, const Vec2_32 *scale, u16 rot, const s16 *rotCenter, u8 oamSettings, s32 x, s32 y)
 	{
-		const BNCL *layout = bncl[0];
-		func_0200d87c(oamAttrs, x + layout->cells[cellIdx].posX, y + layout->cells[cellIdx].posY, oamFlags, palette, affineSet, scale, rot, rotCenter, oamSettings);
+		const BNCL_Cell *cells = bncl[0]->cells;
+		func_0200d87c(oamAttrs, x + cells[cellIdx].posX, y + cells[cellIdx].posY, oamFlags, palette, affineSet, scale, rot, rotCenter, oamSettings);
 	}
 
 	void drawCellSub(u32 cellIdx, const void *oamAttrs, u32 oamFlags, u8 palette, u8 affineSet, const Vec2_32 *scale, u16 rot, const s16 *rotCenter, u8 oamSettings, s32 x, s32 y)
 	{
-		const BNCL *layout = bncl[1];
-		func_0200c600(oamAttrs, x + layout->cells[cellIdx].posX, y + layout->cells[cellIdx].posY, oamFlags, palette, affineSet, scale, rot, rotCenter, oamSettings);
+		const BNCL_Cell *cells = bncl[1]->cells;
+		func_0200c600(oamAttrs, x + cells[cellIdx].posX, y + cells[cellIdx].posY, oamFlags, palette, affineSet, scale, rot, rotCenter, oamSettings);
 	}
 
 }
