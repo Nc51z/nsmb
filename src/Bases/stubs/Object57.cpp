@@ -145,6 +145,22 @@ void Object57::func_ov048_02148238()
 	}
 }
 
+void Object57::func_ov048_02148450()
+{
+	for (u8 i = 0; i < 8; i++) {
+		if (this->_488[i] == 0) {
+			this->_488[i] = 1;
+			u16 offset = (StageEntity::random() >> 16) & 7;
+			this->_3f8[i].x = this->position.x - 0x4000 + (offset << 12);
+			this->_3f8[i].y = this->position.y + 0x8000;
+			this->_3f8[i].z = this->position.z;
+			this->_4a8[i] = 0;
+			this->_4b8[i] = 0;
+			return;
+		}
+	}
+}
+
 void *Object57::create()
 {
 	return new Object57();

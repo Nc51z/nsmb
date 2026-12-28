@@ -1,6 +1,26 @@
 #include "Object68.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern "C" void func_0200b26c(Mat4x3 *, Mat4x3 *);
+// Joint being animated by a model
+struct NodeJoint {
+	u32 flags; // 0x00
+	u8 _pad_4[0x24];
+	Mat4x3 matrix; // 0x28
+};
+// Model being rendered
+struct NodeModel {
+	u8 _pad_0[0x2c];
+	Object68 *owner; // 0x2c
+};
+// Rendering state given to the command callbacks of a model
+struct NodeRenderState {
+	u8 *command; // 0x00
+	NodeModel *model; // 0x04
+	u8 _pad_8[0xac];
+	NodeJoint *joint; // 0xb4
+};
+
 extern "C" void func_ov056_02172da4(void *);
 extern u32 data_ov056_021752cc[];
 extern u32 data_ov056_021752c0[];
@@ -350,6 +370,24 @@ s32 Object68::onCreate()
 		this->func_ov056_02173a4c(&data_ov056_0217594c);
 	}
 	return true;
+}
+
+extern "C" void func_ov056_02172da4(void *param)
+{
+	NodeRenderState *state = (NodeRenderState *)param;
+	if (state->command[1] != 2) {
+		return;
+	}
+	Object68 *self = state->model->owner;
+	if (self == NULL) {
+		return;
+	}
+	if (self->_5a2 == 0) {
+		return;
+	}
+	state->joint->flags &= ~2;
+	MTX::setRotationY(Game_modelMatrix, self->_580);
+	func_0200b26c(&Game_modelMatrix, &state->joint->matrix);
 }
 
 void *Object68::create()

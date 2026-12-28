@@ -1,4 +1,27 @@
 #include "Object69.hpp"
+#include "../Player/PlayerBase.hpp"
+
+extern "C" void func_0200b26c(Mat4x3 *, Mat4x3 *);
+extern s32 data_ov054_0216c1d4[];
+extern s32 data_ov054_0216c1dc[];
+// Joint being animated by a model
+struct NodeJoint {
+	u32 flags; // 0x00
+	u8 _pad_4[0x24];
+	Mat4x3 matrix; // 0x28
+};
+// Model being rendered
+struct NodeModel {
+	u8 _pad_0[0x2c];
+	Object69 *owner; // 0x2c
+};
+// Rendering state given to the command callbacks of a model
+struct NodeRenderState {
+	u8 *command; // 0x00
+	NodeModel *model; // 0x04
+	u8 _pad_8[0xac];
+	NodeJoint *joint; // 0xb4
+};
 
 extern "C" void func_ov054_0215d77c(void *);
 extern u32 data_ov054_0216c208[];
@@ -305,6 +328,81 @@ s32 Object69::onCreate()
 	this->_594 = 0x78;
 	this->func_ov054_0215e238(&data_ov054_0217189c);
 	return true;
+}
+
+void Object69::func_ov054_0215d304()
+{
+	this->modelAnm.getNodePosition(2, this->_550);
+	this->_560 = this->_550;
+	if (this->func_ov054_0215dca0() == -1) {
+		return;
+	}
+	this->_560.x += data_ov054_0216c1d4[this->direction];
+	this->_560.y += 0x10000;
+	this->_560.z += data_ov054_0216c1dc[this->direction];
+	Vec3_16 rot(this->_570);
+	MTX::setTranslation(Game_modelMatrix, this->_560.x, this->_560.y, this->_560.z);
+	MTX::rotateY(Game_modelMatrix, rot.y);
+	MTX::rotateX(Game_modelMatrix, rot.x);
+	MTX::rotateZ(Game_modelMatrix, rot.z);
+	this->model.matrix = Game_modelMatrix;
+	this->model.render(&this->scale);
+}
+
+extern "C" void func_ov054_0215d77c(void *param)
+{
+	NodeRenderState *state = (NodeRenderState *)param;
+	if (state->command[1] != 2) {
+		return;
+	}
+	Object69 *self = state->model->owner;
+	if (self == NULL) {
+		return;
+	}
+	if (self->_5b0 == 0) {
+		return;
+	}
+	state->joint->flags &= ~2;
+	MTX::setRotationY(Game_modelMatrix, self->_590);
+	func_0200b26c(&Game_modelMatrix, &state->joint->matrix);
+}
+
+void Object69::_23()
+{
+	this->direction = this->_3ee;
+	this->activeCollider.unlink();
+	if (this->_3de == 0) {
+		this->func_ov000_0209ab90(1, 0, 0x18000, this->linked_player);
+	} else if (this->_3de == 1) {
+		this->func_ov000_0209ab90(4, 0, 0x18000, this->linked_player);
+	}
+	func_02012398(0x70, &this->position);
+	this->minVelocity.y = -0x4000;
+	this->_42(data_ov000_020c4ed4[this->direction], 0x3000, -0x300, 0);
+	this->func_ov054_0215de14();
+}
+
+void Object69::damagePlayer(ActiveCollider *collider, PlayerBase *player)
+{
+	if (this->_340 == 2) {
+		return;
+	}
+	s32 result = this->func_ov000_0209a80c(collider, 0x480, 1, 0);
+	if (result != 0) {
+		if (result != 2) {
+			this->_42(0, 0, -0x300, 1);
+			this->func_ov000_0209cfc4((StageEntity *)player);
+			this->linked_player = player->linked_player;
+		}
+		return;
+	}
+	if (player->getShellStatus() == 1) {
+		return;
+	}
+	if (player->virt_25(this, 0, 0x4000, 0)) {
+		this->direction = this->isInFrontOfTarget(player);
+		this->rotation.y = data_ov000_020c4ec8[this->direction];
+	}
 }
 
 void *Object69::create()

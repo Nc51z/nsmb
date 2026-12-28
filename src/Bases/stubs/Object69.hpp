@@ -72,6 +72,9 @@ public:
 	virtual void onMegaGroundPound();
 	static bool loadResources();
 	virtual s32 onCreate();
+	void func_ov054_0215d304();
+	virtual void _23();
+	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
 };
 NTR_SIZE_GUARD(Object69, 0x5c0);
 

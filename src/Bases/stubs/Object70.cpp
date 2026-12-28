@@ -1,6 +1,9 @@
 #include "Object70.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern bool (Object70::*data_ov056_0217597c)();
+extern bool (Object70::*data_ov056_02175964)();
+
 extern const AcConfig data_ov056_021752f4;
 extern const AcConfig data_ov056_02175310;
 
@@ -417,6 +420,163 @@ s32 Object70::onCreate()
 	this->modelAnm.init(0, 0, 0x1000, 0);
 	this->func_ov056_0217514c(&data_ov056_0217595c);
 	return true;
+}
+
+bool Object70::func_ov056_02174804()
+{
+	if (this->_698 == 0) {
+		this->_698++;
+		this->_694 = 0;
+	} else if (this->_698 != -1) {
+		if (this->_68e != 0) {
+			this->_68e--;
+			if (this->_68e == 1) {
+				this->func_ov056_02174d98(this->_68e);
+			}
+		}
+		this->func_ov056_02174aa4();
+		if (this->_2cc == 0 || this->_694 != 0) {
+			if (this->_2cc == 0) {
+				this->_2cc = 0x91;
+			}
+			if (this->_68e == 0) {
+				BOOL ready = FALSE;
+				if (this->_68a == 0) {
+					ready = TRUE;
+				} else if (this->_690 == 1) {
+					ready = TRUE;
+				}
+				if (ready) {
+					this->_694 = 0;
+					u8 choice = ((Wifi::random() & 0x7fff) << 2) >> 15;
+					if ((choice & 3) != 0) {
+						if (choice == 1) {
+							this->func_ov056_0217514c(&data_ov056_0217597c);
+							this->_692 = 2;
+						} else {
+							this->func_ov056_0217514c(&data_ov056_02175964);
+							this->_68a = 1;
+							this->_690 = 1;
+							this->_692 = 1;
+						}
+						this->func_ov056_02174e50();
+						this->modelAnm.update();
+						return true;
+					}
+				} else {
+					this->_694 = 1;
+				}
+			}
+		}
+		if (this->_686 != 0) {
+			this->_686--;
+		}
+		if (this->_684 == 0) {
+			if (this->_686 == 0) {
+				this->_684++;
+				this->_686 = 0x20;
+			}
+			this->velocity.x = -0x400;
+		} else if (this->_684 == 1 || this->_684 == 3) {
+			if (this->_686 == 0) {
+				this->_684++;
+				this->_686 = 0x40;
+				if (this->_68a == 0 && this->modelAnm.animID != 0) {
+					this->modelAnm.init(0, 0, 0x1000, 0);
+				}
+			}
+			this->velocity.x = 0;
+		} else {
+			if (this->_686 == 0) {
+				this->_684++;
+				this->_686 = 0x20;
+			}
+			this->velocity.x = 0x400;
+		}
+		this->_684 &= 3;
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (this->collisionMgr.func_ov000_020a917c() != 0) {
+			this->velocity.y = 0;
+		}
+		this->func_ov056_02174e50();
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+void Object70::func_ov056_02174b24()
+{
+	if (this->_68a == 0) {
+		return;
+	}
+	if (this->_690 == 1) {
+		this->modelAnm.frameController.setAnimationType(0x40000000);
+		this->_690 = 2;
+	} else if (this->_690 == 2) {
+		if (!this->modelAnm.finished()) {
+			return;
+		}
+		this->_690 = 3;
+		if (this->direction != 0) {
+			this->modelAnm.init(4, 0x40000000, 0x800, 0);
+		} else {
+			this->modelAnm.init(5, 0x40000000, 0x800, 0);
+		}
+		this->_678 = 0;
+		s32 size = this->_678;
+		this->_650.x = size;
+		this->_650.y = size;
+		this->_650.z = size;
+		this->_682 = 3;
+		this->_660.z = 0;
+	} else if (this->_690 == 3) {
+		this->_682 = 3;
+		this->_678 += 0x200;
+		if (this->_678 >= 0x1000) {
+			this->_678 = 0x1000;
+		}
+		s32 size = this->_678;
+		this->_650.x = size;
+		this->_650.y = size;
+		this->_650.z = size;
+		if (this->direction != 0) {
+			this->_660.z -= 0x400;
+			if (this->_660.z <= -0x2000) {
+				this->_660.z = -0x2000;
+			}
+		} else {
+			this->_660.z += 0x400;
+			if (this->_660.z >= 0x2000) {
+				this->_660.z = 0x2000;
+			}
+		}
+		if (((this->modelAnm.frameController.currentFrame + 0x1000) & -0x1000) != 0xa000) {
+			return;
+		}
+		this->_682 = 3;
+		this->_690 = 4;
+	} else if (this->_690 == 4) {
+		if (this->_682 == 0) {
+			return;
+		}
+		this->_682--;
+		if (this->_682 != 0) {
+			return;
+		}
+		this->func_ov056_02174e90();
+		this->modelAnm.frameController.speed = 0x1000;
+		this->_690 = 5;
+	} else if (this->_690 == 5) {
+		if (!this->modelAnm.finished()) {
+			return;
+		}
+		this->_690 = 0;
+		this->_68a = 0;
+		if (this->modelAnm.animID != 0) {
+			this->modelAnm.init(0, 0, 0x1000, 0);
+		}
+	}
 }
 
 void *Object70::create()
