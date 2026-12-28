@@ -3,6 +3,17 @@
 #include "../Player/PlayerBase.hpp"
 #include "../Player/PlayerActor.hpp"
 
+extern s32 data_ov000_020ca8b4;
+extern u32 data_ov000_020ca8c0;
+extern u16 data_ov012_02131ea8[];
+extern u32 data_ov012_02131f0c[];
+extern bool (Object36::*data_ov012_02132500)();
+extern "C" void func_020068f0(u32);
+static inline bool isBig(PlayerBase *player)
+{
+	return player->powerup == 3;
+}
+
 extern u32 data_ov053_0216fd50[];
 
 extern bool (Object36::*data_ov012_02132510)();
@@ -307,6 +318,70 @@ s32 Object36::onRender()
 		}
 	}
 	return true;
+}
+
+bool Object36::func_ov012_0213042c()
+{
+	if ((u16)(this->activeCollider._1c0 & 1) != 0 && ((data_ov000_020ca8b4 + 0xfff) >> 12) != 0) {
+		this->_756 = this->activeCollider._a7;
+		PlayerActor *player = (PlayerActor *)Game::getPlayer(this->_756);
+		if (player->_7b0 == 0) {
+			u8 big = 0;
+			if (isBig(player)) {
+				big = 1;
+				this->activeCollider.unlink();
+			}
+			this->_75a = big;
+			Vec3_32 pos(this->_740 + 0x10000, this->_550.y, 0);
+			player->func_ov010_02104474(&pos);
+			if (big) {
+				func_020200d4((s8)this->_756, 0xc8);
+				this->scale.set(0x1000);
+				this->_754 = 8;
+				func_02020300(this->_756, 0x1f40);
+				func_02012398(0x178, &this->_550);
+				this->func_ov012_02130734(&data_ov012_02132510);
+				this->collider.unlink();
+				this->_5dc.unlink();
+			} else {
+				this->func_ov012_02130734(&data_ov012_02132500);
+			}
+			data_ov000_020ca8c0 |= 1 << this->_756;
+			if (func_020202a0() == 2) {
+				((PlayerBase *)Game::getPlayer(this->_756 ^ 1))->virt_45(1);
+			}
+			data_ov000_020ca298 = this->_756;
+			this->_3e6 = 1;
+			player->_7b7 = 0;
+			if (!big) {
+				u16 height = (this->_744 - player->position.y) >> 12;
+				u16 count = 0;
+				if ((s16)height < 0) {
+					height = 0;
+				}
+				while (height - 0x12 >= 0) {
+					height -= 0x12;
+					count++;
+				}
+				if (count >= 7) {
+					count = 7;
+				}
+				this->_754 = data_ov012_02131ea8[count];
+				if (count == 0 && this->_752 != 0) {
+					this->_754 = 9;
+				}
+				if (this->_754 == 9) {
+					func_02012398(0x17b, &this->_550);
+					func_02020544(this->_756);
+				} else {
+					func_02020300(this->_756, data_ov012_02131f0c[count]);
+				}
+			}
+			func_020068f0(this->settings);
+			return true;
+		}
+	}
+	return false;
 }
 
 void *Object36::create()
