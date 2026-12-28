@@ -6,15 +6,23 @@
 // MainProfileTable slot 73  |  ov034  |  profile @ 0x02145388
 class Object73 : public Unk_ov010_020cee34 {
 public:
-	u8 _pad_4b8[0x34];
+	u8 _pad_4b8[0x4];
+	FxRect _4bc; // 0x4bc
+	FxRect _4cc; // 0x4cc
+	FxRect _4dc; // 0x4dc
 	bool (Object73::**_4ec)(); // 0x4ec
 	u8 _pad_4f0[0xc];
 	s32 _4fc; // 0x4fc
-	u8 _pad_500[0xc];
+	s32 _500; // 0x500
+	s16 _504; // 0x504
+	u16 _506; // 0x506
+	u8 _pad_508[0x4];
 	u16 _50c; // 0x50c
-	u8 _pad_50e[0x6];
+	u8 _pad_50e[0x2];
+	u16 _510; // 0x510
+	u16 _512; // 0x512
 	u16 _514; // 0x514
-	u8 _pad_516[0x2];
+	u16 _516; // 0x516
 	s8 _518; // 0x518
 	u8 _pad_519[0x3];
 
@@ -42,7 +50,7 @@ public:
 	bool func_ov034_02144794();
 	bool func_ov034_02144980();
 	bool func_ov034_02144800(u32);
-	void func_ov034_02144a6c(u32);
+	bool func_ov034_02144a6c(u32);
 
 	virtual bool onHeapCreated();
 	bool func_ov034_02144e5c(bool (Object73::**)());
@@ -52,6 +60,8 @@ public:
 	bool func_ov034_0214467c(Vec3_32 *);
 	bool func_ov034_021449c4();
 	void func_ov034_02144d6c();
+	void func_ov034_02144c08(s32);
+	void func_ov034_021446c4();
 };
 NTR_SIZE_GUARD(Object73, 0x51c);
 
