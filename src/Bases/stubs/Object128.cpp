@@ -38,7 +38,7 @@ extern "C" {
 	void func_02022134(s32, Vec3_32 *);
 	s32 func_02022824(s32, s32, Vec3_32 *, Vec3_16s *, s32, s32, s32);
 	s32 func_02043b6c(s32, s32);
-	void func_ov000_020acf50(u32, s16);
+	void func_ov000_020acf50(u32, s16, u32);
 	void func_ov010_020e6964(s32, Vec3_32 *, s32, s32, Vec3_32 *, s32);
 	bool func_ov010_020f982c(s32, s32);
 	void func_ov010_0211f2ec(void *);
@@ -1178,7 +1178,8 @@ bool Object128::func_ov016_021320d8()
 			this->setState(&data_ov016_02133be8);
 			func_ov010_020f982c(7, this->_2be);
 			this->_94c = 1;
-			func_ov000_020acf50(data_ov000_020cad40, (u32)((this->_88c.x - 0x20000) << 4) >> 16);
+			u16 tile = (this->_88c.x - 0x20000) >> 12;
+			func_ov000_020acf50(data_ov000_020cad40, tile, 1);
 		}
 	}
 	return true;
@@ -1476,7 +1477,11 @@ void Object128::onStomped()
 	}
 	PlayerBase *player = (PlayerBase *)Game::getPlayer(this->_97d);
 	const Vec3_32 &position = player->position;
-	Vec3_32 pos = position;
+	s32 x = position.x;
+	s32 y = position.y;
+	s32 z = position.z;
+	Vec3_32 pos(x, y, z);
+	pos.set(x, y, z);
 	if (this->isState(&data_ov016_02133c40) && this->_960 != 0) {
 		player->virt_46();
 		player->virt_20(player->_6bc->_20 + 0x580, 0, 1, 1, 0);

@@ -417,6 +417,17 @@ bool Object111::func_ov033_02143db0()
 	return true;
 }
 
+static inline void addTo(Vec3_32s *v, const Vec3_32s *delta)
+{
+	Nitro::Math_AddVec3_32s(v, delta, v);
+}
+
+static inline void addTo2(Vec3_32 *v, Vec3_32 *delta)
+{
+	Vec3_32s *result = v;
+	Nitro::Math_AddVec3_32s(result, delta, result);
+}
+
 bool Object111::func_ov033_02143ad0()
 {
 	if (this->updateStep == 0) {
@@ -442,7 +453,7 @@ bool Object111::func_ov033_02143ad0()
 			Vec3_32 position = this->position;
 			Vec3_32 offset(0, 0, 0xd000);
 			func_02045760(&offset, this->rotation.y);
-			Nitro::Math_AddVec3_32s(&position, &offset, &position);
+			position.add2(offset);
 			this->_3f4 = func_02022890(this->_3f4, 181, &position, 0, 0, 0, 0);
 		}
 		this->modelAnm[0].frameController.update();

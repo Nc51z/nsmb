@@ -14,7 +14,7 @@ extern "C" {
 
 static inline Vec3_32 subtract(const Vec3_32 &a, const Vec3_32 &b)
 {
-	return ((Vec3_32 &)a).sub((Vec3_32 *)&b);
+	return ((Vec3_32 &)a).sub((Vec3_32s *)&b.x);
 }
 
 static inline void wrapTransform(Vec3_32 &position, Vec3_16 &rotation)
@@ -299,14 +299,14 @@ void Object124::damagePlayer(ActiveCollider *collider, PlayerBase *player)
 {
 	StageEntity *owner = (StageEntity *)collider->owner;
 	const Vec3_32 *source = &owner->position;
-	const Vec3_32 *playerSource = &player->position;
-	const Vec3_32 *playerOffsetSource = &player->centerOffset;
-	const Vec3_32 *offsetSource = &owner->centerOffset;
 	Vec3_32 position(*source);
+	const Vec3_32 *playerSource = &player->position;
 	Vec3_32 playerPosition(*playerSource);
+	const Vec3_32 *playerOffsetSource = &player->centerOffset;
 	Vec3_32 playerOffset(*playerOffsetSource);
+	const Vec3_32 *offsetSource = &owner->centerOffset;
 	Vec3_32 offset(*offsetSource);
-	Vec3_32 direction = func_02045bdc(&position, &offset).sub(&func_02045bdc(&playerPosition, &playerOffset));
+	Vec3_32 direction = func_02045bdc(&position, &offset).sub((Vec3_32s *)&func_02045bdc(&playerPosition, &playerOffset).x);
 	direction.z = 0;
 	direction = this->tryNormalizeVec3(&direction);
 	func_02045abc(&direction, 0x1700);

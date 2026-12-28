@@ -1388,8 +1388,8 @@ bool Object113::func_ov028_0213f328()
 			this->_5c0 = 1;
 		}
 		if (this->_5ac == 0) {
-			player->velH = 0;
 			player->st1 |= 0x80;
+			player->velH = 0;
 			if (player->collisionMgr._rawr & 0x1f40) {
 				func_ov010_0211f34c(player);
 				data_ov000_020ca880 |= 1;
