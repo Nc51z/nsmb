@@ -54,6 +54,12 @@ static inline void clearFlag(u16 &flags, u16 mask)
 	flags &= mask;
 }
 
+static inline void setOffset(ActiveCollider &collider, s32 x, s32 y)
+{
+	collider.rect.x = x;
+	collider.rect.y = y;
+}
+
 static inline u32 randomBelow(u32 count)
 {
 	return ((Wifi::random() & 0x7fff) * count) >> 15;
@@ -91,7 +97,7 @@ void Object121::func_ov054_02162c44(s32 index)
 	}
 	if (this->isState(data_ov054_02170118)) {
 		position.x = origin.x + (this->_b6c[index].x - target.x);
-		position.y = -(origin.y - (this->_b6c[index].y + target.y));
+		position.y = -(origin.y - (this->_b6c[index].y - -target.y));
 	} else {
 		position.x = this->_b6c[index].x;
 		position.y = this->_b6c[index].y;
@@ -102,12 +108,11 @@ void Object121::func_ov054_02162c44(s32 index)
 void Object121::onStageComplete(PlayerActor *player)
 {
 	for (s32 i = 0; i < 10; i++) {
-		s32 mask = 1 << i;
-		if (getFlag(this->activeFlags, mask) && !getFlag(this->doneFlags, mask)) {
+		if (getFlag(this->activeFlags, 1 << i) && !getFlag(this->doneFlags, 1 << i)) {
 			this->func_ov054_02162c44(i);
 			this->_48c[i].unlink();
-			setFlag(this->doneFlags, mask);
-			clearFlag(this->activeFlags, ~mask);
+			setFlag(this->doneFlags, 1 << i);
+			clearFlag(this->activeFlags, ~(1 << i));
 		}
 	}
 	Base::destroy();
@@ -206,7 +211,7 @@ s32 Object121::onRender()
 		if (!getFlag(this->doneFlags, 1 << i)) {
 			if (this->isState(data_ov054_02170110)) {
 				sprite.x = origin.x + (this->_b6c[i].x - target.x);
-				sprite.y = -(origin.y - (this->_b6c[i].y + target.y));
+				sprite.y = -(origin.y - (this->_b6c[i].y - -target.y));
 				drawSprite((u32)data_ov054_0216f838, sprite.x, sprite.y, this->priorities[i], 0, 0, &this->_c5c[i], (u16)this->_cd4[i].x, 0, 0);
 			} else {
 				position.set(this->_b6c[i].x, this->_b6c[i].y, 0x80000);
@@ -264,9 +269,10 @@ extern "C" bool func_ov054_021634f4(ActiveCollider *self, ActiveCollider *other)
 		if ((player->powerup == 3 ? true : false) || (data_0208b350[player->linked_player] ? true : false)) {
 			s32 index = owner->func_ov054_02162be0(self);
 			if (index != -1) {
+				Vec2_32 *offsets = owner->_b6c;
 				Vec3_32 position;
 				setFlag(owner->hitFlags, 1 << index);
-				position.set(owner->_b6c[index].x, owner->_b6c[index].y, 0x80000);
+				position.set(offsets[index].x, offsets[index].y, 0x80000);
 				func_02012398(376, &position);
 				func_02012398(66, &position);
 				position.x -= owner->position.x;
@@ -319,13 +325,12 @@ bool Object121::func_ov054_021636f0()
 			}
 		}
 		for (s32 i = 0; i < 10; i++) {
-			s32 mask = 1 << i;
-			if (getFlag(this->activeFlags, mask)) {
-				if (getFlag(this->hitFlags, mask)) {
+			if (getFlag(this->activeFlags, 1 << i)) {
+				if (getFlag(this->hitFlags, 1 << i)) {
 					this->func_ov054_02162c44(i);
 					this->_48c[i].unlink();
-					clearFlag(this->activeFlags, ~mask);
-					setFlag(this->doneFlags, mask);
+					clearFlag(this->activeFlags, ~(1 << i));
+					setFlag(this->doneFlags, 1 << i);
 					if (this->doneFlags == 0xffff) {
 						this->destroy(1);
 						return true;
@@ -334,48 +339,49 @@ bool Object121::func_ov054_021636f0()
 					this->_b6c[i].x += this->_be4[i].x;
 					this->_b6c[i].y += this->_be4[i].y;
 					position.set(this->_b6c[i].x, this->_b6c[i].y, 0x80000);
-					if (getFlag(this->bigFlags, mask)) {
+					if (getFlag(this->bigFlags, 1 << i)) {
 						func_020225fc(position.x, position.y, position.z);
 					} else {
 						func_02022674(position.x, position.y, position.z);
 					}
-					if (getFlag(this->bigFlags, mask)) {
+					if (getFlag(this->bigFlags, 1 << i)) {
 						this->collisionMgr.func_ov000_020ab010(this, data_ov054_0216c254, 0, 0, 0);
 					} else {
 						this->collisionMgr.func_ov000_020ab010(this, data_ov054_0216c23c, 0, 0, 0);
 					}
-					Vec3_32 center(this->position);
-					this->position.x = this->_b6c[i].x;
-					this->position.y = this->_b6c[i].y;
-					this->velocity.y = -0x800;
-					this->collisionMgr._25e = -1;
-					u32 result = this->collisionMgr.func_ov000_020a917c();
-					if (result != 0) {
-						this->func_ov054_02162c44(i);
-						if (getFlag(this->bigFlags, mask)) {
-							func_0202245c(position.x, position.y, position.z);
-						} else {
-							func_02022528(position.x, position.y, position.z);
+					{
+						Vec3_32 center(this->position);
+						this->position.x = this->_b6c[i].x;
+						this->position.y = this->_b6c[i].y;
+						this->velocity.y = -0x800;
+						this->collisionMgr._25e = -1;
+						u32 result = this->collisionMgr.func_ov000_020a917c();
+						if (result != 0) {
+							this->func_ov054_02162c44(i);
+							if (getFlag(this->bigFlags, 1 << i)) {
+								func_0202245c(position.x, position.y, position.z);
+							} else {
+								func_02022528(position.x, position.y, position.z);
+							}
+							if (!(result & 0x10000000)) {
+								func_02012398(66, &position);
+							}
+							this->_48c[i].unlink();
+							clearFlag(this->activeFlags, ~(1 << i));
+							setFlag(this->doneFlags, 1 << i);
+							if (this->doneFlags == 0xffff) {
+								this->destroy(1);
+								return true;
+							}
 						}
-						if (!(result & 0x10000000)) {
-							func_02012398(66, &position);
-						}
-						this->_48c[i].unlink();
-						clearFlag(this->activeFlags, ~mask);
-						setFlag(this->doneFlags, mask);
-						if (this->doneFlags == 0xffff) {
-							this->destroy(1);
-							return true;
-						}
+						this->velocity.y = 0;
+						this->position = center;
 					}
-					this->velocity.y = 0;
-					this->position = center;
 					this->_cd4[i].x += 0x80;
 					this->_cd4[i].z += 0x700;
-					this->_48c[i].rect.x = this->_b6c[i].x - this->position.x;
-					this->_48c[i].rect.y = this->_b6c[i].y - this->position.y;
-					if (!getFlag(this->doneFlags, mask) && this->_b6c[i].y < -0x20000 - (Game::cameraY[this->playerID] + data_ov000_020cada4[this->playerID])) {
-						setFlag(this->doneFlags, mask);
+					setOffset(this->_48c[i], this->_b6c[i].x - this->position.x, this->_b6c[i].y - this->position.y);
+					if (!getFlag(this->doneFlags, 1 << i) && this->_b6c[i].y < -0x20000 - (Game::cameraY[this->playerID] + data_ov000_020cada4[this->playerID])) {
+						setFlag(this->doneFlags, 1 << i);
 						this->_48c[i].unlink();
 					}
 				}
@@ -389,7 +395,8 @@ void Object121::func_ov054_02163c0c(s32 index)
 {
 	StageActor *player = (StageActor *)Game::getPlayer(this->playerID);
 	s32 height;
-	if (data_ov054_0216c2b4[this->sizePattern * 10 + index]) {
+	s32 entry = this->sizePattern * 10 + index;
+	if (data_ov054_0216c2b4[entry]) {
 		setFlag(this->bigFlags, 1 << index);
 		this->_c5c[index].x = 0x1000;
 		this->_c5c[index].y = 0x1000;
@@ -399,17 +406,18 @@ void Object121::func_ov054_02163c0c(s32 index)
 		this->_c5c[index].y = 0x800;
 		height = 0x8000;
 	}
-	this->_b6c[index].x = data_ov000_020cae1c[this->playerID] + (player->velocity.x << 5) + (data_ov054_0216c318[this->positionPattern * 10 + index] << 12);
-	this->_b6c[index].y = height - Game::cameraY[this->playerID];
+	s32 *x = &this->_b6c[index].x;
+	*x = data_ov000_020cae1c[this->playerID] + (player->velocity.x << 5) + (data_ov054_0216c318[this->positionPattern * 10 + index] << 12);
+	s32 *y = &this->_b6c[index].y;
+	*y = height - Game::cameraY[this->playerID];
 	StageActor *actor = (StageActor *)ProcessManager::getNextObjectByObjectID(36, NULL);
-	if (actor && this->_2be == actor->_2be && this->_b6c[index].x > actor->position.x - 0x20000) {
+	if (actor && this->_2be == actor->_2be && *x > actor->position.x - 0x20000) {
 		setFlag(this->skippedFlags, 1 << index);
 		return;
 	}
 	this->_be4[index].x = 0;
 	u32 speed = randomBelow(3);
-	s32 mask = 1 << index;
-	if (getFlag(this->bigFlags, mask) && speed == 2) {
+	if (getFlag(this->bigFlags, 1 << index) && speed == 2) {
 		if (this->fastDelay != 0) {
 			this->fastDelay--;
 		} else {
@@ -421,14 +429,13 @@ void Object121::func_ov054_02163c0c(s32 index)
 	this->_cd4[index].y = randomBelow(16) << 12;
 	this->_cd4[index].z = randomBelow(16) << 12;
 	this->priorities[index] = 0;
-	clearFlag(this->hitFlags, ~mask);
-	setFlag(this->activeFlags, mask);
-	clearFlag(this->doneFlags, ~mask);
+	clearFlag(this->hitFlags, ~(1 << index));
+	setFlag(this->activeFlags, 1 << index);
+	clearFlag(this->doneFlags, ~(1 << index));
 	this->_48c[index].init(this, data_ov054_0216c278, 0);
 	this->_48c[index].link();
-	this->_48c[index].rect.x = this->_b6c[index].x - this->position.x;
-	this->_48c[index].rect.y = this->_b6c[index].y - this->position.y;
-	if (getFlag(this->bigFlags, mask)) {
+	setOffset(this->_48c[index], *x - this->position.x, *y - this->position.y);
+	if (getFlag(this->bigFlags, 1 << index)) {
 		this->_48c[index].rect.halfWidth = 0x8000;
 		this->_48c[index].rect.halfHeight = 0x8000;
 	} else {
@@ -481,8 +488,7 @@ bool Object121::func_ov054_0216400c()
 			}
 		}
 		for (s32 i = 0; i < 10; i++) {
-			s32 mask = 1 << i;
-			if (getFlag(this->activeFlags, mask)) {
+			if (getFlag(this->activeFlags, 1 << i)) {
 				if (this->priorityTimers[i] != 0) {
 					this->priorityTimers[i]--;
 					if (this->priorityTimers[i] == 0) {
@@ -497,9 +503,9 @@ bool Object121::func_ov054_0216400c()
 					this->_c5c[i].x = 0x800;
 				}
 				this->_c5c[i].y = this->_c5c[i].x;
-				clearFlag(this->doneFlags, ~mask);
+				clearFlag(this->doneFlags, ~(1 << i));
 				if (this->_b6c[i].y - 0x20000 > -Game::cameraY[this->playerID]) {
-					setFlag(this->doneFlags, mask);
+					setFlag(this->doneFlags, 1 << i);
 				}
 			}
 		}
@@ -509,12 +515,12 @@ bool Object121::func_ov054_0216400c()
 
 void Object121::func_ov054_02164244(s32 index)
 {
-	if (randomBelow(3) == 0) {
-		this->_c5c[index].x = 0x400;
-		this->_c5c[index].y = 0x400;
-	} else {
+	if (randomBelow(3) != 0) {
 		this->_c5c[index].x = 0x200;
 		this->_c5c[index].y = 0x200;
+	} else {
+		this->_c5c[index].x = 0x400;
+		this->_c5c[index].y = 0x400;
 	}
 	this->_b6c[index].x = this->position.x;
 	this->_b6c[index].y = this->position.y;
@@ -523,16 +529,15 @@ void Object121::func_ov054_02164244(s32 index)
 	this->_cd4[index].x = randomBelow(16) << 12;
 	this->priorities[index] = 48;
 	this->priorityTimers[index] = 8;
-	s32 mask = 1 << index;
-	setFlag(this->activeFlags, mask);
-	clearFlag(this->doneFlags, ~mask);
+	setFlag(this->activeFlags, 1 << index);
+	clearFlag(this->doneFlags, ~(1 << index));
 }
 
 s32 Object121::func_ov054_02164370()
 {
 	for (s32 i = 0; i < 10; i++) {
 		u16 mask = 1 << i;
-		if (!getFlag(this->activeFlags, mask) && !getFlag(this->skippedFlags, mask)) {
+		if (!getFlag(this->activeFlags, 1 << i) && !getFlag(this->skippedFlags, 1 << i)) {
 			return i;
 		}
 	}
