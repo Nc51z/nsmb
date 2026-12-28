@@ -100,7 +100,7 @@ func_02003f3c kind:function(arm,size=0x260) addr:0x02003f3c
 _ZN6Layout11drawCellSubEmPKvmhhPK7Vec2_32tPKshll kind:function(arm,size=0x80) addr:0x0200419c
 _ZN6Layout12drawCellMainEmPKvmhhPK7Vec2_32tPKshll kind:function(arm,size=0x80) addr:0x0200421c
 _ZN6Layout14getCellPosMainER7Vec2_32m kind:function(arm,size=0x3c) addr:0x0200429c
-_ZN6Layout13drawCellSubExEPK9BNCL_CellS2_hPK7Vec2_32tllhm kind:function(arm,size=0x28c) addr:0x020042d8
+_ZN6Layout13drawCellSubExEPK9BNCL_CellS2_hPK7Vec2_32mllmm kind:function(arm,size=0x28c) addr:0x020042d8
 _ZN6Layout7initSubEPKvS1_S1_ kind:function(arm,size=0x34) addr:0x02004564
 
 // exception.cpp

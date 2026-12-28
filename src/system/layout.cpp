@@ -43,24 +43,40 @@ namespace Layout {
 		bnbl[1] = (const BNBL *)newBnbl;
 	}
 
-	void drawCellSubEx(const BNCL_Cell *cell, const BNCL_Cell *refCell, bool sub, const Vec2_32 *scale, u16 rot, s32 x, s32 y, u8 palette, u32 oamFlags)
+	void drawCellSubEx(const BNCL_Cell *cell, const BNCL_Cell *refCell, bool sub, const Vec2_32 *scale, u32 rot, s32 x, s32 y, u32 palette, u32 oamFlags)
 	{
-		const BNCD *graphics = bncd[1];
-		s16 center[2] = { 0, 0 };
-		s32 posX = cell->posX;
-		s32 posY = cell->posY;
-		const CellSize *size = Nitro::func_020559a4(graphics, cell->graphics);
+		OamAttributes attributes;
+		s16 center[2];
+		const CellOam *oam;
+		const CellOam *refOam;
+		s32 posX;
+		s32 posY;
+		s32 i;
+		s32 count;
+		const BNCD *graphics;
+		s32 offset;
+		const CellSize *size;
+		center[0] = 0;
+		center[1] = 0;
+		graphics = bncd[1];
+		posX = cell->posX;
+		posY = cell->posY;
+		size = Nitro::func_020559a4(graphics, cell->graphics);
 		switch (cell->alignX) {
 		case 0:
 			posX += x;
 			break;
 		case 1:
-			center[0] = (size->width + 1) / 2;
-			posX = posX - (size->width + 1) / 2 + x;
+			offset = (size->width + 1) / 2;
+			center[0] = offset;
+			posX -= offset;
+			posX += x;
 			break;
 		case 2:
-			center[0] = size->width;
-			posX = posX - size->width + x;
+			offset = size->width;
+			center[0] = offset;
+			posX -= offset;
+			posX += x;
 			break;
 		}
 		switch (cell->alignY) {
@@ -68,22 +84,24 @@ namespace Layout {
 			posY += y;
 			break;
 		case 1:
-			center[1] = (size->height + 1) / 2;
-			posY = posY - (size->height + 1) / 2 + y;
+			offset = (size->height + 1) / 2;
+			center[1] = offset;
+			posY -= offset;
+			posY += y;
 			break;
 		case 2:
-			center[1] = size->height;
-			posY = posY - size->height + y;
+			offset = size->height;
+			center[1] = offset;
+			posY -= offset;
+			posY += y;
 			break;
 		}
-		s32 count = Nitro::func_020559f4(graphics, cell->graphics);
-		const CellOam *oam = Nitro::func_020559cc(graphics, cell->graphics);
-		const CellOam *refOam;
+		count = Nitro::func_020559f4(graphics, cell->graphics);
+		oam = Nitro::func_020559cc(graphics, cell->graphics);
 		if (refCell != NULL) {
 			refOam = Nitro::func_020559cc(graphics, refCell->graphics);
 		}
-		for (s32 i = 0; i < count; i++) {
-			OamAttributes attributes;
+		for (i = 0; i < count; i++) {
 			attributes.attributes = oam->attributes;
 			attributes.tile = oam->tile;
 			if (refCell == NULL) {
