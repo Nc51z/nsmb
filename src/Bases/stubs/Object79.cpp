@@ -353,7 +353,8 @@ s32 Object79::onCreate()
 	this->_70c = options.size & 3;
 	this->scale.set(data_ov047_021482ac[this->_70c]);
 	this->_6b8 = this->position;
-	this->origin = this->_6b8;
+	Vec3_32 *anchor = &this->_6b8;
+	this->origin = *anchor;
 	this->offset.set(0, 0, 0);
 	this->_720 = 0;
 	this->_724 = 0;
