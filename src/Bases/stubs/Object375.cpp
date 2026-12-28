@@ -1,5 +1,10 @@
 #include "Object375.hpp"
 
+extern "C" bool func_0200e7ac(s32);
+extern "C" void func_0200e7b8(s32);
+extern "C" bool func_ov129_020bfb0c(void *, s32);
+extern "C" void func_ov129_020c0160(void *, s32);
+
 extern s32 data_ov129_0211af1c[];
 extern "C" void func_0200e7c4(s32);
 extern "C" void func_ov127_0209a024(s32, s32, s32, s32, s32);
@@ -272,6 +277,45 @@ void Object375::func_ov129_020fbcd8()
 		func_0200e7c4(0);
 		this->_be4 = 8;
 		this->_dfc = 0;
+	}
+}
+
+void Object375::func_ov129_020fa8c4()
+{
+	if (this->_5bc != 0) {
+		this->_5bc--;
+		s32 value = (s16)this->_5bc;
+		if ((s16)this->_5bc < 0) {
+			this->_5bc = 0;
+			value = 0;
+		}
+	} else {
+		this->_5b4 = -0x3000;
+		this->_5c1 = 3;
+	}
+}
+
+void Object375::func_ov129_020fbc10()
+{
+	if (func_0200e7ac(0)) {
+		if (this->_e04 != 0) {
+			if (this->_dfc == 0) {
+				this->_dfc++;
+				func_ov129_020b91cc(4);
+				this->_064++;
+				if ((u32)this->_064 > 0x270e) {
+					this->_064 = 0x270e;
+				}
+			}
+		} else {
+			this->_be4 = 9;
+			this->_dfc = 0;
+			func_0200e7b8(0);
+			func_ov129_020c0160(&this->_d8, 0x28000);
+			if (!func_ov129_020bfab8(&this->_d8) && func_ov129_020bfb0c(&this->_d8, data_020887f0)) {
+				this->func_ov129_020fa584();
+			}
+		}
 	}
 }
 

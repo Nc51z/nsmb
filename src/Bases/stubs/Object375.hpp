@@ -137,6 +137,10 @@ NTR_SIZE_GUARD(Object375, 0xf54);
 	void func_ov129_020fa908();
 	void func_ov129_020fbb88(u32);
 	void func_ov129_020fbcd8();
+
+	void func_ov129_020fa8c4();
+	void func_ov129_020fbc10();
+	void func_ov129_020fa584();
 };
 
 extern ObjectProfile Object375_Profile;

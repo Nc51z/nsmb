@@ -76,6 +76,46 @@ s32 Object380::func_ov129_020fe72c(s32 arg0, s32 arg1)
 	return arg1 <= this->_0e0 ? 1 : 0;
 }
 
+void Object380::func_ov129_020fe524(u32 arg0, u32 arg1, u32 arg2)
+{
+	this->func_ov129_020fe63c(arg0, arg1, arg2, 1, 1);
+}
+
+void Object380::func_ov129_020fe544(u32 arg0, u32 arg1, u32 arg2)
+{
+	this->func_ov129_020fe63c(arg0, arg1, arg2, -1, 1);
+}
+
+void Object380::func_ov129_020fe568(u32 arg0, u32 arg1, u32 arg2)
+{
+	this->func_ov129_020fe63c(arg0, arg1, arg2, 1, -1);
+}
+
+void Object380::func_ov129_020fe58c(u32 arg0, u32 arg1, u32 arg2)
+{
+	this->func_ov129_020fe63c(arg0, arg1, arg2, -1, -1);
+}
+
+void Object380::func_ov129_020fe5ac(u32 arg0, u32 arg1, u32 arg2)
+{
+	this->func_ov129_020fe63c(arg0, arg1, arg2, 0, 1);
+}
+
+void Object380::func_ov129_020fe5d0(u32 arg0, u32 arg1, u32 arg2)
+{
+	this->func_ov129_020fe63c(arg0, arg1, arg2, 0, -1);
+}
+
+void Object380::func_ov129_020fe5f4(u32 arg0, u32 arg1, u32 arg2)
+{
+	this->func_ov129_020fe63c(arg0, arg1, arg2, 1, 0);
+}
+
+bool Object380::func_ov129_020fe618(u32 arg0, u32 arg1, u32 arg2)
+{
+	return this->func_ov129_020fe63c(arg0, arg1, arg2, -1, 0);
+}
+
 void *Object380::create()
 {
 	return new Object380();

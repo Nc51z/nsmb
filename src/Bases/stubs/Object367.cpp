@@ -1,5 +1,7 @@
 #include "Object367.hpp"
 
+extern "C" bool func_ov130_021232a8(s32);
+
 extern s32 data_ov129_02115150[];
 extern s32 data_ov129_02115160[];
 extern s32 data_ov129_02115190[];
@@ -190,6 +192,38 @@ void Object367::func_ov129_020d2d64()
 {
 	this->func_ov129_020d2cf4();
 	this->_1810 = 0;
+}
+
+void Object367::func_ov129_020d1120(u32 arg0, u32 arg1)
+{
+	s32 value = arg0;
+	if (arg1 != 0) {
+		value = arg0 + 2;
+	}
+	if (this->_1710[value]._0c == 0) {
+		this->_1710[value]._0c = 1;
+		func_ov130_021232a8(0x165);
+		if ((value & 1) == 0) {
+			this->func_ov129_020d10a4(value, this->_1710[value]._0a);
+		}
+	}
+}
+
+void Object367::func_ov129_020d22e8(u32 arg0)
+{
+	if (this->_0c0[arg0]._30 != 0) {
+		this->_0c0[arg0]._30--;
+		s32 value = (s16)this->_0c0[arg0]._30;
+		if ((s16)this->_0c0[arg0]._30 < 0) {
+			this->_0c0[arg0]._30 = 0;
+			value = 0;
+		}
+	} else {
+		this->_0c0[arg0]._37 = 4;
+		this->_0c0[arg0]._34 = 3;
+		this->_0c0[arg0]._35 = 0;
+		this->_0c0[arg0]._2e = 0;
+	}
 }
 
 void *Object367::create()

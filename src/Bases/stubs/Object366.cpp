@@ -1,5 +1,11 @@
 #include "Object366.hpp"
 
+extern "C" bool func_ov127_0209de3c(void *);
+extern "C" bool func_ov127_0209df2c(void *);
+extern "C" bool func_ov129_020b91cc(s32);
+extern "C" bool func_ov129_020bfab8(void *);
+extern "C" bool func_ov129_020c033c(s32);
+
 extern "C" void func_ov129_020c0b14(void *);
 
 extern "C" void func_ov129_020c0160(void *, s32);
@@ -71,6 +77,30 @@ void Object366::func_ov129_020ebf9c()
 	this->func_ov129_020ebd5c();
 	func_ov129_020c0b14(&this->_cec);
 	this->_1068 = 0;
+}
+
+void Object366::func_ov129_020eb6e8()
+{
+	if (this->_1078 != 0) {
+		this->_1078--;
+		if ((s16)this->_1078 <= 0) {
+			this->_1078 = 0;
+			u8 value = data_020887f0;
+			if (func_ov129_020bfab8(&this->_cec)) {
+				func_ov129_020b91cc(0xc);
+				func_ov127_0209de3c(&this->_97c);
+			} else {
+				func_ov129_020b91cc(func_ov129_020c033c(value) + 0xd);
+				if (func_ov129_020c033c(value)) {
+					func_ov127_0209df2c(&this->_97c);
+				} else {
+					func_ov127_0209de3c(&this->_97c);
+				}
+			}
+		}
+	} else {
+		this->_106c++;
+	}
 }
 
 void *Object366::create()

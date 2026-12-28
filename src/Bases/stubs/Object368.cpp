@@ -156,6 +156,26 @@ void Object368::func_ov129_020d43b8(u32 arg0)
 	this->_0c0[arg0]._10 = -(((this->_0c0[arg0]._10 * 0x3f) >> 6) <= 0x800 ? 0x800 : ((this->_0c0[arg0]._10 * 0x3f) >> 6));
 }
 
+void Object368::func_ov129_020d4744(u32 arg0)
+{
+	if (this->_0c0[arg0]._26 != 0) {
+		this->_0c0[arg0]._26--;
+		s32 value = (s16)this->_0c0[arg0]._26;
+		if ((s16)this->_0c0[arg0]._26 < 0) {
+			this->_0c0[arg0]._26 = 0;
+			value = 0;
+		}
+	} else {
+		this->_0c0[arg0]._2f = 3;
+		this->_0c0[arg0]._2c = 3;
+		this->_0c0[arg0]._2d = 0;
+		this->_0c0[arg0]._24 = 0;
+		this->_518[arg0]._0c = 0;
+		this->_518[arg0]._0d = 0;
+		this->_0c0[arg0]._3d = 0;
+	}
+}
+
 void *Object368::create()
 {
 	return new Object368();

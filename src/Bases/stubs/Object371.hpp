@@ -116,7 +116,9 @@ public:
 	u16 _acc; // 0xacc
 	u16 _ace; // 0xace
 	u16 _ad0; // 0xad0
-	u8 _pad_ad2[0x6];
+	u8 _pad_ad2[0x4];
+	u8 _ad6; // 0xad6
+	u8 _pad_ad7[0x1];
 	u8 _ad8; // 0xad8
 	u8 _pad_ad9[0x1];
 	u8 _ada; // 0xada
@@ -167,6 +169,8 @@ NTR_SIZE_GUARD(Object371, 0xae0);
 	void func_ov129_02112740(u32);
 	void func_ov129_02111df4(u32);
 	void func_ov129_02111c24(u32);
+
+	void func_ov129_02112108(u32);
 };
 
 extern ObjectProfile Object371_Profile;

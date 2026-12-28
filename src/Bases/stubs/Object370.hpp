@@ -158,6 +158,14 @@ public:
 	void func_ov129_020f8218();
 	void func_ov129_020f8bec(u32);
 	void func_ov129_020f8e04(u32);
+
+	void func_ov129_020f6a34(u32);
+	void func_ov129_020f7acc();
+	void func_ov129_020f8e1c(u32);
+	void func_ov129_020f91ac();
+	bool func_ov129_020f805c(u32, u32, u32, u32);
+	void func_ov129_020f62a8(u32, u32, u32, u32);
+	bool func_ov129_020f90c4();
 };
 NTR_SIZE_GUARD(Object370, 0x16e8);
 

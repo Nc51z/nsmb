@@ -25,10 +25,23 @@ struct Object384_354 {
 };
 NTR_SIZE_GUARD(Object384_354, 0xc);
 
+struct Object384_1bc {
+	s32 _00; // 0x00
+	s32 _04; // 0x04
+	s32 _08; // 0x08
+	u16 _0c; // 0x0c
+	u8 _pad_0e[0x2];
+	u8 _10; // 0x10
+	u8 _11; // 0x11
+	u8 _12; // 0x12
+	u8 _pad_13[0x1];
+};
+NTR_SIZE_GUARD(Object384_1bc, 0x14);
+
 class Object384 : public Unk_ov129_020b9754 {
 public:
 	Unk_ov129_020c0bdc _0c0; // 0x0c0
-	u8 _pad_1bc[0x140];
+	Object384_1bc _1bc[16]; // 0x1bc
 	Object384_2fc _2fc[2]; // 0x2fc
 	u8 _pad_32c[0x28];
 	Object384_354 _354[4]; // 0x354
@@ -53,12 +66,14 @@ public:
 	u16 _10a6; // 0x10a6
 	u8 _pad_10a8[0x75];
 	u8 _111d[14]; // 0x111d
-	u8 _pad_112b[0x7a];
+	u8 _112b; // 0x112b
+	u8 _pad_112c[0x79];
 	u8 _11a5[120]; // 0x11a5
 	u8 _pad_121d[0x78];
 	u8 _1295[120]; // 0x1295
 	u8 _130d[120]; // 0x130d
-	u8 _pad_1385[0x4];
+	u8 _pad_1385[0x3];
+	u8 _1388; // 0x1388
 	u8 _1389; // 0x1389
 	u8 _pad_138a[0x2];
 
@@ -86,6 +101,14 @@ public:
 	void func_ov129_020e8e2c(u32);
 	void func_ov129_020e8f4c(u32);
 	void func_ov129_020e9060(u32);
+
+	void func_ov129_020e7f9c(u32);
+	void func_ov129_020e84c4();
+	void func_ov129_020e8618();
+	void func_ov129_020ea7a4();
+	void func_ov129_020e9290(u32);
+	void func_ov129_020ea35c();
+	void func_ov129_020ea264();
 };
 NTR_SIZE_GUARD(Object384, 0x138c);
 

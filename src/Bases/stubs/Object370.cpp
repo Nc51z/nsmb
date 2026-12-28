@@ -1,5 +1,9 @@
 #include "Object370.hpp"
 
+extern "C" bool func_ov129_020c0370(s32);
+extern "C" void func_ov129_020c0428(s32, s32);
+extern "C" void func_ov130_021232a8(s32);
+
 extern s32 data_ov127_020b3bf0[];
 extern s32 data_ov127_020b3c44[];
 extern s32 data_ov129_02115964[];
@@ -291,6 +295,88 @@ void Object370::func_ov129_020f8e04(u32 arg0)
 {
 	this->_1bc[arg0]._38 = 0;
 	this->_1bc[arg0]._3a = 0;
+}
+
+void Object370::func_ov129_020f6a34(u32 arg0)
+{
+	if (this->_e7c[arg0]._32 != 0) {
+		this->_e7c[arg0]._32--;
+		s32 value = (s16)this->_e7c[arg0]._32;
+		if ((s16)this->_e7c[arg0]._32 < 0) {
+			this->_e7c[arg0]._32 = 0;
+			value = 0;
+		}
+	} else if (this->_e7c[arg0]._39 != 0) {
+		this->_e7c[arg0]._39--;
+		this->_e7c[arg0]._32 = 0x30;
+		this->func_ov129_020f805c(this->_e7c[arg0]._00 >> 12, this->_e7c[arg0]._04 >> 12, this->_e7c[arg0]._39 & 1, (u8)arg0);
+	}
+}
+
+void Object370::func_ov129_020f7acc()
+{
+	if (this->_14e4 != 0) {
+		this->_14e3++;
+		if (this->_14e3 >= 0x3c) {
+			this->_14e3 = 0;
+			this->_14de--;
+			if ((s16)this->_14de < 0x1e && (s16)this->_14de < 0xa) {
+				if ((s16)this->_14de >= 6) {
+					func_ov130_021232a8(0x45);
+				} else if ((s16)this->_14de >= 3) {
+					func_ov130_021232a8(0x44);
+				} else if ((s16)this->_14de >= 0) {
+					func_ov130_021232a8(0x43);
+				} else {
+					func_ov130_021232a8(0x46);
+				}
+			}
+			if (this->_14de == 0) {
+				this->_14e3++;
+			}
+			if ((s16)this->_14de < 0) {
+				this->_14de = 0;
+				this->_14e4 = 0;
+			}
+		}
+	}
+}
+
+void Object370::func_ov129_020f8e1c(u32 arg0)
+{
+	this->_1bc[arg0]._00 += this->_1bc[arg0]._08;
+	this->_1bc[arg0]._04 += this->_1bc[arg0]._0c;
+	this->_1bc[arg0]._24 += 0x10;
+	this->_1bc[arg0]._0c += this->_1bc[arg0]._24;
+	if (this->_1bc[arg0]._0c >= 0x8000) {
+		this->_1bc[arg0]._0c = 0x8000;
+	}
+	s32 value3 = arg0 * 0x44;
+	if (this->_1bc[arg0]._36 != 0) {
+		this->_1bc[arg0]._36--;
+		s32 value2 = arg0 * 0x44;
+		if (this->_1bc[arg0]._36 == 0x20) {
+			func_ov129_020c0428(this->_1bc[arg0]._3f & 3, 1);
+			u8 value = this->_1bc[arg0]._3f;
+			this->func_ov129_020f62a8(this->_1bc[arg0]._00, this->_1bc[arg0]._04, func_ov129_020c0370(value), value);
+			value2 = value;
+		}
+		value3 = value2;
+	}
+	if ((this->_1bc[arg0]._04 >> 12) >= 0xa8) {
+		this->func_ov129_020f81b4(arg0);
+	}
+}
+
+void Object370::func_ov129_020f91ac()
+{
+	this->_14c4 = 0;
+	this->_064 = 0;
+	if ((u32)this->_064 > 0x270e) {
+		this->_064 = 0x270e;
+	}
+	func_ov127_020996ac(0x2f);
+	this->func_ov129_020f90c4();
 }
 
 void *Object370::create()

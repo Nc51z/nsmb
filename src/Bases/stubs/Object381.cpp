@@ -352,6 +352,51 @@ void Object381::func_ov129_020cdde4()
 	}
 }
 
+void Object381::func_ov129_020cd004()
+{
+	for (s32 i = 0; i < 3; i++) {
+		if (this->_85c[i]._16 != 0) {
+			this->_85c[i]._10 -= 0x80;
+			if ((s16)this->_85c[i]._10 <= (-0x1000)) {
+				this->_85c[i]._10 = 0xf000;
+				this->_85c[i]._16 = 0;
+			}
+		} else {
+			this->_85c[i]._10 += 0x80;
+			if ((s16)this->_85c[i]._10 >= 0x1000) {
+				this->_85c[i]._10 = 0x1000;
+				this->_85c[i]._16++;
+			}
+		}
+	}
+}
+
+void Object381::func_ov129_020cd284()
+{
+	if (this->_858 != 0) {
+		this->_856++;
+		if (this->_856 >= 0x3c) {
+			this->_856 = 0;
+			this->_854--;
+			if ((s16)this->_854 < 0xa) {
+				if ((s16)this->_854 >= 6) {
+					func_ov130_021232bc(0x45);
+				} else if ((s16)this->_854 >= 3) {
+					func_ov130_021232bc(0x44);
+				} else if ((s16)this->_854 >= 0) {
+					func_ov130_021232bc(0x43);
+				}
+			}
+			if ((s16)this->_854 < 0) {
+				this->_859 = 0;
+				this->_858 = 0;
+				this->_856 = 0;
+				this->_854 = 0;
+			}
+		}
+	}
+}
+
 void *Object381::create()
 {
 	return new Object381();

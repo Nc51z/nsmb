@@ -403,6 +403,27 @@ void Object355::func_ov128_020fab2c()
 	this->_2b20 = 0;
 }
 
+void Object355::func_ov128_020f7ba4()
+{
+	for (s32 i = 0; i < 3; i++) {
+		if (this->_2ab0[i]._16 != 0) {
+			this->_2ab0[i]._10 -= 0x80;
+			s16 value = (s16)this->_2ab0[i]._10;
+			if (value <= (-0x1000)) {
+				this->_2ab0[i]._10 = 0xf000;
+				this->_2ab0[i]._16 = 0;
+			}
+		} else {
+			this->_2ab0[i]._10 += 0x80;
+			s16 value = (s16)this->_2ab0[i]._10;
+			if (value >= 0x1000) {
+				this->_2ab0[i]._10 = 0x1000;
+				this->_2ab0[i]._16++;
+			}
+		}
+	}
+}
+
 void *Object355::create()
 {
 	return new Object355();

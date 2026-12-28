@@ -341,6 +341,18 @@ void Object365::func_ov129_020dea78()
 	this->_1080 = 0;
 }
 
+void Object365::func_ov129_020dd19c()
+{
+	for (s32 i = 0; i < 0x18; i++) {
+		if (this->_d10[i]._0c != 0 && this->_d10[i]._08 != 0) {
+			this->_d10[i]._08--;
+			if ((s16)this->_d10[i]._08 <= 0) {
+				this->_d10[i]._0d = 1;
+			}
+		}
+	}
+}
+
 void *Object365::create()
 {
 	return new Object365();

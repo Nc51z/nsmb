@@ -6,7 +6,10 @@
 // MainProfileTable slot 358  |  ov129  |  profile @ 0x02119e1c
 class Object358 : public Unk_ov129_020b9754 {
 public:
-	u8 _pad0[0x28];
+	u8 _pad_0c0[0x10];
+	s32 _0d0; // 0x0d0
+	s32 _0d4; // 0x0d4
+	u8 _pad_0d8[0x10];
 	Unk_ov129_020e4198 _0e8[15]; // 0x0e8
 	u8 _pad1[0x8];
 	Unk_ov129_020e4160 _b04[4]; // 0xb04
@@ -21,6 +24,9 @@ public:
 
 	void func_ov129_020e358c();
 	void func_ov129_020e35ac();
+
+	void func_ov129_020e3c84(u32);
+	bool func_ov129_020e3af0();
 };
 NTR_SIZE_GUARD(Object358, 0x1098);
 
