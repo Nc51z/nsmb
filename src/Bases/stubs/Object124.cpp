@@ -12,11 +12,9 @@ extern "C" {
 	void func_02045abc(Vec3_32 *, s32);
 }
 
-static inline Vec3_32 subtractCenters(const Vec3_32 &a, const Vec3_32 &aOffset, const Vec3_32 &b, const Vec3_32 &bOffset)
+static inline Vec3_32 subtract(const Vec3_32 &a, const Vec3_32 &b)
 {
-	Vec3_32 centerA = func_02045bdc(&a, &aOffset);
-	Vec3_32 centerB = func_02045bdc(&b, &bOffset);
-	return centerA.sub(&centerB);
+	return ((Vec3_32 &)a).sub((Vec3_32 *)&b);
 }
 
 static inline void wrapTransform(Vec3_32 &position, Vec3_16 &rotation)
@@ -308,7 +306,7 @@ void Object124::damagePlayer(ActiveCollider *collider, PlayerBase *player)
 	Vec3_32 playerPosition(*playerSource);
 	Vec3_32 playerOffset(*playerOffsetSource);
 	Vec3_32 offset(*offsetSource);
-	Vec3_32 direction = subtractCenters(position, offset, playerPosition, playerOffset);
+	Vec3_32 direction = func_02045bdc(&position, &offset).sub(&func_02045bdc(&playerPosition, &playerOffset));
 	direction.z = 0;
 	direction = this->tryNormalizeVec3(&direction);
 	func_02045abc(&direction, 0x1700);
