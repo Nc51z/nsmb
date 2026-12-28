@@ -1,6 +1,18 @@
 #include "Object93.hpp"
 #include "../Player/PlayerBase.hpp"
 #include "Object115.hpp"
+#include "Object192.hpp"
+
+extern const AcConfig data_ov040_021464c8;
+extern s32 data_ov040_021464b0[];
+extern s32 data_ov040_021464bc[];
+extern bool (Object192::*data_ov040_02146990)(u32);
+extern "C" void func_ov000_020b37e0(u32, u16, u16, u32, u16);
+extern "C" void func_02022244(Vec3_32 *);
+static inline bool isState(Object192 *enemy, bool (Object192::*const &state)(u32))
+{
+	return enemy->updateFunction == state;
+}
 
 extern "C" void func_ov010_020facfc(u32, u32, u32, u32);
 extern "C" void func_ov000_020acf50(u32, s16, u32);
@@ -444,6 +456,80 @@ bool Object93::func_ov040_0214560c()
 			break;
 		}
 	}
+	return true;
+}
+
+s32 Object93::onCreate()
+{
+	if (!this->prepareResourcesSafe(0x40, Memory_gameHeap)) {
+		return false;
+	}
+	this->activeSize.x = 0x20;
+	this->activeSize.y = 0x20;
+	this->viewOffset.x = 0;
+	this->viewOffset.y = 0x20;
+	this->renderSize.x = 0x40;
+	this->renderSize.y = 0x40;
+	this->_484.set(0, 0);
+	this->_490.set(0, 0);
+	this->position.z = 0x180000;
+	this->scale.set(0x4800);
+	this->activeCollider.init(this, data_ov040_021464c8, 0);
+	this->activeCollider.unlink();
+	this->collisionMgr.func_ov000_020ab010(this, data_ov040_021464bc, NULL, data_ov040_021464b0, 0);
+	this->direction = this->func_ov000_0209acd4(&this->position);
+	this->_49d = 0xff;
+	if ((this->settings & 1) != 0) {
+		s16 tile = data_ov000_020cae1c[0] >> 12;
+		func_ov000_020acf50(data_ov000_020cad40, tile, 1);
+		func_ov000_020acf50(data_ov000_020cad40, tile + 0x100, 0);
+		Actor *actor = (Actor *)ProcessManager::getNextObjectByObjectID(0x10a, NULL);
+		Vec3_32 *position = &actor->position;
+		Vec3_32 pos(*position);
+		pos.x = (data_ov000_020cae1c[0] & 0xffff000) + 0xf0000;
+		actor->position = pos;
+		pos.y -= 0x10000;
+		pos.x = (data_ov000_020cae1c[0] & 0xffff000) + 0x230000;
+		Actor::spawnActor(0x72, 0x15, &pos, NULL, NULL, NULL);
+		s32 left = (u32)(data_ov000_020cae1c[0] << 4) >> 16;
+		left = (u16)((left + 0xf) & 0xfff0);
+		u16 y = (((u32)(Game::cameraY[0] << 4) >> 16) + 0xf) & 0xfff0;
+		func_ov000_020b37e0(data_ov000_020cad40, (u16)(left + 0x180), y, 0, (u16)(y + 0x100));
+	}
+	Base *flag = ProcessManager::getNextObjectByObjectID(0x72, NULL);
+	this->_4a4 = flag->guid;
+	this->_510 = ProcessManager::getObjectByID(this->_4a4)->settings;
+	this->_518 = this->_510 & 0xf;
+	this->_514 = (this->_510 >> 20) & 0xff;
+	if (this->_518 == 3) {
+		Vec3_32 pos;
+		Actor *actor = (Actor *)ProcessManager::getNextObjectByObjectID(0xf2, NULL);
+		Vec3_32 *position = &actor->position;
+		pos = *position;
+		pos.y += 0x10000;
+		func_02022220(&pos);
+		actor->Base::destroy();
+		Object192 *enemy = (Object192 *)ProcessManager::getNextObjectByObjectID(0xc0, NULL);
+		{
+			while (true) {
+				if (enemy == NULL) {
+					break;
+				}
+				if (!isState(enemy, data_ov040_02146990)) {
+					Vec3_32 *position = &enemy->position;
+					pos = *position;
+					pos.y += 0x30000;
+					func_02022244(&pos);
+					enemy->Base::destroy();
+				}
+				enemy = (Object192 *)ProcessManager::getNextObjectByObjectID(0xc0, enemy);
+			}
+		}
+	}
+	this->func_ov040_0214623c(&data_ov040_02146c40);
+	this->collisionType = 1;
+	this->_3e6 = 1;
+	this->_536 = 1;
 	return true;
 }
 

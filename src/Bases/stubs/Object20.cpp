@@ -1,10 +1,107 @@
 #include "Object20.hpp"
 #include "../Player/PlayerActor.hpp"
 
+extern bool (Object20::*data_ov054_02172634)();
+extern bool (Object20::*data_ov054_0217263c)();
+extern bool (Object20::*data_ov054_0217262c)();
+extern bool (Object20::*data_ov054_0217265c)();
+extern bool (Object20::*data_ov054_02172654)();
+extern bool (Object20::*data_ov054_0217264c)();
+
 extern bool (Object20::*data_ov054_02172644)();
 
-s32 Object20::onCreate() {
-
+s32 Object20::onCreate()
+{
+	u16 id = this->object_id;
+	this->_408 = this->settings;
+	this->_3f8 = 0;
+	this->_400 = 0;
+	this->_414 = data_ov000_020ca2a4.bytes[0] - 1;
+	this->collisionType = 1;
+	if (id == 0x89) {
+		if (data_ov000_020ca2a4.bytes[1] != 0) {
+			this->_3f8 |= (u64)1 << (data_ov000_020ca2a4.bytes[1] - 1);
+		}
+		if (((this->_408 >> 24) & 0xff) != 0) {
+			this->_3f8 |= (u64)1 << (((this->_408 >> 24) & 0xff) - 1);
+		}
+		if (((this->_408 >> 16) & 0xff) != 0) {
+			this->_3f8 |= (u64)1 << (((this->_408 >> 16) & 0xff) - 1);
+		}
+		if (((this->_408 >> 8) & 0xff) != 0) {
+			this->_3f8 |= (u64)1 << (((this->_408 >> 8) & 0xff) - 1);
+		}
+		this->func_ov054_021692f4(&data_ov054_02172634);
+	} else if (id == 0x8a) {
+		if (data_ov000_020ca2a4.bytes[1] != 0) {
+			this->_3f8 |= (u64)1 << (data_ov000_020ca2a4.bytes[1] - 1);
+		}
+		if (((this->_408 >> 24) & 0xff) != 0) {
+			this->_3f8 |= (u64)1 << (((this->_408 >> 24) & 0xff) - 1);
+		}
+		if (((this->_408 >> 16) & 0xff) != 0) {
+			this->_3f8 |= (u64)1 << (((this->_408 >> 16) & 0xff) - 1);
+		}
+		if (((this->_408 >> 8) & 0xff) != 0) {
+			this->_3f8 |= (u64)1 << (((this->_408 >> 8) & 0xff) - 1);
+		}
+		this->func_ov054_021692f4(&data_ov054_0217263c);
+	} else if (id == 0x8b) {
+		this->_415 = this->_416 = this->_417 = this->_418 = 0xff;
+		if (data_ov000_020ca2a4.bytes[1] != 0) {
+			this->_415 = data_ov000_020ca2a4.bytes[1] - 1;
+		}
+		if (((this->_408 >> 24) & 0xff) != 0) {
+			this->_416 = ((this->_408 >> 24) & 0xff) - 1;
+		}
+		if (((this->_408 >> 16) & 0xff) != 0) {
+			this->_417 = ((this->_408 >> 16) & 0xff) - 1;
+		}
+		if (((this->_408 >> 8) & 0xff) != 0) {
+			this->_418 = ((this->_408 >> 8) & 0xff) - 1;
+		}
+		this->_3f8 |= (u64)1 << this->_414;
+		this->func_ov054_021692f4(&data_ov054_0217262c);
+	} else if (id == 0x8c) {
+		this->_40c = (this->_408 >> 24) & 0xff;
+		this->_417 = (this->_408 >> 16) & 0xf;
+		this->_416 = (this->_408 >> 20) & 0xf;
+		this->_415 = data_ov000_020ca2a4.bytes[1] - 1;
+		this->_3f8 |= (u64)1 << this->_415;
+		this->func_ov054_021692f4(&data_ov054_0217265c);
+	} else if (id == 0x8d) {
+		this->_419 = data_ov000_020ca2a4.bytes[1];
+		this->_415 = this->_408 >> 24;
+		this->_416 = this->_408 >> 16;
+		this->_417 = (this->_408 >> 12) & 0xf;
+		this->_418 = (this->_408 >> 8) & 0xf;
+		this->_3f8 |= (u64)1 << this->_414;
+		this->func_ov054_021692f4(&data_ov054_02172654);
+	} else if (id == 0x8e) {
+		this->_419 = data_ov000_020ca2a4.bytes[1] - 1;
+		this->_415 = this->_408 >> 24;
+		this->_413 = this->_419;
+		this->_416 = (this->_408 >> 4) & 0xf;
+		this->_40e = this->_415 * 10;
+		this->func_ov054_021692f4(&data_ov054_0217264c);
+	} else {
+		u8 delay = 0;
+		u8 enabled = 0;
+		if ((this->_408 & 1) == 0) {
+			if ((this->_408 & 0x10) != 0) {
+				delay = this->settings >> 24;
+				enabled = 1;
+			}
+			if (data_ov000_020ca2a4.bytes[0] != 0) {
+				this->setTimedEvent((u8)(data_ov000_020ca2a4.bytes[0] - 1), delay, enabled, 0, 0);
+			}
+			if (data_ov000_020ca2a4.bytes[1] != 0) {
+				this->setTimedEvent((u8)(data_ov000_020ca2a4.bytes[1] - 1), delay, enabled, 0, 0);
+			}
+		}
+		this->Base::destroy();
+	}
+	return true;
 }
 
 s32 Object20::onDestroy() {
