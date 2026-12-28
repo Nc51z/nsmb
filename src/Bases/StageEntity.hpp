@@ -215,7 +215,7 @@ public:
 	void assignView(Vec3_32 *);
 	bool isPlayerInZone(PlayerActor *, u32);
 	u32 stopPlayerInShell(ActiveCollider *, PlayerActor *);
-	static bool isBelowPlayer(s32, ActiveCollider *, u8);
+	static bool isBelowPlayer(s32, ActiveCollider *, s8);
 	bool setGroundPoundCollision(PlayerActor *);
 	bool checkSquished();
 	u32 updateSideSensors();
