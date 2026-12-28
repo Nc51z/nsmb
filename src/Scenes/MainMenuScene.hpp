@@ -130,6 +130,10 @@ class MainMenuScene : public Scene
 	virtual s32 onRender();
 	virtual bool preRender();
 
+	inline void showMessage(u32 messageID) {
+		this->label.func_02017bc4(&messageID, 0, -this->guiTimer);
+	}
+
 	inline void updateLabel() {
 		s32 y = this->guiTimer;
 		this->label.position.x = 0;

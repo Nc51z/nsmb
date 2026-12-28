@@ -401,7 +401,7 @@ void MainMenuScene::func_ov009_020d2cd8() {
 	this->buttonHitTimer = 64;
 	this->button2Offset = 0;
 	this->button1Offset = 0;
-	this->label.setMessage(0, 0, -this->guiTimer);
+	this->showMessage(0);
 	this->backButtonSelected = false;
 	this->backButtonHighlighted = false;
 	this->stateID = 1;
@@ -711,7 +711,7 @@ void MainMenuScene::func_ov009_020d21c0() {
 	this->fileConfirmRequest = false;
 	this->stateTimer = 12;
 	this->copyingFile = false;
-	this->label.setMessage(1, 0, -this->guiTimer);
+	this->showMessage(1);
 	s32 i;
 	for (i = 0; i < 3; i++) {
 		if (this->saves[i].flags & Saved) {
@@ -820,7 +820,7 @@ void MainMenuScene::func_ov009_020d1e6c() {
 		this->updateLabel();
 	} else {
 		this->stateID = 4;
-		this->label.setMessage(2, 0, -this->guiTimer);
+		this->showMessage(2);
 		this->stateTimer = 12;
 	}
 
@@ -853,12 +853,13 @@ void MainMenuScene::func_ov009_020d1c50() {
 		if (this->func_ov009_020ce6f0() == true) {
 			this->func_ov009_020d1afc();
 		} else {
-			s32 button = Nitro::func_02055a0c(Layout::bnbl[1], data_0208b4e8, data_0208b4f4);
+			u32 button = Nitro::func_02055a0c(Layout::bnbl[1], data_0208b4e8, data_0208b4f4);
 			switch (button) {
 			case 1:
 			case 2:
-				button--;
-				this->fileCopyDestinationFile = data_ov009_020d9620[this->fileCopySourceFile][button];
+				s32 index = button - 1;
+				const u8* others = data_ov009_020d9620[this->fileCopySourceFile];
+				this->fileCopyDestinationFile = others[index];
 				this->func_ov009_020d1b2c();
 				break;
 			}
@@ -1275,13 +1276,13 @@ void MainMenuScene::func_ov009_020d0f38() {
 			this->fileSelectFileButtons[this->fileCopyDestinationFile].velY = 3;
 		}
 		if (this->saves[this->fileCopyDestinationFile].flags & Saved) {
-			this->label.setMessage(3, 0, -this->guiTimer);
+			this->showMessage(3);
 			this->stateID = 7;
 			this->fileConfirmOperationButton = 1;
 			this->fileConfirmRequest = true;
 			this->buttonHitTimer = this->guiTimer;
 		} else {
-			this->label.setMessage(4, 0, -this->guiTimer);
+			this->showMessage(4);
 			this->stateID = 9;
 		}
 	}
@@ -1297,7 +1298,7 @@ void MainMenuScene::func_ov009_020d0e94() {
 		this->updateLabel();
 	} else {
 		this->fileConfirmRequest = false;
-		this->label.setMessage(4, 0, -this->guiTimer);
+		this->showMessage(4);
 		this->stateID = 9;
 	}
 
@@ -1313,7 +1314,7 @@ void MainMenuScene::func_ov009_020d0dd8() {
 	} else {
 		this->fileConfirmRequest = false;
 		this->guiTimer = 64;
-		this->label.setMessage(2, 0, -this->guiTimer);
+		this->showMessage(2);
 		this->stateID = 6;
 		this->fileSelectionCompleted = false;
 		this->buttonsTimer = this->guiTimer;
@@ -1353,7 +1354,7 @@ void MainMenuScene::func_ov009_020d0b80() {
 	this->fileSelectionCompleted = false;
 	this->fileEraseSelected = false;
 	this->fileConfirmRequest = false;
-	this->label.setMessage(6, 0, -this->guiTimer);
+	this->showMessage(6);
 	s32 i;
 	for (i = 0; i < 3; i++) {
 		if (this->saves[i].flags & Saved) {
@@ -1703,7 +1704,7 @@ void MainMenuScene::func_ov009_020d00cc() {
 	} else {
 		this->fileSelectionCompleted = true;
 		this->stateID = 8;
-		this->label.setMessage(7, 0, -this->guiTimer);
+		this->showMessage(7);
 		this->stateTimer = 12;
 		this->fileConfirmRequest = true;
 	}
@@ -1737,7 +1738,7 @@ void MainMenuScene::func_ov009_020cffb4() {
 		this->fileEraseSelected = false;
 		this->fileConfirmRequest = false;
 		this->buttonHitTimer = this->guiTimer;
-		this->label.setMessage(6, 0, -this->guiTimer);
+		this->showMessage(6);
 
 	}
 
@@ -1810,9 +1811,10 @@ void MainMenuScene::func_ov009_020cfcf0() {
 }
 
 void MainMenuScene::func_ov009_020cf9e0() {
+	s32 previousControlMode;
 
 	s32 previousSoundMode = this->soundMode;
-	s32 previousControlMode = this->controlMode;
+	previousControlMode = this->controlMode;
 	if (isTouching()) {
 		switch (Nitro::func_02055a0c(Layout::bnbl[1], data_0208b4e8, data_0208b4f4)) {
 		case 0:
@@ -2000,8 +2002,12 @@ void MainMenuScene::onRender_0() {
 		u8 palette;
 		s32 offset;
 		if (i == data_ov009_020dbb84) {
-			palette = this->stateID == 3 || this->stateID == 4 ? 1 : 0;
 			offset = x + this->mainMenuButtons[i].posX - this->buttonHitTimer * 2;
+			if (this->stateID == 3 || this->stateID == 4) {
+				palette = 1;
+			} else {
+				palette = 0;
+			}
 		} else {
 			palette = 2;
 			offset = x + (this->mainMenuButtons[i].posX + 24);
@@ -2104,18 +2110,26 @@ void MainMenuScene::onRender_3() {
 }
 
 void MainMenuScene::onRender_4() {
+	u8 palette;
+	s32 i;
+	u8 arrowPalette2;
+	u8 controlPalette;
+	u8 arrowPalette;
 
 	if (this->stateID == 0) {
 		return;
 	}
 	s32 button = Nitro::func_02055a0c(Layout::bnbl[1], data_0208b4e8, data_0208b4f4);
 	s32 x = this->button1Offset;
-	u8 palette = this->optionsCurrentButton != 0 ? 1 : 0;
+	if (this->optionsCurrentButton != 0) {
+		palette = 1;
+	} else {
+		palette = 0;
+	}
 	Game::drawBNCLSpriteSub(2, &data_ov053_0216e3cc, 0, palette, 0, 0, 0, 0, 0, x, 0);
 	Game::drawBNCLSpriteSub(data_ov009_020da9fc[this->soundMode], data_ov009_020daa08[this->soundMode], 0, palette, 0, 0, 0, 0, 0, x, 0);
 	Game::drawBNCLSpriteSub(0, &data_ov053_0216e5c4, 0, palette, 0, 0, 0, 0, 0, x, 0);
-	for (s32 i = 0; i < 2; i++) {
-		u8 arrowPalette;
+	for (i = 0; i < 2; i++) {
 		if ((i == 0 && button == 2) || (i == 1 && button == 3) ||
 		    (this->optionsCurrentButton == 0 &&
 		     ((i == 0 && (data_02087650[Input::localConsoleID][0] & 0x20)) || (i == 1 && (data_02087650[Input::localConsoleID][0] & 0x10))))) {
@@ -2143,30 +2157,37 @@ void MainMenuScene::onRender_4() {
 		}
 	}
 	Game::drawBNCLSpriteSub(9, &data_ov053_0216e40c, 0, palette, 0, 0, 0, 0, 0, x2, 0);
-	u8 controlPalette = this->optionsCurrentButton != 1 ? 1 : 0;
+	if (this->optionsCurrentButton != 1) {
+		controlPalette = 1;
+	} else {
+		controlPalette = 0;
+	}
 	Game::drawBNCLSpriteSub(6, &data_ov053_0216e49c, 0, controlPalette, 0, 0, 0, 0, 0, x2, 0);
-	for (s32 i = 0; i < 2; i++) {
-		Game::drawBNCLSpriteSub(data_ov009_020daa44[this->controlMode][i], data_ov009_020da8fc[i], 0, controlPalette, 0, 0, 0, 0, 0, x2, 0);
+	for (s32 i2 = 0; i2 < 2; i2++) {
+		Game::drawBNCLSpriteSub(data_ov009_020daa44[this->controlMode][i2], data_ov009_020da8fc[i2], 0, controlPalette, 0, 0, 0, 0, 0, x2, 0);
 	}
 	Game::drawBNCLSpriteSub(data_ov009_020da9ac[this->controlMode], data_ov009_020da92c[this->controlMode], 0, controlPalette, 0, 0, 0, 0, 0, x2, 0);
 	Game::drawBNCLSpriteSub(1, &data_ov053_0216e674, 0, controlPalette, 0, 0, 0, 0, 0, x2, 0);
-	for (s32 i = 0; i < 2; i++) {
-		u8 arrowPalette;
-		if ((i == 0 && button == 4) || (i == 1 && button == 5) ||
+	for (s32 i3 = 0; i3 < 2; i3++) {
+		if ((i3 == 0 && button == 4) || (i3 == 1 && button == 5) ||
 		    (this->optionsCurrentButton == 1 &&
-		     ((i == 0 && (data_02087650[Input::localConsoleID][0] & 0x20)) || (i == 1 && (data_02087650[Input::localConsoleID][0] & 0x10))))) {
-			arrowPalette = 1;
+		     ((i3 == 0 && (data_02087650[Input::localConsoleID][0] & 0x20)) || (i3 == 1 && (data_02087650[Input::localConsoleID][0] & 0x10))))) {
+			arrowPalette2 = 1;
 		} else if (this->optionsCurrentButton == 1) {
-			arrowPalette = 0;
+			arrowPalette2 = 0;
 		} else {
-			arrowPalette = 2;
+			arrowPalette2 = 2;
 		}
-		Game::drawBNCLSpriteSub(data_ov009_020da954[i], data_ov009_020da81c[i], 0, arrowPalette, 0, 0, 0, 0, 0, x2, 0);
+		Game::drawBNCLSpriteSub(data_ov009_020da954[i3], data_ov009_020da81c[i3], 0, arrowPalette2, 0, 0, 0, 0, 0, x2, 0);
 	}
 
 	s32 x3 = this->optionsOKButtonPosX;
 	if (this->optionsCurrentButton == 2) {
-		palette = this->stateID == 3 || this->stateID == 4 ? 2 : 0;
+		if (this->stateID == 3 || this->stateID == 4) {
+			palette = 2;
+		} else {
+			palette = 0;
+		}
 	} else {
 		palette = 1;
 	}
