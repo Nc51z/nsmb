@@ -4,20 +4,33 @@
 #include "../UnkTypes.hpp"
 
 // MainProfileTable slot 194  |  ov090  |  profile @ 0x02185350
+class Object194Rope {
+public:
+	Texture texture; // 0x000
+	u8 _pad_08[0xc];
+	UnkRopePoints points; // 0x014
+
+	inline Object194Rope() {};
+	inline ~Object194Rope() {};
+};
+NTR_SIZE_GUARD(Object194Rope, 0x178);
+
+struct Object194Rider {
+	u8 timer; // 0x000
+	u8 jumped; // 0x001
+};
+
 class Object194 : public Unk_ov010_021256bc {
 public:
 	RotatingPlatform rotatingPlatform; // 0x3f4
-	Texture _464; // 0x464
-	u8 _pad0[0xc];
-	Texture _478; // 0x478
-	u8 _pad1[0x14];
-	Vec2_32 _494[9]; // 0x494
-	u8 _pad2[0x20];
-	UnkVec2Entry _520[9]; // 0x520
-	Vec2_32 _5b0[3]; // 0x5b0
-	u8 _pad3[0x10];
-	Vec3_32 _5e4; // 0x5e4
-	u8 _pad4[0xc];
+	Object194Rope rope; // 0x464
+	u8 _pad_5dc[0x4];
+	Object194Rider riders[2]; // 0x5e0
+	Vec3_32 ropePosition; // 0x5e4
+	s32 wobble; // 0x5f4
+	s32 wobbleAmplitude; // 0x5f8
+	u16 wobbleAngle; // 0x5fc
+	u8 _pad_5fe[0x2];
 
 	static void *create();
 	inline Object194() {};
@@ -27,6 +40,12 @@ public:
 
 	virtual s32 onDestroy();
 	virtual bool onHeapCreated();
+	virtual s32 onCreate();
+	virtual bool onUpdate_0();
+	virtual s32 onRender();
+
+	void func_ov090_021838b8();
+	void func_ov090_021839a4();
 };
 NTR_SIZE_GUARD(Object194, 0x600);
 
