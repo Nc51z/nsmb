@@ -1,6 +1,8 @@
 #include "Object98.hpp"
 #include "../Player/PlayerActor.hpp"
 
+extern s16 data_0208b350[];
+
 extern s16 data_ov023_0213eadc[];
 extern "C" {
 	void func_020223e4();
@@ -513,4 +515,83 @@ bool Object98::func_ov023_0213d53c(u32)
 		func_020433f8(&this->rotation.y, data_ov023_0213eadc[this->func_ov000_0209acd4(&this->position)], 0x100);
 	}
 	return true;
+}
+
+static inline bool isMega(PlayerBase *player)
+{
+	return player->powerup == 3;
+}
+
+static inline bool hasStar(PlayerBase *player)
+{
+	return data_0208b350[player->linked_player] != 0;
+}
+
+static inline bool isGroundPounding(PlayerBase *player)
+{
+	return (player->_778 & 0x80000000) && (player->st1 & 0x2000);
+}
+
+void Object98::onCollision(ActiveCollider *collider, ActiveCollider *otherCollider)
+{
+	collider->_1c6 |= 2;
+	Object98 *self = (Object98 *)collider->owner;
+	PlayerBase *player = (PlayerBase *)otherCollider->owner;
+	if (player->actorType == 0) {
+		if (otherCollider->_25 == 1) {
+			self->func_ov023_0213c188(collider);
+		}
+	} else if (player->actorType == 1) {
+		if (StageEntity::isBelowPlayer(self->position.y, collider, player->linked_player)) {
+			return;
+		}
+		if (isMega(player) && self->func_ov000_0209d3d0((StageEntity *)player)) {
+			return;
+		}
+		if (hasStar(player) && self->func_ov000_0209d7e0((StageEntity *)player)) {
+			return;
+		}
+		if (player->getShellStatus() == 2) {
+			if (self->func_ov000_0209ccd0(player)) {
+				self->func_ov023_0213c188(collider);
+				return;
+			}
+		} else if (player->getShellStatus() == 1) {
+			s32 distance = collider->_3c;
+			u8 direction = self->direction;
+			if ((distance > 0 && player->velH > 0) || (distance < 0 && player->velH < 0)) {
+				player->velH = 0;
+			}
+			if ((direction == 1 && distance > 0) || (direction == 0 && distance < 0)) {
+				u8 side = (distance & 0x80000000) >> 31;
+				self->direction = side;
+				if (side != (self->velocity.x & 0x80000000) >> 31) {
+					self->velocity.x = -self->velocity.x;
+				}
+			}
+			return;
+		}
+		if (isGroundPounding(player) && self->func_ov000_0209d0ec((StageEntity *)player)) {
+			self->func_ov023_0213c188(collider);
+			return;
+		}
+		if (otherCollider->_24 == 1) {
+			self->func_ov023_0213c188(collider);
+			return;
+		}
+		player->virt_25(self, 0, 0x4000, 0);
+	} else if (player->actorType == 2) {
+		if (otherCollider->_25 == 10) {
+			self->func_ov023_0213c188(collider);
+			return;
+		}
+		s32 distance = collider->_4c;
+		if ((self->direction == 1 && distance > 0) || (self->direction == 0 && distance < 0)) {
+			u8 side = (distance & 0x80000000) >> 31;
+			self->direction = side;
+			if (side != (self->velocity.x & 0x80000000) >> 31) {
+				self->velocity.x = -self->velocity.x;
+			}
+		}
+	}
 }

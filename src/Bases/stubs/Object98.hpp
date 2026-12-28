@@ -39,6 +39,7 @@ public:
 	virtual void _26();
 	void func_ov023_0213d0b8();
 
+	static void onCollision(ActiveCollider *, ActiveCollider *);
 	bool func_ov023_0213c0b8(s32);
 	bool func_ov023_0213c188(ActiveCollider *);
 	s8 func_ov023_0213c4a4(ActiveCollider *);
