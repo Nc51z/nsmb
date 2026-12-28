@@ -46,7 +46,7 @@ public:
 	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
 	virtual bool onHeapCreated();
 
-	bool switchState(StateFunction);
+	void switchState(StateFunction);
 	void updateState();
 	inline bool isState(StateFunction function) { return this->updateFunction == function; };
 	inline bool wasState(StateFunction function) { return this->prevFunction == function; };

@@ -89,7 +89,7 @@ void *Object149::create()
 // 0x0213d878
 ActorProfile Object149_Profile = { Object149::create, 149, 173, Object149::loadResources };
 
-bool Object149::switchState(StateFunction function)
+void Object149::switchState(StateFunction function)
 {
 	if (this->updateFunction) {
 		this->updateStep = -1;
@@ -99,7 +99,6 @@ bool Object149::switchState(StateFunction function)
 	this->updateFunction = function;
 	this->updateStep = 0;
 	(this->*updateFunction)();
-	return true;
 }
 
 void Object149::updateState()
