@@ -68,6 +68,237 @@ void Object20::func_ov054_02167be4()
 	}
 }
 
+bool Object20::func_ov054_0216821c()
+{
+	if (this->_41a == 0) {
+		this->_41a++;
+		this->_412 = 0;
+	} else if (this->_41a != -1) {
+		if (this->_40c != 0) {
+			this->_40c--;
+		}
+		if (this->_412 == 0) {
+			if ((data_0208af3c & (1ULL << this->_419)) != 0) {
+				this->_412 = 1;
+				this->_40c = this->_40e;
+				this->_413 = this->_419 + 1;
+			}
+		} else if (this->_412 == 1) {
+			if (this->_40c == 0) {
+				this->_40c = this->_40e;
+				this->setTimedEvent(this->_413, 0, 1, 0, 0);
+				this->_413++;
+				if (this->_413 > this->_414) {
+					if (this->_416 != 0) {
+						this->_412 = 2;
+					} else {
+						Base::destroy();
+					}
+				}
+			}
+		} else if (this->_412 == 2) {
+			if ((data_0208af3c & (1ULL << this->_419)) == 0) {
+				this->_412 = 3;
+				this->_40c = this->_40e;
+				this->_413 = this->_419 + 1;
+			}
+		} else {
+			if (this->_40c == 0) {
+				this->_40c = this->_40e;
+				this->setTimedEvent(this->_413, 0, 0, 0, 0);
+				this->_413++;
+				if (this->_413 > this->_414) {
+					this->_412 = 0;
+				}
+			}
+		}
+	}
+	return true;
+}
+
+bool Object20::func_ov054_02169014()
+{
+	if (this->_41a == 0) {
+		this->_41a++;
+	} else if (this->_41a != -1) {
+		u32 mode = (this->_408 >> 4) & 0xf;
+		u64 active = this->_3f8 & data_0208af3c;
+		if (active != 0) {
+			if (this->_400 != active) {
+				this->_400 = active;
+				if ((this->_408 & 1) != 0) {
+					this->setTimedEvent(this->_414, 0, 0, 0, 0);
+				} else {
+					this->setTimedEvent(this->_414, 0, 1, 0, 0);
+				}
+				if (mode == 0) {
+					Base::destroy();
+				}
+			}
+		} else {
+			if (mode == 2 && this->_400 != active) {
+				if ((this->_408 & 1) != 0) {
+					this->setTimedEvent(this->_414, 0, 1, 0, 0);
+				} else {
+					this->setTimedEvent(this->_414, 0, 0, 0, 0);
+				}
+			}
+			this->_400 = active;
+		}
+	}
+	return true;
+}
+
+bool Object20::func_ov054_0216914c()
+{
+	if (this->_41a == 0) {
+		this->_41a++;
+	} else if (this->_41a != -1) {
+		u32 mode = (this->_408 >> 4) & 0xf;
+		u64 active = this->_3f8 & data_0208af3c;
+		if (active == this->_3f8) {
+			if (this->_400 != active) {
+				this->_400 = active;
+				if ((this->_408 & 1) != 0) {
+					this->setTimedEvent(this->_414, 0, 0, 0, 0);
+				} else {
+					this->setTimedEvent(this->_414, 0, 1, 0, 0);
+				}
+				if (mode == 0) {
+					Base::destroy();
+				}
+			}
+		} else {
+			if (mode == 2 && this->_400 != active) {
+				if ((this->_408 & 1) != 0) {
+					this->setTimedEvent(this->_414, 0, 1, 0, 0);
+				} else {
+					this->setTimedEvent(this->_414, 0, 0, 0, 0);
+				}
+			}
+			this->_400 = active;
+		}
+	}
+	return true;
+}
+
+bool Object20::func_ov054_02168c80()
+{
+	if (this->_41a == 0) {
+		this->_41a++;
+	} else if (this->_41a != -1) {
+		u64 active = this->_3f8 & data_0208af3c;
+		u32 mode = (this->_408 >> 4) & 0xf;
+		u8 inverted = this->_416 ^ 1;
+		u8 enabled = 0;
+		if (this->_417 == 0) {
+			if ((data_0208af3c & (1ULL << this->_415)) != 0) {
+				enabled++;
+			}
+		} else {
+			if ((data_0208af3c & (1ULL << this->_415)) == 0) {
+				enabled++;
+			}
+		}
+		if (enabled != 0) {
+			if (this->_400 != active) {
+				this->_400 = active;
+				if ((this->_408 & 1) != 0) {
+					this->setTimedEvent(this->_414, (u8)this->_40c, 0, inverted, 0);
+				} else {
+					this->setTimedEvent(this->_414, (u8)this->_40c, 1, inverted, 0);
+				}
+				if (mode == 0) {
+					Base::destroy();
+				}
+			}
+		} else {
+			if (mode == 2 && this->_400 != active) {
+				if ((this->_408 & 1) != 0) {
+					this->setTimedEvent(this->_414, (u8)this->_40c, 1, inverted, 0);
+				} else {
+					this->setTimedEvent(this->_414, (u8)this->_40c, 0, inverted, 0);
+				}
+			}
+			this->_400 = active;
+		}
+	}
+	return true;
+}
+
+bool Object20::func_ov054_02168e80()
+{
+	if (this->_41a == 0) {
+		this->_41a++;
+	} else if (this->_41a != -1) {
+		u64 active = this->_3f8 & data_0208af3c;
+		u32 mode = (this->_408 >> 4) & 0xf;
+		if ((data_0208af3c & (1ULL << this->_414)) != 0) {
+			if (this->_400 != active) {
+				this->_400 = active;
+				u32 index = (StageEntity::random() >> 16) & 3;
+				u8 i;
+				u8 events[4];
+				u8 choice = this->_415;
+				events[0] = choice;
+				u8 second = this->_416;
+				events[1] = second;
+				u8 third = this->_417;
+				events[2] = third;
+				u8 fourth = this->_418;
+				events[3] = fourth;
+				u8 event;
+				for (i = 0; i < 4; i++) {
+					if (events[i] != 0xff) {
+						event = events[i];
+					}
+				}
+				if (index == 1) {
+					choice = second;
+				} else if (index == 2) {
+					choice = third;
+				} else if (index == 3) {
+					choice = fourth;
+				}
+				if (choice != 0xff) {
+					event = choice;
+				}
+				if ((this->_408 & 1) != 0) {
+					this->setTimedEvent(event, 0, 0, 0, 0);
+				} else {
+					this->setTimedEvent(event, 0, 1, 0, 0);
+				}
+				if (mode == 0) {
+					Base::destroy();
+				}
+			}
+		} else {
+			this->_400 = active;
+		}
+	}
+	return true;
+}
+
+bool Object20::func_ov054_02168bac()
+{
+	UnkEntry_0208b168 *entry = data_0208b168.entries;
+	u8 *flag = data_ov000_020ca3cc;
+	FxRect view;
+	func_0201eef8(this->_416, &view);
+	s32 right = view.x + view.halfWidth;
+	s32 bottom = view.y - view.halfHeight;
+	s32 left = view.x;
+	s32 top = view.y;
+	for (; entry->id != 0xffff; entry++, flag++) {
+		s32 x = entry->_2 << 16;
+		s32 y = -(entry->_4 << 16);
+		if ((data_ov000_020c529c[entry->id]._10 & 0x2000) == 0 && left <= x && x <= right && top >= y && y >= bottom && (*flag & 8) == 0) {
+			return false;
+		}
+	}
+	return true;
+}
+
 void *Object20::create()
 {
 	return new Object20();

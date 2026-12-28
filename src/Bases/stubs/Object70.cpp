@@ -1,6 +1,10 @@
 #include "Object70.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern "C" void func_ov010_020f982c(u32, u8);
+extern bool (Object70::*data_ov056_0217596c)();
+extern bool (Object70::*data_ov056_02175974)();
+
 extern "C" s32 func_ov010_020e69a4(u32, Vec3_32 *, s32, u8, Vec3_32 *);
 
 extern s16 data_ov000_020c4ed0[];
@@ -176,6 +180,179 @@ void Object70::func_ov056_02174e90()
 	Vec3_32 scale(0x1000);
 	func_ov010_020e69a4(2, &pos, 0, this->direction, &scale);
 	func_02012398(0x135, &this->position);
+}
+
+void Object70::func_ov056_02173f30()
+{
+	this->modelAnm.getNodePosition(5, this->_640);
+	if (this->direction != 0) {
+		this->modelAnm.getNodePosition(4, this->_620);
+	} else {
+		this->modelAnm.getNodePosition(2, this->_620);
+	}
+	if (this->_682 == 0) {
+		return;
+	}
+	this->_630 = this->_620;
+	Vec3_16 angles(this->_660);
+	MTX::setTranslation(Game_modelMatrix, this->_630.x, this->_630.y, this->_630.z);
+	MTX::rotateY(Game_modelMatrix, angles.y);
+	MTX::rotateX(Game_modelMatrix, angles.x);
+	MTX::rotateZ(Game_modelMatrix, angles.z);
+	this->model.matrix = Game_modelMatrix;
+	this->model.render(&this->_650);
+}
+
+bool Object70::func_ov056_021743f4()
+{
+	if (this->_698 == 0) {
+		this->_698++;
+		this->modelAnm.init(3, 0x40000000, 0x800, 0);
+	} else if (this->_698 != -1) {
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (this->_2cc == 0) {
+			this->_2cc = 0x91;
+		}
+		if (this->collisionMgr.func_ov000_020a917c() != 0) {
+			this->velocity.y = 0;
+		}
+		if (this->modelAnm.finished()) {
+			this->func_ov056_0217514c(&data_ov056_0217595c);
+			if (this->modelAnm.animID != 0) {
+				this->modelAnm.init(0, 0, 0x1000, 0);
+			}
+			this->_692 = 0;
+		}
+		this->func_ov056_02174e50();
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+bool Object70::func_ov056_021744ec()
+{
+	if (this->_698 == 0) {
+		this->_698++;
+		this->velocity.x = 0;
+		this->velocity.y = 0x5800;
+		func_02022b64(0xa0, &this->position);
+	} else if (this->_698 == -1) {
+		this->_610 = 1;
+	} else {
+		if (this->_692 != 2) {
+			this->func_ov056_02174aa4();
+		}
+		if (this->_2cc == 0) {
+			this->_2cc = 0x91;
+		}
+		this->func_ov000_0209c85c();
+		s32 step = this->velocity.y;
+		if (this->velocity.y > -0x7000) {
+			if (this->velocity.y > 0) {
+				step = -this->velocity.y;
+			}
+			step >>= 2;
+			if (this->velocity.y > 0) {
+				step >>= 2;
+			}
+			this->velocity.y += step - 0x100;
+		}
+		if (this->_692 == 2) {
+			if (this->velocity.y < 0) {
+				this->_610 = 0x16002001;
+			} else {
+				this->_610 = 1;
+			}
+		}
+		if (this->collisionMgr.func_ov000_020a917c() != 0) {
+			this->velocity.y = 0;
+			func_02022b64(0xa0, &this->position);
+			if (this->_692 == 2) {
+				this->_68e = 0x2d;
+				this->func_ov056_0217514c(&data_ov056_0217596c);
+				func_ov010_020f982c(3, this->_2be);
+				func_02012398(0x8a, &this->position);
+				this->func_ov056_02174de4(func_020205ec()->linked_player);
+			} else {
+				this->_692 = 0;
+				this->func_ov056_0217514c(&data_ov056_0217595c);
+			}
+		}
+		this->func_ov056_02174e50();
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+bool Object70::func_ov056_02174684()
+{
+	if (this->_698 == 0) {
+		this->_698++;
+		this->modelAnm.init(2, 0x40000000, 0x800, 0);
+		this->velocity.x = 0;
+	} else if (this->_698 != -1) {
+		if (this->_2cc == 0) {
+			this->_2cc = 0x91;
+		}
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (this->collisionMgr.func_ov000_020a917c() != 0) {
+			this->velocity.y = 0;
+		}
+		if (this->modelAnm.finished()) {
+			this->func_ov056_0217514c(&data_ov056_02175974);
+		}
+		this->func_ov056_02174e50();
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+bool Object70::func_ov056_02174758()
+{
+	if (this->_698 == 0) {
+		this->_698++;
+		this->velocity.x = 0;
+	} else if (this->_698 != -1) {
+		this->func_ov056_02174aa4();
+		if (this->_2cc == 0) {
+			this->_2cc = 0x91;
+		}
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (this->collisionMgr.func_ov000_020a917c() != 0) {
+			this->velocity.y = 0;
+		}
+		if (this->_690 >= 3) {
+			this->func_ov056_0217514c(&data_ov056_02175974);
+		}
+		this->func_ov056_02174e50();
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+void Object70::damagePlayer(ActiveCollider *collider, PlayerBase *player)
+{
+	if (this->_340 == 2) {
+		return;
+	}
+	s32 result = this->func_ov000_0209a80c(collider, 0x480, 1, 0);
+	if (result != 0) {
+		if (result != 2) {
+			this->_42(0, 0, -0x300, 1);
+			this->func_ov000_0209cfc4((StageEntity *)player);
+		}
+		return;
+	}
+	if (player->getShellStatus() == 1) {
+		return;
+	}
+	if (player->virt_25(this, 0, 0x4000, 0)) {
+		this->direction = this->isInFrontOfTarget(player);
+		this->rotation.y = data_ov000_020c4ec8[this->direction];
+	}
 }
 
 void *Object70::create()

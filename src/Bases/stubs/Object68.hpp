@@ -17,7 +17,7 @@ public:
 	u8 _pad_582[0x2];
 	u16 _584; // 0x584
 	u16 _586; // 0x586
-	u8 _pad_588[0x2];
+	u16 _588; // 0x588
 	u16 _58a; // 0x58a
 	u16 _58c; // 0x58c
 	u16 _58e; // 0x58e
@@ -28,7 +28,8 @@ public:
 	u16 _5a0; // 0x5a0
 	u16 _5a2; // 0x5a2
 	u16 _5a4; // 0x5a4
-	u8 _pad_5a6[0x5];
+	u8 _pad_5a6[0x4];
+	u8 _5aa; // 0x5aa
 	s8 _5ab; // 0x5ab
 
 	static void *create();
@@ -59,6 +60,8 @@ public:
 	void func_ov056_021729b8();
 	void func_ov056_02173880(u16);
 	static bool loadResources();
+	void func_ov056_02173000(s32);
+	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
 };
 NTR_SIZE_GUARD(Object68, 0x5ac);
 
