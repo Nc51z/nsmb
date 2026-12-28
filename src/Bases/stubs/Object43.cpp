@@ -4,6 +4,12 @@
 #include "Object35.hpp"
 #include "../Player/PlayerActor.hpp"
 
+extern void (Object43::*data_ov019_02137380)();
+static inline bool isInState(Object43 *boss, void (Object43::*state)())
+{
+	return boss->_744 == state;
+}
+
 extern void (Object43::*data_ov019_021372f0)();
 
 extern void (Object43::*data_ov019_02137340)();
@@ -2116,6 +2122,63 @@ s32 index = count - 1;
 		}
 	} else {
 		player->virt_25(this, 0, 0x4000, 0);
+	}
+}
+
+void Object43::func_ov019_021346ac()
+{
+	if (this->_8be != 0) {
+		if ((this->_3e4 & 0x10) != 0) {
+			return;
+		}
+		if (this->_8bf != 0) {
+			return;
+		}
+		this->_858.y -= 0x300;
+		addVec(&this->_7fc, (const Vec3_32s *)&this->_858.x);
+		this->rotation.x -= 0x200;
+		this->rotation.z += 0x400;
+		if (this->_7fc.y < -0x40000 - (Game::cameraY[0] + Game::cameraZoomY[0])) {
+			this->_7fc.y = -0x40000 - (Game::cameraY[0] + Game::cameraZoomY[0]);
+			this->_3e4 |= 0x10;
+		}
+		return;
+	}
+	if (this->velocity.x == 0) {
+		if (this->_8ab != 0) {
+			this->_8ab = 0;
+			func_020121e4(0x1ba);
+			func_020121e4(0x1be);
+		}
+		return;
+	}
+	this->_ccc[0].y += _FixedMul(_FixedSinCosTbl[(this->_8a0 >> 4) * 2], 0x800);
+	this->_ccc[1].y += _FixedMul(_FixedSinCosTbl[((u16)(this->_8a0 + 0x2000) >> 4) * 2], 0x800);
+	this->_ccc[2].y += _FixedMul(_FixedSinCosTbl[((u16)(this->_8a0 + 0x4000) >> 4) * 2], 0x800);
+	this->_8a0 -= 0x2000;
+	this->_cf0[0].x += this->velocity.x >> 1;
+	this->_cf0[1].x += this->velocity.x >> 1;
+	this->_cf0[2].x += this->velocity.x >> 1;
+	if (this->_8ab == 0) {
+		this->_8ab = 1;
+		if (isInState(this, data_ov019_02137380)) {
+			func_02012398(0x1ba, &this->position);
+		}
+		func_02012398(0x1be, &this->position);
+	}
+	if ((this->collisionMgr._rawr & 0x1f40) == 0) {
+		return;
+	}
+	if (this->velocity.x > 0) {
+		this->_878 = func_02022824(this->_878, 12, &this->position, NULL, 0, 0, 0);
+		this->_87c = func_02022824(this->_87c, 13, &this->position, NULL, 0, 0, 0);
+		this->_880 = func_02022824(this->_880, 14, &this->position, NULL, 0, 0, 0);
+		this->_884 = func_02022824(this->_884, 15, &this->position, NULL, (s32)&this->_86c, 0, 0);
+	} else {
+		this->_888 = func_02022824(this->_888, 8, &this->position, NULL, 0, 0, 0);
+		this->_88c = func_02022824(this->_88c, 9, &this->position, NULL, 0, 0, 0);
+		this->_890 = func_02022824(this->_890, 10, &this->position, NULL, 0, 0, 0);
+		this->_894 = func_02022824(this->_894, 11, &this->position, NULL, (s32)&this->_86c, 0, 0);
 	}
 }
 
