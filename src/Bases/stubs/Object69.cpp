@@ -1,6 +1,8 @@
 #include "Object69.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern "C" void func_0201293c(u32);
+
 extern "C" void func_0200b26c(Mat4x3 *, Mat4x3 *);
 extern s32 data_ov054_0216c1d4[];
 extern s32 data_ov054_0216c1dc[];
@@ -403,6 +405,36 @@ void Object69::damagePlayer(ActiveCollider *collider, PlayerBase *player)
 		this->direction = this->isInFrontOfTarget(player);
 		this->rotation.y = data_ov000_020c4ec8[this->direction];
 	}
+}
+
+void Object69::func_ov054_0215de14()
+{
+	u32 item;
+	u16 chance = ((Wifi::random() & 0x7fff) * 10) >> 15;
+	if (this->_5b4 == 0) {
+		if (chance <= 2) {
+			item = 4;
+		} else if (chance <= 5) {
+			item = 5;
+		} else if (chance <= 8) {
+			item = 6;
+		} else {
+			item = 3;
+		}
+	} else {
+		if (chance <= 1) {
+			item = 4;
+		} else if (chance <= 3) {
+			item = 5;
+		} else if (chance <= 5) {
+			item = 6;
+		} else {
+			item = 7;
+		}
+	}
+	Vec3_32 pos(this->position.x, this->position.y + 0x10000, 0);
+	this->func_ov000_0209e49c(&pos, item, func_020205ec()->linked_player, 0x1000000, 1, 0);
+	func_0201293c(0);
 }
 
 void *Object69::create()

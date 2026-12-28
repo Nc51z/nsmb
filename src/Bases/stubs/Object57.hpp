@@ -17,7 +17,11 @@ public:
 	u16 _4b8[8]; // 0x4b8
 	u16 _4c8; // 0x4c8
 	u16 _4ca; // 0x4ca
-	u8 _pad_4cc[0xa];
+	u16 _4cc; // 0x4cc
+	u16 _4ce; // 0x4ce
+	u16 _4d0; // 0x4d0
+	u16 _4d2; // 0x4d2
+	u8 _pad_4d4[0x2];
 	u16 _4d6; // 0x4d6
 	s8 _4d8; // 0x4d8
 	u8 _pad_4d9[0x3];
