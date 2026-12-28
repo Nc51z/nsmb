@@ -105,6 +105,9 @@ src/Bases/stubs/Object160.cpp:
     .data       start:0x0216e294 end:0x0216e358
     .bss        start:0x021718a8 end:0x02171908
 
+src/Bases/stubs/ov054_0215fed0.cpp:
+    .text       start:0x0215fed0 end:0x02161fa4
+
 src/Bases/stubs/Object158.cpp:
     .text       start:0x02161fa4 end:0x02162714
     .data       start:0x0216ff58 end:0x02170084
