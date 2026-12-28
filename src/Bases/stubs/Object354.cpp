@@ -77,6 +77,22 @@ bool Object354::func_ov128_020ec4c4()
 	return true;
 }
 
+void Object354::func_ov128_020e9a70()
+{
+	this->_2aa0 = 1;
+	this->_2a8c = 0x80000;
+	this->_2a90 = 0x100000;
+	this->_2a94 = 0;
+	this->_2a98 = -0x1800;
+	this->_2a9c = 0;
+	this->_2a9e = 0;
+	this->_2aa1 = 0;
+	this->_2aa3 = 8;
+	this->_2aa4 = 0;
+	this->_2aa5 = 0;
+	Nitro::func_02062310(0x4000050, 0, 0xc, 0xc, 0x10);
+}
+
 void *Object354::create()
 {
 	return new Object354();

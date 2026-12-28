@@ -104,6 +104,15 @@ bool Object344::func_ov128_020cb71c()
 	return true;
 }
 
+void Object344::func_ov128_020cb6c4()
+{
+	this->func_ov128_020cb64c();
+	this->_41a8 = 0;
+	this->_4190 = 0;
+	Nitro::func_02062310(0x4000050, 1, 0x1c, 4, 3);
+	func_02023bbc(0, 0);
+}
+
 void *Object344::create()
 {
 	return new Object344();
