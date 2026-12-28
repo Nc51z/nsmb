@@ -675,6 +675,14 @@ public:
 
 	Unk_ov129_020b9754();
 	~Unk_ov129_020b9754();
+
+	virtual bool virt_58();
+	virtual bool virt_5c();
+	virtual bool updatePause();
+	virtual bool isRunning();
+	virtual void quit();
+	virtual s32 getScreenMode();
+	virtual s32 getPauseTimer();
 };
 NTR_SIZE_GUARD(Unk_ov129_020b9754, 0xc0);
 
@@ -720,6 +728,9 @@ public:
 
 	Unk_ov129_020ba238();
 	~Unk_ov129_020ba238();
+
+	virtual bool isRunning();
+	virtual s32 getScreenMode();
 };
 NTR_SIZE_GUARD(Unk_ov129_020ba238, 0xf0c);
 
@@ -811,6 +822,8 @@ public:
 
 	inline Unk_ov129_02118440() {};
 	inline ~Unk_ov129_02118440() {};
+
+	virtual s32 getScreenMode();
 };
 NTR_SIZE_GUARD(Unk_ov129_02118440, 0x97c);
 

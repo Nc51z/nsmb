@@ -1,48 +1,860 @@
 #include "Object345.hpp"
 
+extern s32 data_0203996c; // frames since the last update
+extern u8 data_0208b588;
+extern u8 data_0208b58c;
 extern u8 data_0208b5f8;
+extern s32 data_ov127_020b6f54;
+extern s32 data_ov127_020b6f70;
+extern s32 data_ov128_020fb2a8[];
+extern u8 data_ov128_020fdfc0[];
+extern u8 data_ov128_020fe000[];
 extern s32 data_ov128_020fe3b8;
 extern s32 data_ov128_020fe404;
-extern s32 data_ov128_02104384;
+extern MGSprite *data_ov128_02100dec[];
+extern MGSprite *data_ov128_02100e44[];
+extern MGSprite data_ov128_02101214[];
+extern s16 data_ov128_02104380;
+extern Unk_ov128_020bb3b4 *data_ov128_02104384;
+extern s32 data_ov128_02104388;
 extern u16 data_ov128_02104844;
 extern s32 data_ov128_0210484c;
-extern u8 data_ov128_02104854[];
+extern s32 data_ov128_02104854;
+extern u8 data_ov130_021387c8[];
 extern s32 data_ov130_02139604[];
-extern "C" bool func_02043464(void *, s32, s32);
-extern "C" bool func_ov128_020b952c();
 
-extern "C" bool func_ov128_020b8934(s32, s32, s32, s32, s32, s32, s32);
-extern "C" bool func_ov128_020b8ecc(s32, s32, s32, s32, s32, s32, s32);
-extern "C" void func_ov128_020b907c(s32, s32, s32, s32);
+bool func_0204354c(s16 *, s16, s16);
+bool func_02021514(u32);
+void func_0200e944(u32, u32, u32);
+u32 func_02006674(u32);
+namespace Nitro
+{
+u32 func_02060f04();
+void func_02061ac4(u32);
+void func_02067258(const void *, void *);
+void func_02066edc(u32, void *, u32);
+}
 
-extern "C" void func_02044a50(s32);
+// Profile of a minigame scene
+struct MGProfile : public ObjectProfile {
+	u8 _pad_08[0x8];
+	void *resources; // 0x10
+};
 
-bool Object345::onUpdate_1()
+inline MGProfile *getProfile(u16 id)
+{
+	return (MGProfile *)CurrentProfileTable[id];
+}
+
+extern "C" {
+	void func_0201846c(s32, s32, s32, s32, s32);
+	void func_020090d0(void *);
+	void func_02009134(void *, s32, s32);
+	s32 func_02012824(s32, s32);
+	bool func_02021580(s32);
+	void func_02023bfc();
+	bool func_02043464(s32 *, s32, s32);
+	void func_02044280(Vec2_16 *, const Vec2_16 *, const Vec2_16 *);
+	void func_02044a50(s32);
+	void func_ov127_02098df8();
+	void func_ov127_02099558();
+	void func_ov127_020996ac(s32);
+	void func_ov127_020998f8();
+	void func_ov127_02099c38(MGSprite *, s32, s32, s32);
+	void func_ov127_02099dc8(MGSprite *, s32, s32, s32, s32);
+	void func_ov127_02099ea8(MGSprite *, s32, s32, s32, s32);
+	void func_ov127_0209a368();
+	void func_ov127_0209a3d8();
+	void func_ov127_0209a3e4();
+	void func_ov127_0209a468();
+	void func_ov127_0209c96c();
+	void func_ov127_0209c9ac();
+	void func_ov128_020b8934(s32, s32, s32, s32, s32, s32, s32);
+	void func_ov128_020b8ecc(s32, s32, s32, s32, s32, s32, s32);
+	void func_ov128_020b907c(s32, s32, s32, s32);
+	void func_ov128_020b92a0();
+	bool func_ov128_020b952c();
+	void func_ov128_020b956c(s32);
+	void func_ov128_020be0f0();
+	void func_ov130_02123588(s32);
+	void func_ov130_021235d0();
+	void func_ov130_02123624();
+	void func_ov130_0212632c(s32, MGSprite *, s32, s32, s32, s32, s32, u16);
+}
+
+inline u8 *getMainObjTiles()
+{
+	return (u8 *)0x6400000;
+}
+
+inline u8 *getSubObjTiles()
+{
+	return (u8 *)0x6600000;
+}
+
+inline s16 abs16(s16 value)
+{
+	if (value < 0) {
+		value = -value;
+	}
+	return value;
+}
+
+inline void drawButton(s32 index, Vec2_16 *position)
+{
+	s32 layout = index;
+	func_ov127_02099c38(data_ov128_02100e44[layout], position->x, position->y, 0);
+}
+
+inline void setDisplay(s32 display)
+{
+	REG_POWER_CNT = (REG_POWER_CNT & ~0x8000) | (display << 15);
+}
+
+inline void drawPart(s32 index, s32 x, s32 y)
+{
+	func_ov127_02099ea8(data_ov128_02100dec[index], x, y, -1, -1);
+}
+
+inline void drawPartSub(s32 index, s32 x, s32 y)
+{
+	func_ov127_02099dc8(data_ov128_02100dec[index], x, y, -1, -1);
+}
+
+inline void Unk_ov128_020bb3b4::playLivesMerged()
+{
+	if (this->getScreenMode() == 2) {
+		if (this->livesTimer == this->livesDuration || this->livesTimer == this->livesDuration + 1) {
+			func_ov130_021232bc(0x149);
+		}
+	} else if (this->livesTimer == this->livesDuration) {
+		func_ov130_021232bc(0x149);
+	}
+}
+
+void Unk_ov128_020bb3b4::quit()
+{
+	MGScene::func_02024bec(0x153, 0, 0);
+}
+
+bool Unk_ov128_020bb3b4::isRunning()
+{
+	return this->getPauseTimer() == 0;
+}
+
+bool Unk_ov128_020bb3b4::updatePause()
+{
+	if (this->lastPauseTimer != this->getPauseTimer()) {
+		if (this->getPauseTimer() == 0) {
+			this->hidePauseScreen();
+		} else if (this->getPauseTimer() == 1 && this->lastPauseTimer == 0) {
+			this->showPauseScreen();
+		}
+		this->lastPauseTimer = this->getPauseTimer();
+	}
+	return true;
+}
+
+bool Unk_ov128_020bb3b4::virt_58()
 {
 	return true;
 }
 
-bool Object345::onUpdate_defeated()
+bool Unk_ov128_020bb3b4::virt_5c()
 {
 	return true;
 }
 
-bool Object345::onUpdate_6()
+// Pause screen
+void Unk_ov128_020bb3b4::func_ov128_020b96d8()
 {
-	return false;
+	Vec2_16 *positions[3] = { &this->resumeButton, &this->quitButton, &this->pauseTitle };
+	s32 i;
+	s32 normal;
+	s32 selected;
+	for (i = 0, normal = 0, selected = 1; i < 2; i++, selected += 2, normal += 2) {
+		if (i == this->choice) {
+			func_ov127_02099c38(data_ov128_02100e44[selected], positions[i]->x, positions[i]->y, 0);
+		} else {
+			func_ov127_02099c38(data_ov128_02100e44[normal], positions[i]->x, positions[i]->y, 0);
+		}
+	}
+	// The letters of the title bounce one after the other
+	MGSprite *sprite = data_ov128_02101214;
+	s32 frame = data_ov128_02104388 >> 1;
+	while (true) {
+		s32 scale;
+		if (frame >= 0 && frame < 4) {
+			scale = 0x1000 - (frame << 8);
+		} else if (frame >= 4 && frame < 8) {
+			scale = 0x1000 - ((8 - frame) << 8);
+		} else {
+			scale = 0x1000;
+		}
+		func_ov130_0212632c(0, sprite, 0x80, 0x60, -1, -1, scale, 0);
+		if (sprite->next == 0xffff) {
+			break;
+		}
+		sprite++;
+		frame -= 4;
+	}
+	data_ov128_02104388--;
+	if (data_ov128_02104388 < 0) {
+		data_ov128_02104388 = 50;
+	}
 }
 
-void Object345::pendingDestroy()
+void Unk_ov128_020bb3b4::func_ov128_020b9850()
+{
+	u16 keys = Input::consoleKeys[Input::localConsoleID][0];
+	if ((keys & 0x40) || (keys & 0x80) || (keys & 0x20) || (keys & 0x10)) {
+		func_ov130_021232bc(9);
+	}
+	func_0204354c(&this->resumeButton.x, 0x80, 0x10);
+	func_0204354c(&this->quitButton.x, 0x80, 0x10);
+	func_0204354c(&this->pauseTitle.y, 0x90, 5);
+	u32 player = data_020887f0;
+	if (func_02021514((u32)&player) && this->choice < 0) {
+		Vec2_16 touch;
+		touch.x = data_0208b4c8[player].x;
+		touch.y = data_0208b4c8[player].y;
+		Vec2_16 toResume;
+		func_02044280(&toResume, &touch, &this->resumeButton);
+		Vec2_16 toQuit;
+		func_02044280(&toQuit, &touch, &this->quitButton);
+		Vec2_16 toTitle;
+		func_02044280(&toTitle, &touch, &this->pauseTitle);
+		if (abs16(toResume.x) < 0x60 && abs16(toResume.y) < 0x18) {
+			func_ov130_021232bc(30);
+			this->choice = 0;
+			this->choiceTimer = 0x10;
+		} else if (abs16(toQuit.x) < 0x40 && abs16(toQuit.y) < 0x13) {
+			func_ov130_021232bc(31);
+			this->choice = 1;
+			this->choiceTimer = 0;
+		}
+	}
+	if (this->choice < 0) {
+		return;
+	}
+	if (!func_02043464(&this->choiceDelay, 0x10000, 0x1000)) {
+		return;
+	}
+	if (!func_0204354c(&this->choiceTimer, 0, 1)) {
+		return;
+	}
+	switch (this->choice) {
+	case 0:
+		this->unpause();
+		break;
+	case 1:
+		MGScene::func_02024ad0(data_ov130_0213ad08);
+		func_ov130_02135230(data_ov130_0213ad08, 1);
+		func_ov127_02099558();
+		if (this->quitting == 0) {
+			func_ov130_02123588(60);
+			this->quitting = 1;
+		}
+		break;
+	default:
+		this->unpause();
+		break;
+	}
+}
+
+void Unk_ov128_020bb3b4::hidePauseScreen()
+{
+	data_0208b594 = 0;
+	data_0208b590 = 0;
+	REG_DISPCNT &= ~0x1f00;
+	REG_DISPCNT_SUB &= ~0x1f00;
+	REG_POWER_CNT = (REG_POWER_CNT & ~0x8000) | (this->savedDisplay << 15);
+	REG_DISPCNT = (REG_DISPCNT & ~0xe000) | (data_0208b588 << 13);
+	REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~0xe000) | (data_0208b58c << 13);
+	Nitro::func_0206134c(this->savedBanks);
+	Nitro::func_02063a20(this->savedPalette, 0x20, 0x1e0);
+	Nitro::func_020639b8((void *)((u32)this->savedPalette + 0x300), 0, 0x40);
+	Nitro::func_02066eac(this->savedTiles, (void *)0x6400000, 0x1000);
+	data_0208b594 = this->savedPlanes;
+	data_0208b590 = this->savedPlanesSub;
+	REG_DISPCNT = (REG_DISPCNT & ~0x1f00) | (data_0208b594 << 8);
+	REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~0x1f00) | (data_0208b590 << 8);
+}
+
+void Unk_ov128_020bb3b4::unpause()
+{
+	this->pauseTimer--;
+	if (this->pauseTimer != 0) {
+		return;
+	}
+	func_ov130_021235d0();
+	if (this->getScreenMode()) {
+		func_02023bfc();
+	}
+}
+
+void Unk_ov128_020bb3b4::showPauseScreen()
+{
+	if (this->getScreenMode()) {
+		func_02023bd0();
+	}
+	this->savedDisplay = (REG_POWER_CNT & 0x8000) >> 15;
+	this->savedPlanes = data_0208b594;
+	this->savedPlanesSub = data_0208b590;
+	REG_POWER_CNT |= 0x8000;
+	data_0208b594 = 0;
+	data_0208b590 = 0;
+	REG_DISPCNT &= ~0x1f00;
+	REG_DISPCNT_SUB &= ~0x1f00;
+	REG_DISPCNT &= ~0xe000;
+	REG_DISPCNT_SUB &= ~0xe000;
+	this->savedBanks = Nitro::func_02060f04();
+	Nitro::func_0206134c(0x100);
+	Nitro::func_02066eac((void *)0x5000220, this->savedPalette, 0x1e0);
+	Nitro::func_02066eac((void *)0x5000600, (void *)((u32)this->savedPalette + 0x300), 0x40);
+	Nitro::func_02063a20(data_ov130_021387c8, 0x20, 0xa0);
+	Nitro::func_020639b8(data_ov128_020fdfc0, 0, 0x40);
+	MI_CpuFill16((void *)0x5000000, 0, 2);
+	MI_CpuFill16((void *)0x5000400, 0, 2);
+	void *tiles = (void *)0x6400000;
+	Nitro::func_02066eac(tiles, this->savedTiles, 0x1000);
+	Nitro::func_02067258(data_ov128_020fe000, tiles);
+	func_02007684(this->savedTiles, 0x1000);
+	func_02007684(this->savedPalette, 0x400);
+	data_0208b594 = 0x12;
+	data_0208b590 = 0x10;
+}
+
+void Unk_ov128_020bb3b4::pause()
+{
+	this->pauseTimer++;
+	if (this->pauseTimer != 1) {
+		return;
+	}
+	func_ov130_02123624();
+	this->resumeButton.x = -0x80;
+	this->resumeButton.y = 0x40;
+	this->quitButton.x = 0x180;
+	this->quitButton.y = 0x80;
+	this->pauseTitle.x = 0x80;
+	this->pauseTitle.y = 0xf0;
+	this->blinking = 0;
+	this->choice = -1;
+	this->choiceDelay = 0;
+}
+
+s32 Unk_ov128_020bb3b4::getPauseTimer()
+{
+	return this->pauseTimer;
+}
+
+s32 Unk_ov128_020bb3b4::getScreenMode()
+{
+	return 0;
+}
+
+void Unk_ov128_020bb3b4::pendingDestroy()
 {
 }
 
-void Object345::func_ov128_020bb07c()
+s32 Unk_ov128_020bb3b4::onRender()
+{
+	return 1;
+}
+
+bool Unk_ov128_020bb3b4::preRender()
+{
+	if (!MGScene::preRender()) {
+		return false;
+	}
+	if (this->getPauseTimer()) {
+		this->func_ov128_020b96d8();
+		return false;
+	}
+	if (this->message._24 == 0) {
+		func_ov127_0209a3e4();
+		this->message.func_ov128_020bdd98();
+	}
+	func_ov127_0209c96c();
+	this->func_ov128_020ba2b0();
+	return true;
+}
+
+s32 Unk_ov128_020bb3b4::onUpdate()
+{
+	return 1;
+}
+
+bool Unk_ov128_020bb3b4::preUpdate()
+{
+	if (!MGScene::preUpdate()) {
+		return false;
+	}
+	if (data_0208b614->isDone() && (func_0200a4c8(0, 8) || func_0200a4c8(0, 4) || func_0200a4c8(0, 1) || func_0200a4c8(0, 2))) {
+		if (this->getPauseTimer()) {
+			if (this->choice < 0) {
+				this->unpause();
+			}
+		} else if (!func_02021580(0) && data_ov127_020b6f70 == 0) {
+			this->pause();
+		}
+	}
+	if (this->getPauseTimer()) {
+		this->func_ov128_020b9850();
+		return false;
+	}
+	if (this->lastPauseTimer != 0) {
+		return false;
+	}
+	if (this->message._24 == 0) {
+		this->message.func_ov128_020bddf0();
+		func_ov127_0209a468();
+	}
+	func_ov127_0209c9ac();
+	if (this->_068 == 0 && !data_0208b614->isDone()) {
+		return false;
+	}
+	func_02043464(&this->_0a0, this->time, data_0203996c);
+	this->_07c++;
+	if (this->_07c >= 40) {
+		this->_07c = 0;
+	}
+	return true;
+}
+
+void Unk_ov128_020bb3b4::postDestroy(u32 reason)
+{
+	if (reason == 2) {
+		func_ov128_020b92a0();
+		func_ov127_020996ac(47);
+		if (this->pauseTimer != 0) {
+			func_ov130_021235d0();
+			func_ov130_02123688(1);
+		}
+		func_020090d0(getProfile(this->object_id)->resources);
+	}
+	Unk_ov127_02099be0::postDestroy(reason);
+}
+
+void Unk_ov128_020bb3b4::postCreate(u32 reason)
+{
+	this->virt_8c();
+	func_ov127_02098df8();
+	Unk_ov127_02099be0::postCreate(reason);
+}
+
+bool Unk_ov128_020bb3b4::preCreate()
+{
+	if (!MGScene::preCreate()) {
+		return false;
+	}
+	if (this->getScreenMode() == 0) {
+		func_02023bd0();
+	} else {
+		func_02023bfc();
+	}
+	if (data_ov128_02104384 != 0) {
+		data_ov128_02104384->_0a4 = 0;
+	}
+	this->_0a8 = 0;
+	this->_0ac = 0;
+	this->_251c = 0;
+	func_ov128_020be0f0();
+	this->setupGraphics();
+	MGScene::func_02024ad0(data_ov130_0213ad08);
+	func_ov130_02135230(data_ov130_0213ad08, 0);
+	data_0208b588 = 0;
+	data_0208b58c = 0;
+	this->virt_88();
+	this->_5c = 0x200;
+	this->_60 = 14;
+	return true;
+}
+
+// Shows a message
+extern "C" void func_ov128_020ba26c(s32 state)
+{
+	if (data_ov128_02104384 == 0) {
+		return;
+	}
+	data_ov128_02104384->message.func_ov128_020bde4c(state);
+	data_ov128_02104384->recordTimer = 0;
+}
+
+void Unk_ov128_020bb3b4::func_ov128_020ba2b0()
+{
+	if (this->blinking == 0) {
+		return;
+	}
+	if (this->blinkCount < 4) {
+		this->blinkTimer++;
+		if (this->blinkTimer >= 48) {
+			this->blinkTimer = 0;
+			this->blinkCount++;
+		}
+		if (this->blinkTimer >= 24) {
+			return;
+		}
+	}
+	drawPart(16, 192, 176);
+}
+
+// Draws the remaining lives; the last one blinks when it has just been won
+void Unk_ov128_020bb3b4::func_ov128_020ba334(s32 lives)
+{
+	if (this->lives < lives) {
+		this->livesTimer = 1;
+		this->lives = lives;
+		func_ov130_021232bc(0x14a);
+	} else if (this->lives > lives) {
+		this->livesTimer = 0;
+		this->lives = lives;
+	} else if (this->livesTimer > 0) {
+		if (this->getScreenMode() == 2) {
+			this->livesTimer += 2;
+		} else {
+			this->livesTimer++;
+		}
+	}
+	s32 rest;
+	s32 y = 168;
+	if (lives < 5) {
+		y -= 8;
+		for (s32 i = 0; i < lives; i++) {
+			if (i == lives - 1 && this->livesTimer > 0 && this->livesTimer % 60 >= 30) {
+				break;
+			}
+			drawPart(9, 240, y);
+			y -= 16;
+		}
+		if (this->livesTimer >= this->livesDuration) {
+			this->livesTimer = 0;
+		}
+	} else if (lives == 5) {
+		if (this->livesTimer == 0) {
+			func_ov128_020b8934(240, y, 5, 1, 0, 0, 20);
+			drawPart(20, 240, y);
+		} else if (this->livesTimer < this->livesDuration) {
+			y -= 8;
+			for (s32 i = 0; i < 4; i++) {
+				drawPart(9, 240, y);
+				y -= 16;
+			}
+			if (this->livesTimer % 60 < 30) {
+				drawPart(9, 240, y);
+			}
+		} else {
+			y -= (this->livesDuration + 32 - this->livesTimer) / 4;
+			for (s32 i = 0; i < 5; i++) {
+				drawPart(9, 240, y);
+				y -= (this->livesDuration + 32 - this->livesTimer) / 2;
+			}
+		}
+		this->playLivesMerged();
+		if (this->livesTimer >= this->livesDuration + 32) {
+			this->livesTimer = 0;
+		}
+	} else {
+		rest = lives % 5;
+		if (rest == 0) {
+			if (this->livesTimer == 0) {
+				func_ov128_020b8934(240, y, lives, 1, 0, 0, 20);
+				drawPart(20, 240, y);
+			} else if (this->livesTimer < this->livesDuration) {
+				func_ov128_020b8934(240, y, lives - 5, 1, 0, 0, 20);
+				drawPart(20, 240, y);
+				y -= 24;
+				for (s32 i = 0; i < 5; i++) {
+					if (i == 4 && this->livesTimer > 0 && this->livesTimer % 60 >= 30) {
+						break;
+					}
+					drawPart(9, 240, y);
+					y -= 16;
+				}
+			} else {
+				func_ov128_020b8934(240, y, lives - 5, 1, 0, 0, 20);
+				drawPart(20, 240, y);
+				y -= (this->livesDuration + 32 - this->livesTimer) / 4;
+				for (s32 i = 0; i < 5; i++) {
+					y -= (this->livesDuration + 32 - this->livesTimer) / 2;
+					drawPart(9, 240, y);
+				}
+			}
+			this->playLivesMerged();
+			if (this->livesTimer >= this->livesDuration + 32) {
+				this->livesTimer = 0;
+			}
+		} else {
+			func_ov128_020b8934(240, y, lives / 5 * 5, 1, 0, 0, 20);
+			drawPart(20, 240, y);
+			y -= 24;
+			for (s32 i = 0; i < rest; i++) {
+				if (i == rest - 1 && this->livesTimer > 0 && this->livesTimer % 60 >= 30) {
+					break;
+				}
+				drawPart(9, 240, y);
+				y -= 16;
+			}
+			if (this->livesTimer >= this->livesDuration) {
+				this->livesTimer = 0;
+			}
+		}
+	}
+}
+
+// Draws the five records
+void Unk_ov128_020bb3b4::func_ov128_020ba9ac()
+{
+	s32 y = 40;
+	this->recordTimer++;
+	if (this->recordTimer >= 140) {
+		this->recordTimer = 100;
+	}
+	s32 rank = this->func_ov128_020b90b4(this->score);
+	s32 i;
+	if (rank >= 0) {
+		for (i = 0; i < rank; i++) {
+			if (this->recordTimer >= (5 - i) * 20) {
+				this->func_ov128_020babc0(168, y, func_02012824(this->func_ov128_020b95a8(), i));
+			}
+			y += 24;
+		}
+		if (this->recordTimer >= (5 - rank) * 20) {
+			if (this->recordTimer < 100 || this->recordTimer - 100 < 20) {
+				this->func_ov128_020babc0(168, y, this->score);
+			} else {
+				this->func_ov128_020babc0(168, y, -1);
+			}
+		}
+		y += 24;
+		for (i = rank + 1; i < 5; i++) {
+			if (this->recordTimer >= (5 - i) * 20) {
+				this->func_ov128_020babc0(168, y, func_02012824(this->func_ov128_020b95a8(), i));
+			}
+			y += 24;
+		}
+	} else {
+		for (i = 0; i < 5; i++) {
+			if (this->recordTimer >= (5 - i) * 20) {
+				this->func_ov128_020babc0(168, y, func_02012824(this->func_ov128_020b95a8(), i));
+			}
+			y += 24;
+		}
+		if (this->recordTimer < 100) {
+			return;
+		}
+		if (this->recordTimer - 100 < 20) {
+			this->func_ov128_020babc0(168, y + 16, -1);
+		} else {
+			this->func_ov128_020babc0(168, y + 16, this->score);
+		}
+	}
+}
+
+// Draws a record, a negative value only draws the unit
+void Unk_ov128_020bb3b4::func_ov128_020babc0(s32 x, s32 y, s32 value)
+{
+	bool wide = false;
+	s32 kind = data_ov130_02139604[1];
+	if (kind == 5) {
+		if (value < 0) {
+			return;
+		}
+		func_ov128_020b8934(x - 24, y, value / 60, 0, -1, 1, 10);
+		drawPartSub(7, x - 16, y);
+		s32 fraction = value % 60 * 100;
+		func_ov128_020b8934(x - 8, y, fraction / 600, 0, -1, 1, 10);
+		func_ov128_020b8934(x, y, fraction / 60 % 10, 0, -1, 1, 10);
+		return;
+	}
+	if (kind == 3) {
+		wide = true;
+	}
+	switch (kind) {
+	case 1:
+		drawPartSub(9, 88, y);
+		drawPartSub(1, 104, y);
+		break;
+	case 2:
+		drawPartSub(2, 88, y);
+		drawPartSub(1, 104, y);
+		break;
+	case 3:
+		wide = true;
+		break;
+	}
+	if (wide == true) {
+		x -= 4;
+	}
+	if (value < 0) {
+		return;
+	}
+	if (wide == true) {
+		func_ov128_020b8934(x, y, value, 0, -1, 1, 10);
+	} else {
+		func_ov128_020b8ecc(x, y, value, 0, -1, 1, 0);
+	}
+}
+
+extern "C" void func_ov128_020bae54(s32 value)
+{
+	drawPart(8, 32, 12);
+	func_ov128_020b8934(72, 12, value, 1, -1, 2, 10);
+}
+
+// Draws the score, limited to `digits` digits
+extern "C" void func_ov128_020baeb4(s32 value, s32 digits)
+{
+	s32 x = 244;
+	if (value >= data_ov128_020fb2a8[digits]) {
+		value = data_ov128_020fb2a8[digits];
+	}
+	func_ov128_020b8934(244, 12, value, 1, -1, 1, 10);
+	x -= 68 - (6 - digits) * 8;
+	drawPart(4, x, 12);
+}
+
+extern "C" void func_ov128_020baf34(s32 amount)
+{
+	if (data_ov128_02104384 == 0) {
+		return;
+	}
+	data_ov128_02104384->func_ov128_020baf94(amount);
+}
+
+extern "C" void func_ov128_020baf64(s32 amount)
+{
+	if (data_ov128_02104384 == 0) {
+		return;
+	}
+	data_ov128_02104384->func_ov128_020bafbc(amount);
+}
+
+void Unk_ov128_020bb3b4::func_ov128_020baf94(s32 amount)
+{
+	s32 time = this->time - amount;
+	if (time < 0) {
+		time = 0;
+	} else if (time > 9999) {
+		time = 9999;
+	}
+	this->time = time;
+}
+
+void Unk_ov128_020bb3b4::func_ov128_020bafbc(s32 amount)
+{
+	s32 time = this->time + amount;
+	if (time < 0) {
+		time = 0;
+	} else if (time > 9999) {
+		time = 9999;
+	}
+	this->time = time;
+}
+
+void Unk_ov128_020bb3b4::func_ov128_020bafe4(u32 x, u32 y, u32 palette)
+{
+	func_ov128_020b907c(x, y, palette, -1);
+	if (this->_0a0 < 100) {
+		func_ov128_020b8ecc(x + 18, y, this->_0a0, palette, -1, 2, 0);
+	} else {
+		func_ov128_020b8934(x + 12, y, this->_0a0, palette, -1, 2, 50);
+	}
+}
+
+void Unk_ov128_020bb3b4::func_ov128_020bb07c()
 {
 	this->func_ov128_020ba334(this->_0a8);
 }
 
-void Object345::func_ov128_020bb314()
+void Unk_ov128_020bb3b4::setupGraphics()
 {
+	data_ov127_020b6f54 = 0;
+	REG_DISPCNT_SUB |= 0x10000;
+	GX_SetGraphicsMode(1, 0, 0);
+	Nitro::func_02060d5c(0);
+	REG_DISPCNT_SUB &= 0xffcfffef;
+	REG_POWER_CNT |= 0x8000;
+	func_ov127_0209a3d8();
+	func_ov127_0209a368();
+	GX_SetBGCharOffset(0);
+	GX_SetBGScrOffset(0);
+	Nitro::func_02061ac4(3);
+	GX_SetBankForOBJ(0x10);
+	data_0208b594 = 0x10;
+	GX_SetBankForSubBG(4);
+	Nitro::func_0206134c(8);
+	void *tiles = FS::loadExtFile(0xd404);
+	Nitro::func_02067258(tiles, getMainObjTiles() + 0x4000);
+	Nitro::func_02067258(tiles, getSubObjTiles() + 0x4000);
+	FS::unloadFile(tiles);
+	void *palette = FS::loadExtFile(0xd403);
+	func_02007684(palette, 0x100);
+	Nitro::func_02063a20(palette, 0x100, 0x100);
+	Nitro::func_020639b8(palette, 0x100, 0x100);
+	FS::unloadFile(palette);
+	data_0208b590 = 0x10;
+	func_ov127_020998f8();
+	func_ov127_020996ac(47);
+	func_02006674(1);
+}
+
+void Unk_ov128_020bb3b4::virt_8c()
+{
+	REG_BG1CNT &= ~3;
+	REG_BG1CNT = (REG_BG1CNT & 0x43) | 0x4f00;
+	REG_BG1CNT &= ~0x40;
+	func_02023ba8(0, 200);
+	data_0208b594 &= ~2;
+	Nitro::func_02066edc(0, Nitro::func_02061fa4(), 0x20);
+	Nitro::func_02066edc(0, G2_GetBG1ScrPtr(), 0x800);
+	func_02018a3c(Nitro::func_02061fa4(), 128, 0, (u8 *)G2_GetBG1ScrPtr() + 0x800, 100, 24, 12);
+	func_0201846c(161, 0, 0, 1, 0);
+	MI_CpuFill16((void *)0x500001e, 0xffff, 2);
+	this->savedBanks = Nitro::func_02060f04();
+	Nitro::func_0206134c(0x100);
+	FS::loadFileLZ77(0xd405, (void *)0x6600000);
+	func_0200e944(222, this->_60, 0);
+	Nitro::func_0206134c(this->savedBanks);
+}
+
+void Unk_ov128_020bb3b4::virt_88()
+{
+}
+
+void Unk_ov128_020bb3b4::virt_74()
+{
+}
+
+Unk_ov128_020bb3b4::~Unk_ov128_020bb3b4()
+{
+	data_ov128_02104384 = 0;
+}
+
+Unk_ov128_020bb3b4::Unk_ov128_020bb3b4()
+{
+	this->pauseTimer = 0;
+	this->lastPauseTimer = 0;
+	this->_24f0 = 0;
+	this->quitting = 0;
+	data_ov128_02104384 = this;
+	this->_064 = data_ov130_02139604[9];
+	this->_251e = data_ov128_02104380;
+	this->settings &= 0xffff;
+	this->lives = 0;
+	this->livesTimer = 0;
+	if (this->object_id == 0x155 || this->object_id == 0x161) {
+		this->livesDuration = 60;
+	} else {
+		this->livesDuration = 120;
+	}
+	this->recordTimer = 0;
+	this->_250c = 0;
+	this->_2514 = 0;
+	this->score = 0;
+	this->_090 = -1;
+	func_ov128_020b956c(func_02012824(this->func_ov128_020b95a8(), 0));
+	func_02009134(getProfile(this->object_id)->resources, 0, 0);
 }
 
 void Object345::postDestroy(u32 arg0)
@@ -50,7 +862,7 @@ void Object345::postDestroy(u32 arg0)
 	if (arg0 == 2) {
 		func_02044a50(this->_25f0);
 		func_02044a50(this->_25f4);
-		this->func_ov128_020ba0f0(arg0);
+		Unk_ov128_020bb3b4::postDestroy(arg0);
 	}
 }
 
@@ -59,32 +871,12 @@ void Object345::func_ov128_020bcc34()
 	this->func_ov128_020bcc10();
 }
 
-void Object345::func_ov128_020bafe4(u32 arg0, u32 arg1, u32 arg2)
-{
-	func_ov128_020b907c(arg0, arg1, arg2, -1);
-	if (this->_0a0 < 0x64) {
-		func_ov128_020b8ecc(arg0 + 0x12, arg1, this->_0a0, arg2, -1, 2, 0);
-	} else {
-		func_ov128_020b8934(arg0 + 0xc, arg1, this->_0a0, arg2, -1, 2, 0x32);
-	}
-}
-
 extern "C" s32 func_ov128_020b96b4()
 {
 	if (data_ov128_02104384 != 0) {
 		return data_ov130_02139604[1];
 	}
 	return -1;
-}
-
-extern "C" bool func_ov128_020b9ebc()
-{
-	return true;
-}
-
-extern "C" bool func_ov128_020b9f30()
-{
-	return true;
 }
 
 extern "C" s32 func_ov128_020bb650()
@@ -111,7 +903,7 @@ extern "C" void func_ov128_020bc3c4()
 
 extern "C" void func_ov128_020bf008()
 {
-	if (func_02043464(data_ov128_02104854, 0, 1)) {
+	if (func_02043464(&data_ov128_02104854, 0, 1)) {
 		data_ov128_02104844 = 1;
 		data_ov128_0210484c = 0;
 	}
@@ -119,7 +911,7 @@ extern "C" void func_ov128_020bf008()
 
 extern "C" void func_ov128_020bf1d8()
 {
-	if (func_02043464(data_ov128_02104854, 0, 1)) {
+	if (func_02043464(&data_ov128_02104854, 0, 1)) {
 		data_ov128_02104844 = 1;
 		data_ov128_0210484c = 0;
 	}

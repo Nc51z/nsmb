@@ -1,4 +1,4 @@
-func_ov128_020b8920 kind:function(arm,size=0x14) addr:0x020b8920
+_ZN18Unk_ov128_020bb3b419func_ov128_020b8920Ev kind:function(arm,size=0x14) addr:0x020b8920
 func_ov128_020b8934 kind:function(arm,size=0x378) addr:0x020b8934
 func_ov128_020b8cac kind:function(arm,size=0x220) addr:0x020b8cac
 func_ov128_020b8ecc kind:function(arm,size=0x124) addr:0x020b8ecc
@@ -1428,7 +1428,7 @@ __sinit_ov128_020fdbcc kind:function(arm,size=0x1cc) addr:0x020fdbcc
 .p__sinit_ov128_020fd784 kind:data(word) addr:0x020fddd0
 .p__sinit_ov128_020fda44 kind:data(word) addr:0x020fddd4
 .p__sinit_ov128_020fdbcc kind:data(word) addr:0x020fddd8
-data_ov128_020fdde8 kind:data(any) addr:0x020fdde8
+_ZTV18Unk_ov128_020bb3b4 kind:data(any) addr:0x020fdde0
 data_ov128_020fde88 kind:data(any) addr:0x020fde88
 _ZTV18Unk_ov128_020fdf28 kind:data(any) addr:0x020fdf20
 data_ov128_020fdfc0 kind:data(any) addr:0x020fdfc0

@@ -2,6 +2,7 @@
 #include "../StageEntity.hpp"
 #include "../../AAA.hpp"
 #include "../UnkTypes.hpp"
+#include "../../Minigame/MGButton.hpp"
 
 // MainProfileTable slot 345  |  ov128  |  profile @ 0x020feb50
 class Object345 : public Unk_ov128_020bb3b4 {
@@ -27,20 +28,9 @@ public:
 	inline Object345() {};
 	inline ~Object345() {};
 
-	virtual bool onUpdate_1();
-	virtual bool onUpdate_defeated();
-	virtual bool onUpdate_6();
-	virtual void pendingDestroy();
-	virtual void postDestroy(u32);
-	void func_ov128_020bb07c();
-	void func_ov128_020bb314();
-	bool func_ov128_020ba334(u32);
-	void func_ov128_020ba0f0(u32);
-
 	void func_ov128_020bcc34();
 	bool func_ov128_020bcc10();
-
-	void func_ov128_020bafe4(u32, u32, u32);
+	void postDestroy(u32 reason);
 };
 NTR_SIZE_GUARD(Object345, 0x3700);
 

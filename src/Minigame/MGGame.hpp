@@ -16,6 +16,8 @@ public:
 	Unk_ov127_02099be0();
 	~Unk_ov127_02099be0();
 
+	virtual void postCreate(u32 reason);
+	virtual void postDestroy(u32 reason);
 	virtual void virt_48();
 	virtual void virt_4c();
 	virtual bool virt_50(s32 arg0);
@@ -133,5 +135,7 @@ public:
 	void func_ov128_020bafbc(s32 amount);
 	void func_ov128_020bafe4(u32 x, u32 y, u32 palette);
 	void func_ov128_020bb07c();
+
+	inline void playLivesMerged();
 };
 NTR_SIZE_GUARD(Unk_ov128_020bb3b4, 0x2520);
