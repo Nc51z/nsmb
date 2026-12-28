@@ -45,6 +45,7 @@ public:
 	bool func_ov054_02159d0c();
 	virtual s32 onUpdate();
 	void func_ov054_02159bc4();
+	virtual s32 onCreate();
 };
 NTR_SIZE_GUARD(Object86, 0x4ac);
 

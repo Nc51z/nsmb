@@ -2,6 +2,13 @@
 #include "Object45.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern "C" void func_ov010_020cdb80(s32, s32, u16);
+extern bool (Object44::*data_ov057_02175558)(s32);
+
+extern "C" u32 func_ov010_020cdc4c(s32, s32);
+extern "C" void func_ov057_0217278c(void *);
+extern bool (Object44::*data_ov057_02175540)(s32);
+
 namespace Nitro {
 void func_02062418(void *);
 }
@@ -160,6 +167,90 @@ void Object44::func_ov057_02172eb8(u32 count)
 			*id = 0;
 		}
 	}
+}
+
+s32 Object44::onCreate()
+{
+	this->_48a = 0;
+	u32 size = func_ov010_020cdc4c(this->position.x, this->position.y) & 0xf;
+	if (size >= 3) {
+		return false;
+	}
+	if (!this->prepareResourcesSafe(0x40, Memory_gameHeap)) {
+		return false;
+	}
+	this->_48a = 1;
+	this->_489 = size;
+	this->activeSize.x = 0xf8;
+	this->activeSize.y = 0x8c;
+	this->viewOffset.x = 0;
+	this->viewOffset.y = 0x36;
+	this->renderSize.x = 0x10;
+	this->renderSize.y = 0x6c;
+	u32 type = this->settings & 0xf;
+	if (type > 1) {
+		Nitro::Terminate();
+	}
+	this->func_ov057_02172eb8(type);
+	s32 height = 0x31000;
+	height -= size << 16;
+	this->_480 = height;
+	this->_484 = height;
+	func_ov057_0217278c(&this->_460);
+	this->_3f4.initEx(this, -0x7000, height, 0x6000, -0xf000, 0, 0, 0, 0, 0, 0);
+	this->_3f4.link();
+	this->_478 = NULL;
+	this->func_ov057_02172f88(data_ov057_02175540, 0);
+	return true;
+}
+
+bool Object44::func_ov057_02172b30(s32 arg)
+{
+	if (this->_488 == 0) {
+		this->_488++;
+		if (this->_48b != 0) {
+			this->_484 = 0x1000;
+		} else {
+			this->_484 -= 0x10000;
+		}
+	} else if (this->_488 != -1) {
+		s32 height = this->_480;
+		this->_480 = height - 0x2000;
+		this->func_ov057_02172d04();
+		if (height - 0x2000 <= this->_484) {
+			this->_480 = this->_484;
+			this->func_ov057_02172d04();
+			u32 size = (this->_48b != 0 ? 3 : this->_489 + 1) & 0xf;
+			this->_489 = size;
+			u32 tile = func_ov010_020cdc4c(this->position.x, this->position.y) & ~0xf;
+			tile |= size;
+			func_ov010_020cdb80(this->position.x, this->position.y, tile);
+			if (size < 3) {
+				this->func_ov057_02172f88(data_ov057_02175558, 0);
+			} else {
+				this->_48a = 2;
+				for (s32 i = 0; i < 3; i++) {
+					Actor::spawnActor(0x42, 0xb, &this->position, NULL, NULL, NULL);
+				}
+				Base::destroy();
+				if (this->_3d8 != NULL) {
+					*this->_3d8 = 0;
+				}
+			}
+		}
+	}
+	return true;
+}
+
+void Object44::func_ov057_02172d04()
+{
+	s32 height = this->_480;
+	Vec2_32 *c = &this->_3f4.c;
+	Vec2_32 from(*c);
+	Vec2_32 *d = &this->_3f4.d;
+	Vec2_32 to(*d);
+	from.y = height;
+	this->_3f4.initRect(from, to, 0);
 }
 
 void *Object44::create()

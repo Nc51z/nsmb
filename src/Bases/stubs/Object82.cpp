@@ -1,5 +1,11 @@
 #include "Object82.hpp"
 
+extern "C" void func_ov010_020cf384();
+extern "C" void func_ov010_020cf210();
+extern "C" bool func_ov010_020cee6c(void *);
+extern "C" void func_ov010_020cefd0(void *);
+extern bool (Object82::*data_ov111_0218a768)();
+
 extern bool (Object82::*data_ov111_0218a760)();
 
 extern bool (Object82::*data_ov111_0218a770)();
@@ -87,6 +93,63 @@ bool Object82::onUpdate_0()
 		this->destroyInactive(0);
 	}
 	return true;
+}
+
+s32 Object82::onCreate()
+{
+	this->_4c8 = this->settings & 0xf;
+	this->_4bc = this->position.y;
+	this->_4c0 = 0x1000;
+	this->scale.x = 0x1000;
+	this->scale.y = 0x1000;
+	this->scale.z = 0x1000;
+	this->_4d6 = 0;
+	this->_4d0 = 0;
+	this->_4b8 = 0;
+	this->_4a4.x = this->scale.x;
+	this->_4a4.y = this->scale.y;
+	this->_4a4.z = this->scale.z;
+	this->_498 = (void *)func_ov010_020cf384;
+	this->_49c = (void *)func_ov010_020cf210;
+	this->_4a0 = NULL;
+	this->_488 = -0x8000;
+	this->_48c = 0x10000;
+	this->_490 = 0x8000;
+	this->_494 = 0;
+	this->collider.init(this, (Collider **)&this->_488, 0, 0, (u32)&this->_4a4);
+	this->collider.link();
+	func_ov010_020cee6c(this);
+	this->activeSize.x = 0x20;
+	this->activeSize.y = 0x80;
+	this->viewOffset.x = 0;
+	this->viewOffset.y = 0x40;
+	this->_4c4 = 0x8000;
+	this->_3f4.x = 0x1000;
+	this->_3f4.y = 0x1000;
+	this->func_ov111_0218a2c8(&data_ov111_0218a760);
+	return true;
+}
+
+bool Object82::func_ov111_0218a1b4()
+{
+	if (this->_412 != 0) {
+		this->_4d7 = 0;
+		if (this->_407 != -1) {
+			this->_4d7 = this->_407;
+		}
+		if (this->_408 != -1) {
+			this->_4d7 = this->_408;
+		}
+		if (this->isState(&data_ov111_0218a768) || this->isState(&data_ov111_0218a760)) {
+			if (this->_4cc == 0) {
+				this->_4c0 = this->scale.y & -0x1000;
+			}
+			this->func_ov111_0218a2c8(&data_ov111_0218a770);
+		}
+		func_02012398(0x16b, &this->position);
+	}
+	func_ov010_020cefd0(this);
+	return false;
 }
 
 void *Object82::create()
