@@ -625,7 +625,7 @@ from:0x020d1dd8 kind:load to:0x020d9620 module:overlay(9)
 from:0x020d1ddc kind:load to:0x02087650 module:autoload(3)
 from:0x020d1de0 kind:load to:0x02087634 module:autoload(3)
 from:0x020d1de4 kind:load to:0x02087652 module:autoload(3)
-from:0x020d1de8 kind:load to:0x020d9621 module:overlay(9)
+from:0x020d1de8 kind:load to:0x020d9620 add:0x1 module:overlay(9)
 from:0x020d1ef0 kind:arm_call to:0x02017bc4 module:main
 from:0x020d1fac kind:arm_call to:0x020ce6f0 module:overlay(9)
 from:0x020d1fbc kind:arm_call to:0x020d1f0c module:overlay(9)

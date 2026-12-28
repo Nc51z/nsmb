@@ -1,6 +1,14 @@
 #include "MainMenuScene.hpp"
 #include "../AAA.hpp"
+#include "../system/app.hpp"
 
+namespace Nitro {
+	s32 func_02055a0c(const void*, u32, u32);
+}
+
+extern u8 data_0208b4e8;
+extern u8 data_0208b4ec;
+extern u8 data_0208b4f4;
 extern u8 data_ov009_020dbb80;
 extern u8 data_ov009_020dbb84; // selected button of the main menu
 extern u8 data_ov009_020d9620[3][2]; // the two other files, for each save file
@@ -30,6 +38,7 @@ extern u32 data_ov053_0216e5c4;
 extern u32 data_ov053_0216e674;
 extern u16 data_0203bd2c;
 
+void func_02006444(u32);
 void func_02010a84();
 void func_02011c84(void*, void*);
 void func_02011ce4(u32, u32);
@@ -41,6 +50,7 @@ void func_ov000_020bd63c();
 void func_02021808();
 void func_020131fc(u32, u32);
 u32 func_02012934(u32);
+void func_02012314(u32, u32);
 
 static inline bool isTouching() {
 	return data_0208b4f0 != 0 && data_0208b4ec != 0;
@@ -173,7 +183,9 @@ bool MainMenuScene::preRender() {
 void MainMenuScene::func_ov009_020d34a0() {
 
 	Nitro::func_02066edc(0xc0, (void*)0x7000400, 0x400);
-	Layout::initSub(NULL, FS::Cache::loadFile(0x7a1, false), FS::Cache::loadFile(0x7a0, false));
+	void* bnbl = FS::Cache::loadFile(0x7a0, false);
+	void* bncl = FS::Cache::loadFile(0x7a1, false);
+	Layout::initSub(NULL, bncl, bnbl);
 	*(vu32*)0x4001000 &= 0xffcfffef;
 	FS::loadFileLZ77(0x7a4, (void*)0x6600000);
 	FS::loadFileLZ77(0x779, (void*)0x5000600);
@@ -366,7 +378,9 @@ void MainMenuScene::func_ov009_020d2e0c() {
 void MainMenuScene::func_ov009_020d2d74() {
 
 	Nitro::func_02066edc(0xc0, (void*)0x7000400, 0x400);
-	Layout::initSub(NULL, FS::Cache::loadFile(0x79e, false), FS::Cache::loadFile(0x79d, false));
+	void* bnbl = FS::Cache::loadFile(0x79d, false);
+	void* bncl = FS::Cache::loadFile(0x79e, false);
+	Layout::initSub(NULL, bncl, bnbl);
 	*(vu32*)0x4001000 = (*(vu32*)0x4001000 & 0xffcfffef) | 0x10;
 	FS::loadFileLZ77(0x79f, (void*)0x6600000);
 	FS::loadFileLZ77(0x776, (void*)0x5000600);
@@ -387,7 +401,7 @@ void MainMenuScene::func_ov009_020d2cd8() {
 	this->buttonHitTimer = 64;
 	this->button2Offset = 0;
 	this->button1Offset = 0;
-	this->label.func_02017bc4(0, 0, -this->guiTimer);
+	this->label.setMessage(0, 0, -this->guiTimer);
 	this->backButtonSelected = false;
 	this->backButtonHighlighted = false;
 	this->stateID = 1;
@@ -510,12 +524,13 @@ void MainMenuScene::func_ov009_020d2858(s32 offset) {
 		this->backButtonOffset = offset;
 		return;
 	}
-	switch (this->fileSelectCurrentButton) {
+	u8 button = this->fileSelectCurrentButton;
+	switch (button) {
 	case 0:
 	case 1:
 	case 2:
-		this->fileSelectFileButtons[this->fileSelectCurrentButton].posX = offset;
-		this->fileSelectFileButtons[this->fileSelectCurrentButton].posY = offset;
+		this->fileSelectFileButtons[button].posX = offset;
+		this->fileSelectFileButtons[button].posY = offset;
 		break;
 	case 3:
 		this->button1Offset = offset;
@@ -696,7 +711,7 @@ void MainMenuScene::func_ov009_020d21c0() {
 	this->fileConfirmRequest = false;
 	this->stateTimer = 12;
 	this->copyingFile = false;
-	this->label.func_02017bc4(1, 0, -this->guiTimer);
+	this->label.setMessage(1, 0, -this->guiTimer);
 	s32 i;
 	for (i = 0; i < 3; i++) {
 		if (this->saves[i].flags & Saved) {
@@ -805,7 +820,7 @@ void MainMenuScene::func_ov009_020d1e6c() {
 		this->updateLabel();
 	} else {
 		this->stateID = 4;
-		this->label.func_02017bc4(2, 0, -this->guiTimer);
+		this->label.setMessage(2, 0, -this->guiTimer);
 		this->stateTimer = 12;
 	}
 
@@ -842,7 +857,8 @@ void MainMenuScene::func_ov009_020d1c50() {
 			switch (button) {
 			case 1:
 			case 2:
-				this->fileCopyDestinationFile = data_ov009_020d9620[this->fileCopySourceFile][button - 1];
+				button--;
+				this->fileCopyDestinationFile = data_ov009_020d9620[this->fileCopySourceFile][button];
 				this->func_ov009_020d1b2c();
 				break;
 			}
@@ -972,7 +988,7 @@ void MainMenuScene::func_ov009_020d18bc() {
 	}
 	this->buttonAnimTimer = 3;
 	if (previousState == this->stateID) {
-		this->func_ov009_020ce7b4(previousState, this->stateID, previousButton, this->fileConfirmOperationButton, 3);
+		this->func_ov009_020ce7b4(previousState, previousState, previousButton, this->fileConfirmOperationButton, 3);
 	}
 
 }
@@ -1053,7 +1069,7 @@ void MainMenuScene::func_ov009_020d1568() {
 			this->guiTimer = this->fileCopiedTimer * 64 / 12;
 		}
 		if (this->fileCopiedTimer == 12) {
-			this->label.func_02017bc4(5, 0, 0);
+			this->label.setMessage(5, 0, 0);
 			this->copyingFileAnimStopping = true;
 		}
 		this->updateLabel();
@@ -1091,18 +1107,19 @@ void MainMenuScene::func_ov009_020d1490() {
 
 void MainMenuScene::func_ov009_020d1408(s32 offset) {
 
-	switch (this->fileCopyCurrentButton) {
+	u8 button = this->fileCopyCurrentButton;
+	switch (button) {
 	case 0:
 	case 1:
 	case 2:
-		this->fileSelectFileButtons[this->fileCopyCurrentButton].posX = offset;
-		this->fileSelectFileButtons[this->fileCopyCurrentButton].posY = offset + this->fileButtonsTargetY[this->fileCopyCurrentButton];
+		this->fileSelectFileButtons[button].posX = offset;
+		this->fileSelectFileButtons[button].posY = offset + this->fileButtonsTargetY[button];
 		break;
 	case 3:
 	case 4:
 	case 5:
-		this->fileSelectFileButtons[this->fileCopyCurrentButton - 3].posX = offset;
-		this->fileSelectFileButtons[this->fileCopyCurrentButton - 3].posY = offset + this->fileButtonsTargetY[this->fileCopyCurrentButton - 3];
+		this->fileSelectFileButtons[button - 3].posX = offset;
+		this->fileSelectFileButtons[button - 3].posY = offset + this->fileButtonsTargetY[button - 3];
 		break;
 	case 6:
 		this->backButtonOffset = offset;
@@ -1258,13 +1275,13 @@ void MainMenuScene::func_ov009_020d0f38() {
 			this->fileSelectFileButtons[this->fileCopyDestinationFile].velY = 3;
 		}
 		if (this->saves[this->fileCopyDestinationFile].flags & Saved) {
-			this->label.func_02017bc4(3, 0, -this->guiTimer);
+			this->label.setMessage(3, 0, -this->guiTimer);
 			this->stateID = 7;
 			this->fileConfirmOperationButton = 1;
 			this->fileConfirmRequest = true;
 			this->buttonHitTimer = this->guiTimer;
 		} else {
-			this->label.func_02017bc4(4, 0, -this->guiTimer);
+			this->label.setMessage(4, 0, -this->guiTimer);
 			this->stateID = 9;
 		}
 	}
@@ -1280,7 +1297,7 @@ void MainMenuScene::func_ov009_020d0e94() {
 		this->updateLabel();
 	} else {
 		this->fileConfirmRequest = false;
-		this->label.func_02017bc4(4, 0, -this->guiTimer);
+		this->label.setMessage(4, 0, -this->guiTimer);
 		this->stateID = 9;
 	}
 
@@ -1296,7 +1313,7 @@ void MainMenuScene::func_ov009_020d0dd8() {
 	} else {
 		this->fileConfirmRequest = false;
 		this->guiTimer = 64;
-		this->label.func_02017bc4(2, 0, -this->guiTimer);
+		this->label.setMessage(2, 0, -this->guiTimer);
 		this->stateID = 6;
 		this->fileSelectionCompleted = false;
 		this->buttonsTimer = this->guiTimer;
@@ -1336,7 +1353,7 @@ void MainMenuScene::func_ov009_020d0b80() {
 	this->fileSelectionCompleted = false;
 	this->fileEraseSelected = false;
 	this->fileConfirmRequest = false;
-	this->label.func_02017bc4(6, 0, -this->guiTimer);
+	this->label.setMessage(6, 0, -this->guiTimer);
 	s32 i;
 	for (i = 0; i < 3; i++) {
 		if (this->saves[i].flags & Saved) {
@@ -1484,7 +1501,7 @@ void MainMenuScene::func_ov009_020d0700() {
 		}
 	}
 	if (previousState == this->stateID) {
-		this->func_ov009_020ce7b4(previousState, this->stateID, previousButton, this->fileConfirmOperationButton, 120);
+		this->func_ov009_020ce7b4(previousState, previousState, previousButton, this->fileConfirmOperationButton, 120);
 	}
 
 }
@@ -1513,12 +1530,13 @@ void MainMenuScene::func_ov009_020d0674() {
 
 void MainMenuScene::func_ov009_020d0624(s32 offset) {
 
-	switch (this->fileEraseCurrentButton) {
+	u8 button = this->fileEraseCurrentButton;
+	switch (button) {
 	case 0:
 	case 1:
 	case 2:
-		this->fileSelectFileButtons[this->fileEraseCurrentButton].posX = offset;
-		this->fileSelectFileButtons[this->fileEraseCurrentButton].posY = offset;
+		this->fileSelectFileButtons[button].posX = offset;
+		this->fileSelectFileButtons[button].posY = offset;
 		break;
 	case 3:
 		this->backButtonOffset = offset;
@@ -1544,7 +1562,7 @@ void MainMenuScene::func_ov009_020d054c() {
 			this->guiTimer = this->fileCopiedTimer * 64 / 12;
 		}
 		if (this->fileCopiedTimer == 12) {
-			this->label.func_02017bc4(8, 0, 0);
+			this->label.setMessage(8, 0, 0);
 			this->fileConfirmRequest = false;
 		}
 		this->updateLabel();
@@ -1588,7 +1606,7 @@ void MainMenuScene::func_ov009_020d0338() {
 			this->guiTimer = this->fileCopiedTimer * 64 / 12;
 		}
 		if (this->fileCopiedTimer == 12) {
-			this->label.func_02017bc4(9, 0, 0);
+			this->label.setMessage(9, 0, 0);
 		}
 		this->updateLabel();
 		return;
@@ -1685,7 +1703,7 @@ void MainMenuScene::func_ov009_020d00cc() {
 	} else {
 		this->fileSelectionCompleted = true;
 		this->stateID = 8;
-		this->label.func_02017bc4(7, 0, -this->guiTimer);
+		this->label.setMessage(7, 0, -this->guiTimer);
 		this->stateTimer = 12;
 		this->fileConfirmRequest = true;
 	}
@@ -1719,7 +1737,7 @@ void MainMenuScene::func_ov009_020cffb4() {
 		this->fileEraseSelected = false;
 		this->fileConfirmRequest = false;
 		this->buttonHitTimer = this->guiTimer;
-		this->label.func_02017bc4(6, 0, -this->guiTimer);
+		this->label.setMessage(6, 0, -this->guiTimer);
 
 	}
 
@@ -1757,7 +1775,9 @@ void MainMenuScene::func_ov009_020cfe44() {
 
 void MainMenuScene::func_ov009_020cfd88() {
 
-	Layout::initSub(NULL, FS::Cache::loadFile(0x79b, false), FS::Cache::loadFile(0x79a, false));
+	void* bnbl = FS::Cache::loadFile(0x79a, false);
+	void* bncl = FS::Cache::loadFile(0x79b, false);
+	Layout::initSub(NULL, bncl, bnbl);
 	*(vu32*)0x4001000 = (*(vu32*)0x4001000 & 0xffcfffef) | 0x10;
 	FS::loadFileLZ77(0x79c, (void*)0x6600000);
 	FS::loadFileLZ77(0x775, (void*)0x5000600);

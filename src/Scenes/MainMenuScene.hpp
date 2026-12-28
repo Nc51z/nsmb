@@ -1,5 +1,6 @@
 #pragma once
 #include "Scene.hpp"
+#include "../Vec.hpp"
 
 struct TitleScreenButton {
 	s32 posX;
@@ -9,7 +10,7 @@ struct TitleScreenButton {
 };
 typedef enum SaveStateFlag { Empty = 1, Saved = 2, StoryCompleted = 4, StandardLevelsCompleted = 8, GameCompleted = 16 } SaveStateFlag;
 struct SaveState {
-	SaveStateFlag flags;
+	u32 flags; /* SaveStateFlag */
 	u32 lives;
 	u32 coins;
 	u32 score;
@@ -62,7 +63,11 @@ class TextLabel
 	~TextLabel();
 
 	void func_02018060();
-	void func_02017bc4(const u32& messageID, s32 x, s32 y);
+	void func_02017bc4(u32* messageID, s32 x, s32 y);
+
+	inline void setMessage(u32 messageID, s32 x, s32 y) {
+		this->func_02017bc4(&messageID, x, y);
+	}
 	void func_020180a4();
 	void func_020180c0(u32);
 };
@@ -126,8 +131,9 @@ class MainMenuScene : public Scene
 	virtual bool preRender();
 
 	inline void updateLabel() {
+		s32 y = this->guiTimer;
 		this->label.position.x = 0;
-		this->label.position.y = -this->guiTimer;
+		this->label.position.y = -y;
 	}
 
 	u8 func_ov009_020ce8d8();
