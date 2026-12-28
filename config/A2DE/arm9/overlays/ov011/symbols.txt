@@ -187,7 +187,7 @@ data_ov011_0212e218 kind:data(any) addr:0x0212e218
 data_ov011_0212e21c kind:data(any) addr:0x0212e21c
 data_ov011_0212e220 kind:data(any) addr:0x0212e220
 data_ov011_0212e224 kind:data(any) addr:0x0212e224
-data_ov011_0212e228 kind:data(any) addr:0x0212e228
+_ZN11PlayerModel18headPatternFileIDsE kind:data(any) addr:0x0212e228
 data_ov011_0212e230 kind:data(any) addr:0x0212e230
 data_ov011_0212e238 kind:data(any) addr:0x0212e238
 data_ov011_0212e240 kind:data(any) addr:0x0212e240
@@ -448,7 +448,7 @@ data_ov011_0212f48c kind:data(any) addr:0x0212f48c
 data_ov011_0212f54c kind:data(any) addr:0x0212f54c
 data_ov011_0212f62c kind:data(any) addr:0x0212f62c
 data_ov011_0212f630 kind:data(any) addr:0x0212f630
-data_ov011_0212f714 kind:data(any) addr:0x0212f714
+_ZN11PlayerModel14headAnimationsE kind:data(any) addr:0x0212f714
 data_ov011_0212f724 kind:data(any) addr:0x0212f724
 _ZTV10PlayerBase kind:data(any) addr:0x0212f72c
 data_ov011_0212f850 kind:data(any) addr:0x0212f850

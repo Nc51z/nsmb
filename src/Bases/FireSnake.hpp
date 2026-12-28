@@ -6,32 +6,44 @@
 class FireSnake : public StageEntity
 {
 public:
-	Model _484;
-	Model _514;
-	Animation _a0;
-	Animation _a1;
-	u8 _pad0[8];
-	ActiveCollider a[4];
-	Vec2_32 _v0[4];
-	Vec2_32 _v1[0x40];
-	u8 _pad1[0x4];
+	Model _3f4; // 0x3f4
+	Model _484; // 0x484
+	Animation _514; // 0x514
+	Animation _534; // 0x534
+	bool (FireSnake::*_554)(s32); // 0x554
+	ActiveCollider _55c[4]; // 0x55c
+	Vec2_32 _81c[4]; // 0x81c
+	Vec2_32 _84c[0x40]; // 0x84c
+	s8 _b4c; // 0xb4c
+	u8 _b4d; // 0xb4d
+	u8 _b4e; // 0xb4e
+	u8 _b4f; // 0xb4f
 
 	static void *create();
 	static void *create_unused();
 	static bool loadResources();
-	inline FireSnake();
+	inline FireSnake() {};
 
-	s32 onCreate();
+	void func_ov023_0213e2e0();
+	void func_ov023_0213e484();
+	void func_ov023_0213e58c();
+	void func_ov023_0213e4c4();
+	void func_ov023_0213e490();
+	void func_ov023_0213e5c0();
+	bool func_ov023_0213e6bc(bool (FireSnake::*)(s32), s32);
+	bool func_ov023_0213e680(s32);
+	virtual void _43(u32, u32, u32);
+	virtual void _42(u32, u32, u32, u8);
+	virtual void _36();
+	virtual s32 onDestroy();
+	virtual bool onUpdate_0();
+	virtual s32 onCreate();
+	virtual bool onHeapCreated();
+	bool func_ov023_0213e0fc(s32);
+	bool func_ov023_0213e180(s32);
+	void func_ov023_0213e37c();
+	virtual s32 onRender();
+	void func_ov023_0213e648();
+	bool func_ov023_0213e1ec(s32);
 };
-ActorProfile FireSnake_Profile = {
-    FireSnake::create,
-    0x6A,
-    0x7A,
-    FireSnake::loadResources,
-};
-ActorProfile FireSnakeUnused_Profile = {
-    FireSnake::create_unused,
-    0x2E,
-    0x3C,
-    FireSnake::loadResources,
-};
+NTR_SIZE_GUARD(FireSnake, 0xb50);

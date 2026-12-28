@@ -8,20 +8,26 @@ class Object37 : public Unk_ov010_02123dc4 {
 public:
 	u8 _pad0[0x4];
 	AnimationCtrl animationCtrl; // 0x4a0
-	u8 _pad_4cc[0x18];
+	bool (Object37::**_4cc)(); // 0x4cc
+	u32 _4d0; // 0x4d0
+	u8 _pad_4d4[0x10];
 	s32 _4e4; // 0x4e4
-	u8 _pad_4e8[0xc];
+	s32 _4e8; // 0x4e8
+	u8 _pad_4ec[0x4];
+	s8 _4f0; // 0x4f0
+	u8 _4f1; // 0x4f1
+	u8 _pad_4f2[0x2];
 
 	static void *create();
 	inline Object37() {};
 	inline ~Object37() {};
 
-	void func_ov024_0213dd74();
-	void func_ov024_0213ddec();
-	void func_ov024_0213de60();
-	void func_ov024_0213dfa8();
-	void func_ov024_0213e04c();
-	void func_ov024_0213e0cc();
+	bool func_ov024_0213dd74();
+	bool func_ov024_0213ddec();
+	bool func_ov024_0213de60();
+	bool func_ov024_0213dfa8();
+	bool func_ov024_0213e04c();
+	bool func_ov024_0213e0cc();
 
 	virtual s32 onDestroy();
 	virtual bool onUpdate_0();
@@ -36,6 +42,8 @@ public:
 	void func_ov024_0213e290();
 
 	void func_ov024_0213df50();
+	bool func_ov024_0213e2d8(bool (Object37::**)());
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object37, 0x4f4);
 

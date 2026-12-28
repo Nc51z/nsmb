@@ -1,6 +1,15 @@
 #include "playermodel.hpp"
 #include "../AAA.hpp"
 
+extern u16 data_ov000_020caa2c;
+extern u16 data_ov000_020caa30;
+extern "C" {
+void func_020201e8(u32 slot, u32 textureParam);
+void func_0202020c(u32 slot, u16 paletteParam);
+void func_ov011_0212df4c();
+void func_ov011_0212e1a4();
+}
+
 enum {
 	pl_map_file_id = 1894 - 131
 };
@@ -103,6 +112,13 @@ bool WmPlayerModel::create(u8 playerID, u8 powerup, u32 animID) {
 
 void WmPlayerModel::render(Mat4x3* mtx, Vec3_32* scale) {
 
+	if (this->powerup == P_Shell) {
+		this->model.flags |= F_RenderShell;
+	} else {
+		this->model.flags &= ~F_RenderShell;
+	}
+	this->model.render(*mtx, *scale, this->config->paletteID, FALSE, data_ov000_020caa30, data_ov000_020caa2c, FALSE);
+
 }
 
 void WmPlayerModel::update(u8 moveState) {
@@ -181,5 +197,100 @@ void WmPlayerModel::initHead(u32 animID) {
 
 
 bool WmPlayerModel::loadResources() {
-	return false;
+	Ns3dMaterialList* materials3;
+	u32 i;
+
+	Ns3dModelList* modelList1 = Ns_3dGetModelList(scast<Ns3dFileHeader*>(FS::Cache::loadFile(0xc52c06dc, true)));
+	Ns3dMaterialData* material1 = Ns_3dGetMaterial(Ns_3dGetMaterials(Ns_3dGetModel(modelList1, 0)), 0);
+	func_0202020c(0, material1->paletteParam);
+	func_020201e8(0, material1->textureParam);
+	Ns3dMaterialData* material2 = Ns_3dGetMaterial(Ns_3dGetMaterials(Ns_3dGetModel(modelList1, 1)), 0);
+	func_0202020c(1, material2->paletteParam);
+	func_020201e8(1, material2->textureParam);
+
+	Ns3dModelList* modelList2 = Ns_3dGetModelList(scast<Ns3dFileHeader*>(FS::Cache::loadFile(0xc52a06d9, true)));
+	materials3 = Ns_3dGetMaterials(Ns_3dGetModel(modelList2, 0));
+	func_0202020c(2, Ns_3dGetMaterial(materials3, 1)->paletteParam);
+	for (i = 0; i < materials3->dict.itemCount; i++) {
+		func_020201e8(i + 2, Ns_3dGetMaterial(materials3, i)->textureParam);
+	}
+	Ns3dMaterialList* materials4 = Ns_3dGetMaterials(Ns_3dGetModel(modelList2, 1));
+	func_0202020c(3, Ns_3dGetMaterial(materials4, 1)->paletteParam);
+	for (u32 i = 0; i < materials4->dict.itemCount; i++) {
+		func_020201e8(i + 4, Ns_3dGetMaterial(materials4, i)->textureParam);
+	}
+
+	Ns3dModelList* modelList3 = Ns_3dGetModelList(scast<Ns3dFileHeader*>(FS::Cache::loadFile(0xc52b06da, true)));
+	Ns3dMaterialList* materials5 = Ns_3dGetMaterials(Ns_3dGetModel(modelList3, 0));
+	for (u32 i = 0; i < materials5->dict.itemCount; i++) {
+		func_020201e8(i + 6, Ns_3dGetMaterial(materials5, i)->textureParam);
+	}
+	Ns3dMaterialList* materials6 = Ns_3dGetMaterials(Ns_3dGetModel(modelList3, 1));
+	for (u32 i = 0; i < materials6->dict.itemCount; i++) {
+		func_020201e8(i + 8, Ns_3dGetMaterial(materials6, i)->textureParam);
+	}
+
+	Ns3dModelList* modelList4 = Ns_3dGetModelList(scast<Ns3dFileHeader*>(FS::Cache::loadFile(0xc52806d7, true)));
+	Ns3dMaterialList* materials7 = Ns_3dGetMaterials(Ns_3dGetModel(modelList4, 0));
+	func_0202020c(4, Ns_3dGetMaterial(materials7, 1)->paletteParam);
+	for (u32 i = 0; i < materials7->dict.itemCount; i++) {
+		func_020201e8(i + 10, Ns_3dGetMaterial(materials7, i)->textureParam);
+	}
+
+	Ns3dModelList* modelList5 = Ns_3dGetModelList(scast<Ns3dFileHeader*>(FS::Cache::loadFile(0xc52906d8, true)));
+	Ns3dMaterialList* materials8 = Ns_3dGetMaterials(Ns_3dGetModel(modelList5, 0));
+	for (u32 i = 0; i < materials8->dict.itemCount; i++) {
+		func_020201e8(i + 14, Ns_3dGetMaterial(materials8, i)->textureParam);
+	}
+
+	Ns3dModelList* modelList6 = Ns_3dGetModelList(scast<Ns3dFileHeader*>(FS::Cache::loadFile(0xc52606d6, true)));
+	Ns3dMaterialData* material9 = Ns_3dGetMaterial(Ns_3dGetMaterials(Ns_3dGetModel(modelList6, 0)), 0);
+	func_0202020c(6, material9->paletteParam);
+	func_020201e8(16, material9->textureParam);
+	Ns3dMaterialData* material10 = Ns_3dGetMaterial(Ns_3dGetMaterials(Ns_3dGetModel(modelList6, 1)), 0);
+	func_0202020c(7, material10->paletteParam);
+	func_020201e8(17, material10->textureParam);
+
+	Ns3dModelList* modelList7 = Ns_3dGetModelList(scast<Ns3dFileHeader*>(FS::Cache::loadFile(0xc52406d3, true)));
+	Ns3dMaterialList* materials11 = Ns_3dGetMaterials(Ns_3dGetModel(modelList7, 0));
+	func_0202020c(8, Ns_3dGetMaterial(materials11, 1)->paletteParam);
+	for (u32 i = 0; i < materials11->dict.itemCount; i++) {
+		func_020201e8(i + 18, Ns_3dGetMaterial(materials11, i)->textureParam);
+	}
+	Ns3dMaterialList* materials12 = Ns_3dGetMaterials(Ns_3dGetModel(modelList7, 1));
+	func_0202020c(9, Ns_3dGetMaterial(materials12, 1)->paletteParam);
+	for (u32 i = 0; i < materials12->dict.itemCount; i++) {
+		func_020201e8(i + 20, Ns_3dGetMaterial(materials12, i)->textureParam);
+	}
+
+	FS::Cache::loadFile(0xc52506d4, true);
+	Ns3dMaterialList* materials13 = Ns_3dGetMaterials(Ns_3dGetModel(modelList7, 0));
+	for (u32 i = 0; i < materials13->dict.itemCount; i++) {
+		func_020201e8(i + 22, Ns_3dGetMaterial(materials13, i)->textureParam);
+	}
+	Ns3dMaterialList* materials14 = Ns_3dGetMaterials(Ns_3dGetModel(modelList7, 1));
+	for (u32 i = 0; i < materials14->dict.itemCount; i++) {
+		func_020201e8(i + 24, Ns_3dGetMaterial(materials14, i)->textureParam);
+	}
+
+	Ns3dModelList* modelList8 = Ns_3dGetModelList(scast<Ns3dFileHeader*>(FS::Cache::loadFile(0xc52206d1, true)));
+	Ns3dMaterialList* materials15 = Ns_3dGetMaterials(Ns_3dGetModel(modelList8, 0));
+	func_0202020c(10, Ns_3dGetMaterial(materials15, 1)->paletteParam);
+	for (u32 i = 0; i < materials15->dict.itemCount; i++) {
+		func_020201e8(i + 26, Ns_3dGetMaterial(materials15, i)->textureParam);
+	}
+
+	Ns3dModelList* modelList9 = Ns_3dGetModelList(scast<Ns3dFileHeader*>(FS::Cache::loadFile(0xc52306d2, true)));
+	Ns3dMaterialList* materials16 = Ns_3dGetMaterials(Ns_3dGetModel(modelList9, 0));
+	for (u32 i = 0; i < materials16->dict.itemCount; i++) {
+		func_020201e8(i + 30, Ns_3dGetMaterial(materials16, i)->textureParam);
+	}
+
+	FS::Cache::loadFile(0x6e3, true);
+	FS::Cache::loadFile(0xc52706db, true);
+	FS::Cache::loadFile(0xc52006d5, true);
+	func_ov011_0212df4c();
+	func_ov011_0212e1a4();
+	return true;
+
 }

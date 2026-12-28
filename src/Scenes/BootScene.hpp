@@ -3,11 +3,7 @@
 class BootScene : public Scene
 {
       public:
-	u32 _64;
-	u32 _68;
-	u32 _6c;
-	u32 _70;
-	u32 _74;
+	u32 files[5]; // 0x64: files sorted by load result
 	u16 _78;
 	u8 step;
 	u8 _7b;

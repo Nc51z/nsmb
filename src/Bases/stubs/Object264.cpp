@@ -1,4 +1,5 @@
 #include "Object264.hpp"
+#include "../../Scenes/StageScene.hpp"
 #include "../../ProcessManager.hpp"
 #include "../Player/PlayerBase.hpp"
 
@@ -9,7 +10,6 @@ extern "C" void func_ov010_020cf384();
 extern "C" void func_02006690();
 extern "C" s32 func_02012a20();
 extern "C" void func_02045abc(Vec3_32 *, s32);
-void func_ov000_020a1470(u32, u32);
 extern u32 data_02085acc;
 extern u8 data_ov000_020ca8a8;
 extern u8 data_ov000_020cc0b4;
@@ -321,22 +321,22 @@ void Unk_ov123_0218f564::func_ov123_0218e224()
 		return;
 	}
 	if (this->_4d1 == 1) {
-		func_ov000_020a1470(0, 0);
+		StageScene::func_ov000_020a1470(0, false);
 		this->_4d1 = 0;
 	} else if (this->_4d1 == 2) {
-		func_ov000_020a1470(0, 1);
+		StageScene::func_ov000_020a1470(0, true);
 		this->_4d0 = 1;
 		this->_4d1 = 0;
 	} else if (this->_4d1 == 3) {
-		func_ov000_020a1470(1, 1);
+		StageScene::func_ov000_020a1470(1, true);
 		this->_4d0 = 2;
 		this->_4d1 = 0;
 	} else if (this->_4d1 == 4) {
-		func_ov000_020a1470(2, 1);
+		StageScene::func_ov000_020a1470(2, true);
 		this->_4d0 = 3;
 		this->_4d1 = 0;
 	} else if (this->_4d1 == 5) {
-		func_ov000_020a1470(3, 1);
+		StageScene::func_ov000_020a1470(3, true);
 		this->_4d0 = 4;
 		this->_4d1 = 0;
 	}

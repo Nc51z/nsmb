@@ -35,7 +35,8 @@ class Collider
 	void updatePosition();
 	void link();
 	void init(Base *, Collider **, u32, u32, u32);
-	void initEx(Base *, s32, s32, s32, s32, void *, void *, void *, u8, u8, Vec3_32 *);
+	void initEx(Base *, fx32, fx32, fx32, fx32, void *, void *, void *, u32, u8, Vec2_32 *);
+	void initRect(Vec2_32, Vec2_32, Vec2_32 *);
 };
 
 extern void (Collider::*__1[3])();

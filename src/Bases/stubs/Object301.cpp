@@ -30,3 +30,22 @@ void *Object301::create()
 
 // 0x02141a50
 ActorProfile Object301_Profile = { Object301::create, 301, 273, Object301::loadResources };
+
+s32 Object301::onCreate()
+{
+	if (!this->prepareResourcesSafe(0x80, Memory_gameHeap)) {
+		return 0;
+	}
+	this->scale.x = 0x2400;
+	this->scale.y = 0x2400;
+	this->scale.z = 0x2400;
+	this->_4a0.x = 0x10000;
+	this->_4a0.y = 0x10000;
+	this->_4ac.x = 0;
+	this->_4ac.y = 0;
+	this->_4b9 = 0xff;
+	this->_4b8 = 0;
+	this->position.z = -0x180000;
+	this->modelAnm.init(0, 0, 0x1000, 0);
+	return 1;
+}

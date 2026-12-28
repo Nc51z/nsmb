@@ -53,3 +53,17 @@ void *Object127::create()
 
 // 0x02179880
 ActorProfile Object127_Profile = { Object127::create, 127, 184, NULL /* TODO: 0x0217905c */ };
+
+bool Object127::switchState(StateFunction function, u32 arg)
+{
+	if (this->updateFunction != function) {
+		if (this->updateFunction) {
+			this->updateStep = -1;
+			(this->*updateFunction)(arg);
+		}
+		this->updateFunction = function;
+		this->updateStep = 0;
+		(this->*updateFunction)(arg);
+	}
+	return true;
+}

@@ -33,3 +33,18 @@ void *Object98::create()
 
 // 0x0213ebf0
 ActorProfile Object98_Profile = { Object98::create, 98, 232, Object98::loadResources };
+
+bool Object98::switchState(StateFunction function, u32 arg)
+{
+	if (this->updateFunction != function) {
+		if (this->updateFunction) {
+			this->updateStep = -1;
+			(this->*updateFunction)(arg);
+		}
+		this->prevFunction = this->updateFunction;
+		this->updateFunction = function;
+		this->updateStep = 0;
+		(this->*updateFunction)(arg);
+	}
+	return true;
+}

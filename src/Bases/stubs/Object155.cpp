@@ -33,3 +33,21 @@ void *Object155::create()
 
 // 0x0217baa8
 ActorProfile Object155_Profile = { Object155::create, 155, 180, Object155::loadResources };
+
+bool Object155::switchState(StateFunction function)
+{
+	if (this->updateFunction) {
+		this->updateStep = -1;
+		(this->*updateFunction)();
+	}
+	this->prevFunction = this->updateFunction;
+	this->updateFunction = function;
+	this->updateStep = 0;
+	(this->*updateFunction)();
+	return true;
+}
+
+void Object155::updateState()
+{
+	(this->*updateFunction)();
+}
