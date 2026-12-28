@@ -4,6 +4,43 @@
 #include "../UnkTypes.hpp"
 #include "../../Minigame/MGButton.hpp"
 
+// Icon that flies between the time counter and the middle of the screen
+class Unk_ov128_020bfee8 {
+public:
+	typedef void (Unk_ov128_020bfee8::*State)();
+
+	State update; // 0x00
+	Vec2_32 position; // 0x08
+	Vec2_32 target; // 0x14
+	Vec2_32 speed; // 0x20
+	s16 timer; // 0x2c
+	u8 visible; // 0x2e
+
+	void func_ov128_020be278();
+	void func_ov128_020be344(const Vec2_32 &start);
+	void func_ov128_020be3fc();
+	void func_ov128_020be488();
+	void func_ov128_020be520();
+	void func_ov128_020be5b4();
+	void func_ov128_020be630();
+	void func_ov128_020be708();
+	void func_ov128_020be79c();
+	void func_ov128_020be818();
+	void func_ov128_020be8c0(const Vec2_32 &destination);
+	void func_ov128_020be9a8();
+	void func_ov128_020be9b4();
+	void func_ov128_020bea44();
+	void func_ov128_020bea70();
+	void func_ov128_020beaac();
+	void func_ov128_020beae0();
+
+	inline void launch(s32 speed);
+	inline void move();
+	inline bool hasArrived();
+	inline void bounce();
+};
+NTR_SIZE_GUARD(Unk_ov128_020bfee8, 0x30);
+
 // MainProfileTable slot 345  |  ov128  |  profile @ 0x020feb50
 class Object345 : public Unk_ov128_020bb3b4 {
 public:
