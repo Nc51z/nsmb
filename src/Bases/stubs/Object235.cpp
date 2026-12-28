@@ -7,9 +7,6 @@ extern "C" {
 	s32 func_02022890(s32, s32, Vec3_32 *, s32, s32, s32, s32);
 }
 extern u32 data_ov000_020ca8c0;
-extern const AcConfig data_ov101_021873d8;
-extern const AcConfig data_ov101_021873f4;
-extern const AcConfig data_ov101_02187410;
 extern "C" s8 func_ov101_02186ab4(u32);
 extern s16 data_ov101_02187348[];
 extern s16 data_ov101_02187350[];
@@ -250,21 +247,21 @@ void Object235::resizeRight()
 
 void Object235::resizeLeft()
 {
-	this->activeCollider.rect.x = fixedMul(data_ov101_021873d8.rect.x, this->scale.x);
-	this->activeCollider.rect.halfWidth = fixedMul(data_ov101_021873d8.rect.halfWidth, this->scale.x);
-	this->activeCollider.rect.halfHeight = fixedMul(data_ov101_021873d8.rect.halfHeight, this->scale.x);
+	this->activeCollider.rect.x = fixedMul(data_ov101_021873bc[1].rect.x, this->scale.x);
+	this->activeCollider.rect.halfWidth = fixedMul(data_ov101_021873bc[1].rect.halfWidth, this->scale.x);
+	this->activeCollider.rect.halfHeight = fixedMul(data_ov101_021873bc[1].rect.halfHeight, this->scale.x);
 }
 
 void Object235::resizeUp()
 {
-	this->activeCollider.rect.y = fixedMul(data_ov101_021873f4.rect.y, this->scale.x);
-	this->activeCollider.rect.halfWidth = fixedMul(data_ov101_021873f4.rect.halfWidth, this->scale.x);
-	this->activeCollider.rect.halfHeight = fixedMul(data_ov101_021873f4.rect.halfHeight, this->scale.x);
+	this->activeCollider.rect.y = fixedMul(data_ov101_021873bc[2].rect.y, this->scale.x);
+	this->activeCollider.rect.halfWidth = fixedMul(data_ov101_021873bc[2].rect.halfWidth, this->scale.x);
+	this->activeCollider.rect.halfHeight = fixedMul(data_ov101_021873bc[2].rect.halfHeight, this->scale.x);
 }
 
 void Object235::resizeDown()
 {
-	this->activeCollider.rect.y = fixedMul(data_ov101_02187410.rect.y, this->scale.x);
-	this->activeCollider.rect.halfWidth = fixedMul(data_ov101_02187410.rect.halfWidth, this->scale.x);
-	this->activeCollider.rect.halfHeight = fixedMul(data_ov101_02187410.rect.halfHeight, this->scale.x);
+	this->activeCollider.rect.y = fixedMul(data_ov101_021873bc[3].rect.y, this->scale.x);
+	this->activeCollider.rect.halfWidth = fixedMul(data_ov101_021873bc[3].rect.halfWidth, this->scale.x);
+	this->activeCollider.rect.halfHeight = fixedMul(data_ov101_021873bc[3].rect.halfHeight, this->scale.x);
 }
