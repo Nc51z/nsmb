@@ -1,4 +1,5 @@
 #include "Object184.hpp"
+#include "GeometryPorts.hpp"
 #include "../Player/PlayerActor.hpp"
 
 extern Mat4x3 data_02085b20;
@@ -19,35 +20,6 @@ extern "C" {
 }
 
 extern u8 data_ov010_0212acf0[];
-
-// geometry engine command ports
-#define GEOMETRY_PORT(address) (*(volatile u32 *)(address))
-
-static inline void beginQuads()
-{
-	GEOMETRY_PORT(0x04000500) = 1;
-}
-
-static inline void endVertices()
-{
-	GEOMETRY_PORT(0x04000504) = 0;
-}
-
-static inline void textureCoord(u32 coord)
-{
-	GEOMETRY_PORT(0x04000488) = coord;
-}
-
-static inline void vertex(s16 x, s16 y, s16 z)
-{
-	GEOMETRY_PORT(0x0400048c) = (u16)x | (u16)y << 16;
-	GEOMETRY_PORT(0x0400048c) = (u16)z;
-}
-
-static inline void vertexXY(s16 x, s16 y)
-{
-	GEOMETRY_PORT(0x04000494) = (u16)x | (u16)y << 16;
-}
 
 extern "C" {
 Vec2_32 func_ov010_020ea120(void *);

@@ -319,9 +319,17 @@ class Unk_ov118_0218f870 {
 public:
 	void (Unk_ov118_0218f870::*updateFunction)(); // 0x000
 	Vec2_32 position; // 0x008
-	u8 _pad_14[0x9];
+	s32 targetY; // 0x014
+	s32 baseHeight; // 0x018
+	u8 playerID; // 0x01c
 	u8 _1d; // 0x01d
 	u8 _pad_1e[0x2];
+
+	void updateIdle();
+	void updateFall();
+	void reset(s32);
+	void trigger(const Vec2_32 *, u32, s32);
+	bool getPosition(Vec2_32 *);
 
 	inline Unk_ov118_0218f870() {};
 	inline ~Unk_ov118_0218f870() {};
