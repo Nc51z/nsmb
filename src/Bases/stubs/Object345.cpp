@@ -127,7 +127,6 @@ void func_02061474(u32);
 void func_020626c4(u32, u32, u32, u32);
 void func_02063624(void *, u32, u32);
 void func_020638f4(void *, u32, u32);
-void func_02063a88(void *, u32, u32);
 void func_02061ac4(u32);
 void func_02067258(const void *, void *);
 void func_02066edc(u32, void *, u32);
@@ -1357,7 +1356,7 @@ extern "C" void func_ov128_020bbdc0()
 	Nitro::func_02067258(tiles, Nitro::func_02061e34());
 	FS::unloadFile(tiles);
 	void *palette = FS::loadExtFile(0xcd01);
-	Nitro::func_02063a88(palette, 0x60, 0x1a0);
+	Nitro::func_02063a88((u32)palette, 0x60, 0x1a0);
 	FS::unloadFile(palette);
 	void *tilemap = FS::loadExtFile(0xcd02);
 	Nitro::func_02063624(tilemap, 0, 0x800);
