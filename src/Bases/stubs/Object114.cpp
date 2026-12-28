@@ -90,10 +90,10 @@ s32 Object114::onCreate()
 	this->startY = this->position.y;
 	this->scale.set(0x1000);
 	this->direction = this->func_ov000_0209acd4(&this->position);
-	if (this->variant != 0) {
-		this->rotation.y = 0;
-	} else if (this->variant == 0) {
+	if (this->variant == 0) {
 		this->rotation.y = data_ov000_020c4ec8[this->direction];
+	} else {
+		this->rotation.y = 0;
 	}
 	this->animationFrame = 0;
 	this->animation.setFrame(this->animationFrame);

@@ -781,13 +781,10 @@ s32 Object117::onCreate()
 	}
 	u32 settings = this->settings;
 	this->_5ec = settings & 0xf;
-	switch (this->_5ec) {
-	case 0:
-		this->_5c4 = 1;
-		break;
-	default:
+	if (this->_5ec != 0) {
 		this->_5c4 = (u16)((settings >> 28) & 0xf);
-		break;
+	} else {
+		this->_5c4 = 1;
 	}
 	this->maxRadius = (((settings >> 4) + 5) & 0xf) << 16;
 	this->_2c6 = 0x6001;
