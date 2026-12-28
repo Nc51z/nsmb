@@ -1028,11 +1028,11 @@ s32 StageEntity::func_ov000_0209a23c(u32 mode, u32 flags, u32 idx)
 		} else {
 			hitY++;
 		}
-	}
-	s32 playerBottom = playerY - playerHalfH;
-	if (playerBottom > myBottom && playerBottom < myY + myHalfH && vel.y > 0) {
-		hitX++;
-		hitY = 0;
+		s32 playerBottom = playerY - playerHalfH;
+		if (playerBottom > myBottom && playerBottom < myY + myHalfH && vel.y > 0) {
+			hitX++;
+			hitY = 0;
+		}
 	}
 	if (hitY != 0 && dy != 0) {
 		if (dy > 0) {
@@ -1608,12 +1608,14 @@ void StageEntity::_30()
 
 void StageEntity::_35()
 {
-	Vec3_32 &offset = this->centerOffset;
+	s32 i;
+	PlayerBase *player;
 	Vec3_32 pos = this->position;
+	Vec3_32 &offset = this->centerOffset;
 	this->activeCollider.unlink();
 	this->_3e4 = 1;
-	for (s32 i = 0; i < func_020202a0(); i++) {
-		PlayerBase *player = (PlayerBase *)Game::getPlayer(i);
+	for (i = 0; i < func_020202a0(); i++) {
+		player = (PlayerBase *)Game::getPlayer(i);
 		if (player != NULL && player->linkedActor == this) {
 			player->func_ov011_0212bde0(this);
 		}
@@ -2316,9 +2318,13 @@ bool StageEntity::func_ov000_0209b320(u32 player, u32 param_2)
 bool StageEntity::func_ov000_0209b688(u32 id, u32 param_2)
 {
 	UnkSpawnCfg_020c529c *cfg;
-	u8 *flag = data_ov000_020ca3cc;
-	u16 *timer = data_ov000_020ca64c;
-	for (UnkEntry_0208b168 *entry = data_0208b168.entries; entry->id != 0xffff; entry++, flag++, timer++) {
+	UnkEntry_0208b168 *entry;
+	u8 *flag;
+	u16 *timer;
+	entry = data_0208b168.entries;
+	flag = data_ov000_020ca3cc;
+	timer = data_ov000_020ca64c;
+	for (; entry->id != 0xffff; entry++, flag++, timer++) {
 		if ((*flag & 1) == 0) {
 			cfg = &data_ov000_020c529c[entry->id];
 			UnkRect16 rect;
@@ -2464,11 +2470,12 @@ void StageEntity::func_ov000_0209e13c(PlayerBase *player, u32 param_2, u32 param
 	if (player->powerup == 4 || player->powerup == 0) {
 		pos.y -= 0x10000;
 	}
+	u32 direction = player->direction << 31;
 	u32 flag = 0;
 	if (param_2 != 0) {
 		flag = 0x10;
 	}
-	Actor::spawnActor(0x22, (count << 12) | (player_id << 8) | flag | 2 | (player->direction << 31), &pos, 0, 0, 0);
+	Actor::spawnActor(0x22, direction | 2 | flag | (player_id << 8) | (count << 12), &pos, 0, 0, 0);
 }
 
 u32 StageEntity::func_ov000_0209a80c(ActiveCollider *collider, s32 param_2, u32 param_3, u8 param_4)
