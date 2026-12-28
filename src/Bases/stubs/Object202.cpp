@@ -430,6 +430,16 @@ s32 Object202::onDestroy()
 	return 1;
 }
 
+extern "C" void func_ov010_020f6304()
+{
+	FS::Cache::loadFile(0x52d, false);
+}
+
+extern "C" void func_ov010_020f6488()
+{
+	FS::Cache::loadFile(0xc70406f9, false);
+}
+
 void *Object202::create()
 {
 	return new Object202();

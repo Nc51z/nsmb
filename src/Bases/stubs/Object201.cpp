@@ -307,6 +307,11 @@ bool Object201::onHeapCreated()
 	return func_ov060_021729a4(&this->texture);
 }
 
+extern "C" void func_ov060_021729d4()
+{
+	FS::Cache::loadFile(0x544, false);
+}
+
 void *Object201::create()
 {
 	return new Object201();
