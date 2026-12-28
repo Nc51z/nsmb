@@ -293,19 +293,16 @@ void Object168::func_ov020_02131000()
 
 void Object168::func_ov020_02131044()
 {
-	s32 x;
-	s32 y;
+	Vec2_32 offset;
 	if (this->_8b8) {
-		x = this->_8a0;
-		y = 0;
+		offset.x = this->_8a0;
+		offset.y = 0;
 	} else {
-		x = 0;
-		y = this->_8a0;
+		offset.x = 0;
+		offset.y = this->_8a0;
 	}
-	this->rotatingPlatform[0].center.x = x + 0x1000;
-	this->rotatingPlatform[0].center.y = y;
-	this->rotatingPlatform[1].center.x = x + this->_894;
-	this->rotatingPlatform[1].center.y = y;
+	this->rotatingPlatform[0].center = Vec2_32(offset.x + 0x1000, offset.y);
+	this->rotatingPlatform[1].center = Vec2_32(offset.x + this->_894, offset.y);
 }
 
 void Object168::func_ov020_02131084(u32 type)
