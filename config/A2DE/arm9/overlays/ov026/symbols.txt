@@ -25,7 +25,7 @@ _ZN9Object14919func_ov026_0213d1a0Ev kind:function(arm,size=0x114) addr:0x0213d1
 _ZN9Object14919func_ov026_0213d2b4Ev kind:function(arm,size=0x24c) addr:0x0213d2b4
 _ZN9Object14919func_ov026_0213d500Ev kind:function(arm,size=0x148) addr:0x0213d500
 _ZN9Object14911updateStateEv kind:function(arm,size=0x3c) addr:0x0213d648
-func_ov026_0213d684 kind:function(arm,size=0xa8) addr:0x0213d684
+_ZN9Object14911switchStateEMS_FhvE kind:function(arm,size=0xa8) addr:0x0213d684
 _ZN9Object1496createEv kind:function(arm,size=0x54) addr:0x0213d72c
 data_ov026_0213d780 kind:data(any) addr:0x0213d780
 data_ov026_0213d784 kind:data(any) addr:0x0213d784
