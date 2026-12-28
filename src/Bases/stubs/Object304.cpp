@@ -18,6 +18,36 @@ extern s32 data_ov052_0215ca08;
 extern bool data_ov000_020cacb4[2];
 }
 
+void Object304::func_ov052_02159680(u32 arg0)
+{
+	this->func_ov052_02159a68(5, arg0);
+}
+
+void Object304::func_ov052_02159694(u32 arg0)
+{
+	this->func_ov052_02159a68(1, arg0);
+}
+
+void Object304::func_ov052_02159fcc()
+{
+}
+
+void Object304::func_ov052_02159fd0()
+{
+}
+
+void Object304::func_ov052_0215aa00()
+{
+}
+
+void Object304::func_ov052_0215aa50()
+{
+}
+
+void Object304::func_ov052_0215aa54()
+{
+}
+
 void *Object304::create()
 {
 	return new Object304();

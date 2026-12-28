@@ -19,6 +19,13 @@ bool Object313::onHeapCreated()
 	return false;
 }
 
+bool Object313::loadResources()
+{
+	FS::Cache::loadFile(0x5ef, false);
+	FS::Cache::loadFile(0x5ee, false);
+	return true;
+}
+
 void *Object313::create()
 {
 	return new Object313();
@@ -29,7 +36,7 @@ Object313::Object313() {
 }
 
 // 0x020db134
-ActorProfile Object313_Profile = { Object313::create, 313, 304, NULL /* TODO: 0x020d929c */ };
+ActorProfile Object313_Profile = { Object313::create, 313, 304, Object313::loadResources };
 
 Object313_Unknwon::Object313_Unknwon()
 {

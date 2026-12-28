@@ -69,6 +69,22 @@ public:
 	virtual bool onHeapCreated();
 
 	virtual s32 onDestroy();
+
+	void func_ov010_020ea1f0();
+	void func_ov010_020ea208();
+	void func_ov010_020ea220();
+	void func_ov010_020ea238();
+	void func_ov010_020ea250();
+	void func_ov010_020ea268();
+	void func_ov010_020ea280();
+	void func_ov010_020ea298();
+	void func_ov010_020f06fc();
+	void func_ov010_020f4588();
+	bool func_ov010_020ebc94(u32, u32);
+	bool func_ov010_020ecb34(u32, u32);
+	bool func_ov010_020ed9dc(u32, u32);
+	bool func_ov010_020ee84c(u32, u32);
+	bool func_ov010_020f45a4(u32);
 };
 NTR_SIZE_GUARD(Object211, 0x6b8);
 

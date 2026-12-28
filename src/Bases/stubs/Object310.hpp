@@ -36,6 +36,8 @@ public:
 	virtual s32 onDestroy();
 
 	virtual bool onHeapCreated();
+
+	static bool loadResources();
 };
 
 extern ActorProfile Object310_Profile;

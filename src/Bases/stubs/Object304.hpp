@@ -31,6 +31,15 @@ class Object304 : public Object
 	void func_ov052_0215ab08();
 	bool func_ov052_0215aca0(s32);
 	s32 func_ov052_0215ad34(s32, s32);
+
+	void func_ov052_02159680(u32);
+	void func_ov052_02159694(u32);
+	void func_ov052_02159fcc();
+	void func_ov052_02159fd0();
+	void func_ov052_0215aa00();
+	void func_ov052_0215aa50();
+	void func_ov052_0215aa54();
+	bool func_ov052_02159a68(s32, u32);
 };
 
 extern ObjectProfile Object304_Profile;

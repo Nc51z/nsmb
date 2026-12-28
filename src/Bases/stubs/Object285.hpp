@@ -12,6 +12,8 @@ public:
 	inline ~Object285() {};
 
 	virtual s32 onCreate();
+
+	void func_ov054_02166868();
 };
 
 extern ActorProfile Object286_Profile;
