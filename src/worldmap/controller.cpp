@@ -106,7 +106,6 @@ u32 func_ov008_020ce12c(u32);
 void func_ov008_020ce22c();
 u32 func_ov008_020ce298(u32 world);
 u32 func_ov008_020ce0d4(u32);
-u32 func_ov008_020da724();
 void func_0204d98c(BOOL);
 char* strcpy(char*, const char*);
 void func_ov008_020ced20();
@@ -283,13 +282,16 @@ void WmController::func_ov008_020d21d0(u32 node) {
 void WmController::func_ov008_020d2264(fx32 size) {
 
 	Vec3_32 pos(0, 0, -0x10000);
-	Vec3_32 windowScale(_FixedMul(this->unk2050.x, size), _FixedMul(this->unk2050.y, size), 0x1000);
+	fx32 scaleX = _FixedMul(this->unk2050.x, size);
+	fx32 scaleY = _FixedMul(this->unk2050.y, size);
+	Vec3_32 windowScale(scaleX, scaleY, 0x1000);
 	WmCamera* camera = (WmCamera*)data_ov000_020caa38;
 	Game_modelMatrix = data_ov000_020caa54;
 	Nitro::Math_func_01ffbcac(&pos, &Game_modelMatrix, &pos);
 	pos.add3(camera->_0dc);
 	MTX::setTranslation(Game_modelMatrix, pos.x, pos.y, pos.z);
-	MTX::rotate(Game_modelMatrix, camera->_0fc.x, camera->_0fc.y, camera->_0fc.z);
+	Vec3_16& rotation = camera->_0fc;
+	MTX::rotate(Game_modelMatrix, rotation.x, rotation.y, rotation.z);
 	Nitro::func_02059ed0(this->windowModel.model, this->unk2050.z >> 4);
 	this->windowModel.render(Game_modelMatrix, &windowScale);
 
@@ -2829,12 +2831,14 @@ bool WmController::onHeapCreated() {
 
 s32 WmController::onCreate() {
 
+	s32 i;
+	u32 currentNode;
 	u32 world = save.game.currentWorld;
 	if (!this->prepareResourcesSafe(0, Memory_gameHeap)) {
 		return 0;
 	}
 
-	u32 currentNode = (u8)save.game.currentWorldNode;
+	currentNode = (u8)save.game.currentWorldNode;
 	this->currentNode = currentNode;
 	this->position.set(0, 0, 0);
 	this->rotation.x = 0;
@@ -2851,11 +2855,11 @@ s32 WmController::onCreate() {
 	this->unk22E0[3] = 0;
 	data_ov008_020ee3e8 = 0;
 	this->unk20E4 = 0;
-	for (s32 i = 0; i < 2; i++) {
+	for (i = 0; i < 2; i++) {
 		this->envEmitterIDs[i] = 0;
 		this->envParticleIDs[i] = data_ov008_020e9638[world][i];
 	}
-	for (s32 i = 0; i < 2; i++) {
+	for (i = 0; i < 2; i++) {
 		for (s32 j = 0; j < 3; j++) {
 			this->flamesEmitterIDs[i][j] = 0;
 		}
@@ -2930,24 +2934,25 @@ s32 WmController::onCreate() {
 	// The map enemies come back every 50000 points.
 	s32 count = 0;
 	s32 score = save.game.tempScore;
-	for (s32 i = 0; i < 2; i++) {
+	for (i = 0; i < 2; i++) {
 		if (score >= 50000) {
 			score -= 50000;
 			count++;
 		}
 	}
 	save.game.tempScore = score % 50000;
-	for (s32 i = 0; i < 2; i++) {
-		if (save.game.mapEntities[save.game.actorRespawnWorld][i].node == 0xff && count) {
+	for (i = 0; i < 2; i++) {
+		u32 enemyWorld = save.game.actorRespawnWorld;
+		if (save.game.mapEntities[enemyWorld][i].node == 0xff && count) {
 			count--;
-			u32 node = func_ov008_020da724();
+			u32 node = this->func_ov008_020da724();
 			if (node != 0xff) {
-				save.game.mapEntities[save.game.actorRespawnWorld][i].node = node;
+				save.game.mapEntities[enemyWorld][i].node = node;
 			}
 		}
 	}
 
-	for (s32 i = 0; i < 2; i++) {
+	for (i = 0; i < 2; i++) {
 		u32 node = save.game.mapEntities[world][i].node;
 		u32 type = wxEntities[i].type;
 		if (node != 0xff) {
@@ -2982,7 +2987,7 @@ s32 WmController::onCreate() {
 
 	// The paths of the first node are always open.
 	u8* startPath = wxPoints->paths[0];
-	for (s32 i = 0; i < 4; i++) {
+	for (i = 0; i < 4; i++) {
 		u8 path = *startPath;
 		if (path == 0) {
 			break;
@@ -2993,11 +2998,11 @@ s32 WmController::onCreate() {
 		}
 	}
 
-	for (s32 i = 0; i < 8; i++) {
+	for (i = 0; i < 8; i++) {
 		this->toadHouseStates[i] = 0;
 	}
 	this->unk2030.set(0x1000, 0x1000, 0x1000);
-	for (s32 i = 0; i < 8; i++) {
+	for (i = 0; i < 8; i++) {
 		u32 node = wxToadHouses[i].node;
 		if (node == -1) {
 			break;
@@ -3063,10 +3068,10 @@ s32 WmController::onCreate() {
 
 	this->unk22EB = 0;
 	this->unk22FA = 1;
-	for (s32 i = 0; i < 4; i++) {
+	for (i = 0; i < 4; i++) {
 		this->fortStates[i] = 0;
 	}
-	for (s32 i = 0; i < 4; i++) {
+	for (i = 0; i < 4; i++) {
 		u32 node = wxUnk14[i].node;
 		if (node == -1) {
 			break;
@@ -3136,7 +3141,7 @@ s32 WmController::onCreate() {
 
 	this->func_ov008_020d2694(FALSE);
 	this->unk22E0[2] = 0;
-	for (s32 i = 0; i < (s32)wxNodeCount; i++) {
+	for (i = 0; i < (s32)wxNodeCount; i++) {
 		u8 index = i;
 		if (getNodeState(world, index, 0x80) && !getNodeState(world, index, 0x40)) {
 			save.game.nodeStates[world][index] |= 0x40;
@@ -3147,7 +3152,7 @@ s32 WmController::onCreate() {
 
 	// Opens the paths of the completed level.
 	if ((WM::state & 0x100) && (u8)(save.game.nodeStates[world][currentNode] & 0x80)) {
-		for (s32 i = 0; i < 4; i++) {
+		for (i = 0; i < 4; i++) {
 			u32 path = wxPoints[currentNode].paths[data_02085ac8][i];
 			if (path == 0) {
 				break;
@@ -3164,11 +3169,11 @@ s32 WmController::onCreate() {
 		}
 	}
 
-	for (s32 i = 0; i < 30; i++) {
+	for (i = 0; i < 30; i++) {
 		this->pathMdlNodes[i] = -1;
 	}
 	Ns3dStringData name;
-	for (s32 i = 0; i < wxPathCount; i++) {
+	for (i = 0; i < wxPathCount; i++) {
 		for (s32 j = 0; j < 16; j++) {
 			((u8*)&name)[j] = 0;
 		}
@@ -3193,7 +3198,7 @@ s32 WmController::onCreate() {
 		}
 	}
 
-	for (s32 i = 0; i < 2; i++) {
+	for (i = 0; i < 2; i++) {
 		this->materials[i] = -1;
 		for (s32 j = 0; j < 2; j++) {
 			for (s32 k = 0; k < 16; k++) {
@@ -3208,10 +3213,10 @@ s32 WmController::onCreate() {
 		}
 	}
 
-	for (s32 i = 0; i < 5; i++) {
+	for (i = 0; i < 5; i++) {
 		this->signStates[i] = 0;
 	}
-	for (s32 i = 0; i < 5; i++) {
+	for (i = 0; i < 5; i++) {
 		u32 path = wxSigns[i].path;
 		if (path == 0) {
 			break;
@@ -3261,7 +3266,7 @@ s32 WmController::onDestroy() {
 	return 1;
 }
 
-extern "C" u32 func_ov008_020da724() {
+u32 WmController::func_ov008_020da724() {
 	return func_ov008_020da730();
 }
 

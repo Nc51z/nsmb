@@ -83,6 +83,7 @@ public:
 	bool func_ov008_020d2d40();
 	bool func_ov008_020d2d7c(fx32 target);
 	bool func_ov008_020d2e00();
+	u32 func_ov008_020da724();
 	void func_ov008_020d3240();
 	bool func_ov008_020d4d00();
 	void func_ov008_020d5140(u32 point);
