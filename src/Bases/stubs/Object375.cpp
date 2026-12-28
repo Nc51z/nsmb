@@ -171,6 +171,11 @@ void Object375::func_ov129_020fc154()
 	data_0208b590 &= ~1;
 }
 
+void Object375::func_ov129_020fa0e0()
+{
+	this->_f4f = 1;
+}
+
 void *Object375::create()
 {
 	return new Object375();

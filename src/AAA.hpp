@@ -48,6 +48,14 @@ struct ActorProfile {
 namespace Nitro
 {
 void func_01ff9010();
+void func_020580b0(u32, u32);
+void *func_02061ee4();
+void *func_02061f2c();
+void *func_02061f84();
+void *func_02061ff8();
+void func_02062310(u32, u32, u32, u32, u32);
+void func_02063a88(u32, u32, u32);
+void func_02067258(const void *, void *);
 void func_02061274();
 void func_02061260();
 void func_0206123c();
@@ -106,6 +114,8 @@ namespace FS {
 	void* loadExtFile(u32 extFileID);
 
 }
+
+bool func_0204354c(s16 *, s16, s16);
 
 namespace Nitro_
 {

@@ -1,5 +1,7 @@
 #include "Object340.hpp"
 
+extern "C" bool func_ov128_020b914c(s32, s32);
+
 extern "C" void func_ov127_0209dc5c(void *);
 extern "C" void func_ov127_0209e8bc(void *);
 extern "C" bool func_ov128_020b8ff0(void *, s32, s32);
@@ -54,6 +56,22 @@ bool Object340::func_ov128_020db184()
 	this->func_ov128_020d995c();
 	func_ov127_0209e8bc(&this->_2ddc);
 	return true;
+}
+
+void Object340::func_ov128_020d97c0()
+{
+	if (this->_33ad >= this->_338e) {
+		this->_3388 = 0x40;
+		this->_3378 = 3;
+		this->_337c = 0;
+		func_ov128_020b914c(this->time + 9, this->_0a8 + 1);
+	}
+	if (this->_33b0 >= this->_33b1) {
+		this->_3388 = 0x40;
+		this->_3378 = 3;
+		this->_337c = 0;
+		func_ov128_020b914c(this->time, this->_0a8 - 1);
+	}
 }
 
 void *Object340::create()

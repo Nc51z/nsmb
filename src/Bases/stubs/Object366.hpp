@@ -12,7 +12,14 @@ public:
 	Unk_ov129_020bcb58 _e28; // 0xe28
 	u8 _pad_e3c[0x22c];
 	s32 _1068; // 0x1068
-	u8 _pad_106c[0x38];
+	s32 _106c; // 0x106c
+	u8 _pad_1070[0x8];
+	u16 _1078; // 0x1078
+	u8 _pad_107a[0x4];
+	u16 _107e; // 0x107e
+	u8 _pad_1080[0x1d];
+	u8 _109d; // 0x109d
+	u8 _pad_109e[0x6];
 
 	static void *create();
 	inline Object366() {};
@@ -25,7 +32,7 @@ public:
 	void func_ov129_020ebf34();
 	void func_ov129_020eb0f4(u32, u32);
 	void func_ov129_020eaeb0();
-	bool func_ov129_020eae48();
+	void func_ov129_020eae48();
 	void func_ov129_020ebf84();
 	void func_ov129_020ebac4();
 };

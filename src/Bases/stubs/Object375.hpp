@@ -97,7 +97,7 @@ NTR_SIZE_GUARD(Object375, 0xf54);
 	void func_ov129_020fb228();
 	bool func_ov129_020fad94();
 	void func_ov129_020fa31c();
-	bool func_ov129_020fa0e0();
+	void func_ov129_020fa0e0();
 	void func_ov129_020fb6d8();
 	void func_ov129_020fb4e4();
 	void func_ov129_020fb330();

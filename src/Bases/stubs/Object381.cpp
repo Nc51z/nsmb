@@ -140,6 +140,13 @@ void Object381::func_ov129_020d0138()
 	this->_978 = 1;
 }
 
+void Object381::func_ov129_020ccf4c()
+{
+	this->_8a8 = 0;
+	this->_8a9 = 0;
+	this->_8ab = 0;
+}
+
 void *Object381::create()
 {
 	return new Object381();

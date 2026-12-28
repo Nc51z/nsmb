@@ -1,5 +1,9 @@
 #include "Object366.hpp"
 
+extern "C" void func_ov129_020c0160(void *, s32);
+extern "C" void func_ov129_020c02d4(void *, s32);
+extern "C" bool func_ov130_02122d50();
+
 extern "C" bool func_ov127_020996ac(s32);
 extern "C" void func_ov127_0209e81c(void *);
 extern "C" bool func_ov129_020bcaf0(void *, s32);
@@ -31,6 +35,19 @@ void Object366::func_ov129_020ebf34()
 	func_ov127_0209e81c(&this->_97c);
 	this->_1068 = 1;
 	func_ov129_020bcaf0(&this->_e28, this->_0bc);
+}
+
+void Object366::func_ov129_020eae48()
+{
+	if (this->_109d >= this->_107e) {
+		this->_1078 = 0x40;
+		this->_1068 = 3;
+		this->_106c = 0;
+		func_ov127_020996ac(0x2f);
+		func_ov129_020c02d4(&this->_cec, -1);
+		func_ov129_020c0160(&this->_cec, 0xc0000);
+		func_ov130_02122d50();
+	}
 }
 
 void *Object366::create()
