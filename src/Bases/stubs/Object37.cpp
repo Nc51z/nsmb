@@ -1,5 +1,16 @@
 #include "Object37.hpp"
 
+extern "C" void func_ov010_020f982c(s32, u8);
+extern s32 data_ov024_0213f1b8[];
+extern bool (Object37::*data_ov024_0213fab8)();
+extern bool (Object37::*data_ov024_0213faa8)();
+
+extern bool (Object37::*data_ov024_0213fab0)();
+extern bool (Object37::*data_ov024_0213fa98)();
+extern "C" void func_ov000_020ab05c(CollisionManager *);
+
+extern bool (Object37::*data_ov024_0213faa0)();
+
 s32 Object37::onDestroy()
 {
 	return 1;
@@ -80,6 +91,141 @@ void Object37::func_ov024_0213df50()
 	}
 }
 
+void Object37::func_ov024_0213e290()
+{
+	if (this->_4cc == NULL) {
+		this->func_ov024_0213e2d8(&data_ov024_0213faa0);
+	}
+	(this->**_4cc)();
+}
+
+bool Object37::func_ov024_0213e2d8(bool (Object37::**arg0)())
+{
+	if (this->_4cc != arg0) {
+		if (this->_4cc != NULL) {
+			this->_4f0 = -1;
+			(this->**_4cc)();
+		}
+		this->_4cc = arg0;
+		this->_4f0 = 0;
+		(this->**_4cc)();
+	}
+	return true;
+}
+
+bool Object37::onHeapCreated()
+{
+	if (!this->model.create(FS::Cache::getFile(0x4f2), 0, 0)) {
+		return false;
+	}
+	if (!this->animationCtrl.createCtrl(&this->model.drawable, FS::Cache::getFile(0x4f3), 0, this->model.texture)) {
+		return false;
+	}
+	return true;
+}
+
+bool Object37::func_ov024_0213dd74()
+{
+	if (this->_4f0 == 0) {
+		this->_4f0++;
+		func_ov000_020ab05c(&this->collisionMgr);
+	} else if (this->_4f0 != -1) {
+		this->velocity.y = 0xe00;
+		this->applyVelocity();
+		if (this->collisionMgr.func_ov000_020aa990(0)) {
+			this->func_ov024_0213e2d8(&data_ov024_0213faa0);
+			this->_4f1 = 0xc;
+		}
+	}
+	return true;
+}
+
+bool Object37::func_ov024_0213ddec()
+{
+	if (this->_4f0 == 0) {
+		this->_4f0++;
+	} else if (this->_4f0 != -1) {
+		if (this->_4f1 != 0) {
+			this->_4f1--;
+			if (this->_4f1 == 0x20) {
+				this->animationCtrl.frameController.speed = -0x800;
+			}
+		} else {
+			this->func_ov024_0213e2d8(&data_ov024_0213fab0);
+		}
+		this->animationCtrl.update();
+	}
+	return true;
+}
+
+bool Object37::func_ov024_0213e04c()
+{
+	if (this->_4f0 == 0) {
+		this->_4f0++;
+		this->animationCtrl.init(0, 0x40000000, 0x800, 0);
+	} else if (this->_4f0 != -1) {
+		if (this->animationCtrl.finished()) {
+			this->func_ov024_0213e2d8(&data_ov024_0213fa98);
+		}
+		this->animationCtrl.update();
+	}
+	return true;
+}
+
+bool Object37::func_ov024_0213de60()
+{
+	if (this->_4f0 == 0) {
+		this->_4f0++;
+		this->velocity.y = 0;
+	} else if (this->_4f0 != -1) {
+		this->updateVerticalVelocity();
+		this->applyVelocity();
+		u32 contact = this->collisionMgr.func_ov000_020a917c();
+		if (contact != 0) {
+			if (this->_4e8 != 0) {
+				if ((contact & 0x400) != 0) {
+					this->velocity.y = 0;
+				}
+			}
+			if ((contact & 0x10000000) != 0) {
+				this->_4d0 = 1;
+				this->velocity.y = 0;
+				func_ov010_020f982c(3, this->_2be);
+				this->func_ov024_0213df50();
+				func_ov000_020ab05c(&this->collisionMgr);
+			} else {
+				this->func_ov024_0213e2d8(&data_ov024_0213fab8);
+				this->_4f1 = 0x40;
+				this->velocity.y = 0;
+				if (func_02012398(0x8a, &this->position)) {
+					func_ov010_020f982c(3, this->_2be);
+					this->func_ov024_0213df50();
+				}
+			}
+		}
+	}
+	return true;
+}
+
+bool Object37::func_ov024_0213e0cc()
+{
+	if (this->_4f0 == 0) {
+		this->_4f1 = 0;
+		this->_4f0++;
+		if (this->_4e4 != 0) {
+			this->_4d0 = 0x16002001;
+		}
+	} else if (this->_4f0 != -1) {
+		if (this->_4f1 != 0) {
+			this->_4f1--;
+		} else if (this->checkPlayersInOffset(data_ov024_0213f1b8[this->_4e4], 0x100000)) {
+			this->func_ov024_0213e2d8(&data_ov024_0213faa8);
+			this->velocity.y = 0;
+		}
+	}
+	return true;
+}
+
 void *Object37::create()
 {
 	return new Object37();
@@ -90,12 +236,12 @@ void *Object38::create()
 	return new Object38();
 }
 
-void (Object37::*data_ov024_0213faa0)() = &Object37::func_ov024_0213e0cc;
-void (Object37::*data_ov024_0213faa8)() = &Object37::func_ov024_0213e04c;
-void (Object37::*data_ov024_0213fa98)() = &Object37::func_ov024_0213dfa8;
-void (Object37::*data_ov024_0213fa90)() = &Object37::func_ov024_0213de60;
-void (Object37::*data_ov024_0213fab8)() = &Object37::func_ov024_0213ddec;
-void (Object37::*data_ov024_0213fab0)() = &Object37::func_ov024_0213dd74;
+bool (Object37::*data_ov024_0213faa0)() = &Object37::func_ov024_0213e0cc;
+bool (Object37::*data_ov024_0213faa8)() = &Object37::func_ov024_0213e04c;
+bool (Object37::*data_ov024_0213fa98)() = &Object37::func_ov024_0213dfa8;
+bool (Object37::*data_ov024_0213fa90)() = &Object37::func_ov024_0213de60;
+bool (Object37::*data_ov024_0213fab8)() = &Object37::func_ov024_0213ddec;
+bool (Object37::*data_ov024_0213fab0)() = &Object37::func_ov024_0213dd74;
 
 // 0x0213f6d0
 ActorProfile Object37_Profile = { Object37::create, 37, 51, Object37::loadResources };

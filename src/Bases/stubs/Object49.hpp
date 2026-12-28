@@ -15,6 +15,7 @@ public:
 	virtual void pendingDestroy();
 	virtual s32 onDestroy();
 };
+NTR_SIZE_GUARD(Object49, 0x418);
 
 extern ActorProfile Object49_Profile;
 

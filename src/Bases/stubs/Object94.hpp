@@ -6,18 +6,29 @@
 // MainProfileTable slot 94  |  ov010  |  profile @ 0x021261b4
 class Object94 : public StageEntity {
 public:
-	u8 _pad_3f2[0x46];
+	u8 _pad_3f2[0x2];
+	u32 _3f4[6]; // 0x3f4
+	bool (Object94::*_40c)(); // 0x40c
+	bool (Object94::*_414)(); // 0x414
+	u8 _pad_41c[0x1c];
 	s32 _438; // 0x438
 	u8 _pad_43c[0x8];
 	s32 _444; // 0x444
 	u8 _pad_448[0x8];
 	s32 _450; // 0x450
-	u8 _pad_454[0x12];
+	u8 _pad_454[0xc];
+	u16 _460; // 0x460
+	u16 _462; // 0x462
+	u16 _464; // 0x464
 	u16 _466; // 0x466
 	u16 _468; // 0x468
-	u8 _pad_46a[0x6];
+	u8 _pad_46a[0x4];
+	u8 _46e; // 0x46e
+	u8 _pad_46f[0x1];
 	u8 _470; // 0x470
 	u8 _471; // 0x471
+	u8 _pad_472[0x1];
+	s8 _473; // 0x473
 
 	static void *create();
 	inline Object94() {};
@@ -30,6 +41,23 @@ public:
 	virtual void _12();
 	virtual void _16();
 	virtual void _15();
+	virtual s32 onDestroy();
+	virtual void onStomped();
+	void func_ov010_020de06c();
+	void func_ov010_020de1c8();
+	virtual void _11();
+	virtual void _18();
+	virtual void _42(u32, u32, u32, u8);
+	void func_ov010_020de080(u8, u32);
+	bool func_ov010_020e0558(bool (Object94::*)());
+	virtual void _19();
+	bool func_ov010_020e04d0();
+	virtual void func_ov010_020de5ec(PlayerBase *);
+	bool func_ov010_020dfb94();
+	void func_ov010_020de11c();
+	bool func_ov010_020de770(PlayerBase *);
+	virtual bool onUpdate_0();
+	virtual bool onUpdate_5();
 };
 NTR_SIZE_GUARD(Object94, 0x474);
 
