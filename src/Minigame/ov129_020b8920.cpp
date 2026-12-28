@@ -1,1 +1,589 @@
 #include "ov129_020b8920.hpp"
+
+extern u8 *data_02088854;
+extern u8 data_0208b5f8;
+extern s32 data_ov129_02114f6c[];
+extern s32 data_ov129_02118548;
+extern s32 data_ov129_0211854c;
+extern s32 data_ov129_02118554;
+extern s32 data_ov129_02118558;
+extern s32 data_ov129_0211855c;
+extern s32 data_ov129_02118564;
+extern s32 data_ov129_02118568;
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_02118570;
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_02118578;
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_02118588;
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_021185b0;
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_021185b8;
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_021185c0;
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_02118600;
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_02118608;
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_02118610;
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_02118630;
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_02118690;
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_02118698;
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_021186b0;
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_021186c8;
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_021186d0;
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_021186d8;
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_021186e0;
+extern s32 data_ov129_02118744;
+extern s32 data_ov129_0211bc44[];
+extern s32 *data_ov129_021214c0;
+extern s32 data_ov129_021218d8;
+extern u8 data_ov129_021219e0;
+extern s32 data_ov129_02121ad8;
+extern "C" bool func_0200e7ac(s32);
+extern "C" bool func_02010f68(s32, s32);
+extern "C" bool func_02010fd4(s32, s32);
+extern "C" void func_02022be4();
+extern "C" void func_02022dd0(s32, s32);
+extern "C" void func_ov127_02098d3c(s32);
+extern "C" bool func_ov127_0209987c(s32, s32, s32, s32, s32, s32);
+extern "C" bool func_ov127_02099fd0(s32, s32, s32, s32);
+extern "C" void func_ov129_020b8ef4(s32, s32, s32, s32, s32, s32, s32);
+extern "C" bool func_ov129_020b910c(void *, s32, s32);
+extern "C" bool func_ov129_020b936c(s32);
+extern "C" bool func_ov129_020b9504(s32, s32);
+extern "C" bool func_ov129_020b9c60(s32, s32, s32);
+extern "C" bool func_ov129_020b9ca8(s32, s32);
+extern "C" bool func_ov129_020bcfc4(s32);
+extern "C" bool func_ov129_020bd0d0(s32);
+extern "C" void func_ov129_020bd2a8(s32);
+extern "C" bool func_ov129_020bf98c(s32, void *);
+extern "C" bool func_ov129_020bf9d0(s32, s32);
+extern "C" bool func_ov129_020bfb78(s32, s32);
+extern "C" bool func_ov129_020bfcb8(s32, s32, s32);
+extern "C" bool func_ov129_020bfd00(s32, s32);
+extern "C" bool func_ov129_020c0150(s32, s32);
+extern "C" void func_ov129_020c0b14(void *);
+extern "C" void func_ov129_020c8b20(s32);
+extern "C" bool func_ov130_021231c8(s32, s32, s32, s32, s32);
+extern "C" bool func_ov130_02123200(s32);
+
+
+extern "C" void func_ov129_020b8920()
+{
+}
+
+extern "C" bool func_ov129_020b9144(s32 arg0)
+{
+	func_ov129_020b8ef4(0x80, 0xc, arg0, 1, 0, 0, 0);
+	return func_ov127_02099fd0(data_ov129_0211bc44[3], 0x60, 0xc, 0);
+}
+
+extern "C" bool func_ov129_020b9210()
+{
+	return false;
+}
+
+extern "C" bool func_ov129_020b9634()
+{
+	return false;
+}
+
+extern "C" void func_ov129_020b963c()
+{
+	MGScene::func_02024bec(0x14f, 0, 0);
+}
+
+extern "C" void func_ov129_020b9658()
+{
+	MGScene::func_02024bec(data_ov130_02137de4, 0, 0);
+}
+
+extern "C" bool func_ov129_020b9678()
+{
+	return true;
+}
+
+extern "C" bool func_ov129_020b9680()
+{
+	return true;
+}
+
+extern "C" bool func_ov129_020b9688()
+{
+	return true;
+}
+
+extern "C" bool func_ov129_020b9690()
+{
+	return true;
+}
+
+extern "C" bool func_ov129_020b999c()
+{
+	return true;
+}
+
+extern "C" bool func_ov129_020b99f8(s32 arg0)
+{
+	if (!func_ov129_020b936c(arg0)) {
+		return false;
+	}
+	func_02022be4();
+	return true;
+}
+
+extern "C" void func_ov129_020b9a60(s32 arg0, s32 arg1)
+{
+	if (arg1 == 2) {
+		func_02022dd0(arg0 + 0x188, 0);
+	}
+	func_ov129_020b9504(arg0, arg1);
+}
+
+extern "C" void func_ov129_020b9c28(s32 arg0, s32 arg1, s32 arg2)
+{
+	func_ov130_021231c8(arg0, 6, 0, arg2, func_ov130_02123200(arg1 + 0x80000));
+}
+
+extern "C" s32 func_ov129_020b9cb8()
+{
+	return 2;
+}
+
+extern "C" bool func_ov129_020b9ed8(s32 arg0)
+{
+	if (!func_ov129_020b936c(arg0)) {
+		return false;
+	}
+	func_02022be4();
+	return true;
+}
+
+extern "C" void func_ov129_020b9fb4()
+{
+	data_0208b5f8 = 0;
+}
+
+extern "C" void func_ov129_020ba4a8(s32 arg0)
+{
+	data_ov129_02118558 = arg0;
+}
+
+void Unk_ov129_020ba4b8::func_ov129_020ba4b8()
+{
+	if (data_ov129_021214c0 != 0 && this->_02c == 0) {
+		func_ov129_020b910c(data_ov129_021214c0, 0xe0, 0xa0);
+	}
+}
+
+void Unk_ov129_020ba4b8::func_ov129_020ba804()
+{
+	if (this->_024 == 0) {
+		this->_024 = 0x78;
+		this->_008 = data_ov129_021186e0;
+	}
+}
+
+void Unk_ov129_020ba4b8::func_ov129_020ba934()
+{
+	if (this->_024 == 0) {
+		this->_024 = 0x78;
+		this->_008 = data_ov129_021186d8;
+	}
+}
+
+void Unk_ov129_020ba4b8::func_ov129_020bad70()
+{
+	this->func_ov129_020bb4ec(0x43);
+	this->_008 = data_ov129_021186d0;
+}
+
+void Unk_ov129_020ba4b8::func_ov129_020bad9c()
+{
+	this->func_ov129_020bb4ec((s8)(this->_020 + 0x2b));
+	this->_008 = data_ov129_02118698;
+}
+
+void Unk_ov129_020ba4b8::func_ov129_020badd4()
+{
+	this->func_ov129_020bb4ec((s8)(this->_020 + 0x2f));
+	this->_008 = data_ov129_02118610;
+}
+
+void Unk_ov129_020ba4b8::func_ov129_020bae0c()
+{
+	this->func_ov129_020bb4ec((s8)(this->_020 + 0x33));
+	this->_008 = data_ov129_021185b8;
+}
+
+void Unk_ov129_020ba4b8::func_ov129_020bae44()
+{
+	this->_024 = 0x78;
+	func_ov127_0209987c(0xc, data_ov129_02118548, data_ov129_0211854c, data_ov129_02118558, -1, 0);
+	data_ov129_021218d8 = 1;
+	func_ov127_02098d3c(0x18);
+	func_02010fd4(this->_01c, 0x43);
+	this->_008 = data_ov129_021185c0;
+}
+
+void Unk_ov129_020ba4b8::func_ov129_020baed8()
+{
+	this->func_ov129_020bb4ec(0x43);
+	this->_008 = data_ov129_02118588;
+}
+
+void Unk_ov129_020ba4b8::func_ov129_020baf04()
+{
+	this->func_ov129_020bb4ec(0x40);
+	this->_008 = data_ov129_02118578;
+}
+
+void Unk_ov129_020ba4b8::func_ov129_020baf30()
+{
+	if (this->func_ov129_020bb500()) {
+		this->_024 = 6;
+		this->_008 = data_ov129_02118570;
+	}
+}
+
+void Unk_ov129_020ba4b8::func_ov129_020baf68()
+{
+	this->func_ov129_020bb4ec((s8)(this->_020 + 0x3b));
+	data_ov129_021218d8 = 1;
+	func_ov127_02098d3c(0x19);
+	func_ov127_0209987c(0xa, data_ov129_0211855c, data_ov129_02118564, data_ov129_02118558, -1, 0xf);
+	this->_008 = data_ov129_021186c8;
+}
+
+void Unk_ov129_020ba4b8::func_ov129_020baffc()
+{
+	this->func_ov129_020bb4ec(0x40);
+	data_ov129_021218d8 = 1;
+	func_ov127_02098d3c(0x17);
+	func_ov127_0209987c(9, data_ov129_02118568, data_ov129_02118554, data_ov129_02118558, -1, 0xf);
+	this->_008 = data_ov129_021186b0;
+}
+
+void Unk_ov129_020ba4b8::func_ov129_020bb1f4()
+{
+	this->_024 = 0xf;
+	this->_008 = data_ov129_02118690;
+}
+
+void Unk_ov129_020ba4b8::func_ov129_020bb2e4()
+{
+	this->_024 = 0x78;
+	func_ov127_0209987c(0xc, data_ov129_02118548, data_ov129_0211854c, data_ov129_02118558, -1, 0);
+	this->_008 = data_ov129_02118630;
+}
+
+void Unk_ov129_020ba4b8::func_ov129_020bb354()
+{
+	this->func_ov129_020bb4ec(0x43);
+	this->_008 = data_ov129_02118608;
+}
+
+void Unk_ov129_020ba4b8::func_ov129_020bb380()
+{
+	this->func_ov129_020bb4ec(0x40);
+	this->_008 = data_ov129_02118600;
+}
+
+void Unk_ov129_020ba4b8::func_ov129_020bb4b4()
+{
+	this->_024 = 0xf;
+	this->_008 = data_ov129_021185b0;
+}
+
+void Unk_ov129_020ba4b8::func_ov129_020bb4d8()
+{
+	func_02010fd4(this->_01c, 0);
+}
+
+void Unk_ov129_020ba4b8::func_ov129_020bb4ec(u32 arg0)
+{
+	func_02010fd4(this->_01c, (u8)arg0);
+}
+
+bool Unk_ov129_020ba4b8::func_ov129_020bb500()
+{
+	for (s32 i = 0; i < 4; i++) {
+		if ((data_02088854[i] & 2) != 0 && (func_02010f68(i, this->_01c) & 0x40) == 0) {
+			return false;
+		}
+	}
+	return true;
+}
+
+extern "C" bool func_ov129_020bb58c()
+{
+	return func_0200e7ac(0);
+}
+
+s32 Unk_ov129_020ba4b8::func_ov129_020bc25c()
+{
+	return this->_058;
+}
+
+void Unk_ov129_020ba4b8::func_ov129_020bc950()
+{
+	this->_05c = 0;
+	this->_064 = 5;
+	this->_040 = 0;
+	this->_068 = 0;
+	this->_048 = 0;
+	this->_04c = 0;
+	this->_038 = 0;
+	this->_044 = 0;
+}
+
+extern "C" void func_ov129_020bcb84()
+{
+}
+
+extern "C" void func_ov129_020bcb88()
+{
+}
+
+extern "C" void func_ov129_020bcb8c()
+{
+}
+
+extern "C" void func_ov129_020bcb90()
+{
+}
+
+void Unk_ov129_020bcb94::func_ov129_020bcb94()
+{
+	for (s32 i = 0; i < 4; i++) {
+		this->_048[i] = 1;
+	}
+}
+
+void Unk_ov129_020bcb94::func_ov129_020bcbd4()
+{
+	for (s32 i = 0; i < 4; i++) {
+		this->_02a[i] = 1;
+	}
+}
+
+void Unk_ov129_020bcb94::func_ov129_020bcbf4()
+{
+	this->_02a[this->_044] = 1;
+}
+
+void Unk_ov129_020bcb94::func_ov129_020bcc08()
+{
+	for (s32 i = 0; i < 4; i++) {
+		this->_02a[i] = 0;
+	}
+}
+
+extern "C" void func_ov129_020bd48c(s32 arg0)
+{
+	func_ov129_020bcfc4(arg0);
+}
+
+extern "C" void func_ov129_020bd498(s32 arg0)
+{
+	func_ov129_020bd0d0(arg0);
+}
+
+extern "C" void func_ov129_020bdb00()
+{
+	data_ov129_021219e0 = 0;
+}
+
+extern "C" void func_ov129_020bdb14()
+{
+	data_ov129_021219e0 = 1;
+}
+
+extern "C" s32 func_ov129_020be064(s32 arg0)
+{
+	return arg0 + 0x28;
+}
+
+extern "C" s32 func_ov129_020be06c(s32 arg0)
+{
+	return arg0 + 0x18;
+}
+
+s32 Unk_ov129_020bde34::func_ov129_020be074()
+{
+	return this->_058;
+}
+
+bool Unk_ov129_020bde34::func_ov129_020be660()
+{
+	this->_014 = 0;
+	this->_030 = data_ov129_02118744;
+	return this->func_ov129_020befc0();
+}
+
+void Unk_ov129_020bde34::func_ov129_020bed78()
+{
+	if (this->_020 < (-0x120000)) {
+		this->_030 = 0;
+		this->func_ov129_020bf3ac();
+	}
+}
+
+void Unk_ov129_020bde34::func_ov129_020bf3a0()
+{
+	this->_020 = 0;
+}
+
+void Unk_ov129_020bbbec::func_ov129_020bfa8c()
+{
+	func_ov129_020bf98c(this->_018, this);
+}
+
+extern "C" void func_ov129_020bfaa0(s32 arg0, s32 arg1)
+{
+	func_ov129_020bf9d0(arg1, arg0);
+}
+
+void Unk_ov129_020bfe38::func_ov129_020bfe38()
+{
+	if (this->_0f8 != 0) {
+		this->_00c += this->_010;
+		this->_010 += 0x200;
+		if (this->_00c >= this->_014) {
+			this->_00c = this->_014;
+			this->_0f8 = 0;
+		}
+	}
+}
+
+void Unk_ov129_020bff80::func_ov129_020bff80()
+{
+	for (s32 i = 0; i < 4; i++) {
+		this->_018[i]._0c = 0;
+		this->_068[i]._0c = 0;
+	}
+	this->_0d0 = 0;
+	this->_0f8 = 0;
+	this->_0f9 = this->_0f8;
+	this->_0f0 = 0;
+	this->_0fa = 0;
+	this->_0e8 = 0;
+	this->_0ed = 0;
+	this->_0ee = 0;
+	this->_0ec = 0;
+}
+
+extern "C" void func_ov129_020c029c(s32 arg0, s32 arg1)
+{
+	if (data_ov129_02121ad8 != 0) {
+		func_ov129_020bfcb8(data_ov129_02121ad8, arg0, arg1);
+	}
+}
+
+extern "C" bool func_ov129_020c033c(s32 arg0)
+{
+	if (data_ov129_02121ad8 == 0) {
+		return 3;
+	}
+	return func_ov129_020bfb78(data_ov129_02121ad8, arg0);
+}
+
+extern "C" bool func_ov129_020c0370(s32 arg0)
+{
+	if (data_ov129_02121ad8 == 0) {
+		return false;
+	}
+	return func_ov129_020c0150(data_ov129_02121ad8, arg0);
+}
+
+extern "C" void func_ov129_020c03a4(s32 arg0)
+{
+	if (data_ov129_02121ad8 != 0) {
+		func_ov129_020bfd00(data_ov129_02121ad8, arg0);
+	}
+}
+
+void Unk_ov129_020c047c::func_ov129_020c047c()
+{
+	this->_0f0 = 1;
+	for (s32 i = 0; i < 4; i++) {
+		if ((data_02088854[i] & 2) != 0) {
+			this->_07c[i]._00 = data_ov129_02114f6c[i];
+		}
+	}
+}
+
+void Unk_ov129_020bff80::func_ov129_020c0b54()
+{
+	func_ov129_020c0b14(this);
+	this->func_ov129_020bff80();
+	this->func_ov129_020bffd8();
+}
+
+void Unk_ov129_020c0b74::func_ov129_020c0c04()
+{
+	if (this->_088 != 0) {
+		this->_088--;
+	} else {
+		this->_08a++;
+		if (this->_08a >= 0x18) {
+			this->_08a = 0;
+			this->_008[data_020887f0]._15 ^= 1;
+		}
+		this->_08f = 1;
+	}
+}
+
+void Unk_ov129_020c0b74::func_ov129_020c17a0()
+{
+	this->func_ov129_020c173c();
+	for (s32 i = 0; i < 4; i++) {
+		this->_008[i]._18 = 0;
+		this->_008[i]._19 = 0;
+		this->_008[i]._1a = 0;
+		this->_008[i]._1b = 0;
+	}
+	this->_08d = 0;
+}
+
+extern "C" s32 func_ov129_020c17dc(s32 arg0)
+{
+	return arg0 + 0x40;
+}
+
+extern "C" s32 func_ov129_020c1884(s32 arg0)
+{
+	return arg0 + 0x30;
+}
+
+extern "C" s32 func_ov129_020c188c(s32 arg0)
+{
+	return arg0 + 0x20;
+}
+
+void Unk_ov129_020c17e4::func_ov129_020c2ffc(u32 arg0, u32 arg1)
+{
+	func_ov129_020b9c60(0, arg0, data_020887f0 == 1 ? (-arg1) : arg1);
+}
+
+void Unk_ov129_020c17e4::func_ov129_020c3020(u32 arg0, u32 arg1)
+{
+	func_ov129_020b9ca8(arg0, data_020887f0 == 1 ? (-arg1) : arg1);
+}
+
+void Unk_ov129_020c17e4::func_ov129_020c3098()
+{
+	this->_028 = 0;
+}
+
+void Unk_ov129_020c17e4::func_ov129_020c3928(u32 arg0)
+{
+	this->func_ov129_020c393c(this->_064 + arg0);
+}
+
+extern "C" void func_ov129_020c6080()
+{
+}
+
+extern "C" bool func_ov129_020c8f1c(s32 arg0)
+{
+	func_ov129_020bd2a8(arg0 + 0x36c);
+	data_0208b594 |= 1;
+	data_0208b590 |= 1;
+	func_ov129_020c8b20(arg0);
+	return true;
+}
