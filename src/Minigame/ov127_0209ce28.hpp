@@ -84,3 +84,8 @@ public:
 	u8 _pad_0c6[0x2];
 };
 
+class Unk_ov127_0209dcac {
+public:
+	u8 _pad_000[0x370];
+};
+

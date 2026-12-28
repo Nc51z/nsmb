@@ -320,3 +320,39 @@ public:
 	u8 _pad_000[0x10];
 };
 
+class Unk_ov129_020b94d0 {
+public:
+	u8 _pad_000[0x218];
+	s32 _218; // 0x218
+	s32 _21c; // 0x21c
+	u8 _pad_220[0x13c];
+
+	void func_ov129_020c94f0(u32);
+	bool func_ov129_020b94d0(u32);
+};
+
+class Unk_ov129_020b9534 {
+public:
+	u8 _pad_000[0xefc];
+	s32 _efc; // 0xefc
+
+	s32 func_ov129_020b9f90();
+	bool func_ov129_020b9534();
+};
+
+class Unk_ov129_020b9ce0 {
+public:
+	u8 _pad_000[0xf04];
+};
+
+class Unk_ov129_020c3ab0 {
+public:
+	typedef void (Unk_ov129_020c3ab0::*StateFunc)();
+	StateFunc _000; // 0x000
+	u8 _pad_008[0x340];
+
+	void func_ov129_020c42ac();
+	void func_ov129_020c4520();
+	void func_ov129_020c4764();
+};
+

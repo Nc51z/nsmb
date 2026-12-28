@@ -54,3 +54,8 @@ public:
 	u8 _pad_000[0x28];
 };
 
+class Unk_ov130_0213672c {
+public:
+	u8 _pad_000[0x210];
+};
+

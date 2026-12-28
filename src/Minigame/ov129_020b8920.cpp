@@ -1,5 +1,24 @@
 #include "ov129_020b8920.hpp"
 
+extern s32 data_ov127_020b6ef0[];
+extern s32 data_ov129_021219b0;
+extern "C" bool func_02043464(s32 *, s32, s32);
+extern "C" void func_ov127_02099a00(MGSprite *, s32, s32, s32, s32);
+extern "C" void func_ov127_02099a64(MGSprite *, s32, s32, s32, s32);
+extern "C" bool func_ov129_020b94d0(void *, u32);
+extern "C" bool func_ov129_020b9534(void *);
+extern "C" s32 func_ov129_020b9f90(void *);
+extern "C" void func_ov129_020bf920(s32);
+extern "C" void func_ov129_020c42ac(void *);
+extern "C" void func_ov129_020c4520(void *);
+extern "C" void func_ov129_020c4764(void *);
+extern "C" void func_ov129_020c94f0(void *, u32);
+
+extern Unk_ov129_020c3ab0::StateFunc data_ov129_021189c4;
+extern Unk_ov129_020c3ab0::StateFunc data_ov129_021189cc;
+extern Unk_ov129_020c3ab0::StateFunc data_ov129_021189d4;
+extern "C" void func_02044a50(s32);
+
 extern "C" bool func_ov127_02099ae0();
 extern "C" bool func_ov129_020bcaf0(void *, s32);
 extern "C" void func_ov129_020c0160(void *, s32);
@@ -629,4 +648,109 @@ extern "C" void func_ov129_020c0160(void *object, s32 arg0)
 	}
 	self->_010 = 0x1000;
 	self->_014 = arg0 + (func_ov127_02099ae0() << 12);
+}
+
+
+s32 Unk_ov129_020b9534::func_ov129_020b9f90()
+{
+	if (!this->func_ov129_020b9534()) {
+		return 0;
+	}
+	this->_efc = 0;
+	return 1;
+}
+
+void Unk_ov129_020c3ab0::func_ov129_020c42ac()
+{
+	this->_000 = data_ov129_021189d4;
+}
+
+void Unk_ov129_020c3ab0::func_ov129_020c4520()
+{
+	this->_000 = data_ov129_021189cc;
+}
+
+void Unk_ov129_020c3ab0::func_ov129_020c4764()
+{
+	this->_000 = data_ov129_021189c4;
+}
+
+void Unk_ov129_020b94d0::func_ov129_020c94f0(u32 arg0)
+{
+	if (arg0 == 2) {
+		func_02044a50(this->_218);
+		func_02044a50(this->_21c);
+	}
+	this->func_ov129_020b94d0(arg0);
+}
+
+
+extern "C" void func_ov129_020c42ac(void *object)
+{
+	Unk_ov129_020c3ab0 *self = (Unk_ov129_020c3ab0 *)object;
+	self->_000 = data_ov129_021189d4;
+}
+
+extern "C" void func_ov129_020c4520(void *object)
+{
+	Unk_ov129_020c3ab0 *self = (Unk_ov129_020c3ab0 *)object;
+	self->_000 = data_ov129_021189cc;
+}
+
+extern "C" void func_ov129_020c4764(void *object)
+{
+	Unk_ov129_020c3ab0 *self = (Unk_ov129_020c3ab0 *)object;
+	self->_000 = data_ov129_021189c4;
+}
+
+extern "C" void func_ov129_020c94f0(void *object, u32 arg0)
+{
+	Unk_ov129_020b94d0 *self = (Unk_ov129_020b94d0 *)object;
+	if (arg0 == 2) {
+		func_02044a50(self->_218);
+		func_02044a50(self->_21c);
+	}
+	func_ov129_020b94d0(self, arg0);
+}
+
+extern "C" s32 func_ov129_020b9f90(void *object)
+{
+	Unk_ov129_020b9534 *self = (Unk_ov129_020b9534 *)object;
+	if (!func_ov129_020b9534(self)) {
+		return 0;
+	}
+	self->_efc = 0;
+	return 1;
+}
+
+extern "C" void func_ov129_020b90e4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+	func_ov127_02099a00((MGSprite *)data_ov127_020b6ef0[arg0], arg1, arg2, arg3, arg4);
+}
+
+extern "C" void func_ov129_020b9194(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+	func_ov127_02099a64((MGSprite *)data_ov129_0211bc44[2], arg0, arg1, arg2, arg3);
+}
+
+extern "C" void func_ov129_020bba38(s32 arg0)
+{
+	func_ov129_020bf920(arg0);
+	func_02043464((s32 *)(arg0 + 0x10c), 0, 1);
+}
+
+extern "C" void func_ov129_020bc194(s32 arg0, s32 arg1)
+{
+	func_02043464((s32 *)(arg0 + 0x5c), 0, arg1);
+	func_02043464(&data_ov129_021219b0, 0, arg1);
+}
+
+extern "C" void func_ov129_020bc21c(s32 arg0, s32 arg1)
+{
+	func_02043464((s32 *)(arg0 + 0x58), -0x270f, arg1);
+}
+
+extern "C" void func_ov129_020bc238(s32 arg0, s32 arg1)
+{
+	func_02043464((s32 *)(arg0 + 0x58), 0x270f, arg1);
 }
