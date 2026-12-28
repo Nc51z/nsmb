@@ -18,7 +18,7 @@ NTR_SIZE_GUARD(Unk_ov057_021754ac, 0x38);
 
 class Unk_ov057_02173490 {
 public:
-	u32 _0[2]; // 0x0
+	void (Unk_ov057_02173490::*_0)(); // 0x0
 	Vec3_32 _8; // 0x8
 	Unk_ov057_021754ac _18[7]; // 0x18
 	Vec2_32 _1a0[32]; // 0x1a0
@@ -46,7 +46,10 @@ public:
 	s16 _89c; // 0x89c
 	u16 _89e; // 0x89e
 	s8 _8a0; // 0x8a0
-	u8 _pad_8a1[0x4];
+	u8 _8a1; // 0x8a1
+	u8 _8a2; // 0x8a2
+	u8 _8a3; // 0x8a3
+	u8 _8a4; // 0x8a4
 	u8 _8a5; // 0x8a5
 	u8 _8a6; // 0x8a6
 	u8 _pad_8a7[0x1];
@@ -78,6 +81,10 @@ public:
 	bool func_ov057_02174d58();
 	virtual bool onUpdate_0();
 	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
+	virtual s32 onCreate();
+	bool func_ov057_0217430c(s32);
+	bool func_ov057_021749fc(s32);
+	bool func_ov057_02174698(s32);
 };
 NTR_SIZE_GUARD(Object45, 0x8a8);
 
