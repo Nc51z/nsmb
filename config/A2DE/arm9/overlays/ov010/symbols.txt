@@ -1905,6 +1905,8 @@ data_ov010_02123c70 kind:data(any) addr:0x02123c70
 data_ov010_02123c78 kind:data(any) addr:0x02123c78
 Object316_Profile kind:data(any) addr:0x02123c80
 data_ov010_02123c88 kind:data(any) addr:0x02123c88
+data_ov010_02123c8c kind:data(any) addr:0x02123c8c
+data_ov010_02123c90 kind:data(any) addr:0x02123c90
 _ZTV11StageCamera kind:data(any) addr:0x02123cb8
 _ZTV18Unk_ov010_02123d10 kind:data(any) addr:0x02123d08
 Object325_Profile kind:data(any) addr:0x02123d58

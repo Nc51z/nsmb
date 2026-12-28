@@ -2,6 +2,16 @@
 #include "../Player/PlayerBase.hpp"
 #include "../Player/PlayerActor.hpp"
 
+extern bool (Object75::*data_ov079_0217c190)();
+extern bool (Object75::*data_ov079_0217c1a8)();
+extern bool (Object75::*data_ov079_0217c180)();
+extern bool (Object75::*data_ov079_0217c1b8)();
+extern s32 data_ov079_0217c12c[];
+extern s32 data_ov079_0217c0dc[];
+extern s32 data_ov079_0217c0d4[];
+extern const AcConfig data_ov079_0217c13c;
+extern const AcConfig data_ov079_0217c158;
+
 static inline void copyRect(FxRect &to, const FxRect &from)
 {
 	to.x = from.x;
@@ -584,6 +594,194 @@ void Object75::func_ov079_0217b188()
 	this->func_ov079_0217b558(&this->_dc8, &this->_dd8, 0x18000, 0x1c000, 0x12000, 0x10000);
 	copyRect(this->_bac.rect, this->_cec);
 	setEdges(this->_bac, this->_d08, this->_d0c, this->_d10, this->_d14);
+}
+
+s32 Object75::onCreate()
+{
+	u32 options = this->settings;
+	this->_e14 = (options >> 20) & 0xf;
+	this->direction = (options >> 4) & 1;
+	u32 count = (options >> 16) & 0xf;
+	this->_e24 = count;
+	if (this->object_id == 0x4c) {
+		this->_e1c = 2;
+	} else {
+		this->_e1c = options & 0xf;
+	}
+	if (this->_e1c == 0 || this->_e1c == 2) {
+		if (this->_e24 == 0 && this->direction == 0) {
+			return false;
+		}
+	}
+	if (!this->prepareResourcesSafe(0x80, Memory_gameHeap)) {
+		return false;
+	}
+	if (this->direction != 0) {
+		this->position.z = 0x40000;
+	}
+	if (this->_e1c == 2) {
+		this->position.z = 0xc0000;
+		this->scale.set(0x400, 0x3f00, 0x29a0);
+		this->activeSize.x = 0x2d0;
+		this->activeSize.y = 0x80;
+		this->viewOffset.x = 0;
+		this->viewOffset.y = 0;
+		this->renderSize.x = 0;
+		this->renderSize.y = 0;
+		this->position.x += data_ov079_0217c12c[this->direction];
+		this->_e25 = options >> 8;
+		this->_e24 = count;
+		this->_4bc = 0x96002001;
+		this->_4c0 = -0x24000;
+		this->_4c4 = 0x3c000;
+		this->_4c8 = data_ov079_0217c0dc[this->direction];
+		this->collisionMgr.func_ov000_020ab010(this, NULL, NULL, &this->_4bc, 0);
+	} else {
+		if (this->_e1c == 0) {
+			this->position.x += data_ov079_0217c0d4[this->direction];
+		}
+		this->scale.set(0xd80);
+		this->scale.z = 0x900;
+		this->activeSize.x = 0xa0;
+		this->activeSize.y = 0x40;
+		this->viewOffset.x = 0;
+		this->viewOffset.y = 0;
+		this->renderSize.x = 0;
+		this->renderSize.y = 0;
+	}
+	this->activeCollider.init(this, data_ov079_0217c13c, 0);
+	this->_c6c.x = _FixedMul(this->scale.x, 0x2000);
+	this->_c6c.y = _FixedMul(this->scale.y, 0x2000);
+	this->_c6c.halfWidth = _FixedMul(this->scale.x, 0x5c000);
+	this->_c6c.halfHeight = _FixedMul(this->scale.y, 0x8000);
+	this->_e00 = -_FixedMul(this->scale.z, 6);
+	this->_e04 = _FixedMul(this->scale.z, 0x16);
+	this->_e08 = 0;
+	this->_df8 = 0;
+	this->_4a0.set(0, 0x6000);
+	this->_4ac.set(0, 0);
+	this->centerOffset.set(0, 0, 0);
+	this->_4b9 = 0xff;
+	this->_4b8 = 0;
+	this->_49c = -1;
+	this->_e20 = 0;
+	this->_dfc = this->position.x;
+	this->velocity.set(0, 0, 0);
+	this->_e18 = 0;
+	if (this->_e1c == 0 || this->_e1c == 2) {
+		this->rotation.y = data_ov079_0217c0d0[this->direction];
+		if (this->_e1c == 2) {
+			if (this->_e24 != 0) {
+				this->func_ov079_0217b9b4(data_ov079_0217c190);
+			} else {
+				this->func_ov079_0217b9b4(data_ov079_0217c1a8);
+			}
+			this->_3e9 = 1;
+			this->_c7c[0].x = 0;
+			this->_c7c[0].y = 0;
+			this->_c7c[0].halfWidth = 0x2e000;
+			this->_c7c[0].halfHeight = 0x2e000;
+			this->_4cc.init(this, data_ov079_0217c158, 0);
+			copyRect(this->_4cc.rect, this->_c7c[0]);
+			this->_4cc._aa = 1;
+			this->_4cc._9c = 0;
+			this->_4cc.link();
+			this->_c7c[1].x = 0;
+			this->_c7c[1].y = 0;
+			this->_c7c[1].halfWidth = 0x18000;
+			this->_c7c[1].halfHeight = 0x18000;
+			this->_57c.init(this, data_ov079_0217c158, 0);
+			copyRect(this->_57c.rect, this->_c7c[1]);
+			this->_57c._aa = 1;
+			this->_57c._9c = 0;
+			this->_57c.link();
+			this->_c7c[2].x = 0;
+			this->_c7c[2].y = 0;
+			this->_c7c[2].halfWidth = 0x2e000;
+			this->_c7c[2].halfHeight = 0x2e000;
+			this->_62c.init(this, data_ov079_0217c158, 0);
+			copyRect(this->_62c.rect, this->_c7c[2]);
+			this->_62c._aa = 1;
+			this->_62c._9c = 0;
+			this->_62c.link();
+			this->_c7c[3].x = 0;
+			this->_c7c[3].y = 0;
+			this->_c7c[3].halfWidth = 0x18000;
+			this->_c7c[3].halfHeight = 0x18000;
+			this->_6dc.init(this, data_ov079_0217c158, 0);
+			copyRect(this->_6dc.rect, this->_c7c[3]);
+			this->_6dc._aa = 1;
+			this->_6dc._9c = 0;
+			this->_6dc.link();
+			this->_c7c[4].x = 0;
+			this->_c7c[4].y = 0;
+			this->_c7c[4].halfWidth = 0x18000;
+			this->_c7c[4].halfHeight = 0x18000;
+			this->_78c.init(this, data_ov079_0217c158, 0);
+			copyRect(this->_78c.rect, this->_c7c[4]);
+			this->_78c._aa = 1;
+			this->_78c._9c = 0;
+			this->_78c.link();
+			this->_c7c[5].x = 0;
+			this->_c7c[5].y = 0;
+			this->_c7c[5].halfWidth = 0x18000;
+			this->_c7c[5].halfHeight = 0x18000;
+			this->_83c.init(this, data_ov079_0217c158, 0);
+			copyRect(this->_83c.rect, this->_c7c[5]);
+			this->_83c._aa = 1;
+			this->_83c._9c = 0;
+			this->_83c.link();
+			this->_d08 = 0;
+			this->_d0c = 0;
+			this->_d10 = 0;
+			this->_d14 = 0;
+			this->_8ec.init(this, data_ov079_0217c158, 0);
+			this->_8ec._aa = 2;
+			setEdges(this->_8ec, this->_d08, this->_d0c, this->_d10, this->_d14);
+			this->_8ec._9c = 1;
+			this->_8ec.link();
+			this->_99c.init(this, data_ov079_0217c158, 0);
+			this->_99c._aa = 2;
+			setEdges(this->_99c, this->_d08, this->_d0c, this->_d10, this->_d14);
+			this->_99c._9c = 1;
+			this->_99c.link();
+			this->_a4c.init(this, data_ov079_0217c158, 0);
+			this->_a4c._aa = 2;
+			setEdges(this->_a4c, this->_d08, this->_d0c, this->_d10, this->_d14);
+			this->_a4c._9c = 1;
+			this->_a4c.link();
+			this->_afc.init(this, data_ov079_0217c158, 0);
+			this->_afc._aa = 2;
+			setEdges(this->_afc, this->_d08, this->_d0c, this->_d10, this->_d14);
+			this->_afc._9c = 1;
+			this->_afc.link();
+			this->_bac.init(this, data_ov079_0217c158, 0);
+			this->_bac._aa = 2;
+			setEdges(this->_bac, this->_d08, this->_d0c, this->_d10, this->_d14);
+			this->_bac._9c = 1;
+			this->_bac.link();
+			this->_e18 = 1;
+		} else {
+			this->func_ov079_0217b9b4(data_ov079_0217c180);
+			this->activeCollider.link();
+		}
+	} else {
+		this->_df8 = 0xc000;
+		this->rotation.y = 0;
+		this->_e00 = -_FixedMul(this->scale.z, 5);
+		this->_c6c.y = _FixedMul(this->scale.y, -0x2000);
+		this->_c6c.halfHeight = _FixedMul(this->scale.y, 0xc000);
+		this->func_ov079_0217b9b4(data_ov079_0217c1b8);
+		this->activeCollider.link();
+	}
+	this->_c6c.x = _FixedMul(this->_e00, this->rotation.y << 12);
+	s16 angle = this->rotation.y;
+	if (angle < 0) {
+		angle = -angle;
+	}
+	this->_c6c.halfWidth = this->_df8 + _FixedMul(this->_e04, angle << 12);
+	copyRect(this->activeCollider.rect, this->_c6c);
+	return true;
 }
 
 void *Object75::create()

@@ -1,6 +1,9 @@
 #include "Object41.hpp"
 #include "../Player/PlayerActor.hpp"
 
+extern u32 data_ov053_0216fb34[];
+extern "C" void func_ov010_020ceae0(void *);
+
 extern const AcConfig data_ov071_02179154;
 
 extern bool (Object41::*data_ov071_021799b0)();
@@ -604,6 +607,35 @@ s32 Object41::onCreate()
 	this->_538 = this->position;
 	this->_508.y += 0x8000;
 	this->func_ov071_021773dc(&data_ov071_021799a8);
+	return true;
+}
+
+s32 Object41::onRender()
+{
+	if (this->_564 != 0) {
+		func_ov010_020ceae0(this);
+		Vec3_32 pos;
+		this->modelAnm.getNodePosition(0, pos);
+		this->_4f8 = pos.sub((Vec3_32s *)&this->position.x);
+		this->_4f8.y -= 0x6000;
+		this->modelAnm.getNodePosition(4, this->_518);
+		this->modelAnm.getNodePosition(3, this->_528);
+	} else {
+		Vec3_32 pos(this->position);
+		Vec3_16 rot(this->rotation);
+		pos.y += this->_554;
+		Actor::wrapPosition(&pos, &rot, 1);
+		u8 flip = 0;
+		if (this->_598 != 1 && this->direction != 0) {
+			flip = 1;
+		}
+		flip |= this->getSpritePriority(0);
+		Vec2_32 scale(0x1000, 0x1000);
+		s16 offset[2];
+		offset[0] = 0;
+		offset[1] = 0;
+		drawSprite(data_ov053_0216fb34[this->_59e], pos.x, pos.y, flip, 0, 3, &scale, (u16)this->rotation.x, (u32)offset, 0);
+	}
 	return true;
 }
 

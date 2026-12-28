@@ -31,11 +31,11 @@ namespace System {
 
 	void setupGameVBlank();
 
-	void programGameVBlank();
+	void switchToGameVBlank();
 
-	void programStageVBlank();
+	void switchToStageVBlank();
 
-	void programTitleScreenVBlank();
+	void switchToTitleScreenVBlank();
 
 
 	void minigamesVBlankHandler();

@@ -72,6 +72,7 @@ public:
 	virtual s32 onRender();
 	bool func_ov010_020e00f8();
 	virtual s32 onCreate();
+	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
 };
 NTR_SIZE_GUARD(Object94, 0x474);
 

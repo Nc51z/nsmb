@@ -60,6 +60,7 @@ public:
 	virtual void entityCollision();
 	bool func_ov010_020e1060(s32);
 	virtual s32 onCreate();
+	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
 };
 NTR_SIZE_GUARD(Goomba, 0x45c);
 

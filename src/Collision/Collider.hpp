@@ -2,10 +2,29 @@
 #include "../Bases/Base.hpp"
 #include "../Vec.hpp"
 
+class CollisionManager;
+
+// Box relative to the owner; the init functions also accept a scale
+struct ColliderRect {
+	s32 left;
+	s32 top;
+	s32 right;
+	s32 bottom;
+};
+
+struct ColliderConfig {
+	ColliderRect rect;
+	void *onContact[3]; // 0x10
+};
+
 class Collider
 {
       public:
-	u8 _pad[0x23];
+	Base *owner; // 0x0
+	Collider *previous; // 0x4
+	Collider *next; // 0x8
+	CollisionManager *contacts[3]; // 0xc
+	void *onContact[3]; // 0x18
 	Vec2_32 a;
 	Vec2_32 b;
 	Vec2_32 c;
@@ -34,8 +53,9 @@ class Collider
 	void unlink();
 	void updatePosition();
 	void link();
-	void init(Base *, Collider **, u32, u32, u32);
+	void init(Base *, Collider **, u32, u8, u32);
 	void initEx(Base *, fx32, fx32, fx32, fx32, void *, void *, void *, u32, u8, Vec2_32 *);
+	void initRect(const ColliderRect *, const Vec2_32 *);
 	void initRect(Vec2_32, Vec2_32, Vec2_32 *);
 	void initRectEx(fx32, fx32, fx32, fx32, Vec2_32 *);
 };

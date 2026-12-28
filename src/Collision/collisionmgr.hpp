@@ -12,7 +12,7 @@ class CollisionManager
 	Vec3_32 *_18;
 	u8 _pad_1c[0x8];
 	void *__1;
-	u8 _pad1[0x4];
+	CollisionManager *_28; // next contact of the same collider
 	CollisionManager *_2c;
 	CollisionManager *__2;
 	u8 _pad2[0x20];

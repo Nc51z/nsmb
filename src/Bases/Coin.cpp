@@ -16,6 +16,10 @@ const s32 data_ov010_0212166c[3] = {0x0, 0x30000, 0x18000};
 const s32 data_ov010_02121678[3] = {0x0, 0x0, 0x10000};
 const s32 data_ov010_02121644[2] = {0x1000, 0xFFFFF000};
 
+extern const s16 data_ov010_02121634[];
+extern const s32 data_ov010_021216d8[5];
+extern const s32 data_ov010_02121700[8];
+
 void *Coin::create()
 {
 	return new Coin();
@@ -222,12 +226,165 @@ bool Coin::func_ov010_020d9890()
 	return true;
 }
 
+// Coin thrown up by a block, bouncing until it stops
 bool Coin::func_ov010_020d9634()
 {
+	if (this->_4e4 == 0) {
+		this->_4e4 += 1;
+		this->minVelocity.x = 0x4000;
+		this->minVelocity.y = -0x8000;
+		this->minVelocity.z = 0;
+		this->accelV = -0x280;
+		if (this->coinType == 5) {
+			this->velocity.x = 0;
+			this->velocity.y = 0x3000;
+			this->velocity.z = 0;
+		} else {
+			u32 random = StageEntity::random() >> 16;
+			s32 speed = this->_4b4 & random;
+			if ((u32)speed >= this->_4bc) {
+				speed -= this->_4b8;
+			}
+			if (random & 1) {
+				speed = -speed;
+			}
+			if (this->coinType == 0xb) {
+				this->velocity.x = speed;
+				this->velocity.y = data_ov010_02121700[(random >> 4) & 7] + 0x2000;
+				this->velocity.z = 0;
+			} else {
+				this->velocity.x = speed;
+				this->velocity.y = data_ov010_02121700[(random >> 4) & 7] + 0x1000;
+				this->velocity.z = 0;
+			}
+		}
+		this->collisionMgr.func_ov000_020ab010(this, &data_ov010_02121684, &data_ov010_02121690, &data_ov010_0212169c, 0);
+		this->_4dc = 0;
+		this->_2c6 |= 4;
+	} else if (this->_4e4 != ~0) {
+		bool rising = 0;
+		if (this->_4dc == 0) {
+			rising = this->velocity.y > 0;
+		}
+		if (!rising && this->func_ov010_020d9c78()) {
+			return true;
+		}
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (this->updateBottomSensors() != 0) {
+			this->velocity.y = 0;
+			if (this->_4dc < 3) {
+				this->_4dc = this->_4dc + 1;
+				if (this->_4dc == 1) {
+					func_02012398(0x170, &this->position);
+				}
+				this->velocity.y = data_ov010_021216b4[this->_4dc];
+			} else {
+				this->velocity.x = 0;
+			}
+		}
+		if (this->collisionMgr.func_ov000_020aa990(0)) {
+			this->velocity.y = -0x2000;
+		}
+		if (this->collisionMgr.func_01ffe778(0, 0)) {
+			this->velocity.x = -this->velocity.x;
+		}
+		this->func_ov000_0209c820(-0x280);
+		this->func_ov010_020d9b84();
+	}
+	return true;
 }
 
+static inline u16 absoluteAngle(s16 angle)
+{
+	return angle < 0 ? (s16)-angle : angle;
+}
+
+static inline u32 slopeLevel(u16 angle)
+{
+	if (angle >= 0x2d16) {
+		return 0;
+	}
+	if (angle >= 0x2000) {
+		return 1;
+	}
+	if (angle >= 0x12ea) {
+		return 2;
+	}
+	if (angle >= 0x9fb) {
+		return 3;
+	}
+	return 4;
+}
+
+// Coin lost by the player, rolling down the slopes
 bool Coin::func_ov010_020d93b4()
 {
+	if (this->_4e4 == 0) {
+		this->_4e4 += 1;
+		this->minVelocity.x = 0x4000;
+		this->minVelocity.y = -0x8000;
+		this->minVelocity.z = 0;
+		this->accelV = -0x280;
+		u32 random = StageEntity::random() >> 16;
+		s32 speed = this->_4b4 & random;
+		if ((u32)speed >= this->_4bc) {
+			speed -= this->_4b8;
+		}
+		if (random & 1) {
+			speed = -speed;
+		}
+		this->velocity.x = speed;
+		this->velocity.y = 0;
+		this->velocity.z = 0;
+		this->accelH = 0;
+		this->collisionMgr.func_ov000_020ab010(this, &data_ov010_02121684, 0, &data_ov010_0212169c, 0);
+		this->_4dc = 0;
+		this->_2c6 |= 4;
+	} else if (this->_4e4 != ~0) {
+		if (this->func_ov010_020d9c78()) {
+			return true;
+		}
+		this->updateHorizontalVelocity();
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		u32 ground = this->updateBottomSensors();
+		if (ground != 0) {
+			this->velocity.y = 0;
+			if (this->_4dc < 3) {
+				this->_4dc = this->_4dc + 1;
+				if (this->_4dc == 1) {
+					func_02012398(0x170, &this->position);
+				}
+				this->velocity.y = data_ov010_021216b4[this->_4dc];
+				this->velocity.x >>= 1;
+			} else if (this->_4dc == 3) {
+				this->_4dc = this->_4dc + 1;
+				this->velocity.x = 0;
+			} else {
+				s16 angle;
+				if (ground & 0x400) {
+					angle = this->platformMgr._2c;
+				} else {
+					angle = this->collisionMgr._8c;
+				}
+				u32 level = slopeLevel(absoluteAngle(angle));
+				if (angle < 0) {
+					this->accelH = 0x100;
+					this->minVelocity.x = data_ov010_021216d8[level];
+				} else {
+					this->accelH = 0x100;
+					this->minVelocity.x = -data_ov010_021216d8[level];
+				}
+			}
+		}
+		if (this->collisionMgr.func_01ffe778(0, 0)) {
+			this->velocity.x = -this->velocity.x;
+		}
+		this->func_ov000_0209c820(-0x280);
+		this->func_ov010_020d9b84();
+	}
+	return true;
 }
 
 bool Coin::func_ov010_020d923c()
@@ -287,42 +444,34 @@ bool Coin::func_ov010_020d91f4()
 	return true;
 }
 
+// Coins thrown one after the other
 bool Coin::func_ov010_020d9004()
 {
-	s32 uVar2;
-	s32 uVar1;
-	s32 uVar3;
-	Vec3_32 local_18;
-
 	if (this->_4e4 == 0) {
-		this->_4e4 = 1;
-		// uVar1 = (s32)data_02080304[((int)data_ov010_02121634[this->_4eb] >> 4) * 2 + 1];
-		//(this->velocity).x = uVar1 * 0x800 + 0x800U >> 0xc | (((uVar1 >> 0x1f) << 0xb | (uint)uVar1 >> 0x15) + (uint)(0xfffff7ff < (uint)(uVar1 * 0x800))) * 0x100000;
-		// uVar3 = (s32)data_02080304[((int)data_ov010_02121634[this->_4eb] >> 4) * 2];
-		//(this->velocity).y = -(uVar3 * 0x800 + 0x800U >> 0xc | (((uVar3 >> 0x1f) << 0xb | (uint)uVar3 >> 0x15) + (uint)(0xfffff7ff < (uint)(uVar3 * 0x800))) * 0x100000);
-		if (this->direction != '\0') {
-			(this->velocity).x = -(this->velocity).x;
+		this->_4e4 += 1;
+		this->velocity.x = _FixedMul(_FixedCos(data_ov010_02121634[this->_4eb]), 0x800);
+		this->velocity.y = -_FixedMul(_FixedSin(data_ov010_02121634[this->_4eb]), 0x800);
+		if (this->direction != 0) {
+			this->velocity.x = -this->velocity.x;
 		}
 		this->_3f8.x = this->position.x;
 		this->_3f8.y = this->position.y;
 		this->_3f8.z = this->position.z;
-		this->_3f8.x = this->_3f8.x + -0x8000;
-		this->_3f8.y = this->_3f8.y + 0x10000;
-	} else if (this->_4e4 != 0) {
+		this->_3f8.x -= 0x8000;
+		this->_3f8.y += 0x10000;
+	} else if (this->_4e4 != ~0) {
 		this->func_ov010_020d9c78();
-		this->Actor::applyVelocity();
+		this->applyVelocity();
 		this->func_ov010_020d9acc();
 		if (this->_4ea != 0) {
-			Vec3_32 local_18;
-			local_18.z = (this->_3f8).z;
-			if (this->direction == 0) {
-				uVar2 = -data_ov010_0212166c[this->_4ea];
+			Vec3_32 pos(this->_3f8);
+			if (this->direction != 0) {
+				pos.x += data_ov010_0212166c[this->_4ea];
 			} else {
-				uVar2 = data_ov010_0212166c[this->_4ea];
+				pos.x -= data_ov010_0212166c[this->_4ea];
 			}
-			local_18.x = this->_3f8.x + uVar2;
-			local_18.y = this->_3f8.y + data_ov010_02121678[this->_4ea];
-			Actor::spawnActor(0x42, (this->_4ea - 1) * 0x100 | 1, &local_18, 0, 0, 0);
+			pos.y += data_ov010_02121678[this->_4ea];
+			Actor::spawnActor(0x42, ((this->_4ea - 1) << 8) | 1, &pos, 0, 0, 0);
 			this->_4ea -= 1;
 		}
 	}

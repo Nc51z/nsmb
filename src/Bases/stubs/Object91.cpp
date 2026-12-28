@@ -1,6 +1,11 @@
 #include "Object91.hpp"
 #include "../Player/PlayerActor.hpp"
 
+static inline bool isInState(Object91 *actor, bool (Object91::**state)())
+{
+	return actor->_4cc == state;
+}
+
 extern const AcConfig data_ov036_02143590;
 extern u8 data_ov036_02143584[];
 extern u8 data_ov036_02143578[];
@@ -547,6 +552,107 @@ bool Object91::func_ov036_021425bc()
 		this->modelAnm.update();
 	}
 	return true;
+}
+
+void Object91::damagePlayer(ActiveCollider *collider, PlayerBase *player)
+{
+	u8 special = false;
+	s32 height = 0x480;
+	if ((player->_778 & 0x800000) != 0) {
+		height = 0;
+		special = true;
+	}
+	switch (this->func_ov000_0209a80c(collider, height, 1, 1)) {
+	default: {
+		this->activeCollider._26 &= ~3;
+		this->_4ec = 0;
+		bool rolling = false;
+		if (this->_4cc == &data_ov036_021438e0) {
+			rolling = true;
+		}
+		if (rolling) {
+			this->_4ec = 1;
+		}
+		if (special) {
+			this->_4ec = 2;
+		}
+		this->_4d0 = this->_4cc;
+		this->func_ov036_02143474(&data_ov036_021438c0);
+		s32 speed = 0x5000;
+		s32 fastSpeed = 0x7000;
+		if (this->_3eb != 0) {
+			speed = 0x5800;
+			fastSpeed = 0x7000;
+		}
+		if (this->_3eb != 0) {
+			if (special) {
+				this->_4e8 = 0x7a0;
+			} else {
+				this->_4e8 = 0x850;
+			}
+		} else {
+			this->_4e8 = 0x500;
+		}
+		if (special) {
+			Vec3_32 pos;
+			pos.set((player->activeCollider._30.x + collider->_30.x) >> 1, (player->activeCollider._30.y + collider->_30.y) >> 1, 0x200000);
+			func_02022b64(0xb6, &pos);
+			func_02022b64(0xb7, &pos);
+			func_02022b64(0xb8, &pos);
+			func_02022b64(0xb9, &pos);
+		}
+		if (this->_4ec == 0) {
+			if (player->position.x >= this->position.x) {
+				this->velocity.x = -speed;
+			} else {
+				this->velocity.x = speed;
+			}
+			this->accelH = this->_4e8;
+		} else {
+			if (this->_4ec == 1) {
+				if (player->position.x >= this->position.x) {
+					this->_4e0 = -speed;
+				} else {
+					this->_4e0 = speed;
+				}
+			} else {
+				if (player->position.x >= this->position.x) {
+					this->_4e0 = -fastSpeed;
+				} else {
+					this->_4e0 = fastSpeed;
+				}
+			}
+			this->_4e4 = this->_4e8;
+			this->velocity.x = 0;
+			this->accelH = 0;
+		}
+		Vec3_32 *velocity = &player->velocity;
+		player->velocity.set(0, velocity->y, velocity->z);
+		player->velH = 0;
+		break;
+	}
+	case 2:
+		break;
+	case 0: {
+		u8 side = (u32)(collider->_3c & 0x80000000) >> 31;
+		if (this->stopPlayerInShell(collider, (PlayerActor *)player)) {
+			if (this->direction != side && !isInState(this, &data_ov036_021438c8)) {
+				this->func_ov036_02143474(&data_ov036_021438c8);
+			}
+		} else if (player->virt_25(this, 0, 0x4000, 0)) {
+			this->direction = this->isInFrontOfTarget(player);
+			this->rotation.y = data_ov000_020c4ec8[this->direction];
+			if (!isInState(this, &data_ov036_021438b8)) {
+				this->_4f4 = 0x38;
+				this->func_ov036_02143474(&data_ov036_021438b8);
+				this->_4f6 = 0x40;
+				this->velocity.x = 0;
+				this->_4dc = 0xc0000;
+			}
+		}
+		break;
+	}
+	}
 }
 
 void *Object91::create()

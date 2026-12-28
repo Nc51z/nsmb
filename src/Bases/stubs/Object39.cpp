@@ -2,6 +2,44 @@
 #include "Object40.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern bool (Object39::*data_ov066_02178ab8)(s32);
+extern bool (Object39::*data_ov066_02178a78)(s32);
+extern s32 data_ov000_020cad74[];
+
+extern bool (Object39::*data_ov066_02178a98)(s32);
+extern bool (Object39::*data_ov066_02178a88)(s32);
+extern bool (Object39::*data_ov066_02178aa8)(s32);
+extern bool (Object39::*data_ov066_02178a80)(s32);
+extern bool (Object39::*data_ov066_02178ae0)(s32);
+extern "C" void func_020433f8(s16 *, s32, s32);
+static inline bool isState(Object39 *actor, bool (Object39::*state)(s32))
+{
+	return actor->_570 == state;
+}
+static inline bool isMini(PlayerBase *player)
+{
+	return player->powerup == 3;
+}
+static inline bool isType6(PlayerBase *player)
+{
+	return player->_7a9 == 6;
+}
+static inline void scaleRect(FxRect &rect, const FxRect &base, const Vec3_32 &scale)
+{
+	s32 scaleX = scale.x;
+	s32 x = _FixedMul(base.x, scaleX);
+	s32 scaleY = scale.y;
+	rect.x = x;
+	rect.y = _FixedMul(base.y, scaleY);
+	rect.halfWidth = _FixedMul(base.halfWidth, scaleX);
+	rect.halfHeight = _FixedMul(base.halfHeight, scaleY);
+}
+static inline void setScale(Object39 *actor, const AcConfig &config, s32 scale)
+{
+	actor->scale.set(scale);
+	scaleRect(actor->activeCollider.rect, config.rect, actor->scale);
+}
+
 extern u8 data_ov066_021788a4[];
 extern bool (Object39::*data_ov066_02178a90)(s32);
 extern bool (Object39::*data_ov066_02178ac0)(s32);
@@ -599,6 +637,328 @@ bool Object39::func_ov066_02177dc8(s32)
 		this->modelAnm[0].update();
 		this->modelAnm[1].update();
 		this->animationCtrl.update();
+	}
+	return true;
+}
+
+void Object39::damagePlayer(ActiveCollider *collider, PlayerBase *player)
+{
+	if (isType6(player)) {
+		this->_3c6[player->linked_player] = 0x20;
+		return;
+	}
+	if (isMini(player)) {
+		if (this->scale.x < 0x1000) {
+			return;
+		}
+		this->linked_player = player->linked_player;
+		this->_3ee = this->isBehindTarget(player);
+		this->StageEntity::_26();
+		return;
+	}
+	if (isState(this, data_ov066_02178a98)) {
+		this->_3c6[player->linked_player] = 0;
+		if (this->position.y + 0x2000 < player->position.y) {
+			return;
+		}
+		if (player->velocity.y >= 0) {
+			return;
+		}
+		if ((player->_788 & 1) != 0) {
+			return;
+		}
+		if (!player->virt_40()) {
+			return;
+		}
+		if (player->_754 != 0) {
+			return;
+		}
+		player->_754 = this->guid;
+		player->_780 |= 0x100000;
+		this->_5e2 = player->linked_player;
+		this->func_ov066_021785cc(data_ov066_02178a88, 0);
+		return;
+	}
+	if (isState(this, data_ov066_02178aa8)) {
+		if ((player->_788 & 1) != 0) {
+			return;
+		}
+		if (this->scale.x <= 0x800) {
+			return;
+		}
+		switch (this->func_ov000_0209a80c(collider, 0x480, 1, 0)) {
+		case 1:
+			if ((this->_5e0 & 2) == 0) {
+				this->linked_player = player->linked_player;
+				this->collisionType |= 0x2000;
+			}
+			break;
+		case 0:
+			break;
+		}
+		return;
+	}
+	if (isState(this, data_ov066_02178a80)) {
+		return;
+	}
+	switch (this->func_ov000_0209a80c(collider, 0x480, 1, 0)) {
+	case 1:
+		if ((this->_5e0 & 2) == 0) {
+			this->linked_player = player->linked_player;
+			this->collisionType |= 0x2000;
+		}
+		break;
+	case 0:
+		if (player->getShellStatus() != 1) {
+			player->virt_25(this, 0, 0x4000, 0);
+		}
+		break;
+	}
+}
+
+bool Object39::func_ov066_0217784c(s32)
+{
+	if (this->_5df == 0) {
+		this->_2c6 |= 0x120;
+		this->_5e2 = -1;
+		this->_5d8 = 0x60;
+		this->_2c6 |= 0x80;
+		this->_5df++;
+	} else if (this->_5df == -1) {
+		this->_2c6 &= ~0x80;
+	} else {
+		if (this->_5d4 < 0x2280 && this->func_ov066_021779e4()) {
+			this->destroy(this->_3e4);
+			return true;
+		}
+		if (this->scale.x < 0x1000) {
+			s32 scale = this->scale.x + 0x40;
+			if (scale > 0x1000) {
+				scale = 0x1000;
+			}
+			setScale(this, data_ov066_021788b0, scale);
+		}
+		this->applyVelocity();
+		if (this->_5d8 != 0) {
+			this->_5d8--;
+		} else {
+			func_020433f8(&this->rotation.y, 0, 0xc0);
+		}
+		this->modelAnm[0].frameController.update();
+	}
+	return true;
+}
+
+bool Object39::func_ov066_02178088(s32)
+{
+	s32 x;
+	s32 y;
+	s8 index = this->func_ov066_02176930(this->_5dc, &x, &y)->linked_player;
+	if (this->_5df == 0) {
+		this->modelAnm[1].init(0, 0, 0x800, 0);
+		this->_5e3 = 0;
+		if (this->position.x > data_ov000_020cae1c[index] + (data_ov000_020cada4[index] >> 1)) {
+			this->minVelocity.x = data_ov066_0217889c[1];
+		} else {
+			this->minVelocity.x = data_ov066_0217889c[0];
+		}
+		this->velocity.x = -this->minVelocity.x;
+		this->accelH = 0x120;
+		scaleRect(this->activeCollider.rect, data_ov066_021788b0.rect, this->scale);
+		this->activeCollider._26 &= ~0x93;
+		func_02012398(0x7d, &this->position);
+		this->_5df++;
+	} else if (this->_5df != -1) {
+		this->updateHorizontalVelocity();
+		this->applyVelocity();
+		Vec3_32 *movement = &data_ov000_020caed8[index];
+		this->position.x += movement->x;
+		if (this->velocity.x == this->minVelocity.x) {
+			if (this->_5e3 < 3) {
+				this->_5e3++;
+			}
+			if (this->position.x > data_ov000_020cae1c[index] + (data_ov000_020cada4[index] >> 1)) {
+				this->minVelocity.x = data_ov066_0217889c[1];
+			} else {
+				this->minVelocity.x = data_ov066_0217889c[0];
+			}
+			this->accelH -= 0x60;
+			if (this->accelH < 0x60) {
+				this->accelH = 0x60;
+			}
+		}
+		func_02043604(&this->rotation.y, func_02043b6c(x, -y), 0x10, 0x200);
+		s32 scale = this->scale.x + 0x20;
+		if (scale > 0x1000) {
+			scale = 0x1000;
+			if (this->_5e3 == 3) {
+				setScale(this, data_ov066_021788b0, scale);
+				this->func_ov066_021785cc(data_ov066_02178ae0, 0);
+				return true;
+			}
+		} else if (scale > 0x800) {
+			this->activeCollider._26 |= 0x93;
+		}
+		setScale(this, data_ov066_021788b0, scale);
+		this->modelAnm[0].frameController.update();
+		this->modelAnm[1].frameController.update();
+		this->animationCtrl.update();
+	}
+	return true;
+}
+
+bool Object39::func_ov066_02177260(s32)
+{
+	PlayerBase *player = (PlayerBase *)Game::getPlayer(this->_5e2);
+	CollisionManager *collision = &player->collisionMgr;
+	player->_780 |= 0x200000;
+	if (this->_5df == 0) {
+		func_02022b64(0xcb, &this->position);
+		data_ov000_020caccc[player->linked_player] = 1;
+		Vec3_32 *position = &player->position;
+		this->position.x = position->x;
+		this->position.y = position->y;
+		this->position.z = position->z;
+		Vec3_16 *rotation = &player->rotation;
+		this->rotation.x = rotation->x;
+		this->rotation.y = rotation->y;
+		this->rotation.z = rotation->z;
+		player->velH = 0;
+		this->direction = player->direction;
+		this->velocity.y = -0x1800;
+		this->_2c6 |= 0x80;
+		this->_5df++;
+	} else if (this->_5df == -1) {
+		this->_5e2 = -1;
+		player->_780 &= ~0x100000;
+		player->_754 = 0;
+		data_ov000_020caccc[player->linked_player] = 0;
+		this->position.z = 0x80000;
+		this->_2c6 &= ~0x80;
+	} else {
+		if (this->func_ov066_021779e4()) {
+			this->_5e2 = -1;
+			player->_780 &= ~0x100000;
+			player->_754 = 0;
+			this->destroy(this->_3e4);
+			return true;
+		}
+		if (player->_754 != this->guid) {
+			this->func_ov066_021785cc(data_ov066_02178ab8, 0);
+			return true;
+		}
+		if (this->scale.x < 0x1000) {
+			s32 scale = this->scale.x + 0x40;
+			if (scale > 0x1000) {
+				scale = 0x1000;
+			}
+			setScale(this, data_ov066_021788b0, scale);
+		}
+		if ((collision->_rawr & 0x1f40) != 0) {
+			if (isMini(player)) {
+				this->func_ov066_021785cc(data_ov066_02178a78, 0);
+				return true;
+			}
+			if (this->velocity.y < 0) {
+				this->velocity.y = 0;
+				if (collision->func_ov000_020a8140() != 0x3000) {
+					this->position.y = player->position.y;
+				} else {
+					this->position.y = -(-player->position.y & -0x10000);
+				}
+			}
+		}
+		if ((player->_788 & 0xc00) != 0) {
+			this->velocity.x = 0;
+			this->position.x = player->position.x;
+		}
+		if ((player->_788 & 2) != 0) {
+			this->velocity.y = 0;
+			this->position.y = player->position.y;
+		}
+		if (player->_7a0 != 0) {
+			if (isMini(player)) {
+				this->accelV = -0x100;
+				this->minVelV = -0x1300;
+			} else if (player->func_ov011_0212c8ec()) {
+				this->accelV = -0x100;
+				this->minVelV = 0xd00;
+			} else if (player->func_ov011_0212c8dc()) {
+				this->accelV = -0x100;
+				this->minVelV = -0x1300;
+			} else {
+				this->accelV = -0x80;
+				this->minVelV = -0x300;
+			}
+			if (player->func_ov011_0212c8cc()) {
+				this->direction = 1;
+				this->accelH = 0x100;
+				this->minVelocity.x = -0x1000;
+			} else if (!player->func_ov011_0212c8bc()) {
+				this->accelH = 0x80;
+				this->minVelocity.x = 0;
+			} else {
+				this->direction = 0;
+				this->accelH = 0x100;
+				this->minVelocity.x = 0x1000;
+			}
+		} else {
+			this->accelH = 0x80;
+			this->accelV = -0x80;
+			this->minVelocity.x = 0;
+			this->minVelV = -0x300;
+		}
+		if (this->direction == 1) {
+			this->rotation.y -= 0x200;
+			if (this->rotation.y < -0x2000) {
+				this->rotation.y = -0x2000;
+			}
+		} else {
+			this->rotation.y += 0x200;
+			if (this->rotation.y > 0x2000) {
+				this->rotation.y = 0x2000;
+			}
+		}
+		this->updateHorizontalVelocity();
+		this->StepVelocityYClamped();
+		this->applyVelocity();
+		s32 left = data_ov000_020cae1c[this->_5e2];
+		if (left > this->position.x) {
+			this->position.x = left;
+			if (this->velocity.x < 0) {
+				this->velocity.x = 0;
+			}
+		} else {
+			s32 right = left + data_ov000_020cada4[this->_5e2];
+			if (right < this->position.x) {
+				this->position.x = right;
+				if (this->velocity.x > 0) {
+					this->velocity.x = 0;
+				}
+			}
+		}
+		if (data_ov000_020ca2b4 != 0 && this->position.x > (s32)data_ov000_020ca2b4) {
+			this->position.x = data_ov000_020ca2b4;
+			if (this->velocity.x > 0) {
+				this->velocity.x = 0;
+			}
+		}
+		if (-Game::cameraY[this->_5e2] < this->position.y + 0x10000) {
+			this->position.y = -0x10000 - data_ov000_020cad74[this->_5e2];
+			if (this->velocity.y > 0) {
+				this->velocity.y = 0;
+			}
+		}
+		Vec3_32 *position = &player->position;
+		position->x = this->position.x;
+		position->y = this->position.y;
+		position->z = this->position.z;
+		Vec3_16 *rotation = &player->rotation;
+		rotation->x = this->rotation.x;
+		rotation->y = this->rotation.y;
+		rotation->z = this->rotation.z;
+		player->direction = this->direction;
+		this->modelAnm[0].frameController.update();
 	}
 	return true;
 }

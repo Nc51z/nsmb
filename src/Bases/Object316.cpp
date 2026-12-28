@@ -179,18 +179,20 @@ void StageCamera::func_ov010_020ce238()
 
 void StageCamera::func_ov010_020ce304()
 {
-	u32 player = data_02085a7c;
-	s32 right = data_ov000_020cada4[player];
-	s32 top = Game::cameraZoomY[player];
-	s32 y = Game::cameraY[player];
-	Vec3_32 target = this->func_ov010_020cdeb0(roundUp(data_ov000_020cae1c[player]), -(top + roundUp(y)), 0);
+	u32 playerID = data_02085a7c;
+	s32 width = data_ov000_020cada4[playerID];
+	s32 height = Game::cameraZoomY[playerID];
+	s32 y = (Game::cameraY[playerID] + 0xfff) & -0x1000;
+	y = -(height + y);
+	s32 x = (data_ov000_020cae1c[playerID] + 0xfff) & -0x1000;
+	Vec3_32 target = this->func_ov010_020cdeb0(x, y, 0);
 	this->target.set(target.x, target.y, target.z);
-	Vec3_32 position(0, 0, 0x400000);
-	position.x += target.x;
-	position.y += target.y;
-	position.z += target.z;
-	this->position.set(position.x, position.y, position.z);
-	this->func_ov010_020cddf4(top, 0, 0, right, data_ov000_020cadb4[player]);
+	Vec3_32 offset(0, 0, 0x400000);
+	offset.x += target.x;
+	offset.y += target.y;
+	offset.z += target.z;
+	this->position.set(offset.x, offset.y, offset.z);
+	this->func_ov010_020cddf4(height, 0, 0, width, data_ov000_020cadb4[playerID]);
 }
 
 void StageCamera::func_ov010_020ce428()

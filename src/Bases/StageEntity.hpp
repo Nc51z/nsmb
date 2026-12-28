@@ -140,7 +140,8 @@ public:
 	UnkTouch16 _2ec[2]; /* 0x2EC */
 	Vec3_32 _30c; /* 0x30C */
 	Vec3_32 _31c; /* 0x31C */
-	u8 _pad2[8];
+	u8 _pad2[4];
+	s32 _330; /* 0x330 */
 	u64 _334; /* 0x334 */
 	u16 _33c; /* 0x33C */
 	u8 _pad99[2];
@@ -231,8 +232,8 @@ public:
 	void destroy(bool);
 	void updateBounce(s32, s32, s32);
 	static void damagePlayerCallback(ActiveCollider *, ActiveCollider *); // These callbacks should not be static, set as static temporarily to match code.
-	static void damageEntityCallback(ActiveCollider *);
-	static void shellCallback(ActiveCollider *);
+	static void damageEntityCallback(ActiveCollider *, ActiveCollider *);
+	static void shellCallback(ActiveCollider *, ActiveCollider *);
 	static void simpleCallback(ActiveCollider *, ActiveCollider *);
 	static bool spawnBrokenPipe(s32, s32, u32, u32, u8, u8, s8);
 	static u8 func_ov000_0209aad0(Vec3_32 *, u32, u32);
@@ -263,15 +264,16 @@ public:
 	static u32 func_ov000_0209ece4(u32, u32);
 	static void func_ov000_0209c350();
 	static void func_ov000_0209ba94(UnkTileScan *, u32, u32);
+	static bool func_ov000_0209e7d0(s32, s32, u32, u32, u8, u8, s8, u8);
 	static bool func_ov000_0209e660(s32, s32, u32, u32, u8, s8, u8);
 	void func_ov000_0209a5bc(PlayerBase *, s32, u32);
 	static StageEntity *func_ov000_0209c178(u32, u32, Vec3_32 *);
 	static void func_ov000_0209e038();
 	Actor *func_ov000_0209e49c(Vec3_32 *, u32, u32, u32, u8, u8);
 	static bool func_ov000_0209ae88(Vec3_32 *, FxRect *, u8);
-	static bool func_ov000_0209ec28(PlayerBase *, s32, s32, u32, u8, u8);
-	static void func_ov000_0209ee64(s32, s32, u32, u32, u8, s8, u16);
-	static void func_ov000_0209eefc(s32, s32, u32, u32, u8, s8, u16);
+	static bool func_ov000_0209ec28(PlayerBase *, s32, s32, u8, u8, u8);
+	static void func_ov000_0209ee64(s32, s32, u8, u32, u8, s8, u16);
+	static void func_ov000_0209eefc(s32, s32, u8, u32, u8, s8, u16);
 	static void func_ov000_0209ab04(s32, s32);
 	static void func_ov000_0209b764();
 	static void func_ov000_0209b7e8(u32);

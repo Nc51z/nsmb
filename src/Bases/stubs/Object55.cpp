@@ -1,6 +1,15 @@
 #include "Object55.hpp"
 #include "../Player/PlayerActor.hpp"
 
+static inline bool isInState(Object55 *actor, bool (Object55::**state)())
+{
+	return actor->_69c == state;
+}
+static inline const Vec3_32s *toFixed(const Vec3_32 *vec)
+{
+	return (const Vec3_32s *)&vec->x;
+}
+
 extern "C" void func_02045abc(Vec3_32 *, s32);
 static inline s32 absolute(s32 value)
 {
@@ -639,6 +648,35 @@ bool Object55::func_ov024_0213c710()
 		}
 	}
 	return true;
+}
+
+void Object55::_30()
+{
+	if (!isInState(this, &data_ov024_0213fa88) && !isInState(this, &data_ov024_0213fa70) && !isInState(this, &data_ov024_0213fa80)) {
+		return;
+	}
+	PlayerBase *player = (PlayerBase *)Game::getPlayer(this->linked_player);
+	Vec3_32 pos(this->position);
+	Vec3_32 *offset = &this->centerOffset;
+	if (player->_7b7 < 10) {
+		player->_7b7++;
+	}
+	player->_7b8++;
+	player->_7b8 %= 4;
+	if (player->_7b7 > 8) {
+		player->_7b7 = 8;
+	}
+	this->func_ov000_0209ab90(player->_7b7, 0, 0x18000, player->linked_player);
+	// Skip the vtable of the vector
+	Vec3_32s *target = (Vec3_32s *)((s32 *)&pos + 1);
+	Nitro::Math_AddVec3_32s(target, (Vec3_32s *)&offset->x, target);
+	func_02012398(0x70, &pos);
+	this->_6a0 = this->_69c;
+	if (this->_6ba == 0) {
+		this->_6ae = 1;
+	}
+	this->func_ov024_0213d6dc(&data_ov024_0213fa78);
+	func_02012398(0x88, &pos);
 }
 
 void *Object55::create()
