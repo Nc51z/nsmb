@@ -54,7 +54,6 @@ void *func_02061f2c();
 void *func_02061f84();
 u32 func_02061ff8();
 void func_02062310(u32, u32, u32, u32, u32);
-void func_02063a88(u32, u32, u32);
 void func_02067258(const void *, void *);
 void func_02061274();
 void func_02061260();
