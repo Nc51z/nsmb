@@ -1,6 +1,8 @@
 #include "Object47.hpp"
 #include "../Player/PlayerActor.hpp"
 
+extern "C" void func_ov010_020f60f0(void *, Vec3_32 *);
+
 extern s16 data_ov100_02188f38[];
 extern s16 data_ov100_02188f3c[];
 extern s32 data_ov100_02188f40[];
@@ -423,6 +425,35 @@ extern "C" void func_ov100_02188ab0(ActiveCollider *collider, ActiveCollider *ot
 			self->_6f6++;
 		}
 	}
+}
+
+s32 Object47::onRender()
+{
+	Vec3_32 pos;
+	s8 index = func_020205ec()->linked_player;
+	if (this->_6ec != 0) {
+		func_ov010_020f60f0(&this->texture, &this->position);
+	} else {
+		pos = this->position;
+		if (data_ov000_020cadb4[index] != data_ov010_0212ae6c[index]) {
+			pos.x += 0x1000;
+			pos.y -= 0x1000;
+		}
+		MTX::setTranslation(Game_modelMatrix, pos.x, pos.y, pos.z);
+		MTX::rotateY(Game_modelMatrix, this->rotation.y);
+		MTX::rotateZ(Game_modelMatrix, this->rotation.z);
+		this->_42c.matrix = Game_modelMatrix;
+		this->_42c.render(&this->scale);
+	}
+	pos = this->_5d0;
+	if (data_ov000_020cadb4[index] != data_ov010_0212ae6c[index]) {
+		pos.x += 0x1000;
+		pos.y -= 0x1000;
+	}
+	MTX::setTranslation(Game_modelMatrix, pos.x, pos.y, pos.z);
+	this->_4bc.matrix = Game_modelMatrix;
+	this->_4bc.render(&this->scale);
+	return true;
 }
 
 void *Object47::create()

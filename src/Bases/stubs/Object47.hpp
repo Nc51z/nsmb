@@ -65,6 +65,7 @@ public:
 	virtual bool onHeapCreated();
 	virtual s32 onCreate();
 	void func_ov100_021882d0();
+	virtual s32 onRender();
 };
 NTR_SIZE_GUARD(Object47, 0x704);
 

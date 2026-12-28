@@ -2,6 +2,9 @@
 #include "../Player/PlayerActor.hpp"
 #include "Object74.hpp"
 
+extern s32 data_ov078_0217b2d4[];
+extern s32 data_ov078_0217b2b0[];
+
 extern s32 data_ov078_0217b2c8[];
 extern s32 data_ov078_0217b2bc[];
 
@@ -170,6 +173,31 @@ bool Object61::func_ov078_0217ac18()
 		}
 	}
 	return true;
+}
+
+Actor *Object61::func_ov078_0217ae78(s32 arg0)
+{
+	Vec3_32 pos;
+	s8 index = ((Actor *)arg0)->linked_player;
+	this->_41e = ((Wifi::random() & 0x7fff) * 3) >> 15;
+	s32 x = data_ov000_020cae1c[index] + data_ov000_020cada4[index] + 0x30000;
+	pos.x = x;
+	s32 y = data_ov078_0217b2d4[this->_41e] - Game::cameraY[index];
+	pos.y = y;
+	pos.z = 0x80000;
+	s32 nextX = pos.x + 0x10000;
+	s32 nextY = pos.y + data_ov078_0217b2b0[this->_41e];
+	u32 options = 2;
+	if (((Wifi::random() & 0x7fff) * 7) >> 15 != 4) {
+		options |= 0x10;
+	} else {
+		options |= 0x2010;
+	}
+	Actor *actor = Actor::spawnActor(0x4a, options, &pos, NULL, NULL, NULL);
+	pos.x = nextX;
+	pos.y = nextY;
+	Actor::spawnActor(0x4a, 0x1012, &pos, NULL, NULL, NULL);
+	return actor;
 }
 
 void *Object61::create()
