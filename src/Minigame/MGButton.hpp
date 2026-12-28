@@ -1,4 +1,5 @@
 #pragma once
+#include "MGSprite.hpp"
 #include "../AAA.hpp"
 #include "../Vec.hpp"
 
@@ -187,7 +188,7 @@ struct TouchState {
 };
 
 extern TouchState data_0208b4c8[];
-extern s32 data_02042590[]; // OAM layouts of the current minigame
+extern MGSprite *data_02042590[]; // sprites of the current minigame
 extern u8 data_0208ae0c;
 extern u8 data_0208b590; // visible planes of the sub screen
 extern u8 data_0208b594; // visible planes of the main screen
@@ -214,9 +215,9 @@ extern "C" {
 	void func_02023bd0();
 	s32 func_02046c78();
 
-	void func_ov130_02126290(s32 oam, s32 x, s32 y);
-	void func_ov130_021262dc(s32 oam, s32 x, s32 y, s32 palette, s32 priority);
-	void func_ov130_02125c28(s32, s32 oam, s32 x, s32 y, s32 palette, s32 priority, s32 scaleX, s32 scaleY, s32 rotation, s32);
+	void func_ov130_02126290(MGSprite *sprites, s32 x, s32 y);
+	void func_ov130_021262dc(MGSprite *sprites, s32 x, s32 y, s32 palette, s32 priority);
+	void func_ov130_02125c28(s32, MGSprite *sprites, s32 x, s32 y, s32 palette, s32 priority, s32 scaleX, s32 scaleY, s32 rotation, s32);
 	void func_ov130_02122780();
 	u32 func_ov130_02122758(s32 player);
 	s32 func_ov130_02123108(s32, s32, s32);

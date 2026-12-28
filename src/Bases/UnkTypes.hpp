@@ -476,27 +476,7 @@ public:
 };
 NTR_SIZE_GUARD(Unk_ov130_0213060c, 0x220);
 
-class Unk_ov127_02099be0 : public MGScene {
-public:
-	u8 _pad_064[0x3c];
-	s32 _0a0; // 0x0a0
-	u8 _pad_0a4[0x4];
-	s32 _0a8; // 0x0a8
-	u8 _pad_0ac[0x14];
-
-	Unk_ov127_02099be0();
-	~Unk_ov127_02099be0();
-};
-NTR_SIZE_GUARD(Unk_ov127_02099be0, 0xc0);
-
-class Unk_ov128_020bb3b4 : public Unk_ov127_02099be0 {
-public:
-	u8 _pad0[0x2460];
-
-	Unk_ov128_020bb3b4();
-	~Unk_ov128_020bb3b4();
-};
-NTR_SIZE_GUARD(Unk_ov128_020bb3b4, 0x2520);
+#include "../Minigame/MGGame.hpp"
 
 class Unk_ov128_020fdf28 : public Unk_ov128_020bb3b4 {
 public:
@@ -600,6 +580,8 @@ NTR_SIZE_GUARD(Unk_ov130_02125b30, 0x38);
 
 class Unk_ov129_020b9754 : public Unk_ov127_02099be0 {
 public:
+	u8 _pad_080[0x40];
+
 	Unk_ov129_020b9754();
 	~Unk_ov129_020b9754();
 };

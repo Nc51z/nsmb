@@ -291,7 +291,7 @@ from:0x0209af58 kind:load to:0x020b22c8 module:overlay(127)
 from:0x0209af5c kind:load to:0x0203bcd4 module:main
 from:0x0209b024 kind:arm_call to:0x02099a00 module:overlay(127)
 from:0x0209b030 kind:load to:0x02080304 module:autoload(2)
-from:0x0209b034 kind:load to:0x02083304 module:autoload(2)
+from:0x0209b034 kind:load to:0x02080304 add:0x3000 module:autoload(2)
 from:0x0209b04c kind:arm_call to:0x0204354c module:autoload(2)
 from:0x0209b064 kind:arm_call to:0x02043464 module:autoload(2)
 from:0x0209b0ac kind:load to:0x020b17a8 module:overlay(127)
