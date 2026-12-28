@@ -122,12 +122,22 @@ public:
 	u32 _14c4; // 0x14c4
 	u8 _pad_14c8[0x4];
 	s32 _14cc; // 0x14cc
-	u8 _pad_14d0[0xe];
+	u8 _pad_14d0[0x8];
+	u16 _14d8; // 0x14d8
+	u16 _14da; // 0x14da
+	u16 _14dc; // 0x14dc
 	u16 _14de; // 0x14de
-	u8 _pad_14e0[0x3];
+	u8 _pad_14e0[0x1];
+	u8 _14e1; // 0x14e1
+	u8 _14e2; // 0x14e2
 	u8 _14e3; // 0x14e3
 	u8 _14e4; // 0x14e4
-	u8 _pad_14e5[0x203];
+	u8 _pad_14e5[0x5];
+	u8 _14ea[127]; // 0x14ea
+	u8 _1569[127]; // 0x1569
+	u8 _15e8[127]; // 0x15e8
+	u8 _1667[127]; // 0x1667
+	u8 _pad_16e6[0x2];
 
 	static void *create();
 	inline Object370() {};
@@ -165,7 +175,7 @@ public:
 	void func_ov129_020f91ac();
 	bool func_ov129_020f805c(u32, u32, u32, u32);
 	void func_ov129_020f62a8(u32, u32, u32, u32);
-	bool func_ov129_020f90c4();
+	void func_ov129_020f90c4();
 };
 NTR_SIZE_GUARD(Object370, 0x16e8);
 

@@ -379,6 +379,44 @@ void Object370::func_ov129_020f91ac()
 	this->func_ov129_020f90c4();
 }
 
+void Object370::func_ov129_020f90c4()
+{
+	this->_14c4 = 0;
+	for (s32 i = 0; i < 0x30; i++) {
+		this->_1bc[i]._00 = 0;
+		this->_1bc[i]._04 = 0;
+		this->_1bc[i]._18 = 0;
+		this->_1bc[i]._1c = 0;
+		this->_1bc[i]._20 = 0;
+		this->_1bc[i]._24 = 0;
+		this->_1bc[i]._34 = 0;
+		this->_1bc[i]._36 = 0;
+		this->_1bc[i]._38 = 0;
+		this->_1bc[i]._39 = 0;
+		this->_1bc[i]._3a = 0;
+	}
+	for (s32 i = 0; i < 0x10; i++) {
+		this->_f7c[i]._16 = 0;
+		this->_f7c[i]._14 = 0;
+	}
+	this->_14d8 = 0;
+	this->_14dc = 0;
+	this->_14e1 = 0;
+	this->_14e2 = 0;
+	this->_14e3 = 0;
+	this->_14e4 = 0;
+	this->_14da = 0;
+	this->func_ov129_020f79ac();
+	this->func_ov129_020f6140();
+	this->func_ov129_020f55d4();
+	for (s32 i = 0; i < 0x7f; i++) {
+		this->_14ea[i] = 0xff;
+		this->_1569[i] = 0xff;
+		this->_15e8[i] = 0xff;
+		this->_1667[i] = 0xff;
+	}
+}
+
 void *Object370::create()
 {
 	return new Object370();

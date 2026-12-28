@@ -1,5 +1,18 @@
 #include "Object374.hpp"
 
+extern Object374::StateFunc data_ov129_02118edc;
+extern Object374::StateFunc data_ov129_02118efc;
+extern Object374::StateFunc data_ov129_02118f04;
+extern Object374::StateFunc data_ov129_02118f14;
+extern Object374::StateFunc data_ov129_02118f24;
+extern Object374::StateFunc data_ov129_02118f2c;
+extern Object374::StateFunc data_ov129_02118f3c;
+extern Object374::StateFunc data_ov129_02118f5c;
+extern Object374::StateFunc data_ov129_02118f64;
+extern Object374::StateFunc data_ov129_02118fac;
+extern "C" bool func_ov130_02122d50();
+extern "C" bool func_ov130_021232a8(s32);
+
 extern s32 data_ov129_0211bc44[];
 extern "C" bool func_ov127_020996ac(s32);
 extern "C" bool func_ov127_0209987c(s32, s32, s32, s32, s32, s32);
@@ -62,6 +75,81 @@ bool Object374::func_ov129_020cc300(u32 arg0)
 		return true;
 	}
 	return false;
+}
+
+void Object374::func_ov129_020c9fe8(u32, u32)
+{
+	this->_82fc--;
+	if (this->_82fc <= 0) {
+		this->_8348 = data_ov129_02118edc;
+	}
+}
+
+void Object374::func_ov129_020ca188()
+{
+	func_ov130_02122d50();
+	for (s32 i = 0; i < 4; i++) {
+		this->_833c[i] = 0;
+		this->_8338[i] = 0;
+	}
+	this->_82fc = 0x20;
+	this->_8348 = data_ov129_02118f3c;
+}
+
+void Object374::func_ov129_020ca2e8()
+{
+	this->_82c8 = 0;
+	data_0208b590 &= ~4;
+	this->_82c0 = 0x3c;
+	this->_8348 = data_ov129_02118f04;
+	this->_82a8 = 0x1e;
+}
+
+void Object374::func_ov129_020ca3d0()
+{
+	this->_8348 = data_ov129_02118f14;
+	this->_82a8 = 0x3c;
+}
+
+void Object374::func_ov129_020ca574()
+{
+	this->_8348 = data_ov129_02118f24;
+	this->_82a0 = -1;
+	this->_82a4 = -1;
+	this->_82a8 = 0x1e;
+}
+
+void Object374::func_ov129_020ca630()
+{
+	this->_8348 = data_ov129_02118f2c;
+}
+
+void Object374::func_ov129_020ca6d4()
+{
+	this->_82c8 = 0;
+	data_0208b590 |= 4;
+	this->_8348 = data_ov129_02118efc;
+}
+
+void Object374::func_ov129_020ca828()
+{
+	this->_82c4 = 0xb4;
+	this->_8348 = data_ov129_02118f5c;
+}
+
+void Object374::func_ov129_020ca850()
+{
+	this->_8348 = data_ov129_02118f64;
+	if (this->_82ac[data_020887f0] == 1) {
+		func_ov130_021232a8(0xfb);
+	} else {
+		func_ov130_021232a8(0xfc);
+	}
+}
+
+void Object374::func_ov129_020cb45c()
+{
+	this->_8348 = data_ov129_02118fac;
 }
 
 void *Object374::create()

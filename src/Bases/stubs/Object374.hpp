@@ -11,6 +11,7 @@ struct Unk_Object374 {
 // MainProfileTable slot 374  |  ov129  |  profile @ 0x02118fd0
 class Object374 : public Unk_ov129_02118440 {
 public:
+	typedef void (Object374::*StateFunc)();
 	Unk_ov127_0209f010 _97c; // 0x97c
 	Unk_ov129_020ccd58 _cec[208]; // 0xcec
 	u8 _pad0[0x1040];
@@ -21,11 +22,24 @@ public:
 	s32 _8224[5]; // 0x8224
 	u8 _pad_8238[0x10];
 	s32 _8248; // 0x8248
-	u8 _pad_824c[0x80];
+	u8 _pad_824c[0x54];
+	s32 _82a0; // 0x82a0
+	s32 _82a4; // 0x82a4
+	s32 _82a8; // 0x82a8
+	s32 _82ac[4]; // 0x82ac
+	u8 _pad_82bc[0x4];
+	s32 _82c0; // 0x82c0
+	s32 _82c4; // 0x82c4
+	s32 _82c8; // 0x82c8
 	Vec2_32 _82cc[4]; // 0x82cc
-	u8 _pad_82fc[0x46];
+	s32 _82fc; // 0x82fc
+	u8 _pad_8300[0x38];
+	u8 _8338[4]; // 0x8338
+	u8 _833c[4]; // 0x833c
+	u8 _pad_8340[0x2];
 	u8 _8342; // 0x8342
-	u8 _pad_8343[0xd];
+	u8 _pad_8343[0x5];
+	StateFunc _8348; // 0x8348
 
 	static void *create();
 	inline Object374() {};
@@ -43,6 +57,17 @@ public:
 
 	bool func_ov129_020cc300(u32);
 	bool func_ov129_020cc260(u32);
+
+	void func_ov129_020c9fe8(u32, u32);
+	void func_ov129_020ca188();
+	void func_ov129_020ca2e8();
+	void func_ov129_020ca3d0();
+	void func_ov129_020ca574();
+	void func_ov129_020ca630();
+	void func_ov129_020ca6d4();
+	void func_ov129_020ca828();
+	void func_ov129_020ca850();
+	void func_ov129_020cb45c();
 };
 NTR_SIZE_GUARD(Object374, 0x8350);
 
