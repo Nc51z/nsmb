@@ -1369,11 +1369,11 @@ s32 WorldmapScene::onCreate() {
 	}
 
 	data_ov008_020ee3f4 = FS::Cache::loadFile(func_02017190(0), false);
+	WM::dialogMsgID = -1;
 	data_ov008_020ee380 = 0;
 	if (save.game.completion & 0x20) {
 		data_ov008_020ee380 = 1;
 	}
-	WM::dialogMsgID = -1;
 	this->selectionMax = data_ov008_020e5a30[data_ov008_020ee380];
 	data_ov008_020ee58c.func_020144a8();
 	data_ov008_020ee58c.func_0201443c();
@@ -1632,8 +1632,9 @@ void WorldmapScene::func_ov008_020d0a58() {
 		drawCell(this->cells + 45 + i, NULL, 0, 0);
 	}
 
-	u32 frame = this->frame++ / 3;
-	drawCell(this->cells + 56 + save.game.currentWorld, NULL, data_ov008_020e2d70[frame % 7], 0);
+	u32 frame = (this->frame / 3) % 7u;
+	this->frame++;
+	drawCell(this->cells + 56 + save.game.currentWorld, NULL, data_ov008_020e2d70[frame], 0);
 
 	for (s32 i = 0; i < 8; i++) {
 		Vec2_32 scale = getWorldScale(i);
