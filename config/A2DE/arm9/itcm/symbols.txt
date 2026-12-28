@@ -128,7 +128,7 @@ Nitro::Math_func_01ffcde0 kind:function(arm,size=0x50) addr:0x01ffcde0
 Nitro::Math_func_01ffce30 kind:function(arm,size=0x44) addr:0x01ffce30
 Nitro::Math_func_01ffce74 kind:function(arm,size=0x34) addr:0x01ffce74
 _ZN5Nitro16Math_AddVec3_32sEPK8Vec3_32sS2_PS0_ kind:function(arm,size=0x34) addr:0x01ffcea8
-Nitro::Math_func_01ffcedc kind:function(arm,size=0x1d4) addr:0x01ffcedc
+_ZN5Nitro20Math_func_01ffcedcEll kind:function(arm,size=0x1d4) addr:0x01ffcedc
 _ZN5Nitro10Math__stubEv kind:function(arm,size=0x4) addr:0x01ffd0b0
 
 _ZN6System24titleScreenVBlankHandlerEv kind:function(arm,size=0x54) addr:0x01ffd0b4
