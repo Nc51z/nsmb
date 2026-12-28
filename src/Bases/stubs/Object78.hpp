@@ -9,7 +9,9 @@ public:
 	Model model; // 0x3f4
 	AnimationCtrl animationCtrl; // 0x484
 	bool (Object78::*_4b0)(s32); // 0x4b0
-	u8 _pad_4b8[0xc];
+	u8 _pad_4b8[0x4];
+	s32 _4bc; // 0x4bc
+	s32 _4c0; // 0x4c0
 	s32 _4c4; // 0x4c4
 	s32 _4c8; // 0x4c8
 	Vec2_32 _4cc; // 0x4cc
@@ -40,6 +42,8 @@ public:
 	void func_ov013_02139058();
 	virtual void onStageComplete(PlayerActor *);
 	virtual s32 onRender();
+	void func_ov013_02139088();
+	virtual s32 onCreate();
 };
 NTR_SIZE_GUARD(Object78, 0x4f4);
 

@@ -6,14 +6,19 @@
 // MainProfileTable slot 69  |  ov054  |  profile @ 0x0216e16c
 class Object69 : public Unk_ov010_020cee34 {
 public:
-	u8 _pad0[0x4];
+	u8 _4b8; // 0x4b8
+	u8 _4b9; // 0x4b9
+	u8 _pad_4ba[0x2];
 	Model model; // 0x4bc
 	bool (Object69::**_54c)(); // 0x54c
 	Vec3_32 _550; // 0x550
 	Vec3_32 _560; // 0x560
 	Vec3_16 _570; // 0x570
 	s32 _57c; // 0x57c
-	u8 _pad_580[0x10];
+	u8 _pad_580[0x4];
+	s32 _584; // 0x584
+	s32 _588; // 0x588
+	s32 _58c; // 0x58c
 	s16 _590; // 0x590
 	u8 _pad_592[0x2];
 	u16 _594; // 0x594
@@ -26,7 +31,8 @@ public:
 	u16 _5ae; // 0x5ae
 	u16 _5b0; // 0x5b0
 	u16 _5b2; // 0x5b2
-	u8 _pad_5b4[0x6];
+	u16 _5b4; // 0x5b4
+	u8 _pad_5b6[0x4];
 	u16 _5ba; // 0x5ba
 	u8 _pad_5bc[0x1];
 	s8 _5bd; // 0x5bd
@@ -65,6 +71,7 @@ public:
 	void func_ov054_0215dda4(u16);
 	virtual void onMegaGroundPound();
 	static bool loadResources();
+	virtual s32 onCreate();
 };
 NTR_SIZE_GUARD(Object69, 0x5c0);
 

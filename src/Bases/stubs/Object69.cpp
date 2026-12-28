@@ -1,5 +1,11 @@
 #include "Object69.hpp"
 
+extern "C" void func_ov054_0215d77c(void *);
+extern u32 data_ov054_0216c208[];
+extern u32 data_ov054_0216c1f0[];
+extern u32 data_ov054_0216c1fc[];
+extern const AcConfig data_ov054_0216c214;
+
 struct NodeCallbackArg {
 	u8 *command; // 0x0
 	Ns3dDrawable *drawable; // 0x4
@@ -250,6 +256,55 @@ void Object69::onMegaGroundPound()
 	this->activeCollider.unlink();
 	this->_42(0, 0x2000, -0x300, 0);
 	this->func_ov054_0215de14();
+}
+
+s32 Object69::onCreate()
+{
+	u32 options = this->settings;
+	this->_5b4 = options & 0xf;
+	this->_58c = (options >> 8) & 0xf;
+	if (!this->prepareResourcesSafe(0x80, Memory_gameHeap)) {
+		return false;
+	}
+	this->func_ov054_0215d754(func_ov054_0215d77c);
+	this->func_ov054_0215d7e8(this);
+	this->_584 = this->position.y + 0x10000;
+	this->_588 = this->position.y - 0x10000;
+	this->func_ov054_0215db94();
+	this->rotation.y = data_ov000_020c4ec8[this->direction];
+	this->_570.x = 0;
+	this->_570.y = 0;
+	this->_570.z = 0;
+	this->_5ae = 0;
+	this->_590 = 0;
+	this->_57c = 0;
+	this->_5b0 = 0;
+	this->_5b2 = 0;
+	this->scale.set(0x1000, 0x1000, 0x1000);
+	this->collisionMgr.func_ov000_020ab010(this, data_ov054_0216c1f0, data_ov054_0216c1fc, data_ov054_0216c208, 0);
+	this->activeCollider.init(this, data_ov054_0216c214, 0);
+	this->activeCollider.link();
+	this->activeSize.x = 0x10;
+	this->activeSize.y = 0x28;
+	this->viewOffset.x = 0;
+	this->viewOffset.y = 0xe;
+	this->renderSize.x = 0x10;
+	this->renderSize.y = 0x28;
+	this->_4a0.x = 0;
+	this->_4a0.y = 0xe000;
+	this->_4ac.x = 0;
+	this->_4ac.y = -0x1000;
+	this->_4b9 = 0xff;
+	this->_4b8 = 0;
+	this->_49c = -1;
+	this->_59a = 0;
+	this->velocity.x = 0;
+	this->velocity.y = 0;
+	this->velocity.z = 0;
+	this->_3de = 1;
+	this->_594 = 0x78;
+	this->func_ov054_0215e238(&data_ov054_0217189c);
+	return true;
 }
 
 void *Object69::create()

@@ -1,6 +1,9 @@
 #include "Object70.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern const AcConfig data_ov056_021752f4;
+extern const AcConfig data_ov056_02175310;
+
 extern "C" void func_ov010_020f982c(u32, u8);
 extern bool (Object70::*data_ov056_0217596c)();
 extern bool (Object70::*data_ov056_02175974)();
@@ -353,6 +356,67 @@ void Object70::damagePlayer(ActiveCollider *collider, PlayerBase *player)
 		this->direction = this->isInFrontOfTarget(player);
 		this->rotation.y = data_ov000_020c4ec8[this->direction];
 	}
+}
+
+s32 Object70::onCreate()
+{
+	if (!this->prepareResourcesSafe(0x80, Memory_gameHeap)) {
+		return false;
+	}
+	this->scale.set(0x1000, 0x1000, 0x1000);
+	this->_650.set(0x1000, 0x1000, 0x1000);
+	this->_610 = 1;
+	this->_614 = -0x8000;
+	this->_618 = 0x8000;
+	this->_61c = 0;
+	this->collisionMgr.func_ov000_020ab010(this, &this->_610, 0, 0, 0);
+	this->activeCollider.init(this, data_ov056_021752f4, 0);
+	this->_4bc.init(this, data_ov056_02175310, 0);
+	this->activeCollider.link();
+	this->_4bc.link();
+	this->_56c = 0;
+	this->_570 = 0;
+	this->_574 = 0x6000;
+	this->_578 = 0x4000;
+	this->activeCollider.rect.x = this->_56c;
+	this->activeCollider.rect.y = this->_570;
+	this->activeCollider.rect.halfWidth = this->_574;
+	this->activeCollider.rect.halfHeight = this->_578;
+	this->centerOffset.set(0, 0x1e000, 0);
+	this->direction = this->func_ov000_0209acd4(&this->position);
+	this->_4a0.x = 0;
+	this->_4a0.y = 0x14000;
+	this->_4ac.x = 0;
+	this->_4ac.y = -0x1000;
+	this->_4b9 = 0xff;
+	this->_4b8 = 0;
+	this->_49c = -1;
+	this->minVelocity.x = 0x2000;
+	this->minVelocity.y = -0x4000;
+	this->minVelocity.z = 0;
+	this->accelV = -0x300;
+	this->rotation.y = data_ov000_020c4ec8[this->direction];
+	this->_684 = 0;
+	this->_2cc = ((Wifi::random() >> 16) & 0x3f) + 0x50;
+	this->_660.x = 0;
+	this->_660.y = 0;
+	this->_660.z = 0;
+	this->_66c.y = 0;
+	this->_66c.z = 0;
+	this->_688 = 0;
+	this->_68a = 0;
+	this->_68c = 0;
+	this->_696 = -1;
+	this->_697 = -1;
+	this->_68e = 0;
+	this->_682 = 0;
+	this->_690 = 0;
+	this->_692 = 0;
+	this->_694 = 0;
+	this->_3de = 1;
+	this->modelAnm.init(0, 0, 0x1000, 0);
+	this->func_ov056_0217514c(&data_ov056_0217595c);
+	return true;
 }
 
 void *Object70::create()

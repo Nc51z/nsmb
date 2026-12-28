@@ -6,7 +6,9 @@
 // MainProfileTable slot 70  |  ov056  |  profile @ 0x02175818
 class Object70 : public Unk_ov010_020cee34 {
 public:
-	u8 _pad0[0x4];
+	u8 _4b8; // 0x4b8
+	u8 _4b9; // 0x4b9
+	u8 _pad_4ba[0x2];
 	ActiveCollider _4bc; // 0x4bc
 	s32 _56c; // 0x56c
 	s32 _570; // 0x570
@@ -15,7 +17,9 @@ public:
 	Model model; // 0x57c
 	bool (Object70::**_60c)(); // 0x60c
 	u32 _610; // 0x610
-	u8 _pad_614[0xc];
+	s32 _614; // 0x614
+	s32 _618; // 0x618
+	s32 _61c; // 0x61c
 	Vec3_32 _620; // 0x620
 	Vec3_32 _630; // 0x630
 	Vec3_32 _640; // 0x640
@@ -24,13 +28,15 @@ public:
 	Vec3_16 _66c; // 0x66c
 	u8 _pad_678[0xa];
 	u16 _682; // 0x682
-	u8 _pad_684[0x6];
+	u16 _684; // 0x684
+	u8 _pad_686[0x2];
+	u16 _688; // 0x688
 	u16 _68a; // 0x68a
 	u16 _68c; // 0x68c
 	u16 _68e; // 0x68e
 	u16 _690; // 0x690
 	u16 _692; // 0x692
-	u8 _pad_694[0x2];
+	u16 _694; // 0x694
 	s8 _696; // 0x696
 	s8 _697; // 0x697
 	s8 _698; // 0x698
@@ -70,6 +76,7 @@ public:
 	void func_ov056_02174e90();
 	void func_ov056_02173f30();
 	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
+	virtual s32 onCreate();
 };
 NTR_SIZE_GUARD(Object70, 0x69c);
 

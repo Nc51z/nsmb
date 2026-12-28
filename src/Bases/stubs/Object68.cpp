@@ -1,6 +1,13 @@
 #include "Object68.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern "C" void func_ov056_02172da4(void *);
+extern u32 data_ov056_021752cc[];
+extern u32 data_ov056_021752c0[];
+extern const AcConfig data_ov056_021752d8;
+extern bool (Object68::*data_ov056_02175954)();
+extern bool (Object68::*data_ov056_0217594c)();
+
 extern "C" s32 func_ov010_020e69a4(u32, Vec3_32 *, s32, u8, Vec3_32 *);
 extern s16 data_ov056_02175294[];
 
@@ -283,6 +290,66 @@ void Object68::damagePlayer(ActiveCollider *collider, PlayerBase *player)
 		this->direction = this->isInFrontOfTarget(player);
 		this->rotation.y = data_ov000_020c4ec8[this->direction];
 	}
+}
+
+s32 Object68::onCreate()
+{
+	if (this->object_id == 0x44) {
+		this->_58e = 0;
+	} else if (this->object_id == 0x58) {
+		this->_58e = 1;
+	} else {
+		this->_58e = 2;
+	}
+	if (!this->prepareResourcesSafe(0x80, Memory_gameHeap)) {
+		return false;
+	}
+	this->func_ov056_02172d7c(func_ov056_02172da4);
+	this->func_ov056_02172e10(this);
+	this->direction = this->func_ov000_0209acd4(&this->position);
+	this->rotation.y = data_ov000_020c4ec8[this->direction];
+	this->_570.x = 0;
+	this->_570.y = 0;
+	this->_570.z = 0;
+	this->_5a0 = 0;
+	this->_580 = 0;
+	this->_57c = 0;
+	this->_5a2 = 0;
+	this->_5a4 = 0;
+	this->scale.set(0x1000, 0x1000, 0x1000);
+	this->collisionMgr.func_ov000_020ab010(this, data_ov056_021752c0, 0, data_ov056_021752cc, 0);
+	this->activeCollider.init(this, data_ov056_021752d8, 0);
+	this->activeCollider.link();
+	this->_4a0.x = 0;
+	this->_4a0.y = 0xe000;
+	this->_4ac.x = 0;
+	this->_4ac.y = -0x1000;
+	this->activeSize.x = 0x10;
+	this->activeSize.y = 0x28;
+	this->viewOffset.x = 0;
+	this->viewOffset.y = 0xe;
+	this->renderSize.x = 0x10;
+	this->renderSize.y = 0x28;
+	this->_4b9 = 0xff;
+	this->_4b8 = 0;
+	this->_49c = -1;
+	this->_58c = this->_58e;
+	this->velocity.x = 0;
+	this->velocity.y = 0;
+	this->velocity.z = 0;
+	this->_3de = 1;
+	if (this->_58e == 0) {
+		this->func_ov056_02173a4c(&data_ov056_02175944);
+	} else if (this->_58e == 1) {
+		this->func_ov056_02173a4c(&data_ov056_02175954);
+	} else {
+		s16 spin = data_ov056_02175294[this->direction];
+		this->_570.x = 0;
+		this->_570.y = 0x4000;
+		this->_570.z = spin;
+		this->func_ov056_02173a4c(&data_ov056_0217594c);
+	}
+	return true;
 }
 
 void *Object68::create()

@@ -6,7 +6,9 @@
 // MainProfileTable slot 68  |  ov056  |  profile @ 0x02175478
 class Object68 : public Unk_ov010_020cee34 {
 public:
-	u8 _pad0[0x4];
+	u8 _4b8; // 0x4b8
+	u8 _4b9; // 0x4b9
+	u8 _pad_4ba[0x2];
 	Model model; // 0x4bc
 	bool (Object68::**_54c)(); // 0x54c
 	Vec3_32 _550; // 0x550
@@ -62,6 +64,7 @@ public:
 	static bool loadResources();
 	void func_ov056_02173000(s32);
 	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
+	virtual s32 onCreate();
 };
 NTR_SIZE_GUARD(Object68, 0x5ac);
 

@@ -1,5 +1,9 @@
 #include "Object47.hpp"
 
+extern "C" void func_ov010_020f6280(void *, u32);
+extern const AcConfig data_ov100_02188f48;
+extern const AcConfig data_ov100_02188f64;
+
 extern "C" bool func_ov010_020f62d4(void *);
 
 extern "C" void func_ov010_020f631c(void *);
@@ -159,6 +163,37 @@ bool Object47::onHeapCreated()
 			return false;
 		}
 	}
+	return true;
+}
+
+s32 Object47::onCreate()
+{
+	if (this->object_id == 0x30) {
+		this->_6ec = 1;
+	} else {
+		this->_6ec = 0;
+	}
+	if (!this->prepareResourcesSafe(0x40, Memory_gameHeap)) {
+		return false;
+	}
+	if (this->_6ec == 0) {
+		this->activeCollider.init(this, data_ov100_02188f48, 0xff);
+	} else {
+		func_ov010_020f6280(&this->texture, 0);
+		this->activeCollider.init(this, data_ov100_02188f64, 0xff);
+	}
+	this->scale.set(0x1000, 0x1000, 0x1000);
+	this->position.z = 0;
+	this->_5d0 = this->position;
+	this->_5d0.z -= 0x4000;
+	this->_6fe = -1;
+	this->_6ff = -1;
+	this->_6fc[0] = 0;
+	this->_6fc[1] = 0;
+	this->_6fa = 0;
+	this->_6f6 = 0;
+	this->activeCollider.link();
+	this->func_ov100_021889dc(&data_ov100_021899c8);
 	return true;
 }
 
