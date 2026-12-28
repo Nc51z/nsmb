@@ -21,5 +21,5 @@ src/Bases/stubs/Object210.cpp:
     .bss        start:0x0219019c end:0x021901e0
 
 src/Bases/stubs/Object199.cpp:
-    .text       start:0x0218eef8 end:0x0218f870
+    .text       start:0x0218eef8 end:0x0218f894
     .data       start:0x02190034 end:0x02190160

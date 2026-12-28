@@ -6,9 +6,26 @@
 // MainProfileTable slot 97  |  ov017  |  profile @ 0x02133d08
 class Object97 : public StageEntity {
 public:
-	u8 _pad0[0xc];
+	typedef bool (Object97::*StateFunction)(u32);
+	u8 _pad_3f2[0x2];
+	StateFunction updateFunction; // 0x3f4
+	Actor*owner; // 0x3fc
 	Vec3_32 _400[2]; // 0x400
-	u8 _pad1[0x40];
+	u8 _pad_420[0x18];
+	s32 _438; // 0x438
+	s32 _43c; // 0x43c
+	s32 _440; // 0x440
+	s32 _444; // 0x444
+	s32 _448; // 0x448
+	s32 _44c; // 0x44c
+	u16 _450; // 0x450
+	u16 _452; // 0x452
+	u16 _454; // 0x454
+	u8 _pad_456[0x4];
+	u8 _45a; // 0x45a
+	u8 _pad_45b[0x2];
+	s8 updateStep; // 0x45d
+	u8 _45e[2]; // 0x45e
 
 	static void *create();
 	inline Object97() {};
@@ -17,6 +34,15 @@ public:
 	virtual s32 onDestroy();
 	virtual void pendingDestroy();
 	virtual s32 onRender();
+
+	bool func_ov017_02133304(u32);
+	bool switchState(StateFunction, u32);
+	void updateState(u32);
+
+	virtual bool onUpdate_0();
+	virtual s32 onCreate();
+	static void func_ov017_02133138(ActiveCollider *, ActiveCollider *);
+	void func_ov017_02133200(Actor *);
 };
 NTR_SIZE_GUARD(Object97, 0x460);
 

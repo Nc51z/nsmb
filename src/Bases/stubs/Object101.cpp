@@ -1,10 +1,10 @@
 #include "Object101.hpp"
 
-void Object101::func_ov081_0217a8d4()
+void Object101::_21()
 {
 }
 
-void Object101::func_ov081_0217aa28()
+void Object101::_27()
 {
 	this->_26();
 }
@@ -50,3 +50,22 @@ ActorProfile Object101_Profile = { Object101::create, 101, 229, Object101::loadR
 
 // 0x0217b890
 ActorProfile Object102_Profile = { Object102::create, 102, 230, NULL /* TODO: 0x0217b554 */ };
+
+bool Object101::switchState(StateFunction function, u32 arg)
+{
+	if (this->updateFunction != function) {
+		if (this->updateFunction) {
+			this->updateStep = -1;
+			(this->*updateFunction)(arg);
+		}
+		this->updateFunction = function;
+		this->updateStep = 0;
+		(this->*updateFunction)(arg);
+	}
+	return true;
+}
+
+void Object101::updateState(u32 arg)
+{
+	(this->*updateFunction)(arg);
+}

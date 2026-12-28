@@ -9,6 +9,8 @@ public:
 	inline Object277() {};
 	inline ~Object277() {};
 
+	virtual s32 onCreate();
+
 	virtual bool onUpdate_0();
 };
 

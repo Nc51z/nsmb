@@ -6,11 +6,14 @@
 // MainProfileTable slot 179  |  ov100  |  profile @ 0x021892d8
 class Object179 : public Unk_ov100_021891cc {
 public:
-	u8 _pad_48c[0xa];
+	typedef bool (Object179::*StateFunction)(u32);
+	StateFunction updateFunction; // 0x48c
+	u8 _pad_494[0x2];
 	s16 _496; // 0x496
 	s16 _498; // 0x498
 	u16 _49a; // 0x49a
-	u8 _pad_49c[0x6];
+	s8 updateStep; // 0x49c
+	u8 _pad_49d[0x5];
 	u8 _4a2; // 0x4a2
 	u8 _pad_4a3[0x1];
 	Model model; // 0x4a4
@@ -30,6 +33,9 @@ public:
 	void func_ov100_021868b0();
 
 	virtual bool onHeapCreated();
+
+	bool switchState(StateFunction, u32);
+	void updateState(u32);
 };
 NTR_SIZE_GUARD(Object179, 0x6f4);
 

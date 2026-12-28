@@ -2,6 +2,7 @@
 #include "StageEntity.hpp"
 #include "../AAA.hpp"
 #include "../Minigame/MGScene.hpp"
+#include "../Minigame/MGButton.hpp"
 #include "../Collision/Collider.hpp"
 #include "../Collision/activecollider.hpp"
 #include "../Collision/collisionmgr.hpp"
@@ -19,7 +20,8 @@
 class Unk_ov010_020cee34 : public StageEntity {
 public:
 	ModelAnm modelAnm; // 0x3f4
-	u8 _pad0[0x4];
+	s8 _49c; // 0x49c
+	u8 _pad0[0x3];
 	Vec2_32 _4a0; // 0x4a0
 	Vec2_32 _4ac; // 0x4ac
 
@@ -110,15 +112,6 @@ public:
 };
 NTR_SIZE_GUARD(Unk_ov043_02147060, 0xb8);
 
-class Unk_ov013_02138988 {
-public:
-	u32 _pad[0x9];
-
-	Unk_ov013_02138988();
-	~Unk_ov013_02138988();
-};
-NTR_SIZE_GUARD(Unk_ov013_02138988, 0x24);
-
 class Unk_ov054_02162628 {
 public:
 	u32 _pad[0x18];
@@ -185,18 +178,27 @@ public:
 };
 NTR_SIZE_GUARD(Unk_ov010_02126d18, 0x4a8);
 
+class UnkPath {
+public:
+	Vec2_32 _00[3]; // 0x000
+	u8 _pad0[0x8];
+	Vec2_32 _2c; // 0x02c
+	Vec2_32 _38; // 0x038
+	Vec2_32 _44; // 0x044
+	Vec2_32 _50; // 0x050
+	Vec2_32 _5c; // 0x05c
+
+	inline UnkPath() {};
+	inline ~UnkPath() {};
+};
+NTR_SIZE_GUARD(UnkPath, 0x68);
+
 class Unk_ov100_02188fe8 : public StageEntity {
 public:
-	Vec2_32 _3f4[3]; // 0x3f4
-	u8 _pad0[0x8];
-	Vec2_32 _420; // 0x420
-	Vec2_32 _42c; // 0x42c
-	Vec2_32 _438; // 0x438
-	Vec2_32 _444; // 0x444
-	Vec2_32 _450; // 0x450
+	UnkPath _3f4; // 0x3f4
 
 	inline Unk_ov100_02188fe8() {};
-	inline ~Unk_ov100_02188fe8() {};
+	~Unk_ov100_02188fe8();
 };
 NTR_SIZE_GUARD(Unk_ov100_02188fe8, 0x45c);
 
@@ -210,16 +212,17 @@ public:
 	Vec3_32 _47c; // 0x47c
 
 	inline Unk_ov100_021891cc() {};
-	inline ~Unk_ov100_021891cc() {};
 };
 NTR_SIZE_GUARD(Unk_ov100_021891cc, 0x48c);
 
 class Unk_ov096_02186ce4 {
 public:
-	u32 _pad[0x23];
+	RotatingPlatform platform; // 0x000
+	Vec2_32 _70; // 0x070
+	Vec2_32 _7c; // 0x07c
+	u8 _pad_88[0x4];
 
-	Unk_ov096_02186ce4();
-	~Unk_ov096_02186ce4();
+	inline Unk_ov096_02186ce4() {};
 };
 NTR_SIZE_GUARD(Unk_ov096_02186ce4, 0x8c);
 
@@ -234,21 +237,36 @@ public:
 };
 NTR_SIZE_GUARD(TexturePair, 0x20);
 
+struct UnkColliderRider {
+	u32 _00; // 0x000
+	StageActor *actor; // 0x004
+	u8 _pad_08[0x20];
+	UnkColliderRider *next; // 0x028
+};
+
 class Unk_ov118_0218f880 {
 public:
-	u32 _pad[0x1c];
+	Collider collider; // 0x000
+	s16 _6c; // 0x06c
+	u8 _6e; // 0x06e
 
-	Unk_ov118_0218f880();
-	~Unk_ov118_0218f880();
+	inline UnkColliderRider *getRiders() { return *(UnkColliderRider **)((u8 *)this + 0xc); }
+
+	inline Unk_ov118_0218f880() {};
+	inline ~Unk_ov118_0218f880() {};
 };
 NTR_SIZE_GUARD(Unk_ov118_0218f880, 0x70);
 
 class Unk_ov118_0218f870 {
 public:
-	u32 _pad[0x8];
+	void (Unk_ov118_0218f870::*updateFunction)(); // 0x000
+	Vec2_32 position; // 0x008
+	u8 _pad_14[0x9];
+	u8 _1d; // 0x01d
+	u8 _pad_1e[0x2];
 
-	Unk_ov118_0218f870();
-	~Unk_ov118_0218f870();
+	inline Unk_ov118_0218f870() {};
+	inline ~Unk_ov118_0218f870() {};
 };
 NTR_SIZE_GUARD(Unk_ov118_0218f870, 0x20);
 
@@ -256,7 +274,8 @@ class Unk_ov010_02127324 : public StageEntity {
 public:
 	Vec3_32 _3f4; // 0x3f4
 	Vec2_32 _404; // 0x404
-	u8 _pad0[0x8];
+	PlayerBase *player; // 0x410
+	s32 _414; // 0x414
 	Collider collider; // 0x418
 
 	inline Unk_ov010_02127324() {};
@@ -386,15 +405,6 @@ public:
 };
 NTR_SIZE_GUARD(Unk_ov001_020cd098, 0x8);
 
-class Unk_ov130_021244b8 {
-public:
-	u32 _pad[0x18];
-
-	Unk_ov130_021244b8();
-	~Unk_ov130_021244b8();
-};
-NTR_SIZE_GUARD(Unk_ov130_021244b8, 0x60);
-
 class Unk_ov130_021276fc {
 public:
 	u32 _pad[0x11];
@@ -413,130 +423,21 @@ public:
 };
 NTR_SIZE_GUARD(Unk_ov130_021275b8, 0x54);
 
-class Unk_ov130_02123c78 {
-public:
-	u32 _pad[0x14];
-
-	Unk_ov130_02123c78();
-	~Unk_ov130_02123c78();
-};
-NTR_SIZE_GUARD(Unk_ov130_02123c78, 0x50);
-
-class Unk_ov130_02134650 {
-public:
-	u32 _pad[0x10];
-
-	Unk_ov130_02134650();
-	~Unk_ov130_02134650();
-};
-NTR_SIZE_GUARD(Unk_ov130_02134650, 0x40);
-
-class Unk_ov130_0212da98 {
-public:
-	u32 _pad[0x85];
-
-	Unk_ov130_0212da98();
-	~Unk_ov130_0212da98();
-};
-NTR_SIZE_GUARD(Unk_ov130_0212da98, 0x214);
-
-class Unk_ov130_0212de7c {
-public:
-	u32 _pad[0x14];
-
-	Unk_ov130_0212de7c();
-	~Unk_ov130_0212de7c();
-};
-NTR_SIZE_GUARD(Unk_ov130_0212de7c, 0x50);
-
-class Unk_ov130_0212dc10 {
-public:
-	u32 _pad[0x14];
-
-	Unk_ov130_0212dc10();
-	~Unk_ov130_0212dc10();
-};
-NTR_SIZE_GUARD(Unk_ov130_0212dc10, 0x50);
-
-class Unk_ov130_0212421c {
-public:
-	u32 _pad[0x16];
-
-	Unk_ov130_0212421c();
-	~Unk_ov130_0212421c();
-};
-NTR_SIZE_GUARD(Unk_ov130_0212421c, 0x58);
-
-class Unk_ov130_02128260 {
-public:
-	u32 _pad[0x11];
-
-	Unk_ov130_02128260();
-	~Unk_ov130_02128260();
-};
-NTR_SIZE_GUARD(Unk_ov130_02128260, 0x44);
-
-class Unk_ov130_02123df8 {
-public:
-	u32 _pad[0x12];
-
-	Unk_ov130_02123df8();
-	~Unk_ov130_02123df8();
-};
-NTR_SIZE_GUARD(Unk_ov130_02123df8, 0x48);
-
-class Unk_ov130_02128a94 {
-public:
-	u32 _pad[0x11];
-
-	Unk_ov130_02128a94();
-	~Unk_ov130_02128a94();
-};
-NTR_SIZE_GUARD(Unk_ov130_02128a94, 0x44);
-
-class Unk_ov130_02128cf4 {
-public:
-	u32 _pad[0x1a];
-
-	Unk_ov130_02128cf4();
-	~Unk_ov130_02128cf4();
-};
-NTR_SIZE_GUARD(Unk_ov130_02128cf4, 0x68);
-
 class Unk_ov127_0209d2b8 {
 public:
-	u32 _pad[0x32];
+	u8 _pad_000[0xa0];
+	s32 _a0; // 0xa0
+	s32 _a4; // 0xa4
+	s32 _a8; // 0xa8
+	s32 _ac; // 0xac
+	s32 _b0; // 0xb0
+	s32 _b4; // 0xb4
+	u8 _pad_0b8[0xc];
+	u16 _c4; // 0xc4
 
 	Unk_ov127_0209d2b8();
 };
 NTR_SIZE_GUARD(Unk_ov127_0209d2b8, 0xc8);
-
-class Unk_ov130_0212af24 {
-public:
-	u32 _pad[0x1f];
-
-	Unk_ov130_0212af24();
-	~Unk_ov130_0212af24();
-};
-NTR_SIZE_GUARD(Unk_ov130_0212af24, 0x7c);
-
-class Unk_ov130_0212a410 {
-public:
-	u32 _pad[0x12];
-
-	Unk_ov130_0212a410();
-	~Unk_ov130_0212a410();
-};
-NTR_SIZE_GUARD(Unk_ov130_0212a410, 0x48);
-
-class Unk_ov130_0212a2e8 {
-public:
-	u32 _pad[0x12];
-
-	Unk_ov130_0212a2e8();
-	~Unk_ov130_0212a2e8();
-};
-NTR_SIZE_GUARD(Unk_ov130_0212a2e8, 0x48);
 
 class Unk_02023180 {
 public:
@@ -549,21 +450,41 @@ NTR_SIZE_GUARD(Unk_02023180, 0x7f4);
 
 class Unk_ov130_0213200c {
 public:
-	u32 _pad[0x9];
+	Vec2_32 position; // 0x00
+	Vec2_32 target; // 0x0c
+	s32 speed; // 0x18
+	s32 _1c; // 0x1c
+	s32 _20; // 0x20
 
 	Unk_ov130_0213200c();
 	~Unk_ov130_0213200c();
+
+	void func_ov130_021300a0(bool selected);
+	void func_ov130_021301c0();
+	void func_ov130_02130200(s32 index, bool slideIn);
 };
 NTR_SIZE_GUARD(Unk_ov130_0213200c, 0x24);
 
-class Unk_ov130_0213060c {
+class Unk_ov130_0213060c : public MGMenu {
 public:
-	u32 _pad[0x8a];
+	BGControl _210; // 0x210
+	s32 _214; // 0x214
+	s32 _218; // 0x218
+	s16 _21c; // 0x21c
 
 	Unk_ov130_0213060c();
-	~Unk_ov130_0213060c();
+	virtual ~Unk_ov130_0213060c();
+	virtual void virt_02();
+	virtual bool virt_03(s32 arg0);
+	virtual void virt_04(s32 arg0);
+	virtual void virt_05(s32 arg0);
+	virtual void virt_06();
+	virtual void virt_07();
+	virtual void virt_08(s32 arg0);
+
+	void func_ov130_021302f8();
 };
-NTR_SIZE_GUARD(Unk_ov130_0213060c, 0x228);
+NTR_SIZE_GUARD(Unk_ov130_0213060c, 0x220);
 
 class Unk_ov127_02099be0 : public MGScene {
 public:
@@ -1098,3 +1019,61 @@ public:
 	~Unk_ov129_020ead20();
 };
 NTR_SIZE_GUARD(Unk_ov129_020ead20, 0x30);
+
+class UnkRopePoints {
+public:
+	Texture texture; // 0x000
+	u8 _pad_08[0x14];
+	Vec2_32 _1c[9]; // 0x01c
+	u8 _pad_88[0x20];
+	UnkVec2Entry _a8[9]; // 0x0a8
+	Vec2_32 _138[3]; // 0x138
+	u8 _pad_15c[0x8];
+
+	inline UnkRopePoints() {};
+	inline ~UnkRopePoints() {};
+};
+NTR_SIZE_GUARD(UnkRopePoints, 0x164);
+
+struct PendulumRider {
+	StageActor *owner; // 0x000
+	PendulumRider *next; // 0x004
+	u8 _pad_08[0x8];
+	s32 distance; // 0x010
+};
+
+class PendulumBase {
+public:
+	u8 _pad_04[0xc];
+	PendulumRider *riders; // 0x010
+	u8 _pad_14[0x4];
+	s32 length; // 0x018
+	u8 _pad_1c[0x2];
+	s16 angle; // 0x01e
+	u8 _pad_20[0x8];
+
+	PendulumBase();
+	virtual ~PendulumBase();
+};
+NTR_SIZE_GUARD(PendulumBase, 0x28);
+
+class ChainedPendulum : public PendulumBase {
+public:
+	Vec2_32 _28[4]; // 0x028
+
+	inline ChainedPendulum() {};
+	virtual ~ChainedPendulum() {};
+};
+NTR_SIZE_GUARD(ChainedPendulum, 0x58);
+
+class PolePendulum : public PendulumBase {
+public:
+	Vec2_32 _28; // 0x028
+	Vec2_32 _34; // 0x034
+	Vec2_32 _40; // 0x040
+	u8 _pad_4c[0x10];
+
+	inline PolePendulum() {};
+	virtual ~PolePendulum() {};
+};
+NTR_SIZE_GUARD(PolePendulum, 0x5c);

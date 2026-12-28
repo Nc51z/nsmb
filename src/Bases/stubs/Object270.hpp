@@ -10,6 +10,8 @@ public:
 	static void *create2();
 	inline Object270() {};
 	inline ~Object270() {};
+
+	virtual s32 onCreate();
 };
 
 extern ActorProfile Object270_Profile;

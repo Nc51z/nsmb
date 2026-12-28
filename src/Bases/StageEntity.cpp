@@ -139,7 +139,7 @@ void StageEntity::_19()
 	if (this->_3f1 != 0x0) {
 		(this->velocity).x = data_ov000_020c1f60[this->direction];
 	} else {
-		this->_pad4[1] = 0x0;
+		this->_3dd = 0x0;
 	}
 	this->activeCollider._26 &= ~0x140;
 	this->activeCollider._25 = 0x0;

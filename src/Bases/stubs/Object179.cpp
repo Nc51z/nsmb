@@ -66,3 +66,26 @@ void *Object179::create()
 
 // 0x021892d8
 ActorProfile Object179_Profile = { Object179::create, 179, 218, Object179::loadResources };
+
+bool Object179::switchState(StateFunction function, u32 arg)
+{
+	if (this->updateFunction != function) {
+		if (this->updateFunction) {
+			this->updateStep = -1;
+			(this->*updateFunction)(arg);
+		}
+		this->updateFunction = function;
+		this->updateStep = 0;
+		(this->*updateFunction)(arg);
+	}
+	return true;
+}
+
+void Object179::updateState(u32 arg)
+{
+	(this->*updateFunction)(arg);
+}
+
+Unk_ov100_02188fe8::~Unk_ov100_02188fe8()
+{
+}

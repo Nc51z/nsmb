@@ -8,6 +8,8 @@ public:
 	static void *create();
 	inline Object282() {};
 	inline ~Object282() {};
+
+	virtual s32 onCreate();
 };
 
 extern ActorProfile Object282_Profile;

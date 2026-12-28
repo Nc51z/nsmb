@@ -76,7 +76,7 @@ _ZN9Object12712damagePlayerEP14ActiveColliderP10PlayerBase kind:function(arm,siz
 _ZN9Object12715entityCollisionEv kind:function(arm,size=0xb8) addr:0x02178dac
 _ZN9Object12715playerCollisionEP14ActiveColliderS1_ kind:function(arm,size=0x2c) addr:0x02178e64
 _ZN9Object12719func_ov071_02178e90Em kind:function(arm,size=0x60) addr:0x02178e90
-func_ov071_02178ef0 kind:function(arm,size=0xd4) addr:0x02178ef0
+_ZN9Object12711switchStateEMS_FhmEm kind:function(arm,size=0xd4) addr:0x02178ef0
 _ZN9Object12713onHeapCreatedEv kind:function(arm,size=0x98) addr:0x02178fc4
 func_ov071_0217905c kind:function(arm,size=0x88) addr:0x0217905c
 _ZN9Object1276createEv kind:function(arm,size=0x48) addr:0x021790e4
