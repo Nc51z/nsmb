@@ -9,7 +9,8 @@ public:
 	ModelAnm _3f4;  // 0x3f4
 	bool (Object35::*_49c)(s32); // 0x49c
 	bool (Object35::*_4a4)(s32); // 0x4a4
-	u8 _pad_4ac[0x6];
+	u32 _4ac; // 0x4ac
+	u8 _pad_4b0[0x2];
 	u16 _4b2; // 0x4b2
 	s8 _4b4; // 0x4b4
 	u8 _pad_4b5[0x1];
