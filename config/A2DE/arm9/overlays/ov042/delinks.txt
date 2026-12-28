@@ -13,7 +13,7 @@ src/Bases/stubs/Object58.cpp:
     .bss        start:0x02152800 end:0x02152818
 
 src/Bases/stubs/Object249.cpp:
-    .text       start:0x021491f8 end:0x02149228
+    .text       start:0x02147514 end:0x02149228
     .data       start:0x02151d68 end:0x02151d74
 
 src/Bases/stubs/Object248.cpp:
@@ -28,7 +28,7 @@ src/Bases/stubs/Object27.cpp:
     .bss        start:0x02152828 end:0x02152840
 
 src/Bases/stubs/Object262.cpp:
-    .text       start:0x0214ab14 end:0x0214bcec
+    .text       start:0x0214a9b4 end:0x0214bcec
     .data       start:0x02152238 end:0x02152358
 
 src/Bases/stubs/Object35.cpp:

@@ -24,5 +24,5 @@ src/Bases/stubs/Object182.cpp:
     .data       start:0x02132364 end:0x02132484
 
 src/Bases/stubs/Object236.cpp:
-    .text       start:0x02131b24 end:0x02131ea0
+    .text       start:0x02131944 end:0x02131ea0
     .data       start:0x02132494 end:0x021324f8

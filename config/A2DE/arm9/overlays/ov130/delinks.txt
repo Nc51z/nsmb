@@ -44,7 +44,7 @@ src/Bases/stubs/Object336.cpp:
     .data       start:0x02138d90 end:0x02138e2c
 
 src/Bases/stubs/Object337.cpp:
-    .text       start:0x02132020 end:0x02134448
+    .text       start:0x0213200c end:0x02134448
     .data       start:0x02138e44 end:0x02138f84
 
 src/Bases/stubs/Object330.cpp:
