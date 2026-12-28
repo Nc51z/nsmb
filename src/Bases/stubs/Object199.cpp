@@ -47,15 +47,17 @@ bool Object199::onUpdate_0()
 
 s32 Object199::onCreate()
 {
+	u32 count;
+	Unk_ov118_0218f880 *segments;
 	this->_12e0 = NULL;
 	this->collisionType = 1;
 	this->position.z = 0xc0000;
-	Unk_ov118_0218f880 *segments = this->_3f8;
+	segments = this->_3f8;
 	u32 settings = this->settings;
-	u32 count = (settings & 0xf) + 1;
-	s32 bottom = -(s32)(((settings & 0xf0) >> 4) + 1) << 16;
+	count = (settings & 0xf) + 1;
 	this->_12ec = count;
 	this->_12e0 = segments + count;
+	s32 bottom = -(s32)(((settings & 0xf0) >> 4) + 1) << 16;
 	this->_12e8 = bottom + 0x8000;
 	this->surface.setBottom(bottom);
 	this->func_ov118_0218f708(bottom);
