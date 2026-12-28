@@ -449,7 +449,7 @@ bool PlayerBase::virt_44()
 {
 	return false;
 }
-bool PlayerBase::virt_45()
+bool PlayerBase::virt_45(u32)
 {
 	return false;
 }
