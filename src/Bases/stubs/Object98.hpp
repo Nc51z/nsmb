@@ -18,7 +18,7 @@ public:
 	u16 _ff2; // 0xff2
 	u16 _ff4; // 0xff4
 	u16 _ff6; // 0xff6
-	u8 _pad_ff8[0x1];
+	u8 _ff8; // 0xff8
 	u8 _ff9; // 0xff9
 	s8 updateStep; // 0xffa
 	s8 _ffb; // 0xffb
@@ -47,7 +47,6 @@ public:
 	bool func_ov023_0213d53c(u32);
 	bool updateState(u32);
 	inline void launchSegments();
-	inline void updateFlyingSegments();
 
 	bool switchState(StateFunction, u32);
 

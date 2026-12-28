@@ -1,7 +1,14 @@
 #include "Object98.hpp"
+#include "../Player/PlayerActor.hpp"
+
+extern s16 data_ov023_0213eadc[];
+extern "C" {
+	void func_020223e4();
+	void func_020433f8(void *, s32, s32);
+}
 
 extern s16 data_ov023_0213eb14[][2];
-extern Vec2_32 data_ov023_0213eb38[];
+extern s32 data_ov023_0213eb38[][2];
 extern const AcConfig data_ov023_0213eaf8;
 extern u32 data_ov023_0213eaec;
 extern u32 data_ov023_0213eae0;
@@ -55,10 +62,10 @@ bool Object98::switchState(StateFunction function, u32 arg)
 
 bool Object98::func_ov023_0213c0b8(s32 index)
 {
+	FxRect rect;
 	Vec3_32 position;
 	position = func_02045bdc(&this->position, &this->_904[index]);
 	position.y += 0x8000;
-	FxRect rect;
 	rect.x = 0;
 	rect.y = 0;
 	rect.halfWidth = 0x8000;
@@ -72,12 +79,12 @@ bool Object98::func_ov023_0213c0b8(s32 index)
 bool Object98::func_ov023_0213c188(ActiveCollider *collider)
 {
 	s32 index = this->func_ov023_0213c4a4(collider);
-	if (index == -1) {
-		return false;
+	if (index != -1) {
+		this->_ffb = index;
+		this->_108c[index] = 1;
+		return true;
 	}
-	this->_ffb = index;
-	this->_108c[index] = 1;
-	return true;
+	return false;
 }
 
 s8 Object98::func_ov023_0213c4a4(ActiveCollider *collider)
@@ -177,9 +184,9 @@ void Object98::func_ov023_0213c8f8()
 		this->func_ov023_0213d1cc();
 		return;
 	}
+	s32 i;
 	s32 below = 0;
 	s32 total = 0;
-	s32 i;
 	for (i = 0; i < this->_ff9; i++) {
 		if (i == this->_ffb) {
 			this->_994[i].unlink();
@@ -194,9 +201,10 @@ void Object98::func_ov023_0213c8f8()
 			}
 		}
 	}
-	this->velocity.x = data_ov023_0213eb14[total - 1][this->direction];
+	s32 last = total - 1;
+	this->velocity.x = data_ov023_0213eb14[last][this->direction];
 	s32 count = 0;
-	for (i = 0; i < this->_ff9; i++) {
+	for (s32 i = 0; i < this->_ff9; i++) {
 		if (!(this->_ff0 & (1 << i))) {
 			count++;
 			if (i < this->_ffb) {
@@ -212,7 +220,7 @@ void Object98::func_ov023_0213c8f8()
 		}
 	}
 	s32 height = 0;
-	for (i = 0; i < this->_ff9; i++) {
+	for (s32 i = 0; i < this->_ff9; i++) {
 		if (!(this->_ff0 & (1 << i))) {
 			height++;
 			this->_1068[i] = this->position.y + ((count - height) << 16);
@@ -263,7 +271,7 @@ bool Object98::onUpdate_0()
 	return true;
 }
 
-inline void Object98::updateFlyingSegments()
+bool Object98::onUpdate_3()
 {
 	Vec3_32 position;
 	Vec3_32 velocity;
@@ -292,17 +300,38 @@ inline void Object98::updateFlyingSegments()
 	if (this->_ff2 == this->_ff6) {
 		this->destroy(this->_3e4);
 	}
-}
-
-bool Object98::onUpdate_3()
-{
-	this->updateFlyingSegments();
 	return true;
 }
 
 bool Object98::onUpdate_defeated()
 {
-	this->updateFlyingSegments();
+	Vec3_32 position;
+	Vec3_32 velocity;
+	this->rotation.y += 0x300;
+	this->applyVelocity();
+	this->updateVerticalVelocity();
+	for (s32 i = 0; i < this->_ff9; i++) {
+		position = this->position;
+		velocity = this->velocity;
+		this->position = func_02045bdc(&this->position, &this->_904[i]);
+		this->velocity.set(this->_ffc[i].x, this->_ffc[i].y, 0);
+		this->applyVelocity();
+		this->updateVerticalVelocity();
+		this->_ffc[i].x = this->velocity.x;
+		this->_ffc[i].y = this->velocity.y;
+		this->_904[i] = this->position.sub(&position);
+		this->velocity = velocity;
+		this->position = position;
+		if (this->_ff0 & (1 << i)) {
+			this->_ff2 &= ~(1 << i);
+		}
+		if (this->func_ov023_0213c0b8(i)) {
+			this->_ff2 |= (u16)(1 << i);
+		}
+	}
+	if (this->_ff2 == this->_ff6) {
+		this->destroy(this->_3e4);
+	}
 	return true;
 }
 
@@ -312,8 +341,8 @@ inline void Object98::launchSegments()
 		if (!(this->_ff0 & (1 << i))) {
 			this->_ff0 |= (u16)(1 << i);
 			this->_994[i].unlink();
-			this->_ffc[i].x = this->velocity.x + data_ov023_0213eb38[i].x;
-			this->_ffc[i].y = this->velocity.y + data_ov023_0213eb38[i].y;
+			this->_ffc[i].x = this->velocity.x + data_ov023_0213eb38[i][0];
+			this->_ffc[i].y = this->velocity.y + data_ov023_0213eb38[i][1];
 		}
 	}
 }
@@ -350,12 +379,22 @@ s32 Object98::onCreate()
 	this->accelV = -0x300;
 	this->minVelocity.set(0, -0x4000, 0);
 	this->direction = this->func_ov000_0209acd4(&this->position);
-	this->velocity.x = data_ov023_0213eb14[this->_ff9 - 1][this->direction];
+	s32 last = this->_ff9 - 1;
+	this->velocity.x = data_ov023_0213eb14[last][this->direction];
 	this->collisionMgr.func_ov000_020ab010(this, &data_ov023_0213eae0, NULL, &data_ov023_0213eaec, 0);
 	for (s32 i = 0; i < this->_ff9; i++) {
 		s32 y = (this->_ff9 - 1 - i) << 16;
 		this->_904[i].set(0, y, 0);
-		this->_fd4 = data_ov023_0213eaf8;
+		this->_fd4.rect.x = data_ov023_0213eaf8.rect.x;
+		this->_fd4.rect.y = data_ov023_0213eaf8.rect.y;
+		this->_fd4.rect.halfWidth = data_ov023_0213eaf8.rect.halfWidth;
+		this->_fd4.rect.halfHeight = data_ov023_0213eaf8.rect.halfHeight;
+		this->_fd4.group = data_ov023_0213eaf8.group;
+		this->_fd4.attack = data_ov023_0213eaf8.attack;
+		this->_fd4.detectGroups = data_ov023_0213eaf8.detectGroups;
+		this->_fd4.detectAttacks = data_ov023_0213eaf8.detectAttacks;
+		this->_fd4.options = data_ov023_0213eaf8.options;
+		this->_fd4.callback = data_ov023_0213eaf8.callback;
 		this->_fd4.rect.y = y;
 		this->_994[i].init(this, this->_fd4, 0);
 		if (i == 0) {
@@ -389,6 +428,89 @@ bool Object98::onHeapCreated()
 		if (!this->model[i].create(FS::Cache::getFile(0x5cb), 0, 0)) {
 			return false;
 		}
+	}
+	return true;
+}
+
+bool Object98::func_ov023_0213d53c(u32)
+{
+	if (this->updateStep == 0) {
+		this->updateStep++;
+	} else if (this->updateStep != -1) {
+		s32 i;
+		s32 previous = 0;
+		if (!(this->_ff4 ^ this->_ff0)) {
+			this->func_ov000_0209c85c();
+			this->updateVerticalVelocity();
+		}
+		for (i = 0; i < this->_ff9; i++) {
+			s32 offset;
+			s32 angle;
+			this->_1095[i]++;
+			if (this->_1095[i] & 0x10) {
+				offset = -0x400;
+				angle = -0x2a0;
+			} else {
+				offset = 0x400;
+				angle = 0x2a0;
+			}
+			this->_904[i].x += offset;
+			if (!(this->_ff0 & (1 << i))) {
+				this->_109e[i] += angle;
+			}
+			if (this->_ff4 != 0 && (this->_ff4 & (1 << i))) {
+				this->_1068[(u32)i] += this->lastStep.y;
+				s32 *ground = &this->_1068[(u32)i];
+				Vec3_32 position = this->position;
+				Vec3_32 velocity = this->velocity;
+				this->position = func_02045bdc(&this->position, &this->_904[i]);
+				this->velocity.set(this->_ffc[i].x, this->_ffc[i].y, 0);
+				this->applyVelocity();
+				this->updateVerticalVelocity();
+				if (!(this->_ff0 & (1 << i))) {
+					if (this->position.y <= *ground) {
+						this->position.y = *ground;
+						this->_ff4 &= ~(1 << i);
+					} else if (i != 0) {
+						s32 top = position.y + this->_904[previous].y;
+						if (this->position.y + 0x10000 > top) {
+							this->position.y = top - 0x10000;
+							this->_ffc[i].y = 0;
+							this->_ffc[previous].y = 0x1000;
+							this->_ff4 |= (u16)(1 << previous);
+						}
+					}
+					previous = i;
+				}
+				this->_ffc[i].x = this->velocity.x;
+				this->_ffc[i].y = this->velocity.y;
+				this->_904[i] = this->position.sub(&position);
+				this->velocity = velocity;
+				this->position = position;
+			}
+		}
+		if (this->collisionMgr.func_ov000_020a917c()) {
+			Vec3_32 position;
+			for (s32 i = this->_ff9 - 1; i > 0; i--) {
+				if (!(this->_ff0 & (1 << i)) && !(this->_ff4 & (1 << i))) {
+					position = func_02045bdc(&this->position, &this->_904[i]);
+					func_020223e4();
+					break;
+				}
+			}
+			this->_ff8 = 1;
+			this->velocity.y = 0;
+		} else if (this->_ff8) {
+			this->_ff8 = 0;
+			this->position = this->lastPosition;
+			this->direction ^= 1;
+			this->velocity.x = -this->velocity.x;
+		}
+		if (this->collisionMgr.func_01ffe778(NULL, 0)) {
+			this->direction ^= 1;
+			this->velocity.x = -this->velocity.x;
+		}
+		func_020433f8(&this->rotation.y, data_ov023_0213eadc[this->func_ov000_0209acd4(&this->position)], 0x100);
 	}
 	return true;
 }
