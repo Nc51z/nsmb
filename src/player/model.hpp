@@ -39,10 +39,10 @@ class PlayerModel
 	bool create(u8 playerID, u32 animationFileID);
 	bool loadBody(u32 animationFileID);
 	bool loadHead();
-	void setBodyModelCallback(void *callback);
+	void setBodyModelCallback(Ns3dCmdFunc callback);
 	void setBodyModelOwner(void *owner);
 
-	void render(Mat4x3 &bodyModelMatrix, Vec3_32 &scale, s8 texPalette, BOOL skip, u32 diffuse, u32 ambient, BOOL toon);
+	void render(Mat4x3 &bodyModelMatrix, Vec3_32 *scale, s8 texPalette, BOOL skip, u16 diffuse, u16 ambient, BOOL toon);
 	void enableBodyToon(Model &model);
 	void enableHeadToon(Model &model);
 	void disableBodyToon(Model &model);
@@ -60,12 +60,13 @@ class PlayerModel
 	u16 getAnimationFrameCount() const;
 	void setAnimationSpeed(s32 speed);
 	s32 getAnimationSpeed() const;
-	bool animationPassing(u16 targetFrame) const;
+	bool animationPassing(s16 targetFrame) const;
 	void initPartialAnimation(void *anmResource, u32 type, s32 speed, u16 startFrame);
 	void startPartialAnimation(u32 nodeDisableIndex);
 	void endPartialAnimation();
 	void updatePartialAnimation();
 	void saveNodeTransforms();
+	inline Model *currentBody() const;
 
 	static PlayerHeadAnimation luigiHeadAnimations[9];
 	static PlayerHeadAnimation marioHeadAnimations[9];
@@ -101,11 +102,11 @@ class PlayerModel
 	s32 bodyAnmBlendRatio;		      // Body animation blend ratio (between 0.0 and 1.0)
 	s32 bodyAnmBlendStep;		      // Body animation step (increments the ratio per step)
 	u32 activeAnimationIndex;	      // Active body animation index (into bodyAnimations)
-	u32 animationNodeDisableIndex;	      // Node index determining partial animation boundaries: 0->(ANDI-1)=disables partial nodes; ANDI->(node count-1)=disables body nodes
+	s32 animationNodeDisableIndex;	      // Node index determining partial animation boundaries: 0->(ANDI-1)=disables partial nodes; ANDI->(node count-1)=disables body nodes
 	u32 partialBodyActive;		      // 1 if partial animation is active, else 0
 	u8 playerID;			      // Player ID
-	u8 modelState;			      // Model state
-	u8 headState;			      // Head state
+	s8 modelState;			      // Model state
+	s8 headState;			      // Head state
 	u8 flags;			      // Render flags
 };
 NTR_SIZE_GUARD(PlayerModel, 0x3C4);
