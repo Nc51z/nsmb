@@ -107,11 +107,11 @@ s32 Object194::onCreate()
 		this->position.x += 0x8000;
 		break;
 	}
+	u32 flags = 2;
 	s32 height = (length << 16) + 0x4000;
 	this->position.y -= height;
 	this->ropePosition = this->position;
 	this->ropePosition.y += height >> 1;
-	u32 flags = 2;
 	s32 right = 0x34000;
 	s32 left = -0x34000;
 	if (settings & 0x100) {

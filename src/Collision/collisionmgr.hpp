@@ -7,11 +7,13 @@ class StageActor;
 class CollisionManager
 {
       public:
-	u8 _pad0[0x14];
+	StageActor *owner;
+	u8 _pad0[0x10];
 	Vec3_32 *_18;
 	u8 _pad_1c[0x8];
 	void *__1;
-	u8 _pad1[0x8];
+	u8 _pad1[0x4];
+	CollisionManager *_2c;
 	CollisionManager *__2;
 	u8 _pad2[0x20];
 	Vec3_32 _54;
