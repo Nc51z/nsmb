@@ -147,10 +147,11 @@ s32 Object185::onCreate()
 
 bool Object185::onCollision(ActiveCollider *collider, ActiveCollider *otherCollider)
 {
+	Object185 *self;
 	Actor *other = otherCollider->owner;
-	Object185 *self = (Object185 *)collider->owner;
+	self = (Object185 *)collider->owner;
 	if (other->actorType == 1) {
-		if (StageEntity::isBelowPlayer(self->position.y, collider, other->linked_player)) {
+		if (StageEntity::isBelowPlayer(self->position.y, collider, (s8)other->linked_player)) {
 			return true;
 		}
 		if (self->playerCollision(collider, otherCollider)) {

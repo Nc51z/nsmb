@@ -149,10 +149,11 @@ s32 Object103::onCreate()
 
 bool Object103::onCollision(ActiveCollider *collider, ActiveCollider *otherCollider)
 {
+	Object103 *self;
 	Actor *other = otherCollider->owner;
-	Object103 *self = (Object103 *)collider->owner;
+	self = (Object103 *)collider->owner;
 	if (other->actorType == 1) {
-		if (StageEntity::isBelowPlayer(self->position.y, collider, other->linked_player)) {
+		if (StageEntity::isBelowPlayer(self->position.y, collider, (s8)other->linked_player)) {
 			return true;
 		}
 		if (self->playerCollision(collider, otherCollider)) {
