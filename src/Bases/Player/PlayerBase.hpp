@@ -173,7 +173,7 @@ class PlayerBase : public StageActor
 	virtual bool func_ov011_0212bfc4();
 	virtual void func_ov011_0212bfc0(Vec3_32 *);
 	virtual void func_ov011_0212bfbc();
-	virtual void func_ov011_0212bfb8();
+	virtual void func_ov011_0212bfb8(Vec3_32 *);
 	virtual bool func_ov011_0212bfb0();
 	virtual bool func_ov011_0212bf6c();
 	virtual bool func_ov011_0212bf64();

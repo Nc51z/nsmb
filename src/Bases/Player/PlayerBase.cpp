@@ -526,7 +526,7 @@ void PlayerBase::func_ov011_0212bfbc()
 {
 }
 
-void PlayerBase::func_ov011_0212bfb8()
+void PlayerBase::func_ov011_0212bfb8(Vec3_32 *)
 {
 }
 
