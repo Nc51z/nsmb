@@ -214,9 +214,9 @@ bool Object209::func_ov088_02181628(u32 arg)
 			this->position.y = point.y;
 		}
 		s16 speed = this->angularVelocity;
-		if (this->pathFlags & 1) {
-			this->pathFlags &= ~1;
-			this->isPathPaused = 1;
+		if (this->path._6f & 1) {
+			this->path._6f &= ~1;
+			this->path._70 = 1;
 			speed = -speed;
 			this->angularVelocity = speed;
 			this->turnTimer = 8;
@@ -226,7 +226,7 @@ bool Object209::func_ov088_02181628(u32 arg)
 		} else {
 			this->turnTimer--;
 			if (this->turnTimer == 0) {
-				this->isPathPaused = 0;
+				this->path._70 = 0;
 			}
 		}
 	}
