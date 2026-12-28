@@ -1,6 +1,11 @@
 #include "MGScene.hpp"
 #include "../system/app.hpp"
 
+struct Unk_02088edc {
+	u8 _pad_00[0x44];
+	u32 _44; // 0x44
+};
+
 struct Unk_0208b640 {
 	u32 _00;
 	s32 _04; // 0x04
@@ -8,15 +13,15 @@ struct Unk_0208b640 {
 
 BOOL MB_IsMultiBootChild();
 void GX_SetGraphicsMode(u32, u32, u32);
-void func_0200e61c();
 void func_0200e874(u32, u32, bool);
 void func_0200e944(u32, u32, u32);
 void func_02018ac0();
 extern "C" {
+	void func_0200e61c();
 	void func_0202337c(u32);
-	void func_0202375c();
+	void func_0202375c(u32);
 	bool func_0202398c(Unk_0208b640 *);
-	void func_020239b0(Unk_0208b640 *, s32);
+	void func_020239b0(Unk_0208b640 *, s32, s32);
 	void func_02023f04(u8);
 	void func_ov130_021229d4();
 	void func_ov130_02122ba8(void *);
@@ -34,7 +39,7 @@ extern bool data_0203d2ac; // the next scene is spawned
 extern u16 data_0203d2b0; // next scene, 0x181 when there is none
 extern bool data_020887e0;
 extern void *data_020887e4;
-extern u8 *data_02088edc;
+extern Unk_02088edc data_02088edc;
 extern u8 data_0208b578;
 extern Unk_0208b614 *data_0208b5d8;
 extern Unk_0208b640 *data_0208b5e0;
@@ -72,7 +77,7 @@ void MGScene::func_02024e94()
 	*(vu32 *)0x040004cc = 0x7fff;
 	*(vu32 *)0x040004c0 = 0x7fff;
 	*(vu32 *)0x040004c4 = 0;
-	func_0202375c();
+	func_0202375c(0);
 }
 
 bool MGScene::func_02024e50()
@@ -140,7 +145,7 @@ bool MGScene::preUpdate()
 	if (data_020887e0) {
 		if (data_0208b5e0 == 0) {
 			data_0208b640._04 = 0;
-			func_020239b0(&data_0208b640, 16);
+			func_020239b0(&data_0208b640, 16, 0);
 			data_0208b5e0 = &data_0208b640;
 		} else if (func_0202398c(&data_0208b640)) {
 			func_02024bec(0, 0, 0);
@@ -285,7 +290,7 @@ void Unk_0203d2bc::virt_02()
 	if (data_0208b578 != 0) {
 		func_ov130_02122e5c();
 	}
-	func_02023f04(data_02088edc[0x44]);
+	func_02023f04(data_02088edc._44);
 }
 
 #pragma thumb off
