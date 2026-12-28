@@ -102,22 +102,25 @@ StageEntity::StageEntity()
 // Dispatch what hit the entity since the last frame
 bool StageEntity::preUpdate()
 {
-	if (!StageActor::preUpdate()) {
+	if (!StageActor::preUpdate() || ((data_ov000_020ca28c | this->_3ef) != 0 && this->_3e6 == 0)) {
 		return false;
 	}
-	if ((data_ov000_020ca28c | this->_3ef) != 0 && this->_3e6 == 0) {
-		return false;
-	}
-	u32 collision = this->collisionType;
-	u32 ground = this->collisionMgr._rawr & 0x1f40;
-	u32 pound0 = collision & (CT_MGPGroundP0 | CT_MGPAirP0);
+	u32 pound1;
+	u32 events;
+	u32 beaten;
+	u32 collision;
+	u32 pound0;
+	u32 ground;
+	collision = this->collisionType;
+	ground = this->collisionMgr._rawr & 0x1f40;
+	pound0 = collision & (CT_MGPGroundP0 | CT_MGPAirP0);
 	if (ground == 0) {
 		pound0 &= ~(CT_MGPGroundP0 | CT_MGPGroundP1);
 	}
-	u32 pound1 = collision & (CT_MGPGroundP1 | CT_MGPAirP1);
-	u32 beaten = collision & CT_StageBeaten;
-	u32 events = data_ov000_020ca2c0;
-	if (((events & pound0) != 0 && (data_ov000_020ca2c4[0] & (1 << this->_2be)) != 0) || ((events & pound1) != 0 && (data_ov000_020ca2c4[1] & (1 << this->_2be)) != 0)) {
+	pound1 = collision & (CT_MGPGroundP1 | CT_MGPAirP1);
+	beaten = collision & CT_StageBeaten;
+	events = data_ov000_020ca2c0;
+	if (((events & pound0) != 0 && ((1 << this->_2be) & data_ov000_020ca2c4[0]) != 0) || ((events & pound1) != 0 && ((1 << this->_2be) & data_ov000_020ca2c4[1]) != 0)) {
 		this->onMegaGroundPound();
 	} else if ((events & CT_StageBeaten) != 0 && this->_3e4 == 0) {
 		if ((events & beaten) != 0) {
@@ -594,11 +597,12 @@ bool StageEntity::onUpdate_5()
 	this->tryAttachToPlayerHands(0x4000, -0x2000, 0);
 	if ((this->_354 & 1) != 0) {
 		this->_16();
+		const Vec3_32 *velocity = &player->velocity;
 		if ((this->_354 & 2) != 0) {
 			this->direction = this->_3dc;
 			this->rotation.y = data_ov000_020c4ec8[this->direction];
 			s32 speed;
-			s32 playerSpeed = player->velocity.x >> 1;
+			s32 playerSpeed = velocity->x >> 1;
 			if (this->object_id == 0x23 || this->object_id == 0xed) {
 				speed = (s16)data_ov000_020c1f44[this->direction];
 			} else {
@@ -723,7 +727,7 @@ bool StageEntity::onUpdate_7()
 		this->velocity.y = -0xd00;
 	}
 	if ((this->collisionMgr._rawr & (0x15 << this->direction)) != 0) {
-		this->direction ^= 1;
+		this->direction = this->direction ^ 1;
 		this->velocity.x = -this->velocity.x;
 		this->minVelocity.x = -this->minVelocity.x;
 		func_02012398(0x16f, &this->position);
@@ -758,10 +762,7 @@ bool StageEntity::onUpdate_8()
 		this->velocity.y = -0xd00;
 	}
 	if ((this->collisionMgr._rawr & (0x15 << this->direction)) != 0) {
-		s32 speed = this->velocity.x;
-		if (speed < 0) {
-			speed = -speed;
-		}
+		s32 speed = this->velocity.x < 0 ? -this->velocity.x : this->velocity.x;
 		speed >>= 1;
 		this->velocity.x = -this->velocity.x;
 		if (speed < 0x1000) {
@@ -2712,8 +2713,12 @@ void StageEntity::shellCallback(ActiveCollider *collider, ActiveCollider *other)
 	StageEntity *self = (StageEntity *)collider->owner;
 	StageEntity *target = (StageEntity *)other->owner;
 	bool behind = self->isBehindTarget(target);
-	self->_390 = collider->_30;
-	self->_39c = other->_30;
+	const Vec2_32 *own = &collider->_30;
+	self->_390.x = own->x;
+	self->_390.y = own->y;
+	const Vec2_32 *hit = &other->_30;
+	self->_39c.x = hit->x;
+	self->_39c.y = hit->y;
 	if (target->actorType == 2) {
 		if ((other->_28 & 0x400) == 0) {
 			if ((u16)(collider->_a2 & 0xfffe) != 0) {
@@ -2811,20 +2816,16 @@ void StageEntity::shellCallback(ActiveCollider *collider, ActiveCollider *other)
 			}
 			return;
 		}
-		if (self->_3df == 0 && behind != self->direction) {
+		if (self->_3df == 0 && behind == self->direction) {
+			const Vec3_32 *playerVelocity = &player->velocity;
 			const Vec3_32 *velocity = &self->velocity;
-			s32 playerSpeed = player->velocity.x;
-			s32 speed = velocity->x;
-			if (playerSpeed < 0) {
-				playerSpeed = -playerSpeed;
-			}
-			if (speed < 0) {
-				speed = -speed;
-			}
+			s32 playerSpeed = playerVelocity->x < 0 ? -playerVelocity->x : playerVelocity->x;
+			s32 speed = velocity->x < 0 ? -velocity->x : velocity->x;
 			if (playerSpeed > speed) {
 				self->_3df = 1;
 				Vec3_32 *limit = &self->minVelocity;
-				limit->x = (s16)data_ov000_020c1f44[behind] + (player->velocity.x >> 1);
+				s32 base = (s16)data_ov000_020c1f44[behind];
+				limit->x = base + (player->velocity.x >> 1);
 				self->velocity.x = limit->x;
 				self->func_ov000_0209ab90(0, 0, 0x18000, self->linked_player);
 				func_02012398(0x70, &self->position);
@@ -2837,14 +2838,21 @@ void StageEntity::shellCallback(ActiveCollider *collider, ActiveCollider *other)
 
 void StageEntity::damageEntityCallback(ActiveCollider *collider, ActiveCollider *other)
 {
-	StageEntity *self = (StageEntity *)collider->owner;
-	StageEntity *target = (StageEntity *)other->owner;
-	bool behind = self->isBehindTarget(target);
+	StageEntity *self;
+	bool behind;
+	StageEntity *target;
+	self = (StageEntity *)collider->owner;
+	target = (StageEntity *)other->owner;
+	behind = self->isBehindTarget(target);
 	if ((other->_28 & 0x400) == 0) {
 		return;
 	}
-	self->_390 = collider->_30;
-	self->_39c = other->_30;
+	const Vec2_32 *own = &collider->_30;
+	const Vec2_32 *hit = &other->_30;
+	self->_390.x = own->x;
+	self->_390.y = own->y;
+	self->_39c.x = hit->x;
+	self->_39c.y = hit->y;
 	if (target->actorType == 2) {
 		if (target->object_id == 0xf1) {
 			return;
