@@ -13,5 +13,5 @@ src/Bases/stubs/Object235.cpp:
     .data       start:0x021875b0 end:0x021876d0
 
 src/Bases/stubs/Object130.cpp:
-    .text       start:0x02186e08 end:0x0218727c
+    .text       start:0x02186b84 end:0x0218727c
     .data       start:0x021876d8 end:0x02187800

@@ -302,18 +302,19 @@ void func_ov054_02160cc4(UnkRope *rope, Vec3_32 *position, Vec2_32 *points, Vec2
 
 UnkVec2Entry *func_ov054_02160d10(UnkRope *rope, Vec2_32 *points, Vec2_32 *end, s32 *lengths, UnkVec2Entry *vertex, s32 offset)
 {
+	Vec2_32 *curveEnd;
 	s32 *distance;
 	s32 span;
-	s32 start;
-	Vec2_32 *curveEnd;
-	start = offset - (lengths[0] >> 1);
+	u32 start;
 	s32 total;
 	Vec2_32 *point;
+	Vec2_32 *next;
+	start = offset - (lengths[0] >> 1);
 	do {
 		curveEnd = func_ov010_020f4800(points, 3 + points, rope->curve, 8, 0x200);
 		span = (lengths[0] >> 1) + (lengths[1] >> 1);
 		point = rope->curve;
-		Vec2_32 *next = 1 + point;
+		next = 1 + point;
 		total = 0;
 		distance = rope->distances;
 		while (next < curveEnd) {
@@ -325,8 +326,8 @@ UnkVec2Entry *func_ov054_02160d10(UnkRope *rope, Vec2_32 *points, Vec2_32 *end, 
 		point = rope->curve;
 		if (total < 0x100) {
 			do {
-				vertex->pos.x = point->x;
 				vertex->unk = offset;
+				vertex->pos.x = point->x;
 				vertex->pos.y = point->y;
 				point++;
 				vertex++;
@@ -347,15 +348,15 @@ UnkVec2Entry *func_ov054_02160d10(UnkRope *rope, Vec2_32 *points, Vec2_32 *end, 
 				point++;
 			} while (point < curveEnd - 1);
 		}
-		start += lengths[0];
 		points++;
+		start += lengths[0];
 		offset = start + (lengths[1] >> 1);
 		lengths++;
 	} while (points < end - 2);
 	vertex->pos.x = point->x;
 	vertex->pos.y = point->y;
 	vertex->unk = offset;
-	return 1 + vertex;
+	return vertex + 1;
 }
 
 void func_ov054_02160f00(UnkChain *chain, Vec3_32 *position, Vec2_32 *points, Vec2_32 *end, s32 *lengths, UnkChainVertex *vertices, s32 offset)
