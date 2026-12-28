@@ -113,8 +113,6 @@ u8 func_020201b8(u32);
 void func_02022a50(u32, Vec3_32*, fx32*);
 u32 func_02022890(u32, u32, Vec3_32*, u32, u32, u32, u32);
 bool func_0201ec88(u32);
-bool func_ov011_0212cc8c(PlayerModel*, u32);
-void func_ov011_0212cca4(PlayerModel*, u32);
 u8 func_ov008_020cda24(u32 world, u32 path, u8 mask);
 u16 func_ov008_020cda4c(u32 world, u32 node, u16 mask);
 u32 func_ov008_020cda7c(u32 world);
@@ -1908,7 +1906,7 @@ void WmController::func_ov008_020d5d4c() {
 	this->playerCursorEndFrame = this->playerCursor.getFrameCount() << 12;
 	this->fortScale = 0x1000;
 	this->currentPlayerModel().init(WmPlayerModel::A_Wait, FALSE);
-	func_ov011_0212cca4(&this->currentPlayerModel().model, this->unk20C0);
+	this->currentPlayerModel().model.setAnimationSpeed(this->unk20C0);
 	this->stepParticles[0] = 0;
 	this->lastHeights[0] = this->cursorPosition.y + 0x20;
 	this->unk22EA = 1;
@@ -2010,7 +2008,7 @@ void WmController::func_ov008_020d61d8() {
 		this->fortScale = 0;
 	}
 	this->currentPlayerModel().init(WmPlayerModel::A_Walk, FALSE);
-	func_ov011_0212cca4(&this->currentPlayerModel().model, this->unk20C0);
+	this->currentPlayerModel().model.setAnimationSpeed(this->unk20C0);
 	this->taskStep = 0;
 
 }
@@ -2075,7 +2073,7 @@ bool WmController::func_ov008_020d63e4(u32 flags) {
 			} else {
 				this->stepParticles[0] = func_02022890(this->stepParticles[0], data_ov008_020e93ec[this->playerPowerupMini], &this->cursorPosition, 0, 0, 0, 0);
 			}
-			if (func_ov011_0212cc8c(&this->currentPlayerModel().model, 7) || func_ov011_0212cc8c(&this->currentPlayerModel().model, 38)) {
+			if (this->currentPlayerModel().model.animationPassing(7) || this->currentPlayerModel().model.animationPassing(38)) {
 				func_02012398(data_ov008_020e95c8[save.game.currentWorld], NULL);
 			}
 		}
@@ -2192,7 +2190,7 @@ void WmController::func_ov008_020d67f8() {
 		this->currentPlayerModel().init(WmPlayerModel::A_Walk, FALSE);
 		this->unk20C8 = 0;
 	}
-	func_ov011_0212cca4(&this->currentPlayerModel().model, frame);
+	this->currentPlayerModel().model.setAnimationSpeed(frame);
 	this->stepParticles[0] = 0;
 	this->lastHeights[0] = this->cursorPosition.y;
 	this->unk22EA = 0;

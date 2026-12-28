@@ -6,8 +6,6 @@ extern u16 data_ov000_020caa30;
 extern "C" {
 void func_020201e8(u32 slot, u32 textureParam);
 void func_0202020c(u32 slot, u16 paletteParam);
-void func_ov011_0212df4c();
-void func_ov011_0212e1a4();
 }
 
 enum {
@@ -117,7 +115,7 @@ void WmPlayerModel::render(Mat4x3* mtx, Vec3_32* scale) {
 	} else {
 		this->model.flags &= ~F_RenderShell;
 	}
-	this->model.render(*mtx, *scale, this->config->paletteID, FALSE, data_ov000_020caa30, data_ov000_020caa2c, FALSE);
+	this->model.render(*mtx, scale, this->config->paletteID, FALSE, data_ov000_020caa30, data_ov000_020caa2c, FALSE);
 
 }
 
@@ -289,8 +287,8 @@ bool WmPlayerModel::loadResources() {
 	FS::Cache::loadFile(0x6e3, true);
 	FS::Cache::loadFile(0xc52706db, true);
 	FS::Cache::loadFile(0xc52006d5, true);
-	func_ov011_0212df4c();
-	func_ov011_0212e1a4();
+	PlayerCap::loadResources();
+	PlayerShell::loadResources();
 	return true;
 
 }

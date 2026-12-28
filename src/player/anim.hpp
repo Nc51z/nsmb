@@ -3,10 +3,7 @@
 
 struct PlayerCapAnimation {
 
-	u32 marioAnimID;
-	u32 marioSmallAnimID;
-	u32 luigiAnimID;
-	u32 luigiSmallAnimID;
+	u32 animIDs[2][2]; // [player][super, small]
 	u32 type;
 	s32 speed;
 	u16 startFrame;

@@ -53,6 +53,29 @@ class TitleScreenCutscene
 	void func_ov009_020ce35c(Base*);
 };
 NTR_SIZE_GUARD(TitleScreenCutscene, 0x908);
+// Titlescreen Logo
+class Logo
+{
+      public:
+	u32 _00;
+	u32 _04;
+	u32 _08;
+	u32 _0c;
+	s32 _10;
+	s32 _14;
+	s32 _18;
+	s16 _1c;
+	s16 _1e;
+	s16 _20;
+	u8 _pad_022[0x6];
+
+	void func_ov009_020cc914();
+	void func_ov009_020cc8ac();
+	void func_ov009_020cc87c(u32);
+	void func_ov009_020cd014();
+	void func_ov009_020ccf38();
+};
+NTR_SIZE_GUARD(Logo, 0x28);
 class TextLabel
 {
       public:
