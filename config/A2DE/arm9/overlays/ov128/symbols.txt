@@ -272,7 +272,7 @@ _ZN9Object34519func_ov128_020c4bc4Ev kind:function(arm,size=0x6c) addr:0x020c4bc
 _ZN9Object3457virt_48Ellll kind:function(arm,size=0x460) addr:0x020c4c30
 _ZN9Object34519func_ov128_020c5090Ev kind:function(arm,size=0x124) addr:0x020c5090
 _ZN9Object34519func_ov128_020c51b4Ev kind:function(arm,size=0xa18) addr:0x020c51b4
-_ZN9Object34519func_ov128_020c5bccERK7Vec2_32S2_ kind:function(arm,size=0x78) addr:0x020c5bcc
+_ZN9Object34519func_ov128_020c5bccE7Vec2_32S0_ kind:function(arm,size=0x78) addr:0x020c5bcc
 _ZN9Object34519func_ov128_020c5c44Ell kind:function(arm,size=0x1e4) addr:0x020c5c44
 _ZN9Object34519func_ov128_020c5e28Ev kind:function(arm,size=0xab0) addr:0x020c5e28
 _ZN9Object34519func_ov128_020c68d8Ev kind:function(arm,size=0x40) addr:0x020c68d8
@@ -1259,9 +1259,9 @@ data_ov128_020fb34c kind:data(any) addr:0x020fb34c
 data_ov128_020fb354 kind:data(any) addr:0x020fb354
 data_ov128_020fb35c kind:data(any) addr:0x020fb35c
 data_ov128_020fb39c kind:data(any) addr:0x020fb39c
-data_ov128_020fb3dc kind:data(any) addr:0x020fb3dc
-data_ov128_020fb410 kind:data(any) addr:0x020fb410
-data_ov128_020fb448 kind:data(any) addr:0x020fb448
+@3225 kind:data(any) addr:0x020fb3dc
+@3226 kind:data(any) addr:0x020fb410
+@3227 kind:data(any) addr:0x020fb448
 data_ov128_020fb4a0 kind:data(any) addr:0x020fb4a0
 data_ov128_020fb5b8 kind:data(any) addr:0x020fb5b8
 data_ov128_020fb5c0 kind:data(any) addr:0x020fb5c0

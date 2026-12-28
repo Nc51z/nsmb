@@ -96,8 +96,8 @@ public:
 	u8 checking; // 0x25ec
 	u8 blocked; // 0x25ed
 	u8 color; // 0x25ee
-	u8 *sketch; // 0x25f0
-	u8 *tiles; // 0x25f4
+	u8 (*sketch)[344]; // 0x25f0
+	u8 (*tiles)[344]; // 0x25f4
 	s32 goals[4]; // 0x25f8
 	Vec2_32 goalPositions[4]; // 0x2608
 	Vec2_32 goalSpeeds[4]; // 0x2638
@@ -145,7 +145,7 @@ public:
 	void func_ov128_020c4bc4();
 	void func_ov128_020c5090();
 	void func_ov128_020c51b4();
-	bool func_ov128_020c5bcc(const Vec2_32 &start, const Vec2_32 &end);
+	bool func_ov128_020c5bcc(Vec2_32 start, Vec2_32 end);
 	bool func_ov128_020c5c44(s32 index, s32 direction);
 	void func_ov128_020c5e28();
 	void func_ov128_020c68d8();
@@ -154,7 +154,7 @@ public:
 	void func_ov128_020c6c00();
 	void func_ov128_020c7328();
 
-	inline bool isWall(s32 x, s32 row) { return this->tiles[x * 344 + row] >= 3; }
+	inline u8 &getTile(s32 x, u32 row) { return this->tiles[x][row]; }
 	inline void playBlocked();
 	inline void cancelLine();
 	inline void turn(s32 index, s32 step, s32 pitch);

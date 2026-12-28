@@ -321,9 +321,14 @@ inline u8 *getSubObjTiles()
 	return (u8 *)0x6600000;
 }
 
+inline u32 scaleRandom(u32 value, s32 limit)
+{
+	return (((value >> 16) & 0x7fff) * limit) >> 15;
+}
+
 inline u32 randomBelow(s32 limit)
 {
-	return (((func_020442b0(&data_0208b5e8) >> 16) & 0x7fff) * limit) >> 15;
+	return scaleRandom(func_020442b0(&data_0208b5e8), limit);
 }
 
 inline bool isTouchReleased(s32 player)
@@ -4345,7 +4350,7 @@ void Object345::func_ov128_020c4bc4()
 {
 	for (s32 x = 0; x < 256; x++) {
 		for (s32 row = 0; row < 344; row++) {
-			u8 *cell = &this->sketch[x * 344 + row];
+			u8 *cell = (u8 *)(x * 344) + (u32)this->sketch + row;
 			if (*cell != 0) {
 				*cell = 0;
 			}
@@ -4358,32 +4363,32 @@ void Object345::func_ov128_020c4bc4()
 void Object345::virt_48(s32 x, s32 y, s32 color, s32 size)
 {
 	if (this->checking == 1) {
-		if (this->isWall(x, y + 192)) {
+		if (this->getTile(x, y + 192) >= 3) {
 			this->blocked = 1;
 		}
 		if (x != this->pen.x || y != this->pen.y) {
 			if (x == this->pen.x - 1 && y == this->pen.y - 1) {
-				if (this->isWall(x + 1, y + 192)) {
+				if (this->getTile(x + 1, y + 192) >= 3) {
 					this->blocked = 1;
-				} else if (this->isWall(x, y + 193)) {
+				} else if (this->getTile(x, y + 193) >= 3) {
 					this->blocked = 1;
 				}
 			} else if (x == this->pen.x + 1 && y == this->pen.y - 1) {
-				if (this->isWall(x - 1, y + 192)) {
+				if (this->getTile(x - 1, y + 192) >= 3) {
 					this->blocked = 1;
-				} else if (this->isWall(x, y + 193)) {
+				} else if (this->getTile(x, y + 193) >= 3) {
 					this->blocked = 1;
 				}
 			} else if (x == this->pen.x - 1 && y == this->pen.y + 1) {
-				if (this->isWall(x + 1, y + 192)) {
+				if (this->getTile(x + 1, y + 192) >= 3) {
 					this->blocked = 1;
-				} else if (this->isWall(x, y + 191)) {
+				} else if (this->getTile(x, y + 191) >= 3) {
 					this->blocked = 1;
 				}
 			} else if (x == this->pen.x + 1 && y == this->pen.y + 1) {
-				if (this->isWall(x - 1, y + 192)) {
+				if (this->getTile(x - 1, y + 192) >= 3) {
 					this->blocked = 1;
-				} else if (this->isWall(x, y + 191)) {
+				} else if (this->getTile(x, y + 191) >= 3) {
 					this->blocked = 1;
 				}
 			}
@@ -4397,7 +4402,7 @@ void Object345::virt_48(s32 x, s32 y, s32 color, s32 size)
 		if (x < 0 || x >= 256 || y < -192 || y >= 152) {
 			return;
 		}
-		this->tiles[x * 344 + (y + 192)] = this->color;
+		this->getTile(x, y + 192) = this->color;
 		return;
 	}
 	if (this->lineFinished == 1) {
@@ -4408,7 +4413,7 @@ void Object345::virt_48(s32 x, s32 y, s32 color, s32 size)
 	if (this->drawingRopes) {
 		Unk_ov127_02099be0::virt_48(x, y, color, 4);
 		if (x >= 0 && x < 256 && row >= 0 && row < 344) {
-			this->tiles[x * 344 + row] = this->color;
+			this->tiles[x][row] = this->color;
 		}
 	} else {
 		if (x < 0 || x >= 256 || row < 0 || row >= 344) {
@@ -4440,15 +4445,15 @@ void Object345::virt_48(s32 x, s32 y, s32 color, s32 size)
 			Unk_ov127_02099be0::virt_48(x, y, color, 2);
 			return;
 		}
-		if ((this->sketch[x * 344 + row] != 0 && this->color != this->sketch[x * 344 + row]) ||
-		    (this->tiles[x * 344 + row] != 0 && this->color != this->tiles[x * 344 + row])) {
+		if ((this->sketch[x][row] != 0 && this->color != this->sketch[x][row]) ||
+		    (this->tiles[x][row] != 0 && this->color != this->tiles[x][row])) {
 			this->lineStarted = 0;
 			this->lineFinished = 1;
 			return;
 		}
 	}
 	Unk_ov127_02099be0::virt_48(x, y, color, 2);
-	this->sketch[x * 344 + row] = this->color;
+	this->sketch[x][row] = this->color;
 }
 
 // Touching a corner of the screen makes the characters go faster
@@ -4586,7 +4591,7 @@ void Object345::func_ov128_020c51b4()
 						}
 					}
 					if (this->lineStart.x >= 0 && this->lineEnd.x >= 0) {
-						bool failed = !this->func_ov128_020c5bcc(Vec2_32(this->lineStart.x, this->lineStart.y), Vec2_32(this->lineEnd.x, this->lineEnd.y));
+						bool failed = !this->func_ov128_020c5bcc(this->lineStart, this->lineEnd);
 						if (failed) {
 							this->lineStarted = 1;
 							this->lineFinished = 1;
@@ -4594,10 +4599,10 @@ void Object345::func_ov128_020c51b4()
 					}
 				}
 			} else if (!this->lineFinished) {
-				s32 lastOffset = lastX - this->lineStart.x;
-				s32 firstOffset = this->firstTouch.x - this->lineStart.x;
-				if (abs32(lastOffset) >= abs32(firstOffset)) {
-					if (abs32(lastOffset) >= 32) {
+				s32 lastDistance = abs32(lastX - this->lineStart.x);
+				s32 firstDistance = abs32(this->firstTouch.x - this->lineStart.x);
+				if (lastDistance >= firstDistance) {
+					if (abs32(lastX - this->lineStart.x) >= 32) {
 						if (lastX < this->lineStart.x) {
 							this->lineEnd.x = this->lineStart.x - 64;
 						} else {
@@ -4607,7 +4612,7 @@ void Object345::func_ov128_020c51b4()
 						this->lineEnd.y = this->lastTouch.y;
 					}
 				} else {
-					if (abs32(firstOffset) >= 32) {
+					if (abs32(this->firstTouch.x - this->lineStart.x) >= 32) {
 						if (this->firstTouch.x < this->lineStart.x) {
 							this->lineEnd.x = this->lineStart.x - 64;
 						} else {
@@ -4617,7 +4622,7 @@ void Object345::func_ov128_020c51b4()
 					}
 				}
 				if (this->lineStart.x >= 0 && this->lineEnd.x >= 0) {
-					bool failed = !this->func_ov128_020c5bcc(Vec2_32(this->lineStart.x, this->lineStart.y), Vec2_32(this->lineEnd.x, this->lineEnd.y));
+					bool failed = !this->func_ov128_020c5bcc(this->lineStart, this->lineEnd);
 					if (failed) {
 						this->lineFinished = 1;
 					}
@@ -4633,12 +4638,14 @@ void Object345::func_ov128_020c51b4()
 			this->func_ov128_020c68d8();
 			for (s32 x = 0; x < 256; x++) {
 				for (s32 row = 0; row < 344; row++) {
-					this->sketch[x * 344 + row] = 0;
+					this->sketch[x][row] = 0;
 				}
 			}
 		} else {
-			Vec2_32 start(this->lineStart.x, this->lineStart.y);
-			Vec2_32 end(this->lineEnd.x, this->lineEnd.y);
+			Vec2_32 start;
+			Vec2_32 end;
+			start = this->lineStart;
+			end = this->lineEnd;
 			if (start.x < end.x) {
 				start.x += 2;
 				end.x -= 2;
@@ -4646,7 +4653,7 @@ void Object345::func_ov128_020c51b4()
 				start.x -= 2;
 				end.x += 2;
 			}
-			bool obstructed = this->func_ov128_020c5bcc(Vec2_32(start.x, start.y), Vec2_32(end.x, end.y)) == 1;
+			bool obstructed = this->func_ov128_020c5bcc(start, end) == 1;
 			if (obstructed) {
 				this->playBlocked();
 				this->cancelLine();
@@ -4654,14 +4661,14 @@ void Object345::func_ov128_020c51b4()
 			}
 			u8 cell;
 			if (this->lineStart.x < this->lineEnd.x) {
-				cell = this->tiles[this->lineEnd.x * 344 + this->lineEnd.y + 536];
+				cell = this->tiles[this->lineEnd.x + 1][this->lineEnd.y + 192];
 				if (cell == 0) {
-					cell = this->tiles[this->lineStart.x * 344 + this->lineStart.y - 152];
+					cell = this->tiles[this->lineStart.x - 1][this->lineStart.y + 192];
 				}
 			} else {
-				cell = this->tiles[this->lineEnd.x * 344 + this->lineEnd.y - 152];
+				cell = this->tiles[this->lineEnd.x - 1][this->lineEnd.y + 192];
 				if (cell == 0) {
-					cell = this->tiles[this->lineStart.x * 344 + this->lineStart.y + 536];
+					cell = this->tiles[this->lineStart.x + 1][this->lineStart.y + 192];
 				}
 			}
 			if (cell == 0) {
@@ -4696,15 +4703,20 @@ void Object345::func_ov128_020c51b4()
 }
 
 // Returns whether a line crosses an existing one
-bool Object345::func_ov128_020c5bcc(const Vec2_32 &start, const Vec2_32 &end)
+bool Object345::func_ov128_020c5bcc(Vec2_32 start, Vec2_32 end)
 {
 	this->blocked = 0;
 	this->checking = 1;
-	this->pen.x = start.x;
-	this->pen.y = start.y;
+	this->pen.set(start.x, start.y);
 	func_ov127_02099044(this, start.x, start.y, end.x, end.y, this->penSize, 1);
 	this->checking = 0;
 	return this->blocked;
+}
+
+// Pitch of the sounds, from the height of a character
+inline s32 getPitch(s32 y, s32 height)
+{
+	return (y + 212) * 500 / (height + 212);
 }
 
 // Moves a character along the line it follows
@@ -4745,7 +4757,7 @@ bool Object345::func_ov128_020c5c44(s32 index, s32 direction)
 		return false;
 	}
 	if (this->lineColors[index] >= 2) {
-		if (this->tiles[x * 344 + row] != this->lineColors[index]) {
+		if (this->getTile(x, row) != this->lineColors[index]) {
 			return false;
 		}
 		this->directions[index] = direction;
@@ -4753,15 +4765,15 @@ bool Object345::func_ov128_020c5c44(s32 index, s32 direction)
 		this->positions[index].y = row - 192;
 		return true;
 	}
-	if (this->tiles[x * 344 + row] < 2) {
+	if (this->getTile(x, row) < 2) {
 		return false;
 	}
 	this->directions[index] = direction;
-	this->lineColors[index] = this->tiles[x * 344 + row];
-	this->positions[index].x = x;
-	this->positions[index].y = row - 192;
-	s32 pitch = (this->positions[index].y + 212) * 500 / (this->height + 212);
-	func_ov130_021231c8(0x14d, 6, 0, pitch, func_ov130_02123200(this->positions[index].x << 12));
+	this->lineColors[index] = this->getTile(x, row);
+	this->positions[(u32)index].x = x;
+	this->positions[(u32)index].y = row - 192;
+	s32 pitch = (this->positions[(u32)index].y + 212) * 500 / (this->height + 212);
+	func_ov130_021231c8(0x14d, 6, 0, pitch, func_ov130_02123200(this->positions[(u32)index].x << 12));
 	return true;
 }
 
@@ -4933,22 +4945,22 @@ void Object345::func_ov128_020c5e28()
 	}
 }
 
-// Saves the drawing
+// Restores the drawing
 void Object345::func_ov128_020c68d8()
 {
-	u8 *screen = (u8 *)Nitro::func_02061ff8();
-	Nitro::func_02066e7c(screen, (u8 *)Nitro::func_02061ff8() + 0xc000, 0x6000);
-	screen = (u8 *)G2S_GetBG1ScrPtr();
-	Nitro::func_02066e7c(screen, (u8 *)G2S_GetBG1ScrPtr() + 0x6000, 0x6000);
+	void *screen = (void *)Nitro::func_02061ff8();
+	Nitro::func_02066e7c((u8 *)Nitro::func_02061ff8() + 0xc000, screen, 0x6000);
+	screen = G2S_GetBG1ScrPtr();
+	Nitro::func_02066e7c((u8 *)G2S_GetBG1ScrPtr() + 0x6000, screen, 0x6000);
 }
 
-// Restores the drawing
+// Saves the drawing
 void Object345::func_ov128_020c6918()
 {
-	u8 *saved = (u8 *)Nitro::func_02061ff8() + 0xc000;
-	Nitro::func_02066e7c(saved, (void *)Nitro::func_02061ff8(), 0x6000);
+	void *saved = (u8 *)Nitro::func_02061ff8() + 0xc000;
+	Nitro::func_02066e7c((void *)Nitro::func_02061ff8(), saved, 0x6000);
 	saved = (u8 *)G2S_GetBG1ScrPtr() + 0x6000;
-	Nitro::func_02066e7c(saved, G2S_GetBG1ScrPtr(), 0x6000);
+	Nitro::func_02066e7c(G2S_GetBG1ScrPtr(), saved, 0x6000);
 }
 
 // Prepares a round
@@ -5025,12 +5037,12 @@ struct LinePoint {
 // Prepares a level
 void Object345::func_ov128_020c6c00()
 {
-	s32 random = 0;
 	this->won = 0;
 	this->lost = 0;
 	if (this->catches > 9999) {
 		this->catches = 9999;
 	}
+	s32 random = 0;
 	s32 level = this->_064;
 	if (level >= 10) {
 		random = 1;
@@ -5042,8 +5054,8 @@ void Object345::func_ov128_020c6c00()
 	this->level = level;
 	this->count = data_ov128_020fb4a0[this->level].count;
 	this->speed = (data_ov128_020fb4a0[this->level].speed - 1) * 5 + 11;
-	if (this->_064 >= 19) {
-		this->speed += (this->_064 / 10 - 1) * 5;
+	if ((u32)this->_064 >= 19) {
+		this->speed += ((u32)this->_064 / 10 - 1) * 5;
 		if (this->speed > 100) {
 			this->speed = 100;
 		}
@@ -5075,8 +5087,8 @@ void Object345::func_ov128_020c6c00()
 	this->color = 1;
 	for (s32 x = 0; x < 256; x++) {
 		for (s32 row = 0; row < 344; row++) {
-			this->sketch[x * 344 + row] = 0;
-			this->tiles[x * 344 + row] = 0;
+			this->sketch[x][row] = 0;
+			this->tiles[x][row] = 0;
 		}
 	}
 	func_ov127_02099044(this, 32, -212, 32, this->height, this->penSize, 1);
@@ -5140,7 +5152,7 @@ void Object345::func_ov128_020c6c00()
 	this->color++;
 	for (s32 x = 0; x < 256; x++) {
 		for (s32 row = 0; row < 344; row++) {
-			this->sketch[x * 344 + row] = 0;
+			this->sketch[x][row] = 0;
 		}
 	}
 	this->func_ov128_020c6918();
@@ -5186,6 +5198,7 @@ struct GoalDurations {
 
 void Object345::func_ov128_020c7328()
 {
+	WallFrames copy;
 	WallFrames frames = { 0, 1, 2, 3, 2, 1, 0, 1, 2, 3, 2, 1, 0 };
 	for (s32 i = 0; i < 4; i++) {
 		if (this->goals[i] != 0) {
@@ -5222,7 +5235,7 @@ void Object345::func_ov128_020c7328()
 					this->wallFrames[i]++;
 				}
 			}
-			WallFrames copy = frames;
+			copy = frames;
 			func_ov127_0209a024(data_ov128_021042d0[copy.frames[this->wallFrames[i]]], i * 64 + 32, 184, -1, 0);
 		}
 	}
@@ -5240,11 +5253,12 @@ s32 Object345::onRender()
 		data_0208b594 &= ~1;
 		data_0208b590 &= ~1;
 		if (this->won == 1) {
+			GoalDurations copy;
 			GoalDurations durations = { 2, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1 };
 			for (s32 i = 0; i < 4; i++) {
 				if (this->goals[i] != 0) {
 					this->goalTimers[i]++;
-					GoalDurations copy = durations;
+					copy = durations;
 					if (this->goalTimers[i] >= copy.durations[i]) {
 						this->goalTimers[i] = 0;
 						this->goalFrames[i]++;
@@ -5306,7 +5320,10 @@ s32 Object345::onUpdate()
 				}
 			}
 		}
-		for (s32 i = 0; i < steps && this->state == 1; i++) {
+		for (s32 i = 0; i < steps; i++) {
+			if (this->state != 1) {
+				break;
+			}
 			this->func_ov128_020c5e28();
 		}
 		if (this->startTimer > 0) {
@@ -5361,9 +5378,11 @@ s32 Object345::onUpdate()
 				if (this->stars[i].active) {
 					this->stars[i].position.x += this->stars[i].speed.x;
 					this->stars[i].position.y += this->stars[i].speed.y;
-					s32 length = func_02045e10(&this->stars[i].speed) * 7 / 8;
-					if (func_02045cd0(&this->stars[i].speed) != 0) {
-						func_02045f14(&this->stars[i].speed, length);
+					Vec2_32 *speed = &this->stars[i].speed;
+					s32 length = func_02045e10(speed);
+					length = length * 7 / 8;
+					if (func_02045cd0(speed) != 0) {
+						func_02045f14(speed, length);
 					}
 					this->stars[i].frame++;
 					if (this->stars[i].frame >= 16) {
@@ -5379,8 +5398,10 @@ s32 Object345::onUpdate()
 					if (this->stars[j].active == 1) {
 						continue;
 					}
-					u16 angle = randomBelow(0x10000);
-					u16 elevation = randomBelow(0x4000);
+					u32 angleValue = func_020442b0(&data_0208b5e8);
+					u32 elevationValue = func_020442b0(&data_0208b5e8);
+					u16 elevation = scaleRandom(elevationValue, 0x4000);
+					u16 angle = scaleRandom(angleValue, 0x10000);
 					s32 cosElevation = _FixedCos(elevation);
 					s32 cosAngle = _FixedCos(angle);
 					s32 sinAngle = _FixedSin(angle);
@@ -5407,16 +5428,16 @@ s32 Object345::onUpdate()
 void Object345::virt_4c(s32 lost)
 {
 	if (lost == 0) {
-		if (this->_064 < 1999) {
+		if ((u32)this->_064 < 1999) {
 			this->_064++;
-			if (this->_064 > 9998) {
+			if ((u32)this->_064 > 9998) {
 				this->_064 = 9998;
 			}
 		}
 	} else {
 		this->catches = 0;
 		this->_064 = 0;
-		if (this->_064 > 9998) {
+		if ((u32)this->_064 > 9998) {
 			this->_064 = 9998;
 		}
 		func_ov128_020b949c(this->catches);
@@ -5427,8 +5448,8 @@ void Object345::virt_4c(s32 lost)
 
 s32 Object345::onCreate()
 {
-	this->sketch = (u8 *)func_02044a6c(0x15800);
-	this->tiles = (u8 *)func_02044a6c(0x15800);
+	this->sketch = (u8 (*)[344])func_02044a6c(0x15800);
+	this->tiles = (u8 (*)[344])func_02044a6c(0x15800);
 	this->height = 152;
 	this->penSize = 2;
 	func_02006674(1);
