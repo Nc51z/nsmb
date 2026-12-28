@@ -7,7 +7,9 @@ class StageActor;
 class CollisionManager
 {
       public:
-	u8 _pad0[0x1f];
+	u8 _pad0[0x14];
+	Vec3_32 *_18;
+	u8 _pad_1c[0x8];
 	void *__1;
 	u8 _pad1[0x8];
 	CollisionManager *__2;
@@ -16,9 +18,13 @@ class CollisionManager
 	Vec2_32 _64;
 	Vec2_32 _70;
 	u32 _rawr;
-	u8 _pad3[0xe];
+	u8 _pad3[0xc];
+	s16 _8c;
 	s8 _25e;
-	u8 _pad4[40];
+	u8 _pad4[30];
+	u8 _ad;
+	u8 _ae;
+	u8 _pad5[8];
 	u8 _b7;
 
 	CollisionManager();
