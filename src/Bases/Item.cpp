@@ -1190,7 +1190,7 @@ bool Item::func_ov010_020d475c()
 		if (playerID != -1) {
 			s8 powerup = player->powerup;
 			bool reset = false;
-			bool (PlayerActor::*state)() = &PlayerActor::func_ov010_0210d3bc;
+			PlayerActor::State state = &PlayerActor::func_ov010_0210d3bc;
 			bool same = !(player->state != state);
 			if (same) {
 				reset = true;
