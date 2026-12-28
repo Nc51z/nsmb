@@ -976,14 +976,14 @@ s32 Object335::onUpdate()
 	case 10:
 		this->timer -= data_0203996c;
 		if (this->timer == 0) {
-			MGScene::func_02024ad0(data_ov130_0213ad08);
-			func_ov130_02135230(data_ov130_0213ad08, 0);
-			func_ov130_02135c9c(data_ov130_0213ad08, 1, 0);
+			MGScene::func_02024ad0(&data_ov130_0213ad08);
+			func_ov130_02135230(&data_ov130_0213ad08, 0);
+			func_ov130_02135c9c(&data_ov130_0213ad08, 1, 0);
 			this->menuState = 11;
 		}
 		break;
 	case 11:
-		if (func_ov130_02135358(data_ov130_0213ad08)) {
+		if (func_ov130_02135358(&data_ov130_0213ad08)) {
 			for (i = 0; i < this->playerCount; i++) {
 				this->_1a4[i]._50 = 0;
 			}
@@ -993,15 +993,15 @@ s32 Object335::onUpdate()
 				this->_1a4[i].func_ov130_0212a478(this->order);
 			}
 			this->_c75 = this->playerCount - 1 - this->winnerTies;
-			MGScene::func_02024ad0(data_ov130_0213ad08);
-			func_ov130_02135230(data_ov130_0213ad08, 0);
-			func_ov130_02135ecc(data_ov130_0213ad08, 1, 0);
+			MGScene::func_02024ad0(&data_ov130_0213ad08);
+			func_ov130_02135230(&data_ov130_0213ad08, 0);
+			func_ov130_02135ecc(&data_ov130_0213ad08, 1, 0);
 			this->_c78 = 2;
 			this->menuState = 12;
 		}
 		break;
 	case 12:
-		if (func_ov130_021353a8(data_ov130_0213ad08)) {
+		if (func_ov130_021353a8(&data_ov130_0213ad08)) {
 			this->line = this->playerCount - 1;
 			this->timer = 50;
 			this->menuState = 13;
@@ -1097,8 +1097,8 @@ s32 Object335::onUpdate()
 					}
 				}
 				if (i < this->playerCount) {
-					MGScene::func_02024ad0(data_ov130_0213ad08);
-					func_ov130_02135230(data_ov130_0213ad08, 0);
+					MGScene::func_02024ad0(&data_ov130_0213ad08);
+					func_ov130_02135230(&data_ov130_0213ad08, 0);
 					MGScene::func_02024bec(0x14c, 0, 0);
 					func_0200e7b8(0);
 					this->_c71 = 1;
@@ -1128,8 +1128,8 @@ s32 Object335::onUpdate()
 			this->_394.update();
 			this->_3dc.update();
 			if (this->_394.func_ov130_0212a354(this->_c7c)) {
-				MGScene::func_02024ad0(data_ov130_0213ad08);
-				func_ov130_02135230(data_ov130_0213ad08, 0);
+				MGScene::func_02024ad0(&data_ov130_0213ad08);
+				func_ov130_02135230(&data_ov130_0213ad08, 0);
 				MGScene::func_02024bec(data_0203d318, 0, 0);
 				func_ov130_021232bc(15);
 				this->_394.enabled = 0;
@@ -1319,8 +1319,8 @@ s32 Object335::onCreate()
 	} else {
 		this->_c7c = func_ov130_021374c8();
 	}
-	MGScene::func_02024ad0(data_ov130_0213ad08);
-	func_ov130_02135230(data_ov130_0213ad08, 0);
+	MGScene::func_02024ad0(&data_ov130_0213ad08);
+	func_ov130_02135230(&data_ov130_0213ad08, 0);
 	func_02006674(1);
 	func_ov130_021236b0(0x16);
 	func_02023bfc();

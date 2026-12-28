@@ -261,8 +261,8 @@ s32 Object331::onUpdate()
 			}
 			func_ov130_02137490(i);
 			func_ov130_02137470(this->_6a2);
-			MGScene::func_02024ad0(data_ov130_0213ad08);
-			func_ov130_02135230(data_ov130_0213ad08, 0);
+			MGScene::func_02024ad0(&data_ov130_0213ad08);
+			func_ov130_02135230(&data_ov130_0213ad08, 0);
 			data_ov130_02137de4 = 0x14c;
 			MGScene::func_02024bec(0x14c, 0, 0x7fff);
 			func_ov130_021232bc(30);

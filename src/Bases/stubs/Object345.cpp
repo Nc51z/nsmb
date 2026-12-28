@@ -343,8 +343,8 @@ void Unk_ov128_020bb3b4::func_ov128_020b9850()
 		this->unpause();
 		break;
 	case 1:
-		MGScene::func_02024ad0(data_ov130_0213ad08);
-		func_ov130_02135230(data_ov130_0213ad08, 1);
+		MGScene::func_02024ad0(&data_ov130_0213ad08);
+		func_ov130_02135230(&data_ov130_0213ad08, 1);
 		func_ov127_02099558();
 		if (this->quitting == 0) {
 			func_ov130_02123588(60);
@@ -556,8 +556,8 @@ bool Unk_ov128_020bb3b4::preCreate()
 	this->_251c = 0;
 	func_ov128_020be0f0();
 	this->setupGraphics();
-	MGScene::func_02024ad0(data_ov130_0213ad08);
-	func_ov130_02135230(data_ov130_0213ad08, 0);
+	MGScene::func_02024ad0(&data_ov130_0213ad08);
+	func_ov130_02135230(&data_ov130_0213ad08, 0);
 	data_0208b588 = 0;
 	data_0208b58c = 0;
 	this->virt_88();
@@ -1551,8 +1551,8 @@ void Unk_ov128_020be0d4::func_ov128_020bcac8()
 		if (data_0208b614->isFading()) {
 			return;
 		}
-		MGScene::func_02024ad0(data_ov130_0213ad08);
-		func_ov130_02135230(data_ov130_0213ad08, 2);
+		MGScene::func_02024ad0(&data_ov130_0213ad08);
+		func_ov130_02135230(&data_ov130_0213ad08, 2);
 		func_ov127_02099558();
 		func_ov130_02123588(60);
 	} else {
@@ -1621,8 +1621,8 @@ void Unk_ov128_020be0d4::func_ov128_020bcd9c()
 	if (data_0208b614->isFading()) {
 		return;
 	}
-	MGScene::func_02024ad0(data_ov130_0213ad08);
-	func_ov130_02135230(data_ov130_0213ad08, 2);
+	MGScene::func_02024ad0(&data_ov130_0213ad08);
+	func_ov130_02135230(&data_ov130_0213ad08, 2);
 	func_ov127_02099558();
 	func_ov130_02123588(60);
 }
@@ -1767,8 +1767,8 @@ void Unk_ov128_020be0d4::func_ov128_020bd358()
 	if (data_0208b614->isFading()) {
 		return;
 	}
-	MGScene::func_02024ad0(data_ov130_0213ad08);
-	func_ov130_02135230(data_ov130_0213ad08, 2);
+	MGScene::func_02024ad0(&data_ov130_0213ad08);
+	func_ov130_02135230(&data_ov130_0213ad08, 2);
 	func_ov127_02099558();
 	func_ov130_02123588(60);
 }
@@ -1893,8 +1893,8 @@ void Unk_ov128_020be0d4::func_ov128_020bd818()
 	if (data_0208b614->isFading()) {
 		return;
 	}
-	MGScene::func_02024ad0(data_ov130_0213ad08);
-	func_ov130_02135230(data_ov130_0213ad08, 2);
+	MGScene::func_02024ad0(&data_ov130_0213ad08);
+	func_ov130_02135230(&data_ov130_0213ad08, 2);
 	func_ov127_02099558();
 	func_ov130_02123588(60);
 }

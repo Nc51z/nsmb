@@ -1,4 +1,5 @@
 #pragma once
+#include "MGFader.hpp"
 #include "MGSprite.hpp"
 #include "../AAA.hpp"
 #include "../Vec.hpp"
@@ -195,7 +196,6 @@ extern u8 data_0208b594; // visible planes of the main screen
 extern s16 data_0208b5a4;
 extern s16 data_0208b5ac;
 extern s32 data_ov130_02139640;
-extern u8 data_ov130_0213ad08[];
 extern u8 data_02088804; // number of players
 extern u8 data_020887f0; // local player
 extern u16 data_ov130_02137de4; // next scene
@@ -279,18 +279,6 @@ inline bool isTouchTriggered(s32 player)
 #define FX_PIXEL(value) ((value) / 0x1000)
 
 // Screen transition of the current scene
-class Unk_0208b614 {
-public:
-	virtual void virt_00();
-	virtual void virt_01();
-	virtual void virt_02();
-	virtual void fadeIn(s32 duration, s32 arg1);
-	virtual void fadeOut(s32 duration, s32 arg1);
-	virtual bool isDone();
-	virtual bool isFadedOut();
-	virtual bool isFading();
-};
-extern Unk_0208b614 *data_0208b614;
 
 inline void drawLayout(s32 index, s32 x, s32 y, s32 priority = 0)
 {
