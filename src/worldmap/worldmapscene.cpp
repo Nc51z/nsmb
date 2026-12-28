@@ -3,10 +3,22 @@
 #include "../AAA.hpp"
 #include "../menu/OptionsMenu.hpp"
 #include "../unknown/Unk_02014820.hpp"
+#include "../Bases/Actor.hpp"
+#include "minimap.hpp"
+#include "playermodel.hpp"
+#include "entitymodel.hpp"
+#include "character.hpp"
 
 struct TableEntry_020e2dfc {
 	u32 (*check)();
 	void* _4;
+};
+
+// The completion flag is set when both worlds are visited and the first one is completed.
+struct WorldCompletion {
+	u32 world;
+	u32 nextWorld;
+	u32 completion;
 };
 
 struct CameraSettings {
@@ -28,7 +40,18 @@ extern const s32 data_ov008_020e2d70[7];
 extern const u32 data_ov008_020e2dac[9];
 extern const s16 data_ov008_020e2dd0[22];
 extern const TableEntry_020e2dfc data_ov008_020e2dfc[8];
+extern const u32 data_ov008_020e2d44[];
+extern const u16 data_ov008_020e2d8c[];
+extern WorldCompletion data_ov008_020e6e38[9];
 extern s8 data_ov008_020e5a2c;
+extern u8 data_ov008_020e5a30[];
+extern u8 data_ov008_020ee388;
+extern bool data_ov008_020ee394;
+extern u8 data_ov008_020ee3a8;
+extern bool data_ov008_020ee3ac;
+extern fx32 data_ov008_020ee3c4;
+extern fx32 data_ov008_020ee3dc;
+extern fx32 data_ov008_020ee3ec;
 extern u8 data_ov008_020e5cc8[][2];
 extern u32 data_ov008_020e5ec0[3];
 extern u32 data_ov008_020e61ac[];
@@ -91,6 +114,7 @@ namespace App {
 }
 
 namespace System {
+	void setupSubBGVBlank();
 	void resetSubBGVBlank();
 }
 
@@ -100,11 +124,25 @@ namespace Layout {
 
 namespace Nitro {
 	s32 func_02055a0c(const void*, u32, u32);
+	u32 func_02055978(const void*);
+	void* func_0206202c();
+	void func_02062620(const u16*);
+	void func_020626c4(u32, u32, u32, u32);
 }
 
 u32 func_0200696c__(u32, u16, u8, u8, u8, u32, u32, u32, u32, u8, u8, u8, u8, u8, u8, u8, u32);
 
 extern "C" {
+void MI_CpuCopy8(const void*, void*, u32);
+void func_020064a0();
+void func_02011bf8(u32*);
+void func_02012da4();
+void func_02022dd0(void*, s32);
+void func_0204dad8(u32);
+void func_ov000_020a3b24(u32);
+void func_ov000_020bd240();
+void func_ov000_020bd594();
+bool func_ov008_020d20ac();
 u32 GetHeldItem(u32);
 u32 func_0200658c();
 bool func_02006790();
@@ -892,7 +930,8 @@ void WorldmapScene::func_ov008_020ced90() {
 		}
 		func_0200658c();
 		data_02085a6c = WM::wxNodes[save.game.currentWorldNode].flag;
-		func_0200696c__(13, 0, group, stage, area, 0, 1, Game::character, 1, func_020201b8(0), 0xff, 1, 1, 0xff, 1, 0, -1);
+		u32 character = Game::character;
+		func_0200696c__(13, 0, group, stage, area, 0, 1, character, 1, func_020201b8(0), 0xff, 1, 1, 0xff, 1, 0, -1);
 	}
 	this->func_ov008_020d08dc();
 
@@ -1083,6 +1122,285 @@ s32 WorldmapScene::onRender() {
 }
 
 void WorldmapScene::pendingDestroy() {}
+
+s32 WorldmapScene::onCreate() {
+
+	u32 settings = this->settings;
+	u32 world = settings & 0xf;
+	data_02085ac4 = world | 0x4000;
+	save.game.currentWorld = world;
+	save.game.worldStates[world] |= WM::WS_Visited;
+	WM::currentWorld = world;
+
+	u32 completion = 0;
+	for (s32 i = 0; i < 9; i++) {
+		if ((u16)(save.game.worldStates[data_ov008_020e6e38[i].world] & WM::WS_Visited) &&
+			(u16)(save.game.worldStates[data_ov008_020e6e38[i].nextWorld] & WM::WS_Visited) && func_ov008_020cdab8(data_ov008_020e6e38[i].world)) {
+			completion |= data_ov008_020e6e38[i].completion;
+		}
+	}
+	save.game.completion |= completion;
+	func_0200f3d8();
+
+	data_02085a7c = 0;
+	data_02085abc &= ~0x80000000;
+	WM::wxNodes = WM::worlds[world].nodes;
+	WM::wxPaths = WM::worlds[world].paths;
+	WM::wxEntities = WM::worlds[world].entities;
+	WM::wxPoints = WM::worlds[world].points;
+	WM::wxSigns = WM::worlds[world].signs;
+	WM::wxUnk14 = (WM::Fort*)WM::worlds[world].unk14;
+	WM::wxToadHouses = WM::worlds[world].toadHouses;
+	WM::wxAnims = WM::worlds[world].anims;
+	WM::wxNodeCount = WM::worlds[world].nodeCount;
+	WM::wxPathCount = WM::worlds[world].pathCount;
+	WM::wxFlags = WM::worlds[world].flag;
+	WM::state = 0;
+	data_ov008_020ee3d0 = 0;
+	data_ov008_020ee414 = 0;
+	data_ov008_020ee38c = 0;
+	data_ov008_020ee3ec = 0;
+	data_ov008_020ee3a8 = 0xff;
+	data_ov008_020ee37c = 0;
+	data_ov008_020ee3dc = 0x1000;
+	data_ov008_020ee378 = 0;
+	this->_87e = 0;
+	data_ov008_020ee388 = 1;
+	data_ov008_020ee3ac = 0;
+	data_ov008_020ee390 = 0;
+	this->scale.set(0x1000, 0x1000);
+	this->scaleAngle = 0xe434;
+	data_ov008_020e5a2c = -1;
+	data_ov008_020ee39c = 0;
+	data_ov008_020ee394 = 0;
+	data_ov008_020ee3a0 = 1;
+
+	data_ov008_020ee3c4 = WM::wxPoints[save.game.currentWorldNode].x << 12;
+	if (data_ov008_020ee3c4 < func_ov008_020ce1b4(world)) {
+		data_ov008_020ee3c4 = func_ov008_020ce1b4(world);
+	} else if (data_ov008_020ee3c4 > func_ov008_020ce184(world)) {
+		data_ov008_020ee3c4 = func_ov008_020ce184(world);
+	}
+	data_ov008_020ee48c.set(data_ov008_020ee3c4, 0, 0);
+
+	// First visit: the map enemies are at their first position.
+	if (!(u16)(save.game.worldStates[world] & 1)) {
+		save.game.worldStates[world] |= 1;
+		u8 index = world;
+		for (s32 i = 0; i < 2; i++) {
+			save.game.mapEntities[index][i].node = WM::wxEntities[i].node;
+			save.game.mapEntities[index][i].type = WM::wxEntities[i].type;
+		}
+	}
+
+	u32 gameOver = settings & 0x800;
+	if (gameOver) {
+		if (WM::currentWorld == save.game.savedWorld) {
+			save.game.currentWorldNode = save.game.savedWorldNode;
+		} else {
+			save.game.currentWorldNode = 0;
+		}
+	}
+	if (settings & 0x1000) {
+		data_02085acc |= 0x10;
+	}
+	if (settings & 0x4000) {
+		if (!(data_02085acc & 1)) {
+			WM::wxFlags |= 0x80000000;
+		}
+	}
+	if (settings & 0x2000) {
+		save.game.currentWorldNode = 0;
+		save.game.savedWorld = world;
+		save.game.savedWorldNode = 0;
+		switch (world) {
+		case 0:
+			break;
+		case 1:
+			func_ov008_020cdccc(0);
+			break;
+		case 2:
+		case 3:
+			func_ov008_020cdccc(1);
+			break;
+		case 4:
+			func_ov008_020cdccc(3);
+			break;
+		case 5:
+		case 6:
+			func_ov008_020cdccc(4);
+			break;
+		case 7:
+			func_ov008_020cdccc(6);
+			break;
+		}
+	}
+
+	// The toad houses are open again.
+	if (settings & 0x200) {
+		for (u32 i = 0; i < 8; i++) {
+			for (u8 j = 0; j < (u8)WM::worlds[i].nodeCount; j++) {
+				u8 type = WM::worlds[i].nodes[j].type;
+				if (type >= WM::NT_ToadHouseRed && type <= WM::NT_ToadHouseYellow) {
+					save.game.nodeStates[i][j] &= ~(WM::NS_LevelDone | WM::NS_Completed);
+				}
+			}
+		}
+	}
+	if (settings & 0x100) {
+		WM::state |= WM::ST_CourseLeft;
+	}
+	u32 flags = data_02085acc;
+	if (flags & 4) {
+		WM::state |= 0x100;
+	}
+	if (flags & 8) {
+		func_020064a0();
+		func_02012da4();
+	}
+	func_ov008_020ce0a0();
+	this->lives = func_02012a20();
+	this->livesTimer = 0;
+
+	REG_POWER_CNT = REG_POWER_CNT & 0xfffffdf1 | 0x20e;
+	Nitro::func_02061274();
+	Nitro::func_02061260();
+	Nitro::func_0206123c();
+	Nitro::func_02061218();
+	Nitro::func_02061204();
+	Nitro::func_020611f0();
+	Nitro::func_020611dc();
+	Nitro::func_020611c8();
+	Nitro::func_020611b4();
+	Nitro::func_0206118c();
+	Nitro::func_02061164();
+	GX_SetBankForTex(6);
+	Nitro::func_02061ac4(8);
+	GX_SetBankForTexPltt(0x10);
+	GX_SetBankForOBJ(1);
+	GX_SetBankForBGExtPltt(0x40);
+	Nitro::func_0206178c(0x20);
+	GX_SetBankForSubBG(0x80);
+	Nitro::func_0206134c(0x100);
+	data_02085b18 = NULL;
+	GX_SetGraphicsMode(1, 5, 1);
+	REG_POWER_CNT |= 0x8000;
+	GX_SetOBJVRamModeChar(0x200010);
+	Nitro::func_02056f40(2, 1);
+	Nitro::func_020571c4(0x10000, 1);
+	REG_DISPCNT = (REG_DISPCNT & 0xffbfff9f) | 0x20;
+	data_02085a88 = 0x11;
+	G2_SetBG0Priority(1);
+	G2_SetBG1Priority(2);
+	G2_SetBG2Priority(3);
+	G2_SetBG3Priority(0);
+	GX_SetBGScrOffset(0x08000000);
+	GX_SetBGCharOffset(0);
+	G2_SetBG1Control(3, 0x61, 0, 0, 0);
+	G2_SetBG2Control(2, 0x58, 0, 0, 0);
+	G2_SetBG3Control(2, 0x68, 0, 0, 0);
+	G2_BG0Mosaic(FALSE);
+	G2_BG1Mosaic(FALSE);
+	G2_BG2Mosaic(FALSE);
+	G2_BG3Mosaic(FALSE);
+	*(s32*)0x04000014 = 0;
+	*(s32*)0x04000018 = 0;
+	*(s32*)0x0400001c = 0;
+	Nitro::func_02066edc(0, G2_GetBG1ScrPtr(), 0x800);
+	Nitro::func_02060d5c(0);
+
+	REG_BG0CNT_SUB = (REG_BG0CNT_SUB & 0x43) | 0x4e10;
+	REG_BG1CNT_SUB = (REG_BG1CNT_SUB & 0x43) | 0x4c10;
+	REG_BG2CNT_SUB = (REG_BG2CNT_SUB & 0x43) | 0x4a10;
+	REG_BG3CNT_SUB = (REG_BG3CNT_SUB & 0x43) | 0x910;
+	FS::loadFileLZ77(0x73b, G2S_GetBG1ScrPtr());
+	u32 mapWorld = save.game.currentWorld;
+	FS::loadFileLZ77(WmPathMap::getMaskNscFile(mapWorld), G2S_GetBG0ScrPtr());
+	FS::loadFileLZ77(WmPathMap::getNscFile(mapWorld), Nitro::func_02062244());
+	FS::loadFileLZ77(0x76f, (void*)Nitro::func_02062138());
+	u32 theme = save.game.bottomScreenTheme;
+	FS::loadFileLZ77(data_ov008_020e2d44[theme], Nitro::func_0206202c());
+	Nitro::func_02066fe8((u8*)G2S_GetBG0ScrPtr() + 0x800, 0, 0x800);
+	Nitro::func_02066fe8((u8*)Nitro::func_02062244() + 0x800, 0, 0x800);
+	Nitro::func_02066fe8((u8*)Nitro::func_02062138() + 0x800, 0, 0x800);
+	FS::loadFileLZ77(0x73c, (void*)0x5000400);
+	GXS_SetVisiblePlane(0x1f);
+	G2S_SetBG0Priority(0);
+	G2S_SetBG1Priority(1);
+	G2S_SetBG2Priority(2);
+	G2S_SetBG3Priority(3);
+	*(s32*)0x04001010 = 0x40000;
+	*(s32*)0x04001014 = 0x40000;
+	*(s32*)0x04001018 = 0x40000;
+	*(s32*)0x0400101c = 0;
+	System::setupSubBGVBlank();
+	G2S_BG0Mosaic(FALSE);
+	G2S_BG1Mosaic(FALSE);
+	G2S_BG2Mosaic(FALSE);
+	G2S_BG3Mosaic(FALSE);
+	func_ov000_020bd594();
+	func_ov000_020bd240();
+	OptionsMenu::taskID = 0;
+	OptionsMenu::restOffset = 0;
+	REG_DISPCNT_SUB = (REG_DISPCNT_SUB & 0xffcfffef) | Nitro::func_02055978(Layout::bncd[1]);
+	this->cells = (BNCL_Cell*)((u8*)Layout::bncl[1] + 8);
+	if (WM::wxFlags & 2) {
+		*(vu32*)0x04000358 = 0x1f7fff;
+		Nitro::func_02062620(data_ov008_020e2d8c);
+		Nitro::func_020626c4(1, 0, 3, 0x1800);
+	}
+
+	data_02085e0c = 0;
+	WmPlayerModel::loadResources();
+	WmEntityModel::loadResources();
+	func_ov008_020d20ac();
+	WmCharacter::loadResources();
+	Layout::bncl[0] = (const BNCL*)FS::Cache::loadFile(0x781, false);
+	func_0200b87c();
+	data_02087700 = 0x80;
+	func_0200b83c(0);
+	func_0200b83c(1);
+	func_02009a30(0x780, 0, 0);
+	u32 address = 0x6400000;
+	u8 color = 0xff;
+	for (s32 i = 0; i < 0x80; i++) {
+		MI_CpuCopy8(&color, (void*)address, 1);
+		address++;
+	}
+
+	data_ov008_020ee3f4 = FS::Cache::loadFile(func_02017190(0), false);
+	data_ov008_020ee380 = 0;
+	if (save.game.completion & 0x20) {
+		data_ov008_020ee380 = 1;
+	}
+	WM::dialogMsgID = -1;
+	this->selectionMax = data_ov008_020e5a30[data_ov008_020ee380];
+	data_ov008_020ee58c.func_020144a8();
+	data_ov008_020ee58c.func_0201443c();
+	data_ov008_020ee58c.func_02014268();
+	data_02085c24 = 1;
+	data_02085c34 = 0x3e;
+	data_02085c30 = 0x10;
+	data_02085c2c = 0x10;
+	func_ov000_020a3b24(0);
+	func_02022dd0(&this->_64, 1);
+	data_ov000_020caa38 = (s16*)Object::spawnObject(0x142, this, 0, 0);
+	WM::instance = Actor::spawnActor(0x13f, world, NULL, NULL, NULL, NULL);
+	Object::spawnObject(0x141, this, 0, 0);
+	if (!gameOver) {
+		func_0204dad8(Game::character);
+		func_02011bf8(data_ov008_020e650c);
+	} else {
+		data_ov008_020ee49c.func_ov008_020d1478(2);
+	}
+	if (WM::wxNodes) {
+		func_0201ec88(WM::wxNodes[save.game.currentWorldNode].areaID);
+	}
+	data_ov008_020ee3f0 = 0;
+	func_ov008_020ce0a0();
+	return 1;
+
+}
 
 s32 WorldmapScene::onDestroy() {
 
@@ -1278,8 +1596,10 @@ static inline const Vec2_32& getWorldScale(s32 world) {
 
 static inline s32 getWorldOffset(s32 world) {
 
-	fx32 offset = 0;
-	if (world == data_ov008_020e5a2c) {
+	fx32 offset;
+	if (world != data_ov008_020e5a2c) {
+		offset = 0;
+	} else {
 		offset = (0x1000 - data_ov008_020ee49c.scale) << 4;
 	}
 	return offset >> 12;
@@ -1291,7 +1611,7 @@ void WorldmapScene::func_ov008_020d0a58() {
 	if ((u8)(data_ov008_020ee390 & (1 << save.game.currentWorld))) {
 		drawCell(&this->cells[24], &this->cells[24], 0, 0);
 	}
-	drawCell(&this->cells[19], &this->cells[10 + save.game.currentWorld], 0, 0);
+	drawCell(&this->cells[19], this->cells + 10 + save.game.currentWorld, 0, 0);
 	drawCell(&this->cells[18], NULL, 0, 0);
 
 	for (s32 i = 0; i < 2; i++) {
@@ -1307,13 +1627,13 @@ void WorldmapScene::func_ov008_020d0a58() {
 		}
 	}
 
-	drawCell(&this->cells[20 + Game::character], NULL, 0, 0);
+	drawCell(this->cells + 20 + Game::character, NULL, 0, 0);
 	for (s32 i = 0; i < 8; i++) {
-		drawCell(&this->cells[45 + i], NULL, 0, 0);
+		drawCell(this->cells + 45 + i, NULL, 0, 0);
 	}
 
 	u32 frame = this->frame++ / 3;
-	drawCell(&this->cells[56 + save.game.currentWorld], NULL, data_ov008_020e2d70[frame % 7], 0);
+	drawCell(this->cells + 56 + save.game.currentWorld, NULL, data_ov008_020e2d70[frame % 7], 0);
 
 	for (s32 i = 0; i < 8; i++) {
 		Vec2_32 scale = getWorldScale(i);
@@ -1339,11 +1659,17 @@ void WorldmapScene::func_ov008_020d0a58() {
 				break;
 			}
 		}
-		Layout::drawCellSubEx(&this->cells[37 + i], NULL, true, &scale, 0, offset - OptionsMenu::restOffset, offset, palette, 16);
+		Layout::drawCellSubEx(this->cells + 37 + i, NULL, true, &scale, 0, offset - OptionsMenu::restOffset, offset, palette, 16);
 	}
 
 	for (s32 i = 0; i < 9; i++) {
-		drawCell(&this->cells[28 + i], NULL, 0, (save.game.completion & data_ov008_020e2dac[i]) ? 0xff : 0);
+		u8 palette;
+		if (save.game.completion & data_ov008_020e2dac[i]) {
+			palette = 0xff;
+		} else {
+			palette = 0;
+		}
+		drawCell(this->cells + 28 + i, NULL, 0, palette);
 	}
 
 	BOOL found = FALSE;
