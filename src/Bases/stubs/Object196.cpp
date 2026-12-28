@@ -128,13 +128,19 @@ void Object196::func_ov107_0218a6f8()
 
 s32 Object196::func_ov107_02189d84()
 {
-	PendulumRider *rider = this->_6b4.riders;
-	s32 length = 0;
-	s32 input = 0;
-	s32 count = 0;
+	s8 linkedPlayer;
+	u32 input;
+	s32 count;
+	PendulumRider *rider;
+	s32 speed;
+	s32 length;
+	length = 0;
+	input = 0;
+	rider = this->_6b4.riders;
+	count = 0;
 	if (rider) {
 		while (rider) {
-			s8 linkedPlayer = rider->owner->linked_player;
+			linkedPlayer = rider->owner->linked_player;
 			if ((u32)linkedPlayer < 2) {
 				if (rider->distance > length) {
 					length = rider->distance;
@@ -153,7 +159,7 @@ s32 Object196::func_ov107_02189d84()
 	if (count == 0 && this->_780 == 0) {
 		this->func_ov107_02189ea0();
 	}
-	s16 speed = this->_734;
+	speed = this->_734;
 	this->_73e += speed;
 	this->func_ov107_02189cc8(input);
 	if (this->_736 < 0x400) {

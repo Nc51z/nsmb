@@ -35,6 +35,7 @@ public:
 
 	bool func_ov050_02147078(u32);
 	bool func_ov050_0214729c(u32);
+	bool func_ov050_02147618(u32);
 	bool func_ov050_02147860(u32);
 	bool switchState(StateFunction, u32);
 	inline bool isState(StateFunction function) { return this->updateFunction == function; }
@@ -49,7 +50,7 @@ public:
 	virtual void _30();
 	virtual void onStomped();
 	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
-	s32 func_ov050_0214702c();
+	bool func_ov050_0214702c(u32);
 };
 
 extern ActorProfile Object136_Profile;

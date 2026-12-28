@@ -188,8 +188,8 @@ void Object336::func_ov130_02130680()
 	data_ov130_021395e4 = data_ov130_02137df8[data_ov130_02137df0]._8;
 	this->func_ov130_02131538(selected);
 	func_ov130_021232bc(15);
-	MGScene::func_02024ad0(data_ov130_0213ad08);
-	func_ov130_02135230(data_ov130_0213ad08, 0);
+	MGScene::func_02024ad0(&data_ov130_0213ad08);
+	func_ov130_02135230(&data_ov130_0213ad08, 0);
 	MGScene::func_02024bec(0x151, 0, 0);
 	func_ov130_02123688(30);
 	this->_520 = 1;

@@ -65,6 +65,7 @@ public:
 	void func_ov033_021433c4();
 	void func_ov033_021434c8();
 	inline void applyGravity();
+	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
 	inline bool isState(StateFunction function) { return this->updateFunction == function; }
 
 	bool switchState(StateFunction);

@@ -13,9 +13,9 @@ src/Bases/stubs/Object231.cpp:
     .bss        start:0x02188bc0 end:0x02188c00
 
 src/Bases/stubs/Object188.cpp:
-    .text       start:0x02186c40 end:0x02187620
+    .text       start:0x0218629c end:0x02187620
     .data       start:0x02188970 end:0x02188a90
 
 src/Bases/stubs/Object184.cpp:
-    .text       start:0x02187828 end:0x021885b0
+    .text       start:0x02187620 end:0x021885b0
     .data       start:0x02188a98 end:0x02188bc0

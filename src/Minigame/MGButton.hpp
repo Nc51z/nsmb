@@ -1,4 +1,6 @@
 #pragma once
+#include "MGFader.hpp"
+#include "MGSprite.hpp"
 #include "../AAA.hpp"
 #include "../Vec.hpp"
 
@@ -187,14 +189,13 @@ struct TouchState {
 };
 
 extern TouchState data_0208b4c8[];
-extern s32 data_02042590[]; // OAM layouts of the current minigame
+extern MGSprite *data_02042590[]; // sprites of the current minigame
 extern u8 data_0208ae0c;
 extern u8 data_0208b590; // visible planes of the sub screen
 extern u8 data_0208b594; // visible planes of the main screen
 extern s16 data_0208b5a4;
 extern s16 data_0208b5ac;
 extern s32 data_ov130_02139640;
-extern u8 data_ov130_0213ad08[];
 extern u8 data_02088804; // number of players
 extern u8 data_020887f0; // local player
 extern u16 data_ov130_02137de4; // next scene
@@ -214,9 +215,9 @@ extern "C" {
 	void func_02023bd0();
 	s32 func_02046c78();
 
-	void func_ov130_02126290(s32 oam, s32 x, s32 y);
-	void func_ov130_021262dc(s32 oam, s32 x, s32 y, s32 palette, s32 priority);
-	void func_ov130_02125c28(s32, s32 oam, s32 x, s32 y, s32 palette, s32 priority, s32 scaleX, s32 scaleY, s32 rotation, s32);
+	void func_ov130_02126290(MGSprite *sprites, s32 x, s32 y);
+	void func_ov130_021262dc(MGSprite *sprites, s32 x, s32 y, s32 palette, s32 priority);
+	void func_ov130_02125c28(s32, MGSprite *sprites, s32 x, s32 y, s32 palette, s32 priority, s32 scaleX, s32 scaleY, s32 rotation, s32);
 	void func_ov130_02122780();
 	u32 func_ov130_02122758(s32 player);
 	s32 func_ov130_02123108(s32, s32, s32);
@@ -278,16 +279,6 @@ inline bool isTouchTriggered(s32 player)
 #define FX_PIXEL(value) ((value) / 0x1000)
 
 // Screen transition of the current scene
-class Unk_0208b614 {
-public:
-	virtual void virt_00();
-	virtual void virt_01();
-	virtual void virt_02();
-	virtual void virt_03();
-	virtual void virt_04();
-	virtual bool isDone();
-};
-extern Unk_0208b614 *data_0208b614;
 
 inline void drawLayout(s32 index, s32 x, s32 y, s32 priority = 0)
 {

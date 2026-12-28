@@ -15,10 +15,19 @@ public:
 	Vec2_32 _be4[10]; // 0xbe4
 	Vec2_32 _c5c[10]; // 0xc5c
 	Vec3_16 _cd4[10]; // 0xcd4
-	u8 _pad_d4c[0x2];
-	u16 _d4e; // 0xd4e
-	u16 _d50; // 0xd50
-	u8 _pad_d52[0x1e];
+	u16 bigFlags; // 0xd4c
+	u16 activeFlags; // 0xd4e
+	u16 doneFlags; // 0xd50
+	u16 hitFlags; // 0xd52
+	u16 skippedFlags; // 0xd54
+	u8 spawnTimer; // 0xd56
+	u8 spawnCount; // 0xd57
+	u8 positionPattern; // 0xd58
+	u8 sizePattern; // 0xd59
+	u8 fastDelay; // 0xd5a
+	s8 playerID; // 0xd5b
+	u8 priorities[10]; // 0xd5c
+	u8 priorityTimers[10]; // 0xd66
 	s8 updateStep; // 0xd70
 	u8 _pad_d71[0x3];
 
@@ -33,7 +42,23 @@ public:
 	virtual bool onHeapCreated();
 	virtual bool _01();
 
+	virtual s32 onCreate();
+	virtual s32 onDestroy();
+	virtual bool onUpdate_0();
+	virtual s32 onRender();
+	virtual void onStageComplete(PlayerActor *);
+
+	bool isState(StateFunction function) { return this->updateFunction == function; }
 	bool switchState(StateFunction);
+	s32 func_ov054_02162be0(ActiveCollider *);
+	void func_ov054_02162c44(s32);
+	bool func_ov054_021636f0();
+	void func_ov054_02163c0c(s32);
+	bool func_ov054_02163f5c();
+	bool func_ov054_0216400c();
+	void func_ov054_02164244(s32);
+	s32 func_ov054_02164370();
+	void func_ov054_021643c8();
 };
 NTR_SIZE_GUARD(Object121, 0xd74);
 

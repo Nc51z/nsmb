@@ -4,9 +4,18 @@
 #include "../UnkTypes.hpp"
 
 // MainProfileTable slot 199  |  ov118  |  profile @ 0x02190034
+struct Object199Surface {
+	s16 bottom; // 0x0
+	u8 _pad_2[0x2];
+
+	void setBottom(s32);
+	void render(Vec3_32 *, Vec2_32 *, Vec2_32 *, Vec2_32 *);
+};
+
 class Object199 : public StageEntity {
 public:
-	u32 _3f4; // 0x3f4
+	u8 _pad_3f2[0x2];
+	Object199Surface surface; // 0x3f4
 	Unk_ov118_0218f880 _3f8[16]; // 0x3f8
 	Unk_ov118_0218f870 _af8[2]; // 0xaf8
 	Vec2_32 _b38[34]; // 0xb38

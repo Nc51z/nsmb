@@ -543,7 +543,7 @@ s32 Object337::onUpdate()
 		}
 		this->_4b8 = 1;
 	}
-	if (func_ov130_02135304(data_ov130_0213ad08) || !func_ov130_021353a8(data_ov130_0213ad08)) {
+	if (func_ov130_02135304(&data_ov130_0213ad08) || !func_ov130_021353a8(&data_ov130_0213ad08)) {
 		return 1;
 	}
 	this->_064.update();
@@ -620,13 +620,13 @@ s32 Object337::onUpdate()
 					data_ov130_0213acb4 = this->rounds;
 				}
 				data_ov130_02139600 = this->difficulty;
-				MGScene::func_02024ad0(data_ov130_0213ad08);
-				func_ov130_02135230(data_ov130_0213ad08, 0);
+				MGScene::func_02024ad0(&data_ov130_0213ad08);
+				func_ov130_02135230(&data_ov130_0213ad08, 0);
 				MGScene::func_02024bec(data_0203d318, 0, 0);
 				func_ov130_021232bc(15);
 			} else if (this->_064.func_ov130_021242c4(player)) {
-				MGScene::func_02024ad0(data_ov130_0213ad08);
-				func_ov130_02135230(data_ov130_0213ad08, 1);
+				MGScene::func_02024ad0(&data_ov130_0213ad08);
+				func_ov130_02135230(&data_ov130_0213ad08, 1);
 				MGScene::func_02024bec(0x150, 0, 0);
 				func_ov130_021232bc(31);
 			}
@@ -647,13 +647,13 @@ s32 Object337::onUpdate()
 				this->blinkTimer = 0;
 			}
 			if (this->_064.func_ov130_021242c4(-1)) {
-				MGScene::func_02024ad0(data_ov130_0213ad08);
-				func_ov130_02135230(data_ov130_0213ad08, 1);
+				MGScene::func_02024ad0(&data_ov130_0213ad08);
+				func_ov130_02135230(&data_ov130_0213ad08, 1);
 				MGScene::func_02024bec(0x153, 0, 0);
 				func_ov130_021232bc(31);
 			} else if (isTouchTriggered(data_0208b4c4)) {
-				MGScene::func_02024ad0(data_ov130_0213ad08);
-				func_ov130_02135230(data_ov130_0213ad08, 0);
+				MGScene::func_02024ad0(&data_ov130_0213ad08);
+				func_ov130_02135230(&data_ov130_0213ad08, 0);
 				MGScene::func_02024bec(data_ov130_02139604.scene, data_ov130_02139604.argHigh << 8 | data_ov130_02139604.argLow, 0);
 				func_ov130_021232bc(15);
 			}
@@ -788,7 +788,7 @@ s32 Object337::onCreate()
 			this->_4cc = 2;
 		}
 	}
-	MGScene::func_02024ad0(data_ov130_0213ad08);
+	MGScene::func_02024ad0(&data_ov130_0213ad08);
 	return 1;
 }
 
