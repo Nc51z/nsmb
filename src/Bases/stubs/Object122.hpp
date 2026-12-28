@@ -12,21 +12,33 @@ public:
 	ModelAnm _3f4;
 	Animation _49c;
 	StateFunction updateFunction; // 0x4bc
-	u8 _pad_4c4[0x4];
+	s32 waterLevel; // 0x4c4
 	s16 updateStep; // 0x4c8
-	u8 _pad_4ca[0x6];
-	
+	u8 _pad_4ca[0x2];
+	u8 _4cc; // 0x4cc
+	s8 splashStep; // 0x4cd
+	s8 visible; // 0x4ce
+	u8 _pad_4cf;
+
 	static void *create();
 	inline Object122() {};
 	inline ~Object122() {};
 
 	virtual s32 onDestroy();
+	virtual s32 onRender();
+	virtual bool preRender();
+	virtual bool onUpdate_0();
+	virtual s32 onCreate();
+	virtual void _42(u32, u32, u32, u8);
+	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
 	virtual void pendingDestroy();
 	virtual bool onUpdate_defeated();
 	virtual void onStomped();
 	virtual void entityCollision();
 	static bool loadResources();
 	void func_ov035_02143428();
+	void func_ov035_02143484();
+	bool func_ov035_021434ac(u32);
 
 	virtual void _21();
 	virtual bool onHeapCreated();

@@ -95,7 +95,7 @@ public:
 	s8 step; // 0x5c1
 
 	static void *create();
-	static void func_ov028_0213bf90(Vec3_32 *);
+	static Actor *func_ov028_0213bf90(Vec3_32 *);
 	static bool loadResources();
 	inline Object113() {};
 	inline ~Object113() {};

@@ -7,7 +7,7 @@ class Object195 : public Object189 {
 public:
 	u8 _pad_700[0x4];
 	UnkPath _704; // 0x704
-	u8 _pad_76c[0x2c];
+	u8 _pad_778[0x20];
 
 	static void *create();
 	inline Object195() {};

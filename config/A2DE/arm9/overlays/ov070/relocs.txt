@@ -89,7 +89,7 @@ from:0x0217653c kind:load to:0x02177860 module:overlay(70)
 from:0x02176548 kind:load to:0x02177870 module:overlay(70)
 from:0x0217654c kind:load to:0x02003080 module:main
 from:0x02176550 kind:load to:0x02177864 module:overlay(70)
-from:0x02176558 kind:load to:0x02177874 module:overlay(70)
+from:0x02176558 kind:load to:0x02177870 add:0x4 module:overlay(70)
 from:0x0217655c kind:load to:0x021775d8 module:overlay(70)
 from:0x02176570 kind:arm_call to:0x0209adb0 module:overlay(0)
 from:0x0217658c kind:arm_call to:0x02176c80 module:overlay(70)
