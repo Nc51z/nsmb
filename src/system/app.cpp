@@ -7,6 +7,28 @@
 
 extern "C" void InitMiniGame();
 
+extern "C" {
+	void func_02044b20(Heap *, void *);
+	void *func_02044b3c(Heap *, u32, s32);
+	void func_020456c0(Thread *, Heap *);
+	u32 func_02004cb8(void (*entry)(u32), u32 arg, u32 priority, u8 *stack, u32 stackSize);
+	extern Heap *data_0208b72c;
+	// Background thread, used for the loads done while a scene is running
+	extern u8 data_0208589c; // running
+	extern Heap *data_020858a4; // heap of the stack
+	extern void *data_020858a8; // stack, if it was allocated here
+	extern Thread data_020858ac;
+}
+
+u8 func_02004c30();
+
+namespace Nitro {
+	void func_02064f50(Thread *, u32);
+	void func_02064fcc(Thread *);
+	BOOL func_02065054(Thread *);
+	void func_020651e4(Thread *, void (*)(u32), u32, void *, u32, u32);
+}
+
 namespace App {
 
 	const Mat2x2 identityMtx = {
@@ -707,4 +729,42 @@ namespace App {
 	}
 
 
+}
+
+// Start the background thread; returns whether the task is already done
+u32 func_02004cb8(void (*entry)(u32), u32 arg, u32 priority, u8 *stack, u32 stackSize)
+{
+	if (data_0208589c != 0) {
+		entry(arg);
+		return TRUE;
+	}
+	data_0208589c = 1;
+	s32 size = stackSize;
+	if (stack == NULL) {
+		data_020858a4 = Memory_gameHeap;
+		stack = (u8 *)func_02044b3c(Memory_gameHeap, size, -4);
+		data_020858a8 = stack;
+	}
+	Nitro::func_020651e4(&data_020858ac, entry, arg, stack + size, size, priority);
+	Nitro::func_02064f50(&data_020858ac, 0x400);
+	func_020456c0(&data_020858ac, data_0208b72c);
+	Nitro::func_02064fcc(&data_020858ac);
+	return FALSE;
+}
+
+// Whether the background thread has finished; frees its stack if so
+u8 func_02004c30()
+{
+	if (data_0208589c == 0) {
+		return true;
+	}
+	if (!Nitro::func_02065054(&data_020858ac)) {
+		return false;
+	}
+	if (data_020858a8 != NULL) {
+		func_02044b20(data_020858a4, data_020858a8);
+		data_020858a8 = NULL;
+	}
+	data_0208589c = 0;
+	return true;
 }

@@ -124,11 +124,10 @@ struct BNBL {
 
 struct BNCL_Cell {
 	s16 posX   : 12;
-	s16 alignX : 4;
+	u16 alignX : 2;
 	s16 posY   : 12;
-	s16 alignY : 4;
-	u8 graphics;
-	u8 rsv[3];
+	u16 alignY : 2;
+	u32 graphics;
 };
 NITRO_SIZE_ASSERT(BNCL_Cell, 0x8);
 
@@ -145,9 +144,9 @@ struct BNCD {
 
 namespace Layout {
 
-	void drawCellSub(u32 cellIdx, const void* oamAttrs, u32 oamFlags, u8 palette, u8 affineSet, const Vec2_32* scale, u16 rot, const s16* rotCenter, u32 oamSettings);
+	void drawCellSub(u32 cellIdx, const void* oamAttrs, u32 oamFlags, u8 palette, u8 affineSet, const Vec2_32* scale, u16 rot, const s16* rotCenter, u8 oamSettings, s32 x, s32 y);
 
-	void drawCellMain(u32 cellIdx, const void* oamAttrs, u32 oamFlags, u8 palette, u8 affineSet, const Vec2_32* scale, u16 rot, const s16* rotCenter, u32 oamSettings);
+	void drawCellMain(u32 cellIdx, const void* oamAttrs, u32 oamFlags, u8 palette, u8 affineSet, const Vec2_32* scale, u16 rot, const s16* rotCenter, u8 oamSettings, s32 x, s32 y);
 
 	void getCellPosMain(Vec2_32& pos, u32 cellIdx);
 
