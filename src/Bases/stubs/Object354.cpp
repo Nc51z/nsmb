@@ -560,3 +560,20 @@ void *Object354::create()
 
 // 0x021005f0
 ObjectProfile Object354_Profile = { Object354::create, 354, 354 };
+
+void Object354::func_ov128_020ea808()
+{
+	for (s32 i = 0; i < 0x10; i++) {
+		if (this->_2760[i]._09 != 0) {
+			if (this->_2760[i]._08 != 0) {
+				this->_2760[i]._08--;
+				if ((s32)this->_2760[i]._08 < 0) {
+					this->_2760[i]._08 = 0;
+				}
+			} else {
+				this->_2760[i]._09 = 0;
+				this->_2760[i]._0a = 0;
+			}
+		}
+	}
+}
