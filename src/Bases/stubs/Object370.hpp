@@ -40,7 +40,8 @@ struct Object370_e7c {
 	s32 _10; // 0x10
 	u8 _pad_14[0x10];
 	s32 _24; // 0x24
-	u8 _pad_28[0x8];
+	u8 _pad_028[0x4];
+	s32 _02c; // 0x02c
 	u16 _30; // 0x30
 	u16 _32; // 0x32
 	u8 _34; // 0x34
@@ -108,6 +109,8 @@ NTR_SIZE_GUARD(Object370_147c, 0x20);
 
 class Object370 : public Unk_ov129_020b9754 {
 public:
+	typedef void (Object370::*StateFunc1)(u32);
+	typedef bool (Object370::*StateTest1)(u32);
 	Unk_ov129_020c0bdc _0c0; // 0x0c0
 	Object370_1bc _1bc[48]; // 0x1bc
 	Object370_e7c _e7c[4]; // 0xe7c
@@ -176,6 +179,14 @@ public:
 	bool func_ov129_020f805c(u32, u32, u32, u32);
 	void func_ov129_020f62a8(u32, u32, u32, u32);
 	void func_ov129_020f90c4();
+
+	void func_ov129_020f6074(u32, u32);
+	void func_ov129_020f6f88(u32, u32);
+	void func_ov129_020f7464(u32, u32);
+	void func_ov129_020f7790(u32, u32);
+	void func_ov129_020f7894();
+	void func_ov129_020f8350(u32, u32);
+	bool func_ov129_020f6704(u32);
 };
 NTR_SIZE_GUARD(Object370, 0x16e8);
 

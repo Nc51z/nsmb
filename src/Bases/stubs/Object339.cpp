@@ -47,6 +47,13 @@ void Object339::func_ov126_02099cbc()
 	this->func_ov126_02099394();
 }
 
+void Object339::func_ov126_02099794()
+{
+	if (this->_408 != 0) {
+		Nitro::func_02063a88(this->_408, 0, 0x200);
+	}
+}
+
 void *Object339::create()
 {
 	return new Object339();

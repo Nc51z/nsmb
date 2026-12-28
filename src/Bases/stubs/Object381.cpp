@@ -1,5 +1,8 @@
 #include "Object381.hpp"
 
+extern Object381::StateFunc1 data_ov129_02121c20[];
+extern Object381::StateFunc1 data_ov129_02121c60[];
+
 extern s32 data_ov129_021150f0[];
 extern "C" bool func_ov129_020b91cc(s32);
 extern "C" void func_ov129_020ba4a8(s32);
@@ -393,6 +396,30 @@ void Object381::func_ov129_020cd284()
 				this->_856 = 0;
 				this->_854 = 0;
 			}
+		}
+	}
+}
+
+void Object381::func_ov129_020cd880(u32, u32)
+{
+	for (s32 i = 0; i < 0x18; i++) {
+		if (this->_41c[i]._24 != 0) {
+			(this->*data_ov129_02121c20[this->_41c[i]._2a])(i);
+			this->func_ov129_020cd414(i);
+		}
+	}
+}
+
+void Object381::func_ov129_020cf670()
+{
+	for (s32 i = 0; i < 4; i++) {
+		s32 value = 0;
+		if (this->_0c0[i]._b9 != 0) {
+			this->func_ov129_020cef74(i);
+			(this->*data_ov129_02121c60[this->_0c0[i]._b8])(i);
+			this->func_ov129_020ce8b4(i);
+			this->func_ov129_020ced64(i);
+			value = this->func_ov129_020cec94(i);
 		}
 	}
 }

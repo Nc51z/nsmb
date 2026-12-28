@@ -47,6 +47,21 @@ void Unk_ov129_021101f4::func_ov129_021102e8()
 	this->_018 = 0;
 }
 
+void Unk_ov129_0210f4e8::func_ov129_0210f680(Vec2_32 *arg0)
+{
+	this->_008 += arg0->x;
+	this->_00c += arg0->y;
+}
+
+void Unk_ov129_021101f4::func_ov129_021102bc(Vec2_32 *arg0, Vec2_32 *arg1)
+{
+	this->_004 = arg0->x;
+	this->_008 = arg0->y;
+	this->_010 = arg1->x;
+	this->_014 = arg1->y;
+	this->_018 = 1;
+}
+
 void *Object378::create()
 {
 	return new Object378();

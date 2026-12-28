@@ -1,5 +1,9 @@
 #include "Object371.hpp"
 
+extern Object371::StateFunc1 data_ov129_02122628[];
+extern Object371::StateFunc1 data_ov129_02122668[];
+extern Object371::StateFunc1 data_ov129_02122690[];
+
 extern s32 data_ov127_020b35a8[];
 extern "C" void func_ov127_02099dc8(s32, s32, s32, s32, s32);
 extern "C" bool func_ov129_020c0428(s32, s32);
@@ -429,6 +433,30 @@ void Object371::func_ov129_021117f0()
 				this->_600[i]._09 = 0;
 				this->_600[i]._0a = 0;
 			}
+		}
+	}
+}
+
+void Object371::func_ov129_02110840()
+{
+	if (this->_a9c != 0) {
+		(this->*data_ov129_02122628[this->_a9d])(0);
+	}
+}
+
+void Object371::func_ov129_021112d0()
+{
+	if (this->_a7c != 0) {
+		(this->*data_ov129_02122668[this->_a7a])(0);
+	}
+}
+
+void Object371::func_ov129_021128a4(u32, u32)
+{
+	for (s32 i = 0; i < 0x18; i++) {
+		if (this->_2a0[i]._17 != 0) {
+			(this->*data_ov129_02122690[this->_2a0[i]._18])(i);
+			this->func_ov129_02112824(i);
 		}
 	}
 }

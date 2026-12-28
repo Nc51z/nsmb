@@ -27,7 +27,9 @@ public:
 	s32 _114; // 0x114
 	u8 _pad_118[0x24c];
 	u8 _364; // 0x364
-	u8 _pad_365[0xbf];
+	u8 _pad_365[0xa3];
+	s32 _408; // 0x408
+	u8 _pad_40c[0x18];
 
 	static void *create();
 	Object339();
@@ -43,6 +45,8 @@ public:
 	void func_ov126_02099cbc();
 	void func_ov126_02099d1c();
 	bool func_ov126_02099394();
+
+	void func_ov126_02099794();
 };
 NTR_SIZE_GUARD(Object339, 0x424);
 

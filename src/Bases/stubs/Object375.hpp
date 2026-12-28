@@ -40,11 +40,26 @@ NTR_SIZE_GUARD(Object375_5e4, 0x18);
 
 class Unk_ov129_020f9984 {
 public:
-	u8 _pad_000[0x30];
+	u8 _pad_000[0x8];
+	s32 _008; // 0x008
+	s32 _00c; // 0x00c
+	u16 _010; // 0x010
+	u8 _pad_012[0x2];
+	s32 _014; // 0x014
+	u8 _pad_018[0x8];
+	s16 _020; // 0x020
+	u8 _pad_022[0x6];
+	s32 _028; // 0x028
+	s32 _02c; // 0x02c
+
+	void func_ov129_020f9aac(Vec2_32 *, u32);
+	void func_ov129_020f9c24(Vec2_32 *, u32);
 };
 
 class Object375 : public Unk_ov129_020b9754 {
 public:
+	typedef void (Object375::*StateFunc)();
+	typedef void (Object375::*StateFunc1)(u32);
 	SlotHandle _c0; // 0xc0
 	SlotHandle _c8; // 0xc8
 	SlotHandle _d0; // 0xd0
@@ -146,6 +161,16 @@ NTR_SIZE_GUARD(Object375, 0xf54);
 	void func_ov129_020fa8c4();
 	void func_ov129_020fbc10();
 	void func_ov129_020fa584();
+
+	void func_ov129_020fa794();
+	void func_ov129_020fa980();
+	void func_ov129_020fbd28(u32, u32);
+	void func_ov129_020fbebc();
+	void func_ov129_020fbffc();
+	void func_ov129_020faa30();
+	bool func_ov129_020f9e38();
+	void func_ov129_020fae50();
+	void func_ov129_020fade4();
 };
 
 extern ObjectProfile Object375_Profile;

@@ -77,6 +77,7 @@ NTR_SIZE_GUARD(Object371_600, 0xc);
 
 class Object371 : public Unk_ov129_020b9754 {
 public:
+	typedef void (Object371::*StateFunc1)(u32);
 	Unk_ov129_020c0bdc _c0; // 0xc0
 	u8 _pad_1bc[0xd4];
 	SlotHandle _290; // 0x290
@@ -183,6 +184,10 @@ NTR_SIZE_GUARD(Object371, 0xae0);
 	void func_ov129_02112108(u32);
 
 	void func_ov129_021117f0();
+
+	void func_ov129_02110840();
+	void func_ov129_021112d0();
+	void func_ov129_021128a4(u32, u32);
 };
 
 extern ObjectProfile Object371_Profile;

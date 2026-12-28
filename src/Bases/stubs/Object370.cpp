@@ -1,5 +1,15 @@
 #include "Object370.hpp"
 
+extern Object370::StateFunc1 data_ov129_0212228c[];
+extern Object370::StateFunc1 data_ov129_021222a4[];
+extern Object370::StateFunc1 data_ov129_021222bc[];
+extern Object370::StateFunc1 data_ov129_021222d4[];
+extern Object370::StateFunc1 data_ov129_021222fc[];
+extern Object370::StateTest1 data_ov129_02122334[];
+extern "C" bool func_ov129_020b9200(s32);
+extern "C" bool func_ov130_02123120(s32, s32, s32, s32, s32, s32, s32, s32);
+extern "C" bool func_ov130_02123200(s32);
+
 extern "C" bool func_ov129_020c0370(s32);
 extern "C" void func_ov129_020c0428(s32, s32);
 extern "C" void func_ov130_021232a8(s32);
@@ -414,6 +424,55 @@ void Object370::func_ov129_020f90c4()
 		this->_1569[i] = 0xff;
 		this->_15e8[i] = 0xff;
 		this->_1667[i] = 0xff;
+	}
+}
+
+void Object370::func_ov129_020f6074(u32, u32)
+{
+	for (s32 i = 0; i < 2; i++) {
+		if (this->_147c[i]._14 != 0) {
+			(this->*data_ov129_021222d4[this->_147c[i]._15])(i);
+		}
+	}
+}
+
+void Object370::func_ov129_020f6f88(u32 arg0, u32)
+{
+	(this->*data_ov129_021222a4[this->_e7c[arg0]._3b])(arg0);
+	this->_e7c[arg0]._02c = func_ov130_02123120(this->_e7c[arg0]._02c, 1, 0x136, 4, 0, 0, func_ov130_02123200(this->_e7c[arg0]._00), 0);
+}
+
+void Object370::func_ov129_020f7464(u32 arg0, u32)
+{
+	(this->*data_ov129_0212228c[this->_e7c[arg0]._3b])(arg0);
+	this->_e7c[arg0]._02c = func_ov130_02123120(this->_e7c[arg0]._02c, 1, 0x136, 4, 0, 0, func_ov130_02123200(this->_e7c[arg0]._00), 0);
+}
+
+void Object370::func_ov129_020f7790(u32 arg0, u32)
+{
+	(this->*data_ov129_021222bc[this->_e7c[arg0]._3b])(arg0);
+	this->_e7c[arg0]._02c = func_ov130_02123120(this->_e7c[arg0]._02c, 1, 0x136, 4, 0, 0, func_ov130_02123200(this->_e7c[arg0]._00), 0);
+}
+
+void Object370::func_ov129_020f7894()
+{
+	for (s32 i = 0; i < 4; i++) {
+		bool value = func_ov129_020b9200(i);
+		s32 value2 = 0;
+		if (this->_e7c[value]._34 != 0) {
+			(this->*data_ov129_021222fc[this->_e7c[value]._36])(value);
+			value2 = this->func_ov129_020f6704(value);
+		}
+	}
+}
+
+void Object370::func_ov129_020f8350(u32, u32)
+{
+	for (s32 i = 0; i < 0x30; i++) {
+		s32 value = 0;
+		if (this->_1bc[i]._38 != 0) {
+			value = (this->*data_ov129_02122334[this->_1bc[i]._39])(i);
+		}
 	}
 }
 

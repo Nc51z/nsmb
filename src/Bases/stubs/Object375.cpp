@@ -1,5 +1,10 @@
 #include "Object375.hpp"
 
+extern Object375::StateFunc1 data_ov129_0212239c[];
+extern Object375::StateFunc1 data_ov129_021223d0[];
+extern Object375::StateFunc data_ov129_021223f0[];
+extern "C" bool func_02010fd4(s32, s32);
+
 extern "C" bool func_0200e7ac(s32);
 extern "C" void func_0200e7b8(s32);
 extern "C" bool func_ov129_020bfb0c(void *, s32);
@@ -316,6 +321,86 @@ void Object375::func_ov129_020fbc10()
 				this->func_ov129_020fa584();
 			}
 		}
+	}
+}
+
+void Unk_ov129_020f9984::func_ov129_020f9aac(Vec2_32 *arg0, u32 arg1)
+{
+	this->_008 = arg0->x;
+	this->_00c = arg0->y;
+	this->_028 = this->_008;
+	this->_02c = this->_00c;
+	this->_02c += 0x20000;
+	this->_020 = arg1;
+	this->_014 = 1;
+	this->_010 = 0x40;
+}
+
+void Unk_ov129_020f9984::func_ov129_020f9c24(Vec2_32 *arg0, u32 arg1)
+{
+	this->_008 = arg0->x;
+	this->_00c = arg0->y;
+	this->_028 = this->_008;
+	this->_02c = this->_00c;
+	this->_02c -= 0x20000;
+	this->_020 = arg1;
+	this->_014 = 1;
+	this->_010 = 0x40;
+}
+
+void Object375::func_ov129_020fa794()
+{
+	if (this->_5ce != 0) {
+		(this->*data_ov129_0212239c[this->_5cf])(0);
+	}
+}
+
+void Object375::func_ov129_020fa980()
+{
+	if (this->_5c0 != 0) {
+		(this->*data_ov129_021223f0[this->_5c1])();
+	}
+}
+
+void Object375::func_ov129_020fbd28(u32, u32)
+{
+	for (s32 i = 0; i < this->_bf4; i++) {
+		(this->*data_ov129_021223d0[this->_e3a[i]])(i);
+	}
+	if (this->_dfc != 0) {
+		this->_dfc--;
+	} else {
+		func_0200e7c4(0);
+		this->_be4 = 8;
+		this->_dfc = 0;
+	}
+}
+
+void Object375::func_ov129_020fbebc()
+{
+	this->_f4c = 1;
+	func_02010fd4(this->_d0.slot, 0);
+	this->func_ov129_020faa30();
+	if (this->_be4 == 2) {
+		func_02010fd4(this->_c8.slot, 1);
+	} else {
+		for (s32 i = 0; i < this->_bf4; i++) {
+			(this->*data_ov129_021223d0[this->_e3a[i]])(i);
+		}
+	}
+}
+
+void Object375::func_ov129_020fbffc()
+{
+	if (!this->func_ov129_020f9e38()) {
+		this->func_ov129_020fa980();
+		this->_f4c = 0;
+		for (s32 i = 0; i < this->_bf4; i++) {
+			(this->*data_ov129_021223d0[this->_e3a[i]])(i);
+		}
+		this->func_ov129_020fae50();
+		this->func_ov129_020fade4();
+		this->func_ov129_020fa9d0();
 	}
 }
 

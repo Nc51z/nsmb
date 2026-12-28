@@ -40,11 +40,26 @@ NTR_SIZE_GUARD(Object384_1bc, 0x14);
 
 class Unk_ov129_020e73a0 {
 public:
-	u8 _pad_000[0x30];
+	u8 _pad_000[0x8];
+	s32 _008; // 0x008
+	s32 _00c; // 0x00c
+	u16 _010; // 0x010
+	u8 _pad_012[0x2];
+	s32 _014; // 0x014
+	u8 _pad_018[0x8];
+	s16 _020; // 0x020
+	u8 _pad_022[0x6];
+	s32 _028; // 0x028
+	s32 _02c; // 0x02c
+
+	void func_ov129_020e750c(Vec2_32 *, u32);
+	void func_ov129_020e76c8(Vec2_32 *, u32);
 };
 
 class Object384 : public Unk_ov129_020b9754 {
 public:
+	typedef void (Object384::*StateFunc1)(u32);
+	typedef bool (Object384::*StateTest1)(u32);
 	Unk_ov129_020c0bdc _0c0; // 0x0c0
 	Object384_1bc _1bc[16]; // 0x1bc
 	Object384_2fc _2fc[2]; // 0x2fc
@@ -57,7 +72,10 @@ public:
 	u8 _33d; // 0x33d
 	u8 _33e; // 0x33e
 	u8 _33f; // 0x33f
-	u8 _pad_340[0x14];
+	u8 _pad_340[0x10];
+	u8 _350; // 0x350
+	u8 _351; // 0x351
+	u8 _pad_352[0x2];
 	Object384_354 _354[4]; // 0x354
 	Unk_ov129_020ead58 _384[4]; // 0x384
 	Unk_ov129_020ead20 _444[4]; // 0x444
@@ -84,7 +102,7 @@ public:
 	u8 _pad_112c[0x1];
 	u8 _112d[120]; // 0x112d
 	u8 _11a5[120]; // 0x11a5
-	u8 _pad_121d[0x78];
+	u8 _121d[120]; // 0x121d
 	u8 _1295[120]; // 0x1295
 	u8 _130d[120]; // 0x130d
 	u8 _pad_1385[0x3];
@@ -128,6 +146,10 @@ public:
 	void func_ov129_020e7c90();
 
 	void func_ov129_020e8734(u32);
+
+	void func_ov129_020e7b10();
+	void func_ov129_020e8214(u32);
+	void func_ov129_020e922c(u32, u32);
 };
 NTR_SIZE_GUARD(Object384, 0x138c);
 

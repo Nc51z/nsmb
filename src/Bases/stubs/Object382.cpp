@@ -41,6 +41,16 @@ void Object382::func_ov129_0210c954()
 {
 }
 
+void Unk_ov129_02108df8::func_ov129_02108fdc(Vec2_32 *arg0, u32 arg1)
+{
+	this->_014 = arg1;
+	this->_010 = 0;
+	this->_018 = 0;
+	this->_01a = 0;
+	this->_008 = arg0->x;
+	this->_00c = arg0->y;
+}
+
 void *Object382::create()
 {
 	return new Object382();

@@ -40,6 +40,8 @@ public:
 	void func_ov129_0210fbf8();
 	void func_ov129_0210fb08();
 	bool func_ov129_0210f834();
+
+	void func_ov129_0210f680(Vec2_32 *);
 };
 NTR_SIZE_GUARD(Unk_ov129_0210f4e8, 0x70);
 
@@ -55,6 +57,8 @@ public:
 	u8 _pad_019[0xf];
 
 	void func_ov129_021102e8();
+
+	void func_ov129_021102bc(Vec2_32 *, Vec2_32 *);
 };
 NTR_SIZE_GUARD(Unk_ov129_021101f4, 0x28);
 

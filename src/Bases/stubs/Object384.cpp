@@ -1,5 +1,9 @@
 #include "Object384.hpp"
 
+extern Object384::StateTest1 data_ov129_02121f4c[];
+extern Object384::StateFunc1 data_ov129_02121f74[];
+extern Object384::StateFunc1 data_ov129_02121fac[];
+
 extern "C" bool func_ov127_020996ac(s32);
 extern "C" bool func_ov130_02122d50();
 
@@ -413,6 +417,51 @@ void Object384::func_ov129_020e8734(u32 arg0)
 	if (this->_fa0[arg0] == 0) {
 		this->_112d[arg0] = 0;
 		this->_130d[arg0] = 1;
+	}
+}
+
+void Unk_ov129_020e73a0::func_ov129_020e750c(Vec2_32 *arg0, u32 arg1)
+{
+	this->_008 = arg0->x;
+	this->_00c = arg0->y;
+	this->_028 = this->_008;
+	this->_02c = this->_00c;
+	this->_02c += 0x20000;
+	this->_020 = arg1;
+	this->_014 = 1;
+	this->_010 = 0x40;
+}
+
+void Unk_ov129_020e73a0::func_ov129_020e76c8(Vec2_32 *arg0, u32 arg1)
+{
+	this->_008 = arg0->x;
+	this->_00c = arg0->y;
+	this->_028 = this->_008;
+	this->_02c = this->_00c;
+	this->_02c -= 0x20000;
+	this->_020 = arg1;
+	this->_014 = 1;
+	this->_010 = 0x40;
+}
+
+void Object384::func_ov129_020e7b10()
+{
+	if (this->_350 != 0) {
+		(this->*data_ov129_02121f74[this->_351])(0);
+	}
+}
+
+void Object384::func_ov129_020e8214(u32 arg0)
+{
+	(this->*data_ov129_02121f4c[this->_2fc[arg0]._17])(arg0);
+}
+
+void Object384::func_ov129_020e922c(u32, u32)
+{
+	for (s32 i = 0; i < 0x78; i++) {
+		if (this->_121d[i] != 0) {
+			(this->*data_ov129_02121fac[this->_112d[i]])(i);
+		}
 	}
 }
 
