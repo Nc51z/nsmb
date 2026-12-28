@@ -29,6 +29,18 @@ public:
 };
 NTR_SIZE_GUARD(Unk_ov019_0213700c, 0x20);
 
+struct ColliderConfig43 {
+	s32 left; // 0x0
+	s32 top; // 0x4
+	s32 right; // 0x8
+	s32 bottom; // 0xc
+	void *_10; // 0x10
+	void *_14; // 0x14
+	u32 _18; // 0x18
+};
+
+NTR_SIZE_GUARD(ColliderConfig43, 0x1c);
+
 // MainProfileTable slot 43  |  ov019  |  profile @ 0x02137458
 class Object43 : public StageEntity {
 public:
@@ -54,7 +66,8 @@ public:
 	s32 _868; // 0x868
 	u8 _pad_86c[0x4];
 	s32 _870; // 0x870
-	u8 _pad_874[0x30];
+	u8 _pad_874[0x2e];
+	u16 _8a2; // 0x8a2
 	s16 _8a4; // 0x8a4
 	u16 _8a6; // 0x8a6
 	u8 _pad_8a8[0x4];
@@ -70,7 +83,7 @@ public:
 	u8 _8b5; // 0x8b5
 	u8 _pad_8b6[0x1];
 	u8 _8b7; // 0x8b7
-	u8 _pad_8b8[0x1];
+	u8 _8b8; // 0x8b8
 	u8 _8b9; // 0x8b9
 	u8 _8ba; // 0x8ba
 	u8 _8bb; // 0x8bb
@@ -78,7 +91,7 @@ public:
 	u8 _8bd; // 0x8bd
 	u8 _8be; // 0x8be
 	u8 _8bf; // 0x8bf
-	u8 _pad_8c0[0x1];
+	u8 _8c0; // 0x8c0
 	u8 _8c1; // 0x8c1
 	u8 _pad_8c2[0x1];
 	u8 _8c3; // 0x8c3
@@ -96,10 +109,12 @@ public:
 	s32 _928[3]; // 0x928
 	u8 _934[3]; // 0x934
 	u8 _937[3]; // 0x937
-	u8 _pad_93a[0x3];
+	u8 _93a[3]; // 0x93a
 	s8 _93d[3]; // 0x93d
 	s8 _940[3]; // 0x940
-	u8 _pad_943[0xd];
+	u8 _pad_943[0x1];
+	s16 _944[3]; // 0x944
+	u8 _pad_94a[0x6];
 	u8 _950[3]; // 0x950
 	u8 _pad_953[0x1];
 	Vec2_32 _954[3]; // 0x954
@@ -170,6 +185,12 @@ public:
 	void func_ov019_02132da0();
 	void func_ov019_02132eec();
 	void func_ov019_02131b3c(s32);
+	void func_ov019_02133008();
+	virtual bool onHeapCreated();
+	void func_ov019_021351f0();
+	void func_ov019_021357b4();
+	void func_ov019_02135920();
+	void func_ov019_02135aa0();
 };
 NTR_SIZE_GUARD(Object43, 0xdc8);
 
