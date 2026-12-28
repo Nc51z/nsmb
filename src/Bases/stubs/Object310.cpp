@@ -26,6 +26,34 @@ bool Object310::loadResources()
 	return true;
 }
 
+void Unk_ov009_020d7d24::func_ov009_020d7e2c()
+{
+	if (this->_02c < 0x78000) {
+		this->_02c = 0x78000;
+	} else if (this->_02c > 0xc3000) {
+		this->_02c = 0xc3000;
+	}
+}
+
+void Unk_ov009_020d7d24::func_ov009_020d7eb8(u32 arg0, u32 arg1)
+{
+	this->_00c = arg0;
+	this->_014 = 0;
+	this->_01c = arg1;
+	this->_020 = this->_030;
+}
+
+bool Unk_ov009_020d7d24::func_ov009_020d7ed4()
+{
+	s32 value = (this->_01c * this->_014) - ((this->_024 * (this->_014 * this->_014)) >> 1);
+	this->_030 += value;
+	if (value < 0 && this->_030 < this->_020) {
+		this->_030 = this->_020;
+		return true;
+	}
+	return false;
+}
+
 void *Object310::create()
 {
 	return new Object310();

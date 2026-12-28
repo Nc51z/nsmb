@@ -48,6 +48,89 @@ void Object304::func_ov052_0215aa54()
 {
 }
 
+bool Unk_ov052_02159464::func_ov052_02159858()
+{
+	this->_016 = 0;
+	this->_017 = 0;
+	return true;
+}
+
+void Unk_ov052_02159c6c::func_ov052_02159db4()
+{
+	if (this->_008 == 0) {
+		this->func_ov052_02159eb0(1);
+	}
+}
+
+void Unk_ov052_02159c6c::func_ov052_02159e10()
+{
+	if (this->_00c == 0) {
+		this->func_ov052_02159eb0(3);
+	} else if (this->_008 == 0) {
+		this->func_ov052_02159eb0(2);
+	}
+}
+
+void Unk_ov052_0215a170::func_ov052_0215a170()
+{
+	if (this->_090 == 0) {
+		for (s32 i = 0; i < 5; i++) {
+			this->_07c[i] = 0;
+		}
+		this->func_ov052_0215a774(0);
+	} else {
+		for (s32 i = 0; i < 5; i++) {
+			this->_07c[i] += this->_086[i];
+		}
+	}
+}
+
+void Unk_ov052_0215a170::func_ov052_0215a2bc()
+{
+	if (this->_090 == 0) {
+		if (this->_096 == 5) {
+			for (s32 i = 0; i < 5; i++) {
+				this->_07c[i] = 0;
+			}
+			this->_008 = 1;
+			this->_092 = 0;
+			this->func_ov052_0215a774(0);
+		} else {
+			this->func_ov052_0215a774(4);
+		}
+	} else {
+		for (s32 i = 0; i < 5; i++) {
+			this->_07c[i] += this->_086[i];
+		}
+	}
+}
+
+void Unk_ov052_0215a170::func_ov052_0215a3ac()
+{
+	if (this->_090 == 0) {
+		this->func_ov052_0215a774(1);
+	}
+}
+
+void Unk_ov052_0215a170::func_ov052_0215a438()
+{
+	if (this->_095 == 0) {
+		this->func_ov052_0215a774(0);
+	} else if (this->_090 == 0) {
+		this->func_ov052_0215a774(2);
+	}
+}
+
+bool Unk_ov052_0215a170::func_ov052_0215a73c()
+{
+	this->_090 = 0;
+	this->func_ov052_0215a914();
+	if (this->_096 == (func_ov052_02153a9c() - 1)) {
+		this->func_ov052_0215a8d0();
+	}
+	return true;
+}
+
 void *Object304::create()
 {
 	return new Object304();

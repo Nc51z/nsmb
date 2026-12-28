@@ -4,6 +4,11 @@
 #include "../UnkTypes.hpp"
 
 // MainProfileTable slot 209  |  ov088  |  profile @ 0x02182578
+class Unk_ov088_02180d2c {
+public:
+	u8 _pad_000[0x2c];
+};
+
 class Object209 : public StageEntity {
 public:
 	typedef bool (Object209::*StateFunc)(u32);

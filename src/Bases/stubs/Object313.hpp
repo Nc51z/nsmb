@@ -19,6 +19,11 @@ public:
 NTR_SIZE_GUARD(Object313_Unknwon, 0x24);
 
 // MainProfileTable slot 313  |  ov009  |  profile @ 0x020db134
+class Unk_ov009_020d8fe8 {
+public:
+	u8 _pad_000[0x24];
+};
+
 class Object313 : public Actor {
 public:
 	ModelAnm model; // 0x120
