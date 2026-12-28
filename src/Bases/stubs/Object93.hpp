@@ -17,7 +17,9 @@ public:
 	s32 _520; // 0x520
 	s32 _524; // 0x524
 	s32 _528; // 0x528
-	u8 _pad_52c[0x9];
+	u8 _pad_52c[0x6];
+	u16 _532; // 0x532
+	u8 _pad_534[0x1];
 	s8 _535; // 0x535
 	u8 _536; // 0x536
 	u8 _pad_537[0x1];
@@ -43,6 +45,7 @@ public:
 	void func_ov040_021450e0();
 	virtual s32 onRender();
 	bool func_ov040_02146118();
+	bool func_ov040_02145d04(u32);
 };
 NTR_SIZE_GUARD(Object93, 0x538);
 

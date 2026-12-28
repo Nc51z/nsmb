@@ -1,6 +1,10 @@
 #include "Object27.hpp"
 #include "../Player/PlayerActor.hpp"
 
+extern u8 data_ov042_021518a0[];
+extern s16 data_ov042_02151878[];
+extern s16 data_ov042_0215187c[];
+
 extern "C" void func_02022244(Vec3_32 *);
 
 extern s32 data_ov042_02151918[];
@@ -242,6 +246,57 @@ void Object27::damagePlayer(ActiveCollider *collider, PlayerBase *player)
 	}
 	this->_5dc = 0x18;
 	func_0201c01c(&this->segmentPlatform);
+}
+
+void Object27::_46(PlayerBase *player, s32 power)
+{
+	s32 speed = power + player->_6bc->_20;
+	if (player->powerup == 4) {
+		speed = (s32)((speed * 0xd00LL + 0x800) >> 12);
+	} else if (player->func_ov011_0212bb90()) {
+		speed = (s32)((speed * 0xd80LL + 0x800) >> 12);
+	}
+	if ((player->_778 & 0x80000000) != 0) {
+		Vec3_32 pos(player->position.x, player->position.y, 0x200000);
+		func_02022b64(0xf5, &pos);
+		func_02022b64(0xf6, &pos);
+		func_02022b64(0xf7, &pos);
+	}
+	if (this->_5d0) {
+		player->func_ov011_0212be70(speed, 0, 0, 1, player->_7b8);
+	} else {
+		player->virt_20(speed, 0, 0, 1, player->_7b8);
+	}
+	data_ov000_020ca290 = 4;
+}
+
+void Object27::func_ov042_02149d68()
+{
+	if (this->_5c8 == 0) {
+		return;
+	}
+	u8 kind = data_ov042_021518a0[this->_5e2];
+	if (this->_5d8 == 0) {
+		this->rotation.z += data_ov042_02151878[kind];
+		s16 limit = data_ov042_0215187c[kind];
+		if (this->rotation.z < limit) {
+			return;
+		}
+		this->rotation.z = limit;
+		this->_5d8 = 1;
+		this->position.z = 0xc0000;
+		this->_5e2 = (this->_5e2 + 1) & 0xf;
+	} else {
+		this->rotation.z -= data_ov042_02151878[kind];
+		s16 limit = -(u16)data_ov042_0215187c[kind];
+		if (this->rotation.z > limit) {
+			return;
+		}
+		this->rotation.z = limit;
+		this->_5d8 = 0;
+		this->position.z = 0xc0000;
+		this->_5e2 = (this->_5e2 + 1) & 0xf;
+	}
 }
 
 void *Object27::create()

@@ -2,6 +2,27 @@
 #include "Object122.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern const s16 data_ov000_020c4ed0[];
+extern bool (Object81::*data_ov035_02143ae8)();
+extern bool (Object81::*data_ov035_02143aa0)();
+extern bool (Object81::*data_ov035_02143a98)();
+extern bool (Object81::*data_ov035_02143ab8)();
+
+namespace Nitro { void Math_func_01ffce74(const Vec3_32s *, const Vec3_32s *, Vec3_32s *); }
+static inline void subVec(Vec3_32 *v, const Vec3_32s *delta)
+{
+	Nitro::Math_func_01ffce74(v, delta, v);
+}
+
+extern const AcConfig data_ov035_02143a1c;
+extern u8 data_ov035_02143a10[];
+extern bool (Object81::*data_ov035_02143ae0)();
+extern bool (Object81::*data_ov035_02143ad8)();
+static inline void addVec(Vec3_32 *v, const Vec3_32s *delta)
+{
+	Nitro::Math_AddVec3_32s(v, delta, v);
+}
+
 static inline s32 getCenterX(Actor *actor)
 {
 	return actor->position.x + actor->centerOffset.x;
@@ -203,6 +224,106 @@ void Object81::damagePlayer(ActiveCollider *collider, PlayerBase *player)
 	} else {
 		player->virt_25(this, 0, 0x4000, 0);
 	}
+}
+
+s32 Object81::onCreate()
+{
+	if ((this->settings & 0x10) != 0 && (s32)this->getActorCount(0x51) >= 2) {
+		return false;
+	}
+	if (!this->prepareResourcesSafe(0x80, Memory_gameHeap)) {
+		return false;
+	}
+	this->activeSize.x = 0x300;
+	this->activeSize.y = 0x20;
+	this->viewOffset.x = 0;
+	this->viewOffset.y = 0x18;
+	this->renderSize.x = 0x30;
+	this->renderSize.y = 0x30;
+	this->scale.set(0xa3c, 0xa3c, 0xa3c);
+	this->direction = this->func_ov000_0209acd4(&this->position);
+	this->rotation.y = data_ov000_020c4ec8[this->direction];
+	this->position.y = data_ov000_020cae0c[data_02085a7c];
+	this->activeCollider.init(this, data_ov035_02143a1c, 0);
+	this->activeCollider.link();
+	this->centerOffset.set(0, 0x8000, 0);
+	this->collisionMgr.func_ov000_020ab010(this, 0, 0, data_ov035_02143a10, 0);
+	this->_34c = 0x6f;
+	this->_4b4 = 0;
+	if ((this->settings & 1) != 0) {
+		this->func_ov035_02142ff8(data_ov035_02143ae0);
+	} else {
+		this->func_ov035_02142ff8(data_ov035_02143ad8);
+	}
+	return true;
+}
+
+s32 Object81::onRender()
+{
+	Vec3_32 pos(this->position);
+	Vec3_16 rot(this->rotation);
+	this->wrapPosition((u32)&pos, (u32)&rot, 1);
+	MTX::setTranslation(Game_modelMatrix, pos.x, pos.y, pos.z);
+	MTX::rotate(Game_modelMatrix, rot.x, rot.y, rot.z);
+	this->modelAnm.matrix = Game_modelMatrix;
+	if (this->_4b8 != 0) {
+		this->modelAnm.drawable.flags |= 4;
+	} else {
+		this->modelAnm.drawable.flags &= ~4;
+	}
+	this->modelAnm.render((Vec3_32s *)&this->scale.x);
+	this->modelAnm.getNodePosition(1, this->_4a4);
+	subVec(&this->_4a4, (Vec3_32s *)&this->position.x);
+	return true;
+}
+
+Actor *Object81::func_ov035_021424fc(s32 *distX, s32 *distY)
+{
+	Actor *player = (Actor *)this->getDistanceToPlayer(0, 0);
+	s32 x = player->position.x + player->centerOffset.x;
+	x += player->velocity.x << 6;
+	if (distX != NULL) {
+		*distX = x - this->position.x;
+	}
+	if (distY != NULL) {
+		*distY = (player->position.y + player->centerOffset.y) - (this->position.y + this->centerOffset.y);
+	}
+	return player;
+}
+
+bool Object81::func_ov035_021427b8()
+{
+	s32 distX;
+	s32 distY;
+	this->func_ov035_021424fc(&distX, &distY);
+	if (this->_4b9 == 0) {
+		this->modelAnm.init(2, 0, 0x800, 0);
+		this->direction ^= 1;
+		this->velocity.x = 0;
+		this->_4b9++;
+	} else if (this->_4b9 != -1) {
+		this->rotation.y += data_ov000_020c4ed0[this->direction];
+		if (this->rotation.y == data_ov000_020c4ec8[this->direction]) {
+			if (this->_4b5 != 0) {
+				if (data_ov000_020ca294 != 0) {
+					this->func_ov035_02142ff8(data_ov035_02143ae8);
+				} else {
+					this->func_ov035_02142ff8(data_ov035_02143aa0);
+				}
+				return true;
+			}
+			if (distY <= 0) {
+				if (this->direction != (u8)((u32)(distX & 0x80000000) >> 31)) {
+					this->func_ov035_02142ff8(data_ov035_02143a98);
+					return true;
+				}
+			}
+			this->func_ov035_02142ff8(data_ov035_02143ab8);
+			return true;
+		}
+		this->modelAnm.update();
+	}
+	return true;
 }
 
 void *Object81::create()
