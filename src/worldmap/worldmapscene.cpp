@@ -325,24 +325,33 @@ void func_ov008_020cdccc(u32 world) {
 
 s32 func_ov008_020cdcf8() {
 
-	s32 unlocked = 0;
-	s32 total = 0;
-	s32 signsUnlocked = 0;
-	s32 signsTotal = 0;
+	WM::Path* path;
+	s32 unlocked;
+	s32 total;
+	s32 signsUnlocked;
+	s32 signsTotal;
+	u8 count;
+	u8 world;
+	u8 i;
+	u8 state;
 
-	for (u8 world = 0; world < 8; world++) {
-		WM::Path* path = WM::worlds[world].paths;
-		u8 count = WM::worlds[world].pathCount;
-		for (u8 i = 0; i < count; i++, path++) {
-			u8 flag = path->flag;
-			if (!(flag & 0xc0)) {
-				u8 state = save.game.pathStates[world][i] & WM::PS_Unlocked;
+	unlocked = 0;
+	total = 0;
+	signsUnlocked = 0;
+	signsTotal = 0;
+
+	for (world = 0; world < 8; world++) {
+		path = WM::worlds[world].paths;
+		count = WM::worlds[world].pathCount;
+		for (i = 0; i < count; i++, path++) {
+			if (!(path->flag & 0xc0)) {
+				state = save.game.pathStates[world][i];
 				total++;
-				if (state) {
+				if ((u8)(state & WM::PS_Unlocked)) {
 					unlocked++;
 				}
-				if (flag & WM::PF_Sign) {
-					if (state) {
+				if (path->flag & WM::PF_Sign) {
+					if ((u8)(state & WM::PS_Unlocked)) {
 						signsUnlocked++;
 					}
 					signsTotal++;
@@ -363,15 +372,24 @@ s32 func_ov008_020cdcf8() {
 
 s32 func_ov008_020cddd8() {
 
-	s32 completed = 0;
-	s32 total = 0;
-	s32 cannonsCompleted = 0;
-	s32 cannonsTotal = 0;
+	WM::Node* node;
+	s32 completed;
+	s32 total;
+	s32 cannonsCompleted;
+	s32 cannonsTotal;
+	u8 count;
+	u8 world;
+	u8 i;
 
-	for (u8 world = 0; world < 8; world++) {
-		WM::Node* node = WM::worlds[world].nodes;
-		u8 count = WM::worlds[world].nodeCount;
-		for (u8 i = 0; i < count; i++, node++) {
+	completed = 0;
+	total = 0;
+	cannonsCompleted = 0;
+	cannonsTotal = 0;
+
+	for (world = 0; world < 8; world++) {
+		node = WM::worlds[world].nodes;
+		count = WM::worlds[world].nodeCount;
+		for (i = 0; i < count; i++, node++) {
 			if (node->flag & WM::NF_StarCoins) {
 				total++;
 				if ((u8)(save.game.nodeStates[world][i] & WM::NS_Completed)) {
@@ -401,13 +419,20 @@ s32 func_ov008_020cddd8() {
 // Returns the number of star coins spent.
 s32 func_ov008_020cdec0() {
 
-	s32 spent = 0;
-	s32 total = 0;
+	WM::Path* path;
+	s32 spent;
+	s32 total;
+	u8 count;
+	u8 world;
+	u8 i;
 
-	for (u8 world = 0; world < 8; world++) {
-		WM::Path* path = WM::worlds[world].paths;
-		u8 count = WM::worlds[world].pathCount;
-		for (u8 i = 0; i < count; i++, path++) {
+	spent = 0;
+	total = 0;
+
+	for (world = 0; world < 8; world++) {
+		path = WM::worlds[world].paths;
+		count = WM::worlds[world].pathCount;
+		for (i = 0; i < count; i++, path++) {
 			if (path->flag & WM::PF_Sign) {
 				if ((u8)(save.game.pathStates[world][i] & WM::PS_Unlocked)) {
 					spent += path->price;
@@ -439,19 +464,28 @@ s32 func_ov008_020cdec0() {
 // Returns the number of star coins collected.
 s32 func_ov008_020cdf9c() {
 
-	s32 collected = 0;
-	s32 total = 0;
+	WM::Node* node;
+	s32 collected;
+	s32 total;
+	s32 worldCollected;
+	s32 worldTotal;
+	u8 count;
+	u8 world;
+	u8 i;
+	s32 coin;
 
-	for (u8 world = 0; world < 8; world++) {
-		s32 worldCollected = 0;
-		s32 worldTotal = 0;
-		WM::Node* node = WM::worlds[world].nodes;
-		u8 count = WM::worlds[world].nodeCount;
-		for (u8 i = 0; i < count; i++, node++) {
+	collected = 0;
+	total = 0;
+
+	for (world = 0; world < 8; world++) {
+		worldTotal = 0;
+		worldCollected = 0;
+		node = WM::worlds[world].nodes;
+		count = WM::worlds[world].nodeCount;
+		for (i = 0; i < count; node++, i++) {
 			if (node->flag & WM::NF_StarCoins) {
-				u8 state = save.game.nodeStates[world][i];
-				for (s32 coin = 0; coin < 3; coin++) {
-					if ((u8)((u8)(1 << coin) & state)) {
+				for (coin = 0; coin < 3; coin++) {
+					if ((u8)((u8)(1 << coin) & save.game.nodeStates[world][i])) {
 						worldCollected++;
 						collected++;
 					}
