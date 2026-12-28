@@ -284,7 +284,7 @@ s32 Object128::onCreate()
 	this->_4ac.set(0, 0);
 	this->_4b9 = 0xff;
 	this->_4b8 = 0;
-	*(s8 *)&this->_pad0[0] = -1;
+	this->Unk_ov010_020cee34::_49c = -1;
 	this->_82c.x = 0;
 	this->_82c.y = 0;
 	this->_82c.halfWidth = 0x8000;

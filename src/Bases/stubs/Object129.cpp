@@ -234,7 +234,7 @@ s32 Object129::onCreate()
 	this->_4fc = this->position.y;
 	this->_4b9 = 0xff;
 	this->_4b8 = 0;
-	*(s8 *)&this->_pad0[0] = -1;
+	this->Unk_ov010_020cee34::_49c = -1;
 	this->collisionType = 1;
 	this->minVelocity.x = 0;
 	this->minVelocity.y = -0x4000;
@@ -372,6 +372,11 @@ bool Object129::func_ov017_0212fd14()
 }
 
 // Clears the tiles of the arena under the boss
+static inline void clearTile(u16 x, u16 y)
+{
+	func_ov000_020af30c(data_ov000_020cad40, x, y, 0, 0);
+}
+
 void Object129::func_ov017_021301f8()
 {
 	s32 i;
@@ -1474,7 +1479,7 @@ void Object129::damagePlayer(ActiveCollider *collider, PlayerBase *player)
 	if (player->virt_25(this, 0, 0x4000, 0)) {
 		bool side = this->isInFrontOfTarget(player);
 		this->_3d2 = 2;
-		*(s16 *)&this->_pad0[2] = data_ov017_02133898[side];
+		this->Unk_ov010_020cee34::_49e = data_ov017_02133898[side];
 	}
 }
 

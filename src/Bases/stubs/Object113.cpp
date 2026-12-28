@@ -322,7 +322,7 @@ s32 Object113::onCreate()
 	this->minVelocity.z = 0;
 	this->_4b9 = 0xff;
 	this->_4b8 = 0;
-	*(s8 *)&this->Unk_ov010_020cee34::_pad0[0] = -1;
+	this->Unk_ov010_020cee34::_49c = -1;
 	this->_3e9 = 1;
 	this->_57e = 0;
 	this->_580 = 0;
