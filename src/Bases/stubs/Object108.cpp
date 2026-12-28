@@ -365,8 +365,10 @@ s32 Object108::onRender()
 		z -= 0x1000;
 	}
 	if (this->updateFunction == &Object108::func_ov070_02176904) {
+		s32 timer = this->_85a;
+		s32 size = 0x1000;
+		size -= (timer - 1) << 7;
 		Vec3_32 position(this->position.x + _FixedCos(this->_854) * 4, this->position.y + _FixedSin(this->_854) * 4, this->position.z + 0x1f000);
-		s32 size = 0x1000 - ((this->_85a - 1) << 7);
 		Vec3_32 scale(size, size, size);
 		MTX::setTranslation(Game_modelMatrix, position);
 		this->model.matrix = Game_modelMatrix;
