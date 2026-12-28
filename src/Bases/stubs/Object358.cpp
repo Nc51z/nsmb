@@ -1,5 +1,8 @@
 #include "Object358.hpp"
 
+extern Object358::StateFunc data_ov129_02119df4;
+extern Object358::StateFunc data_ov129_02119e0c;
+
 extern "C" bool func_ov129_020e325c()
 {
 	return true;
@@ -25,6 +28,17 @@ void Object358::func_ov129_020e3c84(u32 arg0)
 		this->_0d4 = 0x3c;
 	}
 	this->func_ov129_020e3af0();
+}
+
+void Object358::func_ov129_020e3590()
+{
+	this->_0c0 = data_ov129_02119e0c;
+}
+
+void Object358::func_ov129_020e3aa0()
+{
+	this->_0cc = 0x4b0;
+	this->_0c0 = data_ov129_02119df4;
 }
 
 void *Object358::create()
