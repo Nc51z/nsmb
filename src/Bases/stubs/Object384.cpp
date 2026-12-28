@@ -350,6 +350,72 @@ void Object384::func_ov129_020ea7a4()
 	data_0208b590 &= ~4;
 }
 
+void Object384::func_ov129_020e7c90()
+{
+	if (this->_33c != 0) {
+		if (this->_33d == 0) {
+			this->_330 += this->_334;
+			this->_334 -= 0x100;
+			if (this->_33b != 0) {
+				this->_33b--;
+				s32 value = this->_33b;
+				if ((s32)this->_33b < 0) {
+					this->_33b = 0;
+					value = 0;
+				}
+			} else {
+				this->_33b = 0x40;
+				this->_33d++;
+			}
+		} else if (this->_33d == 1) {
+			if (this->_33b != 0) {
+				this->_33b--;
+				s32 value = this->_33b;
+				if ((s32)this->_33b < 0) {
+					this->_33b = 0;
+					value = 0;
+				}
+			} else {
+				this->_33f = 0;
+				this->_33d++;
+			}
+		} else if (this->_33e != 0) {
+			this->_33b++;
+			if (this->_33b >= 4) {
+				func_ov130_021232a8(0x14b);
+				this->_33b = 0;
+				this->_33e--;
+				this->_10a0++;
+				if (this->_10a0 >= 0x32) {
+					this->_10a0 = 0x32;
+					this->_112b = 0;
+				}
+			}
+		} else {
+			this->_33c = 0;
+		}
+	}
+}
+
+void Object384::func_ov129_020e8734(u32 arg0)
+{
+	this->_fa0[arg0]--;
+	s32 value = (s16)this->_fa0[arg0];
+	if ((s16)this->_fa0[arg0] < 0) {
+		this->_fa0[arg0] = 0;
+		value = 0;
+	}
+	if (((this->_fa0[arg0] >> 2) & 1) != 0) {
+		this->_130d[arg0] = 0;
+	} else {
+		this->_130d[arg0] = 1;
+	}
+	if (this->_fa0[arg0] == 0) {
+		this->_112d[arg0] = 0;
+		this->_130d[arg0] = 1;
+	}
+}
+
 void *Object384::create()
 {
 	return new Object384();

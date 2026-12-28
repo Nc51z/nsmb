@@ -65,6 +65,16 @@ struct Object371_820 {
 };
 NTR_SIZE_GUARD(Object371_820, 0x18);
 
+struct Object371_600 {
+	s32 _00; // 0x00
+	s32 _04; // 0x04
+	u8 _08; // 0x08
+	u8 _09; // 0x09
+	u8 _0a; // 0x0a
+	u8 _pad_0b[0x1];
+};
+NTR_SIZE_GUARD(Object371_600, 0xc);
+
 class Object371 : public Unk_ov129_020b9754 {
 public:
 	Unk_ov129_020c0bdc _c0; // 0xc0
@@ -73,7 +83,7 @@ public:
 	Unk_02010d38 _298; // 0x298
 	u8 _pad_29c[0x4];
 	Object371_2a0 _2a0[24]; // 0x2a0
-	u8 _pad_600[0x120];
+	Object371_600 _600[24]; // 0x600
 	Object371_720 _720[16]; // 0x720
 	Object371_820 _820[24]; // 0x820
 	s32 _a60; // 0xa60
@@ -171,6 +181,8 @@ NTR_SIZE_GUARD(Object371, 0xae0);
 	void func_ov129_02111c24(u32);
 
 	void func_ov129_02112108(u32);
+
+	void func_ov129_021117f0();
 };
 
 extern ObjectProfile Object371_Profile;

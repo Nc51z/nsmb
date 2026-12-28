@@ -36,7 +36,8 @@ public:
 	u8 _pad_8300[0x38];
 	u8 _8338[4]; // 0x8338
 	u8 _833c[4]; // 0x833c
-	u8 _pad_8340[0x2];
+	u8 _pad_8340[0x1];
+	u8 _8341; // 0x8341
 	u8 _8342; // 0x8342
 	u8 _pad_8343[0x5];
 	StateFunc _8348; // 0x8348
@@ -68,6 +69,8 @@ public:
 	void func_ov129_020ca828();
 	void func_ov129_020ca850();
 	void func_ov129_020cb45c();
+
+	void func_ov129_020ca650();
 };
 NTR_SIZE_GUARD(Object374, 0x8350);
 

@@ -1,5 +1,8 @@
 #include "Object374.hpp"
 
+extern Object374::StateFunc data_ov129_02118ef4;
+extern Object374::StateFunc data_ov129_02118f44;
+
 extern Object374::StateFunc data_ov129_02118edc;
 extern Object374::StateFunc data_ov129_02118efc;
 extern Object374::StateFunc data_ov129_02118f04;
@@ -150,6 +153,22 @@ void Object374::func_ov129_020ca850()
 void Object374::func_ov129_020cb45c()
 {
 	this->_8348 = data_ov129_02118fac;
+}
+
+void Object374::func_ov129_020ca650()
+{
+	this->_82c8++;
+	if (this->_82c8 >= 0xb4) {
+		for (s32 i = 0; i < 4; i++) {
+			this->_833c[i] = 0;
+			this->_8338[i] = 0;
+		}
+		if (this->_8341 == 0) {
+			this->_8348 = data_ov129_02118f44;
+		} else {
+			this->_8348 = data_ov129_02118ef4;
+		}
+	}
 }
 
 void *Object374::create()
