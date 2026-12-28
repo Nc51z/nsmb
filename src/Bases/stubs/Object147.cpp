@@ -260,8 +260,9 @@ s32 Object147::onCreate()
 	}
 	this->activeCollider.init(this, data_ov068_0217906c, 0);
 	this->activeCollider.link();
+	u8 side = this->surface;
 	this->activeSize.set(48, 48);
-	this->viewOffset.set(data_ov068_02178ffc[this->surface], data_ov068_0217900c[this->surface]);
+	this->viewOffset.set(data_ov068_02178ffc[side], data_ov068_0217900c[side]);
 	this->renderSize.set(16, 16);
 	this->collisionMgr.func_ov000_020ab010(this, data_ov068_02178ff0, data_ov068_02178ff0, data_ov068_02178ff0, 0);
 	this->_4a4.set(this->position.x + data_ov068_0217904c[this->surface], this->position.y + data_ov068_0217905c[this->surface], this->position.z);
@@ -275,9 +276,10 @@ s32 Object147::onCreate()
 	this->frontIndex = data_ov068_02178fd4[this->reversed];
 	this->centerIndex = 32;
 	this->backIndex = data_ov068_02178fd0[this->reversed];
+	s32 i;
 	s32 x = this->position.x - data_ov068_021792cc[this->surface] * 8;
 	s32 y = this->position.y - data_ov068_0217901c[this->surface] * 8;
-	for (s32 i = 0; i < 64; i++) {
+	for (i = 0; i < 64; i++) {
 		this->_4b4[i].x = x;
 		this->_4b4[i].y = y;
 		x += scaleBy(data_ov068_021792cc[this->surface], 0x400);
