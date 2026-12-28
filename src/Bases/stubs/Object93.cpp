@@ -1,5 +1,12 @@
 #include "Object93.hpp"
 #include "../Player/PlayerBase.hpp"
+#include "Object115.hpp"
+
+extern s32 data_ov040_021464e4[][3];
+extern s32 data_ov040_021464e8[][3];
+extern s32 data_ov040_021464ec[][3];
+extern "C" void func_0200abc4(void *, Vec3_32 *, Vec3_32 *, s32, s32);
+extern "C" bool func_0200ab24(void *, Vec3_32 *);
 
 extern bool (Object93::*data_ov040_02146c48)();
 extern "C" void func_02020080(Vec3_32 *);
@@ -162,6 +169,79 @@ bool Object93::func_ov040_02145d04(u32 count)
 		return true;
 	}
 	return false;
+}
+
+bool Object93::func_ov040_02145dec()
+{
+	if (this->_535 == 0) {
+		this->_535++;
+		this->accelV = -0x300;
+		u32 index = this->_518;
+		if (index >= 8) {
+			index = 0;
+		}
+		this->velH = 0;
+		Actor *target = (Actor *)ProcessManager::getNextObjectByObjectID(0x10a, NULL);
+		this->_4c8.x = data_ov040_021464e4[index][0];
+		this->_4c8.y = data_ov040_021464e8[index][0];
+		this->_4c8.z = data_ov040_021464ec[index][0];
+		if (target != NULL) {
+			Vec3_32s *source = (Vec3_32s *)&target->position.x;
+			this->_4c8.x = source->x;
+			this->_4c8.y = source->y;
+			this->_4c8.z = source->z;
+			this->_4c8.y -= 0x10000;
+			this->_4c8.x -= 0x8000;
+		}
+		func_0200abc4(&this->_4d8, &this->_4c8, &this->position, 0x50000, 0x28);
+		this->_4c8.x += 0x10000;
+		this->_520 = 0;
+		this->_524 = 0;
+		this->_528 = 0;
+		this->func_ov040_021460bc();
+		this->func_ov040_02146084();
+		func_02012398(0x1b5, &this->position);
+	} else if (this->_535 != -1) {
+		if (this->_535 == 1) {
+			if (func_0200ab24(&this->_4d8, &this->position)) {
+				this->velocity.x = 0;
+				this->velH = 0;
+				this->activeCollider.link();
+				this->_535++;
+				this->velocity.y = 0x2000;
+				this->_4a8 = this->position;
+				func_02012398(0x1b6, &this->position);
+			}
+			this->rotation.y += 0x800;
+			this->func_ov040_02146084();
+			this->func_ov040_021460bc();
+		} else if (this->_535 == 2) {
+			this->func_ov040_02146118();
+			this->updateVerticalVelocity();
+			this->func_ov000_0209c85c();
+			if (this->collisionMgr.func_ov000_020a917c() != 0 && this->velocity.y < 0) {
+				this->velocity.y = -this->velocity.y;
+				if (this->velocity.y <= 0x300) {
+					this->velocity.y = 0;
+					this->velocity.x = 0;
+				}
+				this->velocity.y >>= 1;
+				if (this->velocity.y > 0) {
+					func_02012398(0x1b6, &this->position);
+				}
+			}
+			this->rotation.y += 0x800;
+			this->func_ov040_021460bc();
+			if (this->velocity.y != 0) {
+				this->func_ov040_02146084();
+			}
+		} else {
+			this->func_ov040_02146118();
+			this->rotation.y += 0x800;
+			this->func_ov040_021460bc();
+		}
+	}
+	return true;
 }
 
 void *Object93::create()

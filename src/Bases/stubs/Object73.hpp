@@ -16,7 +16,8 @@ public:
 	s32 _500; // 0x500
 	s16 _504; // 0x504
 	u16 _506; // 0x506
-	u8 _pad_508[0x4];
+	u16 _508; // 0x508
+	u8 _pad_50a[0x2];
 	u16 _50c; // 0x50c
 	u8 _pad_50e[0x2];
 	u16 _510; // 0x510
@@ -62,6 +63,7 @@ public:
 	void func_ov034_02144d6c();
 	void func_ov034_02144c08(s32);
 	void func_ov034_021446c4();
+	virtual s32 onRender();
 };
 NTR_SIZE_GUARD(Object73, 0x51c);
 

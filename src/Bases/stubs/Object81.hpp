@@ -11,7 +11,8 @@ public:
 	Vec3_32 _4a4; // 0x4a4
 	u8 _4b4; // 0x4b4
 	u8 _4b5; // 0x4b5
-	u8 _pad_4b6[0x2];
+	u8 _4b6; // 0x4b6
+	u8 _pad_4b7[0x1];
 	u8 _4b8; // 0x4b8
 	s8 _4b9; // 0x4b9
 	u8 _pad_4ba[0x2];
@@ -42,6 +43,7 @@ public:
 	virtual s32 onRender();
 	Actor *func_ov035_021424fc(s32 *, s32 *);
 	bool func_ov035_021427b8();
+	bool func_ov035_02142568();
 };
 NTR_SIZE_GUARD(Object81, 0x4bc);
 

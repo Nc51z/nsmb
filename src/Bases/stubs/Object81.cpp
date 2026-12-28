@@ -2,6 +2,10 @@
 #include "Object122.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern bool (Object81::*data_ov035_02143ab0)();
+extern bool (Object81::*data_ov035_02143a80)();
+extern bool (Object81::*data_ov035_02143aa8)();
+
 extern const s16 data_ov000_020c4ed0[];
 extern bool (Object81::*data_ov035_02143ae8)();
 extern bool (Object81::*data_ov035_02143aa0)();
@@ -322,6 +326,62 @@ bool Object81::func_ov035_021427b8()
 			return true;
 		}
 		this->modelAnm.update();
+	}
+	return true;
+}
+
+bool Object81::func_ov035_02142568()
+{
+	if (this->_4b9 == 0) {
+		data_ov000_020ca294 = 1;
+		this->modelAnm.init(4, 0x40000000, 0x1000, 0);
+		this->modelAnm.frameController.currentFrame = 0;
+		this->_4b6 = 0x30;
+		this->_4b9++;
+	} else if (this->_4b9 == -1) {
+		data_ov000_020ca294 = 0;
+	} else {
+		this->modelAnm.update();
+		if (this->modelAnm.frameController.finished()) {
+			if ((this->settings & 1) != 0) {
+				if (this->_4b6 != 0) {
+					this->_4b6--;
+				} else {
+					this->_4b6 = 0x30;
+					this->modelAnm.frameController.currentFrame = 0;
+				}
+			} else {
+				s32 x;
+				s32 y;
+				u8 offscreen = 0;
+				s8 index = this->func_ov035_021424fc(&x, &y)->linked_player;
+				if (this->position.x < data_ov000_020cae1c[index] || data_ov000_020cae1c[index] + data_ov000_020cada4[index] < this->position.x) {
+					offscreen = 1;
+				}
+				if (this->_4b5 != 0) {
+					this->func_ov035_02142ff8(data_ov035_02143ab0);
+				} else {
+					u8 side;
+					if (offscreen != 0) {
+						side = (u32)(x & 0x80000000) >> 31;
+					} else if (y <= 0) {
+						side = (u32)(x & 0x80000000) >> 31;
+					} else {
+						side = ((Wifi::random() & 0x7fff) << 1) >> 15;
+					}
+					if (this->direction == side) {
+						this->func_ov035_02142ff8(data_ov035_02143a80);
+					} else {
+						this->func_ov035_02142ff8(data_ov035_02143aa8);
+					}
+				}
+			}
+		} else if (this->modelAnm.frameController.currentFrame == 0x45000) {
+			Vec3_32 pos(this->position);
+			pos.y -= 0x8000;
+			Actor::spawnActor(0x7a, 0, &pos, NULL, NULL, NULL);
+			this->_4b4++;
+		}
 	}
 	return true;
 }
