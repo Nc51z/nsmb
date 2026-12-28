@@ -2,6 +2,8 @@
 #include "../Player/PlayerActor.hpp"
 #include "Object28.hpp"
 
+extern s32 data_ov025_021413e0[];
+
 extern u8 data_ov025_021413d4[];
 extern bool (Object60::*data_ov025_02141e20)();
 
@@ -163,6 +165,81 @@ void Object60::func_ov025_0213cc8c(Actor *player, s32 slot)
 		this->_3f4[slot] = actor->guid;
 		pos.x = data_ov000_020cae1c[view] + 0x80000;
 		pos.y = -0x10000 - Game::cameraY[view];
+		actor->assignView(&pos);
+	}
+}
+
+void Object60::func_ov025_0213c544()
+{
+	Actor *player;
+	Actor *other;
+	if (func_020202a0() == 1) {
+		player = (Actor *)func_020205ec();
+		if (this->func_ov025_0213cdec(player)) {
+			s32 distance = this->_400.x - player->position.x;
+			if (distance < 0) {
+				distance = -distance;
+			}
+			this->_420 += distance;
+		}
+		this->_400.x = player->position.x;
+	} else {
+		player = (Actor *)Game::getPlayer(0);
+		other = (Actor *)Game::getPlayer(1);
+		if (this->func_ov025_0213cdec(player)) {
+			s32 distance = this->_400.x - player->position.x;
+			if (distance < 0) {
+				distance = -distance;
+			}
+			this->_420 += distance;
+		}
+		this->_400.x = player->position.x;
+		if (this->func_ov025_0213cdec(other)) {
+			s32 distance = this->_410.x - other->position.x;
+			if (distance < 0) {
+				distance = -distance;
+			}
+			this->_420 += distance;
+		}
+		this->_410.x = other->position.x;
+	}
+}
+
+void Object60::func_ov025_0213c628(StageEntity *player, StageEntity *other, s32 row)
+{
+	Vec3_32 pos(0, 0, 0x80000);
+	FxRect rect;
+	u32 right = 0;
+	s8 index = player->linked_player;
+	s8 otherIndex = other->linked_player;
+	u8 side = player->direction;
+	if (side != 0) {
+		pos.x = data_ov000_020cae1c[index] - 0x10000;
+	} else {
+		pos.x = data_ov000_020cae1c[index] + data_ov000_020cada4[index] + 0x8000;
+		right = 1;
+	}
+	if (this->_439 != 0) {
+		pos.y = player->position.y + player->centerOffset.y;
+	} else {
+		pos.y = ((((this->random() >> 18) & 0x7f) + 0x20) << 12) - Game::cameraY[index];
+	}
+	pos.y += data_ov025_021413e0[row];
+	rect.x = this->viewOffset.x << 12;
+	rect.y = this->viewOffset.y << 12;
+	rect.halfWidth = this->activeSize.x << 11;
+	rect.halfHeight = this->activeSize.y << 11;
+	if (!func_0200ae9c(&pos, &rect, otherIndex)) {
+		if (side != 0) {
+			pos.x = data_ov000_020cae1c[otherIndex] - 0x10000;
+		} else {
+			pos.x = data_ov000_020cae1c[otherIndex] + data_ov000_020cada4[otherIndex] + 0x8000;
+		}
+	}
+	StageEntity *actor = (StageEntity *)Actor::spawnActor(0x1c, this->_43b | (right << 31), &pos, NULL, NULL, NULL);
+	if (actor != NULL) {
+		pos.x = data_ov000_020cae1c[index] + 0x80000;
+		pos.y = -0x10000 - Game::cameraY[index];
 		actor->assignView(&pos);
 	}
 }

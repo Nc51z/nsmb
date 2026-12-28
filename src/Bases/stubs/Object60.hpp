@@ -11,7 +11,8 @@ public:
 	bool (Object60::**_3fc)(); // 0x3fc
 	Vec3_32 _400; // 0x400
 	Vec3_32 _410; // 0x410
-	u8 _pad_420[0x8];
+	s32 _420; // 0x420
+	u8 _pad_424[0x4];
 	u16 _428; // 0x428
 	u16 _42a; // 0x42a
 	u16 _42c; // 0x42c
@@ -43,6 +44,8 @@ public:
 	static bool loadResources();
 	void func_ov025_0213cc8c(Actor *, s32);
 	virtual s32 onCreate();
+	void func_ov025_0213c544();
+	void func_ov025_0213c628(StageEntity *, StageEntity *, s32);
 };
 NTR_SIZE_GUARD(Object60, 0x440);
 
