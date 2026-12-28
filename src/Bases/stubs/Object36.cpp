@@ -1,6 +1,9 @@
 #include "Object36.hpp"
 #include "Object236.hpp"
 #include "../Player/PlayerBase.hpp"
+#include "../Player/PlayerActor.hpp"
+
+extern u32 data_ov053_0216fd50[];
 
 extern bool (Object36::*data_ov012_02132510)();
 
@@ -264,6 +267,46 @@ extern "C" void func_ov012_021307c0(void *, ActiveCollider *other)
 	player->position.y = pos.y;
 	player->position.z = pos.z;
 	player->velH = 0;
+}
+
+s32 Object36::onRender()
+{
+	Vec3_32 pos(this->position);
+	Vec3_16 rot(this->rotation);
+	if (this->_75a != 0) {
+		rot.y = 0;
+		this->applyFireballWiggle();
+		this->wrapPosition(&pos, &rot, 1);
+		MTX::setTranslation(Game_modelMatrix, pos.x, pos.y, pos.z);
+		MTX::rotateX(Game_modelMatrix, rot.x);
+		MTX::rotateY(Game_modelMatrix, rot.y);
+		MTX::rotateZ(Game_modelMatrix, rot.z);
+		this->model.matrix = Game_modelMatrix;
+		this->model.render((Vec3_32s *)&this->_35c.x);
+		Vec3_32 sprite;
+		sprite.x = this->_740 + 0xc000;
+		sprite.y = this->_73c;
+		drawSprite(data_ov053_0216fd50[this->_754 - 1], sprite.x, sprite.y, 0xc, 0, 1, 0, 0, 0, 0);
+	} else {
+		pos.x = this->_550.x;
+		pos.y = this->_550.y;
+		pos.z = this->_550.z;
+		this->applyFireballWiggle();
+		this->wrapPosition(&pos, &rot, 1);
+		MTX::setTranslation(Game_modelMatrix, pos.x, pos.y, pos.z);
+		MTX::rotateX(Game_modelMatrix, rot.x);
+		MTX::rotateY(Game_modelMatrix, rot.y);
+		MTX::rotateZ(Game_modelMatrix, rot.z);
+		this->modelAnm.matrix = Game_modelMatrix;
+		this->modelAnm.render((Vec3_32s *)&this->_35c.x);
+		if (this->_754 != 0) {
+			Vec3_32 sprite(this->position);
+			sprite.x -= 0x10000;
+			sprite.y = this->_73c;
+			drawSprite(data_ov053_0216fd50[this->_754 - 1], sprite.x, sprite.y, 0xc, 0, 1, 0, 0, 0, 0);
+		}
+	}
+	return true;
 }
 
 void *Object36::create()

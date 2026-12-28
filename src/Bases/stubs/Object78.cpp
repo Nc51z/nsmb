@@ -1,6 +1,15 @@
 #include "Object78.hpp"
 #include "../Player/PlayerActor.hpp"
 
+extern "C" bool func_020433f8(s16 *, s32, s32);
+
+static inline void setVelocity(Vec3_32 &velocity, s32 speed, u16 angle)
+{
+	velocity.x = _FixedMul(speed, _FixedCos(angle));
+	velocity.y = _FixedMul(speed, _FixedSin(angle));
+	velocity.z = 0;
+}
+
 extern "C" s32 func_02043b6c(s32, s32);
 
 extern s32 data_ov013_0213b678[];
@@ -326,6 +335,166 @@ s32 Object78::func_ov013_02139248(Vec2_32 *target)
 	s32 x = target->x - this->position.x;
 	s32 angle = (func_02043b6c(x, -y) + 0xc000) & 0xffff;
 	return angle << 16 >> 16;
+}
+
+bool Object78::func_ov013_02139974(s32)
+{
+	if (this->_4b8 == 0) {
+		this->func_ov013_0213901c();
+		this->func_ov013_02138f28();
+		this->_4e4 = 0x3000;
+		setVelocity(this->velocity, this->_4e4, this->_4ee);
+		this->_4f0 = 0x17c;
+		this->animationCtrl.init(0, 0, 0x800, 0);
+		this->_4b8++;
+	} else if (this->_4b8 != -1) {
+		if (this->_4f0 >= 0x170) {
+			setVelocity(this->velocity, this->_4e4, this->_4ee);
+			this->_4e4 -= 0x32a;
+		}
+		this->applyVelocity();
+		this->animationCtrl.update();
+		this->_4f0--;
+		if (isZero(this->_4f0)) {
+			Vec3_32 effect;
+			effect.set(this->position.x, this->position.y, 0x101000);
+			func_02022220(&effect);
+			this->destroy(true);
+			return true;
+		}
+	}
+	return true;
+}
+
+bool Object78::func_ov013_02139290(s32)
+{
+	if (this->_4b8 == 0) {
+		this->_4e8 = -1;
+		this->_4f0 = 0x10e;
+		this->animationCtrl.init(0, 0, 0x800, 0);
+		this->_4e4 = 0x1800;
+		this->func_ov013_02139030();
+		this->func_ov013_02138f48();
+		this->_4b8++;
+	} else if (this->_4b8 != -1) {
+		if (this->_4b8 == 1) {
+			if (this->_4f0 > 0x102) {
+				this->_4e4 -= 0x12a;
+			}
+			this->_4e8++;
+			this->_4e8 &= 0x1f;
+			if (this->_4e8 == 0) {
+				this->_4ea = this->func_ov013_02139248(&this->_4cc);
+				this->_4ec = 7;
+				this->_4cc.x += this->_4d8.x;
+				this->_4cc.y += this->_4d8.y;
+			}
+			if (this->_4ec > 0) {
+				func_020433f8(&this->_4ee, this->_4ea, 0x100);
+				this->rotation.z = this->_4ee + 0x8000;
+				setVelocity(this->velocity, this->_4e4, this->_4ee);
+				this->_4ec--;
+			}
+			this->func_ov000_0209c85c();
+			this->animationCtrl.update();
+			this->_4f0--;
+			if (this->_4f0 < 0xf0) {
+				this->_4b8 = 2;
+			}
+		} else if (this->_4b8 == 2) {
+			this->_4e8++;
+			this->_4e8 &= 0x1f;
+			if (this->_4e8 == 0) {
+				Actor *player = (Actor *)func_020205ec();
+				Vec2_32 target;
+				target.x = player->position.x;
+				target.y = player->position.y;
+				this->_4ea = this->func_ov013_02139248(&target);
+				this->_4ec = 7;
+			}
+			if (this->_4ec > 0) {
+				func_020433f8(&this->_4ee, this->_4ea, 0x100);
+				this->rotation.z = this->_4ee + 0x8000;
+				setVelocity(this->velocity, 0xa00, this->_4ee);
+				this->_4ec--;
+			}
+			this->func_ov000_0209c85c();
+			this->animationCtrl.update();
+			this->_4f0--;
+			if (isZero(this->_4f0)) {
+				Vec3_32 effect;
+				effect.set(this->position.x, this->position.y, 0x101000);
+				func_02022220(&effect);
+				this->destroy(true);
+				return true;
+			}
+		}
+	}
+	return true;
+}
+
+bool Object78::func_ov013_02139658(s32)
+{
+	if (this->_4b8 == 0) {
+		this->_4e8 = -1;
+		this->_4f0 = 0x10e;
+		if (((this->settings >> 12) & 0xf) != 0) {
+			this->_4f0 = 0xc8;
+		}
+		this->animationCtrl.init(0, 0, 0x800, 0);
+		this->_4e4 = 0x3000;
+		this->func_ov013_02139044();
+		this->func_ov013_02139004();
+		this->_4ee = -0x8000;
+		this->_4b8++;
+	} else if (this->_4b8 != -1) {
+		if (this->_4b8 == 1) {
+			this->position.x -= this->_4e4;
+			this->animationCtrl.update();
+			this->_4f0--;
+			if (((this->settings >> 12) & 0xf) != 0) {
+				if (this->_4f0 > 0xbc) {
+					this->_4e4 -= 0x32a;
+				} else if (this->_4f0 < 0xaa) {
+					this->_4b8 = 2;
+				}
+			} else {
+				if (this->_4f0 > 0x102) {
+					this->_4e4 -= 0x32a;
+				} else if (this->_4f0 < 0xf0) {
+					this->_4b8 = 2;
+				}
+			}
+		} else if (this->_4b8 == 2) {
+			this->_4e8++;
+			this->_4e8 &= 0x1f;
+			if (this->_4e8 == 0) {
+				Actor *player = (Actor *)func_020205ec();
+				Vec2_32 target;
+				target.x = player->position.x;
+				target.y = player->position.y;
+				this->_4ea = this->func_ov013_02139248(&target);
+				this->_4ec = 7;
+			}
+			if (this->_4ec > 0) {
+				func_020433f8(&this->_4ee, this->_4ea, 0x100);
+				this->rotation.z = this->_4ee + 0x8000;
+				setVelocity(this->velocity, 0xa00, this->_4ee);
+				this->_4ec--;
+			}
+			this->func_ov000_0209c85c();
+			this->animationCtrl.update();
+			this->_4f0--;
+			if (isZero(this->_4f0)) {
+				Vec3_32 effect;
+				effect.set(this->position.x, this->position.y, 0x101000);
+				func_02022220(&effect);
+				this->destroy(true);
+				return true;
+			}
+		}
+	}
+	return true;
 }
 
 void *Object78::create()

@@ -17,7 +17,10 @@ public:
 	s32 _4c8; // 0x4c8
 	Vec2_32 _4cc; // 0x4cc
 	Vec2_32 _4d8; // 0x4d8
-	u8 _pad_4e4[0xa];
+	s32 _4e4; // 0x4e4
+	s16 _4e8; // 0x4e8
+	s16 _4ea; // 0x4ea
+	s16 _4ec; // 0x4ec
 	s16 _4ee; // 0x4ee
 	s16 _4f0; // 0x4f0
 	s8 _4f2; // 0x4f2
