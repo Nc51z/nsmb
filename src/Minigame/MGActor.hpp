@@ -152,5 +152,6 @@ public:
 	void func_ov128_020c3134();
 	void func_ov128_020c3334();
 	bool func_ov128_020c3350();
+	void func_ov128_020c39d8(Vec2_16 *start, Vec2_16 *end);
 };
 NTR_SIZE_GUARD(Unk_ov128_020c492c, 0x344);
