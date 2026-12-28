@@ -1,6 +1,8 @@
 #include "Goomba.hpp"
 #include "Player/PlayerBase.hpp"
 
+extern bool (Goomba::*data_ov010_02126354)(s32);
+
 extern bool (Goomba::*data_ov010_02126324)(s32);
 extern bool (Goomba::*data_ov010_02126334)(s32);
 extern bool (Goomba::*data_ov010_0212636c)(s32);
@@ -28,11 +30,17 @@ extern u16 data_ov010_02121834[];
 extern u16 data_ov010_021217a8[];
 static inline bool isInside(u32 hit)
 {
+	bool result;
 	if ((hit & 0x1440) != 0) {
-		return false;
+		result = false;
+	} else if (hit != 0) {
+		result = false;
+	} else {
+		result = true;
 	}
-	return hit == 0;
+	return result;
 }
+
 static inline bool isZero(s32 value)
 {
 	return value == 0;
@@ -599,6 +607,43 @@ bool Goomba::func_ov010_020e1060(s32)
 		this->func_ov010_020e1694();
 	}
 	return true;
+}
+
+void Goomba::func_ov010_020e19ac()
+{
+	if (this->_458 == 0) {
+		StageEntity *player = (StageEntity *)Game::getPlayer(data_02085a7c);
+		if (this->position.y - 0x10000 <= -Game::cameraY[player->linked_player]) {
+			this->_458 = 1;
+		}
+	} else if (this->_458 == 1) {
+		u32 hit = this->collisionMgr.func_ov000_020a917c();
+		this->func_ov000_0209c6d4(&this->position, -0x300);
+		if (isInside(hit)) {
+			this->_458 = 3;
+			this->_40c = 0;
+		} else {
+			this->_458 = 2;
+		}
+	} else if (this->_458 == 2) {
+		u32 hit = this->collisionMgr.func_ov000_020a917c();
+		this->func_ov000_0209c6d4(&this->position, -0x300);
+		bool inside = false;
+		if (hit == 0) {
+			inside = true;
+		}
+		if (inside) {
+			this->_458 = 3;
+			this->_40c = 0;
+		}
+	} else {
+		if (this->collisionMgr.func_ov000_020a917c() != 0) {
+			this->velocity.y = 0;
+			this->rotation.x = 0;
+			this->func_ov010_020e24a8(data_ov010_02126354, 0);
+		}
+		this->func_ov000_0209c6d4(&this->position, -0x300);
+	}
 }
 
 void *Goomba::create()

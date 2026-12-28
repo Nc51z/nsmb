@@ -1,4 +1,29 @@
 #include "Object55.hpp"
+#include "../Player/PlayerActor.hpp"
+
+extern const AcConfig data_ov024_0213f178;
+extern const AcConfig data_ov024_0213f15c;
+extern u32 data_ov024_0213f108[];
+extern u32 data_ov024_0213f0fc[];
+extern u32 data_ov024_0213f114[];
+extern u32 data_ov024_0213f120[];
+extern u32 data_ov024_0213f12c[];
+extern u32 data_ov024_0213f138[];
+extern "C" void func_ov000_020aafc0(CollisionManager *, Vec3_32 *, Vec3_32 *, s8 *, void *, void *, void *, u32);
+extern "C" void func_0201d960(PlatformManager *, Vec3_32 *, u32);
+
+extern s32 data_ov024_0213f0ec[];
+extern bool (Object55::*data_ov024_0213fa70)();
+extern bool (Object55::*data_ov024_0213fa78)();
+namespace Nitro { void Math_AddVec3_32s(const Vec3_32s *, const Vec3_32s *, Vec3_32s *); }
+static inline bool isSame(bool (Object55::**state)(), bool (Object55::**expected)())
+{
+	return state == expected;
+}
+static inline void addVec(Vec3_32 &to, const Vec3_32 &offset)
+{
+	Nitro::Math_AddVec3_32s(&to, &offset, &to);
+}
 
 struct NodeCallbackState {
 	u8 *command; // 0x0
@@ -362,6 +387,161 @@ void Object55::func_ov024_0213cd4c()
 	if (this->collisionManager.func_01ffe778(0, 0)) {
 		this->_660.x = -this->_660.x;
 	}
+}
+
+bool Object55::func_ov024_0213d070()
+{
+	if (this->_6c6 == 0) {
+		this->_6c6++;
+		this->modelAnm.init(2, 0, 0x800, 0);
+		this->_4bc.init(0, 0, 0x800, 0);
+		this->velocity.x = data_ov024_0213f0ec[this->direction];
+		this->_6a8 = 0;
+	} else if (this->_6c6 != -1) {
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		u32 hit = this->func_ov024_0213d1e8();
+		if ((hit & 1) != 0) {
+			this->_6b6 = 1;
+			this->_6b4 = 0;
+			this->velocity.x = data_ov024_0213f0ec[this->direction];
+			if (this->_31c.x != 0) {
+				this->_6b4 = 1;
+				this->_6a8 = this->_31c.x;
+			}
+		} else if (this->_6b6 != 0) {
+			this->_6b6 = 0;
+			if (this->_6b4 == 0) {
+				this->position.x = this->lastPosition.x;
+				this->collisionMgr.func_ov000_020a917c();
+				this->func_ov024_0213d6dc(&data_ov024_0213fa80);
+			} else {
+				this->velocity.x = this->_6a8;
+			}
+			this->_6b4 = 0;
+		}
+		if ((hit & 4) != 0 && this->velocity.x != 0) {
+			this->func_ov024_0213d6dc(&data_ov024_0213fa80);
+		}
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+void Object55::damagePlayer(ActiveCollider *collider, PlayerBase *player)
+{
+	if (!isSame(this->_69c, &data_ov024_0213fa88) && !isSame(this->_69c, &data_ov024_0213fa70) && !isSame(this->_69c, &data_ov024_0213fa80)) {
+		return;
+	}
+	u8 touched = 0;
+	if (this->_6ba != 0) {
+		s32 result = this->func_ov000_0209a80c(collider, 0x480, 1, 1);
+		if (result != 0) {
+			if (result != 2) {
+				if (!isSame(this->_69c, &data_ov024_0213fa70)) {
+					this->_6a0 = this->_69c;
+					this->func_ov024_0213d6dc(&data_ov024_0213fa70);
+				} else {
+					this->_6bc = 0;
+				}
+			}
+		} else {
+			touched++;
+		}
+	} else {
+		s32 result = this->func_ov000_0209a80c(collider, 0x480, 1, 0);
+		if (result != 0) {
+			if (result != 2) {
+				this->_6a0 = this->_69c;
+				this->func_ov024_0213d6dc(&data_ov024_0213fa78);
+				this->_6ae = 0;
+				func_02012398(0x88, &this->position);
+			}
+		} else {
+			touched++;
+		}
+	}
+	if (touched == 0) {
+		return;
+	}
+	if (this->stopPlayerInShell(collider, (PlayerActor *)player)) {
+		this->func_ov024_0213d6dc(&data_ov024_0213fa80);
+		return;
+	}
+	if (!player->virt_25(this, 0, 0x4000, 0)) {
+		return;
+	}
+	this->direction = this->isInFrontOfTarget(player);
+	if (isSame(this->_69c, &data_ov024_0213fa80)) {
+		this->func_ov024_0213d6dc(&data_ov024_0213fa88);
+	}
+	this->rotation.y = data_ov024_0213f0dc[this->direction];
+	this->velocity.x = data_ov024_0213f0ec[this->direction];
+}
+
+s32 Object55::onCreate()
+{
+	if (!this->prepareResourcesSafe(0xa0, Memory_gameHeap)) {
+		return false;
+	}
+	if (this->object_id == 0x37) {
+		this->scale.set(0x1e00);
+		this->activeCollider.init(this, data_ov024_0213f178, 0);
+		this->collisionMgr.func_ov000_020ab010(this, data_ov024_0213f0fc, 0, data_ov024_0213f108, 0);
+		this->_6a4 = 0x8000;
+		this->_6ba = 0;
+		this->centerOffset.set(0, 0x8000, 0);
+		this->activeSize.x = 0x30;
+		this->activeSize.y = 0x30;
+		this->viewOffset.x = 0;
+		this->viewOffset.y = 8;
+		this->renderSize.x = 0x30;
+		this->renderSize.y = 0x30;
+	} else {
+		this->func_ov024_0213c520((Ns3dCmdFunc)func_ov024_0213c548);
+		this->func_ov024_0213c5b4(this);
+		this->scale.set(0x3000);
+		this->activeCollider.init(this, data_ov024_0213f15c, 0);
+		this->collisionMgr.func_ov000_020ab010(this, data_ov024_0213f0fc, 0, data_ov024_0213f114, 0);
+		this->_6a4 = 0xa000;
+		this->_6ba = 1;
+		this->centerOffset.set(0, 0xc000, 0);
+		this->activeSize.x = 0x30;
+		this->activeSize.y = 0x40;
+		this->viewOffset.x = 0;
+		this->viewOffset.y = 0xc;
+		this->renderSize.x = 0x30;
+		this->renderSize.y = 0x40;
+	}
+	this->collisionMgr._64.x = this->position.x;
+	this->activeCollider.link();
+	func_ov000_020aafc0(&this->collisionManager, &this->_650, &this->_660, &this->linked_player, data_ov024_0213f120, data_ov024_0213f12c, data_ov024_0213f138, 0);
+	*(Object55 **)&this->collisionManager._pad0[0] = this;
+	this->collisionManager.__1 = &this->platformManager;
+	func_0201d960(&this->platformManager, &this->_650, 0);
+	this->platformManager.linkedCollisionMgr = &this->collisionManager;
+	this->direction = this->func_ov000_0209acd4(&this->position);
+	this->rotation.y = data_ov024_0213f0dc[this->direction];
+	this->_4a0.x = 0;
+	this->_4a0.y = 0x8000;
+	this->_4ac.x = 0;
+	this->_4ac.y = 0;
+	this->accelV = -0x300;
+	this->_4b9 = 0xff;
+	this->_4b8 = 0;
+	this->_49c = -1;
+	this->_6c1 = 0;
+	this->_6b4 = 0;
+	this->_6ae = 0;
+	this->_680.set(0, 0, 0);
+	this->velocity.x = data_ov024_0213f0ec[this->direction];
+	this->velocity.y = 0;
+	this->velocity.z = 0;
+	this->minVelocity.x = 0;
+	this->minVelocity.y = -0x4000;
+	this->minVelocity.z = 0;
+	this->func_ov024_0213d6dc(&data_ov024_0213fa88);
+	return true;
 }
 
 void *Object55::create()

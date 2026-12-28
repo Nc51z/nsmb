@@ -1,6 +1,12 @@
 #include "Object65.hpp"
 #include "../Player/PlayerBase.hpp"
 
+static inline void setRectPosition(FxRect &rect, s32 x, s32 y)
+{
+	rect.x = x;
+	rect.y = y;
+}
+
 extern u8 data_ov000_020cacd8;
 extern u8 data_ov000_020cacc4;
 
@@ -77,6 +83,47 @@ bool Object65::func_ov024_0213ef68(bool (Object65::**arg0)())
 		this->_4b0 = arg0;
 		this->_1cc2 = 0;
 		(this->**_4b0)();
+	}
+	return true;
+}
+
+s32 Object65::onRender()
+{
+	Vec3_32 size(this->scale);
+	size.set(0x900);
+	Vec3_32 pos;
+	pos.x = 0;
+	pos.y = 0;
+	pos.z = 0;
+	pos.x = this->position.x;
+	pos.y = this->position.y;
+	pos.z = this->position.z;
+	pos.y += 0x8000;
+	MTX::setTranslation(Game_modelMatrix, pos.x, pos.y, pos.z);
+	MTX::rotate(Game_modelMatrix, this->rotation.x, this->rotation.y, this->rotation.z);
+	this->model.matrix = Game_modelMatrix;
+	this->model.render(&size);
+	for (u8 i = 0; i < this->_1cba; i++) {
+		pos.x = this->position.x;
+		pos.y = this->position.y;
+		pos.z = this->position.z;
+		pos.x += this->_1ab4[i].x;
+		pos.y = pos.y + 0x8000 + this->_1ab4[i].y;
+		MTX::setTranslation(Game_modelMatrix, pos.x, pos.y, pos.z);
+		MTX::rotate(Game_modelMatrix, this->rotation.x, this->rotation.y, this->rotation.z);
+		this->model.matrix = Game_modelMatrix;
+		this->model.render(&this->scale);
+		if (this->_1cbc == 1) {
+			pos.x = this->position.x;
+			pos.y = this->position.y;
+			pos.z = this->position.z;
+			pos.x += this->_1ab4[i + this->_1cba].x;
+			pos.y = pos.y + 0x8000 + this->_1ab4[i + this->_1cba].y;
+			MTX::setTranslation(Game_modelMatrix, pos.x, pos.y, pos.z);
+			MTX::rotate(Game_modelMatrix, this->rotation.x, this->rotation.y, this->rotation.z);
+			this->model.matrix = Game_modelMatrix;
+			this->model.render(&this->scale);
+		}
 	}
 	return true;
 }
