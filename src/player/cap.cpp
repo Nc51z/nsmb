@@ -21,7 +21,7 @@ void PlayerCap::setAnimation(u8 type, BOOL smallPlayer)
 	this->frameController.init(this->animation.frameCount, anim->type, anim->speed, anim->startFrame);
 }
 
-bool PlayerCap::render(BOOL skip, s32 frame, s8 texPalette, u16 diffuse, u16 ambient, BOOL toon)
+bool PlayerCap::render(BOOL skip, s32 frame, s8 texPalette, u32 diffuse, u32 ambient, BOOL toon)
 {
 	switch (this->animType) {
 	case 0:
@@ -45,8 +45,8 @@ bool PlayerCap::render(BOOL skip, s32 frame, s8 texPalette, u16 diffuse, u16 amb
 	material->paletteParam = paletteOffsets[texPalette] + paletteParams[this->playerID];
 	Ns_3dModelUseModelDiffuse(this->model.model);
 	Ns_3dModelUseModelAmbient(this->model.model);
-	Nitro::func_0205a010(this->model.model, diffuse);
-	Nitro::func_02059fd0(this->model.model, ambient);
+	Nitro::func_0205a010(this->model.model, (u16)diffuse);
+	Nitro::func_02059fd0(this->model.model, (u16)ambient);
 	if (toon) {
 		Nitro::func_02059f50(this->model.model, 2);
 		material->textureParam = 0;
@@ -65,7 +65,10 @@ bool PlayerCap::create(u8 playerID)
 	if (!this->model.create(FS::Cache::getFile(modelFileIDs[playerID]), 0, 1)) {
 		return false;
 	}
-	return this->animation.create(&this->model.drawable, FS::Cache::getFile(CAP_ANIMATION_FILE), 0, 0) != false;
+	if (this->animation.create(&this->model.drawable, FS::Cache::getFile(CAP_ANIMATION_FILE), 0, 0)) {
+		return true;
+	}
+	return false;
 }
 
 PlayerCap::~PlayerCap()

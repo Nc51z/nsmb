@@ -42,7 +42,7 @@ class PlayerModel
 	void setBodyModelCallback(Ns3dCmdFunc callback);
 	void setBodyModelOwner(void *owner);
 
-	void render(Mat4x3 &bodyModelMatrix, Vec3_32 *scale, s8 texPalette, BOOL skip, u16 diffuse, u16 ambient, BOOL toon);
+	void render(Mat4x3 &bodyModelMatrix, Vec3_32 *scale, s8 texPalette, BOOL skip, u32 diffuse, u32 ambient, BOOL toon);
 	void enableBodyToon(Model &model);
 	void enableHeadToon(Model &model);
 	void disableBodyToon(Model &model);

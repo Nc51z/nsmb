@@ -1,4 +1,5 @@
 #include "model.hpp"
+#include "../Bases/UnkTypes.hpp"
 
 namespace Nitro {
 void func_02059f50(void *model, s32 polygonMode);
@@ -35,16 +36,16 @@ inline Model *PlayerModel::currentBody() const
 void PlayerModel::saveNodeTransforms()
 {
 	Model *body = this->currentBody();
-	body->getNodeMatrix(11, &this->nodeTransforms.m[NODE_leftWrist]);
-	body->getNodeMatrix(14, &this->nodeTransforms.m[NODE_rightWrist]);
-	body->getNodeMatrix(4, &this->nodeTransforms.m[NODE_leftAnkle]);
-	body->getNodeMatrix(7, &this->nodeTransforms.m[NODE_rightAnkle]);
-	body->getNodeMatrix(8, &this->nodeTransforms.m[NODE_body]);
-	body->getNodeMatrix(15, &this->nodeTransforms.m[NODE_face]);
-	body->getNodeMatrix(10, &this->nodeTransforms.m[NODE_leftArm]);
-	body->getNodeMatrix(13, &this->nodeTransforms.m[NODE_rightArm]);
-	body->getNodeMatrix(3, &this->nodeTransforms.m[NODE_leftLeg]);
-	body->getNodeMatrix(6, &this->nodeTransforms.m[NODE_rightLeg]);
+	body->getNodeMatrix(11, (Mat4x3 *)&this->nodeTransforms + NODE_leftWrist);
+	body->getNodeMatrix(14, (Mat4x3 *)&this->nodeTransforms + NODE_rightWrist);
+	body->getNodeMatrix(4, (Mat4x3 *)&this->nodeTransforms + NODE_leftAnkle);
+	body->getNodeMatrix(7, (Mat4x3 *)&this->nodeTransforms + NODE_rightAnkle);
+	body->getNodeMatrix(8, (Mat4x3 *)&this->nodeTransforms + NODE_body);
+	body->getNodeMatrix(15, (Mat4x3 *)&this->nodeTransforms + NODE_face);
+	body->getNodeMatrix(10, (Mat4x3 *)&this->nodeTransforms + NODE_leftArm);
+	body->getNodeMatrix(13, (Mat4x3 *)&this->nodeTransforms + NODE_rightArm);
+	body->getNodeMatrix(3, (Mat4x3 *)&this->nodeTransforms + NODE_leftLeg);
+	body->getNodeMatrix(6, (Mat4x3 *)&this->nodeTransforms + NODE_rightLeg);
 }
 
 void PlayerModel::updatePartialAnimation()
@@ -58,9 +59,10 @@ void PlayerModel::endPartialAnimation()
 	if (!this->partialBodyActive) {
 		return;
 	}
+	s32 node;
 	for (s32 i = 0; i < 2; i++) {
 		Ns3dAnimation *animation = this->bodyAnimations[i];
-		for (s32 node = 0; node < animation->_19; node++) {
+		for (node = 0; node < animation->_19; node++) {
 			(&animation->_1A)[node] = this->bodyAnimationMapData[node];
 		}
 	}
@@ -71,14 +73,15 @@ void PlayerModel::endPartialAnimation()
 void PlayerModel::startPartialAnimation(u32 nodeDisableIndex)
 {
 	this->animationNodeDisableIndex = nodeDisableIndex;
+	s32 node;
 	for (s32 i = 0; i < 2; i++) {
 		Ns3dAnimation *animation = this->bodyAnimations[i];
-		for (s32 node = this->animationNodeDisableIndex; node < animation->_19; node++) {
+		for (node = this->animationNodeDisableIndex; node < animation->_19; node++) {
 			(&animation->_1A)[node] &= ~0x100;
 		}
 	}
 	Ns3dAnimation *partial = this->partialBodyAnimation;
-	for (s32 node = 0; node < this->animationNodeDisableIndex; node++) {
+	for (node = 0; node < this->animationNodeDisableIndex; node++) {
 		(&partial->_1A)[node] &= ~0x100;
 	}
 	if (!this->partialBodyActive) {
@@ -260,7 +263,7 @@ void PlayerModel::enableBodyToon(Model &model)
 	Nitro::func_02059f50(model.model, 2);
 }
 
-void PlayerModel::render(Mat4x3 &bodyModelMatrix, Vec3_32 *scale, s8 texPalette, BOOL skip, u16 diffuse, u16 ambient, BOOL toon)
+void PlayerModel::render(Mat4x3 &bodyModelMatrix, Vec3_32 *scale, s8 texPalette, BOOL skip, u32 diffuse, u32 ambient, BOOL toon)
 {
 	if (toon) {
 		texPalette = 3;

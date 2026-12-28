@@ -11,7 +11,7 @@ public:
 	virtual ~PlayerCap();
 
 	bool create(u8 playerID);
-	bool render(BOOL skip, s32 frame, s8 texPalette, u16 diffuse, u16 ambient, BOOL toon);
+	bool render(BOOL skip, s32 frame, s8 texPalette, u32 diffuse, u32 ambient, BOOL toon);
 	void setAnimation(u8 animType, BOOL smallPlayer);
 
 	static bool loadResources();
