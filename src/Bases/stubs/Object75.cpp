@@ -1,5 +1,12 @@
 #include "Object75.hpp"
 #include "../Player/PlayerBase.hpp"
+#include "../Player/PlayerActor.hpp"
+
+extern bool (Object75::*data_ov079_0217c188)();
+
+extern s32 data_ov079_0217c134[];
+extern bool (Object75::*data_ov079_0217c1b0)();
+extern bool (Object75::*data_ov079_0217c198)();
 
 static inline bool isInvincible(PlayerBase *player)
 {
@@ -293,6 +300,152 @@ void Object75::damagePlayer(ActiveCollider *collider, PlayerBase *player)
 	} else if (player->virt_25(this, 0, 0x4000, 0)) {
 		this->_2cc = 0x78;
 	}
+}
+
+void Object75::func_ov079_02179b24()
+{
+	if (this->_e1c == 2) {
+		this->modelAnm.getNodePosition(2, this->_d98);
+		this->modelAnm.getNodePosition(3, this->_da8);
+		this->modelAnm.getNodePosition(4, this->_db8);
+		this->modelAnm.getNodePosition(5, this->_dc8);
+		this->modelAnm.getNodePosition(6, this->_dd8);
+		this->modelAnm.getNodePosition(7, this->_de8);
+		this->modelAnm.getNodePosition(8, this->_d28);
+		this->modelAnm.getNodePosition(10, this->_d38);
+		this->modelAnm.getNodePosition(9, this->_d48);
+		this->modelAnm.getNodePosition(11, this->_d68);
+		this->modelAnm.getNodePosition(13, this->_d78);
+		this->modelAnm.getNodePosition(12, this->_d88);
+	} else {
+		this->modelAnm.getNodePosition(5, this->_d58);
+	}
+}
+
+bool Object75::onUpdate_0()
+{
+	this->func_ov079_0217b968();
+	if (this->_e1c == 2) {
+		if (this->_e24 == 0) {
+			this->destroyInactive(0);
+		} else {
+			s32 x;
+			s32 y;
+			this->getDistanceToPlayer((s32)&x, (s32)&y);
+			if ((y < 0 ? -y : y) >= 0x100) {
+				this->destroyInactive(0);
+			}
+		}
+		this->_4cc.resetCollisionState();
+		this->_57c.resetCollisionState();
+		this->_62c.resetCollisionState();
+		this->_6dc.resetCollisionState();
+		this->_78c.resetCollisionState();
+		this->_83c.resetCollisionState();
+		this->_8ec.resetCollisionState();
+		this->_99c.resetCollisionState();
+		this->_a4c.resetCollisionState();
+		this->_afc.resetCollisionState();
+		this->_bac.resetCollisionState();
+	} else {
+		this->destroyInactive(0);
+	}
+	return true;
+}
+
+bool Object75::func_ov079_0217a8b4()
+{
+	if (this->_e27 == 0) {
+		this->_e27++;
+		if (this->func_ov000_0209acd4(&this->position) != 0) {
+			this->modelAnm.init(4, 0x40000000, 0x800, 0);
+		} else {
+			this->modelAnm.init(3, 0x40000000, 0x800, 0);
+		}
+		func_02012398(0x95, &this->position);
+	} else if (this->_e27 != -1) {
+		s32 step = this->_d58.x - this->_dfc;
+		this->position.x = this->_dfc + (step >> 2);
+		this->_c6c.x = this->_d58.x - this->position.x + (step >> 2);
+		if (this->modelAnm.finished() == 1) {
+			this->func_ov079_0217b9b4(data_ov079_0217c1b0);
+			this->_e22 = 0x80;
+		}
+		this->activeCollider.rect = this->_c6c;
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+bool Object75::func_ov079_0217ad40()
+{
+	if (this->_e27 == 0) {
+		this->_e27++;
+		this->modelAnm.init(0, 0, 0x800, 0);
+		this->velocity.set(0, 0, 0);
+	} else if (this->_e27 != -1) {
+		u8 found = 0;
+		if (func_020202a0() == 1) {
+			if (this->func_ov079_0217af9c((PlayerActor *)func_020205ec(), this->_e25)) {
+				found++;
+			}
+		} else {
+			if (this->func_ov079_0217af9c((PlayerActor *)Game::getPlayer(0), this->_e25)) {
+				found++;
+			}
+			if (this->func_ov079_0217af9c((PlayerActor *)Game::getPlayer(1), this->_e25)) {
+				found++;
+			}
+		}
+		if (found != 0) {
+			this->func_ov079_0217b9b4(data_ov079_0217c198);
+		}
+		this->func_ov079_0217b188();
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+void Object75::func_ov079_0217b8ac()
+{
+	u8 side = this->func_ov000_0209acd4(&this->position);
+	Vec2_32 knockback(data_ov079_0217c134[side], 0x2000);
+	((PlayerBase *)Game::getPlayer(data_02085a7c))->virt_27(&knockback);
+}
+
+bool Object75::func_ov079_0217a9d8()
+{
+	if (this->_e27 == 0) {
+		this->_e27++;
+		this->modelAnm.init(5, 0, 0x800, 0);
+		this->velocity.set(0, 0, 0);
+		this->_e22 = 0;
+	} else if (this->_e27 != -1) {
+		if (this->_e22 != 0) {
+			this->_e22--;
+		}
+		if (this->_e22 == 0) {
+			s32 x;
+			s32 y;
+			Actor *player = (Actor *)this->getDistanceToPlayer((s32)&x, (s32)&y);
+			this->_cfc = player;
+			Vec3_32 *position = &player->position;
+			Vec3_32 pos(*position);
+			s32 dx = pos.x - this->position.x;
+			dx = dx < 0 ? -dx : dx;
+			s32 dy = pos.y - this->position.y;
+			dy = dy < 0 ? -dy : dy;
+			if (dx <= 0x70000 && dy <= 0x40000) {
+				this->direction = 0;
+				if (pos.x - this->position.x < 0) {
+					this->direction = 1;
+				}
+				this->func_ov079_0217b9b4(data_ov079_0217c188);
+			}
+		}
+		this->modelAnm.update();
+	}
+	return true;
 }
 
 void *Object75::create()

@@ -20,7 +20,8 @@ public:
 	ActiveCollider _bac; // 0xbac
 	u8 _pad_c5c[0x10];
 	FxRect _c6c; // 0xc6c
-	u8 _pad_c7c[0x84];
+	u8 _pad_c7c[0x80];
+	Actor *_cfc; // 0xcfc
 	bool (Object75::*_d00)(); // 0xd00
 	u8 _pad_d08[0x10];
 	Vec3_32 _d18; // 0xd18
@@ -47,7 +48,8 @@ public:
 	u8 _pad_e14[0x4];
 	s32 _e18; // 0xe18
 	s32 _e1c; // 0xe1c
-	u8 _pad_e20[0x4];
+	u8 _pad_e20[0x2];
+	u16 _e22; // 0xe22
 	u8 _e24; // 0xe24
 	u8 _e25; // 0xe25
 	u8 _pad_e26[0x1];
@@ -82,16 +84,21 @@ public:
 	bool func_ov079_0217b968();
 	bool func_ov079_0217ae58();
 	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
+	void func_ov079_0217b188();
+	bool func_ov079_0217af9c(PlayerActor *, u32);
+	void func_ov079_02179b24();
+	virtual bool onUpdate_0();
+	bool func_ov079_0217a8b4();
+	bool func_ov079_0217ad40();
+	bool func_ov079_0217a9d8();
 };
 NTR_SIZE_GUARD(Object75, 0xe28);
 
 extern ActorProfile Object75_Profile;
 
 // MainProfileTable slot 76  |  ov079  |  profile @ 0x0217c1cc
-class Object76 : public Unk_ov079_0217bf1c {
+class Object76 : public Object75 {
 public:
-	u8 _pad0[0x30];
-
 	static void *create();
 	inline Object76() {};
 	inline ~Object76() {};
