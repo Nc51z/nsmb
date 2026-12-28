@@ -11,6 +11,17 @@ extern "C" {
 }
 
 extern s32 data_ov000_020ca8c0;
+extern u32 data_02088bd8;
+
+namespace Nitro
+{
+u32 Math_func_01ffc6fc(u32, u32);
+}
+
+static inline u32 modulo(u32 value, u32 divisor)
+{
+	return divisor == 0 ? 0 : Nitro::Math_func_01ffc6fc(value & 0x7fffffff, divisor);
+}
 extern AcConfig data_ov020_02132ec8;
 extern u8 data_ov020_02132ea8[];
 extern UnkSpeeds_168 data_ov020_02132eb0[];
@@ -695,4 +706,118 @@ s32 Object168::onCreate()
 	}
 	this->collider.link();
 	return 1;
+}
+
+void Object168::func_ov020_02130428()
+{
+	u32 sustain = this->_8b0;
+	u32 ramp = this->_8b5;
+	u32 time = modulo(data_02088bd8, sustain * 2 + ramp * 4 + this->_834[0]._08 + this->_834[1]._08);
+	UnkMotion_168 *motion;
+	s32 accel;
+	s32 offset;
+	u32 start;
+	u32 end;
+	u32 base;
+	u32 hold;
+	motion = this->_890;
+	accel = motion->_06;
+	offset = 0;
+	start = 0;
+	end = ramp;
+	if (time < end) {
+		s32 elapsed = time;
+		s32 speed = accel * elapsed;
+		s32 distance = elapsed * speed;
+		this->_8b2 = ramp - elapsed;
+		this->_89c = speed;
+		this->_8a0 += distance >> 1;
+		this->switchState(&Object168::func_ov020_02130974, 0);
+		return;
+	}
+	offset += (ramp * (accel * ramp)) >> 1;
+	start = end;
+	if (sustain != 0) {
+		end = start + sustain;
+		if (time < end) {
+			s32 elapsed = time - start;
+			this->_8b2 = sustain - elapsed;
+			this->_8a0 += this->_890->_04 * elapsed + offset;
+			this->switchState(&Object168::func_ov020_021308e0, 0);
+			return;
+		}
+		start = end;
+		offset += motion->_04 * sustain;
+	}
+	base = end + ramp;
+	if (time < base) {
+		s32 elapsed = time - start;
+		s32 change = accel * elapsed;
+		this->_8b2 = ramp - elapsed;
+		s32 distance = elapsed * change;
+		s32 speed = this->_890->_04;
+		this->_89c = speed - change;
+		this->_8a0 += speed * elapsed - (distance >> 1) + offset;
+		this->switchState(&Object168::func_ov020_0213083c, 0);
+		return;
+	}
+	hold = motion->_08;
+	end = base + hold;
+	if (time < end) {
+		this->_8b2 = hold - (time - base);
+		this->switchState(&Object168::func_ov020_0213078c, 0);
+		return;
+	}
+	base = end;
+	this->_8a0 = motion->_00;
+	this->_8b7 = 1;
+	this->_890 = &this->_834[this->_8b7];
+	motion = this->_890;
+	accel = motion->_06;
+	offset = 0;
+	start = base;
+	end = base + ramp;
+	if (time < end) {
+		s32 elapsed = time - base;
+		s32 speed = accel * elapsed;
+		s32 distance = elapsed * speed;
+		this->_8b2 = ramp - elapsed;
+		this->_89c = speed;
+		this->_8a0 += distance >> 1;
+		this->switchState(&Object168::func_ov020_02130974, 0);
+		return;
+	}
+	offset += (ramp * (accel * ramp)) >> 1;
+	start = end;
+	if (sustain != 0) {
+		end = start + sustain;
+		if (time < end) {
+			s32 elapsed = time - start;
+			this->_8b2 = sustain - elapsed;
+			this->_8a0 += this->_890->_04 * elapsed + offset;
+			this->switchState(&Object168::func_ov020_021308e0, 0);
+			return;
+		}
+		start = end;
+		offset += motion->_04 * sustain;
+	}
+	base = end + ramp;
+	if (time < base) {
+		s32 elapsed = time - start;
+		s32 change = accel * elapsed;
+		this->_8b2 = ramp - elapsed;
+		s32 distance = elapsed * change;
+		s32 speed = this->_890->_04;
+		this->_89c = speed - change;
+		this->_8a0 += speed * elapsed - (distance >> 1) + offset;
+		this->switchState(&Object168::func_ov020_0213083c, 0);
+		return;
+	}
+	hold = motion->_08;
+	u32 remaining = hold - (time - base);
+	if (remaining == 0) {
+		remaining = 1;
+	}
+	this->_8b2 = remaining;
+	this->switchState(&Object168::func_ov020_0213078c, 0);
 }

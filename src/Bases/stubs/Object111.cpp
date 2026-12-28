@@ -717,3 +717,42 @@ void Object111::func_ov033_02143208()
 		}
 	}
 }
+
+void Object111::damagePlayer(ActiveCollider *collider, PlayerBase *player)
+{
+	s32 bounceSpeed = player->_6bc->_20 + 0x480;
+	if (this->isState(&Object111::func_ov033_02143f4c) || this->isState(&Object111::func_ov033_02143964)) {
+		u32 result = this->func_ov000_0209a80c(collider, 0x480, 1, 1);
+		if (result != 0) {
+			if (result == 1) {
+				this->_3bc = 48;
+				this->_3a8 = 0x1000;
+				this->_404 = 1;
+				if (this->_402 < 1) {
+					this->_402++;
+					this->switchState(&Object111::func_ov033_02143ad0);
+				}
+			}
+		} else if (player->getShellStatus() == 1) {
+			u8 side = (u32)(collider->_3c & 0x80000000) >> 31;
+			if (this->isState(&Object111::func_ov033_02143f4c) || this->isState(&Object111::func_ov033_02143964)) {
+				if ((side == 0 && player->velH > 0) || (side != 0 && player->velH < 0)) {
+					player->velH = 0;
+				}
+				if (this->direction != side) {
+					this->switchState(&Object111::func_ov033_02143964);
+				}
+			}
+		} else {
+			player->virt_25(this, 0, 0x4000, 0);
+		}
+	} else if (this->isState(&Object111::func_ov033_02143db0)) {
+		player->virt_20(bounceSpeed, 0, 1, 1, 0);
+		func_02012398(this->_34c, &this->position);
+	} else if (this->func_ov000_0209a80c(collider, 0x480, 1, 1)) {
+		this->_3bc = 24;
+		this->_3a8 = 0x1000;
+	} else if (player->getShellStatus() != 1) {
+		player->virt_25(this, 0, 0x4000, 0);
+	}
+}
