@@ -326,6 +326,54 @@ void Object371::func_ov129_02112824(u32 arg0)
 	}
 }
 
+void Object371::func_ov129_0211240c(u32 arg0)
+{
+	this->func_ov129_02111eb0(arg0);
+	this->func_ov129_02111df4(arg0);
+	this->func_ov129_02111c24(arg0);
+	if (_FixedSinCosTbl[(((this->_2a0[arg0]._0c >> 4) << 1) + 1)] >= 0) {
+		this->_2a0[arg0]._1e = 1;
+	} else {
+		this->_2a0[arg0]._1e = 0;
+	}
+}
+
+void Object371::func_ov129_02112480(u32 arg0)
+{
+	this->func_ov129_02112668(arg0);
+	this->func_ov129_02112590(arg0);
+	if (_FixedSinCosTbl[(((this->_2a0[arg0]._0c >> 4) << 1) + 1)] >= 0) {
+		this->_2a0[arg0]._1e = 1;
+	} else {
+		this->_2a0[arg0]._1e = 0;
+	}
+	this->_2a0[arg0]._0e++;
+	if (this->_2a0[arg0]._0e >= 4) {
+		this->_2a0[arg0]._16++;
+		this->_2a0[arg0]._0e = 0;
+		if (arg0 == 0) {
+			Nitro::func_02062310(0x4001050, 0, 1, 0x10 - this->_2a0[arg0]._16, 0x10);
+		}
+		if (this->_2a0[arg0]._16 >= 0x10) {
+			this->_2a0[arg0]._16 = 0;
+			this->_2a0[arg0]._18 = 3;
+			this->_2a0[arg0]._1b = 1;
+		}
+	}
+}
+
+void Object371::func_ov129_02112740(u32 arg0)
+{
+	this->_2a0[arg0]._0e = 0;
+	this->func_ov129_02112668(arg0);
+	this->func_ov129_02112590(arg0);
+	if (_FixedSinCosTbl[(((this->_2a0[arg0]._0c >> 4) << 1) + 1)] >= 0) {
+		this->_2a0[arg0]._1e = 1;
+	} else {
+		this->_2a0[arg0]._1e = 0;
+	}
+}
+
 void *Object371::create()
 {
 	return new Object371();

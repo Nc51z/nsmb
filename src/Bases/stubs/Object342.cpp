@@ -318,6 +318,14 @@ void Object342::func_ov128_020e0d18()
 	this->func_ov128_020dd18c();
 }
 
+void Object342::func_ov128_020dcdc0()
+{
+	for (s32 i = 0; i < 3; i++) {
+		this->_2d18[i]._14 = 0;
+		this->_2d18[i]._15 = 0;
+	}
+}
+
 void *Object342::create()
 {
 	return new Object342();

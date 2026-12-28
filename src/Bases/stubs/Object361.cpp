@@ -1,5 +1,9 @@
 #include "Object361.hpp"
 
+extern s32 data_ov129_0211e5a0[];
+extern "C" void func_ov127_02099e54(s32, s32, s32, s32);
+extern "C" void func_ov127_02099fd0(s32, s32, s32, s32);
+
 extern u8 data_0208b5e8[];
 extern "C" bool func_020442b0(void *);
 
@@ -57,6 +61,18 @@ void Object361::func_ov129_02108098(u32 arg0)
 		}
 	} else {
 		this->_be44[arg0]._1c = 0;
+	}
+}
+
+void Object361::func_ov129_02107930()
+{
+	for (s32 i = 0; i < 0x32; i++) {
+		if (this->_be44[i]._1e != 0) {
+			s32 value = this->_be44[i]._00 >> 12;
+			s32 value2 = (this->_be44[i]._04 - this->_f3c[data_020887f0].y) >> 12;
+			func_ov127_02099e54(data_ov129_0211e5a0[this->_be44[i]._1f], value, value2, 0);
+			func_ov127_02099fd0(data_ov129_0211e5a0[this->_be44[i]._20], value, value2, 0);
+		}
 	}
 }
 

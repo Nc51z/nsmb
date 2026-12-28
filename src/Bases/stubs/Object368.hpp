@@ -116,6 +116,8 @@ public:
 	void func_ov129_020d4c78();
 	void func_ov129_020d3060(u32, u32);
 	void func_ov129_020d43e4(u32);
+
+	void func_ov129_020d43b8(u32);
 };
 NTR_SIZE_GUARD(Object368, 0x67c);
 

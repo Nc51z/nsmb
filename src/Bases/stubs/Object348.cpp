@@ -270,6 +270,15 @@ void Object348::func_ov128_020d0478()
 	this->_315a = 0;
 }
 
+void Object348::func_ov128_020cefb4(u32 arg0)
+{
+	this->_2f94[arg0]._00 = this->_2980[arg0]._00;
+	this->_2f94[arg0]._04 = this->_2980[arg0]._04;
+	this->_2f94[arg0]._0a = this->_2980[arg0]._17;
+	this->_2f94[arg0]._0c = 1;
+	this->_2f94[arg0]._08 = 0x18;
+}
+
 void *Object348::create()
 {
 	return new Object348();

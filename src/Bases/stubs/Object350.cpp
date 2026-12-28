@@ -324,6 +324,14 @@ void Object350::func_ov128_020e8a90()
 	this->_2b6c = 0;
 }
 
+void Object350::func_ov128_020e62e8()
+{
+	for (s32 i = 0; i < 0x40; i++) {
+		this->_2568[i]._10 = 0;
+		this->_2568[i]._15 = 0;
+	}
+}
+
 void *Object350::create()
 {
 	return new Object350();

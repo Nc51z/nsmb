@@ -1,5 +1,7 @@
 #include "Object344.hpp"
 
+extern s32 data_ov128_020fb5d8[];
+
 extern s32 data_ov127_020b3748[];
 extern s32 data_ov128_020fb5b8[];
 extern s32 data_ov128_020fb5c0[];
@@ -327,6 +329,16 @@ void Object344::func_ov128_020cb620()
 	this->func_ov128_020c8b18();
 	this->func_ov128_020c889c();
 	this->_4190 = 1;
+}
+
+void Object344::func_ov128_020c8600(u32 arg0)
+{
+	this->_4170[arg0]._0c = 1;
+	this->_4170[arg0]._0d = 1;
+	this->_4170[arg0]._00 = 0x80000;
+	this->_4170[arg0]._04 = data_ov128_020fb5d8[arg0] << 12;
+	this->_4170[arg0]._08 = 0;
+	this->_4170[arg0]._0e = 0;
 }
 
 void *Object344::create()

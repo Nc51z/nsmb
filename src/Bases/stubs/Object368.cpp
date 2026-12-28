@@ -151,6 +151,11 @@ void Object368::func_ov129_020d4c78()
 	}
 }
 
+void Object368::func_ov129_020d43b8(u32 arg0)
+{
+	this->_0c0[arg0]._10 = -(((this->_0c0[arg0]._10 * 0x3f) >> 6) <= 0x800 ? 0x800 : ((this->_0c0[arg0]._10 * 0x3f) >> 6));
+}
+
 void *Object368::create()
 {
 	return new Object368();

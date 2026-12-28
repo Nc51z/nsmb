@@ -344,6 +344,14 @@ void Object381::func_ov129_020d0360()
 	this->_978 = 0;
 }
 
+void Object381::func_ov129_020cdde4()
+{
+	for (s32 i = 0; i < 4; i++) {
+		this->_3ec[i]._08 = 0;
+		this->_3ec[i]._09 = 0;
+	}
+}
+
 void *Object381::create()
 {
 	return new Object381();
