@@ -2871,6 +2871,11 @@ inline void addVectors(Vec3_32 *a, const Vec3_32s *b, Vec3_32 *result)
 	Nitro::Math_AddVec3_32s(a, b, result);
 }
 
+inline Vec3_32s *toVector(const Vec3_32s &vector)
+{
+	return (Vec3_32s *)&vector;
+}
+
 inline void subtract(Vec3_32 *vector, const Vec3_32s &other)
 {
 	Nitro::Math_func_01ffce74(vector, &other, vector);
@@ -4008,17 +4013,17 @@ bool Unk_ov128_020c492c::func_ov128_020c3350()
 				return true;
 			}
 			this->color++;
-		} else {
-			Vec3_32 rightEnd = func_02045bdc(&position, &func_02045b24(&this->direction, this->halfLength));
-			Vec3_32 leftEnd = position.sub(&func_02045b24(&this->direction, this->halfLength));
-			if (rightEnd.y < 0 && rightEnd.y > -0x30000) {
-				if (rightEnd.x > -0x8000 && rightEnd.x < 0 && movement.x > 0) {
-					data_ov128_02104de8[i]->collision = 3;
-				}
-			} else if (leftEnd.y < 0 && leftEnd.y > -0x30000) {
-				if (leftEnd.x > 0 && leftEnd.x < 0x8000 && movement.x < 0) {
-					data_ov128_02104de8[i]->collision = 3;
-				}
+			continue;
+		}
+		Vec3_32 rightEnd = func_02045bdc(&position, (const Vec3_32s *)&func_02045b24(&this->direction, this->halfLength).x);
+		Vec3_32 leftEnd = position.sub((Vec3_32s *)&func_02045b24(&this->direction, this->halfLength).x);
+		if (rightEnd.y < 0 && rightEnd.y > -0x30000) {
+			if (rightEnd.x > -0x8000 && rightEnd.x < 0 && movement.x > 0) {
+				data_ov128_02104de8[i]->collision = 3;
+			}
+		} else if (leftEnd.y < 0 && leftEnd.y > -0x30000) {
+			if (leftEnd.x > 0 && leftEnd.x < 0x8000 && movement.x < 0) {
+				data_ov128_02104de8[i]->collision = 3;
 			}
 		}
 	}
