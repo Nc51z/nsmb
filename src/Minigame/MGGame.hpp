@@ -136,6 +136,6 @@ public:
 	void func_ov128_020bafe4(u32 x, u32 y, u32 palette);
 	void func_ov128_020bb07c();
 
-	inline void playLivesMerged();
+	inline void playLivesSound();
 };
 NTR_SIZE_GUARD(Unk_ov128_020bb3b4, 0x2520);

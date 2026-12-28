@@ -1,5 +1,16 @@
 #include "Object345.hpp"
 
+struct OAMEntry {
+	u32 attr01;
+	union {
+		struct {
+			u16 attr2;
+			u16 affine;
+		};
+		u32 attr23;
+	};
+};
+
 extern s32 data_0203996c; // frames since the last update
 extern u8 data_0208b588;
 extern u8 data_0208b58c;
@@ -11,6 +22,16 @@ extern u8 data_ov128_020fdfc0[];
 extern u8 data_ov128_020fe000[];
 extern s32 data_ov128_020fe3b8;
 extern s32 data_ov128_020fe404;
+extern u16 data_ov127_020b6f48; // screen drawn in this frame
+extern u8 data_0208b584;
+extern u8 data_ov128_020fb2c4[];
+extern Unk_ov127_0209d2b8 *data_ov128_0210438c;
+extern Unk_ov127_0209d2b8 *data_ov128_02104390;
+extern void *data_ov128_02104394;
+extern void *data_ov128_02104398;
+extern void *data_ov128_0210439c;
+extern OAMEntry data_ov128_021043a0[128];
+extern u8 data_ov130_0213ace0;
 extern MGSprite *data_ov128_02100dec[];
 extern MGSprite *data_ov128_02100e44[];
 extern MGSprite data_ov128_02101214[];
@@ -30,6 +51,16 @@ u32 func_02006674(u32);
 namespace Nitro
 {
 u32 func_02060f04();
+u32 func_02060f14();
+void func_020580b0(u32, u32);
+void func_020580c4(u32, s16, s16, s16);
+void func_020611b4();
+void func_020611c8();
+void func_02061474(u32);
+void func_020626c4(u32, u32, u32, u32);
+void func_02063624(void *, u32, u32);
+void func_020638f4(void *, u32, u32);
+void func_02063a88(void *, u32, u32);
 void func_02061ac4(u32);
 void func_02067258(const void *, void *);
 void func_02066edc(u32, void *, u32);
@@ -56,6 +87,13 @@ extern "C" {
 	bool func_02043464(s32 *, s32, s32);
 	void func_02044280(Vec2_16 *, const Vec2_16 *, const Vec2_16 *);
 	void func_02044a50(s32);
+	void func_02022be4();
+	void func_02022c3c(void *);
+	void func_02022dd0(void *, s32);
+	void func_ov127_020986e4();
+	void func_ov127_0209d094(void *);
+	s32 func_ov130_02123200(s32);
+	void func_ov130_02123314(s32, s32, s32, s32, s32, s32);
 	void func_ov127_02098df8();
 	void func_ov127_02099558();
 	void func_ov127_020996ac(s32);
@@ -100,17 +138,6 @@ inline s16 abs16(s16 value)
 	return value;
 }
 
-inline void drawButton(s32 index, Vec2_16 *position)
-{
-	s32 layout = index;
-	func_ov127_02099c38(data_ov128_02100e44[layout], position->x, position->y, 0);
-}
-
-inline void setDisplay(s32 display)
-{
-	REG_POWER_CNT = (REG_POWER_CNT & ~0x8000) | (display << 15);
-}
-
 inline void drawPart(s32 index, s32 x, s32 y)
 {
 	func_ov127_02099ea8(data_ov128_02100dec[index], x, y, -1, -1);
@@ -121,7 +148,7 @@ inline void drawPartSub(s32 index, s32 x, s32 y)
 	func_ov127_02099dc8(data_ov128_02100dec[index], x, y, -1, -1);
 }
 
-inline void Unk_ov128_020bb3b4::playLivesMerged()
+inline void Unk_ov128_020bb3b4::playLivesSound()
 {
 	if (this->getScreenMode() == 2) {
 		if (this->livesTimer == this->livesDuration || this->livesTimer == this->livesDuration + 1) {
@@ -170,8 +197,8 @@ void Unk_ov128_020bb3b4::func_ov128_020b96d8()
 {
 	Vec2_16 *positions[3] = { &this->resumeButton, &this->quitButton, &this->pauseTitle };
 	s32 i;
-	s32 normal;
 	s32 selected;
+	s32 normal;
 	for (i = 0, normal = 0, selected = 1; i < 2; i++, selected += 2, normal += 2) {
 		if (i == this->choice) {
 			func_ov127_02099c38(data_ov128_02100e44[selected], positions[i]->x, positions[i]->y, 0);
@@ -550,7 +577,7 @@ void Unk_ov128_020bb3b4::func_ov128_020ba334(s32 lives)
 				y -= (this->livesDuration + 32 - this->livesTimer) / 2;
 			}
 		}
-		this->playLivesMerged();
+		this->playLivesSound();
 		if (this->livesTimer >= this->livesDuration + 32) {
 			this->livesTimer = 0;
 		}
@@ -580,7 +607,7 @@ void Unk_ov128_020bb3b4::func_ov128_020ba334(s32 lives)
 					drawPart(9, 240, y);
 				}
 			}
-			this->playLivesMerged();
+			this->playLivesSound();
 			if (this->livesTimer >= this->livesDuration + 32) {
 				this->livesTimer = 0;
 			}
@@ -857,6 +884,356 @@ Unk_ov128_020bb3b4::Unk_ov128_020bb3b4()
 	func_02009134(getProfile(this->object_id)->resources, 0, 0);
 }
 
+extern "C" void func_ov128_020bbacc()
+{
+	Nitro::func_020611c8();
+	Nitro::func_020611b4();
+	Nitro::func_0206134c(8);
+	GX_SetBankForSubBG(4);
+	REG_DISPCNT_SUB &= 0xffcfffef;
+}
+
+extern "C" void func_ov128_020bbb10()
+{
+	Nitro::func_020638f4(data_ov128_021043a0, 0, 0x400);
+}
+
+// Covers the sub screen with 64x64 sprites that show the captured picture
+extern "C" void func_ov128_020bbb2c()
+{
+	REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~0x60) | 0x20;
+	s32 count = 0;
+	for (s32 i = 0; i < 128; i++) {
+		data_ov128_021043a0[i].attr01 = 0;
+		data_ov128_021043a0[i].attr23 = 0;
+	}
+	for (s32 y = 0; y < 192; y += 64) {
+		for (s32 x = 0; x < 256; x += 64) {
+			data_ov128_021043a0[count].attr01 = (y & 0xff) | 0xc0000c00 | ((x & 0x1ff) << 16);
+			data_ov128_021043a0[count].attr2 = (x / 8 + (y / 8) * 32) | 0xf000;
+			count++;
+		}
+	}
+	func_02007684(data_ov128_021043a0, 0x400);
+	Nitro::func_020638f4(data_ov128_021043a0, 0, 0x400);
+}
+
+extern "C" void func_ov128_020bbc00()
+{
+	REG_POWER_CNT &= ~0x8000;
+	Nitro::func_020611c8();
+	Nitro::func_0206134c(8);
+	Nitro::func_02061474(4);
+	REG_DISPCAPCNT = 0x80360010;
+	Nitro::func_02060d5c(5);
+	data_0208b590 |= 0x10;
+	data_0208b590 &= ~4;
+	REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~0x1f00) | (data_0208b590 << 8);
+}
+
+extern "C" void func_ov128_020bbc90()
+{
+	REG_POWER_CNT |= 0x8000;
+	Nitro::func_020611b4();
+	GX_SetBankForSubBG(4);
+	Nitro::func_02061474(8);
+	REG_DISPCAPCNT = 0x80330010;
+	data_0208b590 &= ~0x10;
+	data_0208b590 |= 4;
+	REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~0x1f00) | (data_0208b590 << 8);
+	REG_BG2CNT_SUB = (REG_BG2CNT_SUB & 0x43) | 0x4284;
+	REG_BG2CNT_SUB &= ~3;
+	REG_BG2CNT_SUB &= ~0x40;
+}
+
+void Unk_ov128_020fde88::hidePauseScreen()
+{
+	GX_SetBankForSubBG(this->_094);
+	data_0208b5f8 = 1;
+	Unk_ov128_020bb3b4::hidePauseScreen();
+	func_ov128_020bbb10();
+	if (data_ov127_020b6f48 == 1) {
+		func_ov128_020bbc00();
+	} else {
+		func_ov128_020bbc90();
+		if (data_ov130_0213ace0 == 0) {
+			data_ov130_0213ace0 = 1;
+		}
+	}
+}
+
+void Unk_ov128_020fde88::showPauseScreen()
+{
+	func_ov128_020bbacc();
+	data_0208b5f8 = 0;
+	this->_094 = Nitro::func_02060f14();
+	GX_SetBankForSubBG(0x80);
+	Unk_ov128_020bb3b4::showPauseScreen();
+}
+
+void Unk_ov128_020fde88::unpause()
+{
+	Unk_ov128_020bb3b4::unpause();
+}
+
+void Unk_ov128_020fde88::pause()
+{
+	Unk_ov128_020bb3b4::pause();
+}
+
+extern "C" s32 func_ov128_020bb5f8(s32 x)
+{
+	return func_ov130_02123200(x + 0x80000);
+}
+
+extern "C" void func_ov128_020bb608(s32 index, s32 sound, s32 x)
+{
+	sound += data_ov128_020fb2c4[index];
+	func_ov130_02123314(0, sound, 4, 0, 0, func_ov128_020bb5f8(x));
+}
+
+s32 Unk_ov128_020fde88::getScreenMode()
+{
+	return 2;
+}
+
+bool Unk_ov128_020fde88::isRunning()
+{
+	return Unk_ov128_020bb3b4::isRunning() != 0;
+}
+
+bool Unk_ov128_020fde88::updatePause()
+{
+	if (!Unk_ov128_020bb3b4::updatePause()) {
+		return false;
+	}
+	if (this->getPauseTimer() == 0) {
+		if (data_0208b584 == 0) {
+			return false;
+		}
+		if (data_ov127_020b6f48 == 0) {
+			data_ov127_020b6f48 = 1;
+		} else {
+			data_ov127_020b6f48 = 0;
+		}
+		data_ov128_02104390 = &this->_2524[data_ov127_020b6f48];
+		func_ov127_0209d094(data_ov128_02104390);
+		if (data_ov127_020b6f48 == 1) {
+			func_ov128_020bbc00();
+		} else {
+			func_ov128_020bbc90();
+			if (data_ov130_0213ace0 == 0) {
+				REG_DISPCNT_SUB &= ~0xe000;
+				data_ov130_0213ace0 = 1;
+			}
+		}
+	}
+	return true;
+}
+
+void Unk_ov128_020fde88::postDestroy(u32 reason)
+{
+	if (reason == 2) {
+		Nitro::func_020580c4(0, 0, -0xb50, -0xb50);
+		Nitro::func_020580b0(0, 0x7fff);
+		Nitro::func_020580c4(1, 0, -0xb50, -0xb50);
+		Nitro::func_020580b0(1, 0x7fff);
+		this->func_ov128_020bb91c();
+		FS::unloadFile(data_ov128_02104398);
+		FS::unloadFile(data_ov128_02104394);
+	}
+	data_ov130_0213ace0 = 0;
+	Unk_ov128_020bb3b4::postDestroy(reason);
+}
+
+void Unk_ov128_020fde88::postRender(u32 reason)
+{
+	s32 line = REG_VCOUNT;
+	if (line > 185 && line <= 192) {
+		while ((s32)REG_VCOUNT < 192) {
+		}
+	}
+	MGScene::postRender(reason);
+}
+
+bool Unk_ov128_020fde88::preRender()
+{
+	if (!Unk_ov128_020bb3b4::preRender()) {
+		return false;
+	}
+	func_02022be4();
+	return true;
+}
+
+bool Unk_ov128_020fde88::preUpdate()
+{
+	if (!Unk_ov128_020bb3b4::preUpdate()) {
+		return false;
+	}
+	if (FrameCounter & 1) {
+		func_02022c3c(&this->_26b4);
+	}
+	return true;
+}
+
+void Unk_ov128_020fde88::postCreate(u32 reason)
+{
+	if (reason == 2) {
+		func_02022dd0(&this->_26b4, 0);
+	}
+	Unk_ov128_020bb3b4::postCreate(reason);
+}
+
+bool Unk_ov128_020fde88::preCreate()
+{
+	if (!Unk_ov128_020bb3b4::preCreate()) {
+		return false;
+	}
+	this->_2ea8 = 0;
+	return true;
+}
+
+void Unk_ov128_020fde88::func_ov128_020bb91c()
+{
+	data_0208b5f8 = 0;
+}
+
+void Unk_ov128_020fde88::setupGraphics()
+{
+	REG_DISPCNT_SUB |= 0x10000;
+	data_0208b594 = 0x10;
+	data_0208b590 = 0x10;
+	func_ov127_0209a368();
+	func_ov127_0209a3d8();
+	data_0208b5f8 = 1;
+	MGScene::func_02024ee0();
+	GX_SetBankForTex(1);
+	GX_SetBankForTexPltt(0x40);
+	GX_SetBGCharOffset(0);
+	GX_SetBGScrOffset(0);
+	GX_SetBankForBGExtPltt(0);
+	GX_SetBankForOBJ(0x10);
+	Nitro::func_02061ac4(2);
+	data_ov128_02104398 = FS::loadExtFile(0xd404);
+	Nitro::func_02067258(data_ov128_02104398, getMainObjTiles() + 0x4000);
+	data_ov128_02104394 = FS::loadExtFile(0xd403);
+	Nitro::func_02063a20(data_ov128_02104394, 0x100, 0x100);
+	Nitro::func_020639b8(data_ov128_02104394, 0x100, 0x100);
+	func_ov127_020986e4();
+	func_ov127_020998f8();
+	func_ov128_020bbb2c();
+	func_02006674(1);
+	GX_SetGraphicsMode(1, 0, 1);
+	Nitro::func_02060d5c(5);
+	REG_DISPCNT &= 0xffcfffef;
+	data_ov128_02104390 = &this->_2524[0];
+	data_ov128_0210438c = &this->_2524[0];
+	data_ov128_0210439c = &this->_2524[1];
+}
+
+void Unk_ov128_020fde88::virt_88()
+{
+	this->_094 = Nitro::func_02060f14();
+	GX_SetBankForSubBG(0x80);
+	GX_SetBankForSubBG(this->_094);
+}
+
+extern "C" void func_ov128_020bbdc0()
+{
+	void *tiles = FS::loadExtFile(0xcd00);
+	data_0208b590 |= 8;
+	REG_BG3CNT_SUB = (REG_BG3CNT_SUB & 0x43) | 0x214;
+	Nitro::func_02067258(tiles, Nitro::func_02061e34());
+	FS::unloadFile(tiles);
+	void *palette = FS::loadExtFile(0xcd01);
+	Nitro::func_02063a88(palette, 0x60, 0x1a0);
+	FS::unloadFile(palette);
+	void *tilemap = FS::loadExtFile(0xcd02);
+	Nitro::func_02063624(tilemap, 0, 0x800);
+	FS::unloadFile(tilemap);
+	REG_BG3CNT_SUB &= ~0x40;
+	REG_BG3OFS_SUB = 0;
+	REG_BG3CNT_SUB = (REG_BG3CNT_SUB & ~3) | 1;
+}
+
+s32 Unk_ov128_020fdf28::getScreenMode()
+{
+	return 1;
+}
+
+void Unk_ov128_020fdf28::postDestroy(u32 reason)
+{
+	if (reason == 2) {
+		Nitro::func_020580c4(0, 0, -0xb50, -0xb50);
+		Nitro::func_020580b0(0, 0x7fff);
+	}
+	Unk_ov128_020bb3b4::postDestroy(reason);
+}
+
+bool Unk_ov128_020fdf28::preRender()
+{
+	if (!Unk_ov128_020bb3b4::preRender()) {
+		return false;
+	}
+	func_02022be4();
+	return true;
+}
+
+bool Unk_ov128_020fdf28::preUpdate()
+{
+	if (!Unk_ov128_020bb3b4::preUpdate()) {
+		return false;
+	}
+	if (FrameCounter & 1) {
+		func_02022c3c(&this->_25e8);
+	}
+	return true;
+}
+
+void Unk_ov128_020fdf28::postCreate(u32 reason)
+{
+	if (reason == 2) {
+		func_02022dd0(&this->_25e8, 0);
+	}
+	Unk_ov128_020bb3b4::postCreate(reason);
+}
+
+void Unk_ov128_020fdf28::setupGraphics()
+{
+	REG_DISPCNT_SUB |= 0x10000;
+	data_ov127_020b6f54 = 0;
+	func_ov127_0209a368();
+	func_ov127_0209a3d8();
+	data_0208b594 = 0x10;
+	data_0208b590 = 0x10;
+	GX_SetBGCharOffset(0);
+	GX_SetBGScrOffset(0);
+	Nitro::func_02061ac4(2);
+	GX_SetBankForOBJ(0x10);
+	GX_SetBankForTex(1);
+	GX_SetBankForTexPltt(0x20);
+	GX_SetGraphicsMode(1, 0, 1);
+	REG_DISPCNT &= 0xffcfffef;
+	GX_SetBankForSubBG(4);
+	Nitro::func_0206134c(8);
+	void *tiles = FS::loadExtFile(0xd404);
+	Nitro::func_02067258(tiles, getMainObjTiles() + 0x4000);
+	Nitro::func_02067258(tiles, getSubObjTiles() + 0x4000);
+	FS::unloadFile(tiles);
+	void *palette = FS::loadExtFile(0xd403);
+	func_02007684(palette, 0x100);
+	Nitro::func_02063a20(palette, 0x100, 0x100);
+	Nitro::func_020639b8(palette, 0x100, 0x100);
+	FS::unloadFile(palette);
+	func_ov127_020998f8();
+	func_02006674(1);
+	Nitro::func_020626c4(0, 0, 2, 0x1000);
+	func_ov127_020986e4();
+	func_ov127_020996ac(47);
+	*(vu32 *)0x40004cc = 0x7fff;
+	*(vu32 *)0x40004cc = 0x40007fff;
+}
+
 void Object345::postDestroy(u32 arg0)
 {
 	if (arg0 == 2) {
@@ -877,21 +1254,6 @@ extern "C" s32 func_ov128_020b96b4()
 		return data_ov130_02139604[1];
 	}
 	return -1;
-}
-
-extern "C" s32 func_ov128_020bb650()
-{
-	return 2;
-}
-
-extern "C" void func_ov128_020bb91c()
-{
-	data_0208b5f8 = 0;
-}
-
-extern "C" bool func_ov128_020bbe90()
-{
-	return true;
 }
 
 extern "C" void func_ov128_020bc3c4()

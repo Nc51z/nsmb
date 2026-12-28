@@ -576,8 +576,46 @@ public:
 
 	inline Unk_ov128_020fdf28() {};
 	inline ~Unk_ov128_020fdf28() {};
+
+	virtual void postCreate(u32 reason);
+	virtual void postDestroy(u32 reason);
+	virtual bool preUpdate();
+	virtual bool preRender();
+	virtual s32 getScreenMode();
+	virtual void setupGraphics();
 };
 NTR_SIZE_GUARD(Unk_ov128_020fdf28, 0x2ddc);
+
+// Base of the minigames drawn in 3D on both screens, one frame out of two
+class Unk_ov128_020fde88 : public Unk_ov128_020bb3b4 {
+public:
+	s32 _2520; // 0x2520
+	Unk_ov127_0209d2b8 _2524[2]; // 0x2524
+	Unk_02023180 _26b4; // 0x26b4
+	s32 _2ea8; // 0x2ea8
+
+	inline Unk_ov128_020fde88() {};
+	inline ~Unk_ov128_020fde88() {};
+
+	virtual bool preCreate();
+	virtual void postCreate(u32 reason);
+	virtual void postDestroy(u32 reason);
+	virtual bool preUpdate();
+	virtual bool preRender();
+	virtual void postRender(u32 reason);
+	virtual bool updatePause();
+	virtual bool isRunning();
+	virtual s32 getScreenMode();
+	virtual void pause();
+	virtual void unpause();
+	virtual void showPauseScreen();
+	virtual void hidePauseScreen();
+	virtual void virt_88();
+	virtual void setupGraphics();
+
+	void func_ov128_020bb91c();
+};
+NTR_SIZE_GUARD(Unk_ov128_020fde88, 0x2eac);
 
 class Unk_ov127_0209f010 {
 public:
