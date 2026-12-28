@@ -124,8 +124,8 @@ s32 Unk_ov100_02188fe8::onDestroy()
 bool Unk_ov100_02188fe8::onUpdate_0()
 {
 	WheelInfo *info = this->info;
-	RotatingPlatform *platform = this->platforms;
 	WheelPlatformInfo *platformInfo = info->platforms;
+	RotatingPlatform *platform = this->platforms;
 	RotatingPlatform *end = platform + info->platformCount;
 	while (platform < end) {
 		if (this->linked) {
@@ -214,6 +214,7 @@ bool Unk_ov100_021891cc::onUpdate_0()
 
 s32 Unk_ov100_021891cc::onCreate()
 {
+	u32 hasEvent;
 	if (!Unk_ov100_02188fe8::onCreate()) {
 		return 0;
 	}
@@ -223,14 +224,16 @@ s32 Unk_ov100_021891cc::onCreate()
 	this->position.y -= ((settings & 0x10000000) >> 28) << 15;
 	this->startPosition = this->position;
 	this->rotation.z = 0;
-	bool hasEvent = false;
+	hasEvent = 0;
 	if (data_ov000_020ca2cc != 0) {
-		hasEvent = true;
+		hasEvent = 1;
 	}
 	this->hasEvent = hasEvent;
-	this->_49e = (settings & 0x100000) >> 20;
-	if (this->_49e) {
-		func_ov010_020ea010(&this->path);
+	u32 hasPath = (settings & 0x100000) >> 20;
+	this->_49e = hasPath;
+	UnkPath *path = &this->path;
+	if (hasPath) {
+		func_ov010_020ea010(path);
 	}
 	this->updateFunction = NULL;
 	u32 mode = (settings & 0x300) >> 8;
@@ -242,7 +245,7 @@ s32 Unk_ov100_021891cc::onCreate()
 		u32 backwards = (settings & 0x10000) >> 16;
 		this->rotationSpeed = data_ov100_02188e58[fast][backwards];
 		if (backwards) {
-			if (this->hasEvent) {
+			if (hasEvent) {
 				if (data_ov000_020ca2cc & data_0208af3c) {
 					this->func_ov100_0218678c();
 					this->func_ov100_0218688c();
@@ -256,7 +259,7 @@ s32 Unk_ov100_021891cc::onCreate()
 				this->switchState(&Unk_ov100_021891cc::func_ov100_0218621c, 0);
 			}
 		} else {
-			if (this->hasEvent) {
+			if (hasEvent) {
 				if (data_ov000_020ca2cc & data_0208af3c) {
 					this->func_ov100_0218678c();
 					this->func_ov100_0218688c();
@@ -273,7 +276,7 @@ s32 Unk_ov100_021891cc::onCreate()
 		break;
 	}
 	case 2:
-		if (this->hasEvent) {
+		if (hasEvent) {
 			if (data_ov000_020ca2cc & data_0208af3c) {
 				this->func_ov100_0218678c();
 				this->func_ov100_0218688c();
@@ -289,7 +292,7 @@ s32 Unk_ov100_021891cc::onCreate()
 		break;
 	default:
 		this->rotationSpeed = data_ov100_02188e60[fast][(settings & 0x10000) >> 16];
-		if (this->hasEvent) {
+		if (hasEvent) {
 			if (data_ov000_020ca2cc & data_0208af3c) {
 				this->func_ov100_0218678c();
 				this->func_ov100_0218688c();
