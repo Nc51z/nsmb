@@ -1,6 +1,23 @@
 #include "Object94.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern bool (Object94::*data_ov010_021260f4)();
+extern bool (Object94::*data_ov010_02126054)();
+extern bool (Object94::*data_ov010_021260e4)();
+extern bool (Object94::*data_ov010_0212607c)();
+extern bool (Object94::*data_ov010_021260d4)();
+extern bool (Object94::*data_ov010_021260cc)();
+extern bool (Object94::*data_ov010_021260c4)();
+extern bool (Object94::*data_ov010_021260bc)();
+extern bool (Object94::*data_ov010_021260a4)();
+extern bool (Object94::*data_ov010_021260ac)();
+extern bool (Object94::*data_ov010_0212611c)();
+extern bool (Object94::*data_ov010_0212617c)();
+extern bool (Object94::*data_ov010_02126094)();
+extern bool (Object94::*data_ov010_02126064)();
+extern bool (Object94::*data_ov010_021260ec)();
+extern bool (Object94::*data_ov010_0212605c)();
+
 extern const AcConfig data_ov010_02121784;
 extern s32 data_ov010_02121750[];
 extern s32 data_ov010_0212175c[];
@@ -858,6 +875,64 @@ bool Object94::func_ov010_020e00f8()
 		}
 	}
 	return true;
+}
+
+void Object94::damagePlayer(ActiveCollider *collider, PlayerBase *player)
+{
+	u8 side = (u32)(collider->_3c & 0x80000000) >> 31;
+	if (player->getShellStatus() == 1) {
+		if (this->isState(data_ov010_021260f4)) {
+			this->_3ee = side;
+			this->linked_player = player->linked_player;
+			this->collisionType |= 0x8000;
+			return;
+		}
+		if (this->func_ov000_0209a80c(collider, 0x480, 1, 0) == 1) {
+			this->velocity.y = 0;
+			if (this->isState(data_ov010_02126054) || this->isState(data_ov010_021260e4) || this->isState(data_ov010_0212607c)) {
+				this->func_ov010_020e0558(data_ov010_021260d4);
+			} else if ((this->settings & 3) > 1) {
+				this->linked_player = player->linked_player;
+				this->collisionType |= 0x2000;
+			} else {
+				this->func_ov010_020e0558(data_ov010_021260cc);
+			}
+			return;
+		}
+		if ((side == 0 && player->velH > 0) || (side != 0 && player->velH < 0)) {
+			player->velH = 0;
+		}
+		if (this->direction != side) {
+			if (this->isState(data_ov010_021260c4)) {
+				this->func_ov010_020e0558(data_ov010_021260bc);
+			} else if (this->isState(data_ov010_021260a4)) {
+				this->func_ov010_020e0558(data_ov010_021260ac);
+			}
+		}
+		return;
+	}
+	if (this->isState(data_ov010_0212611c)) {
+		if (!this->func_ov000_020a0048(player)) {
+			this->_17(player);
+		}
+		return;
+	}
+	switch (this->func_ov000_0209a80c(collider, 0x480, 1, 0)) {
+	case 1:
+		this->velocity.y = 0;
+		if (this->isState(data_ov010_0212617c) || this->isState(data_ov010_02126094) || this->isState(data_ov010_02126064)) {
+			this->func_ov010_020e0558(data_ov010_021260ec);
+		} else if ((this->settings & 3) > 1) {
+			this->linked_player = player->linked_player;
+			this->collisionType |= 0x2000;
+		} else {
+			this->func_ov010_020e0558(data_ov010_0212605c);
+		}
+		break;
+	case 0:
+		this->func_ov010_020de770(player);
+		break;
+	}
 }
 
 void *Object94::create()

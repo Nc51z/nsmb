@@ -1,5 +1,21 @@
 #include "Goomba.hpp"
 #include "Player/PlayerBase.hpp"
+#include "Player/PlayerActor.hpp"
+
+extern bool (Goomba::*data_ov010_021263ac)(s32);
+extern bool (Goomba::*data_ov010_02126364)(s32);
+extern bool (Goomba::*data_ov010_0212639c)(s32);
+extern bool (Goomba::*data_ov010_02126394)(s32);
+extern bool (Goomba::*data_ov010_0212638c)(s32);
+extern bool (Goomba::*data_ov010_021262f4)(s32);
+extern bool (Goomba::*data_ov010_021262fc)(s32);
+extern bool (Goomba::*data_ov010_02126374)(s32);
+extern bool (Goomba::*data_ov010_021263f4)(s32);
+extern bool (Goomba::*data_ov010_021262ec)(s32);
+static inline bool isType4(PlayerBase *player)
+{
+	return player->powerup == 4;
+}
 
 extern bool (Goomba::*data_ov010_02126354)(s32);
 
@@ -643,6 +659,75 @@ void Goomba::func_ov010_020e19ac()
 			this->func_ov010_020e24a8(data_ov010_02126354, 0);
 		}
 		this->func_ov000_0209c6d4(&this->position, -0x300);
+	}
+}
+
+void Goomba::damagePlayer(ActiveCollider *collider, PlayerBase *player)
+{
+	if (this->isState(data_ov010_021263ac)) {
+		return;
+	}
+	s32 height = 0x480;
+	if (this->_452 != 0 && this->_3be != 0 && player->powerup == 4) {
+		height = 1;
+	}
+	u32 result = this->func_ov000_0209a80c(collider, height, 1, 0);
+	if (result != 0) {
+		if (this->_434 == 1) {
+			if (result != 2) {
+				this->_434 = 0;
+				this->func_ov010_020e24a8(data_ov010_02126364, 0);
+			}
+		} else if (this->_452 != 0) {
+			this->func_ov010_020e24a8(data_ov010_0212639c, 0);
+			if (result == 2) {
+				this->func_ov000_0209cfc4((StageEntity *)player);
+				if (player->_7b7 < 10) {
+					player->_7b7++;
+				}
+				player->_7b8++;
+				player->_7b8 %= 4;
+				if (player->_7b7 > 8) {
+					player->_7b7 = 8;
+				}
+				this->func_ov000_0209ab90(player->_7b7, 0, 0x18000, player->linked_player);
+			}
+		} else if (result != 2) {
+			this->func_ov010_020e24a8(data_ov010_02126394, 0);
+			this->func_ov000_0209cfc4((StageEntity *)player);
+		}
+		return;
+	}
+	u8 side = (u32)(collider->_3c & 0x80000000) >> 31;
+	if (this->stopPlayerInShell(collider, (PlayerActor *)player)) {
+		if (this->direction != side && !this->isState(data_ov010_0212638c)) {
+			this->func_ov010_020e24a8(data_ov010_021262f4, 0);
+		}
+		return;
+	}
+	if (!player->virt_25(this, 0, 0x4000, 0)) {
+		return;
+	}
+	this->direction = this->isInFrontOfTarget(player);
+	if (func_020202a0() == 1) {
+		this->_3d2 = 2;
+	}
+	if (this->_434 == 1) {
+		if (this->isState(data_ov010_021262fc)) {
+			this->func_ov010_020e24a8(data_ov010_02126374, 0);
+		}
+		this->velocity.x = data_ov010_021217c0[this->direction];
+		return;
+	}
+	if (this->isState(data_ov010_021263f4)) {
+		this->func_ov010_020e24a8(data_ov010_021262ec, 0);
+		this->_444 = this->_442;
+	}
+	this->velocity.x = -this->velocity.x;
+	if (this->_452 != 0) {
+		this->velocity.x = data_ov010_021217b8[this->direction];
+	} else {
+		this->velocity.x = data_ov010_021217c0[this->direction];
 	}
 }
 
