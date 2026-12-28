@@ -1,6 +1,7 @@
 #pragma once
 #include "../Scenes/Scene.hpp"
 #include "../Bases/UnkTypes.hpp"
+#include "../AAA.hpp"
 
 namespace WM {
 
@@ -196,6 +197,12 @@ namespace WM {
 
 	extern u16 entityPlttOfsTbl[ET_MAX];
 
+}
+
+namespace WM {
+	static inline u8 getNodeState(u32 world, u8 node, u8 mask) { return save.game.nodeStates[world][node] & mask; }
+	static inline u8 getPathState(u32 world, u8 path, u8 mask) { return save.game.pathStates[world][path] & mask; }
+	static inline u16 getNodeFlag(u32 node, u16 mask) { return wxNodes[node].flag & mask; }
 }
 
 // Zoom animation of the world icon on the bottom screen.

@@ -1,5 +1,7 @@
 #include "FireSnake.hpp"
 
+namespace Nitro { u16 Math_func_01ffcedc(s32, s32); }
+
 extern bool (FireSnake::*data_ov023_0213ed18)(s32);
 extern s16 data_ov023_0213eb80[];
 extern s32 data_ov023_0213eb84[];
@@ -235,6 +237,39 @@ void FireSnake::func_ov023_0213e648()
 		*point = pos;
 		point++;
 	} while (point < last);
+}
+
+void FireSnake::func_ov023_0213e2e0()
+{
+	s32 x;
+	s32 y;
+	Vec2_32 direction;
+	if (this->getDistanceToPlayer((s32)&x, (s32)&y) != 0) {
+		direction.x = x << 12;
+		direction.y = y << 12;
+	} else {
+		direction.x = 0;
+		direction.y = 0;
+	}
+	u16 angle = Nitro::Math_func_01ffcedc(direction.y, direction.x);
+	this->rotation.x = -_FixedSin(angle);
+	this->rotation.y = _FixedCos(angle);
+}
+
+void FireSnake::func_ov023_0213e37c()
+{
+	Vec2_32 *trail = this->_81c;
+	Vec2_32 *end = trail + 4;
+	s32 z = this->position.z - 0x20000;
+	do {
+		Vec3_32 pos(trail->x, trail->y, z);
+		MTX::setTranslation(Game_modelMatrix, pos.x, pos.y, pos.z);
+		this->_484.matrix = Game_modelMatrix;
+		static Vec3_32 scale(0x1000, 0x1000, 0x1000);
+		this->_484.render(&scale);
+		z -= 0x1000;
+		trail++;
+	} while (trail < end);
 }
 
 void *FireSnake::create()

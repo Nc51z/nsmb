@@ -134,6 +134,67 @@ bool Object59::loadResources()
 	return true;
 }
 
+bool Object59::func_ov066_02175b64()
+{
+	if (this->_410 == 0) {
+		this->_410++;
+		this->_408 = 0;
+		this->_40a = 0;
+		this->_2cc = 0;
+		this->_400 = 0;
+		this->_404 = 0;
+	} else if (this->_410 != -1) {
+		this->_3f8 = (u32)ProcessManager::getObjectByID(this->_400);
+		if (func_020202a0() == 1) {
+			PlayerBase *player = (PlayerBase *)func_020205ec();
+			if (this->func_ov066_02175ec4(player)) {
+				this->func_ov066_02175d8c(player, 0);
+			} else {
+				this->func_ov066_02175d78((StageEntity *)this->_3f8);
+			}
+		} else {
+			this->_3fc = (u32)ProcessManager::getObjectByID(this->_404);
+			PlayerBase *other;
+			PlayerBase *player = (PlayerBase *)Game::getPlayer(0);
+			other = (PlayerBase *)Game::getPlayer(1);
+			if (this->_40c == 0) {
+				u8 players = 0;
+				if (player != NULL && this->func_ov066_02175ec4(player)) {
+					players |= 1;
+				}
+				if (other != NULL && this->func_ov066_02175ec4(other)) {
+					players |= 2;
+				}
+				if (players == 3) {
+					if (player->position.x > other->position.x) {
+						this->func_ov066_02175d8c(player, 0);
+					} else {
+						this->func_ov066_02175d8c(other, 0);
+					}
+				} else if ((players & 1) != 0) {
+					this->func_ov066_02175d8c(player, 0);
+				} else if ((players & 2) != 0) {
+					this->func_ov066_02175d8c(other, 0);
+				} else {
+					this->func_ov066_02175d78((StageEntity *)this->_3f8);
+				}
+			} else {
+				if (this->func_ov066_02175ec4(player)) {
+					this->func_ov066_02175d8c(player, 0);
+				} else {
+					this->func_ov066_02175d78((StageEntity *)this->_3f8);
+				}
+				if (this->func_ov066_02175ec4(other)) {
+					this->func_ov066_02175d8c(other, 1);
+				} else {
+					this->func_ov066_02175d78((StageEntity *)this->_3fc);
+				}
+			}
+		}
+	}
+	return true;
+}
+
 void *Object59::create()
 {
 	return new Object59();

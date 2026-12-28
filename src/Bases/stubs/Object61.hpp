@@ -35,7 +35,7 @@ public:
 	void func_ov078_0217afac();
 	void func_ov078_0217ab34();
 	bool func_ov078_0217b118(bool (Object61::**)());
-	void func_ov078_0217ae78(s32);
+	Actor *func_ov078_0217ae78(s32);
 	void func_ov078_0217add4(s32, s32);
 	bool func_ov078_0217b060(Actor *);
 	virtual s32 onCreate();

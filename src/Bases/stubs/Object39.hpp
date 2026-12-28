@@ -18,7 +18,7 @@ public:
 	Vec3_16 _5c4; // 0x5c4
 	s32 _5d0; // 0x5d0
 	s32 _5d4; // 0x5d4
-	u8 _pad_5d8[0x2];
+	u16 _5d8; // 0x5d8
 	u16 _5da; // 0x5da
 	u16 _5dc; // 0x5dc
 	s8 _5de; // 0x5de
@@ -55,6 +55,11 @@ public:
 	virtual void _24();
 	virtual bool onHeapCreated();
 	virtual bool _01();
+	void func_ov066_02177cfc(StageEntity *);
+	virtual s32 onRender();
+	virtual s32 onCreate();
+	bool func_ov066_02177ac8(s32);
+	bool func_ov066_02177dc8(s32);
 };
 NTR_SIZE_GUARD(Object39, 0x5e4);
 

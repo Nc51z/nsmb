@@ -2,6 +2,9 @@
 #include "../Player/PlayerActor.hpp"
 #include "Object117.hpp"
 
+extern s32 data_ov080_0217d2e0[];
+extern s32 data_ov080_0217d2d0[];
+
 extern u16 data_ov080_0217d2f0[];
 
 extern bool (Object63::*data_ov080_0217db10)();
@@ -148,6 +151,33 @@ bool Object63::func_ov080_0217bad0()
 		}
 	}
 	return true;
+}
+
+Actor *Object63::func_ov080_0217bd28(s32 arg0)
+{
+	Actor *player = (Actor *)arg0;
+	if ((s32)this->getActorCount(0x75) >= 6) {
+		return NULL;
+	}
+	Vec3_32 pos;
+	s8 index = player->linked_player;
+	Vec3_32 *position = &player->position;
+	Vec3_32 target(*position);
+	pos.x = player->position.x + 0x80000;
+	pos.y = data_ov080_0217d2e0[this->_40c & 3] - Game::cameraY[index];
+	pos.z = 0x80000;
+	s32 x;
+	if (target.y >= -0x268000) {
+		x = player->position.x - 0x40000;
+	} else {
+		x = player->position.x;
+	}
+	s32 y = data_ov080_0217d2d0[this->_40c & 3] - Game::cameraY[index];
+	Actor *actor = Actor::spawnActor(0x75, 0x10000041, &pos, NULL, NULL, NULL);
+	pos.x = x;
+	pos.y = y;
+	Actor::spawnActor(0x75, 0x10000041, &pos, NULL, NULL, NULL);
+	return actor;
 }
 
 void *Object63::create()

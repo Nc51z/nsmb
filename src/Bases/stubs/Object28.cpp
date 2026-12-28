@@ -2,6 +2,26 @@
 #include "../Coin.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern const AcConfig data_ov025_021414a0;
+extern u16 data_ov025_02141458[];
+extern s32 data_ov025_02141408[];
+extern s32 data_ov025_02141428[];
+extern s32 data_ov025_02141490[];
+extern s32 data_ov025_02141470[];
+extern u8 data_ov025_02141480[];
+extern u8 data_ov025_021413f0[];
+extern "C" void func_ov000_020a9030(CollisionManager *, u8, u8);
+extern bool (Object28::*data_ov025_02141e4c)();
+extern bool (Object28::*data_ov025_02141e44)();
+extern bool (Object28::*data_ov025_02141e3c)();
+
+extern s32 data_ov025_02141418[];
+extern "C" void func_02045abc(Vec3_32 *, s32);
+static inline s32 absolute(s32 value)
+{
+	return value < 0 ? -value : value;
+}
+
 extern "C" u8 func_02043674(void *, s32, s32, s32, s32);
 extern "C" BOOL func_ov000_020a8d20(CollisionManager *);
 extern "C" void func_ov000_020a4758(ActiveCollider *, s32, s32, s32);
@@ -33,7 +53,7 @@ extern u16 data_ov025_02141e30;
 
 extern bool (Object28::*data_ov025_02141e54)();
 
-extern short data_ov025_021413f4;
+extern s16 data_ov025_021413f4[];
 extern short data_ov025_021413fc;
 extern s32 data_ov025_02141464[];
 
@@ -99,7 +119,7 @@ void Object28::_24()
 
 bool Object28::func_ov025_0213e62c()
 {
-	if (this->_d38 != 0 && this->rotateToTarget(&data_ov025_021413f4, &data_ov025_021413fc)) {
+	if (this->_d38 != 0 && this->rotateToTarget(data_ov025_021413f4, &data_ov025_021413fc)) {
 		this->_d38 = 0;
 	}
 	return false;
@@ -542,7 +562,7 @@ void Object28::damagePlayer(ActiveCollider *collider, PlayerBase *player)
 		}
 		u8 side = this->isInFrontOfTarget(player);
 		this->_3d2 = 2;
-		this->_49e = (&data_ov025_021413f4)[side];
+		this->_49e = data_ov025_021413f4[side];
 	} else {
 		if (isInvincible(player)) {
 			return;
@@ -555,8 +575,216 @@ void Object28::damagePlayer(ActiveCollider *collider, PlayerBase *player)
 		}
 		u8 side = this->isInFrontOfTarget(player);
 		this->_3d2 = 2;
-		this->_49e = (&data_ov025_021413f4)[side];
+		this->_49e = data_ov025_021413f4[side];
 	}
+}
+
+bool Object28::func_ov025_0213df5c()
+{
+	if (this->_d49 == 0) {
+		this->_d49++;
+		this->_d4d = 0;
+	} else if (this->_d49 != -1) {
+		StageEntity *player = (StageEntity *)this->getDistanceToPlayer(0, 0);
+		if (this->_d4b == 0 || this->_d4b == 2) {
+			if (this->_d4d != 0) {
+				this->_d4d--;
+			}
+			if (this->_d4b == 2) {
+				Vec3_32 dir(this->velocity);
+				dir.z = 0;
+				dir = this->tryNormalizeVec3(&dir);
+				s16 angle;
+				if (this->direction != 0) {
+					angle = func_02043b6c(dir.x, -dir.y) + 0x4000;
+				} else {
+					angle = func_02043b6c(dir.x, dir.y) - 0x4000;
+				}
+				if (func_020433f8(&this->rotation.x, angle, 0x100)) {
+					this->_d4b = 0;
+				}
+			}
+			Vec3_32 from(0, this->position.y - 0x60000, 0);
+			Vec3_32 to(0, this->position.y + 0x60000, 0);
+			Vec3_32 *target = &player->position;
+			if (this->direction == 0) {
+				from.x = this->position.x + data_ov025_02141418[this->direction];
+				to.x = this->position.x + 0xd000;
+			} else {
+				to.x = this->position.x + data_ov025_02141418[this->direction];
+				from.x = this->position.x - 0xd000;
+			}
+			if (from.x >= target->x && to.x <= target->x && from.y <= target->y && to.y >= target->y && this->_d4d == 0) {
+				this->_d4b = 1;
+				this->modelAnm.init(0, 0, 0x2000, 0);
+			}
+			this->func_ov025_0213e398();
+			this->func_ov025_0213ec24();
+		} else {
+			Vec3_32 *position = &player->position;
+			Vec3_32 target(*position);
+			Vec3_32 delta = target.sub((Vec3_32s *)&this->position.x);
+			s16 angle;
+			if (this->direction != 0) {
+				angle = func_02043b6c(delta.x, -delta.y) + 0x4000;
+			} else {
+				angle = func_02043b6c(delta.x, delta.y) - 0x4000;
+			}
+			func_020433f8(&this->rotation.x, angle, 0x100);
+			delta.z = 0;
+			delta = this->tryNormalizeVec3(&delta);
+			func_02045abc(&delta, 0xc00);
+			this->velocity.set(delta.x, delta.y, 0);
+			this->applyVelocity();
+			Vec2_32 distance;
+			distance.x = absolute(target.x - this->position.x);
+			distance.y = absolute(target.y - this->position.y);
+			if (distance.x < 0x2000 && distance.y < 0x2000) {
+				this->_d4d = 8;
+				this->_d4b = 2;
+			}
+			this->func_ov025_0213ec24();
+			if (this->direction == 0) {
+				if (this->position.x + 0xd000 >= target.x) {
+					this->_d4b = 2;
+				}
+			} else {
+				if (this->position.x - 0xd000 < target.x) {
+					this->_d4b = 2;
+				}
+			}
+			if (this->_d4b == 2) {
+				this->velocity.set(data_ov025_02141440[this->direction], 0, 0);
+				this->_d4c = 0;
+				this->modelAnm.init(0, 0, 0x800, 0);
+			}
+			this->func_ov025_0213e670();
+			this->modelAnm.update();
+		}
+	}
+	return true;
+}
+
+s32 Object28::onCreate()
+{
+	u32 options = this->settings;
+	this->_d14 = options & 0xf;
+	this->_d1c = (options >> 8) & 0xf;
+	this->_d20 = (options >> 12) & 0xf;
+	if (this->object_id == 0x1c) {
+		this->_d18 = 0;
+		this->centerOffset.set(0, 0x2000, 0);
+	} else {
+		this->_d18 = 0;
+		this->centerOffset.set(0, 0x2000, 0);
+		if (this->_d14 != 0) {
+			this->_d14 = 5;
+		} else {
+			this->_d14 = 4;
+		}
+	}
+	if (!this->prepareResourcesSafe(0x80, Memory_gameHeap)) {
+		return false;
+	}
+	this->scale.set(0x1000);
+	this->activeCollider.init(this, data_ov025_021414a0, 0);
+	this->activeCollider.link();
+	this->_4a0.set(0, 0);
+	this->_4ac.set(0, 0);
+	this->_4b9 = 0xff;
+	this->_4b8 = 0;
+	this->_49c = -1;
+	this->_4e4 = this->position.y;
+	this->_d4a = 0;
+	this->_d2c = 0;
+	this->_d24 = 0;
+	this->_d40 = 0;
+	this->_d28 = 0;
+	u8 odd = 0;
+	s32 i;
+	for (i = 0; i < 0x100; i++) {
+		this->_4ec[i] = this->position.x;
+		this->_8ec[i] = this->position.y;
+	}
+	for (i = 0; i < 5; i++) {
+		this->_4bc[i] = 0;
+		this->_d2e[i] = data_ov025_02141458[i];
+		this->_cec[i] = 0;
+		this->_d44[i] = odd;
+		if (odd != 0) {
+			this->_d00[i] = -0x400;
+		} else {
+			this->_d00[i] = 0x400;
+		}
+		odd ^= 1;
+	}
+	this->activeSize.x = 0x20;
+	this->activeSize.y = 0x20;
+	this->viewOffset.x = 0;
+	this->viewOffset.y = 0x10;
+	this->renderSize.x = 0x20;
+	this->renderSize.y = 0x20;
+	this->modelAnm.init(0, 0, 0x800, 0);
+	if (this->_d14 == 6 || this->_d14 == 7 || this->_d14 == 3 || this->_d14 == 4) {
+		this->direction = this->settings >> 31;
+	} else {
+		this->direction = this->func_ov000_0209acd4(&this->position);
+	}
+	this->rotation.y = data_ov025_021413f4[this->direction];
+	if (this->_d20 != 0) {
+		this->velocity.set(data_ov025_02141408[this->direction], 0, 0);
+	} else {
+		this->velocity.set(data_ov025_02141440[this->direction], 0, 0);
+	}
+	this->_d4c = 0;
+	this->_d4e = 0;
+	this->_d43 = 0;
+	this->_d4b = 0;
+	this->_d3c = 0;
+	this->_d3e = 0;
+	if (this->_d14 == 0) {
+		this->func_ov025_0213ecb0(&data_ov025_02141e54);
+	} else if (this->_d14 == 3) {
+		this->activeSize.x = 0x20;
+		this->activeSize.y = 0x40;
+		this->viewOffset.x = 0;
+		this->viewOffset.y = 0;
+		this->renderSize.x = 0x20;
+		this->renderSize.y = 0x40;
+		this->position.x += data_ov025_02141490[this->_d1c];
+		this->position.y += data_ov025_02141470[this->_d1c];
+		this->_4a0.set(0, -0x8000);
+		this->_4ac.set(0, 0);
+		this->collisionMgr.func_ov000_020ab010(this, data_ov025_02141480, data_ov025_02141480, data_ov025_02141480, 0);
+		func_ov000_020a9030(&this->collisionMgr, data_ov025_021413f0[this->_d1c], this->direction);
+		this->rotation.x = this->collisionMgr._8c;
+		this->func_ov025_0213ecb0(&data_ov025_02141e4c);
+	} else if (this->_d14 == 1) {
+		this->_d3c = 1;
+		this->_d20 = 0;
+		this->velocity.set(data_ov025_02141440[this->direction], 0, 0);
+		this->func_ov025_0213ecb0(&data_ov025_02141e44);
+	} else if (this->_d14 == 4) {
+		this->_d4a = 5;
+		this->_d43 = 1;
+		this->velocity.set(data_ov025_02141440[this->direction], 0, 0);
+		this->func_ov025_0213ecb0(&data_ov025_02141e54);
+	} else if (this->_d14 == 5) {
+		this->_d43 = 1;
+		this->_d4a = 5;
+		this->func_ov025_0213ecb0(&data_ov025_02141e3c);
+	} else if (this->_d14 == 2) {
+		this->velocity.x = data_ov025_02141428[this->direction];
+		this->func_ov025_0213ecb0(&data_ov025_02141e34);
+	} else if (this->_d14 == 7) {
+		this->_d3c = 1;
+		this->_d20 = 0;
+		this->velocity.set(data_ov025_02141440[this->direction], 0, 0);
+		this->func_ov025_0213ecb0(&data_ov025_02141e44);
+	} else {
+		this->func_ov025_0213ecb0(&data_ov025_02141e54);
+	}
+	return true;
 }
 
 void *Object28::create()

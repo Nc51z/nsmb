@@ -6,7 +6,9 @@
 // MainProfileTable slot 55  |  ov024  |  profile @ 0x0213f450
 class Object55 : public Unk_ov010_020cee34 {
 public:
-	u8 _pad0[0x4];
+	u8 _4b8; // 0x4b8
+	u8 _4b9; // 0x4b9
+	u8 _pad_4ba[0x2];
 	ModelAnm _4bc; // 0x4bc
 	CollisionManager collisionManager; // 0x564
 	PlatformManager platformManager; // 0x61c
@@ -18,18 +20,23 @@ public:
 	bool (Object55::**_69c)(); // 0x69c
 	bool (Object55::**_6a0)(); // 0x6a0
 	s32 _6a4; // 0x6a4
-	u8 _pad_6a8[0x4];
+	s32 _6a8; // 0x6a8
 	s16 _6ac; // 0x6ac
 	u16 _6ae; // 0x6ae
 	u16 _6b0; // 0x6b0
 	s16 _6b2; // 0x6b2
-	u8 _pad_6b4[0x8];
+	u16 _6b4; // 0x6b4
+	u16 _6b6; // 0x6b6
+	u16 _6b8; // 0x6b8
+	u16 _6ba; // 0x6ba
 	u16 _6bc; // 0x6bc
 	u8 _6be; // 0x6be
-	u8 _pad_6bf[0x2];
+	u8 _6bf; // 0x6bf
+	u8 _6c0; // 0x6c0
 	u8 _6c1; // 0x6c1
 	u8 _6c2; // 0x6c2
-	u8 _pad_6c3[0x2];
+	u8 _6c3; // 0x6c3
+	u8 _6c4; // 0x6c4
 	u8 _6c5; // 0x6c5
 	s8 _6c6; // 0x6c6
 	u8 _pad_6c7[0x1];
@@ -65,6 +72,8 @@ public:
 	virtual bool onUpdate_0();
 	virtual void entityCollision();
 	virtual void postUpdate(u32);
+	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
+	virtual s32 onCreate();
 };
 NTR_SIZE_GUARD(Object55, 0x6c8);
 

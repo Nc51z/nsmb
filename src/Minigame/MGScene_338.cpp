@@ -48,7 +48,6 @@ extern u32 data_ov130_02137df0;
 extern u16 data_ov130_02137de8;
 extern u8 data_ov130_021395e4;
 extern const u32 data_ov130_02137bf0;
-extern void *data_ov130_0213ad08;
 void MGScene_338::virt_20(u32 param_1)
 {
 	bool a = false;

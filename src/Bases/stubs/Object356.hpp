@@ -3,17 +3,24 @@
 #include "../../AAA.hpp"
 #include "../UnkTypes.hpp"
 
+struct Unk_Object356 {
+	Vec2_32 _000[40]; // 0x000
+	Vec2_32 _1e0[40]; // 0x1e0
+	Vec2_32 _3c0[40]; // 0x3c0
+	u8 _pad_5a0[0x120];
+	struct {
+		Vec2_32 _0[40];
+		Vec2_32 _1e0[40];
+	} _6c0; // 0x6c0
+	u8 _pad_a80[0x1d8];
+};
+NTR_SIZE_GUARD(Unk_Object356, 0xc58);
+
 // MainProfileTable slot 356  |  ov128  |  profile @ 0x02100938
 class Object356 : public Unk_ov128_020bb3b4 {
 public:
 	Unk_ov128_020f553c _2520[20]; // 0x2520
-	Vec2_32 _3010[40]; // 0x3010
-	Vec2_32 _31f0[40]; // 0x31f0
-	Vec2_32 _33d0[40]; // 0x33d0
-	u8 _pad0[0x120];
-	Vec2_32 _36d0[40]; // 0x36d0
-	Vec2_32 _38b0[40]; // 0x38b0
-	u8 _pad1[0x1d8];
+	Unk_Object356 _3010; // 0x3010
 
 	static void *create();
 	inline Object356() {};

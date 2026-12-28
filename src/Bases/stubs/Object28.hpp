@@ -6,20 +6,23 @@
 // MainProfileTable slot 28  |  ov025  |  profile @ 0x02141800
 class Object28 : public Unk_ov010_020cee34 {
 public:
-	u8 _pad_4b8[0x4];
+	u8 _4b8; // 0x4b8
+	u8 _4b9; // 0x4b9
+	u8 _pad_4ba[0x2];
 	u32 _4bc[5]; // 0x4bc
 	bool (Object28::**_4d0)(); // 0x4d0
 	Vec3_32 _4d4; // 0x4d4
-	u8 _pad_4e4[0x4];
+	s32 _4e4; // 0x4e4
 	s32 _4e8; // 0x4e8
 	s32 _4ec[256]; // 0x4ec
 	s32 _8ec[256]; // 0x8ec
-	u8 _pad_cec[0x28];
+	s32 _cec[5]; // 0xcec
+	s32 _d00[5]; // 0xd00
 	s32 _d14; // 0xd14
 	s32 _d18; // 0xd18
-	u8 _pad_d1c[0x4];
+	s32 _d1c; // 0xd1c
 	s32 _d20; // 0xd20
-	u8 _pad_d24[0x4];
+	s32 _d24; // 0xd24
 	s32 _d28; // 0xd28
 	u16 _d2c; // 0xd2c
 	u16 _d2e[5]; // 0xd2e
@@ -30,12 +33,12 @@ public:
 	u16 _d40; // 0xd40
 	u8 _d42; // 0xd42
 	u8 _d43; // 0xd43
-	u8 _pad_d44[0x5];
+	u8 _d44[5]; // 0xd44
 	s8 _d49; // 0xd49
 	u8 _d4a; // 0xd4a
 	u8 _d4b; // 0xd4b
 	u8 _d4c; // 0xd4c
-	u8 _pad_d4d[0x1];
+	u8 _d4d; // 0xd4d
 	u8 _d4e; // 0xd4e
 	u8 _pad_d4f[0x1];
 
@@ -77,6 +80,7 @@ public:
 	inline bool isState(bool (Object28::**state)()) { return this->_4d0 == state; }
 	virtual s32 onRender();
 	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
+	virtual s32 onCreate();
 };
 NTR_SIZE_GUARD(Object28, 0xd50);
 

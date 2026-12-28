@@ -1,6 +1,10 @@
 #include "Object57.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern s32 data_ov048_02148740[];
+extern u16 data_ov048_02148720[];
+extern u16 data_ov048_02148700[];
+
 extern AcConfig data_ov048_02148704;
 
 static inline bool isInvincible(PlayerBase *player)
@@ -159,6 +163,77 @@ void Object57::func_ov048_02148450()
 			return;
 		}
 	}
+}
+
+bool Object57::func_ov048_02147fd0()
+{
+	if (this->_4d8 == 0) {
+		this->_4d8++;
+		this->_4ca = 0;
+		this->velocity.y = 0;
+		this->_4cc = 4;
+		this->_4ce = 0;
+	} else if (this->_4d8 != -1) {
+		if (this->_4ca == 0) {
+			if (this->_4ce != 0) {
+				this->_4ce--;
+			}
+			if (this->_4ce == 0) {
+				this->updateVerticalVelocity();
+			}
+			this->applyVelocity();
+			if (this->func_ov048_021482ec(0x14000)) {
+				s32 distance = this->_478 - this->position.y;
+				if (distance < 0) {
+					distance = -distance;
+				}
+				u16 index = ((u16)(distance >> 16) + 1) & 0x1f;
+				s32 speed = data_ov048_02148740[index];
+				if (speed < 0) {
+					this->_4ce = speed;
+					this->velocity.y = 0x8000;
+				} else {
+					this->velocity.y = speed;
+				}
+				this->_4ca = ((StageEntity::random() >> 16) & 0x3f) | 0x40;
+				this->activeCollider._26 &= ~0x83;
+				this->activeCollider._28 &= ~4;
+				this->_4c8 = 1;
+				func_02012398(0x8d, &this->position);
+			}
+			this->_4d0 = (this->_4d0 + 1) & 7;
+			if (this->velocity.y < 0) {
+				this->_4d2 = data_ov048_02148720[this->_4d0 + 8];
+			} else {
+				this->_4d2 = data_ov048_02148720[this->_4d0];
+			}
+			this->func_ov048_021483ec();
+			if (this->_4cc != 0) {
+				this->_4cc--;
+			} else {
+				this->_4cc = 4;
+				this->func_ov048_02148450();
+			}
+		} else {
+			this->func_ov048_021483ec();
+			this->_4d0 = 0;
+			this->_4d2 = data_ov048_02148720[this->_4d0];
+			this->_4cc = 8;
+			if (this->_4ca == 1) {
+				func_02012398(0x8c, &this->position);
+				this->_4c8 = 0;
+				this->activeCollider._26 |= 0x83;
+				this->activeCollider._28 |= 4;
+			}
+		}
+		s32 inLiquid = 0;
+		if (this->func_ov048_021482ec(0)) {
+			inLiquid = 1;
+		}
+		this->_4d6 = data_ov048_02148700[inLiquid];
+		this->func_ov048_02148238();
+	}
+	return true;
 }
 
 void *Object57::create()

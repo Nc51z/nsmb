@@ -10,13 +10,10 @@ public:
 	u32 _3f4[6]; // 0x3f4
 	bool (Object94::*_40c)(); // 0x40c
 	bool (Object94::*_414)(); // 0x414
-	u8 _pad_41c[0x1c];
-	s32 _438; // 0x438
-	u8 _pad_43c[0x8];
-	s32 _444; // 0x444
-	u8 _pad_448[0x8];
-	s32 _450; // 0x450
-	u8 _pad_454[0xc];
+	AcConfig _41c; // 0x41c
+	s32 _438[3]; // 0x438
+	s32 _444[3]; // 0x444
+	s32 _450[4]; // 0x450
 	u16 _460; // 0x460
 	u16 _462; // 0x462
 	u16 _464; // 0x464
@@ -73,6 +70,8 @@ public:
 	bool func_ov010_020df9f8();
 	virtual void _30();
 	virtual s32 onRender();
+	bool func_ov010_020e00f8();
+	virtual s32 onCreate();
 };
 NTR_SIZE_GUARD(Object94, 0x474);
 

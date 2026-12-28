@@ -2,6 +2,34 @@
 #include "../Player/PlayerBase.hpp"
 #include "../Player/PlayerActor.hpp"
 
+static inline void copyRect(FxRect &to, const FxRect &from)
+{
+	to.x = from.x;
+	to.y = from.y;
+	to.halfWidth = from.halfWidth;
+	to.halfHeight = from.halfHeight;
+}
+static inline void updateBox(const Vec3_32 &origin, FxRect &box, const Vec3_32 &node, ActiveCollider &collider)
+{
+	box.x = node.x - origin.x;
+	box.y = node.y - origin.y;
+	copyRect(collider.rect, box);
+}
+static inline void setEdges(ActiveCollider &collider, s32 a, s32 b, s32 c, s32 d)
+{
+	collider._8c = a;
+	collider._90 = b;
+	collider._94 = c;
+	collider._98 = d;
+}
+
+extern s32 data_ov079_0217c114[];
+extern s32 data_ov079_0217c11c[];
+extern s32 data_ov079_0217c0f4[];
+extern s32 data_ov079_0217c0fc[];
+extern s32 data_ov079_0217c104[];
+extern s32 data_ov079_0217c10c[];
+
 extern bool (Object75::*data_ov079_0217c188)();
 
 extern s32 data_ov079_0217c134[];
@@ -446,6 +474,116 @@ bool Object75::func_ov079_0217a9d8()
 		this->modelAnm.update();
 	}
 	return true;
+}
+
+bool Object75::func_ov079_0217ab18()
+{
+	if (this->_e27 == 0) {
+		this->_e27++;
+		this->modelAnm.init(0, 0, 0x800, 0);
+		if (this->_e14 == 0) {
+			this->velocity.x = data_ov079_0217c114[this->direction];
+		} else {
+			this->velocity.x = data_ov079_0217c11c[this->direction];
+		}
+		this->velocity.y = 0;
+		this->velocity.z = 0;
+	} else if (this->_e27 != -1) {
+		if (this->_2cc == 0) {
+			StageEntity *player = func_020205ec();
+			Vec3_32 *position = &player->position;
+			Vec3_32 target(*position);
+			if (this->direction == 0) {
+				s32 distance = target.x - this->_d28.x;
+				if (distance < 0) {
+					distance = -distance;
+				}
+				if (distance >= 0x100000) {
+					if (this->_e14 == 0) {
+						this->velocity.x = data_ov079_0217c0f4[this->direction];
+					} else {
+						this->velocity.x = data_ov079_0217c0fc[this->direction];
+					}
+					this->velocity.y = 0;
+				} else if (this->position.x + 0x20000 >= target.x) {
+					if (this->_e14 == 0) {
+						this->velocity.x = data_ov079_0217c104[this->direction];
+					} else {
+						this->velocity.x = data_ov079_0217c10c[this->direction];
+					}
+					if (this->_de8.y >= target.y) {
+						this->velocity.y -= 0x100;
+						if (this->velocity.y <= -0x800) {
+							this->velocity.y = -0x800;
+						}
+					} else {
+						this->velocity.y += 0x100;
+						if (this->velocity.y >= 0x800) {
+							this->velocity.y = 0x800;
+						}
+					}
+				} else {
+					if (this->_e14 == 0) {
+						this->velocity.x = data_ov079_0217c114[this->direction];
+					} else {
+						this->velocity.x = data_ov079_0217c11c[this->direction];
+					}
+					this->velocity.y = 0;
+				}
+			}
+			this->applyVelocity();
+		}
+		this->collisionMgr.func_01ffe778(0, 0);
+		if (this->_e24 != 0) {
+			this->func_ov079_0217b024();
+		}
+		this->func_ov079_0217af00();
+		this->func_ov079_0217b188();
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+bool Object75::func_ov079_0217af9c(PlayerActor *player, u32 zone)
+{
+	if (StageEntity::isPlayerInZone(player, zone)) {
+		return true;
+	}
+	FxRect rect;
+	func_0201eef8(zone, &rect);
+	s32 right = rect.x + rect.halfWidth;
+	s32 bottom = rect.y - rect.halfHeight;
+	Vec3_32 *position = &player->position;
+	Vec3_32 pos(*position);
+	if (rect.x <= pos.x && pos.x <= right && rect.y >= pos.y && pos.y >= bottom) {
+		return true;
+	}
+	return false;
+}
+
+void Object75::func_ov079_0217b188()
+{
+	updateBox(this->position, this->_c7c[0], this->_d28, this->_4cc);
+	updateBox(this->position, this->_c7c[1], this->_d38, this->_57c);
+	updateBox(this->position, this->_c7c[2], this->_d48, this->_62c);
+	updateBox(this->position, this->_c7c[3], this->_d68, this->_6dc);
+	updateBox(this->position, this->_c7c[4], this->_d78, this->_78c);
+	updateBox(this->position, this->_c7c[5], this->_d88, this->_83c);
+	this->func_ov079_0217b558(&this->_de8, &this->_d98, 0x26000, 0x24000, 0x1e000, 0x1c000);
+	copyRect(this->_8ec.rect, this->_cec);
+	setEdges(this->_8ec, this->_d08, this->_d0c, this->_d10, this->_d14);
+	this->func_ov079_0217b558(&this->_d98, &this->_da8, 0x1e000, 0x1c000, 0x1a000, 0x1c000);
+	copyRect(this->_99c.rect, this->_cec);
+	setEdges(this->_99c, this->_d08, this->_d0c, this->_d10, this->_d14);
+	this->func_ov079_0217b558(&this->_da8, &this->_db8, 0x1a000, 0x1c000, 0x18000, 0x1c000);
+	copyRect(this->_a4c.rect, this->_cec);
+	setEdges(this->_a4c, this->_d08, this->_d0c, this->_d10, this->_d14);
+	this->func_ov079_0217b558(&this->_db8, &this->_dc8, 0x18000, 0x1c000, 0x18000, 0x1c000);
+	copyRect(this->_afc.rect, this->_cec);
+	setEdges(this->_afc, this->_d08, this->_d0c, this->_d10, this->_d14);
+	this->func_ov079_0217b558(&this->_dc8, &this->_dd8, 0x18000, 0x1c000, 0x12000, 0x10000);
+	copyRect(this->_bac.rect, this->_cec);
+	setEdges(this->_bac, this->_d08, this->_d0c, this->_d10, this->_d14);
 }
 
 void *Object75::create()

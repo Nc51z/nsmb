@@ -1,5 +1,8 @@
 #include "Object82.hpp"
 
+extern "C" void func_02012354(u32, Vec3_32 *, u8);
+extern s32 data_ov111_0218a480[];
+
 extern "C" void func_ov010_020cf384();
 extern "C" void func_ov010_020cf210();
 extern "C" bool func_ov010_020cee6c(void *);
@@ -150,6 +153,77 @@ bool Object82::func_ov111_0218a1b4()
 	}
 	func_ov010_020cefd0(this);
 	return false;
+}
+
+bool Object82::func_ov111_02189e98()
+{
+	if (this->_4d8 == 0) {
+		this->velocity.y = 0x2800;
+		this->_4cc = 0x100;
+		this->_4d8++;
+		this->_4d0 = this->_4b8 >> 16;
+		this->_4d2 = this->_4d0;
+		u8 level = this->_4d0;
+		if (this->_4d0 >= 3) {
+			level = 2;
+		}
+		func_02012354(0x132, &this->position, level);
+		this->_4d0++;
+		if (this->_4d0 >= 3) {
+			this->_4d0 = 3;
+		}
+		this->_4d6 = 1;
+	} else if (this->_4d8 != -1) {
+		this->velocity.y -= 0x400;
+		if (this->velocity.y <= -0x2000) {
+			this->velocity.y = -0x2000;
+		}
+		if (this->_4d2 != this->_4d0) {
+			if (this->velocity.y > 0) {
+				this->_3f4.x += 0xe0;
+				if (this->_3f4.x >= 0x1480) {
+					this->_3f4.x = 0x1480;
+				}
+			} else {
+				this->_412 = 0;
+				this->_3f4.x -= 0xe0;
+				if (this->_3f4.x <= 0x1000) {
+					this->_3f4.x = 0x1000;
+				}
+			}
+			this->_3f4.y = this->_3f4.x;
+		}
+		this->applyVelocity();
+		this->func_ov111_0218a1b4();
+		this->_4b8 += 0x2000;
+		if (this->_4b8 >= data_ov111_0218a480[this->_4d0]) {
+			this->_4b8 = data_ov111_0218a480[this->_4d0];
+		}
+		if (this->_4bc >= this->position.y) {
+			this->_3f4.x = 0x1000;
+			this->_3f4.y = 0x1000;
+			this->_4d6 = 0;
+			if (this->_4c8 == 0) {
+				this->position.y = this->_4bc;
+				this->func_ov111_0218a2c8(&data_ov111_0218a768);
+			} else if (this->_4d0 == 3) {
+				this->position.y = this->_4bc;
+				this->Base::destroy();
+				Vec2_32 tile;
+				tile.x = this->position.x - 0x8000;
+				tile.y = this->position.y + 0x10000;
+				for (s32 i = 0; i < 4; i++) {
+					func_ov000_020af30c(data_ov000_020cad40, (u32)(tile.x << 4) >> 16, (u16)-(tile.y >> 12), 1, 0);
+					tile.y += 0x10000;
+				}
+			} else {
+				this->position.y = this->_4bc;
+				this->func_ov111_0218a2c8(&data_ov111_0218a768);
+			}
+		}
+		this->func_ov111_0218a160();
+	}
+	return true;
 }
 
 void *Object82::create()

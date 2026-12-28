@@ -590,27 +590,7 @@ public:
 };
 NTR_SIZE_GUARD(Unk_ov130_0213060c, 0x220);
 
-class Unk_ov127_02099be0 : public MGScene {
-public:
-	u8 _pad_064[0x3c];
-	s32 _0a0; // 0x0a0
-	u8 _pad_0a4[0x4];
-	s32 _0a8; // 0x0a8
-	u8 _pad_0ac[0x14];
-
-	Unk_ov127_02099be0();
-	~Unk_ov127_02099be0();
-};
-NTR_SIZE_GUARD(Unk_ov127_02099be0, 0xc0);
-
-class Unk_ov128_020bb3b4 : public Unk_ov127_02099be0 {
-public:
-	u8 _pad0[0x2460];
-
-	Unk_ov128_020bb3b4();
-	~Unk_ov128_020bb3b4();
-};
-NTR_SIZE_GUARD(Unk_ov128_020bb3b4, 0x2520);
+#include "../Minigame/MGGame.hpp"
 
 class Unk_ov128_020fdf28 : public Unk_ov128_020bb3b4 {
 public:
@@ -619,8 +599,46 @@ public:
 
 	inline Unk_ov128_020fdf28() {};
 	inline ~Unk_ov128_020fdf28() {};
+
+	virtual void postCreate(u32 reason);
+	virtual void postDestroy(u32 reason);
+	virtual bool preUpdate();
+	virtual bool preRender();
+	virtual s32 getScreenMode();
+	virtual void setupGraphics();
 };
 NTR_SIZE_GUARD(Unk_ov128_020fdf28, 0x2ddc);
+
+// Base of the minigames drawn in 3D on both screens, one frame out of two
+class Unk_ov128_020fde88 : public Unk_ov128_020bb3b4 {
+public:
+	s32 _2520; // 0x2520
+	Unk_ov127_0209d2b8 _2524[2]; // 0x2524
+	Unk_02023180 _26b4; // 0x26b4
+	s32 _2ea8; // 0x2ea8
+
+	inline Unk_ov128_020fde88() {};
+	inline ~Unk_ov128_020fde88() {};
+
+	virtual bool preCreate();
+	virtual void postCreate(u32 reason);
+	virtual void postDestroy(u32 reason);
+	virtual bool preUpdate();
+	virtual bool preRender();
+	virtual void postRender(u32 reason);
+	virtual bool updatePause();
+	virtual bool isRunning();
+	virtual s32 getScreenMode();
+	virtual void pause();
+	virtual void unpause();
+	virtual void showPauseScreen();
+	virtual void hidePauseScreen();
+	virtual void virt_88();
+	virtual void setupGraphics();
+
+	void func_ov128_020bb91c();
+};
+NTR_SIZE_GUARD(Unk_ov128_020fde88, 0x2eac);
 
 class Unk_ov127_0209f010 {
 public:
@@ -630,15 +648,6 @@ public:
 	~Unk_ov127_0209f010();
 };
 NTR_SIZE_GUARD(Unk_ov127_0209f010, 0x370);
-
-class Unk_ov128_020c8318 {
-public:
-	u32 _pad[0x8];
-
-	Unk_ov128_020c8318();
-	~Unk_ov128_020c8318();
-};
-NTR_SIZE_GUARD(Unk_ov128_020c8318, 0x20);
 
 class Unk_ov128_020ce2b4 {
 public:
@@ -714,8 +723,18 @@ NTR_SIZE_GUARD(Unk_ov130_02125b30, 0x38);
 
 class Unk_ov129_020b9754 : public Unk_ov127_02099be0 {
 public:
+	u8 _pad_080[0x40];
+
 	Unk_ov129_020b9754();
 	~Unk_ov129_020b9754();
+
+	virtual bool virt_58();
+	virtual bool virt_5c();
+	virtual bool updatePause();
+	virtual bool isRunning();
+	virtual void quit();
+	virtual s32 getScreenMode();
+	virtual s32 getPauseTimer();
 };
 NTR_SIZE_GUARD(Unk_ov129_020b9754, 0xc0);
 
@@ -761,6 +780,9 @@ public:
 
 	Unk_ov129_020ba238();
 	~Unk_ov129_020ba238();
+
+	virtual bool isRunning();
+	virtual s32 getScreenMode();
 };
 NTR_SIZE_GUARD(Unk_ov129_020ba238, 0xf0c);
 
@@ -852,6 +874,8 @@ public:
 
 	inline Unk_ov129_02118440() {};
 	inline ~Unk_ov129_02118440() {};
+
+	virtual s32 getScreenMode();
 };
 NTR_SIZE_GUARD(Unk_ov129_02118440, 0x97c);
 

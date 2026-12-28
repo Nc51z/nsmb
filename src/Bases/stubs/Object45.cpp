@@ -1,6 +1,29 @@
 #include "Object45.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern "C" void func_ov057_021733c0(Unk_ov057_02173490 *);
+extern void (Unk_ov057_02173490::*data_ov057_02175738)();
+extern bool (Object45::*data_ov057_021756f0)(s32);
+
+extern void (Unk_ov057_02173490::*data_ov057_021756d0)();
+extern s32 data_ov057_02175504[];
+extern s32 data_ov057_021754fc[];
+extern bool (Object45::*data_ov057_02175700)(s32);
+extern bool (Object45::*data_ov057_02175718)(s32);
+extern bool (Object45::*data_ov057_02175748)(s32);
+extern bool (Object45::*data_ov057_02175740)(s32);
+extern bool (Object45::*data_ov057_021756d8)(s32);
+extern bool (Object45::*data_ov057_021756f8)(s32);
+
+extern "C" void func_ov057_021734ec(Unk_ov057_02173490 *, Vec3_32 *);
+extern const AcConfig data_ov057_0217550c;
+extern s32 data_ov057_021754ec;
+extern s32 data_ov057_021754e0;
+extern s32 data_ov057_021754f0;
+extern s32 data_ov057_021754dc;
+extern s32 data_ov057_021754d8;
+extern bool (Object45::*data_ov057_02175710)(s32);
+
 extern s16 data_ov057_021754e8[];
 
 extern "C" void func_ov057_02173490(Unk_ov057_02173490 *, Vec3_32 *);
@@ -354,6 +377,297 @@ void Object45::damagePlayer(ActiveCollider *collider, PlayerBase *player)
 	} else {
 		player->virt_25(this, 0, 0x4000, 0);
 	}
+}
+
+s32 Object45::onCreate()
+{
+	this->_874 = this->position;
+	if ((func_ov010_020cdc4c(this->_874.x, this->_874.y) & 0x10) != 0) {
+		return false;
+	}
+	if (!this->prepareResourcesSafe(0x80, Memory_gameHeap)) {
+		return false;
+	}
+	this->collisionType = 1;
+	this->activeSize.x = 0x100;
+	this->activeSize.y = 0x100;
+	this->viewOffset.x = 0;
+	this->viewOffset.y = 0;
+	this->renderSize.x = 0x100;
+	this->renderSize.y = 0x100;
+	this->_2c6 = 0x220;
+	this->_2c8 = 0;
+	this->rotation.x = 0;
+	this->rotation.y = 0;
+	this->_89c = 0;
+	this->scale.set(data_ov057_021754ec);
+	this->_894 = this->_874.y + data_ov057_021754e0;
+	this->_884 = this->_874;
+	this->_884.y += data_ov057_021754f0;
+	this->_898 = data_ov057_021754dc;
+	this->position.y += data_ov057_021754d8;
+	this->activeCollider.init(this, data_ov057_0217550c, 0);
+	this->activeCollider._aa = 1;
+	this->activeCollider.link();
+	this->direction = this->func_ov000_0209acd4(&this->position);
+	func_ov057_021734ec(&this->_3f4, &this->_884);
+	this->_8a6 = 0;
+	this->_7c4 = NULL;
+	this->_8a5 = 0;
+	this->_8a3 = 0;
+	this->_8a4 = 0;
+	this->func_ov057_02175268(data_ov057_02175710, 0);
+	return true;
+}
+
+bool Object45::func_ov057_0217430c(s32 arg)
+{
+	if (this->_8a0 == 0) {
+		this->_8a0++;
+		this->_3f4._0 = data_ov057_021756d0;
+		this->modelAnm.init(0, 0, 0x800, 0);
+		this->_89c = 0;
+		this->_8a3 = 0;
+		this->velocity.set(0, 0, 0);
+		this->minVelocity.set(data_ov057_02175504[this->direction], -0x8000, 0);
+		this->accelV = -0x300;
+	} else if (this->_8a0 != -1) {
+		s32 speed = this->velocity.x;
+		speed += data_ov057_021754fc[this->direction];
+		s32 limit = data_ov057_02175504[this->direction];
+		if (this->direction != 0) {
+			if (speed < limit) {
+				speed = limit;
+			}
+		} else {
+			if (speed > limit) {
+				speed = limit;
+			}
+		}
+		this->velocity.x = speed;
+		this->updateVerticalVelocity();
+		this->applyVelocity();
+		s32 distance = this->position.x - this->_884.x;
+		if (this->direction != 0) {
+			if (distance < -0x3c000) {
+				this->direction = 0;
+				this->position.x = this->lastPosition.x;
+				if (this->velocity.x < 0) {
+					this->velocity.x = -this->velocity.x;
+				}
+				this->minVelocity.set(data_ov057_02175504[this->direction], -0x8000, 0);
+			}
+		} else {
+			if (distance > 0x3c000) {
+				this->direction = 1;
+				this->position.x = this->lastPosition.x;
+				if (this->velocity.x > 0) {
+					this->velocity.x = -this->velocity.x;
+				}
+				this->minVelocity.set(data_ov057_02175504[this->direction], -0x8000, 0);
+			}
+		}
+		if (this->position.y < this->_894) {
+			this->position.y = this->_894;
+			func_02012398(5, &this->position);
+			if (this->_8a3 != 0) {
+				if (this->direction != 0) {
+					if (this->position.x <= this->_874.x - 0x8000) {
+						s32 angle = this->func_ov057_02174f5c();
+						if (angle <= 0x4000) {
+							this->direction = 0;
+							this->_8a4 = 1;
+							this->func_ov057_02175268(data_ov057_02175700, 0);
+						} else {
+							if (angle < 0x5800) {
+								angle = 0x5800;
+							}
+							this->_89e = angle;
+							this->func_ov057_02175268(data_ov057_02175718, 0);
+						}
+					} else {
+						this->velocity.y = 0x2000;
+					}
+				} else {
+					if (this->position.x >= this->_874.x + 0x8000) {
+						s32 angle = this->func_ov057_02174f5c();
+						if (angle >= 0x4000) {
+							this->direction = 1;
+							this->_8a4 = 1;
+							this->func_ov057_02175268(data_ov057_02175748, 0);
+						} else {
+							if (angle > 0x2800) {
+								angle = 0x2800;
+							}
+							this->_89e = angle;
+							this->func_ov057_02175268(data_ov057_02175740, 0);
+						}
+					} else {
+						this->velocity.y = 0x2000;
+					}
+				}
+			} else {
+				this->_8a3 = 1;
+				if (this->position.x < this->_874.x) {
+					this->direction = 0;
+					if (this->velocity.x < 0) {
+						this->velocity.x = -this->velocity.x;
+					}
+				} else {
+					this->direction = 1;
+					if (this->velocity.x > 0) {
+						this->velocity.x = -this->velocity.x;
+					}
+				}
+				this->velocity.y = 0x2000;
+				this->minVelocity.set(data_ov057_02175504[this->direction], -0x8000, 0);
+			}
+		}
+		this->func_ov057_02175158();
+	}
+	return true;
+}
+
+bool Object45::func_ov057_021749fc(s32 arg)
+{
+	if (this->_8a0 == 0) {
+		this->_8a0++;
+		this->_3f4._0 = data_ov057_021756d0;
+		this->modelAnm.init(0, 0, 0x800, 0);
+		this->_89c = 0;
+		this->velocity.set(data_ov057_02175504[this->direction], 0xa00, 0);
+		this->minVelocity.set(data_ov057_02175504[this->direction], -0x8000, 0);
+		this->accelV = -0x80;
+	} else if (this->_8a0 != -1) {
+		s32 speed = this->velocity.x;
+		speed += data_ov057_021754fc[this->direction];
+		s32 limit = data_ov057_02175504[this->direction];
+		if (this->direction != 0) {
+			if (speed < limit) {
+				speed = limit;
+			}
+		} else {
+			if (speed > limit) {
+				speed = limit;
+			}
+		}
+		this->velocity.x = speed;
+		this->updateVerticalVelocity();
+		this->applyVelocity();
+		s32 distance = this->position.x - this->_884.x;
+		if (this->direction != 0) {
+			if (distance < -0x3c000) {
+				this->direction = 0;
+				this->position.x = this->lastPosition.x;
+				if (this->velocity.x < 0) {
+					this->velocity.x = -this->velocity.x;
+				}
+				this->minVelocity.set(data_ov057_02175504[this->direction], -0x8000, 0);
+			}
+		} else {
+			if (distance > 0x3c000) {
+				this->direction = 1;
+				this->position.x = this->lastPosition.x;
+				if (this->velocity.x > 0) {
+					this->velocity.x = -this->velocity.x;
+				}
+				this->minVelocity.set(data_ov057_02175504[this->direction], -0x8000, 0);
+			}
+		}
+		if (this->position.y < this->_894) {
+			this->position.y = this->_894;
+			func_02012398(5, &this->position);
+			if (this->direction != 0) {
+				if (this->position.x <= this->_874.x) {
+					s32 angle = this->func_ov057_02174f5c();
+					if (this->_8a4 != 0 || angle > 0x4000) {
+						if (angle < 0x5800) {
+							angle = 0x5800;
+						}
+						this->_89e = angle;
+						this->func_ov057_02175268(data_ov057_021756d8, 0);
+					} else {
+						this->direction = 0;
+						if (this->velocity.x < 0) {
+							this->velocity.x = -this->velocity.x;
+						}
+						this->minVelocity.set(data_ov057_02175504[this->direction], -0x8000, 0);
+					}
+					this->_8a4 = 1;
+				} else {
+					this->velocity.y = 0xa00;
+				}
+			} else {
+				if (this->position.x >= this->_874.x) {
+					s32 angle = this->func_ov057_02174f5c();
+					if (this->_8a4 != 0 || angle < 0x4000) {
+						if (angle > 0x2800) {
+							angle = 0x2800;
+						}
+						this->_89e = angle;
+						this->func_ov057_02175268(data_ov057_021756f8, 0);
+					} else {
+						this->direction = 1;
+						if (this->velocity.x > 0) {
+							this->velocity.x = -this->velocity.x;
+						}
+						this->minVelocity.set(data_ov057_02175504[this->direction], -0x8000, 0);
+					}
+					this->_8a4 = 1;
+				} else {
+					this->velocity.y = 0xa00;
+				}
+			}
+		}
+		this->func_ov057_02175158();
+	}
+	return true;
+}
+
+bool Object45::func_ov057_02174698(s32 arg)
+{
+	if (this->_8a0 == 0) {
+		this->_8a0++;
+		this->_3f4._0 = data_ov057_02175738;
+		this->modelAnm.init(1, 0, 0x800, 0);
+		s32 angle = this->_89e;
+		s32 x = _FixedCos(angle) * 8;
+		s32 y = _FixedSin(angle) * 8;
+		this->velocity.set(x, y, 0);
+		this->minVelocity.set(x, y, 0);
+		this->_8a1 = 0;
+		this->_8a2 = 0;
+	} else if (this->_8a0 != -1) {
+		this->updateVerticalVelocity();
+		this->applyVelocity();
+		if (this->_8a2 == 0) {
+			s32 x = this->position.x - this->_884.x;
+			s32 y = this->position.y - this->_884.y;
+			s32 distance = _FixedMul(x, x);
+			distance += _FixedMul(y, y);
+			if (distance > 0xe10000) {
+				func_02012398(6, &this->position);
+				func_02012398(5, &this->position);
+				this->_8a2 = 1;
+				this->velocity.set(0, 0, 0);
+				this->minVelocity.set(0, 0, 0);
+				this->accelV = 0;
+				Vec3_32 *last = &this->lastPosition;
+				this->position = *last;
+				func_ov057_021733c0(&this->_3f4);
+			}
+		}
+		this->func_ov057_02175158();
+		if (this->modelAnm.frameController.passing(3) || this->modelAnm.frameController.passing(9)) {
+			func_02012398(4, &this->position);
+		}
+		this->_8a1++;
+		if (this->_8a1 >= 0x80) {
+			this->_8a5 = 4;
+			this->func_ov057_02175268(data_ov057_021756f0, 0);
+		}
+	}
+	return true;
 }
 
 void *Object45::create()
