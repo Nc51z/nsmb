@@ -200,7 +200,7 @@ inline bool isVsMode()
 	return data_02085a84 != 0;
 }
 
-inline BOOL isLinked()
+inline BOOL isNetLinked()
 {
 	return Net::isConnected() && Net::connectionState != Net::CS_Unused;
 }
@@ -558,7 +558,7 @@ void StageScene::func_ov000_020a1d3c()
 				if ((keys & 1) != 0) {
 					playSound(0xe9);
 					if (data_ov000_020ca89c == 0) {
-						if (isLinked()) {
+						if (isNetLinked()) {
 							if (func_02046c5c()) {
 								if (!MB_IsMultiBootChild()) {
 									data_02085ad4[0] = save.options.controlOptions;
@@ -1083,13 +1083,13 @@ s32 StageScene::onCreate()
 		if (!this->prepareResourcesSafe(0x60, Memory_gameHeap)) {
 			return 0;
 		}
-		if (isLinked()) {
+		if (isNetLinked()) {
 			func_0200e7c4(0);
 		}
 		data_02088b54 = 0;
 		this->createStep = 1;
 	}
-	if (isLinked() && !func_0200e7ac(0)) {
+	if (isNetLinked() && !func_0200e7ac(0)) {
 		return -1;
 	}
 	func_0200e7b8(0);

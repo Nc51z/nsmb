@@ -43,11 +43,13 @@ class PlayerActor : public PlayerBase
 	u32 _9b0;
 	u8 _pad4[0x10];
 	u32 _9c4;
-	u8 _pad5[588 - 0x48];
+	u8 _pad5[0x204];
 
 	PlayerActor();
 	bool func_ov010_0210d3bc();
 	void func_ov010_02104428();
+	void func_ov010_02102108();
+	void func_ov010_02102aec(u32);
 	~PlayerActor();
 };
 NTR_SIZE_GUARD(PlayerActor, 0xbcc);

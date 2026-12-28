@@ -28,7 +28,7 @@ extern Mat4x3 data_02085b20;
 
 namespace Nitro
 {
-void func_02062418(Mat4x3 *);
+void func_02062418(void *);
 void func_02063b4c();
 void func_02063ba4(void *, u32, u32);
 void func_02063c18();
