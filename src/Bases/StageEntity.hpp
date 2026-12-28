@@ -172,9 +172,12 @@ public:
 	u8 _3d0;   /* 0x3D0 */
 	u8 _3d1; /* 0x3D1 */
 	u8 _3d2; /* 0x3D2 */
-	u8 Pad5[0x3];
+	u8 _3d3; /* 0x3D3 */
+	u8 _3d4; /* 0x3D4 */
+	u8 _3d5; /* 0x3D5 */
 	u8 *_3d8; /* 0x3D8 */
-	u8 _pad4[0x2];
+	u8 _3dc; /* 0x3DC */
+	u8 _3dd; /* 0x3DD */
 	u8 _3de; /* 0x3DE */
 	u8 _3df; /* 0x3DF */
 	u8 _3e0; /* 0x3E0 */
@@ -233,7 +236,7 @@ public:
 	static void simpleCallback(ActiveCollider *, ActiveCollider *);
 	static bool spawnBrokenPipe(s32, s32, u32, u32, u8, u8, s8);
 	static u8 func_ov000_0209aad0(Vec3_32 *, u32, u32);
-	u32 random();
+	static u32 random();
 	s32 tryAttachToPlayerHands(s32, s32, s32);
 	void attachToPlayerHands(s32, s32, s32);
 	void func_ov000_0209c85c();

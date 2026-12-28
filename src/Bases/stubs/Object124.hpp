@@ -24,10 +24,10 @@ public:
 
 	virtual bool onUpdate_0();
 	static bool loadResources();
-	void func_ov110_0218a39c();
-	void func_ov110_0218a3a0();
-	void func_ov110_0218a3a4();
-	void func_ov110_0218a3a8();
+	virtual void _24();
+	virtual void _23();
+	virtual void _21();
+	virtual void onStomped();
 	void func_ov110_0218a5a4();
 
 	void func_ov110_0218a2ac();

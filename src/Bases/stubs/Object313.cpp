@@ -1,6 +1,8 @@
 #include "Object313.hpp"
 
-extern s32 data_ov009_020dc1a0;
+extern Object313 *data_ov009_020dc1a0;
+extern "C" void func_ov009_020d92d0(Object313 *);
+extern "C" void func_ov009_020d91d0(Object313_Unknwon *);
 
 s32 Object313::onDestroy()
 {
@@ -23,8 +25,55 @@ void *Object313::create()
 }
 
 Object313::Object313() {
-	this->_1c8 = 0;
+	this->cutscene = 0;
 }
 
 // 0x020db134
 ActorProfile Object313_Profile = { Object313::create, 313, 304, NULL /* TODO: 0x020d929c */ };
+
+Object313_Unknwon::Object313_Unknwon()
+{
+	this->active = false;
+}
+
+Object313_Unknwon::~Object313_Unknwon()
+{
+}
+
+s32 Object313::onCreate()
+{
+	if (!this->prepareResourcesSafe(0x60, Memory_gameHeap)) {
+		return 0;
+	}
+	data_ov009_020dc1a0 = this;
+	func_ov009_020d92d0(this);
+	return 1;
+}
+
+s32 Object313::onUpdate()
+{
+	if (this->cutscene->_906 != 0) {
+		return 1;
+	}
+	for (s32 i = 0; i < 2; i++) {
+		func_ov009_020d91d0(&this->items[i]);
+	}
+	this->model.update();
+	return 1;
+}
+
+s32 Object313::onRender()
+{
+	if (this->cutscene->_907 != 0) {
+		return 1;
+	}
+	for (s32 i = 0; i < 2; i++) {
+		if (this->items[i].active) {
+			Vec3_32 scale(this->items[i].scale);
+			MTX::setTranslation(Game_modelMatrix, this->items[i].position);
+			MTX::rotateY(Game_modelMatrix, this->items[i].rotationY);
+			this->model.render(Game_modelMatrix, &scale);
+		}
+	}
+	return 1;
+}

@@ -1,6 +1,6 @@
 _ZN18CorruptedFileScene19func_ov005_020cc2e0Ev kind:function(arm,size=0x34) addr:0x020cc2e0
 _ZN18CorruptedFileScene19func_ov005_020cc314Ev kind:function(arm,size=0x90) addr:0x020cc314
-_ZN18CorruptedFileScene19func_ov005_020cc3a4Ev kind:function(arm,size=0x60) addr:0x020cc3a4
+_ZN18CorruptedFileScene19func_ov005_020cc3a4Em kind:function(arm,size=0x60) addr:0x020cc3a4
 _ZN18CorruptedFileScene19func_ov005_020cc404Ev kind:function(arm,size=0xa0) addr:0x020cc404
 _ZN18CorruptedFileScene19func_ov005_020cc4a4Ev kind:function(arm,size=0x118) addr:0x020cc4a4
 _ZN18CorruptedFileScene19func_ov005_020cc5bcEv kind:function(arm,size=0xa8) addr:0x020cc5bc

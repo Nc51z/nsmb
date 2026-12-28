@@ -34,3 +34,22 @@ void *Object103::create()
 
 // 0x0218dfa8
 ActorProfile Object103_Profile = { Object103::create, 103, 224, Object103::loadResources };
+
+bool Object103::switchState(StateFunction function)
+{
+	if (this->updateFunction != function) {
+		if (this->updateFunction) {
+			this->updateStep = -1;
+			(this->*updateFunction)();
+		}
+		this->updateFunction = function;
+		this->updateStep = 0;
+		(this->*updateFunction)();
+	}
+	return true;
+}
+
+void Object103::updateState()
+{
+	(this->*updateFunction)();
+}

@@ -1,5 +1,6 @@
 #pragma once
 #include "../Scenes/Scene.hpp"
+#include "../Bases/UnkTypes.hpp"
 
 namespace WM {
 
@@ -197,37 +198,84 @@ namespace WM {
 
 }
 
-// Placeholder name: only known from the worldmapscene.cpp __sinit and its out-of-line ctor/dtor.
+// Zoom animation of the world icon on the bottom screen.
 class Unk_ov008_020d1478
 {
       public:
-	u32 _0;
-	u32 _4;
-	u32 _8;
-	u32 _c;
-	u32 _10;
-	u32 _14;
+	/* 0x00 */ fx32 scale;
+	/* 0x04 */ fx32 amplitude;
+	/* 0x08 */ u32 angle;
+	/* 0x0c */ s32 timer;
+	/* 0x10 */ s32 count;
+	/* 0x14 */ u32 mode;
 
-	Unk_ov008_020d1478(u32 a);
+	inline Unk_ov008_020d1478(u32 mode) { this->func_ov008_020d1478(mode); }
 	~Unk_ov008_020d1478();
+
+	void func_ov008_020d12ac();
+	void func_ov008_020d1478(u32 mode);
 };
 
-// Placeholder name: only known from the worldmapscene.cpp __sinit and its out-of-line ctor/dtor.
+// Button sequence checker.
 class Unk_ov008_020d0614
 {
       public:
-	u32 _0;
+	/* 0x00 */ u32 step;
 
-	Unk_ov008_020d0614();
+	inline Unk_ov008_020d0614() { this->func_ov008_020d0614(); }
 	~Unk_ov008_020d0614();
+
+	bool func_ov008_020d0548();
+	void func_ov008_020d0614();
 };
+
+struct BNCL_Cell;
 
 class WorldmapScene : public Scene {
 public:
+	/* 0x064 */ Unk_02023180 _64;
+	/* 0x858 */ Vec2_32 scale;
+	/* 0x864 */ BOOL closeMenu;
+	/* 0x868 */ s32 saveTimer;
+	/* 0x86c */ s32 lives;
+	/* 0x870 */ s32 livesTimer;
+	/* 0x874 */ u32 _874;
+	/* 0x878 */ u16 _878;
+	/* 0x87a */ u16 scaleAngle;
+	/* 0x87c */ u8 selection;
+	/* 0x87d */ u8 selectionMax;
+	/* 0x87e */ u8 _87e;
+	/* 0x87f */ u8 saveStep;
+	/* 0x880 */ u8 menuStep;
+	/* 0x882 */ u16 frame;
+	/* 0x884 */ BNCL_Cell* cells;
+
+	static void* create();
+	inline WorldmapScene() {}
+
+	virtual s32 onCreate() override;
+	virtual s32 onDestroy() override;
+	virtual s32 onUpdate() override;
+	virtual void postUpdate(u32) override;
+	virtual s32 onRender() override;
+	virtual void pendingDestroy() override;
+	virtual inline ~WorldmapScene() {}
+
+	bool func_ov008_020d04fc();
 	void func_ov008_020ce228();
 	void func_ov008_020ce330();
 	void func_ov008_020ce674();
 	void func_ov008_020ced90();
 	void func_ov008_020cefd4();
+	void func_ov008_020d06b0();
+	void func_ov008_020d06bc();
+	void func_ov008_020d06c8();
+	void func_ov008_020d06fc();
+	void func_ov008_020d0708();
+	void func_ov008_020d0788();
+	void func_ov008_020d08dc();
+	void func_ov008_020d0a4c();
+	void func_ov008_020d0a58();
+	void func_ov008_020d113c();
 };
-NTR_SIZE_GUARD(WorldmapScene, 0x64);
+NTR_SIZE_GUARD(WorldmapScene, 0x888);

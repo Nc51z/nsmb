@@ -1,4 +1,9 @@
 #include "Object74.hpp"
+#include "../Player/PlayerBase.hpp"
+
+extern "C" bool func_020433f8(void *, s32, s32);
+
+extern bool (Object74::*data_ov078_0217b5e0)();
 
 extern s32 data_ov078_0217b258[];
 
@@ -108,13 +113,75 @@ void Object74::func_ov078_0217a888()
 	this->func_ov078_0217a8d4();
 }
 
+void Object74::func_ov078_0217a904()
+{
+	if (this->_58c == NULL) {
+		this->func_ov078_0217a94c(&data_ov078_0217b5e0);
+	}
+	(this->**_58c)();
+}
+
+bool Object74::func_ov078_0217a94c(bool (Object74::**arg0)())
+{
+	if (this->_58c != arg0) {
+		if (this->_58c != NULL) {
+			this->_5be = -1;
+			(this->**_58c)();
+		}
+		this->_58c = arg0;
+		this->_5be = 0;
+		(this->**_58c)();
+	}
+	return true;
+}
+
+bool Object74::onUpdate_0()
+{
+	this->func_ov078_0217a904();
+	this->destroyInactive(0);
+	if (this->_5a8 == 0) {
+		this->_4bc.resetCollisionState();
+	}
+	return true;
+}
+
+bool Object74::onUpdate_defeated()
+{
+	func_020433f8(&this->rotation.z, -0x8000, 0x400);
+	if (this->velocity.y < 0) {
+		func_020433f8(&this->rotation.x, -0x1000, 0x2a);
+	}
+	this->updateVerticalVelocity();
+	this->applyVelocity();
+	this->modelAnm.update();
+	this->destroyInactive(0);
+	return true;
+}
+
+void Object74::damagePlayer(ActiveCollider *collider, PlayerBase *player)
+{
+	bool invincible;
+	if (player->_79c != 0 || player->_7c1 != 0) {
+		invincible = true;
+	} else {
+		invincible = false;
+	}
+	if (invincible) {
+		return;
+	}
+	if (player->getShellStatus() == 1) {
+		return;
+	}
+	player->virt_25(this, 0, 0x4000, 0);
+}
+
 void *Object74::create()
 {
 	return new Object74();
 }
 
-void (Object74::*data_ov078_0217b5e0)() = &Object74::func_ov078_0217a430;
-void (Object74::*data_ov078_0217b5e8)() = &Object74::func_ov078_02179f74;
+bool (Object74::*data_ov078_0217b5e0)() = &Object74::func_ov078_0217a430;
+bool (Object74::*data_ov078_0217b5e8)() = &Object74::func_ov078_02179f74;
 
 // 0x0217b390
 ActorProfile Object74_Profile = { Object74::create, 74, 86, Object74::loadResources };

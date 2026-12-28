@@ -6,16 +6,21 @@
 // MainProfileTable slot 29  |  ov067  |  profile @ 0x02176770
 class Object29 : public Unk_ov010_020cee34 {
 public:
-	u8 _pad_4b8[0x10];
+	u8 _pad_4b8[0x4];
+	bool (Object29::**_4bc)(); // 0x4bc
+	u8 _pad_4c0[0x8];
 	s32 _4c8; // 0x4c8
-	u8 _pad_4cc[0x8];
+	u16 _4cc; // 0x4cc
+	u8 _pad_4ce[0x3];
+	s8 _4d1; // 0x4d1
+	u8 _pad_4d2[0x2];
 
 	static void *create();
 	inline Object29() {};
 	inline ~Object29() {};
 
-	void func_ov067_02175cfc();
-	void func_ov067_02176150();
+	bool func_ov067_02175cfc();
+	bool func_ov067_02176150();
 
 	virtual s32 onDestroy();
 	virtual void _24();
@@ -23,6 +28,17 @@ public:
 	virtual void pendingDestroy();
 
 	virtual bool onHeapCreated();
+	bool func_ov067_02176564(bool (Object29::**)());
+	void func_ov067_0217651c();
+
+	virtual bool onUpdate_0();
+	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
+	void func_ov067_02175a00();
+	virtual void _23();
+	virtual void _22();
+	virtual void _21();
+	static bool loadResources();
+	bool func_ov067_021764e8();
 };
 NTR_SIZE_GUARD(Object29, 0x4d4);
 
