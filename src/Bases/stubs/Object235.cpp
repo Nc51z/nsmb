@@ -194,12 +194,14 @@ bool Object235::rest(u32)
 
 bool Object235::blow(u32)
 {
-	if (this->stateStep != -1) {
-		if (this->stateStep == 0) {
-			this->stateStep++;
-			this->timer = 90;
-			return true;
-		}
+	switch (this->stateStep) {
+	case -1:
+		break;
+	case 0:
+		this->stateStep++;
+		this->timer = 90;
+		break;
+	default:
 		if (this->stateStep == 1) {
 			this->stateStep++;
 			func_02012398(0x86, &this->position);
@@ -228,12 +230,12 @@ bool Object235::blow(u32)
 		case 1:
 			this->resizeLeft();
 			break;
-		case 0:
 		default:
 			this->resizeRight();
 			break;
 		}
 		func_ov000_020a44b0(&this->activeCollider, 0);
+		break;
 	}
 	return true;
 }
