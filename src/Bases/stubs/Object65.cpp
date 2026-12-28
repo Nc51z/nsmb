@@ -175,6 +175,52 @@ s32 Object65::onCreate()
 	return true;
 }
 
+bool Object65::func_ov024_0213ecc0()
+{
+	if (this->_1cc2 == 0) {
+		this->_1cc2++;
+		this->animationCtrl.init(0, 0, 0x1000, 0);
+	} else if (this->_1cc2 != -1) {
+		u8 i = 0;
+		s16 speed;
+		if (this->_1cbe == 0) {
+			speed = 0xc0;
+		} else {
+			speed = 0x100;
+		}
+		if (this->_1cc0 == 0) {
+			this->_1cb8 += speed;
+		} else {
+			this->_1cb8 -= speed;
+		}
+		s32 radius = 0xc;
+		for (i = 0; i < this->_1cba; i++) {
+			this->_4b4[i]._1c0 = 0;
+			u16 angle = this->_1cb8;
+			this->_1ab4[i].x = _FixedCos(angle) * radius;
+			this->_1ab4[i].y = _FixedSin(angle) * radius;
+			s32 y = this->_1ab4[i].y + 0x8000;
+			this->_4b4[i].rect.x = this->_1ab4[i].x;
+			this->_4b4[i].rect.y = y;
+			if (this->_1cbc == 1) {
+				this->_4b4[i + this->_1cba]._1c0 = 0;
+				angle = (s16)(this->_1cb8 + 0x8000);
+				this->_1ab4[i + this->_1cba].x = _FixedCos(angle) * radius;
+				this->_1ab4[i + this->_1cba].y = _FixedSin(angle) * radius;
+				s32 other = i + this->_1cba;
+				s32 y = this->_1ab4[other].y + 0x8000;
+				ActiveCollider *collider = &this->_4b4[other];
+				collider->rect.x = this->_1ab4[other].x;
+				collider->rect.y = y;
+			}
+			radius += 0xc;
+		}
+		this->animationCtrl.update();
+		this->rotation.z += 0xa3d;
+	}
+	return true;
+}
+
 void *Object65::create()
 {
 	return new Object65();

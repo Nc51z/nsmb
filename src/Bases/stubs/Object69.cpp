@@ -1,6 +1,11 @@
 #include "Object69.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern "C" void func_ov010_020e6964(s32, Vec3_32 *, s32, s32, Vec3_32 *, s32);
+extern s32 data_ov054_0216c1e4[];
+extern u16 data_ov054_0216c1cc[];
+extern s16 data_ov054_0216c1c8[];
+
 extern "C" void func_0201293c(u32);
 
 extern "C" void func_0200b26c(Mat4x3 *, Mat4x3 *);
@@ -435,6 +440,94 @@ void Object69::func_ov054_0215de14()
 	Vec3_32 pos(this->position.x, this->position.y + 0x10000, 0);
 	this->func_ov000_0209e49c(&pos, item, func_020205ec()->linked_player, 0x1000000, 1, 0);
 	func_0201293c(0);
+}
+
+bool Object69::func_ov054_0215d7f0()
+{
+	if (this->_5bd == 0) {
+		this->modelAnm.init(0, 0, 0x1000, 0);
+		this->_5bd++;
+		this->_5bc = 0;
+		this->_5b6 = 0;
+		this->_598 = 0;
+	} else if (this->_5bd != -1) {
+		u8 side = this->direction;
+		this->func_ov054_0215db94();
+		if (side != this->direction) {
+			this->_5ae = 1;
+		}
+		this->_592++;
+		if ((this->_592 & 0x40) != 0) {
+			this->velocity.x = 0x300;
+		} else {
+			this->velocity.x = -0x300;
+		}
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (this->_5ba == 0) {
+			if (this->collisionMgr.func_ov000_020a917c() != 0) {
+				this->velocity.y = 0;
+				if (this->_594 == 0) {
+					this->_594 = ((this->random() >> 16) & 0x3e) + 0xc0;
+					s32 index = 0;
+					if (this->_58c != 0) {
+						index = 2;
+					} else {
+						if (this->_588 > this->position.y) {
+							index = 1;
+						}
+						if (this->_588 <= this->position.y && this->_584 >= this->position.y) {
+							index = 1;
+						}
+					}
+					this->velocity.y = data_ov054_0216c1e4[index];
+					this->_5ba = data_ov054_0216c1cc[index];
+				}
+			}
+			this->collisionMgr.func_01ffe778(0, 0);
+			if (this->checkLavaCollision(&this->position)) {
+				this->_35();
+			}
+		}
+		if (this->_5b6 == 0) {
+			if (this->_598 == 0) {
+				this->_5b8 = 1;
+				if (((Wifi::random() & 0x7fff) * 3) >> 15 != 0) {
+					this->_5b8 = 3;
+				}
+				this->_5b6 = 1;
+			}
+		} else if (this->_5b6 == 1) {
+			if (this->_598 == 0 && this->_5ae == 0) {
+				this->func_ov054_0215dda4(0x10);
+				this->_5b6 = 2;
+			}
+		} else if (this->_5b6 == 2) {
+			this->_598 = 0xc;
+		} else if (this->_5b6 == 3) {
+			if (this->_598 == 0) {
+				this->_5b8--;
+				if (this->_5b8 == 0) {
+					this->_5b6 = 0;
+					this->_598 = 0x80;
+				} else {
+					this->_5b6 = 1;
+					this->_598 = 0x10;
+				}
+			}
+		}
+		this->_570.y = data_ov054_0216c1c8[this->direction];
+		if (this->func_ov054_0215dcd0() != -1) {
+			Vec3_32 pos(this->_560);
+			Vec3_32 scale(0x1000);
+			func_ov010_020e6964(1, &pos, 0, this->direction | 0x10, &scale, 0);
+			this->_5b6 = 3;
+			func_02012398(0x135, &this->position);
+		}
+		this->func_ov054_0215db54();
+		this->modelAnm.update();
+	}
+	return true;
 }
 
 void *Object69::create()
