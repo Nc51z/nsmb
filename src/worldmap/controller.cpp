@@ -90,7 +90,7 @@ extern "C" s32 func_02064cb4(char*, const char*, ...);
 
 namespace Layout {
 void drawCellMain(u32 cellIdx, const void* oamAttrs, u32 oamFlags, u8 palette, u8 affineSet, const Vec2_32* scale, u16 rot, const s16* rotCenter,
-	u32 oamSettings, s32 x, s32 y);
+	u8 oamSettings, s32 x, s32 y);
 }
 
 extern "C" {
