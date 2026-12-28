@@ -119,9 +119,8 @@ namespace WM {
 	NTR_SIZE_GUARD(Entity, 0x2);
 
 	struct Point {
-		u32 unk0;
-		u32 unk4;
-		u32 unk8;
+		u8 paths[2][4]; // Paths opened by each exit
+		u16 links[2];   // Link followed after each exit
 		fx32 x;
 		fx32 y;
 		fx32 z;
@@ -143,6 +142,14 @@ namespace WM {
 		fx32 z;
 	};
 	NTR_SIZE_GUARD(ToadHouse, 0x10);
+
+	struct Fort {
+		u32 node;
+		fx32 x;
+		fx32 y;
+		fx32 z;
+	};
+	NTR_SIZE_GUARD(Fort, 0x10);
 
 	enum AnimFlag {
 		AF_ModelType    = 0x3,
@@ -181,7 +188,7 @@ namespace WM {
 	extern Entity* wxEntities;
 	extern Point* wxPoints;
 	extern Sign* wxSigns;
-	extern u8* wxUnk14;
+	extern Fort* wxUnk14; // Towers and castles
 	extern ToadHouse* wxToadHouses;
 	extern Anim** wxAnims;
 	extern u32 wxNodeCount;

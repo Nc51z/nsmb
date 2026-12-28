@@ -59,8 +59,10 @@ public:
 
 	static void* create();
 
+	virtual s32 onCreate() override;
 	virtual s32 onUpdate() override;
 	virtual s32 onRender() override;
+	virtual bool onHeapCreated() override;
 	virtual s32 onDestroy() override;
 	virtual void pendingDestroy() override;
 
