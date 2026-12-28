@@ -87,7 +87,7 @@ extern "C" {
 	bool func_ov054_02160624(UnkRibbon *sprite);
 	bool func_ov054_02160654();
 	void func_ov054_02160bd4(UnkRope *rope, u8 segments, s32 width, u32 flags, u32 repeat);
-	bool func_ov054_02160c0c(void *, Vec2_32 *first, Vec2_32 *second, Vec2_32 *delta);
+	s32 func_ov054_02160c0c(void *, Vec2_32 *first, Vec2_32 *second, Vec2_32 *delta);
 	bool func_ov054_02160c7c(UnkRope *sprite, u32 file);
 	bool func_ov054_02160ca8(u32 file);
 	void func_ov054_02160cc4(UnkRope *rope, Vec3_32 *position, Vec2_32 *points, Vec2_32 *end, s32 *lengths, UnkVec2Entry *vertices, s32 offset);
@@ -96,7 +96,7 @@ extern "C" {
 	void func_ov054_02161288(void *, UnkChainVertex *first, UnkChainVertex *last);
 	UnkChainVertex *func_ov054_021612c8(UnkChain *chain, Vec2_32 *points, Vec2_32 *end, s32 *lengths, UnkChainVertex *vertex);
 	UnkChainVertex *func_ov054_021614c8(UnkChain *chain, UnkChainVertex *vertex, Vec2_32 *point, UnkChainVertex **previous, s32 distance);
-	bool func_ov054_02161540(void *, Vec2_32 *first, Vec2_32 *second);
+	s32 func_ov054_02161540(void *, Vec2_32 *first, Vec2_32 *second);
 	void func_ov054_0216159c(UnkSwingRope *rope, Vec3_32 *position, s32 count);
 	void func_ov054_0216160c(UnkSwingRope *rope, u8 segments, s32 width);
 	Vec2_32 *func_ov054_02161664(UnkSwingRope *rope, s32 count);
@@ -122,6 +122,9 @@ static inline s32 scaleRatio(s64 ratio, s32 value)
 
 void func_ov054_0215fed0(UnkRibbon *ribbon, Vec3_32 *position)
 {
+	Vec2_32 *point;
+	s32 *thickness;
+	u32 coord;
 	if (!ribbon->visible) {
 		return;
 	}
@@ -135,12 +138,12 @@ void func_ov054_0215fed0(UnkRibbon *ribbon, Vec3_32 *position)
 	GEOMETRY_PORT(0x04000440) = 3;
 	GEOMETRY_PORT(0x04000454) = 0;
 	GEOMETRY_PORT(0x04000440) = 2;
-	Vec2_32 *point = ribbon->points;
-	s32 *thickness = ribbon->thickness;
+	point = ribbon->points;
+	thickness = ribbon->thickness;
 	GEOMETRY_PORT(0x040004a8) = ribbon->textureParams;
 	GEOMETRY_PORT(0x040004ac) = ribbon->paletteParams;
 	beginQuadStrip();
-	u32 coord = (u16)(s16)(point->x >> 7);
+	coord = (u16)(s16)(point->x >> 7);
 	textureCoord(coord);
 	vertex(point->x >> 6, point->y >> 6, 0);
 	textureCoord(coord | 0x800000);
@@ -174,13 +177,17 @@ void func_ov054_02160118(UnkRibbon *ribbon)
 
 void func_ov054_02160450(UnkRibbon *ribbon)
 {
-	Vec2_32 *point = ribbon->points;
+	Vec2_32 *point;
+	Vec2_32 *last;
+	Vec2_32 *previous;
+	s32 limit;
+	point = ribbon->points;
 	s32 *thickness = ribbon->thickness;
-	Vec2_32 *previous = point;
+	previous = point;
 	s32 *previousThickness = thickness;
-	Vec2_32 *last = ribbon->end - 1;
+	last = ribbon->end - 1;
 	if (point[1].y < point->y) {
-		s32 limit = point[1].y - thickness[1];
+		limit = point[1].y - thickness[1];
 		if (limit > point->y - *thickness) {
 			*thickness = point->y - limit;
 		}
@@ -218,21 +225,15 @@ void func_ov054_02160548(UnkRibbon *ribbon)
 	Vec2_32 *last = ribbon->end - 1;
 	s32 *thickness = ribbon->thickness;
 	s32 value;
-	while (point < last) {
+	for (; point < last; point++, thickness++) {
 		s32 width = point[1].x - point->x;
-		if (width >= 0) {
-			if (width < 0x1000) {
-				width = 0x1000;
-			}
-		} else if (width < 0) {
-			if (width > -0x1000) {
-				width = -0x1000;
-			}
+		if (width >= 0 && width < 0x1000) {
+			width = 0x1000;
+		} else if (width < 0 && width > -0x1000) {
+			width = -0x1000;
 		}
 		value = func_ov054_021605d4(ribbon, width, point[1].y - point->y);
-		point++;
 		*thickness = value;
-		thickness++;
 	}
 	*thickness = value;
 }
@@ -267,14 +268,14 @@ void func_ov054_02160bd4(UnkRope *rope, u8 segments, s32 width, u32 flags, u32 r
 	func_ov010_020f5f90(&rope->texture, &rope->parameters, flags | 0x40000000, 0, 0);
 }
 
-bool func_ov054_02160c0c(void *, Vec2_32 *first, Vec2_32 *second, Vec2_32 *delta)
+s32 func_ov054_02160c0c(void *, Vec2_32 *first, Vec2_32 *second, Vec2_32 *delta)
 {
 	Vec2_32 difference = func_02045fb8(second, &first->x);
 	delta->x = difference.x;
 	delta->y = difference.y;
 	difference.x += 0x80;
-	difference.y += 0x80;
 	difference.x >>= 8;
+	difference.y += 0x80;
 	difference.y >>= 8;
 	return difference.x | difference.y;
 }
@@ -301,16 +302,20 @@ void func_ov054_02160cc4(UnkRope *rope, Vec3_32 *position, Vec2_32 *points, Vec2
 
 UnkVec2Entry *func_ov054_02160d10(UnkRope *rope, Vec2_32 *points, Vec2_32 *end, s32 *lengths, UnkVec2Entry *vertex, s32 offset)
 {
-	s32 start = offset - (lengths[0] >> 1);
-	Vec2_32 *point;
+	s32 *distance;
+	s32 span;
+	s32 start;
+	Vec2_32 *curveEnd;
+	start = offset - (lengths[0] >> 1);
 	s32 total;
+	Vec2_32 *point;
 	do {
-		Vec2_32 *curveEnd = func_ov010_020f4800(points, points + 3, rope->curve, 8, 0x200);
-		s32 span = (lengths[0] >> 1) + (lengths[1] >> 1);
+		curveEnd = func_ov010_020f4800(points, 3 + points, rope->curve, 8, 0x200);
+		span = (lengths[0] >> 1) + (lengths[1] >> 1);
 		point = rope->curve;
-		Vec2_32 *next = point + 1;
+		Vec2_32 *next = 1 + point;
 		total = 0;
-		s32 *distance = rope->distances;
+		distance = rope->distances;
 		while (next < curveEnd) {
 			total += func_02045ddc(point, &next->x);
 			*distance++ = total;
@@ -321,8 +326,8 @@ UnkVec2Entry *func_ov054_02160d10(UnkRope *rope, Vec2_32 *points, Vec2_32 *end, 
 		if (total < 0x100) {
 			do {
 				vertex->pos.x = point->x;
-				vertex->pos.y = point->y;
 				vertex->unk = offset;
+				vertex->pos.y = point->y;
 				point++;
 				vertex++;
 			} while (point < curveEnd - 1);
@@ -337,9 +342,9 @@ UnkVec2Entry *func_ov054_02160d10(UnkRope *rope, Vec2_32 *points, Vec2_32 *end, 
 				vertex->pos.x = point->x;
 				vertex->pos.y = point->y;
 				vertex->unk = scaleRatio(Nitro::Math_func_01ffc984(*distance, total), span) + offset;
-				point++;
 				distance++;
 				vertex++;
+				point++;
 			} while (point < curveEnd - 1);
 		}
 		start += lengths[0];
@@ -350,7 +355,7 @@ UnkVec2Entry *func_ov054_02160d10(UnkRope *rope, Vec2_32 *points, Vec2_32 *end, 
 	vertex->pos.x = point->x;
 	vertex->pos.y = point->y;
 	vertex->unk = offset;
-	return vertex + 1;
+	return 1 + vertex;
 }
 
 void func_ov054_02160f00(UnkChain *chain, Vec3_32 *position, Vec2_32 *points, Vec2_32 *end, s32 *lengths, UnkChainVertex *vertices, s32 offset)
@@ -375,19 +380,23 @@ void func_ov054_02161288(void *, UnkChainVertex *first, UnkChainVertex *last)
 
 UnkChainVertex *func_ov054_021612c8(UnkChain *chain, Vec2_32 *points, Vec2_32 *end, s32 *lengths, UnkChainVertex *vertex)
 {
-	UnkChainVertex *previous = NULL;
-	s32 offset = 0;
-	s32 start = offset - lengths[0];
-	offset <<= 1;
+	u32 start;
+	s32 offset;
+	offset = 0;
+	s32 *distance;
 	Vec2_32 *point;
+	UnkChainVertex *previous;
+	start = offset - lengths[0];
+	previous = NULL;
+	offset <<= 1;
 	s32 total;
 	do {
-		Vec2_32 *curveEnd = func_ov010_020f4800(points, points + 3, chain->curve, 8, 0x200);
-		s32 span = lengths[0] + lengths[1];
-		point = chain->curve;
+		Vec2_32 *curveEnd = func_ov010_020f4800(points, 3 + points, chain->curve, 8, 0x200);
 		Vec2_32 *next = point + 1;
+		s32 span = lengths[0] + lengths[1];
 		total = 0;
-		s32 *distance = chain->distances;
+		point = chain->curve;
+		distance = chain->distances;
 		while (next < curveEnd) {
 			total += func_02045ddc(point, &next->x);
 			*distance++ = total;
@@ -426,7 +435,7 @@ UnkChainVertex *func_ov054_021614c8(UnkChain *chain, UnkChainVertex *vertex, Vec
 		*previous = vertex;
 		vertex->distance = distance;
 		vertex++;
-	} else if (func_ov054_02161540(chain, &(*previous)->point, point)) {
+	} else if (func_ov054_02161540(chain, point, &(*previous)->point)) {
 		vertex->point.x = point->x;
 		vertex->point.y = point->y;
 		*previous = vertex;
@@ -436,12 +445,12 @@ UnkChainVertex *func_ov054_021614c8(UnkChain *chain, UnkChainVertex *vertex, Vec
 	return vertex;
 }
 
-bool func_ov054_02161540(void *, Vec2_32 *first, Vec2_32 *second)
+s32 func_ov054_02161540(void *, Vec2_32 *first, Vec2_32 *second)
 {
 	Vec2_32 difference = func_02045fb8(second, &first->x);
 	difference.x += 0x80;
-	difference.y += 0x80;
 	difference.x >>= 8;
+	difference.y += 0x80;
 	difference.y >>= 8;
 	return difference.x | difference.y;
 }
@@ -464,17 +473,15 @@ void func_ov054_0216160c(UnkSwingRope *rope, u8 segments, s32 width)
 
 Vec2_32 *func_ov054_02161664(UnkSwingRope *rope, s32 count)
 {
+	Vec2_32 *control;
 	Vec2_32 *point = rope->points;
-	Vec2_32 *control = rope->controls;
+	control = rope->controls;
 	point->x = control->x;
 	point->y = control->y;
 	point++;
 	Vec2_32 *last = point + count - 1;
 	do {
-		point->x = control->x;
-		point->y = control->y;
-		point++;
-		control++;
+		*point++ = *control++;
 	} while (point < last);
 	Vec2_32 delta = func_02045fb8(control, &control[-1].x);
 	delta.x <<= 1;
@@ -490,8 +497,8 @@ void func_ov054_0216171c(UnkSwingRope *rope, s32 count)
 	s32 *length = rope->lengths;
 	*length = 0;
 	length++;
-	s32 *last = length + count - 1;
 	s32 *source = rope->controlLengths;
+	s32 *last = length + count - 1;
 	do {
 		*length++ = *source++;
 	} while (length < last);
@@ -516,17 +523,15 @@ void func_ov054_021617c8(UnkSwingChain *chain)
 
 Vec2_32 *func_ov054_021617fc(UnkSwingChain *chain, s32 count)
 {
+	Vec2_32 *control;
 	Vec2_32 *point = chain->points;
-	Vec2_32 *control = chain->controls;
+	control = chain->controls;
 	point->x = control->x;
 	point->y = control->y;
 	point++;
 	Vec2_32 *last = point + count - 1;
 	do {
-		point->x = control->x;
-		point->y = control->y;
-		point++;
-		control++;
+		*point++ = *control++;
 	} while (point < last);
 	Vec2_32 delta = func_02045fb8(control, &control[-1].x);
 	delta.x <<= 1;
@@ -542,8 +547,8 @@ void func_ov054_021618b4(UnkSwingChain *chain, s32 count)
 	s32 *length = chain->lengths;
 	*length = 0;
 	length++;
-	s32 *last = length + count - 1;
 	s32 *source = chain->controlLengths;
+	s32 *last = length + count - 1;
 	do {
 		*length++ = *source++;
 	} while (length < last);
