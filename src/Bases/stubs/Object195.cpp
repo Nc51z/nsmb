@@ -63,6 +63,9 @@ bool Object195::func_ov090_021801f4()
 
 bool Object195::func_ov090_0217ff28()
 {
+	u16 phase;
+	u8 height;
+	u32 random;
 	if (this->stateStep == 0) {
 		this->stateStep++;
 		this->velocity.x = 0;
@@ -93,8 +96,8 @@ bool Object195::func_ov090_0217ff28()
 				this->velocity.x = -this->velocity.x;
 			}
 		}
-		u16 phase = this->phaseSpeed + this->phase;
 		u8 crossed = 0;
+		phase = this->phaseSpeed + this->phase;
 		if (this->phaseSide) {
 			if (phase >= 0x8000) {
 				phase = 0;
@@ -107,9 +110,13 @@ bool Object195::func_ov090_0217ff28()
 			}
 		}
 		if (crossed) {
-			u32 random = this->random() >> 16;
+			random = this->random() >> 16;
 			this->phaseSide = (random >> 4) & 1;
-			phase = this->phaseSide ? 0 : 0x8000;
+			if (this->phaseSide) {
+				phase = 0;
+			} else {
+				phase = 0x8000;
+			}
 			u16 tilt;
 			if (this->swingMode == 0) {
 				if (this->_2cc == 0) {
@@ -131,15 +138,13 @@ bool Object195::func_ov090_0217ff28()
 				u8 height = this->baseSwing >> 1;
 				this->swingHeight = height << 12;
 			} else {
-				u8 full = (random >> 1) & 1;
-				u8 kind = (random >> 8) & 3;
-				if (full) {
+				if ((u8)((random >> 1) & 1)) {
 					this->swingHeight = this->baseSwing << 12;
 				} else {
-					u8 height = this->baseSwing >> 1;
+					height = this->baseSwing >> 1;
 					this->swingHeight = height << 12;
 				}
-				switch (kind) {
+				switch ((u8)((random >> 8) & 3)) {
 				case 0:
 				case 2:
 					tilt = this->baseTilt;
@@ -165,11 +170,14 @@ s32 Object195::onCreate()
 		this->followsPath = (settings >> 28) & 1;
 		this->_3e4 = (settings >> 31) & 1;
 		this->direction = 0;
-		this->speeds[0] = ((u64)(this->speedSetting << 12) * 0x400 + 0x800) >> 12;
-		this->speeds[1] = -this->speeds[0];
+		s32 speed = ((u64)(this->speedSetting << 12) * 0x400 + 0x800) >> 12;
+		this->speeds[0] = speed;
+		this->speeds[1] = -speed;
 		if (this->followsPath) {
-			Vec2_32 point(this->position.x, this->position.y);
-			func_ov010_020ea18c(&this->path, &point, this->speeds[0], 0);
+			{
+				Vec2_32 point(this->position.x, this->position.y);
+				func_ov010_020ea18c(&this->path, &point, speed, 0);
+			}
 			func_ov010_020ea010(&this->path);
 		} else {
 			this->minVelocity.x = this->speeds[this->direction];
