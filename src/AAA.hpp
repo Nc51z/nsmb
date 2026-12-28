@@ -64,8 +64,12 @@ void func_02061958(u32);
 void func_02061474(u32);
 void func_02060d78(u32, u32, u32);
 void func_02066edc(u32, void *, u32);
+void func_02066e98(u32, void *, u32);
+void func_02066eac(const void *, void *, u32);
+void func_02062418(void *);
 void *func_02062264();
 void func_020622ec(void*, u32, u32);
+void func_02062418(void *);
 } // namespace Nitro
 
 
@@ -251,6 +255,7 @@ class Fader
 	void func_02007bd8();
 	void func_02007bfc();
 	void func_02007c44();
+	void step();
 };
 extern Fader GlobalFader;
 
@@ -583,9 +588,9 @@ extern u32 data_02085a88;
 u32 func_02011d40();
 void func_02011e3c(u32);
 void func_020131fc(u32, u32);
-void func_02012e08(u32, u32, Save *);
+u32 func_02012e08(u32, u32, Save *);
 u32 func_02012934(u32);
-void func_02012ee0(u32, Save *);
+u32 func_02012ee0(u32, Save *);
 void func_0200a42c(s32 *value, s32 count);
 void func_0200a3d0(s32 *value, s32 count);
 u32 func_02011e7c(u32, u32);
@@ -650,10 +655,17 @@ struct UnkStage_0208b168 {
 	u16 _1c;
 	u16 _1e;
 };
+struct UnkPathNode_0208b168 {
+	s16 x;
+	s16 y;
+	u8 _4[0xc];
+};
 struct Unk_0208b168 {
 	UnkStage_0208b168 *_0;
 	u8 _4[0x14];
 	UnkEntry_0208b168 *entries;
+	u8 _1c[0x10];
+	UnkPathNode_0208b168 *nodes;
 };
 extern u32 data_ov000_020c1f60[2];
 void func_0201d954(PlatformManager *, u32);
@@ -721,7 +733,28 @@ struct UnkRect32 {
 	s32 w;
 	s32 h;
 };
-bool func_0201f184(u8, UnkRect32 *);
+struct UnkView_0201f184 {
+	u16 x;
+	u16 y;
+	u16 w;
+	u16 h;
+};
+UnkView_0201f184 *func_0201f184(u8, UnkRect32 *);
+// Camera limits given to func_ov000_020b2074 and func_ov000_020b3124
+struct Unk_ov000_020b2074 {
+	s16 left; // 0x0
+	s16 right; // 0x2
+	s16 top; // 0x4
+	s16 bottom; // 0x6
+	s16 _8; // 0x8
+	s16 _a; // 0xa
+	u16 viewTop; // 0xc
+	u16 viewBottom; // 0xe
+	u16 viewLeft; // 0x10
+	u16 viewRight; // 0x12
+	u16 flags; // 0x14
+};
+NTR_SIZE_GUARD(Unk_ov000_020b2074, 0x16);
 extern u32 data_ov000_020ca8d0;
 struct UnkEntry_020ca32c {
 	u32 id;

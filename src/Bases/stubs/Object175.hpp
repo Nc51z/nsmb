@@ -11,7 +11,10 @@ public:
 	u8 _pad0[0x4];
 	RotatingPlatform rotatingPlatform[3]; // 0x4b8
 	Vec3_32 _608; // 0x608
-	u8 _pad_618[0x9];
+	s32 _618; // 0x618
+	s16 _61c; // 0x61c
+	s16 _61e; // 0x61e
+	u8 _620; // 0x620
 	u8 _621; // 0x621
 	u8 _pad_622[0x2];
 
@@ -24,6 +27,16 @@ public:
 
 	virtual bool onHeapCreated();
 	static bool loadResources();
+
+	virtual s32 onRender();
+	virtual bool onUpdate_0();
+	virtual s32 onCreate();
+	void func_ov086_0217df4c();
+	void func_ov086_0217e020();
+	void func_ov086_0217e1a4();
+	void func_ov086_0217e054();
+	void func_ov086_0217e0dc();
+	void func_ov086_0217e214(u32);
 };
 NTR_SIZE_GUARD(Object175, 0x624);
 

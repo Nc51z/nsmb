@@ -7,9 +7,14 @@
 // MainProfileTable slot 127  |  ov071  |  profile @ 0x02179880
 class Object127 : public StageEntity {
 public:
+	typedef bool (Object127::*StateFunction)(u32);
+
 	ModelAnm _3f4;
 	Animation _49c;
-	u8 _pad_4bc[0xe];
+	u8 _pad_4bc[0x4];
+	StateFunction updateFunction; // 0x4c0
+	s8 updateStep; // 0x4c8
+	u8 _pad_4c9[0x1];
 	s8 _4ca; // 0x4ca
 	u8 _pad_4cb[0x5];
 	s32 _4d0; // 0x4d0
@@ -29,6 +34,8 @@ public:
 	void func_ov071_02178534();
 	void func_ov071_02178550();
 	void func_ov071_021785b8();
+
+	bool switchState(StateFunction, u32);
 };
 
 extern ActorProfile Object127_Profile;

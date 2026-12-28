@@ -9,6 +9,7 @@ public:
 	inline Object51() {};
 	inline ~Object51() {};
 };
+NTR_SIZE_GUARD(Object51, 0x48c);
 
 extern ActorProfile Object51_Profile;
 

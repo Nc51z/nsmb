@@ -7,7 +7,7 @@ class PlayerBase;
 
 namespace Nitro
 {
-void func_02059e90(void *, u32);
+void func_02059e90(Ns3dModelData *, u32);
 } // namespace Nitro
 
 // Piece of the broken Object131, drawn with one of its models

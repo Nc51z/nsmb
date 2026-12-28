@@ -19,6 +19,11 @@ void Object43::pendingDestroy()
 {
 }
 
+bool Object43::func_ov019_021364e0()
+{
+	return (this->*_744)();
+}
+
 void *Object43::create()
 {
 	return new Object43();

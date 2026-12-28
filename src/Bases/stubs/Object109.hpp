@@ -9,7 +9,11 @@ class Object109 : public StageEntity {
 public:
 	Model _3f4;
 	Animation _484;
-	u8 _pad0[0xc];
+	s32 _4a4; // 0x4a4
+	s16 _4a8; // 0x4a8
+	s16 _4aa; // 0x4aa
+	u8 _4ac; // 0x4ac
+	u8 _pad_4ad[0x3];
 	
 	static void *create();
 	inline Object109() {};
@@ -22,6 +26,12 @@ public:
 	void func_ov070_02177314();
 
 	virtual bool onHeapCreated();
+
+	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
+	virtual s32 onRender();
+	virtual bool onUpdate_0();
+	virtual s32 onCreate();
+	void func_ov070_02177108(u16);
 };
 
 extern ActorProfile Object109_Profile;

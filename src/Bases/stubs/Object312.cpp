@@ -38,3 +38,66 @@ void *Object312::create()
 
 // 0x020db0b0
 ActorProfile Object312_Profile = { Object312::create, 312, 303, Object312::loadResources };
+
+void Object312::func_ov009_020d8cf4(s32 id, u32 animID)
+{
+	if (id == this->_1cc && animID == this->model.animID) {
+		return;
+	}
+	this->_1cc = id;
+	this->model.init(animID, 0x40000000, 0x1000, 0);
+}
+
+s32 Object312::onCreate()
+{
+	return this->prepareResourcesSafe(0x80, Memory_gameHeap);
+}
+
+bool Object312::onHeapCreated()
+{
+	if (this->settings == 0) {
+		void *bmd = FS::Cache::getFile(0x5c7);
+		void *bca = FS::Cache::getFile(0x5c6);
+		if (!this->model.create(bmd, bca, 0, 0, 0)) {
+			return false;
+		}
+	} else {
+		void *bmd = FS::Cache::getFile(0x5c8);
+		void *bca = FS::Cache::getFile(0x5c6);
+		if (!this->model.create(bmd, bca, 0, 0, 0)) {
+			return false;
+		}
+	}
+	return true;
+}
+
+s32 Object312::onUpdate()
+{
+	CutsceneFlag flag = this->cutscene->_ec;
+	if (flag.value == 0) {
+		this->position.z = -0xc8000;
+	} else {
+		this->position.z = 0xc8000;
+	}
+	this->model.update();
+	switch (this->model.animID) {
+	case 1:
+	case 2:
+		if (this->model.finished()) {
+			this->model.init(0, 0, 0x1000, 0);
+			this->_1cc = 0;
+		}
+		break;
+	}
+	return 1;
+}
+
+s32 Object312::onRender()
+{
+	Vec3_32 pos = this->position;
+	pos.x -= this->cutscene->_44;
+	MTX::setTranslation(Game_modelMatrix, pos);
+	this->model.matrix = Game_modelMatrix;
+	this->model.render(&this->scale);
+	return 1;
+}

@@ -21,7 +21,7 @@ extern Vec3_32 data_ov000_020caed8[];
 namespace Nitro
 {
 void Math_func_01ffbcac(const Vec3_32s *, const Mat4x3 *, Vec3_32s *);
-void func_02059e90(void *, u32);
+void func_02059e90(Ns3dModelData *, u32);
 void func_020626c4(u32, u32, u32, u32);
 } // namespace Nitro
 

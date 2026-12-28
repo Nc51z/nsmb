@@ -6,6 +6,8 @@
 // MainProfileTable slot 116  |  ov043  |  profile @ 0x02148b08
 class Object116 : public StageEntity {
 public:
+	typedef bool (Object116::*StateFunction)(u32);
+
 	ModelAnm _3f4; // 0x3f4
 	ModelAnm _49c; // 0x49c
 	ModelAnm _544; // 0x544
@@ -21,11 +23,16 @@ public:
 	Vec3_32 _9e4[7]; // 0x9e4
 	Vec3_16 _a54[7]; // 0xa54
 	Vec3_32 _aa8; // 0xaa8
-	u8 _pad2[0x18];
+	StateFunction updateFunction; // 0xab8
+	s16 updateStep; // 0xac0
+	u8 _pad_ac2[0xe];
 
 	static void *create();
 	inline Object116() {};
 	inline ~Object116() {};
+
+	bool switchState(StateFunction, u32);
+	void updateState(u32);
 };
 NTR_SIZE_GUARD(Object116, 0xad0);
 

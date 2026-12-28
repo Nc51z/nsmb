@@ -1,33 +1,19 @@
 #include "Scene.hpp"
-
-class UnknownClass {
-	public:
-	u32 _pad0;
-	UnknownClass();
-	~UnknownClass();
-
-	void func_020144bc(u32, u32, u32);
-	u32 func_020141c0(u32);
-	void func_020145f8(u32, u32);
-	void func_020144a8();
-	void func_0201443c();
-	u32 func_020141b8();
-};
+#include "../unknown/Unk_02014820.hpp"
 
 class CorruptedFileScene : public Scene
 {
       public:
 	static ObjectProfile Profile;
 
-	UnknownClass _64;
-    u8 _pad0[0x74];
+	Unk_02014820 _64;
 	void* bmg;
-    u8 _pad1[0x4];
+	u32 _e0;
 	u32 _e4;
 	s32 _e8;
 	u32 _ec;
 	u32 _f0;
-	u32 _f4;
+	s32 _f4;
 
 	CorruptedFileScene();
 	~CorruptedFileScene();
@@ -44,6 +30,7 @@ class CorruptedFileScene : public Scene
 	void func_ov005_020cc664();
 	void func_ov005_020cc5bc();
 	void func_ov005_020cc4a4();
+	u32 func_ov005_020cc404();
 	void func_ov005_020cc314();
 	void func_ov005_020cc3a4(u32);
 	void func_ov005_020cc2e0();

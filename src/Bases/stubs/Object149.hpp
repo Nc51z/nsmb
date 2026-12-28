@@ -6,11 +6,15 @@
 // MainProfileTable slot 149  |  ov026  |  profile @ 0x0213d878
 class Object149 : public StageEntity {
 public:
+	typedef bool (Object149::*StateFunction)();
+
 	ModelAnm modelAnm; // 0x3f4
 	Animation animation; // 0x49c
-	u8 _pad0[0x10];
+	StateFunction updateFunction; // 0x4bc
+	StateFunction prevFunction; // 0x4c4
 	Vec3_32 _4cc; // 0x4cc
-	u8 _pad_4dc[0x18];
+	u8 _pad_4dc[0x17];
+	s8 updateStep; // 0x4f3
 	u8 _4f4; // 0x4f4
 	u8 _pad_4f5[0x3];
 
@@ -27,6 +31,9 @@ public:
 
 	virtual bool _01();
 	virtual bool onHeapCreated();
+
+	bool switchState(StateFunction);
+	void updateState();
 };
 NTR_SIZE_GUARD(Object149, 0x4f8);
 
