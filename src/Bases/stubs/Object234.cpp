@@ -1,7 +1,7 @@
 #include "Object234.hpp"
 #include "../Player/PlayerBase.hpp"
 
-extern "C" void func_ov101_02185650(void *, s32);
+extern "C" void func_02012314(u32, Vec3_32 *);
 extern "C" s8 func_ov101_02185d8c(u32);
 extern s16 data_ov101_0218727c[];
 extern s16 data_ov101_02187284[];
@@ -30,7 +30,7 @@ bool Object234::loadResources()
 
 bool Object234::onUpdate_0()
 {
-	func_ov101_02185650(this, 0);
+	this->updateState(0);
 	this->destroyInactive(0);
 	this->collider.updatePosition();
 	return true;
@@ -127,4 +127,38 @@ Object234::Object234()
 	this->state = none;
 	this->_5d0 = none;
 	this->type = func_ov101_02185d8c(this->settings);
+}
+
+bool Object234::switchState(StateFunc function, u32 arg)
+{
+	if (this->state != function) {
+		if (this->state) {
+			this->stateStep = -1;
+			(this->*state)(arg);
+		}
+		this->_5d0 = this->state;
+		this->state = function;
+		this->stateStep = 0;
+		(this->*state)(arg);
+	}
+	return true;
+}
+
+void Object234::updateState(u32 arg)
+{
+	if (!this->state) {
+		this->switchState(&Object234::animate, 0);
+	}
+	(this->*state)(arg);
+}
+
+bool Object234::animate(u32)
+{
+	if (this->stateStep == 0) {
+		this->stateStep++;
+	} else if (this->stateStep != -1) {
+		this->animationCtrl.update();
+		func_02012314(0x87, &this->position);
+	}
+	return true;
 }
