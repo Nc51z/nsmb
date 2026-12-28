@@ -5,7 +5,7 @@
 #include "../unknown/Unk_02014820.hpp"
 
 struct TableEntry_020e2dfc {
-	u16 (*check)();
+	u32 (*check)();
 	void* _4;
 };
 
@@ -134,8 +134,8 @@ void func_ov008_020cdbd0();
 u8* func_ov008_020cdc30(u32 messageID, BOOL, void* bmg);
 u8 func_ov008_020cdcac(u32);
 void func_ov008_020cdccc(u32 world);
-void func_ov008_020cdcf8();
-void func_ov008_020cddd8();
+s32 func_ov008_020cdcf8();
+s32 func_ov008_020cddd8();
 s32 func_ov008_020cdec0();
 s32 func_ov008_020cdf9c();
 void func_ov008_020ce0a0();
@@ -208,8 +208,8 @@ WM::NodeLink* func_ov008_020cda94(u32 world, u32 node) {
 
 bool func_ov008_020cdab8(u32 world) {
 
-	u8 count = WM::worlds[world].nodeCount;
 	WM::Node* node = WM::worlds[world].nodes;
+	u8 count = WM::worlds[world].nodeCount;
 	for (u8 i = 0; i < count; i++, node++) {
 		if (node->flag & WM::NF_Final) {
 			if ((u8)(save.game.nodeStates[world][i] & WM::NS_Completed)) {
@@ -245,7 +245,13 @@ void func_ov008_020cdb70(u32 type, u32 selection) {
 
 void func_ov008_020cdbd0() {
 
-	u8* message = func_ov008_020cdc30(data_ov008_020e64ec[data_ov008_020ee374][data_ov008_020ee380], data_ov008_020ee374 != 0, data_ov008_020ee3f4);
+	u8 page = data_ov008_020ee374;
+	u32 id = data_ov008_020e64ec[page][data_ov008_020ee380];
+	BOOL centered = FALSE;
+	if (page != 0) {
+		centered = TRUE;
+	}
+	u8* message = func_ov008_020cdc30(id, centered, data_ov008_020ee3f4);
 	if (message != NULL) {
 		message[0x14e] = 11;
 	}
@@ -255,9 +261,7 @@ void func_ov008_020cdbd0() {
 u8* func_ov008_020cdc30(u32 messageID, BOOL centered, void* bmg) {
 
 	data_ov008_020ee3a4 = 1;
-	if (WM::dialogMsgID == messageID) {
-		return NULL;
-	}
+	u8* result = NULL; if (WM::dialogMsgID != messageID) {
 	WM::dialogMsgID = messageID;
 	if (centered) {
 		data_ov008_020ee58c.func_02014254();
@@ -265,7 +269,7 @@ u8* func_ov008_020cdc30(u32 messageID, BOOL centered, void* bmg) {
 		data_ov008_020ee58c.func_02014268();
 	}
 	u32 id = messageID;
-	return data_ov008_020ee58c.func_020146d0(bmg, &id);
+	result = data_ov008_020ee58c.func_020146d0(bmg, &id); } return result;
 
 }
 
@@ -281,7 +285,7 @@ void func_ov008_020cdccc(u32 world) {
 
 }
 
-void func_ov008_020cdcf8() {
+s32 func_ov008_020cdcf8() {
 
 	s32 unlocked = 0;
 	s32 total = 0;
@@ -289,8 +293,8 @@ void func_ov008_020cdcf8() {
 	s32 signsTotal = 0;
 
 	for (u8 world = 0; world < 8; world++) {
-		u8 count = WM::worlds[world].pathCount;
 		WM::Path* path = WM::worlds[world].paths;
+		u8 count = WM::worlds[world].pathCount;
 		for (u8 i = 0; i < count; i++, path++) {
 			u8 flag = path->flag;
 			if (!(flag & 0xc0)) {
@@ -315,10 +319,11 @@ void func_ov008_020cdcf8() {
 	if (signsUnlocked == signsTotal) {
 		save.game.completion |= 4;
 	}
+	return unlocked;
 
 }
 
-void func_ov008_020cddd8() {
+s32 func_ov008_020cddd8() {
 
 	s32 completed = 0;
 	s32 total = 0;
@@ -326,8 +331,8 @@ void func_ov008_020cddd8() {
 	s32 cannonsTotal = 0;
 
 	for (u8 world = 0; world < 8; world++) {
-		u8 count = WM::worlds[world].nodeCount;
 		WM::Node* node = WM::worlds[world].nodes;
+		u8 count = WM::worlds[world].nodeCount;
 		for (u8 i = 0; i < count; i++, node++) {
 			if (node->flag & WM::NF_StarCoins) {
 				total++;
@@ -345,12 +350,13 @@ void func_ov008_020cddd8() {
 	}
 
 	if (completed != total) {
-		return;
+		return completed;
 	}
 	save.game.completion |= 1;
 	if (cannonsCompleted == cannonsTotal) {
 		save.game.completion |= 0x100;
 	}
+	return completed;
 
 }
 
@@ -361,8 +367,8 @@ s32 func_ov008_020cdec0() {
 	s32 total = 0;
 
 	for (u8 world = 0; world < 8; world++) {
-		u8 count = WM::worlds[world].pathCount;
 		WM::Path* path = WM::worlds[world].paths;
+		u8 count = WM::worlds[world].pathCount;
 		for (u8 i = 0; i < count; i++, path++) {
 			if (path->flag & WM::PF_Sign) {
 				if ((u8)(save.game.pathStates[world][i] & WM::PS_Unlocked)) {
@@ -401,8 +407,8 @@ s32 func_ov008_020cdf9c() {
 	for (u8 world = 0; world < 8; world++) {
 		s32 worldCollected = 0;
 		s32 worldTotal = 0;
-		u8 count = WM::worlds[world].nodeCount;
 		WM::Node* node = WM::worlds[world].nodes;
+		u8 count = WM::worlds[world].nodeCount;
 		for (u8 i = 0; i < count; i++, node++) {
 			if (node->flag & WM::NF_StarCoins) {
 				u8 state = save.game.nodeStates[world][i];
@@ -1051,9 +1057,7 @@ s32 WorldmapScene::onRender() {
 			} else {
 				this->scaleAngle = 0xe434;
 			}
-			s64 scale = _FixedSin(this->scaleAngle);
-			scale = scale * 0x260 + 0x800;
-			this->scale.set((s32)(scale >> 12) + 0x1180);
+			this->scale.set(_FixedMul(_FixedSin(this->scaleAngle), 0x260) + 0x1180);
 			Layout::drawCellMain(10, data_ov053_0216e744, 0, 0, 0, &this->scale, 0, NULL, 0, 0, 0);
 		}
 	}
@@ -1134,19 +1138,19 @@ void Unk_ov008_020d0614::func_ov008_020d0614() {
 }
 
 extern "C" {
-u16 func_ov008_020d0620() {
+u32 func_ov008_020d0620() {
 	return pressedKeys() & 0x200;
 }
 
-u16 func_ov008_020d0644() {
+u32 func_ov008_020d0644() {
 	return pressedKeys() & 0x100;
 }
 
-u16 func_ov008_020d0668() {
+u32 func_ov008_020d0668() {
 	return pressedKeys() & 0x400;
 }
 
-u16 func_ov008_020d068c() {
+u32 func_ov008_020d068c() {
 	return pressedKeys() & 0x800;
 }
 }
@@ -1400,9 +1404,7 @@ void Unk_ov008_020d1478::func_ov008_020d12ac() {
 			this->count = 0;
 		}
 		if (this->timer == 0) {
-			s64 amplitude = this->amplitude;
-			amplitude = amplitude * 0xf5c + 0x800;
-			this->amplitude = (s32)(amplitude >> 12);
+			this->amplitude = _FixedMul(this->amplitude, 0xf5c);
 			this->count++;
 		}
 		if (!data_ov008_020ee414) {
@@ -1447,8 +1449,8 @@ void Unk_ov008_020d1478::func_ov008_020d12ac() {
 
 void Unk_ov008_020d1478::func_ov008_020d1478(u32 mode) {
 
-	this->scale = 0x1000;
 	this->amplitude = 0x333;
+	this->scale = 0x1000;
 	this->angle = 0;
 	this->timer = 30;
 	this->mode = mode;

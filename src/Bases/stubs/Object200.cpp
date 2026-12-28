@@ -1,4 +1,13 @@
 #include "Object200.hpp"
+#include "../Player/PlayerBase.hpp"
+
+// Rider list of a platform
+struct PlatformRider200 {
+	u8 _pad_00[0x4];
+	PlayerBase *player; // 0x4
+	u8 _pad_08[0x4];
+	PlatformRider200 *next; // 0xc
+};
 
 extern "C" void func_ov116_0218c7c0(void *, Vec3_32 *, Vec2_32 *, Vec2_32 *, Vec2_32 *);
 extern "C" void func_ov116_0218c844(void *);
@@ -197,6 +206,103 @@ void Object200::func_ov116_0218d200()
 			this->_1bc0[i] = limit2;
 		}
 	}
+}
+extern s32 data_ov116_0218ef14[];
+extern s32 data_ov116_0218ef1c[];
+extern s32 data_ov116_0218ef24[];
+extern s32 data_ov116_0218ef2c[];
+extern s32 data_ov116_0218ef34[];
+extern s32 data_ov116_0218ef40[];
+extern s32 data_ov116_0218ef54[];
+extern s32 data_ov116_0218ef70[];
+
+static inline bool isPowerup(PlayerBase *player, s32 powerup)
+{
+	return player->powerup == powerup;
+}
+
+void Object200::func_ov116_0218d298()
+{
+	u8 pressed[2] = { 0, 0 };
+	s32 i = 0;
+	do {
+		for (PlatformRider200 *rider = (PlatformRider200 *)this->segmentPlatform[i].manager; rider != NULL; rider = rider->next) {
+			PlayerBase *player = rider->player;
+			if (player->actorType != 1) {
+				continue;
+			}
+			u32 isPounding = player->_778 & 0x800000;
+			if (isPowerup(player, 4) && isPounding == 0) {
+				player->_784 |= 0x10;
+				continue;
+			}
+			s8 playerID = player->linked_player;
+			if ((u32)playerID >= 2) {
+				continue;
+			}
+			pressed[playerID] = 1;
+			if (this->_1cd0[playerID] == 0) {
+				player->func_ov011_0212bf00();
+			}
+			s32 bottom;
+			s32 bottomEnd;
+			s32 *bottomOffsets;
+			s32 top;
+			s32 topEnd;
+			s32 *topOffsets;
+			bottom = i;
+			top = i;
+			if (isPowerup(player, 3)) {
+				bottom -= 2;
+				top -= 1;
+				bottomOffsets = data_ov116_0218ef54;
+				bottomEnd = bottom + 7;
+				topOffsets = data_ov116_0218ef70;
+				topEnd = top + 7;
+			} else if (isPowerup(player, 4)) {
+				bottomOffsets = data_ov116_0218ef2c;
+				bottomEnd = bottom + 2;
+				topOffsets = data_ov116_0218ef14;
+				topEnd = top + 2;
+			} else if (isPowerup(player, 0)) {
+				bottom -= 1;
+				bottomOffsets = data_ov116_0218ef34;
+				bottomEnd = bottom + 3;
+				topOffsets = data_ov116_0218ef1c;
+				topEnd = top + 2;
+			} else {
+				bottom -= 2;
+				bottomOffsets = data_ov116_0218ef40;
+				bottomEnd = bottom + 5;
+				topOffsets = data_ov116_0218ef24;
+				topEnd = top + 2;
+			}
+			for (; bottom < bottomEnd; bottom++) {
+				if (bottom > 2 && bottom < this->_1ce4 - 1) {
+					s32 offset = *bottomOffsets;
+					this->_1bc0[bottom] = offset;
+					if (isPounding != 0) {
+						this->_1284[bottom].y = offset;
+					}
+				}
+				bottomOffsets++;
+			}
+			for (; top < topEnd; top++) {
+				if (top > 2 && top < this->_1ce4 - 1) {
+					s32 offset = *topOffsets;
+					this->_1c48[top] = offset;
+					if (isPounding != 0) {
+						this->_141c[top].y = offset;
+					}
+				}
+				topOffsets++;
+			}
+		}
+		i++;
+	} while (i < this->_1ce4 + 1);
+	u8 *flags = this->_1cd0;
+	flags[0] = pressed[0];
+	flags[1] = pressed[1];
 }
 
 void Object200::func_ov116_0218d528()

@@ -2014,7 +2014,7 @@ data_ov010_02124f04 kind:data(any) addr:0x02124f04
 data_ov010_02124f20 kind:data(any) addr:0x02124f20
 data_ov010_02124f3c kind:data(any) addr:0x02124f3c
 data_ov010_02124f58 kind:data(any) addr:0x02124f58
-data_ov010_02124f7c kind:data(any) addr:0x02124f7c
+_ZTV11StageEffect kind:data(any) addr:0x02124f74
 Object49_Profile kind:data(any) addr:0x02125088
 _ZTV8Object49 kind:data(any) addr:0x02125094
 @1 kind:data(any) addr:0x021251a8 local

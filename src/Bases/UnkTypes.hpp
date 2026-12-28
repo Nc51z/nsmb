@@ -293,7 +293,7 @@ NTR_SIZE_GUARD(Unk_ov010_02127324, 0x484);
 
 class Unk_ov091_0217e228 : public StageEntity {
 public:
-	u8 _pad0[0x84];
+	s32 heights[33]; // 0x3f4
 	SegmentPlatform segmentPlatform[32]; // 0x478
 
 	inline Unk_ov091_0217e228() {};
@@ -310,9 +310,29 @@ public:
 };
 NTR_SIZE_GUARD(Unk_ov010_020fa800, 0x30);
 
+struct UnkRoundRider;
+
+// Round platform
 class Unk_0201b4dc {
 public:
-	u32 _pad[0x23];
+	u8 _pad_00[0x10];
+	UnkRoundRider *riders; // 0x10
+	u8 _pad_14[0x28];
+	s32 speed; // 0x3c
+	u8 _pad_40[0xe];
+	u16 flags; // 0x4e
+	u8 _pad_50[0x5];
+	u8 _55; // 0x55
+	u8 _pad_56[0x6];
+	s32 x; // 0x5c
+	s32 y; // 0x60
+	u8 _pad_64[0x28];
+
+	inline void setPosition(s32 newX, s32 newY)
+	{
+		x = newX;
+		y = newY;
+	}
 
 	Unk_0201b4dc();
 	~Unk_0201b4dc();
@@ -321,10 +341,13 @@ NTR_SIZE_GUARD(Unk_0201b4dc, 0x8c);
 
 class Unk_ov088_0217e550 {
 public:
-	u32 _pad[0xd];
+	Texture texture; // 0x000
+	u8 _pad_08[0x18];
+	Vec3_32 _020; // 0x020
+	u8 _pad_30[0x4];
 
-	Unk_ov088_0217e550();
-	~Unk_ov088_0217e550();
+	inline Unk_ov088_0217e550() {};
+	inline ~Unk_ov088_0217e550() {};
 };
 NTR_SIZE_GUARD(Unk_ov088_0217e550, 0x34);
 

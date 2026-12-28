@@ -22,7 +22,6 @@ class PlayerBase : public StageActor
 	u8 _pad10[0xc];
 	s32 _6cc;
 	SpinClass spin;
-	u8 _pad11[0x10];
 	BlendColor _6f4;
 	u8 _pad12[0x17];
 	BlendColor _70c;
@@ -140,7 +139,7 @@ class PlayerBase : public StageActor
 	virtual bool virt_26();
 	virtual bool virt_27(Vec2_32 *);
 	virtual bool virt_28();
-	virtual bool virt_29();
+	virtual bool virt_29(Vec2_32 *, u32);
 	virtual bool virt_30();
 	virtual bool virt_31(StageEntity *);
 	virtual bool virt_32();
@@ -156,16 +155,16 @@ class PlayerBase : public StageActor
 	virtual bool virt_42();
 	virtual bool virt_43();
 	virtual bool virt_44();
-	virtual bool virt_45();
+	virtual bool virt_45(u32);
 	virtual bool virt_46();
-	virtual bool virt_47();
+	virtual bool virt_47(s32, Vec3_16 *, Vec3_32 *);
 	virtual u32 virt_48();
 	virtual u32 virt_49();
 	virtual bool virt_50();
 	virtual bool virt_51();
 	virtual Vec3_32 func_ov011_0212bff0();
 	virtual void func_ov011_0212bfec();
-	virtual void func_ov011_0212bfe8();
+	virtual void func_ov011_0212bfe8(Vec3_32 *);
 	virtual void func_ov011_0212bfe4();
 	virtual bool func_ov011_0212bfdc();
 	virtual bool func_ov011_0212bfd4();
@@ -173,7 +172,7 @@ class PlayerBase : public StageActor
 	virtual bool func_ov011_0212bfc4();
 	virtual void func_ov011_0212bfc0(Vec3_32 *);
 	virtual void func_ov011_0212bfbc();
-	virtual void func_ov011_0212bfb8();
+	virtual void func_ov011_0212bfb8(Vec3_32 *);
 	virtual bool func_ov011_0212bfb0();
 	virtual bool func_ov011_0212bf6c();
 	virtual bool func_ov011_0212bf64();

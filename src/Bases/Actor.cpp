@@ -345,9 +345,9 @@ void Actor::setCalcPositionToPlayerFunction(u32 param_1)
 	data_ov000_020ca858 = data_ov000_020c6c14[param_1];
 }
 
-void Actor::wrapPosition(u32 param_1, u32 param_2, u32 param_3)
+void Actor::wrapPosition(Vec3_32 *position, Vec3_16 *rotation, u32 param_3)
 {
-	(*data_02039968)(param_1, param_3);
+	(*data_02039968)((u32)position, param_3);
 }
 
 bool (*data_ov000_020ca854)(s32, s32);

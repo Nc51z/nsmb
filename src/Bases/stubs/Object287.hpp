@@ -6,10 +6,20 @@
 
 class StageEffect : public StageEntity {
 public:
-	u8 _pad0[0x90];
+	u8 _pad_3f2[0xe];
+	Vec3_32 _400; // 0x400
+	Vec2_32 _410; // 0x410
+	Vec2_32 _41c; // 0x41c
+	Vec2_32 _428; // 0x428
+	Vec2_32 _434; // 0x434
+	Vec2_32 _440; // 0x440
+	Vec2_32 _44c; // 0x44c
+	Vec2_32 _458; // 0x458
+	u8 _pad_464[0x20];
 	StageEffect();
 	~StageEffect() {};
 };
+NTR_SIZE_GUARD(StageEffect, 0x484);
 
 // slot 300  profile @ 0x02124e88
 void *Object300_create();

@@ -18,6 +18,10 @@ public:
 	void func_ov091_0217e0b4();
 	bool func_ov091_0217ddd0();
 	bool func_ov091_0217de04();
+	void func_ov091_0217de34();
+	void func_ov091_0217de70();
+	void func_ov091_0217dec8();
+	virtual s32 onRender();
 };
 NTR_SIZE_GUARD(Object207, 0x127c);
 

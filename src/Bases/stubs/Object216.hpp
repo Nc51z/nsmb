@@ -8,17 +8,26 @@
 // MainProfileTable slot 216  |  ov120  |  profile @ 0x0218dec8
 class Object216 : public StageEntity {
 public:
-	u8 _pad0[0x4];
+	typedef s32 (Object216::*StateFunc)(u32);
+
+	u8 _pad_3f2[0x1];
+	u8 direction_3f3; // 0x3f3
+	s8 isFast; // 0x3f4
 	Model model; // 0x3f8
 	ActiveCollider _488; // 0x488
 	ActiveCollider _538; // 0x538
-	u8 _pad_5e8[0x20];
+	u8 _pad_5e8[0xa];
+	s8 isUnderWater; // 0x5f2
+	u8 group; // 0x5f3
+	s32 origin; // 0x5f4
+	StateFunc _5f8; // 0x5f8
+	StateFunc _600; // 0x600
 	s32 _608; // 0x608
 	s32 _60c; // 0x60c
-	u8 _pad_610[0x4];
+	s32 _610; // 0x610
 	s32 _614; // 0x614
 	s32 _618; // 0x618
-	u8 _pad_61c[0x4];
+	s32 _61c; // 0x61c
 
 	static void *create();
 	inline Object216() {};
@@ -28,6 +37,18 @@ public:
 
 	void func_ov120_0218caa8();
 	bool func_ov120_0218d070();
+	virtual s32 onDestroy();
+	virtual s32 onRender();
+	void func_ov120_0218caf0();
+	void func_ov120_0218ccf8();
+	virtual s32 onCreate();
+	virtual bool onUpdate_0();
+	s32 func_ov120_0218d120(u32 *time, u8 *isStart, u32 frame);
+	void func_ov120_0218d1b8();
+	s32 func_ov120_0218d230(u32 time);
+	s32 func_ov120_0218d26c(u32 time);
+	void func_ov120_0218d2d4();
+	bool func_ov120_0218d5e0();
 
 	s32 func_ov120_0218d250(u32);
 	s32 func_ov120_0218d28c(u32);
@@ -117,10 +138,15 @@ class Unk_ov120_0218d860
 	u8 _0;
 	u8 _1;
 	u32 _4;
-	u32 _8[12];
+	Object216 *_8[12];
 
 	Unk_ov120_0218d860();
 	~Unk_ov120_0218d860();
+
+	bool func_ov120_0218d6cc(Object216 *object);
+	bool func_ov120_0218d71c(Object216 *object);
+	void func_ov120_0218d780();
+	void func_ov120_0218d7e0();
 };
 
 extern Unk_ov120_0218d860 data_ov120_0218e058[3];

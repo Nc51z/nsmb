@@ -1,4 +1,95 @@
 #include "Object226.hpp"
+#include "../Player/PlayerBase.hpp"
+
+namespace Nitro {
+	void func_0205a0d8(Ns3dModelData *, u32, u32);
+}
+extern AcConfig data_ov087_0217f5e0;
+
+static inline bool isPlayer(PlayerBase *actor)
+{
+	return actor->actorType == 1;
+}
+
+static inline bool isMini(PlayerBase *player)
+{
+	return player->powerup == 3;
+}
+
+s32 Object226::onRender()
+{
+	MTX::setTranslation(Game_modelMatrix, this->position.x, this->position.y, this->position.z);
+	MTX::rotateY(Game_modelMatrix, this->rotation.y);
+	MTX::rotateX(Game_modelMatrix, this->rotation.x + 0x800);
+	MTX::rotateZ(Game_modelMatrix, this->rotation.z);
+	this->modelAnm.matrix = Game_modelMatrix;
+	this->modelAnm.render(&this->scale);
+	return 1;
+}
+
+bool Object226::onHeapCreated()
+{
+	void *modelFile = FS::Cache::getFile(0x611);
+	if (!this->modelAnm.create(modelFile, FS::Cache::getFile(0x610), 0, 0, 0)) {
+		return false;
+	}
+	if (!this->animationCtrl.createCtrl(&this->modelAnm.drawable, FS::Cache::getFile(0x612), 0, this->modelAnm.texture)) {
+		return false;
+	}
+	return true;
+}
+
+s32 Object226::onCreate()
+{
+	if (!this->prepareResourcesSafe(0x80, Memory_gameHeap)) {
+		return 0;
+	}
+	this->scale.set(0x1200);
+	this->position.z = 0x100000;
+	Nitro::func_0205a0d8(this->modelAnm.model, 0, 5);
+	Nitro::func_0205a0d8(this->modelAnm.model, 1, 6);
+	this->modelAnm.init(0, 0, 0x800, 0);
+	this->animationCtrl.init(0, 0, 0x800, 0);
+	this->_4e5 = this->settings & 1;
+	this->activeCollider.init(this, data_ov087_0217f5e0, 0);
+	this->activeCollider.link();
+	return 1;
+}
+
+void Object226::func_ov087_0217f388(ActiveCollider *self, ActiveCollider *other)
+{
+	PlayerBase *player = (PlayerBase *)other->owner;
+	StageEntity *entity = (StageEntity *)self->owner;
+	if (!isPlayer(player)) {
+		return;
+	}
+	if (isMini(player)) {
+		self->_1c0 &= ~1;
+		return;
+	}
+	Vec3_32 *playerPosition = &player->position;
+	Vec3_32 *position = &entity->position;
+	s32 playerX = playerPosition->x;
+	s32 x = position->x;
+	s32 distanceX = playerX - x;
+	s32 distanceY = playerPosition->y - position->y;
+	if (distanceX < 0) {
+		distanceX = -distanceX;
+	}
+	s32 limit;
+	if (distanceY > 0) {
+		limit = _FixedMul(distanceY, 0x500) + 0x18000;
+	} else {
+		limit = 0x18000;
+	}
+	if (distanceX > limit) {
+		self->_1c0 &= ~1;
+		return;
+	}
+	s32 accelerationX = playerX < x ? 0xe00 : -0xe00;
+	s32 accelerationY = distanceY < 0x10000 ? -0x3000 : -0x1b00;
+	player->acceleration.set(accelerationX, accelerationY, 0);
+}
 
 extern "C" void func_ov087_0217ee78(void *, s32);
 
@@ -29,4 +120,7 @@ ActorProfile Object226_Profile = { Object226::create, 226, 189, Object226::loadR
 
 Object226::Object226()
 {
+	StateFunc none = NULL;
+	this->state = none;
+	this->_4d0 = none;
 }
