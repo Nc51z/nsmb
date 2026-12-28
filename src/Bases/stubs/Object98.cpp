@@ -534,9 +534,9 @@ static inline bool isGroundPounding(PlayerBase *player)
 
 void Object98::onCollision(ActiveCollider *collider, ActiveCollider *otherCollider)
 {
-	collider->_1c6 |= 2;
 	Object98 *self = (Object98 *)collider->owner;
 	PlayerBase *player = (PlayerBase *)otherCollider->owner;
+	collider->_1c6 |= 2;
 	if (player->actorType == 0) {
 		if (otherCollider->_25 == 1) {
 			self->func_ov023_0213c188(collider);
