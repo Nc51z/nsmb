@@ -1,5 +1,26 @@
 #include "SpinBlock.hpp"
 
+bool SpinBlock::func_ov010_020d9fe4()
+{
+	this->collider.unlink();
+	return true;
+}
+
+s32 SpinBlock::func_ov010_020da300()
+{
+	return this->model.create(FS::Cache::getFile(0xc70d05d6), 0, 0) ? 1 : 0;
+}
+
+extern "C" bool func_ov010_020da9a8()
+{
+	FS::Cache::loadFile(0xc70d05d6, false);
+	return true;
+}
+
+void SpinBlock::func_ov010_020da9cc()
+{
+}
+
 void *SpinBlock::create()
 {
 	return new SpinBlock();
