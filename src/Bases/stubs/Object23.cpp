@@ -1,4 +1,39 @@
 #include "Object23.hpp"
+#include "../Player/PlayerBase.hpp"
+
+extern "C" void func_02043604(s16 *, s32, s32, s32);
+extern s16 data_ov032_02143938[];
+extern s16 data_ov032_02143850[];
+extern s32 data_ov032_021438ac[];
+extern s32 data_ov032_0214390c[];
+extern bool (Object23::*data_ov032_021439b0)(s32);
+
+struct NodeCallbackState {
+	u8 _pad_000[0x4];
+	Ns3dDrawable *drawable; // 0x4
+	u32 flags; // 0x8
+	u8 _pad_00c[0xa2];
+	u8 index; // 0xae
+	u8 _pad_0af[0x5];
+	u32 *matrix; // 0xb4
+};
+inline s32 getNodeIndex(NodeCallbackState *node)
+{
+	return (node->flags & 0x10) != 0 ? node->index : -1;
+}
+extern bool (Object23::*data_ov032_021439b8)(s32);
+extern bool (Object23::*data_ov032_02143970)(s32);
+extern bool (Object23::*data_ov032_02143990)(s32);
+
+extern bool (Object23::*data_ov032_02143998)(s32);
+extern s16 data_ov032_02143854[];
+
+namespace Nitro {
+void Math_func_01ffbcac(const Vec3_32s *, const Mat4x3 *, Vec3_32s *);
+}
+extern bool (Object23::*data_ov032_021439a8)(s32);
+extern bool (Object23::*data_ov032_021439c0)(s32);
+extern Vec3_32s data_ov032_02143870;
 
 void Object23::_21()
 {
@@ -48,6 +83,214 @@ bool Object23::onHeapCreated()
 {
 	void* value = FS::Cache::getFile(0xc71205f1);
 	if (this->modelAnm.create(value, FS::Cache::getFile(0xc71105f0), 0, 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
+void Object23::_22()
+{
+	this->func_ov032_0214353c(data_ov032_021439a8, 0);
+	func_02012398(0x7b, &this->position);
+}
+
+void Object23::func_ov032_021432a8()
+{
+	Mat4x3 matrix;
+	this->modelAnm.getNodeMatrix(6, &matrix);
+	Vec3_32s offset = data_ov032_02143870;
+	Nitro::Math_func_01ffbcac(&offset, &matrix, &this->_4a4);
+	offset.x = 0;
+	offset.y = 0x6000;
+	offset.z = 0;
+	Nitro::Math_func_01ffbcac(&offset, &matrix, &this->_4b4);
+}
+
+bool Object23::func_ov032_021434d4(s32 arg0)
+{
+	if (this->_49c == NULL) {
+		this->func_ov032_0214353c(data_ov032_021439c0, 0);
+	}
+	return (this->*_49c)(arg0);
+}
+
+bool Object23::func_ov032_0214353c(bool (Object23::*arg0)(s32), s32 arg1)
+{
+	if (this->_49c != arg0) {
+		if (this->_49c != NULL) {
+			this->_59b = -1;
+			(this->*_49c)(arg1);
+		}
+		this->_49c = arg0;
+		this->_59b = 0;
+		(this->*_49c)(arg1);
+	}
+	return true;
+}
+
+void Object23::stopVelocity()
+{
+	Vec3_32 pos(this->position);
+	Vec3_32 *offset = &this->centerOffset;
+	pos.x += offset->x;
+	pos.y += offset->y;
+	this->func_ov000_0209ab90(1, offset->x, offset->y, this->linked_player);
+	func_02012398(0x7b, &pos);
+	this->func_ov032_0214353c(data_ov032_02143998, 0);
+}
+
+bool Object23::onUpdate_0()
+{
+	if (func_ov000_020a6d18(this->_4d0.x, this->_4d0.y) == 0) {
+		this->destroy(true);
+		return true;
+	}
+	this->func_ov032_021434d4(0);
+	this->destroyInactive(0);
+	s32 x = this->_4b4.x - this->position.x;
+	s32 y = this->_4b4.y - this->position.y;
+	this->activeCollider.rect.x = x;
+	this->activeCollider.rect.y = y;
+	this->_4dc.resetCollisionState();
+	return true;
+}
+
+void Object23::func_ov032_02143468()
+{
+	if ((this->_598 & 2) != 0) {
+		this->direction = this->func_ov000_0209ac8c(&this->position) ^ 1;
+	} else {
+		this->direction = this->func_ov000_0209acd4(&this->position) ^ 1;
+	}
+	u8 side = this->direction;
+	if ((u8)(this->_598 + 0xff) <= 1) {
+		side = side ^ 1;
+	}
+	this->rotation.y = data_ov032_02143854[side];
+}
+
+void Object23::_31()
+{
+	Game::getPlayer(this->linked_player);
+	Vec3_32 pos(this->position);
+	Vec3_32 *offset = &this->centerOffset;
+	pos.x += offset->x;
+	pos.y += offset->y;
+	this->func_ov000_0209ab90(1, offset->x, offset->y, this->linked_player);
+	func_02012398(0x7b, &pos);
+	this->func_ov032_0214353c(data_ov032_021439b8, 0);
+}
+
+void Object23::_26()
+{
+	Game::getPlayer(this->linked_player);
+	Vec3_32 pos(this->position);
+	Vec3_32 *offset = &this->centerOffset;
+	pos.x += offset->x;
+	pos.y += offset->y;
+	this->func_ov000_0209ab90(1, offset->x, offset->y, this->linked_player);
+	func_020200d4(this->linked_player, 0xa);
+	func_02012398(0x178, &pos);
+	func_02012398(0x7b, &pos);
+	this->func_ov032_0214353c(data_ov032_02143970, 0);
+}
+
+void Object23::_24()
+{
+	PlayerBase *player = (PlayerBase *)Game::getPlayer(this->linked_player);
+	Vec3_32 pos(this->position);
+	Vec3_32 *offset = &this->centerOffset;
+	pos.x += offset->x;
+	pos.y += offset->y;
+	if (player->_7b9 < 10) {
+		player->_7b9++;
+	}
+	if (player->_7b9 > 8) {
+		player->_7b9 = 8;
+	}
+	this->func_ov000_0209ab90(player->_7b9, offset->x, offset->y, this->linked_player);
+	func_02012398(0x7b, &pos);
+	this->func_ov032_0214353c(data_ov032_02143990, 0);
+}
+
+void Object23::func_ov032_02141fd4()
+{
+	Vec3_32 pos;
+	pos.x = this->_4c4.x;
+	pos.y = this->_4c4.y;
+	pos.z = 0x80000;
+	Actor *actor = Actor::spawnActor(0x42, 5, &pos, NULL, NULL, NULL);
+	if (actor != NULL) {
+		actor->position.x -= 0x8000;
+		actor->velocity.x = data_ov032_021438ac[this->_598];
+		actor->velocity.y = data_ov032_0214390c[this->_598];
+	}
+}
+
+void Object23::_23()
+{
+	Vec3_32 pos(this->position);
+	Vec3_32 *offset = &this->centerOffset;
+	pos.x += offset->x;
+	pos.y += offset->y;
+	this->func_ov032_02141fd4();
+	this->func_ov000_0209ab90(1, offset->x, offset->y, this->linked_player);
+	func_02012398(0x7b, &pos);
+	this->func_ov032_0214353c(data_ov032_021439b0, 0);
+}
+
+bool Object23::func_ov032_0214288c(s32)
+{
+	if (this->_59b == 0) {
+		Vec3_32 pos(this->position);
+		Vec3_32 *offset = &this->centerOffset;
+		pos.x += offset->x;
+		pos.y += offset->y;
+		func_02022220(&pos);
+		this->activeCollider.unlink();
+		this->_4dc.unlink();
+		this->destroy(true);
+		this->_59b++;
+	}
+	return true;
+}
+
+void Object23::func_ov032_02142dec()
+{
+	s32 distanceX;
+	s32 distanceY;
+	this->getDistanceToPlayer((s32)&distanceX, (s32)&distanceY);
+	s32 far;
+	if (distanceX > -0x50 && distanceX < 0x50) {
+		far = 0;
+	} else {
+		far = 1;
+	}
+	if ((this->_598 & 2) != 0) {
+		this->_597 = this->direction;
+	} else {
+		this->_597 = (u32)(distanceY & 0x80000000) >> 31;
+	}
+	func_02043604(&this->_594, data_ov032_02143938[this->_597 + ((this->_598 << 2) + (far << 1))], 8, 0x400);
+}
+
+bool Object23::func_ov032_021433c4()
+{
+	u8 side = this->_59a;
+	if ((u8)(this->_598 + 0xff) <= 1) {
+		side ^= 1;
+	}
+	s16 target = data_ov032_02143854[side];
+	this->rotation.y += data_ov032_02143850[side];
+	if (side != 0) {
+		if (this->rotation.y <= target) {
+			this->direction = this->_59a;
+			this->rotation.y = target;
+			return true;
+		}
+	} else if (this->rotation.y >= target) {
+		this->direction = this->_59a;
+		this->rotation.y = target;
 		return true;
 	}
 	return false;

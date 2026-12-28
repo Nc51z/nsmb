@@ -1,4 +1,16 @@
 #include "CorruptedFileScene.hpp"
+#include "../system/app.hpp"
+
+extern "C" {
+u32 func_02012ff0(OptionSave *);
+void func_020128d8(void *);
+u32 func_0201289c(void *);
+void *func_02014a9c();
+void func_020157b0(void *, u32);
+void func_020158a0(void *, u32, void *, u32 *);
+extern u8 data_02088e24[];
+}
+void func_02006444(u32);
 
 const u32 data_ov005_020ccd18[4] = {
 	0x100,
@@ -199,12 +211,154 @@ void CorruptedFileScene::func_ov005_020cc75c() {
 		this->_e4 += 1;
 	 }
 }
-void CorruptedFileScene::func_ov005_020cc664() {}
-void CorruptedFileScene::func_ov005_020cc5bc() {}
-void CorruptedFileScene::func_ov005_020cc4a4() {}
-//void CorruptedFileScene::func_ov005_020cc404() {}
-//void CorruptedFileScene::func_ov005_020cc3a4() {}
-void CorruptedFileScene::func_ov005_020cc314() {}
+void CorruptedFileScene::func_ov005_020cc664()
+{
+	if ((Input::consoleKeys[Input::localConsoleID][0] & 1) == 0) {
+		return;
+	}
+	func_02012398(0xe9, 0);
+	switch (this->_e4) {
+	case 3:
+		this->func_ov005_020cc3a4(9);
+		this->_e4 = 4;
+		this->_e8 = 120;
+		App::sleepControl |= 0x10;
+		break;
+	case 9:
+		this->_e4 = 0;
+		func_020131fc(4, 0);
+		break;
+	case 11:
+		if (this->_ec == 0xf00) {
+			this->func_ov005_020cc3a4(5);
+		} else {
+			this->func_ov005_020cc314();
+			this->func_ov005_020cc3a4(0);
+			this->func_ov005_020cc2e0();
+		}
+		this->_e4 = 2;
+		this->_e8 = 120;
+		break;
+	default:
+		this->_e4++;
+		break;
+	}
+}
+
+void CorruptedFileScene::func_ov005_020cc5bc()
+{
+	if (this->func_ov005_020cc404() != 0) {
+		u32 files = this->settings & 0xf00;
+		if (this->_ec == 0x1000 && files != 0) {
+			this->_e4 = 10;
+			this->_ec = files;
+		} else {
+			this->_e4 = 8;
+		}
+		this->func_ov005_020cc3a4(10);
+		this->_e8 = 120;
+		data_02085ad4[0] = save.options.controlOptions;
+		func_02006444(save.options.soundMode);
+	} else {
+		this->func_ov005_020cc3a4(8);
+		this->_e4 = 0;
+	}
+	App::sleepControl &= ~0x10;
+}
+
+void CorruptedFileScene::func_ov005_020cc4a4()
+{
+	u16 keys = Input::consoleKeys[Input::localConsoleID][0];
+	if ((keys & 0x20) != 0) {
+		if (this->_f4 <= 0) {
+			return;
+		}
+		this->_f4--;
+		func_02012398(0xe5, 0);
+	} else if ((keys & 0x10) != 0) {
+		if (this->_f4 >= 1) {
+			return;
+		}
+		this->_f4++;
+		func_02012398(0xe5, 0);
+	} else if ((keys & 1) != 0) {
+		func_02012398(0xe9, 0);
+		if (this->_f4 != 0) {
+			func_020131fc(4, 0);
+			this->_e4 = 0;
+			return;
+		}
+		switch (this->_e4) {
+		case 6:
+			this->_e4 = 7;
+			this->func_ov005_020cc3a4(14);
+			break;
+		case 7:
+			this->func_ov005_020cc3a4(9);
+			this->_e4 = 4;
+			this->_e8 = 120;
+			App::sleepControl |= 0x10;
+			break;
+		}
+	}
+}
+
+u32 CorruptedFileScene::func_ov005_020cc404()
+{
+	s32 i;
+	u32 result = 1;
+	if ((this->_ec & 0x1000) != 0) {
+		result &= func_02012ff0(&save.options);
+		if (this->_ec == 0x1000) {
+			return result;
+		}
+	}
+	for (i = 0; i < 3; i++) {
+		if ((this->_ec & (0x100 << i)) != 0) {
+			result &= func_02012ee0(i, &save);
+		}
+	}
+	if ((this->_ec & 0x800) != 0) {
+		func_020128d8(data_02088e24);
+		result &= func_0201289c(data_02088e24);
+	}
+	return result;
+}
+
+void CorruptedFileScene::func_ov005_020cc3a4(u32 id)
+{
+	this->_e0 = id;
+	switch (this->_e0) {
+	case 11:
+	case 14:
+		this->_f4 = 1;
+		this->_64.func_02014254();
+		break;
+	default:
+		this->_64.func_02014268();
+		break;
+	}
+	u32 messageID = this->_e0;
+	this->_64.func_020146d0(this->bmg, &messageID);
+}
+
+void CorruptedFileScene::func_ov005_020cc314()
+{
+	s32 count = 0;
+	func_020157b0(func_02014a9c(), 4);
+	u32 messageID = -1;
+	s32 slot = 0;
+	for (s32 i = 0; i < 4; i++) {
+		if ((this->_ec & data_ov005_020ccd18[i]) != 0) {
+			messageID = data_ov005_020ccd28[i];
+			func_020158a0(func_02014a9c(), slot, this->bmg, &messageID);
+			slot++;
+			count++;
+		}
+	}
+	this->_f0 = count;
+}
+
 void CorruptedFileScene::func_ov005_020cc2e0() {
 	if (this->_f0 == 3) {
 		return;

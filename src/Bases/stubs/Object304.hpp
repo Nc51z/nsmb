@@ -14,8 +14,10 @@ class Object304_Unknown
 class Object304 : public Object
 {
       public:
-	Object304_Unknown _00[2];
-	u8 _pad0[0x8];
+	Object304_Unknown _5c[2]; // 0x05c
+	s32 winner;		  // 0x20c: player who won the match, or -1
+	bool _210[2];		  // 0x210
+	u8 _pad0[0x2];
 
 	static void *create();
 	Object304();
@@ -25,6 +27,10 @@ class Object304 : public Object
 	virtual s32 onDestroy();
 	virtual s32 onUpdate();
 	virtual s32 onRender();
+
+	void func_ov052_0215ab08();
+	bool func_ov052_0215aca0(s32);
+	s32 func_ov052_0215ad34(s32, s32);
 };
 
 extern ObjectProfile Object304_Profile;

@@ -8,17 +8,35 @@ class Object69 : public Unk_ov010_020cee34 {
 public:
 	u8 _pad0[0x4];
 	Model model; // 0x4bc
-	u8 _pad1[0x4];
+	bool (Object69::**_54c)(); // 0x54c
 	Vec3_32 _550; // 0x550
 	Vec3_32 _560; // 0x560
 	Vec3_16 _570; // 0x570
-	u8 _pad2[0x44];
+	s32 _57c; // 0x57c
+	u8 _pad_580[0x10];
+	s16 _590; // 0x590
+	u8 _pad_592[0x2];
+	u16 _594; // 0x594
+	u8 _pad_596[0x2];
+	u16 _598; // 0x598
+	u16 _59a; // 0x59a
+	u8 _pad_59c[0x6];
+	u16 _5a2[3]; // 0x5a2
+	u8 _pad_5a8[0x6];
+	u16 _5ae; // 0x5ae
+	u16 _5b0; // 0x5b0
+	u16 _5b2; // 0x5b2
+	u8 _pad_5b4[0x6];
+	u16 _5ba; // 0x5ba
+	u8 _pad_5bc[0x1];
+	s8 _5bd; // 0x5bd
+	u8 _pad_5be[0x2];
 
 	static void *create();
 	inline Object69() {};
 	inline ~Object69() {};
 
-	void func_ov054_0215d7f0();
+	bool func_ov054_0215d7f0();
 
 	virtual void _21();
 	virtual void _31();
@@ -30,6 +48,23 @@ public:
 	virtual void onStomped();
 	virtual void entityCollision();
 	void func_ov054_0215de14();
+	bool func_ov054_0215e238(bool (Object69::**)());
+	void func_ov054_0215e1f0();
+
+	virtual bool onUpdate_0();
+	void func_ov054_0215dd74();
+	void func_ov054_0215dc18();
+	s32 func_ov054_0215dca0();
+	void func_ov054_0215db54();
+	virtual bool onHeapCreated();
+	s32 func_ov054_0215dcd0();
+	void func_ov054_0215d7e8(void *);
+	void func_ov054_0215d754(Ns3dCmdFunc);
+	void func_ov054_0215d44c();
+	void func_ov054_0215db94();
+	void func_ov054_0215dda4(u16);
+	virtual void onMegaGroundPound();
+	static bool loadResources();
 };
 NTR_SIZE_GUARD(Object69, 0x5c0);
 

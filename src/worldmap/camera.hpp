@@ -1,7 +1,7 @@
 #pragma once
-#include "../graphics/util/perspview.hpp"
+#include "../Bases/UnkTypes.hpp"
 
-class WmCamera : public PerspView {
+class WmCamera : public Unk_ov008_020e5940 {
 public:
 
 	typedef void(WmCamera::* TaskFunc)();
@@ -22,7 +22,16 @@ public:
 	u32 unk160;
 	u32 unk164;
 
+	static void* create();
+	inline WmCamera() {}
 
+	virtual s32 onCreate() override;
+	virtual s32 onUpdate() override;
+	virtual s32 onRender() override;
+	virtual inline ~WmCamera() {}
+
+	void func_ov008_020d162c();
+	void func_ov008_020d16a0(u32 id);
 	void func_ov008_020d16cc();
 	void func_ov008_020d1808();
 	void func_ov008_020d1850();

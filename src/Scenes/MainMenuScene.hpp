@@ -1,3 +1,4 @@
+#pragma once
 #include "Scene.hpp"
 
 struct TitleScreenButton {
@@ -32,7 +33,9 @@ class TitleScreenCutscene
 	void *_34;
 	u8 _pad1[0x8];
 	s32 _40;
-	u8 _pad4[0x80];
+	s32 _44; /* 0x44: horizontal offset of the actors */
+	u8 _pad4[0x78];
+	u32 _c0;
 	u32 _c4;
 	u8 _pad2[0x24];
 	CutsceneFlag _ec; /* if set, Mario and Luigi make no footstep sounds */

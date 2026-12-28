@@ -15,7 +15,10 @@ public:
 
 	static bool loadResources();
 
+	virtual s32 onCreate();
 	virtual s32 onUpdate();
+	virtual s32 onRender();
+	virtual bool onHeapCreated();
 };
 NTR_SIZE_GUARD(Object302, 0x1e8);
 

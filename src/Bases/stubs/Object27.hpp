@@ -9,17 +9,20 @@ public:
 	Model model; // 0x3f4
 	SegmentPlatform segmentPlatform; // 0x484
 	ActiveCollider _4f4; // 0x4f4
-	u8 _pad_5a4[0x24];
+	u8 _pad_5a4[0x20];
+	bool (Object27::**_5c4)(); // 0x5c4
 	s32 _5c8; // 0x5c8
-	u8 _pad_5cc[0x12];
+	u8 _pad_5cc[0x10];
+	u16 _5dc; // 0x5dc
 	u16 _5de; // 0x5de
-	u8 _pad_5e0[0x4];
+	u8 _pad_5e0[0x3];
+	s8 _5e3; // 0x5e3
 
 	static void *create();
 	inline Object27() {};
 	inline ~Object27() {};
 
-	void func_ov042_02149af0();
+	bool func_ov042_02149af0();
 
 	virtual void pendingDestroy();
 	static bool loadResources();
@@ -29,6 +32,18 @@ public:
 
 	virtual s32 onDestroy();
 	virtual void _26();
+	bool func_ov042_0214a824(bool (Object27::**)());
+	void func_ov042_0214a7dc();
+	virtual void onStomped();
+	virtual bool onUpdate_0();
+	virtual void _22();
+	static void func_ov042_021493e4(Vec3_32 *, u32);
+	static Actor *func_ov042_02149424(Vec3_32 *, u32, u32);
+	void func_ov042_02149e8c();
+	virtual s32 onRender();
+	virtual void onStageComplete(PlayerActor *);
+	inline bool isState(bool (Object27::**state)()) { return this->_5c4 == state; }
+	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
 };
 NTR_SIZE_GUARD(Object27, 0x5e4);
 
