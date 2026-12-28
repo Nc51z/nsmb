@@ -203,6 +203,7 @@ public:
 	void func_ov019_021353fc();
 	void func_ov019_02135ff4();
 	void func_ov019_02135bf4();
+	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
 };
 NTR_SIZE_GUARD(Object43, 0xdc8);
 

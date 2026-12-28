@@ -2097,6 +2097,28 @@ void Object43::func_ov019_02135bf4()
 	}
 }
 
+void Object43::damagePlayer(ActiveCollider *collider, PlayerBase *player)
+{
+	Vec2_32 offset;
+	u8 side = ((u32)(collider->_3c & 0x80000000) >> 31) ^ 1;
+	u32 result = this->func_ov000_0209a80c(collider, 0x480, 1, 1);
+	if (result != 0) {
+		player->velH = data_ov019_0213704c[side];
+		if (result == 1) {
+			s32 before = this->_870 >> 12;
+			this->func_ov019_02130ff8(0x1000);
+			s32 count = this->_870 >> 12;
+			if (count > before) {
+				offset.set(this->_80c.x - this->position.x, this->_80c.y - this->position.y + 0x18000);
+s32 index = count - 1;
+				this->func_ov000_0209ab90(data_ov019_02137180[index], offset.x, offset.y, player->linked_player);
+			}
+		}
+	} else {
+		player->virt_25(this, 0, 0x4000, 0);
+	}
+}
+
 void *Object43::create()
 {
 	return new Object43();
