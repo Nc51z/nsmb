@@ -52,7 +52,8 @@ class Actor : public Object
 	static s32 calcDistanceToPlayerWrap(s32, s32, s32, s32);
 	static bool isBehindTargetWrap(s32, s32);
 	static void setCalcPositionToPlayerFunction(u32);
-	static void wrapPosition(u32, u32, u32);
+	static void wrapPosition(Vec3_32 *position, Vec3_16 *rotation, u32);
+	static inline void wrapPosition(u32 position, u32 rotation, u32 param_3) { wrapPosition((Vec3_32 *)position, (Vec3_16 *)rotation, param_3); }
 	static bool isBehindTargetNoWrap(s32, s32);
 	static void initWrapFunctions(u32);
 	static void setIsBehindTargetFunction(u32);

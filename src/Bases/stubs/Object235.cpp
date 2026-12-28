@@ -1,6 +1,23 @@
 #include "Object235.hpp"
+#include "../Player/PlayerBase.hpp"
 
 extern "C" void func_ov101_021862b0(void *, s32);
+extern "C" s8 func_ov101_02186ab4(u32);
+extern s16 data_ov101_02187348[];
+extern s16 data_ov101_02187350[];
+extern Vec3_16s data_ov101_02187358[];
+extern Vec3_16s data_ov101_0218735a[]; // y of the previous table
+extern Vec3_16s data_ov101_0218735c[]; // z of the previous table
+extern Collider *data_ov101_02187370;
+extern Vec3_32s data_ov101_0218738c[];
+extern AcConfig data_ov101_021873bc[];
+extern Object235::StateFunc data_ov101_02187598;
+extern Object235::StateFunc data_ov101_021875a0;
+
+static inline bool isPlayer(StageActor *actor)
+{
+	return actor->actorType == 1;
+}
 
 bool Object235::loadResources()
 {
@@ -19,6 +36,93 @@ bool Object235::onUpdate_0()
 	return true;
 }
 
+s32 Object235::onRender()
+{
+	Vec3_32 position = this->position;
+	Vec3_16 rotation = this->_550;
+	Actor::wrapPosition(&position, &rotation, 0);
+	MTX::setTranslation(Game_modelMatrix, position.x, position.y, position.z);
+	MTX::rotateZ(Game_modelMatrix, rotation.z);
+	this->_484.matrix = Game_modelMatrix;
+	this->_484.render(&this->_540);
+	if (this->isState(data_ov101_021875a0)) {
+		Vec3_32s *offset = &data_ov101_0218738c[this->type];
+		position.set(this->position.x + offset->x, this->position.y + offset->y, this->position.z + offset->z);
+		rotation = this->rotation;
+		Actor::wrapPosition(&position, &rotation, 0);
+		MTX::setTranslation(Game_modelMatrix, position.x, position.y, position.z);
+		MTX::rotateZ(Game_modelMatrix, rotation.z);
+		this->_3f4.matrix = Game_modelMatrix;
+		this->_3f4.render(&this->scale);
+	}
+	return 1;
+}
+
+bool Object235::onHeapCreated()
+{
+	if (!this->_3f4.create(FS::Cache::getFile(0x4e3), 0, 0)) {
+		return false;
+	}
+	if (!this->animationCtrl.createCtrl(&this->_3f4.drawable, FS::Cache::getFile(0x4e4), 0, NULL)) {
+		return false;
+	}
+	if (this->_484.create(FS::Cache::getFile(0x502), 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
+s32 Object235::onCreate()
+{
+	s32 type = this->type;
+	if (!this->prepareResourcesSafe(0x60, Memory_gameHeap)) {
+		return 0;
+	}
+	this->activeSize.x = 0xb0;
+	this->activeSize.y = 0xb0;
+	this->viewOffset.x = 0;
+	this->viewOffset.y = 0;
+	this->renderSize.x = 0xb0;
+	this->renderSize.y = 0xb0;
+	this->scale.set(0x1000);
+	this->position.z = 0x100000;
+	this->_5e0 = 1;
+	this->rotation.x = 0;
+	this->rotation.y = 0;
+	this->rotation.z = data_ov101_02187348[type];
+	this->_540.set(0x1000);
+	this->_550.x = 0;
+	this->_550.y = 0;
+	this->_550.z = data_ov101_02187350[type];
+	this->_5e4 = 0;
+	this->_55c.x = data_ov101_02187358[type].x;
+	this->_55c.y = data_ov101_0218735a[type].x;
+	this->_55c.z = data_ov101_0218735c[type].x;
+	this->activeCollider.init(this, data_ov101_021873bc[type], 0);
+	this->collider.init(this, &data_ov101_02187370, 0, 0, 0);
+	this->collider.link();
+	this->func_ov101_02186310(data_ov101_02187598, 0);
+	if (data_0208b168._0->_c == 0x2f) {
+		this->_3e6 = 1;
+	}
+	return 1;
+}
+
+s8 func_ov101_02186ab4(u32 settings)
+{
+	return settings & 3;
+}
+
+// Hurts the player that touches the collider
+void func_ov101_02186ac4(ActiveCollider *self, ActiveCollider *other)
+{
+	StageActor *owner = (StageActor *)self->owner;
+	PlayerBase *player = (PlayerBase *)other->owner;
+	if (isPlayer(player)) {
+		player->virt_25(owner, 0, 0x4000, 0);
+	}
+}
+
 void *Object235::create()
 {
 	return new Object235();
@@ -29,4 +133,8 @@ ActorProfile Object235_Profile = { Object235::create, 235, 198, Object235::loadR
 
 Object235::Object235()
 {
+	StateFunc none = NULL;
+	this->state = none;
+	this->_5d8 = none;
+	this->type = func_ov101_02186ab4(this->settings);
 }

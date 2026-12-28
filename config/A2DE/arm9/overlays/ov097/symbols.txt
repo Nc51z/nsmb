@@ -1,8 +1,8 @@
 _ZN9Object231D1Ev kind:function(arm,size=0xc4) addr:0x02185600
 _ZN9Object231D0Ev kind:function(arm,size=0xcc) addr:0x021856c4
 _ZN9Object23113loadResourcesEv kind:function(arm,size=0x24) addr:0x02185790
-func_ov097_021857b4 kind:function(arm,size=0x7c) addr:0x021857b4
-func_ov097_02185830 kind:function(arm,size=0x2c) addr:0x02185830
+_ZN9Object23119func_ov097_021857b4Ev kind:function(arm,size=0x7c) addr:0x021857b4
+_ZN9Object23119func_ov097_02185830El kind:function(arm,size=0x2c) addr:0x02185830
 _ZN9Object23119func_ov097_0218585cEv kind:function(arm,size=0x15c) addr:0x0218585c
 _ZN9Object23119func_ov097_021859b8Ev kind:function(arm,size=0x4) addr:0x021859b8
 _ZN9Object23119func_ov097_021859bcEv kind:function(arm,size=0x4c) addr:0x021859bc

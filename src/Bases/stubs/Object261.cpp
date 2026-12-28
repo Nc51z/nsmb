@@ -425,13 +425,9 @@ bool Object261::func_ov054_0215c934(u32 direction)
 	}
 	Vec3_32 spawnPosition;
 	if (direction == 0x80000) {
-		spawnPosition.x = this->position.x;
-		spawnPosition.y = this->position.y + 0x3000;
-		spawnPosition.z = this->position.z;
+		spawnPosition.set(this->position.x, this->position.y + 0x3000, this->position.z);
 	} else {
-		spawnPosition.x = this->position.x;
-		spawnPosition.y = this->position.y;
-		spawnPosition.z = this->position.z;
+		spawnPosition.set(this->position.x, this->position.y, this->position.z);
 	}
 	s32 wall = this->func_ov054_0215c824();
 	this->speed = this->velocity.x;

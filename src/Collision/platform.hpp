@@ -16,7 +16,11 @@ public:
 	Platform* platform;
 
 	CollisionManager* linkedCollisionMgr;
-	u8 _pad1[0x18];
+	u8 _pad1[0xc];
+	s32 _28;
+	u8 _pad2[0x6];
+	u8 _32;
+	u8 _33;
 
 	PlatformManager();
 	virtual ~PlatformManager();
@@ -115,6 +119,26 @@ public:
 
 };
 NTR_SIZE_GUARD(RotatingPlatform, 0x70);
+
+class DeformingPlatform : public Platform {
+public:
+
+	DeformingPlatform();
+	inline virtual ~DeformingPlatform() {}
+
+	virtual void update() override;
+	virtual void resolveCollision() override;
+	virtual void func5() override;
+
+	Vec2_32 _58;
+	Vec2_32 _64;
+	Vec2_32 middleStart;
+	Vec2_32 middleEnd;
+	Vec2_32 controlStart;
+	Vec2_32 controlEnd;
+
+};
+NTR_SIZE_GUARD(DeformingPlatform, 0xa0);
 
 class SegmentPlatform : public Platform {
 public:

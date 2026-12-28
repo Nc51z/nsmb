@@ -1,10 +1,10 @@
 _ZN9Object233D1Ev kind:function(arm,size=0x70) addr:0x02185600
 _ZN9Object233D0Ev kind:function(arm,size=0x78) addr:0x02185670
 _ZN9Object23313loadResourcesEv kind:function(arm,size=0x24) addr:0x021856e8
-func_ov099_0218570c kind:function(arm,size=0x34) addr:0x0218570c
-func_ov099_02185740 kind:function(arm,size=0x80) addr:0x02185740
-func_ov099_021857c0 kind:function(arm,size=0x118) addr:0x021857c0
-func_ov099_021858d8 kind:function(arm,size=0x64) addr:0x021858d8
+_ZN9Object23319func_ov099_0218570cEv kind:function(arm,size=0x34) addr:0x0218570c
+_ZN9Object23319func_ov099_02185740El kind:function(arm,size=0x80) addr:0x02185740
+_ZN9Object23319func_ov099_021857c0Ev kind:function(arm,size=0x118) addr:0x021857c0
+_ZN9Object23319func_ov099_021858d8Ev kind:function(arm,size=0x64) addr:0x021858d8
 _ZN9Object23310onUpdate_0Ev kind:function(arm,size=0xb8) addr:0x0218593c
 _ZN9Object2338onRenderEv kind:function(arm,size=0x258) addr:0x021859f4
 _ZN9Object23314pendingDestroyEv kind:function(arm,size=0x4) addr:0x02185c4c

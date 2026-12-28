@@ -387,7 +387,7 @@ bool PlayerBase::virt_28()
 {
 	return false;
 }
-bool PlayerBase::virt_29()
+bool PlayerBase::virt_29(Vec2_32 *, u32)
 {
 	return false;
 }
@@ -449,7 +449,7 @@ bool PlayerBase::virt_44()
 {
 	return false;
 }
-bool PlayerBase::virt_45()
+bool PlayerBase::virt_45(u32)
 {
 	return false;
 }
@@ -457,7 +457,7 @@ bool PlayerBase::virt_46()
 {
 	return true;
 }
-bool PlayerBase::virt_47()
+bool PlayerBase::virt_47(s32, Vec3_16 *, Vec3_32 *)
 {
 }
 u32 PlayerBase::virt_48()
@@ -490,7 +490,7 @@ void PlayerBase::func_ov011_0212bfec()
 {
 }
 
-void PlayerBase::func_ov011_0212bfe8()
+void PlayerBase::func_ov011_0212bfe8(Vec3_32 *)
 {
 }
 
@@ -526,7 +526,7 @@ void PlayerBase::func_ov011_0212bfbc()
 {
 }
 
-void PlayerBase::func_ov011_0212bfb8()
+void PlayerBase::func_ov011_0212bfb8(Vec3_32 *)
 {
 }
 

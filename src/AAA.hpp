@@ -651,7 +651,9 @@ struct UnkRect16 {
 struct UnkStage_0208b168 {
 	u8 _0[2];
 	u16 _2;
-	u8 _4[0x18];
+	u8 _4[0x8];
+	u16 _c;
+	u8 _e[0xe];
 	u16 _1c;
 	u16 _1e;
 };

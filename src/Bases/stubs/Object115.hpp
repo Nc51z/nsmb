@@ -15,7 +15,9 @@ public:
 	u8 _pad_548[0x10];
 	StateFunction updateFunction; // 0x558
 	s16 updateStep; // 0x560
-	u8 _pad_562[0xa];
+	u8 _pad_562[0x6];
+	u8 _568; // 0x568
+	u8 _pad_569[0x3];
 
 	static void *create();
 	inline Object115() {};

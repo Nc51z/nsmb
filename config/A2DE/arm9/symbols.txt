@@ -972,7 +972,7 @@ func_0201b518 kind:function(arm,size=0x4) addr:0x0201b518
 func_0201b51c kind:function(arm,size=0x160) addr:0x0201b51c
 func_0201b67c kind:function(arm,size=0x58) addr:0x0201b67c
 func_0201b6d4 kind:function(arm,size=0xa4) addr:0x0201b6d4
-func_0201b778 kind:function(arm,size=0x48) addr:0x0201b778
+_ZN17DeformingPlatformC1Ev kind:function(arm,size=0x48) addr:0x0201b778
 func_0201b7c0 kind:function(arm,size=0xcc) addr:0x0201b7c0
 func_0201b88c kind:function(arm,size=0x34) addr:0x0201b88c
 func_0201b8c0 kind:function(arm,size=0x58) addr:0x0201b8c0
@@ -1765,7 +1765,7 @@ data_0203c618 kind:data(any) addr:0x0203c618
 _ZTV15PlatformManager kind:data(any) addr:0x0203c620
 RoundPlatform::vtable kind:data(any) addr:0x0203c638
 _ZTV16RotatingPlatform kind:data(any) addr:0x0203c64c
-DeformingPlatform::vtable kind:data(any) addr:0x0203c670
+_ZTV17DeformingPlatform kind:data(any) addr:0x0203c668
 _ZTV15SegmentPlatform kind:data(any) addr:0x0203c684
 PlatformBase::vtable kind:data(any) addr:0x0203c6a8
 data_0203c6bc kind:data(any) addr:0x0203c6bc

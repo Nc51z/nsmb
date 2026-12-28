@@ -8,7 +8,10 @@ class Object227 : public StageEntity {
 public:
 	Model model; // 0x3f4
 	RotatingPlatform rotatingPlatform; // 0x484
-	u8 _pad0[0x8];
+	s16 tilt; // 0x4f4
+	u8 _pad_4f6[0x2];
+	u8 isPressed; // 0x4f8
+	u8 _pad_4f9[0x3];
 
 	static void *create();
 	inline Object227() {};
@@ -20,6 +23,9 @@ public:
 	virtual s32 onDestroy();
 
 	virtual bool onHeapCreated();
+	virtual bool onUpdate_0();
+	virtual s32 onRender();
+	virtual s32 onCreate();
 };
 NTR_SIZE_GUARD(Object227, 0x4fc);
 

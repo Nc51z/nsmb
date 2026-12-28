@@ -187,9 +187,9 @@ static inline void decrement(u16 &timer)
 	}
 }
 
-void Object113::func_ov028_0213bf90(Vec3_32 *position)
+Actor *Object113::func_ov028_0213bf90(Vec3_32 *position)
 {
-	Actor::spawnActor(113, 0x1000000, position, NULL, NULL, NULL);
+	return Actor::spawnActor(113, 0x1000000, position, NULL, NULL, NULL);
 }
 
 s32 Object113::onDestroy()

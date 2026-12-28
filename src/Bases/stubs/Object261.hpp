@@ -56,6 +56,21 @@ public:
 	inline Object261() {};
 	inline ~Object261() {};
 
+	// Speed given to a player who jumps on the entity
+	inline Vec2_32 getPushSpeed()
+	{
+		if (this->speed > 0) {
+			return Vec2_32(-0x800, 0);
+		}
+		if (this->speed < 0) {
+			return Vec2_32(0x800, 0);
+		}
+		if (!this->func_ov000_0209acd4(&this->position)) {
+			return Vec2_32(0x800, 0);
+		}
+		return Vec2_32(-0x800, 0);
+	}
+
 	inline bool isState(StateFunc state)
 	{
 		return !(this->state != state);
