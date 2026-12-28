@@ -7,7 +7,6 @@ extern s16 _FixedSinCosTbl[];
 extern "C" {
 	void func_ov090_0217e3f8(Object194Rope *, Vec3_32 *, s32);
 	void func_ov090_0217e478(Object194Rope *, s32);
-	bool func_ov010_020dae94(void *);
 }
 
 static inline s32 sineOf(u16 angle)
@@ -94,7 +93,7 @@ s32 Object194::onCreate()
 	if (!this->prepareResourcesSafe(0x40, Memory_gameHeap)) {
 		return 0;
 	}
-	if (!func_ov010_020dae94(this)) {
+	if (!this->Unk_ov010_021256bc::onCreate()) {
 		return 0;
 	}
 	u32 settings = this->settings;

@@ -85,15 +85,15 @@ src/Bases/stubs/SpinBlock.cpp:
     .data       start:0x0212533c end:0x021256b4
 
 src/Bases/stubs/Object161.cpp:
-    .text       start:0x020db4a8 end:0x020dbcfc
+    .text       start:0x020dadd4 end:0x020dbcfc
     .data       start:0x02125904 end:0x02125a24
 
 src/Bases/stubs/Object162.cpp:
-    .text       start:0x020dc560 end:0x020dc660
+    .text       start:0x020dbcfc end:0x020dc660
     .data       start:0x02125a4c end:0x02125a64
 
 src/Bases/stubs/Object165.cpp:
-    .text       start:0x020dc7b4 end:0x020dd294
+    .text       start:0x020dc660 end:0x020dd294
     .data       start:0x02125dd8 end:0x02125ef8
 
 src/Bases/stubs/Object166.cpp:

@@ -12,7 +12,6 @@ extern "C" {
 	void func_ov090_0217df90(void *, void *, u16);
 	void func_ov090_0217e018(void *, s32, u32, s32);
 	bool func_ov090_0217e058(void *, u8);
-	bool func_ov010_020dae94(void *);
 }
 
 static inline s32 fixedMul(s32 a, s32 b)
@@ -223,7 +222,7 @@ s32 Object189::onCreate()
 	if (!this->prepareResourcesSafe(0x40, Memory_gameHeap)) {
 		return 0;
 	}
-	if (!func_ov010_020dae94(this)) {
+	if (!this->Unk_ov010_021256bc::onCreate()) {
 		return 0;
 	}
 	this->phase = 0;

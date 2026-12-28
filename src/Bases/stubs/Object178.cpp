@@ -10,7 +10,6 @@ extern Mat4x3 data_02085b20;
 extern s32 data_ov000_020cad74[];
 extern "C" {
 	void func_ov010_020daf10(void *, void *, void *, s32, s32);
-	bool func_ov010_020db45c(void *);
 	void func_ov010_020db118(void *, s32);
 }
 
@@ -83,7 +82,7 @@ bool Object178::onUpdate_0()
 
 s32 Object178::onCreate()
 {
-	if (!func_ov010_020db45c(this)) {
+	if (!this->Unk_ov010_021257d0::onCreate()) {
 		return 0;
 	}
 	u32 settings = this->settings;

@@ -11,7 +11,6 @@ public:
 
 	Model model; // 0x3f4
 	TextureVec3 textureVec3; // 0x484
-	u8 _pad_4b4[0x4];
 	RenderFunction renderFunction; // 0x4b8
 	StateFunction updateFunction; // 0x4c0
 	RotatingPlatform rotatingPlatform[4]; // 0x4c8

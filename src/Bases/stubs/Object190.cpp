@@ -8,7 +8,6 @@ extern "C" {
 	void func_02012314(u32, Vec3_32 *);
 	void func_ov090_0217e900(Object190Rope *, Vec3_32 *, u16);
 	void func_ov090_0217e984(Object190Rope *, u32);
-	bool func_ov010_020dae94(void *);
 }
 
 static inline s32 scaleBy(s64 factor, s32 value)
@@ -146,7 +145,7 @@ s32 Object190::onCreate()
 	if (!this->prepareResourcesSafe(0x40, Memory_gameHeap)) {
 		return 0;
 	}
-	if (!func_ov010_020dae94(this)) {
+	if (!this->Unk_ov010_021256bc::onCreate()) {
 		return 0;
 	}
 	u32 type = (this->settings & 0x30) >> 4;

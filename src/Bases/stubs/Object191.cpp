@@ -6,7 +6,6 @@ extern const AcConfig data_ov090_02184bdc;
 extern "C" {
 	void func_ov090_0217ee44(void *, s32);
 	void func_ov090_0217ee6c(void *, void *);
-	bool func_ov010_020dae94(void *);
 	void func_ov090_0217ef24(void *, s32, s32, s32);
 	void func_02022244(void *);
 	void func_02012314(s32, s32);
@@ -241,7 +240,7 @@ s32 Object191::onCreate()
 	if (!this->prepareResourcesSafe(0x40, Memory_gameHeap)) {
 		return 0;
 	}
-	if (!func_ov010_020dae94(this)) {
+	if (!this->Unk_ov010_021256bc::onCreate()) {
 		return 0;
 	}
 	tiles = low + 1;

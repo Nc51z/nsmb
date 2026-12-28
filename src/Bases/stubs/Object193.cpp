@@ -14,7 +14,6 @@ extern "C" {
 	void func_ov090_0217e734(void *, s32);
 	void func_ov090_0217e75c(void *, s32);
 	void func_ov090_0217e7ec(void *, void *, s32, s32);
-	bool func_ov010_020dae94(void *);
 	void func_0201bbe4(void *, s32);
 }
 
@@ -312,7 +311,7 @@ s32 Object193::onCreate()
 	if (!this->prepareResourcesSafe(0x40, Memory_gameHeap)) {
 		return 0;
 	}
-	if (!func_ov010_020dae94(this)) {
+	if (!this->Unk_ov010_021256bc::onCreate()) {
 		return 0;
 	}
 	u32 settings = this->settings;

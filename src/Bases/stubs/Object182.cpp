@@ -3,14 +3,8 @@
 extern Mat4x3 data_02085b20;
 extern "C" {
 	void func_ov010_020daf10(void *, void *, void *, s32, s32);
-	void func_ov010_020db360(void *);
-	bool func_ov010_020db45c(void *);
 	void func_ov010_020db118(void *, s32);
-	void func_ov010_020db43c(void *);
-	void func_ov010_020db2f0(void *);
 	void func_ov010_020ea140(void *);
-	void func_ov010_020db318(void *);
-	void func_ov010_020db338(void *);
 	void func_ov010_020ea010(void *);
 }
 
@@ -79,17 +73,17 @@ bool Object182::onUpdate_0()
 		return true;
 	}
 	this->updateState(0);
-	func_ov010_020db360(this);
+	this->func_ov010_020db360();
 	return true;
 }
 
 s32 Object182::onCreate()
 {
-	if (!func_ov010_020db45c(this)) {
+	if (!this->Unk_ov010_021257d0::onCreate()) {
 		return 0;
 	}
 	func_ov010_020db118(&this->textureVec3, 0);
-	func_ov010_020db43c(this);
+	this->func_ov010_020db43c();
 	this->rotatingPlatform.init(this, 0, 0, 0x8000, 0x24000, -0x24000, 0, 0, 0);
 	this->rotatingPlatform.flags = 4;
 	u32 settings = this->settings;
@@ -100,7 +94,7 @@ s32 Object182::onCreate()
 		this->_51c = this->position;
 		if (data_ov000_020ca2cc & data_0208af3c) {
 			this->rotatingPlatform.link();
-			func_ov010_020db2f0(this);
+			this->func_ov010_020db2f0();
 			if ((settings & 0x100000) >> 20) {
 				this->switchState(&Object182::func_ov012_021314d0, 0);
 			} else {
@@ -111,7 +105,7 @@ s32 Object182::onCreate()
 		}
 	} else {
 		this->rotatingPlatform.link();
-		func_ov010_020db2f0(this);
+		this->func_ov010_020db2f0();
 		if ((settings & 0x100000) >> 20) {
 			this->switchState(&Object182::func_ov012_021314d0, 0);
 		} else {
@@ -163,12 +157,12 @@ bool Object182::func_ov012_0213158c(u32 arg)
 {
 	if (this->updateStep == 0) {
 		this->updateStep++;
-		func_ov010_020db318(this);
+		this->func_ov010_020db318();
 		this->rotatingPlatform.unlink();
 	} else if (this->updateStep == -1) {
 		this->position = this->_51c;
 		this->rotatingPlatform.link();
-		func_ov010_020db338(this);
+		this->func_ov010_020db338();
 	} else if (data_0208af3c & this->_334) {
 		if ((this->settings & 0x100000) >> 20) {
 			this->switchState(&Object182::func_ov012_021314d0, 0);

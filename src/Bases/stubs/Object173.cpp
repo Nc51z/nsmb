@@ -3,7 +3,6 @@
 extern Mat4x3 data_02085b20;
 extern "C" {
 	void func_ov010_020daf10(void *, void *, void *, s32, s32);
-	bool func_ov010_020db45c(void *);
 	void func_ov010_020db118(void *);
 }
 
@@ -81,7 +80,7 @@ bool Object173::onUpdate_0()
 
 s32 Object173::onCreate()
 {
-	if (!func_ov010_020db45c(this)) {
+	if (!this->Unk_ov010_021257d0::onCreate()) {
 		return 0;
 	}
 	s32 width = ((this->settings & 3) + 1) << 1;

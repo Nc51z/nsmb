@@ -103,28 +103,42 @@ class Unk_ov010_021256bc : public StageEntity {
 public:
 	inline Unk_ov010_021256bc() {};
 	inline ~Unk_ov010_021256bc() {};
+
+	virtual s32 onCreate();
 };
 NTR_SIZE_GUARD(Unk_ov010_021256bc, 0x3f4);
 
 class TextureVec3 {
 public:
 	Texture texture; // 0x000
-	u8 _pad0[0x18];
+	u32 parameters[3][2]; // 0x008
 	Vec3_32 _020; // 0x020
+	u8 _030; // 0x030
 
 	inline TextureVec3() {};
 	inline ~TextureVec3() {};
 };
-NTR_SIZE_GUARD(TextureVec3, 0x30);
+NTR_SIZE_GUARD(TextureVec3, 0x34);
 
 class Unk_ov010_021257d0 : public Unk_ov010_021256bc {
 public:
 	TextureVec3 textureVec3; // 0x3f4
+	s16 _428; // 0x428
+	s16 _42a; // 0x42a
+	u16 _42c; // 0x42c
+	u8 _42e; // 0x42e
 
 	inline Unk_ov010_021257d0() {};
 	inline ~Unk_ov010_021257d0() {};
+
+	virtual s32 onCreate();
+	void func_ov010_020db2f0();
+	void func_ov010_020db318();
+	void func_ov010_020db338();
+	void func_ov010_020db360();
+	void func_ov010_020db43c();
 };
-NTR_SIZE_GUARD(Unk_ov010_021257d0, 0x424);
+NTR_SIZE_GUARD(Unk_ov010_021257d0, 0x430);
 
 class Unk_ov010_02125b80 : public StageEntity {
 public:
@@ -132,6 +146,8 @@ public:
 
 	inline Unk_ov010_02125b80() {};
 	inline ~Unk_ov010_02125b80() {};
+
+	virtual s32 onCreate();
 };
 NTR_SIZE_GUARD(Unk_ov010_02125b80, 0x41c);
 
@@ -148,7 +164,6 @@ NTR_SIZE_GUARD(Unk_ov010_02125c9c, 0x528);
 class Unk_ov010_02126d18 : public StageEntity {
 public:
 	TextureVec3 textureVec3; // 0x3f4
-	u8 _pad0[0x4];
 	RotatingPlatform rotatingPlatform; // 0x428
 	Vec3_32 _498; // 0x498
 

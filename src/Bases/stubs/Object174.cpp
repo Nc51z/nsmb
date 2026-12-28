@@ -3,7 +3,6 @@
 
 extern Mat4x3 data_02085b20;
 extern "C" {
-	bool func_ov010_020db45c(void *);
 	void func_ov010_020db118(void *);
 	void func_ov010_020daf10(void *, void *, void *, s32, s32);
 }
@@ -70,7 +69,7 @@ bool Object174::onUpdate_0()
 
 s32 Object174::onCreate()
 {
-	if (!func_ov010_020db45c(this)) {
+	if (!this->Unk_ov010_021257d0::onCreate()) {
 		return 0;
 	}
 	this->accelV = 0;
