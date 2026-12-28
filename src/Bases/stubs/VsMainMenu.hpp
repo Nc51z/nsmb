@@ -8,6 +8,8 @@ public:
 	static void *create();
 	inline VsMainMenu() {};
 	inline ~VsMainMenu() {};
+
+	void func_ov052_021589dc();
 };
 
 extern ActorProfile Object6_Profile;
