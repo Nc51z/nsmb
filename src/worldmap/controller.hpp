@@ -59,6 +59,35 @@ public:
 
 	static void* create();
 
+	virtual s32 onDestroy() override;
+	virtual void pendingDestroy() override;
+
+	void func_ov008_020d2024(u32 fort);
+	void func_ov008_020d21d0(u32 node);
+	void func_ov008_020d2264(fx32 size);
+	static void func_ov008_020d23b4(WmController* controller, struct RenderState* state);
+	static void func_ov008_020d24b0(struct RenderState* state);
+	void func_ov008_020d24c8();
+	bool func_ov008_020d29a0();
+	void func_ov008_020d2b68();
+	bool func_ov008_020d2be4();
+	bool func_ov008_020d2c54();
+	bool func_ov008_020d2c90();
+	bool func_ov008_020d2cc8();
+	bool func_ov008_020d2cf8();
+	bool func_ov008_020d2d40();
+	bool func_ov008_020d2d7c(fx32 target);
+	void func_ov008_020d3240();
+	bool func_ov008_020d4d00();
+	void func_ov008_020d5140(u32 point);
+	void func_ov008_020d58f4(u32 entity);
+	void func_ov008_020d59a8(u32 entity, WM::NodeLink* link);
+	void func_ov008_020d6284();
+	void func_ov008_020d6384();
+	bool func_ov008_020d63e4(u32 flags);
+
+	inline WmPlayerModel& currentPlayerModel() { return this->playerModels[this->luigiMode]; }
+
 	void func_ov008_020d3304();
 	void func_ov008_020d36fc();
 	void func_ov008_020d3774();
@@ -129,7 +158,7 @@ public:
 	ModelAnm playerCursor;
 	ModelAnm entityCursor[2];
 
-	u32 unk1E18;
+	WM::Anim* fortAnim;
 
 	Vec3_32 cursorPosition;
 	Vec3_32 entityRenderPos[2];
@@ -148,8 +177,8 @@ public:
 	Vec3_32 unk2030;
 	Vec3_32 unk2040;
 	Vec3_32 unk2050;
-	Vec2_32 unk2060;
-	u32 unk206C;
+	Vec2_32 arrowScale;
+	WM::NodeLink* nextLink;
 
 	TaskFunc taskFunc;
 	u32 taskID;
@@ -163,16 +192,16 @@ public:
 	u32 unk209C;
 	u32 entityUnk20A0[2];
 	u32 entityUnk20A8[2];
-	u32 unk20B0;
+	BOOL pathReversed;
 	u32 unk20B4;
 
-	u32 playerCursorFrame;
+	fx32 playerCursorFrame;
 
-	u32 unk20BC;
+	fx32 playerCursorEndFrame;
 	u32 unk20C0;
-	u32 unk20C4;
+	fx32 unk20C4;
 	u32 unk20C8;
-	u32 unk20CC;
+	fx32 fortScale;
 
 	u32 pathPolyID1;
 	u32 pathPolyID2;
@@ -185,8 +214,7 @@ public:
 	u32 unk20EC;
 	u32 unk20F0;
 	u32 unk20F4;
-	u32 unk20F8;
-	u32 unk20FC;
+	fx32 lastHeights[2];
 
 	u32 entityTypes[2];
 
@@ -197,23 +225,19 @@ public:
 
 	u32 unk2200;
 	u32 unk2204;
-	u32 unk2208;
+	s32 timer;
 	u32 unk220C;
 	u32 unk2210; // Related to music-based tree animation
 	u32 unk2214;
 	u32 unk2218;
-	u32 unk221C;
-	u32 unk2220;
+	u32 taskStep;
+	s32 unk2220;
 	u32 unk2224;
 	s32 envParticleIDs[2];
 	EmitterT envEmitterIDs[2];
 	EmitterT flamesEmitterIDs[2][3]; // 2 flames, 3 emitters
-	u32 unk2250;
-	u32 unk2254;
-	u32 unk2258;
-	u32 unk225C;
-	u32 unk2260;
-	u32 unk2264;
+	u32 stepParticles[2];
+	u32 nodeParticles[2][2];
 	u32 unk2268;
 
 	u32 exitInteractionType; // None, Tower, Castle, Tower2 or FinalCastle
@@ -231,7 +255,9 @@ public:
 	u16 unk2294[2];
 	u16 entityUnk2298[2];
 
-	u16 unk229C[10];
+	u16 cursorAngle;
+	u16 unk229E;
+	u32 fortStates[4];
 	u8 nodeStates[25];
 	u8 signStates[5];
 	u8 toadHouseStates[8];
@@ -254,7 +280,7 @@ public:
 	u8 unk22EF;
 	u8 unk22F0;
 	u8 unk22F1;
-	s8 unk22F2;
+	u8 unk22F2;
 	u8 playerDirection;
 	u8 musicPlayReq;
 	u8 treeMusicSyncStart;
