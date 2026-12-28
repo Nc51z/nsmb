@@ -122,11 +122,24 @@ NTR_SIZE_GUARD(Unk_ov043_02147060, 0xb8);
 
 class Unk_ov054_02162628 {
 public:
-	u32 _pad[0x18];
+	ModelAnm *model; // 0x000
+	Unk_0200ac90 _004; // 0x004
+	Vec3_32 position; // 0x030
+	Vec3_32 scale; // 0x040
+	s32 timer; // 0x050
+	u16 rotation; // 0x054
+	u8 active; // 0x056
+	u8 _057;
+	u8 shrinking; // 0x058
+	u8 _pad_059[3];
 
 	Unk_ov054_02162628();
+	inline ~Unk_ov054_02162628() {};
+
+	void func_ov054_021623a0();
+	bool func_ov054_021624bc();
 };
-NTR_SIZE_GUARD(Unk_ov054_02162628, 0x60);
+NTR_SIZE_GUARD(Unk_ov054_02162628, 0x5c);
 
 class Unk_ov010_021256bc : public StageEntity {
 public:
