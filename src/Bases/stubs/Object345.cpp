@@ -102,6 +102,16 @@ void func_020580b0(u32, u32);
 void func_02059fd0(Ns3dModelData *, u32);
 void func_0205a010(Ns3dModelData *, u32);
 s32 Math_func_01ffce30(const Vec3_32s *, const Vec3_32s *);
+void func_02063b4c();
+void func_02063ba4(const void *, u32, u32);
+void func_02063c18();
+void func_02063c60();
+void func_02063cd0(const void *, u32, u32);
+void func_02063e34();
+s32 Math_func_01ffc918(s32);
+void Math_func_01ffcb30(const Vec3_32s *, Vec3_32s *);
+s32 Math_func_01ffcc70(const Vec3_32s *);
+void Math_func_01ffcd44(const Vec3_32s *, const Vec3_32s *, Vec3_32s *);
 void Math_func_01ffce74(const Vec3_32s *, const Vec3_32s *, Vec3_32s *);
 void func_020580c4(u32, s16, s16, s16);
 void func_020611b4();
@@ -177,6 +187,23 @@ extern const Vec3_32s data_ov128_020fb2ec;
 extern const Vec3_32s data_ov128_020fb2f8[];
 extern const Vec3_32 data_0208b748;
 
+extern Unk_ov127_020a4f78 *data_ov128_02104de8[5];
+extern u32 data_ov128_02104dd4;
+extern u32 data_ov128_02104dd8;
+Unk_ov128_020c492c data_ov128_02104dfc[4];
+extern s32 data_ov128_020fe6f8;
+extern s32 data_ov128_020fe6fc;
+extern s32 data_ov128_020fe704;
+extern s32 data_ov128_020fe70c;
+extern u8 data_ov128_020fe728[];
+extern u8 data_ov128_020fe748[];
+extern const s32 data_ov128_020fb2e4[2];
+extern const u16 data_ov128_020fb34c[];
+extern const u16 data_ov128_020fb354[];
+extern const u32 data_ov128_020fb35c[];
+extern const s32 data_ov128_020fb39c[];
+extern Mat4x3 data_02085b20;
+
 extern "C" {
 	void func_0201846c(s32, s32, s32, s32, s32);
 	void func_020090d0(void *);
@@ -185,10 +212,25 @@ extern "C" {
 	bool func_02021580(s32);
 	void func_02023bfc();
 	bool func_02043464(s32 *, s32, s32);
-	void func_02044280(Vec2_16 *, const Vec2_16 *, const Vec2_16 *);
 	void func_02044a50(s32);
 	bool func_020433f8(s16 *, s32, s16);
 	s32 func_0200e6a4();
+	bool func_020435a8(u8 *, s32, s32);
+	Vec2_16 func_02044280(const Vec2_16 *, const Vec2_16 *);
+	bool func_02045cd0(Vec2_32 *);
+	s32 func_02045d74(const Vec2_32 *, const s32 *);
+	s32 func_02045e10(const Vec2_32 *);
+	void func_02045f14(Vec2_32 *, s32);
+	Vec2_32 func_02045ff4(const Vec2_32 *, const s32 *);
+	u32 func_ov127_020988f0(u32, u32);
+	void func_ov127_02098994(u32 *, u32);
+	void func_ov127_020a4c24();
+	void func_ov127_020a4c58(s32, s32);
+	void func_ov128_020c39d8(Unk_ov128_020c492c *, Vec2_16 *, Vec2_16 *);
+	void func_ov128_020ed810();
+	void func_ov128_020ed824();
+	void func_ov130_021231c8(s32, s32, s32, s32, s32);
+	s32 func_ov130_02123200(s32);
 	s32 func_02022890(s32, s32, const Vec3_32 *, const Vec3_16s *, s32, s32, s32);
 	void func_02043604(s16 *, s32, s32, s32);
 	void func_02045760(Vec3_32 *, s32);
@@ -382,12 +424,9 @@ void Unk_ov128_020bb3b4::func_ov128_020b9850()
 		Vec2_16 touch;
 		touch.x = data_0208b4c8[player].x;
 		touch.y = data_0208b4c8[player].y;
-		Vec2_16 toResume;
-		func_02044280(&toResume, &touch, &this->resumeButton);
-		Vec2_16 toQuit;
-		func_02044280(&toQuit, &touch, &this->quitButton);
-		Vec2_16 toTitle;
-		func_02044280(&toTitle, &touch, &this->pauseTitle);
+		Vec2_16 toResume = func_02044280(&touch, &this->resumeButton);
+		Vec2_16 toQuit = func_02044280(&touch, &this->quitButton);
+		Vec2_16 toTitle = func_02044280(&touch, &this->pauseTitle);
 		if (abs16(toResume.x) < 0x60 && abs16(toResume.y) < 0x18) {
 			func_ov130_021232bc(30);
 			this->choice = 0;
@@ -3586,6 +3625,508 @@ extern "C" void func_ov128_020c22e4()
 		data_ov128_02104ca8[i].func_ov128_020bffb8();
 	}
 	func_ov127_020a4bf4();
+}
+
+#define REG_MTX_MODE (*(vu32 *)0x04000440)
+#define REG_MTX_IDENTITY (*(vu32 *)0x04000454)
+#define REG_MTX_SCALE (*(vu32 *)0x0400046c)
+#define REG_NORMAL (*(vu32 *)0x04000484)
+#define REG_TEXCOORD (*(vu32 *)0x04000488)
+#define REG_VTX_16 (*(vu32 *)0x0400048c)
+#define REG_POLYGON_ATTR (*(vu32 *)0x040004a4)
+#define REG_TEXIMAGE_PARAM (*(vu32 *)0x040004a8)
+#define REG_PLTT_BASE (*(vu32 *)0x040004ac)
+#define REG_DIF_AMB (*(vu32 *)0x040004c0)
+#define REG_SPE_EMI (*(vu32 *)0x040004c4)
+#define REG_LIGHT_VECTOR (*(vu32 *)0x040004c8)
+#define REG_LIGHT_COLOR (*(vu32 *)0x040004cc)
+#define REG_BEGIN_VTXS (*(vu32 *)0x04000500)
+#define REG_END_VTXS (*(vu32 *)0x04000504)
+
+inline u32 packNormal(s32 x, s32 y, s32 z)
+{
+	return (x >> 3 & 0x3ff) | (y >> 3 & 0x3ff) << 10 | (z >> 3 & 0x3ff) << 20;
+}
+
+inline void sendVertex(const Vec3_32s *vertex)
+{
+	REG_VTX_16 = (u16)(vertex->x >> 8) | (u16)(vertex->y >> 8) << 16;
+	REG_VTX_16 = (u16)(vertex->z >> 8);
+}
+
+extern "C" void func_ov128_020c2424()
+{
+	for (s32 i = 0; i < data_ov128_02104c94; i++) {
+		data_ov128_02104ca8[i].func_ov128_020c002c();
+	}
+	if (data_ov128_02104c90 != 0) {
+		func_ov128_020ed824();
+	} else {
+		func_ov128_020ed810();
+	}
+	func_ov127_020a4c24();
+}
+
+extern "C" void func_ov128_020c2584(s32 speed)
+{
+	if (speed > 0x2800) {
+		speed = 0x2800;
+	}
+	s32 root = Nitro::Math_func_01ffc918(speed);
+	data_ov128_02104c70 = _FixedMul(root, -0x2400);
+	data_ov128_02104c5c = _FixedMul(speed, 0xe0);
+	data_ov128_02104c98 = _FixedMul(root, 0xc00);
+	data_ov128_02104c74 = _FixedMul(root, 0x4800);
+	data_ov128_02104c78 = _FixedMul(root, 0x5400);
+}
+
+extern "C" void func_ov128_020c269c(s32 height)
+{
+	data_ov128_02104cb4[0] = data_ov128_020fb2e4[0] + (height << 12);
+	data_ov128_02104cb4[1] = data_ov128_020fb2e4[1] + (height << 12);
+}
+
+extern "C" void func_ov128_020c249c(u32 level, s32 height)
+{
+	func_ov128_020c2584((level % 5 + level / 5) * 0x150 + 0x1000);
+	func_ov128_020c269c(height);
+	data_ov128_020fe614 = 3;
+	data_ov128_02104ca0 = 0;
+	data_ov128_02104c9c = 0;
+	data_ov128_02104c90 = 0;
+	for (s32 i = 0; i < data_ov128_02104c94; i++) {
+		data_ov128_02104ca8[i].func_ov128_020c1dac();
+		data_ov128_02104ca8[i].func_ov128_020bffdc();
+	}
+	func_ov127_020a4c58(0, 0);
+}
+
+extern "C" bool func_ov128_020c26c8(Unk_ov128_020c218c *actors, s32 count)
+{
+	data_ov128_02104c94 = count;
+	data_ov128_02104ca8 = actors;
+	for (s32 i = 0; i < data_ov128_02104c94; i++) {
+		if (!data_ov128_02104ca8[i].func_ov128_020c1e44()) {
+			return false;
+		}
+		if (i < 5) {
+			data_ov128_02104de8[i] = &data_ov128_02104ca8[i];
+		}
+	}
+	return true;
+}
+
+void Unk_ov128_020c492c::func_ov128_020c2740(const Vec3_32 *point, const Vec3_32 *direction)
+{
+	Vec3_32s *vertex = this->restVertices;
+	s32 *weight = this->weights;
+	const s32 *factor = data_ov128_020fb39c;
+	s32 speed = -dot(direction, &this->normal);
+	for (s32 i = 0; i < 4; i++) {
+		for (s32 j = 0; j < 4; j++) {
+			Vec3_32s offset;
+			Nitro::Math_func_01ffce74(vertex, point, &offset);
+			s32 length = this->halfLength;
+			s32 ratio = FixedDiv(length, length + Nitro::Math_func_01ffcc70(&offset));
+			*weight = _FixedMul(_FixedMul(speed, *factor), ratio);
+			vertex++;
+			factor++;
+			weight++;
+		}
+	}
+}
+
+void Unk_ov128_020c492c::func_ov128_020c2840()
+{
+	Vec3_32s *vertex = this->vertices;
+	Vec3_32s *normal = this->normals;
+	u32 *packed = this->packedNormals;
+	for (s32 i = 0; i < 4; i++) {
+		for (s32 j = 0; j < 4; j++) {
+			Vec3_32s horizontal;
+			Vec3_32s vertical;
+			horizontal.x = 0;
+			horizontal.y = 0;
+			horizontal.z = 0;
+			vertical.x = 0;
+			vertical.y = 0;
+			vertical.z = 0;
+			if (j == 0) {
+				Nitro::Math_func_01ffce74(vertex, vertex + 1, &horizontal);
+			} else if (j == 3) {
+				Nitro::Math_func_01ffce74(vertex - 1, vertex, &horizontal);
+			} else {
+				Nitro::Math_func_01ffce74(vertex - 1, vertex + 1, &horizontal);
+			}
+			if (i == 0) {
+				Nitro::Math_func_01ffce74(vertex, vertex + 4, &vertical);
+			} else if (i == 3) {
+				Nitro::Math_func_01ffce74(vertex - 4, vertex, &vertical);
+			} else {
+				Nitro::Math_func_01ffce74(vertex - 4, vertex + 4, &vertical);
+			}
+			Nitro::Math_func_01ffcd44(&horizontal, &vertical, normal);
+			Nitro::Math_func_01ffcb30(normal, normal);
+			normal->x = _FixedMul(normal->x, 0xff8);
+			normal->y = _FixedMul(normal->y, 0xff8);
+			normal->z = _FixedMul(normal->z, 0xff8);
+			*packed = packNormal(normal->x, normal->y, normal->z);
+			vertex++;
+			normal++;
+			packed++;
+		}
+	}
+}
+
+void Unk_ov128_020c492c::func_ov128_020c2a14()
+{
+	Mat4x3 positionMatrix;
+	Mat4x3 vectorMatrix;
+	MTX::setTranslation(Game_modelMatrix, this->position.x, this->position.y, this->position.z);
+	ConcatMat4x3(&Game_modelMatrix, &data_02085b20, &positionMatrix);
+	MTX::scale(Game_modelMatrix, this->scale.x, this->scale.y, this->scale.z);
+	ConcatMat4x3(&Game_modelMatrix, &data_02085b20, &vectorMatrix);
+	REG_MTX_MODE = 2;
+	Nitro::func_02062418(&positionMatrix);
+	REG_MTX_MODE = 1;
+	Nitro::func_02062418(&vectorMatrix);
+	REG_MTX_SCALE = 0x100000;
+	REG_MTX_SCALE = 0x100000;
+	REG_MTX_SCALE = 0x100000;
+	REG_MTX_MODE = 3;
+	REG_MTX_IDENTITY = 0;
+	REG_TEXIMAGE_PARAM = 0x8da70000 | data_ov128_02104dd4 >> 3;
+	REG_PLTT_BASE = data_ov128_02104dd8 >> 4;
+	REG_POLYGON_ATTR = (this->index + 1) << 24 | 0x82 | this->alpha << 16;
+	REG_DIF_AMB = data_ov128_020fb34c[this->color] | data_ov128_020fb354[this->color] << 16;
+	REG_SPE_EMI = 0x8000;
+	s32 first = 0;
+	for (s32 i = 0; i < 3; i++) {
+		s32 second = (i + 1) * 4;
+		REG_BEGIN_VTXS = 2;
+		Vec3_32s *vertex0 = &this->vertices[first];
+		Vec3_32s *vertex1 = &this->vertices[second];
+		u32 *normal0 = &this->packedNormals[first];
+		u32 *normal1 = &this->packedNormals[second];
+		for (s32 j = 0; j < 4; j++) {
+			REG_TEXCOORD = data_ov128_020fb35c[j + first];
+			REG_NORMAL = -*normal0++ & 0x3fffffff;
+			sendVertex(vertex0++);
+			REG_TEXCOORD = data_ov128_020fb35c[second];
+			REG_NORMAL = -*normal1++ & 0x3fffffff;
+			sendVertex(vertex1++);
+			second++;
+		}
+		REG_END_VTXS = 0;
+		first += 4;
+	}
+	first = 0;
+	for (s32 i = 0; i < 3; i++) {
+		s32 second = (i + 1) * 4;
+		REG_BEGIN_VTXS = 2;
+		Vec3_32s *vertex0 = &this->vertices[first];
+		Vec3_32s *vertex1 = &this->vertices[second];
+		u32 *normal0 = &this->packedNormals[first];
+		u32 *normal1 = &this->packedNormals[second];
+		for (s32 j = 0; j < 4; j++) {
+			REG_TEXCOORD = data_ov128_020fb35c[second];
+			REG_NORMAL = *normal1++;
+			sendVertex(vertex1++);
+			REG_TEXCOORD = data_ov128_020fb35c[j + first];
+			REG_NORMAL = *normal0++;
+			sendVertex(vertex0++);
+			second++;
+		}
+		REG_END_VTXS = 0;
+		first += 4;
+	}
+}
+
+void Unk_ov128_020c492c::func_ov128_020c2e6c()
+{
+	(this->*this->state)();
+}
+
+void Unk_ov128_020c492c::func_ov128_020c2ea0()
+{
+	if (func_020435a8(&this->alpha, 0, 1)) {
+		this->visible = 0;
+		return;
+	}
+	this->scale.x += 0x80;
+	this->scale.y += 0x80;
+	this->scale.z += 0x80;
+	this->func_ov128_020c2840();
+}
+
+void Unk_ov128_020c492c::func_ov128_020c2f00()
+{
+	this->state = &Unk_ov128_020c492c::func_ov128_020c2ea0;
+}
+
+inline void Unk_ov128_020c492c::wobble()
+{
+	this->angle += this->angleSpeed;
+	s32 wave = -_FixedSin(this->angle);
+	s32 x = _FixedMul(this->normal.x, wave);
+	s32 y = _FixedMul(this->normal.y, wave);
+	Vec3_32s *rest = this->restVertices;
+	Vec3_32s *vertex = this->vertices;
+	s32 *weight = this->weights;
+	for (s32 i = 0; i < 4; i++) {
+		for (s32 j = 0; j < 4; j++) {
+			vertex->x = rest->x;
+			vertex->y = rest->y;
+			vertex->z = rest->z;
+			vertex->x += _FixedMul(*weight, x);
+			vertex->y += _FixedMul(*weight, y);
+			func_02043464(weight, 0, 0x100);
+			rest++;
+			vertex++;
+			weight++;
+		}
+	}
+}
+
+void Unk_ov128_020c492c::func_ov128_020c2f1c()
+{
+	if (FrameCounter & 1) {
+		if (func_020435a8(&this->alpha, 0, 1)) {
+			this->visible = 0;
+		}
+	}
+	this->wobble();
+	this->func_ov128_020c2840();
+}
+
+void Unk_ov128_020c492c::func_ov128_020c3118()
+{
+	this->state = &Unk_ov128_020c492c::func_ov128_020c2f1c;
+}
+
+void Unk_ov128_020c492c::func_ov128_020c3134()
+{
+	this->func_ov128_020c3350();
+	this->wobble();
+	this->func_ov128_020c2840();
+	if (this->index == 3) {
+		return;
+	}
+	if (func_0204354c(&this->timer, 0, 1)) {
+		this->func_ov128_020c2f00();
+	}
+}
+
+void Unk_ov128_020c492c::func_ov128_020c3334()
+{
+	this->state = &Unk_ov128_020c492c::func_ov128_020c3134;
+}
+
+bool Unk_ov128_020c492c::func_ov128_020c3350()
+{
+	for (s32 i = 0; i < 5; i++) {
+		if (data_ov128_02104de8[i] == 0 || !data_ov128_02104de8[i]->virt_0c()) {
+			continue;
+		}
+		Vec3_32 position(data_ov128_02104de8[i]->getPosition());
+		Vec3_32 prevPosition(data_ov128_02104de8[i]->getPrevPosition());
+		Vec3_32 movement = position.sub(&prevPosition);
+		subtract(&position, this->position);
+		subtract(&prevPosition, this->position);
+		s32 along = dot(&this->direction, &position);
+		s32 height = dot(&this->normal, &position);
+		s32 prevAlong = dot(&this->direction, &prevPosition);
+		s32 prevHeight = dot(&this->normal, &prevPosition);
+		dot(&this->normal, &movement);
+		dot(&this->direction, &movement);
+		Vec2_32 from(prevAlong, prevHeight);
+		Vec2_32 to(along, height);
+		Vec2_32 left(-this->halfLength, 0);
+		Vec2_32 right(this->halfLength, 0);
+		Vec2_32 line = func_02045fb8(&left, &right.x);
+		Vec2_32 toStart = func_02045fb8(&left, &from.x);
+		Vec2_32 toEnd = func_02045fb8(&left, &to.x);
+		bool hit = false;
+		s32 side0 = func_02045d74(&line, &toStart.x);
+		s32 side1 = func_02045d74(&line, &toEnd.x);
+		side0 = clamp(side0, -1, 1);
+		side1 = clamp(side1, -1, 1);
+		if (side0 * side1 <= 0 && side0 > side1) {
+			line = func_02045fb8(&from, &to.x);
+			toStart = func_02045fb8(&from, &left.x);
+			toEnd = func_02045fb8(&from, &right.x);
+			side0 = func_02045d74(&line, &toStart.x);
+			side1 = func_02045d74(&line, &toEnd.x);
+			side0 = clamp(side0, -1, 1);
+			side1 = clamp(side1, -1, 1);
+			if (side0 * side1 <= 0) {
+				hit = true;
+			}
+		}
+		if (hit) {
+			this->hitPosition = position;
+			this->hitMovement = movement;
+			s32 ratio = FixedDiv(abs32(along), this->halfLength);
+			if (_FixedMul(abs32(along), this->halfLength) < 0x400000) {
+				s32 volume = (data_ov128_020fe6f8 * ratio + data_ov128_020fe6fc * (0x1000 - ratio)) >> 12;
+				data_ov128_02104de8[i]->collision = 2;
+				func_ov130_021231c8(0x140, 6, 0, volume, func_ov130_02123200(this->position.x + 0x80000));
+			} else {
+				s32 volume = (data_ov128_020fe704 * ratio + data_ov128_020fe70c * (0x1000 - ratio)) >> 12;
+				data_ov128_02104de8[i]->collision = 1;
+				func_ov130_021231c8(0x13d, 6, 0, volume, func_ov130_02123200(this->position.x + 0x80000));
+			}
+			data_ov128_02104de8[i]->normal = this->normal;
+			data_ov128_02104de8[i]->_14 = along;
+			data_ov128_02104de8[i]->_18 = this->halfLength;
+			this->angle = 0;
+			this->func_ov128_020c2740(&this->hitPosition, &this->hitMovement);
+			this->lives--;
+			if (this->lives == 0) {
+				this->visible = 3;
+				this->func_ov128_020c3118();
+				return true;
+			}
+			this->color++;
+		} else {
+			Vec3_32 rightEnd = func_02045bdc(&position, &func_02045b24(&this->direction, this->halfLength));
+			Vec3_32 leftEnd = position.sub(&func_02045b24(&this->direction, this->halfLength));
+			if (rightEnd.y < 0 && rightEnd.y > -0x30000) {
+				if (rightEnd.x > -0x8000 && rightEnd.x < 0 && movement.x > 0) {
+					data_ov128_02104de8[i]->collision = 3;
+				}
+			} else if (leftEnd.y < 0 && leftEnd.y > -0x30000) {
+				if (leftEnd.x > 0 && leftEnd.x < 0x8000 && movement.x < 0) {
+					data_ov128_02104de8[i]->collision = 3;
+				}
+			}
+		}
+	}
+	return false;
+}
+
+extern "C" void func_ov128_020c4298()
+{
+	Nitro::func_01ff9010();
+	REG_MTX_MODE = 2;
+	Nitro::func_02062418(&data_02085b20);
+	Vec3_32 light(0, 0, -0xff8);
+	func_02045808(&light, -0x2000);
+	REG_LIGHT_VECTOR = packNormal((s16)light.x, (s16)light.y, (s16)light.z) | 0x40000000;
+	REG_LIGHT_COLOR = 0x40007fff;
+	for (s32 i = 0; i < 4; i++) {
+		if (data_ov128_02104dfc[i].visible != 0) {
+			data_ov128_02104dfc[i].func_ov128_020c2a14();
+		}
+	}
+}
+
+extern "C" void func_ov128_020c438c()
+{
+	for (s32 i = 0; i < 4; i++) {
+		if (data_ov128_02104dfc[i].visible != 0) {
+			data_ov128_02104dfc[i].func_ov128_020c2e6c();
+		}
+	}
+}
+
+extern "C" void func_ov128_020c43cc()
+{
+	for (s32 i = 0; i < 3; i++) {
+		data_ov128_02104dfc[i].visible = 0;
+	}
+}
+
+extern "C" void func_ov128_020c43f4()
+{
+	func_ov127_02098994(&data_ov128_02104dd4, 0x400);
+	data_ov128_02104dd8 = func_ov127_020988f0(32, 0);
+	Nitro::func_02063e34();
+	Nitro::func_02063cd0(data_ov128_020fe748, data_ov128_02104dd4, 0x400);
+	Nitro::func_02063c60();
+	Nitro::func_02063c18();
+	Nitro::func_02063ba4(data_ov128_020fe728, data_ov128_02104dd8, 32);
+	Nitro::func_02063b4c();
+}
+
+extern "C" void func_ov128_020c446c()
+{
+	Vec2_16 start(24, 176);
+	Vec2_16 end(232, 176);
+	func_ov128_020c39d8(&data_ov128_02104dfc[3], &start, &end);
+	data_ov128_02104dfc[3].lives = 3;
+	data_ov128_02104dfc[3].color = 0;
+	data_ov128_02104dfc[3].index = 3;
+}
+
+inline s32 cross(const Vec2_16 &a, const Vec2_16 &b)
+{
+	return a.x * b.y - a.y * b.x;
+}
+
+extern "C" Unk_ov128_020c492c * func_ov128_020c44c8(Vec2_16 *start, Vec2_16 *end)
+{
+	Vec2_16 difference = func_02044280(start, end);
+	s16 width = difference.x < 0 ? (s16)-difference.x : difference.x;
+	if (width < 8) {
+		return 0;
+	}
+	Vec2_32 line(difference.x << 12, difference.y << 12);
+	Vec2_32 half((difference.x >> 1) << 12, (difference.y >> 1) << 12);
+	Vec2_32 center(((start->x + end->x) >> 1) << 12, ((start->y + end->y) >> 1) << 12);
+	if (!func_02045cd0(&half)) {
+		return 0;
+	}
+	if (abs32(half.x) < 0x579) {
+		return 0;
+	}
+	if (func_02045e10(&line) < 0x30000) {
+		Vec2_32 scaled(half.x, half.y);
+		scaled.y = _FixedMul(half.y, 0xc00);
+		func_02045f14(&half, FixedDiv(0x18000, func_02045e10(&scaled)));
+		Vec2_32 newStart = func_02045ff4(&center, &half.x);
+		Vec2_32 newEnd = func_02045fb8(&center, &half.x);
+		start->x = newStart.x >> 12;
+		start->y = newStart.y >> 12;
+		end->x = newEnd.x >> 12;
+		end->y = newEnd.y >> 12;
+	}
+	for (s32 i = 0; i < 3; i++) {
+		if (data_ov128_02104dfc[i].visible == 0) {
+			for (s32 j = 0; j < 4; j++) {
+				if (i != j && data_ov128_02104dfc[j].visible == 1) {
+					Vec2_16 a = func_02044280(end, start);
+					Vec2_16 b = func_02044280(&data_ov128_02104dfc[j].start, start);
+					Vec2_16 c = func_02044280(&data_ov128_02104dfc[j].end, start);
+					if (cross(a, b) * cross(a, c) <= 0) {
+						a = func_02044280(&data_ov128_02104dfc[j].end, &data_ov128_02104dfc[j].start);
+						b = func_02044280(start, &data_ov128_02104dfc[j].start);
+						c = func_02044280(end, &data_ov128_02104dfc[j].start);
+						if (cross(a, b) * cross(a, c) <= 0) {
+							return 0;
+						}
+					}
+				}
+			}
+			Vec2_16 lineStart(*start);
+			Vec2_16 lineEnd(*end);
+			func_ov128_020c39d8(&data_ov128_02104dfc[i], &lineStart, &lineEnd);
+			data_ov128_02104dfc[i].lives = 1;
+			data_ov128_02104dfc[i].color = 0;
+			data_ov128_02104dfc[i].index = i;
+			return &data_ov128_02104dfc[i];
+		}
+	}
+	return 0;
+}
+
+Unk_ov128_020c492c::~Unk_ov128_020c492c()
+{
+}
+
+Unk_ov128_020c492c::Unk_ov128_020c492c()
+{
+	this->visible = 0;
 }
 
 void Object345::postDestroy(u32 arg0)

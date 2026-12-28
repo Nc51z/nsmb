@@ -1,6 +1,7 @@
 #pragma once
 #include "../AAA.hpp"
 #include "../Vec.hpp"
+#include "MGSprite.hpp"
 #include "../graphics/3d/modelanm.hpp"
 
 // Animated model of the minigames
@@ -108,11 +109,50 @@ public:
 };
 NTR_SIZE_GUARD(Unk_ov128_020c218c, 0x130);
 
+// Elastic line drawn on the touch screen
 class Unk_ov128_020c492c {
 public:
-	u8 _pad_000[0x344];
+	typedef void (Unk_ov128_020c492c::*State)();
+
+	State state; // 0x00
+	Vec3_32 position; // 0x08
+	Vec3_32 normal; // 0x18
+	Vec3_32 direction; // 0x28
+	Vec3_32 scale; // 0x38
+	Vec3_32 hitPosition; // 0x48
+	Vec3_32 hitMovement; // 0x58
+	Vec2_16 start; // 0x68
+	Vec2_16 end; // 0x6c
+	s32 halfLength; // 0x70
+	Vec3_32s vertices[16]; // 0x74
+	Vec3_32s restVertices[16]; // 0x134
+	Vec3_32s normals[16]; // 0x1f4
+	s32 weights[16]; // 0x2b4
+	u32 packedNormals[16]; // 0x2f4
+	s16 timer; // 0x334
+	s16 index; // 0x336
+	u16 angle; // 0x338
+	u16 angleSpeed; // 0x33a
+	u16 lives; // 0x33c
+	u16 color; // 0x33e
+	u8 visible; // 0x340
+	u8 alpha; // 0x341
 
 	Unk_ov128_020c492c();
 	~Unk_ov128_020c492c();
+
+	void func_ov128_020c2740(const Vec3_32 *point, const Vec3_32 *direction);
+	void func_ov128_020c2840();
+	void func_ov128_020c2a14();
+	void func_ov128_020c2e6c();
+	void func_ov128_020c2ea0();
+	void func_ov128_020c2f00();
+	void func_ov128_020c2f1c();
+	void func_ov128_020c3118();
+	void func_ov128_020c3134();
+	void func_ov128_020c3334();
+	bool func_ov128_020c3350();
+
+	inline void wobble();
 };
 NTR_SIZE_GUARD(Unk_ov128_020c492c, 0x344);
