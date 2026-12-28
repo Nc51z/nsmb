@@ -493,6 +493,23 @@ void Object74::func_ov078_0217a6a0()
 	this->_4bc.rect = this->_57c;
 }
 
+void Object74::func_ov078_02179e34()
+{
+	StageEntity *player = func_020205ec();
+	Vec3_32 pos(player->position);
+	Vec3_32 offset(player->centerOffset);
+	s32 index = player->linked_player;
+	this->position.x = data_ov000_020cae1c[index] - 0x20000;
+	s32 camera = Game::cameraY[index];
+	s32 center = pos.y + offset.y;
+	center += camera;
+	if (-center >= 0x60000) {
+		this->position.y = -0x30000 - camera;
+	} else {
+		this->position.y = -0xb0000 - camera;
+	}
+}
+
 void *Object74::create()
 {
 	return new Object74();

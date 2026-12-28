@@ -1,6 +1,13 @@
 #include "Object29.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern s32 data_ov067_021766a0[];
+extern "C" void func_02045abc(Vec3_32 *, s32);
+static inline s32 absolute(s32 value)
+{
+	return value < 0 ? -value : value;
+}
+
 extern s32 data_ov067_021766b8[];
 extern s32 data_ov067_021766d0[];
 extern s32 data_ov067_021766b0[];
@@ -238,6 +245,101 @@ bool Object29::func_ov067_02176150()
 		}
 		this->applyVelocity();
 		this->modelAnm.update();
+	}
+	return true;
+}
+
+bool Object29::func_ov067_02175cfc()
+{
+	if (this->_4d1 == 0) {
+		this->_4d1++;
+		this->_4d0 = 0;
+	} else if (this->_4d1 != -1) {
+		Actor *player = (Actor *)this->getDistanceToPlayer(0, 0);
+		if (this->_4ce == 0 || this->_4ce == 2) {
+			if (this->_4d0 != 0) {
+				this->_4d0--;
+			}
+			if (this->_4ce == 2) {
+				Vec3_32 heading(this->velocity);
+				heading.z = 0;
+				heading = this->tryNormalizeVec3(&heading);
+				s16 angle;
+				if (this->direction != 0) {
+					angle = func_02043b6c(heading.x, -heading.y) + 0x4000;
+				} else {
+					angle = func_02043b6c(heading.x, heading.y) - 0x4000;
+				}
+				if (func_020433f8(&this->rotation.x, angle, 0x100)) {
+					this->_4ce = 0;
+				}
+			}
+			Vec3_32 *target = &player->position;
+			Vec3_32 from(0, this->position.y - 0x60000, 0);
+			Vec3_32 to(0, this->position.y + 0x60000, 0);
+			if (this->direction == 0) {
+				from.x = this->position.x + data_ov067_021766a0[this->direction];
+				to.x = this->position.x;
+			} else {
+				to.x = this->position.x + data_ov067_021766a0[this->direction];
+				from.x = this->position.x;
+			}
+			if (from.x >= target->x && to.x <= target->x && from.y <= target->y && to.y >= target->y && this->_4d0 == 0) {
+				this->_4ce = 1;
+				this->modelAnm.init(0, 0, 0x2000, 0);
+			}
+			this->func_ov067_02176150();
+			this->func_ov067_021764e8();
+		} else {
+			Vec3_32 *position = &player->position;
+			Vec3_32 target(*position);
+			s32 x = target.x - this->position.x;
+			s32 y = target.y - this->position.y;
+			s16 angle;
+			if (this->direction != 0) {
+				angle = func_02043b6c(x, -y) + 0x4000;
+			} else {
+				angle = func_02043b6c(x, y) - 0x4000;
+			}
+			func_020433f8(&this->rotation.x, angle, 0x100);
+			Vec3_32 heading = target.sub(&this->position);
+			heading.z = 0;
+			heading = this->tryNormalizeVec3(&heading);
+			func_02045abc(&heading, 0xc00);
+			this->velocity.set(heading.x, heading.y, 0);
+			this->applyVelocity();
+			Vec2_32 distance;
+			distance.x = absolute(target.x - this->position.x);
+			distance.y = absolute(target.y - this->position.y);
+			if (distance.x < 0x2000 && distance.y < 0x2000) {
+				this->_4d0 = 8;
+				this->_4ce = 2;
+			}
+			this->func_ov067_021764e8();
+			if (this->direction == 0) {
+				if (this->position.x >= target.x) {
+					this->_4ce = 2;
+				}
+				if (this->position.x + 0x60000 < target.x) {
+					this->_4ce = 2;
+				}
+			} else {
+				if (this->position.x < target.x) {
+					this->_4ce = 2;
+				}
+				if (this->position.x - 0x60000 >= target.x) {
+					this->_4ce = 2;
+				}
+			}
+			if (this->_4ce == 2) {
+				this->velocity.x = data_ov067_021766c8[this->direction];
+				this->velocity.y = 0;
+				this->velocity.z = 0;
+				this->_4cf = 0;
+				this->modelAnm.init(0, 0, 0x800, 0);
+			}
+			this->modelAnm.update();
+		}
 	}
 	return true;
 }
