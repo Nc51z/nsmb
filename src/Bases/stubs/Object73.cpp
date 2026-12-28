@@ -1,6 +1,9 @@
 #include "Object73.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern const AcConfig data_ov034_02144fe0;
+extern s32 data_ov034_02144fd4[];
+
 extern s32 data_ov034_02144fa8[];
 
 extern s32 data_ov034_02144fa0[];
@@ -671,6 +674,85 @@ bool Object73::func_ov034_021444b0()
 		}
 		this->func_ov034_021446c4();
 		this->modelAnm.update();
+	}
+	return true;
+}
+
+s32 Object73::onCreate()
+{
+	if (!this->prepareResourcesSafe(0x80, Memory_gameHeap)) {
+		return false;
+	}
+	this->_4f8 = this->settings;
+	this->_4fc = this->_4f8 & 0xf;
+	this->_500 = (this->_4f8 >> 4) & 0xf;
+	this->_4f4 = this->position.y;
+	this->_4f0 = this->position.y + 0x8000;
+	this->collisionType &= ~6;
+	if (this->_4fc == 0) {
+		this->scale.set(0x1a00);
+	} else {
+		this->scale.set(0x2000);
+	}
+	if (this->_500 == 0) {
+		if (this->_4fc == 0) {
+			this->_4cc.y = _FixedMul(this->scale.y, 0x4000);
+		} else {
+			this->_4cc.y = _FixedMul(this->scale.y, 0x5000);
+		}
+		this->_4cc.x = _FixedMul(this->scale.x, 0xe000);
+		this->_4cc.halfWidth = _FixedMul(this->scale.x, 0x18000);
+		this->_4cc.halfHeight = _FixedMul(this->scale.y, 0x5000);
+		this->_4dc.x = _FixedMul(this->scale.x, -0xe000);
+		this->_4dc.y = this->_4cc.y;
+		this->_4dc.halfWidth = this->_4cc.halfWidth;
+		this->_4dc.halfHeight = this->_4cc.halfHeight;
+		this->_4bc.x = 0;
+		this->_4bc.y = _FixedMul(this->scale.y, 0x17000);
+		this->_4bc.halfWidth = _FixedMul(this->scale.x, 0x10000);
+		this->_4bc.halfHeight = _FixedMul(this->scale.y, 0x17000);
+		this->_4a0.set(0, 0xa000);
+		this->_4ac.set(0, 0);
+	} else {
+		this->_4cc.x = 0;
+		this->_4cc.y = _FixedMul(this->scale.y, 0x5000);
+		this->_4cc.halfWidth = _FixedMul(this->scale.x, 0xe000);
+		this->_4cc.halfHeight = _FixedMul(this->scale.y, 0x4000);
+		this->_4bc.x = _FixedMul(this->scale.x, 0x1000);
+		this->_4bc.y = _FixedMul(this->scale.y, 0x17000);
+		this->_4bc.halfWidth = _FixedMul(this->scale.x, 0xe000);
+		this->_4bc.halfHeight = _FixedMul(this->scale.y, 0x17000);
+		this->_4a0.set(0, 0);
+		this->_4ac.set(0, 0);
+	}
+	this->activeCollider.init(this, data_ov034_02144fe0, 0);
+	this->activeCollider.rect.x = this->_4bc.x;
+	this->activeCollider.rect.y = this->_4bc.y;
+	this->activeCollider.rect.halfWidth = this->_4bc.halfWidth;
+	this->activeCollider.rect.halfHeight = this->_4bc.halfHeight;
+	this->activeCollider.link();
+	this->_4b9 = 0xff;
+	this->_4b8 = 0;
+	this->_49c = -1;
+	this->activeSize.x = 0xc0;
+	this->activeSize.y = 0x20;
+	this->renderSize.x = 0xc0;
+	this->renderSize.y = 0x20;
+	this->direction = this->func_ov000_0209acd4(&this->position);
+	this->velocity.set(data_ov034_02144fa8[this->direction], 0, 0);
+	this->minVelocity.set(0x4000, -0x4000, 0);
+	this->accelV = -0x300;
+	this->_508 = 0;
+	this->_516 = 0;
+	if (this->_500 == 0) {
+		this->collisionMgr.func_ov000_020ab010(this, &data_ov034_02144fc8, NULL, data_ov034_02144fd4, 0);
+		this->rotation.y = data_ov000_020c4ec8[this->direction];
+		this->func_ov034_02144e5c(&data_ov034_0214550c);
+	} else {
+		this->collisionMgr.func_ov000_020ab010(this, &data_ov034_02144fc8, NULL, NULL, 0);
+		this->rotation.y = 0;
+		this->velocity.x = 0;
+		this->func_ov034_02144e5c(&data_ov034_021454f4);
 	}
 	return true;
 }

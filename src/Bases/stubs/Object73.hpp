@@ -6,12 +6,16 @@
 // MainProfileTable slot 73  |  ov034  |  profile @ 0x02145388
 class Object73 : public Unk_ov010_020cee34 {
 public:
-	u8 _pad_4b8[0x4];
+	u8 _4b8; // 0x4b8
+	u8 _4b9; // 0x4b9
+	u8 _pad_4ba[0x2];
 	FxRect _4bc; // 0x4bc
 	FxRect _4cc; // 0x4cc
 	FxRect _4dc; // 0x4dc
 	bool (Object73::**_4ec)(); // 0x4ec
-	u8 _pad_4f0[0xc];
+	s32 _4f0; // 0x4f0
+	s32 _4f4; // 0x4f4
+	u32 _4f8; // 0x4f8
 	s32 _4fc; // 0x4fc
 	s32 _500; // 0x500
 	s16 _504; // 0x504
@@ -64,6 +68,7 @@ public:
 	void func_ov034_02144c08(s32);
 	void func_ov034_021446c4();
 	virtual s32 onRender();
+	virtual s32 onCreate();
 };
 NTR_SIZE_GUARD(Object73, 0x51c);
 

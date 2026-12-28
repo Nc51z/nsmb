@@ -2,6 +2,27 @@
 #include "../Player/PlayerBase.hpp"
 #include "../Player/PlayerActor.hpp"
 
+static inline void copyRect(FxRect &to, const FxRect &from)
+{
+	to.x = from.x;
+	to.y = from.y;
+	to.halfWidth = from.halfWidth;
+	to.halfHeight = from.halfHeight;
+}
+static inline void updateBox(const Vec3_32 &origin, FxRect &box, const Vec3_32 &node, ActiveCollider &collider)
+{
+	box.x = node.x - origin.x;
+	box.y = node.y - origin.y;
+	copyRect(collider.rect, box);
+}
+static inline void setEdges(ActiveCollider &collider, s32 a, s32 b, s32 c, s32 d)
+{
+	collider._8c = a;
+	collider._90 = b;
+	collider._94 = c;
+	collider._98 = d;
+}
+
 extern s32 data_ov079_0217c114[];
 extern s32 data_ov079_0217c11c[];
 extern s32 data_ov079_0217c0f4[];
@@ -538,6 +559,31 @@ bool Object75::func_ov079_0217af9c(PlayerActor *player, u32 zone)
 		return true;
 	}
 	return false;
+}
+
+void Object75::func_ov079_0217b188()
+{
+	updateBox(this->position, this->_c7c[0], this->_d28, this->_4cc);
+	updateBox(this->position, this->_c7c[1], this->_d38, this->_57c);
+	updateBox(this->position, this->_c7c[2], this->_d48, this->_62c);
+	updateBox(this->position, this->_c7c[3], this->_d68, this->_6dc);
+	updateBox(this->position, this->_c7c[4], this->_d78, this->_78c);
+	updateBox(this->position, this->_c7c[5], this->_d88, this->_83c);
+	this->func_ov079_0217b558(&this->_de8, &this->_d98, 0x26000, 0x24000, 0x1e000, 0x1c000);
+	copyRect(this->_8ec.rect, this->_cec);
+	setEdges(this->_8ec, this->_d08, this->_d0c, this->_d10, this->_d14);
+	this->func_ov079_0217b558(&this->_d98, &this->_da8, 0x1e000, 0x1c000, 0x1a000, 0x1c000);
+	copyRect(this->_99c.rect, this->_cec);
+	setEdges(this->_99c, this->_d08, this->_d0c, this->_d10, this->_d14);
+	this->func_ov079_0217b558(&this->_da8, &this->_db8, 0x1a000, 0x1c000, 0x18000, 0x1c000);
+	copyRect(this->_a4c.rect, this->_cec);
+	setEdges(this->_a4c, this->_d08, this->_d0c, this->_d10, this->_d14);
+	this->func_ov079_0217b558(&this->_db8, &this->_dc8, 0x18000, 0x1c000, 0x18000, 0x1c000);
+	copyRect(this->_afc.rect, this->_cec);
+	setEdges(this->_afc, this->_d08, this->_d0c, this->_d10, this->_d14);
+	this->func_ov079_0217b558(&this->_dc8, &this->_dd8, 0x18000, 0x1c000, 0x12000, 0x10000);
+	copyRect(this->_bac.rect, this->_cec);
+	setEdges(this->_bac, this->_d08, this->_d0c, this->_d10, this->_d14);
 }
 
 void *Object75::create()
