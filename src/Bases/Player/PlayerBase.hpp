@@ -157,7 +157,7 @@ class PlayerBase : public StageActor
 	virtual bool virt_44();
 	virtual bool virt_45();
 	virtual bool virt_46();
-	virtual bool virt_47();
+	virtual bool virt_47(s32, Vec3_16 *, Vec3_32 *);
 	virtual u32 virt_48();
 	virtual u32 virt_49();
 	virtual bool virt_50();

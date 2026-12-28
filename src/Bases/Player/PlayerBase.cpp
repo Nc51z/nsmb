@@ -457,7 +457,7 @@ bool PlayerBase::virt_46()
 {
 	return true;
 }
-bool PlayerBase::virt_47()
+bool PlayerBase::virt_47(s32, Vec3_16 *, Vec3_32 *)
 {
 }
 u32 PlayerBase::virt_48()
