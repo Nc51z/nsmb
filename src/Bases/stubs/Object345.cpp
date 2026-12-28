@@ -3826,8 +3826,8 @@ void Unk_ov128_020c492c::func_ov128_020c2840()
 
 void Unk_ov128_020c492c::func_ov128_020c2a14()
 {
-	Mat4x3 positionMatrix;
 	Mat4x3 vectorMatrix;
+	Mat4x3 positionMatrix;
 	MTX::setTranslation(Game_modelMatrix, this->position.x, this->position.y, this->position.z);
 	ConcatMat4x3(&Game_modelMatrix, &data_02085b20, &positionMatrix);
 	MTX::scale(Game_modelMatrix, this->scale.x, this->scale.y, this->scale.z);
@@ -3846,8 +3846,8 @@ void Unk_ov128_020c492c::func_ov128_020c2a14()
 	REG_POLYGON_ATTR = (this->index + 1) << 24 | 0x82 | this->alpha << 16;
 	REG_DIF_AMB = data_ov128_020fb34c[this->color] | data_ov128_020fb354[this->color] << 16;
 	REG_SPE_EMI = 0x8000;
-	s32 first = 0;
 	for (s32 i = 0; i < 3; i++) {
+		u32 first = i * 4;
 		s32 second = (i + 1) * 4;
 		REG_BEGIN_VTXS = 2;
 		Vec3_32s *vertex0 = &this->vertices[first];
@@ -3864,10 +3864,9 @@ void Unk_ov128_020c492c::func_ov128_020c2a14()
 			second++;
 		}
 		REG_END_VTXS = 0;
-		first += 4;
 	}
-	first = 0;
 	for (s32 i = 0; i < 3; i++) {
+		u32 first = i * 4;
 		s32 second = (i + 1) * 4;
 		REG_BEGIN_VTXS = 2;
 		Vec3_32s *vertex0 = &this->vertices[first];
@@ -3884,7 +3883,6 @@ void Unk_ov128_020c492c::func_ov128_020c2a14()
 			second++;
 		}
 		REG_END_VTXS = 0;
-		first += 4;
 	}
 }
 
