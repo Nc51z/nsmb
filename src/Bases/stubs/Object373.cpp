@@ -1,5 +1,7 @@
 #include "Object373.hpp"
 
+extern "C" void func_ov129_020bcbb4(void *);
+
 extern Object373::StateFunc data_ov129_0211b340;
 extern Object373::StateFunc data_ov129_0211b350;
 extern Object373::StateFunc data_ov129_0211b378;
@@ -61,6 +63,25 @@ void Object373::func_ov129_02101fb4()
 	this->_5920 = data_ov129_0211b3a8;
 	this->_5864 = 0;
 	this->_5884 = 0;
+}
+
+void Unk_ov129_02102aa0::func_ov129_02102bc8()
+{
+	this->_054 = 0;
+	func_ov129_020bcbb4(this);
+	this->_04c = 0x400;
+	this->_06c = this->_008;
+	this->_070 = this->_00c;
+	this->_078 = this->_008;
+	this->_07c = this->_00c;
+	this->_084 = this->_008;
+	this->_088 = this->_00c;
+	this->_08c = 0;
+	this->_094 = 0;
+	this->_098 = 0;
+	this->_0a0 = this->_008;
+	this->_0a4 = this->_00c;
+	this->_058 = 0;
 }
 
 void *Object373::create()

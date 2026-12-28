@@ -9,6 +9,36 @@ struct Unk_Object374 {
 };
 
 // MainProfileTable slot 374  |  ov129  |  profile @ 0x02118fd0
+class Unk_ov129_020cca04 {
+public:
+	u8 _pad_000[0x4];
+	s32 _004; // 0x004
+	s32 _008; // 0x008
+	s32 _00c; // 0x00c
+	s32 _010; // 0x010
+	s32 _014; // 0x014
+	s32 _018; // 0x018
+	u8 _01c; // 0x01c
+	u8 _pad_01d[0x2f];
+	s32 _04c; // 0x04c
+	s32 _050; // 0x050
+	u8 _pad_054[0x4];
+	s32 _058; // 0x058
+	s32 _05c; // 0x05c
+	s32 _060; // 0x060
+	u8 _pad_064[0x4];
+	s32 _068; // 0x068
+	s32 _06c; // 0x06c
+	u8 _pad_070[0x4];
+	s32 _074; // 0x074
+	s32 _078; // 0x078
+
+	void func_ov129_020cca5c();
+	void func_ov129_020ccac0();
+	void func_ov129_020ccc14();
+	void func_ov129_020ccc60();
+};
+
 class Object374 : public Unk_ov129_02118440 {
 public:
 	typedef void (Object374::*StateFunc)();

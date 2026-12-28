@@ -4,6 +4,11 @@
 #include "../UnkTypes.hpp"
 
 // MainProfileTable slot 376  |  ov129  |  profile @ 0x0211ba78
+class Unk_ov129_021139ec {
+public:
+	u8 _pad_000[0x48];
+};
+
 class Object376 : public Unk_ov129_020ba238 {
 public:
 	Unk_ov129_020c33b8 _f0c[3]; // 0xf0c

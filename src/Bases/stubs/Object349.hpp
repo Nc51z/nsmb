@@ -4,6 +4,17 @@
 #include "../UnkTypes.hpp"
 
 // MainProfileTable slot 349  |  ov128  |  profile @ 0x020feea8
+class Unk_ov128_020cbcec {
+public:
+	u8 _pad_000[0x40];
+};
+NTR_SIZE_GUARD(Unk_ov128_020cbcec, 0x40);
+
+class Unk_ov128_020cbf4c {
+public:
+	u8 _pad_000[0x3c];
+};
+
 class Object349 : public Unk_ov128_020fdf28 {
 public:
 	Unk_ov127_0209f010 _2ddc; // 0x2ddc

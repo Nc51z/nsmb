@@ -22,6 +22,16 @@ public:
 NTR_SIZE_GUARD(Unk_ov128_020ecba0, 0x44);
 
 // MainProfileTable slot 352  |  ov128  |  profile @ 0x021006fc
+class Unk_ov128_020eca9c {
+public:
+	u8 _pad_000[0xc];
+};
+
+class Unk_ov128_020ecbb0 {
+public:
+	u8 _pad_000[0x30];
+};
+
 class Object352 : public Unk_ov128_020fde88 {
 public:
 	u8 _pad_2eac[0x8];

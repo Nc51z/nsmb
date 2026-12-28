@@ -4,6 +4,36 @@
 #include "../UnkTypes.hpp"
 
 // MainProfileTable slot 373  |  ov129  |  profile @ 0x0211b3cc
+class Unk_ov129_02102aa0 {
+public:
+	u8 _pad_000[0x8];
+	s32 _008; // 0x008
+	s32 _00c; // 0x00c
+	u8 _pad_010[0x3c];
+	s32 _04c; // 0x04c
+	u8 _pad_050[0x4];
+	u32 _054; // 0x054
+	s32 _058; // 0x058
+	u8 _pad_05c[0x10];
+	s32 _06c; // 0x06c
+	s32 _070; // 0x070
+	u8 _pad_074[0x4];
+	s32 _078; // 0x078
+	s32 _07c; // 0x07c
+	u8 _pad_080[0x4];
+	s32 _084; // 0x084
+	s32 _088; // 0x088
+	s32 _08c; // 0x08c
+	u8 _pad_090[0x4];
+	s32 _094; // 0x094
+	s32 _098; // 0x098
+	u8 _pad_09c[0x4];
+	s32 _0a0; // 0x0a0
+	s32 _0a4; // 0x0a4
+
+	void func_ov129_02102bc8();
+};
+
 class Object373 : public Unk_ov129_02118440 {
 public:
 	typedef void (Object373::*StateFunc)();

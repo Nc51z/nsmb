@@ -4,6 +4,21 @@
 #include "../UnkTypes.hpp"
 
 // MainProfileTable slot 380  |  ov129  |  profile @ 0x0211b294
+class Unk_ov129_02100074 {
+public:
+	u8 _pad_000[0x2c];
+};
+
+class Unk_ov129_021000bc {
+public:
+	u8 _pad_000[0x60];
+};
+
+class Unk_ov129_02100138 {
+public:
+	u8 _pad_000[0x60];
+};
+
 class Object380 : public Unk_ov129_020b9754 {
 public:
 	typedef void (Object380::*StateFunc)();

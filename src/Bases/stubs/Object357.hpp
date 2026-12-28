@@ -18,6 +18,74 @@ struct Unk_Object357 {
 NTR_SIZE_GUARD(Unk_Object357, 0x6c);
 
 // MainProfileTable slot 357  |  ov128  |  profile @ 0x02100a34
+class Unk_ov128_020f6b38 {
+public:
+	u8 _pad_000[0x24];
+	u8 _024; // 0x024
+	u8 _pad_025[0x3];
+
+	void func_ov128_020f6d94();
+};
+
+class Unk_ov128_020f6bb0 {
+public:
+	u8 _pad_000[0x4];
+	s32 _004; // 0x004
+	s32 _008; // 0x008
+	s32 _00c; // 0x00c
+	u8 _pad_010[0x4];
+	s32 _014; // 0x014
+	s32 _018; // 0x018
+	s32 _01c; // 0x01c
+	u16 _020; // 0x020
+	u16 _022; // 0x022
+	u8 _024; // 0x024
+	u8 _pad_025[0x3];
+
+	void func_ov128_020f6c28();
+};
+NTR_SIZE_GUARD(Unk_ov128_020f6bb0, 0x28);
+
+class Unk_ov128_020f6ef4 {
+public:
+	u8 _pad_000[0x8];
+	s32 _008; // 0x008
+	s32 _00c; // 0x00c
+	u8 _pad_010[0x4];
+	s32 _014; // 0x014
+	s32 _018; // 0x018
+	u8 _pad_01c[0x34];
+	s32 _050; // 0x050
+	s32 _054; // 0x054
+	u32 _058; // 0x058
+	u8 _pad_05c[0x10];
+
+	void func_ov128_020f6ef4();
+	void func_ov128_020f7064();
+	void func_ov128_020f708c();
+	bool func_ov128_020f6f14();
+};
+
+class Unk_ov128_020f76d8 {
+public:
+	u8 _pad_000[0x4];
+	s32 _004; // 0x004
+	s32 _008; // 0x008
+	u8 _pad_00c[0x4];
+	s32 _010; // 0x010
+	s32 _014; // 0x014
+	u8 _018; // 0x018
+	u8 _pad_019[0x3];
+
+	void func_ov128_020f7844();
+};
+
+class Unk_ov128_020f7750 {
+public:
+	u8 _pad_000[0x28];
+};
+NTR_SIZE_GUARD(Unk_ov128_020f7750, 0x28);
+
 class Object357 : public Unk_ov128_020bb3b4 {
 public:
 	Unk_Object357 _2520; // 0x2520

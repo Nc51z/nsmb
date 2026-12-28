@@ -274,6 +274,15 @@ void Object361::func_ov129_02108258(u32 arg0)
 	}
 }
 
+void Unk_ov129_021065fc::func_ov129_02107674()
+{
+	this->_070 = this->_064;
+	this->_072 = this->_066;
+	this->_074 = this->_068;
+	this->_020 = this->_014;
+	this->_024 = this->_018;
+}
+
 void *Object361::create()
 {
 	return new Object361();

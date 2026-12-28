@@ -38,6 +38,11 @@ struct Object375_5e4 {
 };
 NTR_SIZE_GUARD(Object375_5e4, 0x18);
 
+class Unk_ov129_020f9984 {
+public:
+	u8 _pad_000[0x30];
+};
+
 class Object375 : public Unk_ov129_020b9754 {
 public:
 	SlotHandle _c0; // 0xc0

@@ -4,6 +4,11 @@
 #include "../UnkTypes.hpp"
 
 // MainProfileTable slot 358  |  ov129  |  profile @ 0x02119e1c
+class Unk_ov129_020e0be8 {
+public:
+	u8 _pad_000[0x30];
+};
+
 class Object358 : public Unk_ov129_020b9754 {
 public:
 	typedef void (Object358::*StateFunc)();

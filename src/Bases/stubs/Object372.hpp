@@ -4,6 +4,51 @@
 #include "../UnkTypes.hpp"
 
 // MainProfileTable slot 372  |  ov129  |  profile @ 0x0211981c
+class Unk_ov129_020d5434 {
+public:
+	u8 _pad_000[0x94];
+};
+NTR_SIZE_GUARD(Unk_ov129_020d5434, 0x94);
+
+class Unk_ov129_020d58bc {
+public:
+	u8 _pad_000[0x8];
+	s32 _008; // 0x008
+	s32 _00c; // 0x00c
+	u8 _pad_010[0x4];
+	s32 _014; // 0x014
+	s32 _018; // 0x018
+	u8 _pad_01c[0x4];
+	s32 _020; // 0x020
+	s32 _024; // 0x024
+	u8 _pad_028[0x4];
+	s32 _02c; // 0x02c
+	s32 _030; // 0x030
+	u8 _pad_034[0x11];
+	u8 _045; // 0x045
+	u8 _pad_046[0x2];
+
+	void func_ov129_020d58bc(u32, u32);
+	void func_ov129_020d5f70(u32);
+};
+NTR_SIZE_GUARD(Unk_ov129_020d58bc, 0x48);
+
+class Unk_ov129_020d59b0 {
+public:
+	u8 _pad_000[0x3c];
+};
+
+class Unk_ov129_020d5d80 {
+public:
+	u8 _pad_000[0x10];
+};
+
+class Unk_ov129_020d5e6c {
+public:
+	u8 _pad_000[0x40];
+};
+NTR_SIZE_GUARD(Unk_ov129_020d5e6c, 0x40);
+
 class Object372 : public Unk_ov129_02118440 {
 public:
 	u8 _pad0[0x10];

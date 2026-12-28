@@ -171,6 +171,52 @@ void Object374::func_ov129_020ca650()
 	}
 }
 
+void Unk_ov129_020cca04::func_ov129_020cca5c()
+{
+	if (this->_060 > 0) {
+		this->_060--;
+		if (this->_060 == 0) {
+			this->_058 = this->_074;
+			this->_05c = this->_078;
+			this->_068 = 0;
+			this->_06c = 0;
+		} else {
+			this->_058 += this->_068;
+			this->_05c += this->_06c;
+		}
+	}
+}
+
+void Unk_ov129_020cca04::func_ov129_020ccac0()
+{
+	this->_04c = 0x400;
+	this->_058 = this->_008;
+	this->_05c = this->_00c;
+	this->_060 = 0;
+	this->_068 = 0;
+	this->_06c = 0;
+	this->_074 = this->_008;
+	this->_078 = this->_00c;
+	this->_050 = 1;
+}
+
+void Unk_ov129_020cca04::func_ov129_020ccc14()
+{
+	if (this->_01c != 0) {
+		this->_004 += this->_010;
+		this->_008 += this->_014;
+		this->_018--;
+		if (this->_018 <= 0) {
+			this->_01c = 0;
+		}
+	}
+}
+
+void Unk_ov129_020cca04::func_ov129_020ccc60()
+{
+	this->_01c = 0;
+}
+
 void *Object374::create()
 {
 	return new Object374();

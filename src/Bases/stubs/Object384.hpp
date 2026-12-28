@@ -38,6 +38,11 @@ struct Object384_1bc {
 };
 NTR_SIZE_GUARD(Object384_1bc, 0x14);
 
+class Unk_ov129_020e73a0 {
+public:
+	u8 _pad_000[0x30];
+};
+
 class Object384 : public Unk_ov129_020b9754 {
 public:
 	Unk_ov129_020c0bdc _0c0; // 0x0c0

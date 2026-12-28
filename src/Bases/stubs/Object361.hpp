@@ -24,6 +24,32 @@ struct Object361_be44 {
 };
 NTR_SIZE_GUARD(Object361_be44, 0x24);
 
+class Unk_ov129_02106044 {
+public:
+	u8 _pad_000[0x17c];
+};
+
+class Unk_ov129_021065fc {
+public:
+	u8 _pad_000[0x14];
+	s32 _014; // 0x014
+	s32 _018; // 0x018
+	u8 _pad_01c[0x4];
+	s32 _020; // 0x020
+	s32 _024; // 0x024
+	u8 _pad_028[0x3c];
+	s16 _064; // 0x064
+	s16 _066; // 0x066
+	s16 _068; // 0x068
+	u8 _pad_06a[0x6];
+	u16 _070; // 0x070
+	u16 _072; // 0x072
+	u16 _074; // 0x074
+	u8 _pad_076[0x10a];
+
+	void func_ov129_02107674();
+};
+
 class Object361 : public Unk_ov129_020ba238 {
 public:
 	u8 _pad0[0x30];
