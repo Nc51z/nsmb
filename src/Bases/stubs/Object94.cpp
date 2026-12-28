@@ -1,6 +1,28 @@
 #include "Object94.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern u8 data_ov010_02121730[];
+extern "C" void func_0200b3f4(void *, s32, s32, u8, u8, u32, Vec2_32 *, u16, s16 *, u32);
+extern bool (Object94::*data_ov010_02126104)();
+
+extern s16 data_ov000_020c1f3c[];
+extern "C" void func_ov000_020bffdc(s32, u8);
+extern bool (Object94::*data_ov010_021261ac)();
+
+extern s16 data_ov010_02121734[];
+extern s32 data_ov010_02121748[];
+extern bool (Object94::*data_ov010_0212609c)();
+extern bool (Object94::*data_ov010_02126114)();
+extern bool (Object94::*data_ov010_0212610c)();
+extern bool (Object94::*data_ov010_02126084)();
+extern bool (Object94::*data_ov010_0212608c)();
+extern bool (Object94::*data_ov010_0212614c)();
+extern bool (Object94::*data_ov010_02126154)();
+extern bool (Object94::*data_ov010_0212616c)();
+extern bool (Object94::*data_ov010_02126164)();
+extern bool (Object94::*data_ov010_021261a4)();
+extern bool (Object94::*data_ov010_02126174)();
+
 extern u8 data_ov000_020c1fa8[];
 extern bool (Object94::*data_ov010_02126144)();
 extern u16 data_ov010_02121738[];
@@ -11,7 +33,7 @@ extern s16 data_ov010_02121768[];
 extern s16 data_ov010_02121740[];
 extern bool (Object94::*data_ov010_0212615c)();
 
-extern "C" void func_0200b44c(void *);
+extern "C" BOOL func_0200b44c(void *);
 
 void Object94::pendingDestroy()
 {
@@ -300,6 +322,357 @@ bool Object94::func_ov010_020dfb94()
 		}
 	}
 	return false;
+}
+
+void Object94::_21()
+{
+	func_02012398(0x70, &this->position);
+	if (this->_340 != 0) {
+		if (this->_340 == 9) {
+			this->_19();
+		} else if (this->_340 == 7) {
+			this->_13();
+		} else if (this->_340 == 5) {
+			this->_16();
+		}
+		this->_340 = 0;
+	}
+	this->_470 = 1;
+	this->direction = this->_3e2;
+	this->velocity.set(data_ov000_020c4ed4[this->direction] >> 1, 0x3800, 0);
+	this->_473 = 0;
+	this->func_ov010_020e0558(data_ov010_0212609c);
+}
+
+void Object94::entityCollision()
+{
+	s32 side = this->activeCollider._4c;
+	if (this->isState(data_ov010_02126114)) {
+		if ((this->direction == 1 && side > 0) || (this->direction == 0 && side < 0)) {
+			this->func_ov010_020e0558(data_ov010_0212610c);
+		}
+	} else if (this->isState(data_ov010_02126084)) {
+		if ((this->direction == 1 && side > 0) || (this->direction == 0 && side < 0)) {
+			this->func_ov010_020e0558(data_ov010_0212608c);
+		}
+	}
+}
+
+bool Object94::func_ov010_020df548()
+{
+	if (this->_473 == 0) {
+		func_0200b510(this->_3f4, data_ov011_0212f018, 6, 2, 0x1000, 0);
+		this->_46c = 0;
+		this->velocity.x = 0;
+		this->minVelocity.set(0, -0x4000, 0);
+		this->_473++;
+	} else if (this->_473 != -1) {
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		this->updateBottomSensors();
+		this->collisionMgr.func_ov000_020aa990(this->collisionMgr._rawr);
+		this->updateSideSensors();
+		if ((this->collisionMgr._rawr & 0x1f40) != 0) {
+			this->_46d = 1;
+			this->velocity.y = 0;
+		} else {
+			this->_46d = 0;
+		}
+		if (func_0200b44c(this->_3f4)) {
+			this->func_ov010_020e0558(data_ov010_0212614c);
+		}
+	}
+	return true;
+}
+
+bool Object94::func_ov010_020df644()
+{
+	if (this->_473 == 0) {
+		func_0200b510(this->_3f4, data_ov011_0212f018, 2, 2, 0x1000, 0);
+		this->direction ^= 1;
+		this->velocity.x = 0;
+		this->minVelocity.set(0, -0x4000, 0);
+		this->_473++;
+	} else if (this->_473 != -1) {
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		this->updateBottomSensors();
+		this->collisionMgr.func_ov000_020aa990(this->collisionMgr._rawr);
+		this->updateSideSensors();
+		if ((this->collisionMgr._rawr & 0x1f40) != 0) {
+			this->_46d = 1;
+			this->velocity.y = 0;
+		} else {
+			this->_46d = 0;
+		}
+		if (func_0200b44c(this->_3f4)) {
+			this->func_ov010_020e0558(data_ov010_02126154);
+			return true;
+		}
+	}
+	return true;
+}
+
+bool Object94::func_ov010_020df8b4()
+{
+	if (this->_473 == 0) {
+		this->direction = this->func_ov000_0209acd4(&this->position);
+		func_0200b510(this->_3f4, data_ov011_0212f018, 3, 2, 0x1000, 0);
+		this->_471 = 0;
+		this->_470 = 0;
+		this->rotation.x = 0;
+		this->velocity.set(0, 0, 0);
+		this->minVelocity.set(0, -0x4000, 0);
+		this->_473++;
+	} else if (this->_473 != -1) {
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		this->updateBottomSensors();
+		this->collisionMgr.func_ov000_020aa990(this->collisionMgr._rawr);
+		this->updateSideSensors();
+		if ((this->collisionMgr._rawr & 0x1f40) != 0) {
+			this->velocity.y = 0;
+		}
+		if (func_0200b44c(this->_3f4)) {
+			if (this->direction == this->func_ov000_0209acd4(&this->position)) {
+				this->func_ov010_020e0558(data_ov010_0212616c);
+			} else {
+				this->func_ov010_020e0558(data_ov010_02126164);
+			}
+			return true;
+		}
+	}
+	return true;
+}
+
+bool Object94::func_ov010_020df9f8()
+{
+	if (this->_473 == 0) {
+		this->_471 = 1;
+		func_0200b510(this->_3f4, data_ov011_0212f018, 1, 1, 0x1000, 3);
+		this->_2c6 &= 0xfffe;
+		this->_468 = 0x1ff;
+		this->accelV = -0x300;
+		this->minVelocity.y = -0x4000;
+		this->_3dd = 0;
+		this->func_ov010_020de1c8();
+		this->_473++;
+	} else if (this->_473 == -1) {
+		this->_2c6 |= 1;
+	} else {
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		this->updateBottomSensors();
+		this->collisionMgr.func_ov000_020aa990(this->collisionMgr._rawr);
+		this->updateSideSensors();
+		if ((this->collisionMgr._rawr & 0x1f40) != 0) {
+			this->updateBounce(0x300, 0x800, 0x800);
+		}
+		if ((this->collisionMgr._rawr & 0xe000) != 0) {
+			this->velocity.y = 0;
+		}
+		if ((this->collisionMgr._rawr & (0x15 << this->direction)) != 0) {
+			this->direction ^= 1;
+			this->velocity.x = -this->velocity.x;
+			this->minVelocity.x = -this->minVelocity.x;
+		}
+		if (this->func_ov010_020dfb94()) {
+			this->func_ov010_020e0558(data_ov010_02126174);
+			return true;
+		}
+		this->func_ov010_020de11c();
+	}
+	return true;
+}
+
+bool Object94::func_ov010_020dfe60()
+{
+	if (this->_473 == 0) {
+		func_0200b510(this->_3f4, data_ov011_0212f018, 5, 2, 0x1000, 0);
+		this->direction ^= 1;
+		this->velocity.x = -this->velocity.x;
+		this->activeCollider.rect.y = 0x5000;
+		this->activeCollider.rect.halfWidth = 0x6000;
+		this->_473++;
+	} else if (this->_473 == -1) {
+		this->activeCollider.rect.y = 0x8000;
+		this->activeCollider.rect.halfWidth = 0x8000;
+	} else {
+		this->func_ov000_0209c85c();
+		this->updateHorizontalVelocity();
+		this->updateVerticalVelocity();
+		this->updateBottomSensors();
+		this->collisionMgr.func_ov000_020aa990(this->collisionMgr._rawr);
+		this->updateSideSensors();
+		if ((this->collisionMgr._rawr & 0x1f40) != 0) {
+			this->velocity.y = 0x3900;
+		}
+		if ((this->collisionMgr._rawr & 0xe000) != 0) {
+			this->velocity.y = 0;
+		}
+		if ((this->collisionMgr._rawr & (0x15 << this->direction)) != 0) {
+			this->_473 = 0;
+			return true;
+		}
+		if (func_0200b44c(this->_3f4)) {
+			this->func_ov010_020e0558(this->_414);
+			return true;
+		}
+	}
+	return true;
+}
+
+bool Object94::func_ov010_020dffb0()
+{
+	if (this->_473 == 0) {
+		this->_471 = 2;
+		func_0200b510(this->_3f4, data_ov011_0212f018, 4, 1, 0x1000, 0);
+		this->accelV = -0x240;
+		this->velocity.x = data_ov010_02121748[this->direction];
+		this->minVelocity.y = -0x4000;
+		this->activeCollider.rect.y = 0x5000;
+		this->activeCollider.rect.halfWidth = 0x6000;
+		this->_473++;
+	} else if (this->_473 == -1) {
+		this->activeCollider.rect.y = 0x8000;
+		this->activeCollider.rect.halfWidth = 0x8000;
+	} else {
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		this->updateBottomSensors();
+		this->collisionMgr.func_ov000_020aa990(this->collisionMgr._rawr);
+		this->updateSideSensors();
+		if ((this->collisionMgr._rawr & 0x1f40) != 0) {
+			this->velocity.y = 0x3900;
+		}
+		if ((this->collisionMgr._rawr & 0xe000) != 0) {
+			this->velocity.y = 0;
+		}
+		if ((this->collisionMgr._rawr & (0x15 << this->direction)) != 0) {
+			this->func_ov010_020e0558(data_ov010_021261a4);
+			return true;
+		}
+		func_0200b44c(this->_3f4);
+	}
+	return true;
+}
+
+bool Object94::func_ov010_020e036c()
+{
+	if (this->_473 == 0) {
+		this->_471 = 4;
+		func_0200b510(this->_3f4, data_ov011_0212f018, 4, 1, 0x1000, 0);
+		if ((this->settings & 0x100) != 0) {
+			this->_46a = 0;
+			this->velocity.y = 0;
+			this->accelV = -0x40;
+			this->minVelV = data_ov010_02121734[this->_46c];
+		} else {
+			this->_46a = 0x18;
+			this->accelV = 0;
+			this->velocity.y = data_ov010_02121734[this->_46c];
+			this->minVelV = 0;
+		}
+		this->_473++;
+	} else if (this->_473 != -1) {
+		this->applyVelocity();
+		this->StepVelocityYClamped();
+		if (this->_46a != 0) {
+			this->_46a--;
+			if (this->_46a == 0) {
+				this->accelV = -0x40;
+				this->minVelV = data_ov010_02121734[this->_46c ^ 1];
+			}
+		} else {
+			s32 speed = this->velocity.y;
+			speed = speed < 0 ? -speed : speed;
+			if (speed == 0x1000) {
+				this->_46a = 0x30;
+				this->accelV = 0;
+				this->minVelV = 0;
+			}
+		}
+		this->_46c = (u32)(this->velocity.y & 0x80000000) >> 31;
+		func_0200b44c(this->_3f4);
+	}
+	return true;
+}
+
+void Object94::_30()
+{
+	PlayerBase *player = (PlayerBase *)Game::getPlayer(this->linked_player);
+	Vec3_32 pos;
+	u32 side = this->isBehindTarget(player);
+	if ((this->settings & 3) > 1) {
+		this->activeCollider.unlink();
+		this->func_ov000_0209ab90(4, 0, 0x18000, this->linked_player);
+		if ((BOOL)(player->powerup == 5) != FALSE) {
+			func_ov000_020bffdc(this->linked_player, 3);
+		} else {
+			player->checkAndApplyPowerup(5);
+			player->func_ov011_0212b9a8();
+		}
+		this->destroy(1);
+	} else {
+		pos.set((this->_390.x + this->_39c.x) >> 1, (this->_390.y + this->_39c.y) >> 1, 0x200000);
+		func_02022b64(0xb6, &pos);
+		func_02022b64(0xb7, &pos);
+		func_02022b64(0xb8, &pos);
+		func_02022b64(0xb9, &pos);
+		this->func_ov010_020e0558(data_ov010_021261ac);
+		this->_3df = 1;
+		this->_17(player);
+		this->minVelocity.x = data_ov000_020c1f3c[side];
+		this->velocity.x = this->minVelocity.x;
+	}
+}
+
+s32 Object94::onRender()
+{
+	u8 palette;
+	u32 options;
+	u32 flip;
+	Vec3_32 pos(this->position);
+	Vec3_16 rot(this->rotation);
+	if (this->_471 == 2) {
+		pos.y -= 0x6000;
+	}
+	this->wrapPosition((u32)&pos, (u32)&rot, 1);
+	this->applyFireballWiggle();
+	Vec2_32 scale;
+	s16 offset[2];
+	offset[0] = 0;
+	offset[1] = -0xe;
+	if (this->_3d2 != 0) {
+		flip = this->_472;
+	} else if (this->isState(data_ov010_02126104)) {
+		flip = this->_46f;
+	} else {
+		flip = this->direction;
+	}
+	scale.x = this->_35c.x;
+	scale.y = this->_35c.y;
+	if (this->_471 == 1) {
+		offset[1] = -8;
+	}
+	options = this->getSpritePriority(0);
+	options |= flip;
+	palette = data_ov010_02121730[this->settings & 3];
+	func_0200b3f4(this->_3f4, pos.x, pos.y, options, palette, 3, &scale, rot.x, offset, 0);
+	if (data_02085a98 == 1) {
+		BOOL wrapped = FALSE;
+		if (pos.x < 0x10000) {
+			pos.x += 0x100000;
+			wrapped = TRUE;
+		} else if (pos.x > 0xf0000) {
+			pos.x -= 0x100000;
+			wrapped = TRUE;
+		}
+		if (wrapped) {
+			func_0200b3f4(this->_3f4, pos.x, pos.y, options, palette, 3, &scale, rot.x, offset, 2);
+		}
+	}
+	return true;
 }
 
 void *Object94::create()
