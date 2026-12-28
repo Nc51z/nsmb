@@ -9,7 +9,9 @@ public:
 	u8 _pad_0c0[0x8];
 	s32 _0c8; // 0x0c8
 	s32 _0cc; // 0x0cc
-	u8 _pad_0d0[0x50];
+	u8 _pad_0d0[0x10];
+	s32 _0e0; // 0x0e0
+	u8 _pad_0e4[0x3c];
 	s32 _120; // 0x120
 	u8 _pad_124[0x4];
 	Vec2_32 _128; // 0x128
@@ -43,6 +45,8 @@ public:
 	void func_ov129_020fdcac(u32);
 	void func_ov129_020fdcec(u32);
 	void func_ov129_020fe018();
+
+	s32 func_ov129_020fe72c(s32, s32);
 };
 NTR_SIZE_GUARD(Object380, 0x37cc);
 

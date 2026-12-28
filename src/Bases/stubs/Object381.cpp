@@ -335,6 +335,15 @@ void Object381::func_ov129_020d0158()
 	this->_995 = 0;
 }
 
+void Object381::func_ov129_020d0360()
+{
+	this->func_ov129_020d0158();
+	this->func_ov129_020cf70c();
+	this->func_ov129_020cd8f8();
+	this->func_ov129_020cd090();
+	this->_978 = 0;
+}
+
 void *Object381::create()
 {
 	return new Object381();

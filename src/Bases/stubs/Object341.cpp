@@ -1,5 +1,16 @@
 #include "Object341.hpp"
 
+extern u8 data_0208b5e8[];
+extern s32 data_ov128_020fb7d4[];
+extern s32 data_ov128_020fb7e4[];
+extern s32 data_ov128_020fb804[];
+extern s32 data_ov128_020fb824[];
+static inline s32 fixedMul(s64 a, s32 b)
+{
+	return (s32)((a * b + 0x800) >> 12);
+}
+extern "C" bool func_020442b0(void *);
+
 extern u8 data_02088828;
 extern s32 data_ov127_020b4974[];
 extern "C" bool func_ov127_020996ac(s32);
@@ -149,6 +160,58 @@ void Object341::func_ov128_020d7a80(u32 arg0)
 {
 	this->_2a78[arg0] = 0;
 	this->_2c58[arg0] = 0;
+}
+
+void Object341::func_ov128_020d7468(u32 arg0)
+{
+	if (this->_312e[arg0] == 0) {
+		this->_2e3c[arg0] = ((u32)((0x7fff & ((u32)func_020442b0(data_0208b5e8) >> 16)) << 4) >> 15) << 12;
+		this->_312e[arg0]++;
+	} else {
+		this->_26b8[arg0] = this->_26b8[arg0] + fixedMul(_FixedSinCosTbl[(((this->_2e3c[arg0] >> 4) << 1) + 1)], data_ov128_020fb804[this->_321e[arg0]]);
+		this->_2898[arg0] = this->_2898[arg0] + fixedMul(_FixedSinCosTbl[(this->_2e3c[arg0] >> 4) * 2], data_ov128_020fb804[this->_321e[arg0]]);
+		this->func_ov128_020d7a00(arg0);
+	}
+}
+
+void Object341::func_ov128_020d76cc(u32 arg0)
+{
+	if (this->_312e[arg0] == 0) {
+		this->_312e[arg0]++;
+		if (this->_30a7[arg0 & 7] != 0) {
+			this->_2e3c[arg0] = 0x4000;
+		} else {
+			this->_2e3c[arg0] = 0xc000;
+		}
+	} else {
+		this->_26b8[arg0] = this->_26b8[arg0] + fixedMul(_FixedSinCosTbl[(((this->_2e3c[arg0] >> 4) << 1) + 1)], data_ov128_020fb7e4[this->_321e[arg0]]);
+		this->_2898[arg0] = this->_2898[arg0] + fixedMul(_FixedSinCosTbl[(this->_2e3c[arg0] >> 4) * 2], data_ov128_020fb7e4[this->_321e[arg0]]);
+		this->func_ov128_020d7a00(arg0);
+	}
+}
+
+void Object341::func_ov128_020d77ec(u32 arg0)
+{
+	if (this->_312e[arg0] == 0) {
+		this->_2e3c[arg0] = this->_301c[this->_321e[arg0]];
+		this->_312e[arg0]++;
+	} else {
+		this->_26b8[arg0] = this->_26b8[arg0] + fixedMul(_FixedSinCosTbl[(((this->_2e3c[arg0] >> 4) << 1) + 1)], data_ov128_020fb7d4[this->_321e[arg0]]);
+		this->_2898[arg0] = this->_2898[arg0] + fixedMul(_FixedSinCosTbl[(this->_2e3c[arg0] >> 4) * 2], data_ov128_020fb7d4[this->_321e[arg0]]);
+		this->func_ov128_020d7a00(arg0);
+	}
+}
+
+void Object341::func_ov128_020d7900(u32 arg0)
+{
+	if (this->_312e[arg0] == 0) {
+		this->_2e3c[arg0] = 0x6000;
+		this->_312e[arg0]++;
+	} else {
+		this->_26b8[arg0] = this->_26b8[arg0] + fixedMul(_FixedSinCosTbl[(((this->_2e3c[arg0] >> 4) << 1) + 1)], data_ov128_020fb824[this->_321e[arg0]]);
+		this->_2898[arg0] = this->_2898[arg0] + fixedMul(_FixedSinCosTbl[(this->_2e3c[arg0] >> 4) * 2], data_ov128_020fb824[this->_321e[arg0]]);
+		this->func_ov128_020d7a00(arg0);
+	}
 }
 
 void *Object341::create()

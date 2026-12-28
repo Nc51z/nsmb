@@ -57,6 +57,16 @@ void Object347::func_ov128_020f2af0(u32 arg0)
 	}
 }
 
+s32 Object347::func_ov128_020f1e58()
+{
+	return Unk_ov128_020bb3b4::isRunning() ? 1 : 0;
+}
+
+s32 Object347::func_ov128_020f1e78()
+{
+	return Unk_ov128_020bb3b4::virt_5c() ? 1 : 0;
+}
+
 void *Object347::create()
 {
 	return new Object347();

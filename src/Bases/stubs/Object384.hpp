@@ -41,7 +41,9 @@ public:
 	s32 _cbc[120]; // 0xcbc
 	u8 _pad_e9c[0x10];
 	s32 _eac; // 0xeac
-	u8 _pad_eb0[0x1e8];
+	u16 _eb0[120]; // 0xeb0
+	u8 _pad_fa0[0xf0];
+	u16 _1090[4]; // 0x1090
 	u16 _1098; // 0x1098
 	u16 _109a; // 0x109a
 	u16 _109c; // 0x109c
@@ -49,7 +51,11 @@ public:
 	u16 _10a0; // 0x10a0
 	u8 _pad_10a2[0x4];
 	u16 _10a6; // 0x10a6
-	u8 _pad_10a8[0x1ed];
+	u8 _pad_10a8[0x75];
+	u8 _111d[14]; // 0x111d
+	u8 _pad_112b[0x7a];
+	u8 _11a5[120]; // 0x11a5
+	u8 _pad_121d[0x78];
 	u8 _1295[120]; // 0x1295
 	u8 _130d[120]; // 0x130d
 	u8 _pad_1385[0x4];
@@ -75,6 +81,11 @@ public:
 	void func_ov129_020e86f0();
 	void func_ov129_020e9160(u32);
 	void func_ov129_020e91d0(u32);
+
+	void func_ov129_020e8bd0(u32);
+	void func_ov129_020e8e2c(u32);
+	void func_ov129_020e8f4c(u32);
+	void func_ov129_020e9060(u32);
 };
 NTR_SIZE_GUARD(Object384, 0x138c);
 

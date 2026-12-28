@@ -170,6 +170,10 @@ public:
 	void func_ov128_020f8490(u32, u32);
 	void func_ov128_020fa20c();
 	void func_ov128_020f8a14();
+
+	void func_ov128_020fab2c();
+	void func_ov128_020fa5b0();
+	void func_ov128_020f850c();
 };
 NTR_SIZE_GUARD(Object355, 0x2b3c);
 

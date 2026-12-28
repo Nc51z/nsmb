@@ -1,5 +1,7 @@
 #include "Object340.hpp"
 
+extern "C" bool func_ov127_0209e7d0(void *);
+
 extern s32 data_ov128_020fb864[];
 extern s32 data_ov128_020fb874[];
 extern s32 data_ov128_020fb894[];
@@ -253,6 +255,18 @@ void Object340::func_ov128_020dafe8(u32 arg0, u32 arg1)
 	func_ov127_020996ac(0x2f);
 	func_ov127_0209e81c(&this->_2ddc);
 	this->_3378 = 1;
+}
+
+s32 Object340::func_ov128_020db0bc()
+{
+	if (this->_3378 == 3 && this->_337c == 0) {
+		if (!func_ov127_0209e7d0(&this->_2ddc)) {
+			return 0;
+		}
+		this->_337c = 1;
+		func_ov127_020996ac(0x2f);
+	}
+	return this->_3378 == 4 ? 1 : 0;
 }
 
 void *Object340::create()

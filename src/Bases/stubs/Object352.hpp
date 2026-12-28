@@ -37,6 +37,8 @@ NTR_SIZE_GUARD(Object352, 0x3e74);
 
 	void func_ov128_020ecb90();
 	void func_ov128_020ed85c();
+
+	s32 func_ov128_020ed298();
 };
 
 extern ObjectProfile Object352_Profile;

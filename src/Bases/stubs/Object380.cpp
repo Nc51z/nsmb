@@ -62,6 +62,20 @@ extern "C" bool func_ov129_020ff5d4()
 	return false;
 }
 
+s32 Object380::func_ov129_020fe72c(s32 arg0, s32 arg1)
+{
+	if (arg0 <= 0) {
+		return 0;
+	}
+	if (arg1 <= 0) {
+		return 0;
+	}
+	if (arg0 > this->_0e0) {
+		return 0;
+	}
+	return arg1 <= this->_0e0 ? 1 : 0;
+}
+
 void *Object380::create()
 {
 	return new Object380();

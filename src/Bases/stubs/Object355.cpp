@@ -393,6 +393,16 @@ void Object355::func_ov128_020fa9a8()
 	this->_2b2a = 0;
 }
 
+void Object355::func_ov128_020fab2c()
+{
+	this->func_ov128_020fa9a8();
+	this->func_ov128_020fa5b0();
+	this->func_ov128_020fa28c();
+	this->func_ov128_020f850c();
+	this->func_ov128_020f7c2c();
+	this->_2b20 = 0;
+}
+
 void *Object355::create()
 {
 	return new Object355();

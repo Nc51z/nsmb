@@ -26,6 +26,11 @@ extern "C" bool func_ov128_020edfd0()
 	return true;
 }
 
+s32 Object352::func_ov128_020ed298()
+{
+	return Unk_ov128_020fde88::isRunning() ? 1 : 0;
+}
+
 void *Object352::create()
 {
 	return new Object352();

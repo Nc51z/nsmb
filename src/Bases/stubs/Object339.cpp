@@ -1,5 +1,8 @@
 #include "Object339.hpp"
 
+extern s32 data_ov126_0209a758[];
+extern s32 data_ov130_021395f8;
+
 extern "C" void func_ov126_02098a48()
 {
 	data_0208b590 &= ~6;
@@ -30,6 +33,18 @@ bool Object339::func_ov126_02099810()
 		this->func_ov126_02099510(this->_364);
 	}
 	return true;
+}
+
+void Object339::func_ov126_02099cbc()
+{
+	this->func_ov126_02099d1c();
+	func_02023b6c(this->_110, this->_114);
+	if (data_ov126_0209a758[data_ov130_021395f8] == 5) {
+		func_02023b44(0, 0);
+	} else {
+		func_02023b44(0x100, 0);
+	}
+	this->func_ov126_02099394();
 }
 
 void *Object339::create()
