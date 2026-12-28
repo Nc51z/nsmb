@@ -201,7 +201,7 @@ void Object188::func_ov097_021872d0()
 			Object188Wave *wave = this->waves;
 			Object188Wave *end = this->waves + 1;
 			do {
-				if (!wave->isState(data_ov097_02188968)) {
+				if (wave->isState(data_ov097_02188968)) {
 					continue;
 				}
 				s32 x = wave->x + this->position.x;
