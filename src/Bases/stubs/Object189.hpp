@@ -4,12 +4,20 @@
 #include "../UnkTypes.hpp"
 
 // MainProfileTable slot 189  |  ov090  |  profile @ 0x02184c88
+struct UnkRopeCap {
+	Texture texture; // 0x00
+	u32 parameters[2]; // 0x08
+	s16 top; // 0x10
+	s16 bottom; // 0x12
+	s16 left; // 0x14
+	s16 right; // 0x16
+};
+NTR_SIZE_GUARD(UnkRopeCap, 0x18);
+
 class UnkRope_189 {
 public:
-	Texture texture; // 0x004
-	u8 _pad_0c[0x10];
+	UnkRopeCap cap; // 0x004
 	UnkRopePoints points; // 0x01c
-	u8 _pad_180[0x4];
 
 	inline UnkRope_189() {};
 	virtual ~UnkRope_189();

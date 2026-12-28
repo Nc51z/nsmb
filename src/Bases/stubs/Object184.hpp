@@ -11,12 +11,26 @@ struct UnkRenderCommand_184 {
 	u32 *_b4; // 0x0b4
 };
 
+struct Object184Rope {
+	Texture texture; // 0x00
+	u32 parameters[2][2]; // 0x08
+	u32 startCoord; // 0x18
+	u32 endCoord; // 0x1c
+	s16 length; // 0x20
+
+	static void loadResources();
+	bool load();
+	void setLength(s32);
+	void initTexture();
+	void init(s32);
+	void render(Vec3_32 *, s32);
+};
+
 class Object184 : public StageEntity {
 public:
 	typedef bool (Object184::*StateFunction)(u32);
 	Model model; // 0x3f4
-	Texture _484; // 0x484
-	u8 _pad_48c[0x1c];
+	Object184Rope rope; // 0x484
 	PolePendulum pendulum; // 0x4a8
 	UnkPath path; // 0x504
 	Vec3_16 _578; // 0x578

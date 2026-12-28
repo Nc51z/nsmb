@@ -110,14 +110,17 @@ void Object174::func_ov088_02180748()
 
 bool Object174::func_ov088_021807d0(u32 arg)
 {
+	u32 speed;
+	u32 dir;
+	u32 settings;
 	if (this->updateStep == 0) {
 		this->updateStep++;
-		u32 settings = this->settings;
-		u32 speed = (settings & 0x3000000) >> 24;
+		settings = this->settings;
+		speed = (settings & 0x3000000) >> 24;
 		if (speed >= 3) {
 			speed = 2;
 		}
-		u32 dir = (settings & 0x30000) >> 16;
+		dir = (settings & 0x30000) >> 16;
 		UnkVelocity_ov088 &entry = data_ov088_02181cd0[speed][dir];
 		this->velocity.set(entry.x, entry.y, 0);
 		this->minVelocity.set(entry.x, entry.y, 0);

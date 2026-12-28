@@ -417,6 +417,17 @@ bool Object111::func_ov033_02143db0()
 	return true;
 }
 
+static inline void addTo(Vec3_32s *v, const Vec3_32s *delta)
+{
+	Nitro::Math_AddVec3_32s(v, delta, v);
+}
+
+static inline void addTo2(Vec3_32 *v, Vec3_32 *delta)
+{
+	Vec3_32s *result = v;
+	Nitro::Math_AddVec3_32s(result, delta, result);
+}
+
 bool Object111::func_ov033_02143ad0()
 {
 	if (this->updateStep == 0) {
@@ -442,7 +453,7 @@ bool Object111::func_ov033_02143ad0()
 			Vec3_32 position = this->position;
 			Vec3_32 offset(0, 0, 0xd000);
 			func_02045760(&offset, this->rotation.y);
-			Nitro::Math_AddVec3_32s(&position, &offset, &position);
+			position.add2(offset);
 			this->_3f4 = func_02022890(this->_3f4, 181, &position, 0, 0, 0, 0);
 		}
 		this->modelAnm[0].frameController.update();
@@ -704,5 +715,44 @@ void Object111::func_ov033_02143208()
 				this->_13d0[i].rect.y = dy;
 			}
 		}
+	}
+}
+
+void Object111::damagePlayer(ActiveCollider *collider, PlayerBase *player)
+{
+	s32 bounceSpeed = player->_6bc->_20 + 0x480;
+	if (this->isState(&Object111::func_ov033_02143f4c) || this->isState(&Object111::func_ov033_02143964)) {
+		u32 result = this->func_ov000_0209a80c(collider, 0x480, 1, 1);
+		if (result != 0) {
+			if (result == 1) {
+				this->_3bc = 48;
+				this->_3a8 = 0x1000;
+				this->_404 = 1;
+				if (this->_402 < 1) {
+					this->_402++;
+					this->switchState(&Object111::func_ov033_02143ad0);
+				}
+			}
+		} else if (player->getShellStatus() == 1) {
+			u8 side = (u32)(collider->_3c & 0x80000000) >> 31;
+			if (this->isState(&Object111::func_ov033_02143f4c) || this->isState(&Object111::func_ov033_02143964)) {
+				if ((side == 0 && player->velH > 0) || (side != 0 && player->velH < 0)) {
+					player->velH = 0;
+				}
+				if (this->direction != side) {
+					this->switchState(&Object111::func_ov033_02143964);
+				}
+			}
+		} else {
+			player->virt_25(this, 0, 0x4000, 0);
+		}
+	} else if (this->isState(&Object111::func_ov033_02143db0)) {
+		player->virt_20(bounceSpeed, 0, 1, 1, 0);
+		func_02012398(this->_34c, &this->position);
+	} else if (this->func_ov000_0209a80c(collider, 0x480, 1, 1)) {
+		this->_3bc = 24;
+		this->_3a8 = 0x1000;
+	} else if (player->getShellStatus() != 1) {
+		player->virt_25(this, 0, 0x4000, 0);
 	}
 }

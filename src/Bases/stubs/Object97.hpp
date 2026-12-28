@@ -11,7 +11,9 @@ public:
 	StateFunction updateFunction; // 0x3f4
 	Actor*owner; // 0x3fc
 	Vec3_32 _400[2]; // 0x400
-	u8 _pad_420[0x18];
+	FxRect hitbox; // 0x420
+	s32 bottomHeight; // 0x430
+	s32 topHeight; // 0x434
 	s32 _438; // 0x438
 	s32 _43c; // 0x43c
 	s32 _440; // 0x440
@@ -21,9 +23,11 @@ public:
 	u16 _450; // 0x450
 	u16 _452; // 0x452
 	u16 _454; // 0x454
-	u8 _pad_456[0x4];
+	u16 growTimer; // 0x456
+	u16 shrinking; // 0x458
 	u8 _45a; // 0x45a
-	u8 _pad_45b[0x2];
+	u8 finished; // 0x45b
+	u8 lifeTimer; // 0x45c
 	s8 updateStep; // 0x45d
 	u8 _45e[2]; // 0x45e
 

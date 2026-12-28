@@ -185,8 +185,10 @@ void Object186::func_ov088_0217eee8()
 	RotatingPlatform *platform = this->rotatingPlatform;
 	RotatingPlatform *end = platform + 4;
 	do {
-		platform->center.x = _FixedCos((u16)angle) * 0x60;
-		platform->center.y = _FixedSin((u16)angle) * 0x60;
+		Vec2_32 offset;
+		offset.x = _FixedCos((u16)angle) * 0x60;
+		offset.y = _FixedSin((u16)angle) * 0x60;
+		platform->center = offset;
 		angle += 0x4000;
 		platform++;
 	} while (platform < end);

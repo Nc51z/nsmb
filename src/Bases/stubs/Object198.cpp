@@ -1,4 +1,5 @@
 #include "Object198.hpp"
+#include "GeometryPorts.hpp"
 #include "../Player/PlayerActor.hpp"
 
 extern u8 data_02085b20;
@@ -7,16 +8,16 @@ extern s32 data_ov088_02181cc0[2];
 extern s32 data_ov088_02181cc8[2];
 
 extern "C" bool func_0201c01c(void *);
-extern "C" bool func_ov088_0217f5cc(void *);
 
-extern "C" void func_ov088_0217f5fc();
-extern "C" void func_ov088_0217f590(void *);
-extern "C" void func_ov088_0217f418(void *, const Vec3_32 &, u16);
+extern u8 data_ov010_0212acf0[];
+extern "C" void func_ov010_020f5f38(void *, void *, u32, u32, u32);
+extern "C" void func_ov010_020f5ddc(const Vec3_32 *, void *, s32);
+extern "C" void func_ov010_020f5d4c(void *);
 extern "C" void func_ov088_0217f734(StageEntity *);
 
 bool Object198::loadResources()
 {
-	func_ov088_0217f5fc();
+	Object198Sprite::loadResources();
 	return true;
 }
 
@@ -32,7 +33,7 @@ s32 Object198::onDestroy()
 
 bool Object198::onHeapCreated()
 {
-	return func_ov088_0217f5cc(&this->texture);
+	return this->sprite.load();
 }
 
 void *Object198::create()
@@ -97,7 +98,7 @@ s32 Object198::onRender()
 	Actor::wrapPosition((u32)&position, (u32)&rotation, 1);
 	Nitro::func_01ff9010();
 	Nitro::func_02062418(&data_02085b20);
-	func_ov088_0217f418(&this->texture, Vec3_32(position.x & -0x1000, position.y & -0x1000, position.z), rotation.z);
+	this->sprite.render(Vec3_32(position.x & -0x1000, position.y & -0x1000, position.z), rotation.z);
 	if (data_02085a98 == 1) {
 		if (position.x >> 19) {
 			position.x -= 0x100000;
@@ -105,7 +106,7 @@ s32 Object198::onRender()
 			position.x += 0x100000;
 		}
 		Nitro::func_02062418(&data_02085b20);
-		func_ov088_0217f418(&this->texture, Vec3_32(position.x & -0x1000, position.y & -0x1000, position.z), rotation.z);
+		this->sprite.render(Vec3_32(position.x & -0x1000, position.y & -0x1000, position.z), rotation.z);
 	}
 	return 1;
 }
@@ -151,7 +152,7 @@ s32 Object198::onCreate()
 	this->renderSize.x = 0x70;
 	this->renderSize.y = 0x10;
 	this->rotation.z = 0;
-	func_ov088_0217f590(&this->texture);
+	this->sprite.init();
 	this->rotatingPlatform.link();
 	this->verticalMode = settings & 3;
 	this->rising = 0;
@@ -209,19 +210,19 @@ bool Object198::func_ov088_0217fc88(u32)
 {
 	if (this->updateStep == 0) {
 		this->updateStep++;
-		this->leftFrame = 4;
+		this->sprite.frames[0] = 4;
 		switch (this->verticalMode) {
 		case 0:
-			this->middleFrame = 8;
+			this->sprite.frames[3] = 8;
 			break;
 		case 1:
-			this->middleFrame = 2;
+			this->sprite.frames[3] = 2;
 			break;
 		case 2:
-			this->middleFrame = this->rising * 2 + 8;
+			this->sprite.frames[3] = this->rising * 2 + 8;
 			break;
 		}
-		this->rightFrame = 6;
+		this->sprite.frames[6] = 6;
 	} else if (this->updateStep != -1) {
 		this->func_ov088_0218010c(0);
 	}
@@ -235,30 +236,30 @@ bool Object198::func_ov088_0217fd2c(u32)
 	u32 inputs;
 	if (this->updateStep == 0) {
 		this->updateStep++;
-		this->leftFrame = 3;
+		this->sprite.frames[0] = 3;
 		switch (this->verticalMode) {
 		case 0:
-			this->middleFrame = 7;
+			this->sprite.frames[3] = 7;
 			break;
 		case 1:
-			this->middleFrame = 1;
+			this->sprite.frames[3] = 1;
 			break;
 		case 2:
-			this->middleFrame = this->rising * 2 + 7;
+			this->sprite.frames[3] = this->rising * 2 + 7;
 			break;
 		}
-		this->rightFrame = 5;
+		this->sprite.frames[6] = 5;
 	} else if (this->updateStep != -1) {
 		s32 players = this->func_ov088_02180168(&tilt, &jumped, &inputs);
 		if (tilt < 0) {
-			this->leftFrame = 3;
-			this->rightFrame = 6;
+			this->sprite.frames[0] = 3;
+			this->sprite.frames[6] = 6;
 		} else if (tilt > 0) {
-			this->leftFrame = 4;
-			this->rightFrame = 5;
+			this->sprite.frames[0] = 4;
+			this->sprite.frames[6] = 5;
 		} else {
-			this->leftFrame = 4;
-			this->rightFrame = 6;
+			this->sprite.frames[0] = 4;
+			this->sprite.frames[6] = 6;
 		}
 		switch (this->lifetimeMode) {
 		case 1:
@@ -301,7 +302,7 @@ bool Object198::func_ov088_0217fd2c(u32)
 					this->rising = 0;
 				}
 			}
-			this->middleFrame = data_ov088_02181cc0[this->rising & 1];
+			this->sprite.frames[3] = data_ov088_02181cc0[this->rising & 1];
 			this->position.y += data_ov088_02181cc8[this->rising];
 			break;
 		}
@@ -326,19 +327,19 @@ bool Object198::func_ov088_02180038(u32)
 	u32 inputs;
 	if (this->updateStep == 0) {
 		this->updateStep++;
-		this->leftFrame = 4;
+		this->sprite.frames[0] = 4;
 		switch (this->verticalMode) {
 		case 0:
-			this->middleFrame = 8;
+			this->sprite.frames[3] = 8;
 			break;
 		case 1:
-			this->middleFrame = 2;
+			this->sprite.frames[3] = 2;
 			break;
 		case 2:
-			this->middleFrame = this->rising * 2 + 8;
+			this->sprite.frames[3] = this->rising * 2 + 8;
 			break;
 		}
-		this->rightFrame = 6;
+		this->sprite.frames[6] = 6;
 	} else if (this->updateStep != -1) {
 		if (this->func_ov088_02180168(&tilt, &jumped, &inputs) >= this->startPlayers) {
 			this->switchState(&Object198::func_ov088_0217fd2c, 0);
@@ -399,4 +400,63 @@ s32 Object198::func_ov088_02180168(s32 *tilt, u32 *jumped, u32 *inputs)
 		this->inputCooldown = cooldown - 1;
 	}
 	return players;
+}
+
+void Object198Sprite::loadResources()
+{
+	FS::Cache::loadFile(0x4ac, false);
+}
+
+bool Object198Sprite::load()
+{
+	if (this->texture.load(FS::Cache::getFile(0x4ac))) {
+		return true;
+	}
+	return false;
+}
+
+void Object198Sprite::init()
+{
+	u8 *frame = this->frames;
+	u8 *end = frame + 7;
+	do {
+		*frame++ = 0;
+	} while (frame < end);
+	func_ov010_020f5f38(&this->texture, this->parameters, 0, 0, 9);
+}
+
+void Object198Sprite::render(const Vec3_32 &position, u16 angle)
+{
+	func_ov010_020f5ddc(&position, data_ov010_0212acf0, angle);
+	u8 *frame = this->frames;
+	u8 *end = frame + 7;
+	s16 x = -0xe00;
+	func_ov010_020f5d4c(this->parameters[*frame]);
+	beginQuads();
+	textureCoord(0);
+	vertex(x, 0x200, 0);
+	textureCoord(0x1000000);
+	vertexXY(x, -0x200);
+	x += 0x400;
+	textureCoord(0x1000100);
+	vertexXY(x, -0x200);
+	textureCoord(0x100);
+	vertexXY(x, 0x200);
+	endVertices();
+	frame++;
+	do {
+		func_ov010_020f5d4c(this->parameters[*frame]);
+		beginQuads();
+		textureCoord(0);
+		vertexXY(x, 0x200);
+		textureCoord(0x1000000);
+		vertexXY(x, -0x200);
+		x += 0x400;
+		textureCoord(0x1000100);
+		vertexXY(x, -0x200);
+		textureCoord(0x100);
+		vertexXY(x, 0x200);
+		endVertices();
+		frame++;
+	} while (frame < end);
 }

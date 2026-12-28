@@ -4,14 +4,53 @@
 #include "../UnkTypes.hpp"
 
 // MainProfileTable slot 192  |  ov049  |  profile @ 0x02147ff0
+struct Object192Cap {
+	Texture texture; // 0x00
+	u32 parameters[2]; // 0x08
+	s16 top; // 0x10
+	s16 bottom; // 0x12
+	s16 left; // 0x14
+	s16 right; // 0x16
+
+	static void loadResources();
+	bool load();
+	void setHeight(s32);
+	void init(s32, s32);
+	void render(Vec3_32 *);
+};
+
+struct Object192Stem {
+	Texture texture; // 0x00
+	u32 topImage; // 0x08
+	u32 stemImage; // 0x0c
+	u32 palette; // 0x10
+
+	static void loadResources();
+	bool load();
+	void init();
+	void render(Vec3_32 *, s32, s32);
+};
+
+struct Object192Sprite {
+	Object192Cap cap; // 0x00
+	Object192Stem stem; // 0x18
+	s32 length; // 0x2c
+	s32 height; // 0x30
+
+	static void loadResources();
+	bool load();
+	void init(s32, s32, s32);
+	void setHeight(s32);
+	void render(const Vec3_32 *);
+};
+
 class Object192 : public Unk_ov010_021256bc {
 public:
 	typedef bool (Object192::*StateFunction)(u32);
 	typedef void (Object192::*RenderFunction)();
 
 	RotatingPlatform rotatingPlatform[3]; // 0x3f4
-	TexturePair texturePair; // 0x544
-	u8 _pad_564[0x14];
+	Object192Sprite sprite; // 0x544
 	RenderFunction renderFunction; // 0x578
 	StateFunction updateFunction; // 0x580
 	s32 _588; // 0x588

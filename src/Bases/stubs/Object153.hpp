@@ -7,11 +7,17 @@
 class Object153 : public StageEntity {
 public:
 	typedef bool (Object153::*StateFunction)(u32);
-	u8 _pad_3f2[0x2];
+	s8 updateStep; // 0x3f2
+	u8 _pad_3f3[0x1];
 	Vec3_32 _3f4; // 0x3f4
-	StateFunction _404; // 0x404
-	StateFunction _40c; // 0x40c
-	u8 _pad_414[0x18];
+	StateFunction updateFunction; // 0x404
+	StateFunction previousFunction; // 0x40c
+	s32 leftLimit; // 0x414
+	s32 rightLimit; // 0x418
+	s32 topLimit; // 0x41c
+	s32 bottomLimit; // 0x420
+	u16 pauseTimer; // 0x424
+	u8 _pad_426[0x6];
 	u8 _42c; // 0x42c
 	u8 _pad_42d[0x3];
 
@@ -22,6 +28,13 @@ public:
 	virtual bool onHeapCreated();
 	static bool loadResources();
 
+	bool func_ov071_02177cb0(u32);
+	bool func_ov071_02177d48(u32);
+	void updateState(u32);
+	bool switchState(StateFunction, u32);
+
+	virtual s32 onCreate();
+	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
 	virtual bool onUpdate_0();
 
 	virtual s32 onRender();

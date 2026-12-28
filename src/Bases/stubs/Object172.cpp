@@ -1,9 +1,8 @@
 #include "Object172.hpp"
 #include "Object176.hpp"
+#include "GeometryPorts.hpp"
 
 extern "C" {
-	bool func_ov106_02189ae0(void *);
-	void func_ov106_02189b10();
 	bool func_ov010_020daecc();
 	bool func_ov010_020dae94(void *);
 	void func_ov010_020f5f90(void *, void *, u32, u32, u32);
@@ -17,7 +16,10 @@ extern "C" {
 	void func_ov010_020ea008(PlatformHandle_172 *, Actor *);
 	void func_02012314(s32, void *);
 	extern u32 data_02085b20;
-	void func_ov106_021899e0(Texture *, Vec3_32 *, s32, s32);
+	void func_ov010_020f5d4c(void *);
+	void func_ov010_020f5f08(s32);
+	void func_ov010_020f5ee0();
+	void func_ov010_020f5eb4();
 }
 
 namespace Nitro {
@@ -29,14 +31,14 @@ static inline void subtract(Vec3_32 *vector, const Vec3_32s *other)
 	Nitro::Math_func_01ffce74(vector, other, vector);
 }
 
-static inline void drawRope(Texture *texture, s32 x, s32 y, s32 z, s32 length, s32 angle)
+static inline void drawRope(Object172Rope *rope, s32 x, s32 y, s32 z, s32 length, s32 angle)
 {
 	*(volatile u32 *)0x4000444 = 0;
 	{
 		Vec3_32 position(x, y, z);
 		position.x &= -0x1000;
 		position.y &= -0x1000;
-		func_ov106_021899e0(texture, &position, length & -0x1000, angle);
+		rope->render(&position, length & -0x1000, angle);
 	}
 	*(volatile u32 *)0x4000448 = 1;
 }
@@ -56,7 +58,7 @@ bool Object172::onHeapCreated()
 	if (!this->model.create(FS::Cache::getFile(0x5ca), 0, 0)) {
 		return false;
 	}
-	return func_ov106_02189ae0(&this->texture);
+	return this->rope.load();
 }
 
 void *Object172::create()
@@ -112,7 +114,7 @@ s32 Object172::onCreate()
 		return 0;
 	}
 	this->scale.set(0x1000);
-	func_ov010_020f5f90(&this->texture, this->_48c, 0, 0, 0);
+	func_ov010_020f5f90(&this->rope.texture, this->rope.parameters, 0, 0, 0);
 	u32 settings = this->settings;
 	this->width = (settings & 0xf) << 16;
 	s32 length = (((settings & 0xf00) >> 8) * 16 - 8) << 12;
@@ -327,7 +329,7 @@ void Object172::func_ov106_0218aad8()
 bool Object172::loadResources()
 {
 	FS::Cache::loadFile(0x5ca, false);
-	func_ov106_02189b10();
+	Object172Rope::loadResources();
 	Object176::loadResources();
 	return func_ov010_020daecc();
 }
@@ -349,9 +351,9 @@ void Object172::func_ov106_0218a92c()
 	z = this->position.z;
 	rightX = x + this->width;
 	innerX = x + 0x4000;
-	drawRope(&this->texture, x, y + 0x4000, z - 0x800, leftY, 0);
-	drawRope(&this->texture, rightX, y + 0x4000, z - 0x800, rightY - (y + 0x4000), 0);
-	drawRope(&this->texture, innerX, y + 0x8000, z - 0x800, rightX - 0x4000 - innerX, 0xc000);
+	drawRope(&this->rope, x, y + 0x4000, z - 0x800, leftY, 0);
+	drawRope(&this->rope, rightX, y + 0x4000, z - 0x800, rightY - (y + 0x4000), 0);
+	drawRope(&this->rope, innerX, y + 0x8000, z - 0x800, rightX - 0x4000 - innerX, 0xc000);
 }
 
 bool Object172::func_ov106_02189fe4(u32)
@@ -442,4 +444,38 @@ bool Object172::func_ov106_02189fe4(u32)
 		}
 	}
 	return true;
+}
+
+void Object172Rope::loadResources()
+{
+	FS::Cache::loadFile(0x597, false);
+}
+
+bool Object172Rope::load()
+{
+	if (this->texture.load(FS::Cache::getFile(0x597))) {
+		return true;
+	}
+	return false;
+}
+
+void Object172Rope::render(Vec3_32 *position, s32 length, s32 angle)
+{
+	translateMatrix(position->x, position->y, position->z);
+	func_ov010_020f5f08(angle);
+	scaleMatrix(0x40000, length << 6, 0x40000);
+	func_ov010_020f5ee0();
+	GEOMETRY_PORT(0x040004a4) = 0x1f00c0;
+	func_ov010_020f5eb4();
+	func_ov010_020f5d4c(this->parameters);
+	beginQuads();
+	textureCoord(0);
+	vertex(-0x40, 0, 0);
+	textureCoord(0x100000);
+	vertexXY(-0x40, 0x40);
+	textureCoord(0x100020);
+	vertexXY(0x40, 0x40);
+	textureCoord(0x20);
+	vertexXY(0x40, 0);
+	endVertices();
 }

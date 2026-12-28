@@ -4,18 +4,22 @@
 #include "../UnkTypes.hpp"
 
 // MainProfileTable slot 198  |  ov088  |  profile @ 0x021822e0
+struct Object198Sprite {
+	Texture texture; // 0x00
+	u32 parameters[9][2]; // 0x08
+	u8 frames[7]; // 0x50
+
+	static void loadResources();
+	bool load();
+	void init();
+	void render(const Vec3_32 &, u16);
+};
+
 class Object198 : public StageEntity {
 public:
 	typedef bool (Object198::*StateFunction)(u32);
 
-	Texture texture; // 0x3f4
-	u8 _pad0[0x48];
-	u8 leftFrame; // 0x444
-	u8 _pad_445[0x2];
-	u8 middleFrame; // 0x447
-	u8 _pad_448[0x2];
-	u8 rightFrame; // 0x44a
-	u8 _pad_44b;
+	Object198Sprite sprite; // 0x3f4
 	RotatingPlatform rotatingPlatform; // 0x44c
 	StateFunction updateFunction; // 0x4bc
 	s32 _4c4; // 0x4c4
