@@ -34,7 +34,7 @@ public:
 	void func_ov054_02156564();
 	bool func_ov054_021565ac(bool (Object87::**)());
 	void func_ov054_021564c0(PlayerBase *);
-	void func_ov054_02156274();
+	bool func_ov054_02156274();
 	virtual s32 onCreate();
 };
 NTR_SIZE_GUARD(Object87, 0x424);

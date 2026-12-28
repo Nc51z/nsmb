@@ -1,6 +1,6 @@
 _ZN8Object68D1Ev kind:function(arm,size=0x50) addr:0x021726c0
 _ZN8Object68D0Ev kind:function(arm,size=0x58) addr:0x02172710
-func_ov056_02172768 kind:function(arm,size=0x250) addr:0x02172768
+_ZN8Object6819func_ov056_02172768Ev kind:function(arm,size=0x250) addr:0x02172768
 _ZN8Object6819func_ov056_021729b8Ev kind:function(arm,size=0x44) addr:0x021729b8
 _ZN8Object6810onUpdate_0Ev kind:function(arm,size=0x70) addr:0x021729fc
 _ZN8Object688onCreateEv kind:function(arm,size=0x224) addr:0x02172a6c

@@ -1,6 +1,15 @@
 #include "Object90.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern u32 data_ov000_020ca2c0;
+extern u32 data_ov000_020ca2c4[2];
+extern bool (Object90::*data_ov027_0213cd10)();
+extern bool (Object90::*data_ov027_0213cd08)();
+static inline s32 absolute(s32 value)
+{
+	return value < 0 ? -value : value;
+}
+
 extern bool (Object90::*data_ov027_0213cd00)();
 extern bool (Object90::*data_ov027_0213cce0)();
 
@@ -226,6 +235,42 @@ bool Object90::func_ov027_0213bff8(PlayerBase *player)
 		return true;
 	}
 	return false;
+}
+
+bool Object90::func_ov027_0213c814()
+{
+	if (this->_550 == 0) {
+		this->modelAnm[this->_54e].init(0, 0, 0x800, 0);
+		this->_550++;
+	} else if (this->_550 != -1) {
+		s32 x;
+		s32 y;
+		PlayerBase *player = (PlayerBase *)this->getDistanceToPlayer((s32)&x, (s32)&y);
+		if (CollisionManager::getSolidTileType(this->position.x, this->position.y + 0x11000) == 0) {
+			this->direction = ((u32)(x & 0x80000000) >> 31) ^ 1;
+			s8 index = player->linked_player;
+			this->func_ov000_0209ab90(1, 0, 0x18000, index);
+			func_02012398(0x70, &this->position);
+			this->minVelocity.y = -0x4000;
+			this->_42(data_ov000_020c4ed4[this->direction], 0, -0x300, 0);
+			return true;
+		}
+		u32 groundPounds = data_ov000_020ca2c0;
+		if (((groundPounds & 0xa) && ((1 << this->_2be) & data_ov000_020ca2c4[0]))
+			|| ((groundPounds & 0x14) && ((1 << this->_2be) & data_ov000_020ca2c4[1]))) {
+			this->direction = (u32)(x & 0x80000000) >> 31;
+			this->_54f = player->linked_player;
+			this->func_ov027_0213cb38(data_ov027_0213cd10);
+			return true;
+		}
+		if (player != NULL && y < 0 && absolute(x) < 0x50) {
+			this->direction = (u32)(x & 0x80000000) >> 31;
+			this->_54f = player->linked_player;
+			this->func_ov027_0213cb38(data_ov027_0213cd08);
+		}
+		this->modelAnm[this->_54e].frameController.update();
+	}
+	return true;
 }
 
 void *Object90::create()

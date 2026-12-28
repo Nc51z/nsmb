@@ -13,7 +13,9 @@ public:
 	Vec2_32 _4c4; // 0x4c4
 	Vec2_32 _4d0; // 0x4d0
 	ActiveCollider _4dc; // 0x4dc
-	u8 _pad_58c[0x8];
+	s32 _58c; // 0x58c
+	s16 _590; // 0x590
+	s16 _592; // 0x592
 	s16 _594; // 0x594
 	u8 _596; // 0x596
 	u8 _597; // 0x597
@@ -49,9 +51,15 @@ public:
 	virtual void _23();
 	bool func_ov032_0214288c(s32);
 	void func_ov032_02142dec();
-	bool func_ov032_021433c4();
+	s32 func_ov032_021433c4();
 	void func_ov032_02141fd4();
 	virtual s32 onCreate();
+	bool func_ov032_02142ebc(s32);
+	bool func_ov032_02142938(s32);
+	bool func_ov032_02142bb8(s32);
+	bool func_ov032_021430d8(s32);
+	void func_ov032_02143324();
+	virtual s32 onRender();
 };
 NTR_SIZE_GUARD(Object23, 0x59c);
 

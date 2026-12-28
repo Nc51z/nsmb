@@ -2,6 +2,21 @@
 #include "Object40.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern u8 data_ov066_021788a4[];
+extern bool (Object39::*data_ov066_02178a90)(s32);
+extern bool (Object39::*data_ov066_02178ac0)(s32);
+extern bool (Object39::*data_ov066_02178ad8)(s32);
+extern bool (Object39::*data_ov066_02178ad0)(s32);
+
+extern const AcConfig data_ov066_021788b0;
+extern s16 data_ov066_02178898[];
+extern bool (Object39::*data_ov066_02178ab0)(s32);
+extern bool (Object39::*data_ov066_02178aa0)(s32);
+static inline s32 absolute(s32 value)
+{
+	return value < 0 ? -value : value;
+}
+
 static inline void setRect(FxRect &rect, s32 x, s32 y, s32 halfWidth, s32 halfHeight)
 {
 	rect.x = x;
@@ -349,6 +364,243 @@ bool Object39::_01()
 		}
 	}
 	return false;
+}
+
+bool Object39::func_ov066_02176198()
+{
+	if ((data_02085abc & 2) != 0) {
+		return false;
+	}
+	FxRect rect;
+	Vec3_32 pos;
+	u8 count = 0;
+	setRect(rect, data_ov066_021788e8[0], data_ov066_021788e8[1], data_ov066_021788e8[2], data_ov066_021788e8[3]);
+	if (func_0200aed8(&this->position, &rect, this->_2be) != 0 || StageEntity::func_ov000_0209ae88(&this->position, &rect, this->_2be)) {
+		count++;
+	}
+	setRect(rect, data_ov066_021788e8[4], data_ov066_021788e8[5], data_ov066_021788e8[6], data_ov066_021788e8[7]);
+	if ((this->_5e0 & 2) != 0) {
+		pos = this->_5b4;
+	} else {
+		pos = this->position;
+	}
+	if (func_0200aed8(&pos, &rect, this->_2be) != 0 || StageEntity::func_ov000_0209ae88(&pos, &rect, this->_2be)) {
+		if ((this->_5e0 & 2) != 0) {
+			this->_5e1 |= 2;
+		}
+		count++;
+	}
+	if (count == 2) {
+		return true;
+	}
+	return false;
+}
+
+s32 Object39::onRender()
+{
+	Vec3_32 pos;
+	Vec3_16 rot;
+	this->applyFireballWiggle();
+	if ((this->_5e1 & 1) == 0) {
+		pos = this->position;
+		rot = this->rotation;
+		MTX::setTranslation(Game_modelMatrix, pos.x, pos.y, pos.z);
+		MTX::rotateZ(Game_modelMatrix, rot.z);
+		MTX::rotateY(Game_modelMatrix, rot.y);
+		MTX::rotateX(Game_modelMatrix, rot.x);
+		this->modelAnm[0].matrix = Game_modelMatrix;
+		Vec3_32s *scale = (Vec3_32s *)&this->_35c.x;
+		if ((this->_5de & 1) != 0) {
+			this->modelAnm[0].drawable.flags |= 4;
+		} else {
+			this->modelAnm[0].drawable.flags &= ~4;
+		}
+		this->modelAnm[0].render(scale);
+	}
+	if ((this->_5e1 & 2) == 0) {
+		if ((this->_5e0 & 2) != 0) {
+			pos = this->_5b4;
+		} else {
+			pos = this->position;
+		}
+		rot = this->rotation;
+		MTX::setTranslation(Game_modelMatrix, pos.x, pos.y, pos.z);
+		MTX::rotateZ(Game_modelMatrix, rot.z);
+		MTX::rotateY(Game_modelMatrix, rot.y);
+		MTX::rotateX(Game_modelMatrix, rot.x);
+		this->modelAnm[1].matrix = Game_modelMatrix;
+		Vec3_32s *scale = (Vec3_32s *)&this->_35c.x;
+		if ((this->_5de & 2) != 0) {
+			this->modelAnm[1].drawable.flags |= 4;
+		} else {
+			this->modelAnm[1].drawable.flags &= ~4;
+		}
+		this->modelAnm[1].render(scale);
+		this->modelAnm[1].getNodePosition(4, this->_59c);
+	}
+	return true;
+}
+
+s32 Object39::onCreate()
+{
+	s32 x;
+	if (!this->prepareResourcesSafe(0xc0, Memory_gameHeap)) {
+		return false;
+	}
+	this->_5dc = (this->settings & 0x3000) >> 12;
+	PlayerBase *player = this->func_ov066_02176930(this->_5dc, &x, NULL);
+	this->position.z = 0x80000;
+	this->centerOffset.set(0, 0x8000, 0);
+	this->velocity.set(0, 0, 0);
+	this->_3de = 1;
+	this->_5d4 = 0x1e000;
+	this->_5da = 0;
+	copyConfig(this->_580, data_ov066_021788b0);
+	this->activeCollider.init(this, this->_580, 0);
+	this->activeCollider.link();
+	if ((this->settings & 0x100) != 0) {
+		s8 index = player->linked_player;
+		this->position.x = data_ov000_020cae1c[index] + _FixedMul(data_ov000_020cadb4[index], 0x80000);
+		this->direction = 0;
+		this->scale.set(1);
+		this->rotation.y = 0;
+		this->func_ov066_021785cc(data_ov066_02178ab0, 0);
+	} else {
+		this->direction = (u32)(x & 0x80000000) >> 31;
+		this->scale.set(0x1000);
+		this->rotation.y = data_ov066_02178898[this->direction];
+		this->func_ov066_021785cc(data_ov066_02178aa0, 0);
+	}
+	return true;
+}
+
+void Object39::func_ov066_02177cfc(StageEntity *child)
+{
+	s32 x;
+	PlayerBase *player = this->func_ov066_02176930(this->_5dc, &x, NULL);
+	s32 speed = player->velocity.x >> 1;
+	u8 side = (u32)(x & 0x80000000) >> 31;
+	if (absolute(x) < 0x20) {
+		if (side != 0) {
+			speed -= 0x200;
+			if (speed < -0x2000) {
+				speed = -0x2000;
+			}
+		} else {
+			speed += 0x200;
+			if (speed > 0x2000) {
+				speed = 0x2000;
+			}
+		}
+	} else if (side != 0) {
+		speed -= 0x800;
+		if (speed < -0x2000) {
+			speed = -0x2000;
+		}
+	} else {
+		speed += 0x800;
+		if (speed > 0x2000) {
+			speed = 0x2000;
+		}
+	}
+	child->direction = (u32)(speed & 0x80000000) >> 31;
+	child->velocity.x = speed;
+	child->velocity.y = 0x3000;
+	child->velocity.z = 0;
+}
+
+bool Object39::func_ov066_02177ac8(s32)
+{
+	if ((this->_5e0 & 2) != 0) {
+		return true;
+	}
+	if (this->_5df == 0) {
+		Object40 *child = Object40::func_ov042_0214e420(&this->position, ((this->settings & 1) << 4) | 1);
+		if (child != NULL) {
+			child->_5e8 = this->guid;
+			child->_627 = 1;
+			this->_5ac = child->guid;
+		}
+		this->modelAnm[1].init(1, 0x40000000, 0x800, 0);
+		this->_5df++;
+	} else if (this->_5df != -1) {
+		s32 x;
+		s32 y;
+		s8 index = this->func_ov066_02176930(this->_5dc, &x, &y)->linked_player;
+		this->updateHorizontalVelocity();
+		this->applyVelocity();
+		Vec3_32 *movement = &data_ov000_020caed8[index];
+		this->position.x += movement->x;
+		func_01fff93c(&this->collisionMgr, 0);
+		if (this->velocity.x == this->minVelocity.x) {
+			this->func_ov066_02177fd8(index);
+		}
+		func_02043604(&this->rotation.y, func_02043b6c(x, -y), 0x10, 0x200);
+		if ((this->settings & 0x10) != 0 && this->_2ca != 0) {
+			this->func_ov066_021785cc(data_ov066_02178a90, 0);
+			return true;
+		}
+		if ((u16)(this->modelAnm[1].frameController.currentFrame >> 12) == 0x3b && this->_5ac != 0) {
+			Object40 *child = (Object40 *)ProcessManager::getObjectByID(this->_5ac);
+			if (child != NULL) {
+				child->_627 = 0;
+				this->func_ov066_02177cfc(child);
+			}
+			this->_5ac = 0;
+		}
+		if (this->modelAnm[1].frameController.finished()) {
+			this->func_ov066_021785cc(data_ov066_02178ac0, 0);
+			return true;
+		}
+		this->modelAnm[0].update();
+		this->modelAnm[1].update();
+		this->animationCtrl.update();
+	}
+	return true;
+}
+
+bool Object39::func_ov066_02177dc8(s32)
+{
+	if ((this->_5e0 & 2) != 0) {
+		return true;
+	}
+	s32 x;
+	s32 y;
+	s8 index = this->func_ov066_02176930(this->_5dc, &x, &y)->linked_player;
+	if (this->_5df == 0) {
+		this->collisionMgr.func_ov000_020ab010(this, data_ov066_021788a4, NULL, NULL, 0);
+		this->modelAnm[1].init(0, 0, 0x800, 0);
+		this->func_ov066_02177fd8(index);
+		this->accelH = 0x60;
+		this->_5df++;
+	} else if (this->_5df != -1) {
+		this->updateHorizontalVelocity();
+		this->applyVelocity();
+		Vec3_32 *movement = &data_ov000_020caed8[index];
+		this->position.x += movement->x;
+		func_01fff93c(&this->collisionMgr, 0);
+		if (this->velocity.x == this->minVelocity.x) {
+			this->func_ov066_02177fd8(index);
+		}
+		func_02043604(&this->rotation.y, func_02043b6c(x, -y), 0x10, 0x200);
+		if ((this->settings & 0x10) != 0 && this->_2ca != 0) {
+			this->func_ov066_021785cc(data_ov066_02178ad8, 0);
+			return true;
+		}
+		if (this->_5d8 != 0) {
+			this->_5d8--;
+		} else {
+			if ((s32)this->getActorCount(0x28) < 4) {
+				this->func_ov066_021785cc(data_ov066_02178ad0, 0);
+				return true;
+			}
+			this->_5d8 = 0x8c;
+		}
+		this->modelAnm[0].update();
+		this->modelAnm[1].update();
+		this->animationCtrl.update();
+	}
+	return true;
 }
 
 void *Object39::create()

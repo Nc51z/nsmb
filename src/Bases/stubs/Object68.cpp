@@ -1,6 +1,14 @@
 #include "Object68.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern "C" void func_ov010_020e6964(s32, Vec3_32 *, s32, s32, Vec3_32 *, s32);
+extern s32 data_ov056_021752b8[];
+extern u16 data_ov056_02175298[];
+extern s16 data_ov056_0217529c[];
+extern s32 data_ov056_021752a8[];
+extern s32 data_ov056_021752b0[];
+extern "C" void func_ov010_020e3ce4(Vec3_32 *, u8);
+
 extern "C" void func_0200b26c(Mat4x3 *, Mat4x3 *);
 // Joint being animated by a model
 struct NodeJoint {
@@ -388,6 +396,195 @@ extern "C" void func_ov056_02172da4(void *param)
 	state->joint->flags &= ~2;
 	MTX::setRotationY(Game_modelMatrix, self->_580);
 	func_0200b26c(&Game_modelMatrix, &state->joint->matrix);
+}
+
+void Object68::func_ov056_02172768()
+{
+	this->modelAnm.getNodePosition(2, this->_550);
+	this->_560 = this->_550;
+	if (this->_58e == 0) {
+		if (this->func_ov056_0217377c() == -1) {
+			return;
+		}
+		this->_560.x += data_ov056_021752a8[this->direction];
+		this->_560.y += 0x10000;
+		this->_560.z += data_ov056_021752b0[this->direction];
+		Vec3_16 rot(this->_570);
+		MTX::setTranslation(Game_modelMatrix, this->_560.x, this->_560.y, this->_560.z);
+		MTX::rotateY(Game_modelMatrix, rot.y);
+		MTX::rotateX(Game_modelMatrix, rot.x);
+		MTX::rotateZ(Game_modelMatrix, rot.z);
+		this->model.matrix = Game_modelMatrix;
+		this->model.render((Vec3_32s *)&this->scale.x);
+	} else if (this->_58e == 2) {
+		if (this->func_ov056_0217377c() == -1) {
+			return;
+		}
+		Vec3_16 rot(this->_570);
+		MTX::setTranslation(Game_modelMatrix, this->_560.x, this->_560.y, this->_560.z);
+		MTX::rotateY(Game_modelMatrix, rot.y);
+		MTX::rotateX(Game_modelMatrix, rot.x);
+		MTX::translate(Game_modelMatrix, 0, 0x8000, 0);
+		MTX::rotateZ(Game_modelMatrix, rot.z);
+		MTX::translate(Game_modelMatrix, 0, -0x8000, 0);
+		this->model.matrix = Game_modelMatrix;
+		this->model.render((Vec3_32s *)&this->scale.x);
+	}
+}
+
+bool Object68::func_ov056_021730c0()
+{
+	if (this->_5ab == 0) {
+		this->modelAnm.init(0, 0, 0x1000, 0);
+		this->_5ab++;
+		this->_590 = 0;
+		this->_592 = 0;
+		this->_5aa = 0x90;
+		this->_588 = this->random() >> 16;
+	} else if (this->_5ab != -1) {
+		u8 side = this->direction;
+		u8 landed = 0;
+		this->direction = this->func_ov000_0209acd4(&this->position);
+		if (side != this->direction) {
+			this->_5a0 = 1;
+		}
+		this->_582++;
+		if ((this->_582 & 0x40) != 0) {
+			this->velocity.x = 0x300;
+		} else {
+			this->velocity.x = -0x300;
+		}
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (this->collisionMgr.func_ov000_020a917c() != 0) {
+			this->velocity.y = 0;
+			landed++;
+		}
+		this->collisionMgr.func_01ffe778(0, 0);
+		this->_5aa++;
+		if (this->_5aa >= 0xa0) {
+			this->_5aa = 0;
+			if (((this->random() >> 16) & 0x80) != 0) {
+				this->_2cc = 0x50;
+			} else {
+				this->_2cc = 0x30;
+			}
+			this->velocity.x = 0;
+		}
+		if (this->_2cc != 0 && this->_2cc == 0x20) {
+			if (((this->random() >> 16) & 0x80) == 0) {
+				if (landed != 0) {
+					this->velocity.y = 0x3800;
+				}
+			}
+		}
+		if (this->_2cc < 0x40 && (this->_2cc & 0x3f) == 0x1f && this->_5a0 == 0) {
+			this->func_ov056_02173880(8);
+		}
+		if (this->_2cc != 0 || this->_592 != 0) {
+			if (landed != 0) {
+				this->_592 = 0;
+			}
+		} else {
+			this->_588++;
+			if ((this->_588 & 0x1f) == 0 && ((this->random() >> 16) & 1) != 0 && landed != 0) {
+				this->_592++;
+				this->velocity.y = 0x2800;
+				this->velocity.x = 0;
+			}
+		}
+		if (this->func_ov056_021737ac() != -1) {
+			Vec3_32 pos(this->_560);
+			func_ov010_020e3ce4(&pos, this->direction);
+			func_02012398(0x168, &this->position);
+		}
+		this->func_ov056_021736b4();
+		this->modelAnm.update();
+	}
+	return true;
+}
+
+bool Object68::func_ov056_0217336c()
+{
+	if (this->_5ab == 0) {
+		this->modelAnm.init(0, 0, 0x1000, 0);
+		this->_5ab++;
+		this->_5aa = 0;
+		this->_5a6 = 0;
+		this->_58a = 0;
+	} else if (this->_5ab != -1) {
+		u8 side = this->direction;
+		this->direction = this->func_ov000_0209acd4(&this->position);
+		if (side != this->direction) {
+			this->_5a0 = 1;
+		}
+		this->_582++;
+		if ((this->_582 & 0x40) != 0) {
+			this->velocity.x = 0x300;
+		} else {
+			this->velocity.x = -0x300;
+		}
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		if (this->_584 == 0) {
+			if (this->collisionMgr.func_ov000_020a917c() != 0) {
+				this->velocity.y = 0;
+				if (this->_586 == 0) {
+					this->_586 = ((this->random() >> 16) & 0x3e) + 0xc0;
+					s32 height = -this->position.y & 0xfffff;
+					s32 index;
+					if (height < 0x80000) {
+						index = 0;
+					} else if (height >= 0xe0000) {
+						index = 1;
+					} else {
+						index = (u8)((this->random() >> 16) & 1);
+					}
+					this->velocity.y = data_ov056_021752b8[index];
+					this->_584 = data_ov056_02175298[index];
+				}
+			}
+			this->collisionMgr.func_01ffe778(0, 0);
+		}
+		if (this->_5a6 == 0) {
+			if (this->_58a == 0) {
+				this->_5a8 = 1;
+				if (((Wifi::random() & 0x7fff) * 3) >> 15 != 0) {
+					this->_5a8 = 3;
+				}
+				this->_5a6 = 1;
+			}
+		} else if (this->_5a6 == 1) {
+			if (this->_58a == 0 && this->_5a0 == 0) {
+				this->func_ov056_02173880(0x10);
+				this->_5a6 = 2;
+			}
+		} else if (this->_5a6 == 2) {
+			this->_58a = 0xc;
+		} else if (this->_5a6 == 3) {
+			if (this->_58a == 0) {
+				this->_5a8--;
+				if (this->_5a8 == 0) {
+					this->_5a6 = 0;
+					this->_58a = 0x50;
+				} else {
+					this->_5a6 = 1;
+					this->_58a = 0x10;
+				}
+			}
+		}
+		this->_570.y = data_ov056_0217529c[this->direction];
+		if (this->func_ov056_021737ac() != -1) {
+			Vec3_32 pos(this->_560);
+			Vec3_32 scale(0x1000);
+			func_ov010_020e6964(1, &pos, 0, this->direction, &scale, 0);
+			func_02012398(0x135, &this->position);
+			this->_5a6 = 3;
+		}
+		this->func_ov056_021736b4();
+		this->modelAnm.update();
+	}
+	return true;
 }
 
 void *Object68::create()

@@ -34,6 +34,7 @@ public:
 	void func_ov054_021576e8(PlayerBase *);
 	s32 func_ov054_02157898();
 	virtual s32 onCreate();
+	void func_ov054_02157768(s8);
 };
 NTR_SIZE_GUARD(Object62, 0x42c);
 
