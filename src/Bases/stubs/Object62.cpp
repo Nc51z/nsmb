@@ -1,6 +1,8 @@
 #include "Object62.hpp"
 #include "../Player/PlayerActor.hpp"
 
+extern u16 data_ov054_0216c0b4[];
+
 extern s32 data_ov054_0216c0c4[];
 extern s32 data_ov054_0216c0b8[];
 extern u32 data_ov000_020ca2c0;
@@ -187,6 +189,40 @@ void Object62::func_ov054_02157768(s8 index)
 	if (actor != NULL) {
 		this->_3f4[slot] = actor->guid;
 	}
+}
+
+bool Object62::func_ov054_021573f0()
+{
+	if (this->_42a == 0) {
+		this->_42a++;
+		PlayerBase *player = (PlayerBase *)func_020205ec();
+		this->_426[0] = 5;
+		this->_41c[0] = player;
+		this->_414[0] = data_ov054_0216c0b4[this->_424];
+	} else if (this->_42a != -1) {
+		if (this->_426[0] != 0) {
+			s8 index = this->_41c[0]->linked_player;
+			Vec3_32 pos(0, 0, 0x80000);
+			pos.y = 0x10000 - Game::cameraY[index];
+			s32 center = data_ov000_020cae1c[index] + (data_ov000_020cada4[index] >> 1);
+			if ((s32)this->getActorCount(this->_414[0]) < 6) {
+				u32 column = ((Wifi::random() & 0x7fff) * 3) >> 15;
+				s32 x = center + data_ov054_0216c0c4[this->_426[0] - 1];
+				x += data_ov054_0216c0b8[column];
+				pos.x = x;
+				if (this->_414[0] == 0x42) {
+					Actor::spawnActor(this->_414[0], 4, &pos, NULL, NULL, NULL);
+				}
+				if (this->_414[0] == 0x53) {
+					StageEntity::func_ov000_0209c178(0x94, 1, &pos);
+				}
+			}
+			this->_426[0]--;
+		} else {
+			this->Base::destroy();
+		}
+	}
+	return true;
 }
 
 void *Object62::create()
