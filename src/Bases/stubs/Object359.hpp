@@ -4,6 +4,19 @@
 #include "../UnkTypes.hpp"
 
 // MainProfileTable slot 359  |  ov129  |  profile @ 0x02119f30
+class Unk_ov129_020e452c {
+public:
+	u8 _pad_000[0x8];
+	s32 _008; // 0x008
+	s32 _00c; // 0x00c
+	u8 _pad_010[0x30];
+	s32 _040; // 0x040
+	u16 _044; // 0x044
+	u8 _pad_046[0x2];
+
+	void func_ov129_020e452c();
+};
+
 class Object359 : public Unk_ov129_020ba238 {
 public:
 	Unk_ov129_020bf818 _f0c[4]; // 0xf0c
@@ -13,6 +26,8 @@ public:
 	static void *create();
 	inline Object359() {};
 	inline ~Object359() {};
+
+	void func_ov129_020e4a30();
 };
 NTR_SIZE_GUARD(Object359, 0x1748);
 

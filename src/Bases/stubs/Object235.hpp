@@ -20,7 +20,9 @@ public:
 	StateFunc _5d8; // 0x5d8
 	s32 _5e0; // 0x5e0
 	s32 _5e4; // 0x5e4
-	u8 _pad_5e8[0x9];
+	s16 timer; // 0x5e8
+	u8 _pad_5ea[0x6];
+	s8 stateStep; // 0x5f0
 	s8 type; // 0x5f1
 	u8 _pad_5f2[0x2];
 
@@ -34,7 +36,14 @@ public:
 	virtual s32 onRender();
 	virtual bool onHeapCreated();
 	virtual s32 onCreate();
-	bool func_ov101_02186310(StateFunc state, u32 arg);
+	bool switchState(StateFunc state, u32 arg);
+	void updateState(u32);
+	bool rest(u32);
+	bool blow(u32);
+	void resizeRight();
+	void resizeLeft();
+	void resizeUp();
+	void resizeDown();
 	inline bool isState(StateFunc state) { return !(this->state != state); }
 };
 NTR_SIZE_GUARD(Object235, 0x5f4);

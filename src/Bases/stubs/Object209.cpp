@@ -387,6 +387,11 @@ bool Object209::func_ov088_02181a90(StateFunc state, u32 arg)
 	return true;
 }
 
+extern "C" void func_ov088_02180d14()
+{
+	FS::Cache::loadFile(0x5aa, false);
+}
+
 void *Object209::create()
 {
 	return new Object209();

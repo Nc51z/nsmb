@@ -1,5 +1,311 @@
 #include "Object374.hpp"
 
+extern u8 *data_02088854;
+extern Object374::StateFunc data_ov129_02118ecc;
+extern Object374::StateFunc data_ov129_02118f0c;
+extern Object374::StateFunc data_ov129_02118f4c;
+extern Object374::StateFunc data_ov129_02118f74;
+
+extern Object374::StateFunc data_ov129_02118ef4;
+extern Object374::StateFunc data_ov129_02118f44;
+
+extern Object374::StateFunc data_ov129_02118edc;
+extern Object374::StateFunc data_ov129_02118efc;
+extern Object374::StateFunc data_ov129_02118f04;
+extern Object374::StateFunc data_ov129_02118f14;
+extern Object374::StateFunc data_ov129_02118f24;
+extern Object374::StateFunc data_ov129_02118f2c;
+extern Object374::StateFunc data_ov129_02118f3c;
+extern Object374::StateFunc data_ov129_02118f5c;
+extern Object374::StateFunc data_ov129_02118f64;
+extern Object374::StateFunc data_ov129_02118fac;
+extern "C" bool func_ov130_02122d50();
+extern "C" bool func_ov130_021232a8(s32);
+
+extern s32 data_ov129_0211bc44[];
+extern "C" bool func_ov127_020996ac(s32);
+extern "C" bool func_ov127_0209987c(s32, s32, s32, s32, s32, s32);
+extern "C" void func_ov127_0209a2d8(s32, s32, s32, s32);
+extern "C" void func_ov127_0209dc5c(void *);
+extern "C" void func_ov127_0209e8bc(void *);
+extern "C" bool func_ov129_020b8ef4(s32, s32, s32, s32, s32, s32, s32);
+extern "C" void func_ov129_020b9018(s32, s32, s32, s32, s32);
+extern "C" void func_ov129_020b9194(s32, s32, s32, s32);
+extern "C" void func_ov129_020bc9b0(void *);
+
+void Object374::func_ov129_020c9888(u32 arg0)
+{
+	if (arg0 != this->_8248) {
+		this->_8248 = arg0;
+		func_ov127_020996ac(0x2f);
+		func_ov127_0209987c(arg0 + 0x1c, 0x80, 0x68, 0, -1, 4);
+	}
+}
+
+void Object374::func_ov129_020c9ea4()
+{
+}
+
+extern "C" bool func_ov129_020cb47c()
+{
+	return true;
+}
+
+extern "C" void func_ov129_020cb5f4()
+{
+	func_ov129_020b9194(0x70, 0x3c, -1, -1);
+	func_ov127_0209a2d8(data_ov129_0211bc44[10], 0x80, 0x3c, 0);
+	func_ov129_020b8ef4(0x90, 0x3c, 0, -1, -1, 1, 0);
+}
+
+bool Object374::func_ov129_020cc02c()
+{
+	func_ov127_0209dc5c(&this->_0c0);
+	func_ov127_0209e8bc(&this->_97c);
+	this->func_ov129_020cbca4();
+	func_ov129_020bc9b0(&this->_820c);
+	if (this->_8342 == 1) {
+		func_ov129_020b9018(this->_8220, 0xde, 0x24, -1, 1);
+	}
+	this->func_ov129_020cbcd8();
+	this->func_ov129_020cbdb4();
+	this->func_ov129_020cbed0();
+	this->func_ov129_020cbc68();
+	return true;
+}
+
+void Object374::func_ov129_020cc1f8()
+{
+}
+
+bool Object374::func_ov129_020cc300(u32 arg0)
+{
+	if (this->_8224[arg0] == 2 && this->func_ov129_020cc260(arg0) == 0x15) {
+		return true;
+	}
+	return false;
+}
+
+void Object374::func_ov129_020c9fe8(u32, u32)
+{
+	this->_82fc--;
+	if (this->_82fc <= 0) {
+		this->_8348 = data_ov129_02118edc;
+	}
+}
+
+void Object374::func_ov129_020ca188()
+{
+	func_ov130_02122d50();
+	for (s32 i = 0; i < 4; i++) {
+		this->_833c[i] = 0;
+		this->_8338[i] = 0;
+	}
+	this->_82fc = 0x20;
+	this->_8348 = data_ov129_02118f3c;
+}
+
+void Object374::func_ov129_020ca2e8()
+{
+	this->_82c8 = 0;
+	data_0208b590 &= ~4;
+	this->_82c0 = 0x3c;
+	this->_8348 = data_ov129_02118f04;
+	this->_82a8 = 0x1e;
+}
+
+void Object374::func_ov129_020ca3d0()
+{
+	this->_8348 = data_ov129_02118f14;
+	this->_82a8 = 0x3c;
+}
+
+void Object374::func_ov129_020ca574()
+{
+	this->_8348 = data_ov129_02118f24;
+	this->_82a0 = -1;
+	this->_82a4 = -1;
+	this->_82a8 = 0x1e;
+}
+
+void Object374::func_ov129_020ca630()
+{
+	this->_8348 = data_ov129_02118f2c;
+}
+
+void Object374::func_ov129_020ca6d4()
+{
+	this->_82c8 = 0;
+	data_0208b590 |= 4;
+	this->_8348 = data_ov129_02118efc;
+}
+
+void Object374::func_ov129_020ca828()
+{
+	this->_82c4 = 0xb4;
+	this->_8348 = data_ov129_02118f5c;
+}
+
+void Object374::func_ov129_020ca850()
+{
+	this->_8348 = data_ov129_02118f64;
+	if (this->_82ac[data_020887f0] == 1) {
+		func_ov130_021232a8(0xfb);
+	} else {
+		func_ov130_021232a8(0xfc);
+	}
+}
+
+void Object374::func_ov129_020cb45c()
+{
+	this->_8348 = data_ov129_02118fac;
+}
+
+void Object374::func_ov129_020ca650()
+{
+	this->_82c8++;
+	if (this->_82c8 >= 0xb4) {
+		for (s32 i = 0; i < 4; i++) {
+			this->_833c[i] = 0;
+			this->_8338[i] = 0;
+		}
+		if (this->_8341 == 0) {
+			this->_8348 = data_ov129_02118f44;
+		} else {
+			this->_8348 = data_ov129_02118ef4;
+		}
+	}
+}
+
+void Unk_ov129_020cca04::func_ov129_020cca5c()
+{
+	if (this->_060 > 0) {
+		this->_060--;
+		if (this->_060 == 0) {
+			this->_058 = this->_074;
+			this->_05c = this->_078;
+			this->_068 = 0;
+			this->_06c = 0;
+		} else {
+			this->_058 += this->_068;
+			this->_05c += this->_06c;
+		}
+	}
+}
+
+void Unk_ov129_020cca04::func_ov129_020ccac0()
+{
+	this->_04c = 0x400;
+	this->_058 = this->_008;
+	this->_05c = this->_00c;
+	this->_060 = 0;
+	this->_068 = 0;
+	this->_06c = 0;
+	this->_074 = this->_008;
+	this->_078 = this->_00c;
+	this->_050 = 1;
+}
+
+void Unk_ov129_020cca04::func_ov129_020ccc14()
+{
+	if (this->_01c != 0) {
+		this->_004 += this->_010;
+		this->_008 += this->_014;
+		this->_018--;
+		if (this->_018 <= 0) {
+			this->_01c = 0;
+		}
+	}
+}
+
+void Unk_ov129_020cca04::func_ov129_020ccc60()
+{
+	this->_01c = 0;
+}
+
+void Object374::func_ov129_020ca334()
+{
+	if (this->_82a8 > 0) {
+		this->_82a8--;
+	} else {
+		for (s32 i = 0; i < 4; i++) {
+			if ((data_02088854[i] & 2) != 0 && this->_82ac[i] == 1) {
+				this->_82cc[i].x -= 0x4000;
+				if (this->_82cc[i].x <= 0x10000) {
+					this->_82cc[i].x = 0x10000;
+					this->_8348 = data_ov129_02118f0c;
+				}
+			}
+		}
+	}
+}
+
+void Object374::func_ov129_020ca5a8()
+{
+	for (s32 i = 0; i < 4; i++) {
+		if ((data_02088854[i] & 2) != 0 && this->_82ac[i] == 1) {
+			this->_82cc[i].x += 0x4000;
+			if (this->_82cc[i].x >= 0x80000) {
+				this->_82cc[i].x = 0x80000;
+				this->_8348 = data_ov129_02118ecc;
+			}
+		}
+	}
+}
+
+void Object374::func_ov129_020cad04()
+{
+	if (this->_8240 > 0) {
+		this->_8240--;
+		if (this->_8240 == 0x3c) {
+			for (s32 i = 0; i < 4; i++) {
+				if ((data_02088854[i] & 2) != 0) {
+					this->_8338[i] = 1;
+				}
+			}
+		}
+	} else {
+		this->_8348 = data_ov129_02118f74;
+	}
+}
+
+void Object374::func_ov129_020cc64c()
+{
+	this->_8238 = 0;
+	this->_8348 = data_ov129_02118f4c;
+	this->_8224[4] = 0;
+	this->_823c = 4;
+	for (s32 i = 0; i < 4; i++) {
+		this->_8334[i] = 0;
+		this->_8338[i] = 0;
+		this->_8304[i] = 0x78000;
+		this->_8314[i] = 0x78000;
+		this->_833c[i] = 1;
+		this->_82ac[i] = 0;
+	}
+	this->_8240 = 0;
+	this->_8244 = this->_0bc;
+	this->_8248 = this->_0bc - 1;
+	this->_824c = 0;
+	this->_82c0 = 0;
+	this->_8340 = 0;
+	s32 value = this->_8248;
+	s32 value2 = 1;
+	for (s32 i = 0; i < 4; i++) {
+		if ((data_02088854[i] & 2) != 0) {
+			this->_82cc[i].x = 0x10000;
+			if (i == data_020887f0) {
+				this->_82cc[i].y = 0x10000;
+			} else {
+				this->_82cc[i].y = this->func_ov129_020c9e38(i) - 0x10000;
+			}
+		}
+		value = data_020887f0;
+	}
+	this->func_ov129_020cc39c();
+	this->func_ov129_020cc3d0();
+}
+
 void *Object374::create()
 {
 	return new Object374();

@@ -19,6 +19,16 @@ s32 Object305::onCreate()
 	return 1;
 }
 
+bool Object305::loadResources()
+{
+	return true;
+}
+
+void Object305::func_ov009_020d4bb8(u32 arg0)
+{
+	Nitro::func_020580b0(0, (u16)((arg0 | (arg0 << 5)) | (arg0 << 10)));
+}
+
 void *Object305::create()
 {
 	return new Object305();
@@ -29,7 +39,7 @@ Object305::Object305() {
 }
 
 // 0x020dabb4
-ActorProfile Object305_Profile = { Object305::create, 305, 11, NULL /* TODO: 0x020d49dc */ };
+ActorProfile Object305_Profile = { Object305::create, 305, 11, Object305::loadResources };
 
 s32 Object305::onUpdate()
 {

@@ -138,6 +138,14 @@ bool Object225::loadResources()
 	return true;
 }
 
+bool Object225::func_ov086_0217e3c4()
+{
+	if (this->_4e8 == 0) {
+		this->_4e8++;
+	}
+	return true;
+}
+
 void *Object225::create()
 {
 	return new Object225();

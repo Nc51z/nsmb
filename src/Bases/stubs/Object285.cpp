@@ -44,6 +44,15 @@ s32 Object285::onCreate()
 	return 0;
 }
 
+void Object285::func_ov054_02166868()
+{
+}
+
+void Unk_ov054_02166794::func_ov054_02166794(u32, u32)
+{
+	(this->*this->_100)();
+}
+
 void *Object285::create()
 {
 	return new Object285();

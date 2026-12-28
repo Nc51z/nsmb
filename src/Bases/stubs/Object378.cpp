@@ -1,5 +1,93 @@
 #include "Object378.hpp"
 
+extern s32 data_ov127_020b53c8;
+extern "C" bool func_ov127_02099dc8(s32, s32, s32, s32, s32);
+
+void Unk_ov129_0210f264::func_ov129_0210f4dc()
+{
+	this->_024 = 0;
+}
+
+s32 Unk_ov129_0210f4e8::func_ov129_0210f4e8()
+{
+	return this->_04c;
+}
+
+void Unk_ov129_0210f4e8::func_ov129_0210f648()
+{
+	if (this->_058 == 1) {
+		this->_05c--;
+		this->_050 = 0;
+		this->_054 = 0;
+		this->_058 = 2;
+		this->_064 = 0;
+		this->_068 = 0;
+	}
+}
+
+void Unk_ov129_0210f4e8::func_ov129_0210fae0()
+{
+	this->_014 = this->_008;
+	this->_018 = this->_00c;
+	this->func_ov129_0210fb08();
+	this->func_ov129_0210f834();
+}
+
+void Unk_ov129_0210f4e8::func_ov129_0210fbf8()
+{
+	if (this->_06c > 0) {
+		this->_06c--;
+	}
+	this->func_ov129_0210f834();
+}
+
+void Unk_ov129_021101f4::func_ov129_021102e8()
+{
+	this->_004 = 0;
+	this->_008 = 0;
+	this->_010 = 0;
+	this->_014 = 0;
+	this->_018 = 0;
+}
+
+void Unk_ov129_0210f4e8::func_ov129_0210f680(Vec2_32 *arg0)
+{
+	this->_008 += arg0->x;
+	this->_00c += arg0->y;
+}
+
+void Unk_ov129_021101f4::func_ov129_021102bc(Vec2_32 *arg0, Vec2_32 *arg1)
+{
+	this->_004 = arg0->x;
+	this->_008 = arg0->y;
+	this->_010 = arg1->x;
+	this->_014 = arg1->y;
+	this->_018 = 1;
+}
+
+void Unk_ov129_0210f264::func_ov129_0210f438(Vec2_32 *arg0, u32 arg1, Vec2_32 *arg2)
+{
+	if (this->_024 != 1) {
+		this->_004 = arg0->x;
+		this->_008 = arg0->y;
+		this->_00c = arg1;
+		this->_014 = arg2->x;
+		this->_018 = arg2->y;
+		this->_014 = (this->_018 * ((this->_00c - this->_004) / 0x80)) / 0x1000;
+		this->_020 = ((u32)((0x7fff & ((u32)Wifi::random() >> 16)) << 12) >> 15) + 0x100;
+		this->_01c = 0x400;
+		this->_022 = 0;
+		this->_024 = 1;
+	}
+}
+
+void Unk_ov129_021101f4::func_ov129_021101f4()
+{
+	if (this->_018 != 0) {
+		func_ov127_02099dc8(data_ov127_020b53c8, this->_004 / 0x1000, this->_008 / 0x1000, -1, -1);
+	}
+}
+
 void *Object378::create()
 {
 	return new Object378();

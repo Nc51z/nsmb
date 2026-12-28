@@ -5,6 +5,9 @@
     .data       start:0x02123c00 end:0x02129220 kind:data align:32
     .bss        start:0x02129220 end:0x0212b160 kind:bss align:32
 
+src/Bases/stubs/ov010_020cc2e0.cpp:
+    .text       start:0x020cc2e0 end:0x020cdd1c
+
 src/Bases/Object316.cpp:
     .text       start:0x020cdd1c end:0x020ce794
     .init       start:0x02123418 end:0x02123498
@@ -18,7 +21,7 @@ src/Bases/stubs/Object325.cpp:
     .data       start:0x02123d58 end:0x02123dbc
 
 src/Bases/stubs/Object240.cpp:
-    .text       start:0x020cf544 end:0x020d0be4
+    .text       start:0x020ce83c end:0x020d0be4
     .init       start:0x02123498 end:0x02123528
     .ctor       start:0x02123bc4 end:0x02123bc8
     .data       start:0x02123ff4 end:0x02124268
@@ -29,7 +32,7 @@ src/Bases/Item.cpp:
     .data       start:0x02124268 end:0x02124598
 
 src/Bases/stubs/Object241.cpp:
-    .text       start:0x020d5240 end:0x020d5894
+    .text       start:0x020d5120 end:0x020d5894
     .data       start:0x021245a8 end:0x021246c8
 
 src/Bases/stubs/Object270.cpp:
@@ -63,7 +66,7 @@ src/Bases/ov010_02123528.cpp:
     .bss        start:0x0212936c end:0x021293dc
 
 src/Bases/stubs/Object287.cpp:
-    .text       start:0x020d7954 end:0x020d7e00
+    .text       start:0x020d67cc end:0x020d7e00
     .data       start:0x02124e34 end:0x02124ee8
 
 src/Bases/stubs/Object49.cpp:
@@ -84,11 +87,11 @@ src/Bases/ov010_021237e8.cpp:
     .bss        start:0x0212942c end:0x02129434
 
 src/Bases/stubs/SpinBlock.cpp:
-    .text       start:0x020daa04 end:0x020dab54
+    .text       start:0x020d9ebc end:0x020dab54
     .data       start:0x0212533c end:0x021256b4
 
 src/Bases/stubs/Object161.cpp:
-    .text       start:0x020dadd4 end:0x020dbcfc
+    .text       start:0x020dab54 end:0x020dbcfc
     .data       start:0x02125904 end:0x02125a24
 
 src/Bases/stubs/Object162.cpp:
@@ -110,6 +113,9 @@ src/Bases/stubs/Object94.cpp:
 src/Bases/Goomba.cpp:
     .text       start:0x020e0ab4 end:0x020e27d4
 
+src/Bases/stubs/ov010_020e27d4.cpp:
+    .text       start:0x020e27d4 end:0x020e9258
+
 src/Bases/Object19.cpp:
     .text       start:0x020e9258 end:0x020e933c
     .data       start:0x02126b7c end:0x02126be0
@@ -123,11 +129,11 @@ src/Bases/ov010_020e9428.cpp:
     .data       start:0x02126d10 end:0x02126e24
 
 src/Bases/stubs/Object176.cpp:
-    .text       start:0x020e9598 end:0x020e9f24
+    .text       start:0x020e94cc end:0x020e9f24
     .data       start:0x02126e2c end:0x02126f4c
 
 src/Bases/stubs/Object211.cpp:
-    .text       start:0x020f4a00 end:0x020f5898
+    .text       start:0x020e9f24 end:0x020f5898
     .data       start:0x0212704c end:0x021271d4
 
 src/Bases/stubs/Object268.cpp:
@@ -138,8 +144,11 @@ src/Bases/stubs/Object268.cpp:
     .bss        start:0x0212acdc end:0x0212ace4
 
 src/Bases/stubs/Object202.cpp:
-    .text       start:0x020f7d50 end:0x020f8e78
+    .text       start:0x020f5d4c end:0x020f8e78
     .data       start:0x02127478 end:0x02127598
+
+src/Bases/stubs/ov010_020f8e78.cpp:
+    .text       start:0x020f8e78 end:0x020fb57c
 
 src/Bases/Object18.cpp:
     .text       start:0x020fb57c end:0x020fc988
@@ -153,5 +162,5 @@ src/Bases/stubs/Player.cpp:
     .data       start:0x02128458 end:0x0212846c
 
 src/Bases/stubs/Object267.cpp:
-    .text       start:0x021213e0 end:0x02121408
+    .text       start:0x02120e40 end:0x02121408
     .data       start:0x021291bc end:0x021291c8

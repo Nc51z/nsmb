@@ -11,7 +11,9 @@ public:
 	u8 _pad_4c8[0x10];
 	s32 _4d8; // 0x4d8
 	s32 _4dc; // 0x4dc
-	u8 _pad_4e0[0xc];
+	u8 _pad_4e0[0x8];
+	s8 _4e8; // 0x4e8
+	u8 _pad_4e9[0x3];
 
 	static void *create();
 	Object225();
@@ -23,6 +25,8 @@ public:
 	virtual bool onHeapCreated();
 	virtual s32 onCreate();
 	static void func_ov086_0217e8fc(ActiveCollider *self, ActiveCollider *other);
+
+	bool func_ov086_0217e3c4();
 };
 NTR_SIZE_GUARD(Object225, 0x4ec);
 

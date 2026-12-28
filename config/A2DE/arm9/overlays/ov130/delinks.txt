@@ -6,6 +6,9 @@
     .data       start:0x02137de0 end:0x021395e0 kind:data align:32
     .bss        start:0x021395e0 end:0x0213b360 kind:bss align:32
 
+src/Minigame/ov130_021226e0.cpp:
+    .text       start:0x021226e0 end:0x02126a38
+
 src/Minigame/MGDebugScene.cpp:
     .text       start:0x02126a38 end:0x02127324
     .rodata     start:0x02137c0c end:0x02137c18
@@ -44,7 +47,7 @@ src/Bases/stubs/Object336.cpp:
     .data       start:0x02138d90 end:0x02138e2c
 
 src/Bases/stubs/Object337.cpp:
-    .text       start:0x02132020 end:0x02134448
+    .text       start:0x0213200c end:0x02134448
     .data       start:0x02138e44 end:0x02138f84
 
 src/Bases/stubs/Object330.cpp:
@@ -55,3 +58,6 @@ src/Minigame/MGScene_338.cpp:
     .text       start:0x02134e90 end:0x02135230
     .rodata     start:0x02137cc0 end:0x02137d2c
     .data       start:0x02139000 end:0x02139194
+
+src/Minigame/ov130_02135230.cpp:
+    .text       start:0x02135230 end:0x02137bf0

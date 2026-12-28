@@ -17,6 +17,20 @@ struct Unk_Object356 {
 NTR_SIZE_GUARD(Unk_Object356, 0xc58);
 
 // MainProfileTable slot 356  |  ov128  |  profile @ 0x02100938
+class Unk_ov128_020f4730 {
+public:
+	u8 _pad_000[0x4];
+	s32 _004; // 0x004
+	u8 _pad_008[0x14];
+	s32 _01c; // 0x01c
+	u8 _pad_020[0x64];
+	s32 _084; // 0x084
+	u8 _pad_088[0x4];
+
+	void func_ov128_020f4730();
+};
+NTR_SIZE_GUARD(Unk_ov128_020f4730, 0x8c);
+
 class Object356 : public Unk_ov128_020bb3b4 {
 public:
 	Unk_ov128_020f553c _2520[20]; // 0x2520

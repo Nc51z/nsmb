@@ -1,5 +1,42 @@
 #include "Object383.hpp"
 
+extern s32 data_ov129_0211bc44[];
+extern "C" bool func_02043750(s32, s32, s32);
+extern "C" void func_ov127_02099e54(s32, s32, s32, s32);
+extern "C" void func_ov127_0209dc5c(void *);
+extern "C" void func_ov127_0209e8bc(void *);
+extern "C" bool func_ov129_020b8c9c(s32, s32, s32, s32, s32, s32, s32, s32);
+extern "C" void func_ov129_020b8ef4(s32, s32, s32, s32, s32, s32, s32);
+
+void Object383::func_ov129_020eff54()
+{
+}
+
+extern "C" bool func_ov129_020f07dc()
+{
+	return true;
+}
+
+bool Object383::func_ov129_020efdb4()
+{
+	func_ov127_0209dc5c(&this->_0c0);
+	if (func_02043750(this->_35dc, 1, 3)) {
+		func_ov129_020b8c9c(0x80, 0x60, this->_35dc, 1, -1, 0x800, 0, 0x3c);
+	}
+	func_ov127_02099e54(data_ov129_0211bc44[3], 0x18, 0x10, 0);
+	func_ov129_020b8ef4(0x18, 0x20, this->_35d8, 0, -1, 0, 0);
+	this->func_ov129_020efbf4();
+	for (s32 i = 0; i < 2; i++) {
+		this->_34f4[i].func_ov129_020ee99c();
+	}
+	for (s32 i = 0; i < 2; i++) {
+		this->_34f4[i].func_ov129_020ee9cc();
+	}
+	this->func_ov129_020efd10();
+	func_ov127_0209e8bc(&this->_984);
+	return true;
+}
+
 void *Object383::create()
 {
 	return new Object383();

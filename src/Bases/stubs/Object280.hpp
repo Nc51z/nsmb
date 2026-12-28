@@ -8,6 +8,9 @@ public:
 	static void *create();
 	inline Object280() {};
 	inline ~Object280() {};
+
+	static bool loadResources();
+	bool func_ov054_02164700();
 };
 
 extern ActorProfile Object280_Profile;
@@ -18,6 +21,8 @@ public:
 	static void *create();
 	inline Object281() {};
 	inline ~Object281() {};
+
+	static bool loadResources();
 };
 
 extern ActorProfile Object281_Profile;
