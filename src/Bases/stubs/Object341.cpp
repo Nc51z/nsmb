@@ -1,5 +1,13 @@
 #include "Object341.hpp"
 
+extern u8 data_02088828;
+extern s32 data_ov127_020b4974[];
+extern "C" bool func_ov127_020996ac(s32);
+extern "C" void func_ov127_02099dc8(s32, s32, s32, s32, s32);
+extern "C" void func_ov127_02099e54(s32, s32, s32, s32);
+extern "C" bool func_ov130_02123178(s32, s32, s32, s32);
+extern "C" bool func_ov130_021232a8(s32);
+
 extern s32 data_ov128_02100dec[];
 extern "C" bool func_ov127_02099fd0(s32, s32, s32, s32);
 extern "C" bool func_ov128_020b8cac(s32, s32, s32, s32, s32, s32, s32);
@@ -30,6 +38,117 @@ bool Object341::func_ov128_020d8f3c()
 	this->func_ov128_020d6b70();
 	this->func_ov128_020d6c84();
 	return true;
+}
+
+void Object341::func_ov128_020d5fe0()
+{
+	this->_26b4 = 1;
+	this->_26a4 = 0x80000;
+	this->_26a8 = 0x60000;
+	this->_26b5 = 0;
+	this->_26ac = 0x40000;
+	this->_26b0 = 0x1000;
+	data_02088828 = 1;
+}
+
+void Object341::func_ov128_020d6248(u32 arg0)
+{
+	this->_26a0 = 1;
+	this->_2690 = this->_26b8[arg0];
+	this->_2694 = this->_2898[arg0];
+	this->_269f = 0x10;
+	this->_26a1 = 0;
+	this->_26a3 = 1;
+	this->_26a2 = 5;
+	this->_2698 = -0xf00;
+}
+
+void Object341::func_ov128_020d6380(u32 arg0)
+{
+	this->_2660[arg0]._12++;
+	if (this->_2660[arg0]._12 == 0x1a) {
+		func_ov130_021232a8(0x148);
+	}
+	this->_2660[arg0]._00 = this->_2660[arg0]._00 + this->_2660[arg0]._08;
+	s32 value = this->_2660[arg0]._00 >> 12;
+	if (arg0 == 0) {
+		this->_2660[arg0]._08 -= 0x140;
+		if (value >= 0x80 && this->_2660[arg0]._08 > 0) {
+			this->_2660[arg0]._00 = 0x80000;
+			this->_2660[arg0]._14 = 0;
+			this->_2660[arg0]._17 = 0;
+			func_ov127_020996ac(0xe);
+		}
+	} else {
+		this->_2660[arg0]._08 += 0x140;
+		if (value <= 0x80 && this->_2660[arg0]._08 < 0) {
+			this->_2660[arg0]._00 = 0x80000;
+			this->_2660[arg0]._14 = 0;
+			this->_2660[arg0]._17 = 0;
+		}
+	}
+}
+
+void Object341::func_ov128_020d67c0(u32 arg0)
+{
+	this->_2660[arg0]._00 = this->_2660[arg0]._00 + this->_2660[arg0]._08;
+	s32 value = this->_2660[arg0]._00 >> 12;
+	if (arg0 == 0) {
+		this->_2660[arg0]._08 -= 0x100;
+		if (value >= 0x140) {
+			this->_2660[arg0]._00 = 0x140000;
+			this->_2660[arg0]._17++;
+			this->_2660[arg0]._10 = 0x10;
+			this->_2660[arg0]._08 = -0x6000;
+		}
+	} else {
+		this->_2660[arg0]._08 += 0x100;
+		if (value <= -0x40) {
+			this->_2660[arg0]._00 = -0x40000;
+			this->_2660[arg0]._17++;
+			this->_2660[arg0]._10 = 0x10;
+			this->_2660[arg0]._08 = 0x6000;
+		}
+	}
+	if (arg0 == 0) {
+		this->_2660[arg0]._0c = func_ov130_02123178(this->_2660[arg0]._0c, 1, 0x147, 0);
+	}
+}
+
+void Object341::func_ov128_020d6b24()
+{
+	for (s32 i = 0; i < 2; i++) {
+		this->_2660[i]._14 = 1;
+		this->_2660[i]._16 = 0;
+		this->_2660[i]._10 = 0;
+		this->_2660[i]._12 = 0;
+		this->_2660[i]._15 = 0;
+		this->_2660[i]._17 = 0;
+	}
+}
+
+void Object341::func_ov128_020d6c84()
+{
+	if (this->_2e38 != 0) {
+		for (s32 i = 0; i < 0x78; i++) {
+			if (this->_3296[i] == 1) {
+				func_ov127_02099dc8(data_ov127_020b4974[this->_321e[i]], this->_26b8[i] >> 12, this->_2898[i] >> 12, -1, 0);
+			}
+		}
+	}
+}
+
+void Object341::func_ov128_020d6f60()
+{
+	if (this->_3024 != 0) {
+		func_ov127_02099e54(data_ov127_020b4974[this->_3313], this->_3026, this->_3028, 0);
+	}
+}
+
+void Object341::func_ov128_020d7a80(u32 arg0)
+{
+	this->_2a78[arg0] = 0;
+	this->_2c58[arg0] = 0;
 }
 
 void *Object341::create()

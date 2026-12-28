@@ -56,6 +56,14 @@ void Object374::func_ov129_020cc1f8()
 {
 }
 
+bool Object374::func_ov129_020cc300(u32 arg0)
+{
+	if (this->_8224[arg0] == 2 && this->func_ov129_020cc260(arg0) == 0x15) {
+		return true;
+	}
+	return false;
+}
+
 void *Object374::create()
 {
 	return new Object374();

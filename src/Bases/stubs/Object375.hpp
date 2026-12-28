@@ -23,6 +23,21 @@ public:
 NTR_SIZE_GUARD(Unk_ov129_020fc778, 0x30);
 
 // MainProfileTable slot 375  |  ov129  |  profile @ 0x0211ad68
+struct Object375_5e4 {
+	s32 _00; // 0x00
+	s32 _04; // 0x04
+	s32 _08; // 0x08
+	s32 _0c; // 0x0c
+	u8 _10; // 0x10
+	u8 _11; // 0x11
+	u8 _12; // 0x12
+	u8 _13; // 0x13
+	u8 _14; // 0x14
+	u8 _15; // 0x15
+	u8 _pad_16[0x2];
+};
+NTR_SIZE_GUARD(Object375_5e4, 0x18);
+
 class Object375 : public Unk_ov129_020b9754 {
 public:
 	SlotHandle _c0; // 0xc0
@@ -50,14 +65,27 @@ public:
 	u8 _5cf; // 0x5cf
 	u8 _pad_5d0[0x10];
 	u8 _5e0; // 0x5e0
-	u8 _pad_5e1[0x603];
+	u8 _pad_5e1[0x3];
+	Object375_5e4 _5e4[64]; // 0x5e4
 	s32 _be4; // 0xbe4
 	s32 _be8; // 0xbe8
-	u8 _pad_bec[0x210];
+	u8 _pad_bec[0x8];
+	s32 _bf4; // 0xbf4
+	u8 _pad_bf8[0x174];
+	u16 _d6c[36]; // 0xd6c
+	u8 _pad_db4[0x48];
 	u16 _dfc; // 0xdfc
-	u8 _pad_dfe[0x6];
+	u8 _pad_dfe[0x4];
+	u16 _e02; // 0xe02
 	u16 _e04; // 0xe04
-	u8 _pad_e06[0x13c];
+	u16 _e06; // 0xe06
+	u8 _pad_e08[0x32];
+	u8 _e3a[36]; // 0xe3a
+	u8 _e5e[36]; // 0xe5e
+	u8 _e82[36]; // 0xe82
+	u8 _ea6[36]; // 0xea6
+	u8 _eca[36]; // 0xeca
+	u8 _pad_eee[0x54];
 	u8 _f42; // 0xf42
 	u8 _pad_f43[0x2];
 	u8 _f45; // 0xf45
@@ -95,12 +123,20 @@ NTR_SIZE_GUARD(Object375, 0xf54);
 	void func_ov129_020fc140();
 	void func_ov129_020fc154();
 	void func_ov129_020fb228();
-	bool func_ov129_020fad94();
+	void func_ov129_020fad94();
 	void func_ov129_020fa31c();
 	void func_ov129_020fa0e0();
 	void func_ov129_020fb6d8();
 	void func_ov129_020fb4e4();
 	void func_ov129_020fb330();
+
+	void func_ov129_020fa0f8();
+	void func_ov129_020fa118();
+	void func_ov129_020fa17c();
+	void func_ov129_020fa2f8();
+	void func_ov129_020fa908();
+	void func_ov129_020fbb88(u32);
+	void func_ov129_020fbcd8();
 };
 
 extern ObjectProfile Object375_Profile;

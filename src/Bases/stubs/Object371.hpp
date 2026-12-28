@@ -13,13 +13,69 @@ public:
 NTR_SIZE_GUARD(Unk_02010d38, 0x4);
 
 // MainProfileTable slot 371  |  ov129  |  profile @ 0x0211b988
+struct Object371_2a0 {
+	s32 _00; // 0x00
+	s32 _04; // 0x04
+	s32 _08; // 0x08
+	u16 _0c; // 0x0c
+	u16 _0e; // 0x0e
+	u16 _10; // 0x10
+	u16 _12; // 0x12
+	u16 _14; // 0x14
+	u8 _16; // 0x16
+	u8 _17; // 0x17
+	u8 _18; // 0x18
+	u8 _19; // 0x19
+	u8 _1a; // 0x1a
+	u8 _1b; // 0x1b
+	u8 _1c; // 0x1c
+	u8 _1d; // 0x1d
+	u8 _1e; // 0x1e
+	u8 _1f; // 0x1f
+	u8 _pad_20[0x1];
+	u8 _21; // 0x21
+	u8 _22; // 0x22
+	u8 _pad_23[0x1];
+};
+NTR_SIZE_GUARD(Object371_2a0, 0x24);
+
+struct Object371_720 {
+	s32 _00; // 0x00
+	s32 _04; // 0x04
+	u16 _08; // 0x08
+	u8 _pad_0a[0x2];
+	u8 _0c; // 0x0c
+	u8 _0d; // 0x0d
+	u8 _0e; // 0x0e
+	u8 _pad_0f[0x1];
+};
+NTR_SIZE_GUARD(Object371_720, 0x10);
+
+struct Object371_820 {
+	s32 _00; // 0x00
+	s32 _04; // 0x04
+	s32 _08; // 0x08
+	s32 _0c; // 0x0c
+	u8 _10; // 0x10
+	u8 _11; // 0x11
+	u8 _pad_12[0x1];
+	u8 _13; // 0x13
+	u8 _14; // 0x14
+	u8 _pad_15[0x3];
+};
+NTR_SIZE_GUARD(Object371_820, 0x18);
+
 class Object371 : public Unk_ov129_020b9754 {
 public:
 	Unk_ov129_020c0bdc _c0; // 0xc0
 	u8 _pad_1bc[0xd4];
 	SlotHandle _290; // 0x290
 	Unk_02010d38 _298; // 0x298
-	u8 _pad_29c[0x7c4];
+	u8 _pad_29c[0x4];
+	Object371_2a0 _2a0[24]; // 0x2a0
+	u8 _pad_600[0x120];
+	Object371_720 _720[16]; // 0x720
+	Object371_820 _820[24]; // 0x820
 	s32 _a60; // 0xa60
 	s32 _a64; // 0xa64
 	u8 _pad_a68[0x8];
@@ -62,7 +118,9 @@ public:
 	u16 _ad0; // 0xad0
 	u8 _pad_ad2[0x6];
 	u8 _ad8; // 0xad8
-	u8 _pad_ad9[0x3];
+	u8 _pad_ad9[0x1];
+	u8 _ada; // 0xada
+	u8 _pad_adb[0x1];
 	u8 _adc; // 0xadc
 	u8 _add; // 0xadd
 	u8 _pad_ade[0x2];
@@ -89,6 +147,20 @@ NTR_SIZE_GUARD(Object371, 0xae0);
 	void func_ov129_02111324();
 	void func_ov129_0211136c();
 	void func_ov129_0211314c();
+
+	void func_ov129_02110c74();
+	void func_ov129_021113f0();
+	void func_ov129_02111454();
+	void func_ov129_02111644();
+	void func_ov129_021116a8();
+	void func_ov129_02111eb0(u32);
+	void func_ov129_021122d8(u32);
+	void func_ov129_0211270c();
+	void func_ov129_021127b4(u32);
+	void func_ov129_02112824(u32);
+	void func_ov129_02112668(u32);
+	bool func_ov129_02112590(u32);
+	void func_ov129_0211171c(u32);
 };
 
 extern ObjectProfile Object371_Profile;

@@ -1,5 +1,9 @@
 #include "Object375.hpp"
 
+extern s32 data_ov129_0211af1c[];
+extern "C" void func_0200e7c4(s32);
+extern "C" void func_ov127_0209a024(s32, s32, s32, s32, s32);
+
 extern s32 data_ov129_0211bc44[];
 extern "C" void func_0200e748();
 extern "C" bool func_ov127_02099fd0(s32, s32, s32, s32);
@@ -174,6 +178,101 @@ void Object375::func_ov129_020fc154()
 void Object375::func_ov129_020fa0e0()
 {
 	this->_f4f = 1;
+}
+
+void Object375::func_ov129_020fa0f8()
+{
+	this->_f50 = 1;
+	this->_e04 = 0x3c;
+	this->_e06 = 0;
+}
+
+void Object375::func_ov129_020fa118()
+{
+	for (s32 i = 0; i < 0x40; i++) {
+		if (this->_5e4[i]._15 != 0) {
+			func_ov127_0209a024(data_ov129_0211af1c[this->_5e4[i]._12], this->_5e4[i]._00 >> 12, this->_5e4[i]._04 >> 12, -1, -1);
+		}
+	}
+}
+
+void Object375::func_ov129_020fa17c()
+{
+	for (s32 i = 0; i < 0x40; i++) {
+		if (this->_5e4[i]._10 != 0) {
+			if (this->_5e4[i]._11 == 0) {
+				this->_5e4[i]._00 = this->_5e4[i]._00 + this->_5e4[i]._08;
+				this->_5e4[i]._04 = this->_5e4[i]._04 + this->_5e4[i]._0c;
+				this->_5e4[i]._0c -= 0x300;
+				if (this->_5e4[i]._08 > 0) {
+					this->_5e4[i]._08 += 0xc00;
+				} else {
+					this->_5e4[i]._08 -= 0xc00;
+				}
+			}
+			this->_5e4[i]._14++;
+			if (this->_5e4[i]._14 >= 4) {
+				this->_5e4[i]._13++;
+				if (this->_5e4[i]._13 >= 5) {
+					this->_5e4[i]._10 = 0;
+					this->_5e4[i]._15 = 0;
+				}
+			}
+		}
+	}
+}
+
+void Object375::func_ov129_020fa2f8()
+{
+	for (s32 i = 0; i < 0x40; i++) {
+		this->_5e4[i]._10 = 0;
+		this->_5e4[i]._15 = 0;
+	}
+}
+
+void Object375::func_ov129_020fa908()
+{
+	this->_5ac += this->_5b4;
+	this->_5b4 -= 0x400;
+	if ((this->_5ac >> 12) <= 0x58) {
+		this->_5ac = 0x58000;
+		this->_5c1 = 2;
+		this->_5bc = 0x80;
+	}
+}
+
+void Object375::func_ov129_020fad94()
+{
+	for (s32 i = 0; i < this->_bf4; i++) {
+		if (this->_e5e[i] != this->_e82[i]) {
+			this->_e3a[i] = 2;
+			this->_d6c[i] = 0;
+		}
+	}
+}
+
+void Object375::func_ov129_020fb228()
+{
+	for (s32 i = 0; i < this->_bf4; i++) {
+		this->_ea6[i] = 1;
+	}
+}
+
+void Object375::func_ov129_020fbb88(u32 arg0)
+{
+	this->_eca[arg0] = 0;
+}
+
+void Object375::func_ov129_020fbcd8()
+{
+	this->_e02++;
+	if (this->_dfc != 0) {
+		this->_dfc--;
+	} else {
+		func_0200e7c4(0);
+		this->_be4 = 8;
+		this->_dfc = 0;
+	}
 }
 
 void *Object375::create()

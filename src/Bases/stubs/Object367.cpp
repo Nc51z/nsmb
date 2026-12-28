@@ -1,5 +1,10 @@
 #include "Object367.hpp"
 
+extern s32 data_ov129_02115150[];
+extern s32 data_ov129_02115160[];
+extern s32 data_ov129_02115190[];
+extern s32 data_ov129_021151b0[];
+
 void Object367::func_ov129_020d0d88()
 {
 }
@@ -18,6 +23,173 @@ bool Object367::func_ov129_020d2d80()
 	this->func_ov129_020d2898();
 	this->func_ov129_020d0f54();
 	return true;
+}
+
+void Object367::func_ov129_020d0cd0(u32 arg0)
+{
+	this->_1790[arg0]._0c = 0;
+	this->func_ov129_020d0b5c(arg0);
+}
+
+void Object367::func_ov129_020d0efc()
+{
+	for (s32 i = 0; i < 8; i++) {
+		this->_1790[i]._00 = data_ov129_02115190[i];
+		this->_1790[i]._04 = data_ov129_021151b0[i];
+		this->_1790[i]._08 = 0;
+		this->_1790[i]._0c = 0;
+	}
+}
+
+void Object367::func_ov129_020d1028()
+{
+	for (s32 i = 0; i < 4; i++) {
+		if (this->_1750[i]._0c != 0) {
+			this->_1750[i]._08++;
+			if (this->_1750[i]._08 >= 4) {
+				this->_1750[i]._08 = 0;
+				this->_1750[i]._0e++;
+				this->_1750[i]._0e &= 3;
+			}
+		}
+	}
+}
+
+void Object367::func_ov129_020d10f8()
+{
+	for (s32 i = 0; i < 4; i++) {
+		this->_1750[i]._0c = 0;
+		this->_1750[i]._0d = 0;
+	}
+}
+
+void Object367::func_ov129_020d1264(u32 arg0)
+{
+	if (this->_1710[arg0]._0f != 0) {
+		this->_1710[arg0]._08++;
+		if (this->_1710[arg0]._08 >= 3) {
+			this->_1710[arg0]._08 = 0;
+			this->_1710[arg0]._0f--;
+		}
+	} else {
+		this->_1710[arg0]._0c = 0;
+	}
+}
+
+void Object367::func_ov129_020d13d0(u32 arg0)
+{
+	this->_1710[arg0]._08 = 0;
+}
+
+void Object367::func_ov129_020d1448()
+{
+	for (s32 i = 0; i < 4; i++) {
+		this->_1710[i]._0d = 1;
+		this->_1710[i]._0e = 1;
+		this->_1710[i]._0c = 0;
+		this->_1710[i]._00 = data_ov129_02115150[i] << 12;
+		this->_1710[i]._04 = data_ov129_02115160[i] << 12;
+		this->_1710[i]._0f = 0;
+		this->_1710[i]._08 = 0;
+		if ((i & 2) != 0) {
+			this->_1710[i]._0a = 1;
+		} else {
+			this->_1710[i]._0a = 0;
+		}
+	}
+}
+
+void Object367::func_ov129_020d14c4()
+{
+	for (s32 i = 0; i < 4; i++) {
+		this->_1710[i]._0d = 0;
+		this->_1710[i]._0e = 0;
+	}
+}
+
+void Object367::func_ov129_020d1e00(u32 arg0)
+{
+	this->_0c0[arg0]._37 = 0;
+	this->_0c0[arg0]._3b = 0;
+	this->_0c0[arg0]._3f = 0xff;
+	this->_0c0[arg0]._32 = 0x200;
+	this->_0c0[arg0]._2c = ((u32)((0x7fff & ((u32)Wifi::random() >> 16)) << 5) >> 15) << 11;
+}
+
+void Object367::func_ov129_020d1e60(u32 arg0)
+{
+	this->_0c0[arg0]._04 = this->_0c0[arg0]._04 + this->_0c0[arg0]._10;
+	this->_0c0[arg0]._10 += 0x100;
+	if (this->_0c0[arg0]._04 >= this->_0c0[arg0]._18) {
+		this->_0c0[arg0]._04 = this->_0c0[arg0]._18;
+		this->_0c0[arg0]._3b++;
+	}
+}
+
+void Object367::func_ov129_020d1fdc(u32 arg0)
+{
+	this->_0c0[arg0]._10 = 0x4000;
+	this->_0c0[arg0]._3b++;
+}
+
+void Object367::func_ov129_020d25b8(u32 arg0)
+{
+	if (this->_0c0[arg0]._30 != 0) {
+		this->_0c0[arg0]._30--;
+	} else {
+		this->_0c0[arg0]._39 = 1;
+		this->_0c0[arg0]._10 = 0x999;
+		this->_0c0[arg0]._34 = 1;
+		this->_0c0[arg0]._35 = 0;
+		this->_0c0[arg0]._37 = 1;
+	}
+}
+
+void Object367::func_ov129_020d2c44()
+{
+	for (s32 i = 0; i < 0x54; i++) {
+		this->_0c0[i]._38 = 0;
+		this->_0c0[i]._39 = 0;
+		this->_0c0[i]._3f = 0;
+		this->_0c0[i]._40 = 0;
+	}
+}
+
+void Object367::func_ov129_020d2cb0()
+{
+	this->func_ov129_020d2cd4();
+	this->func_ov129_020d1448();
+	this->_1810 = 1;
+}
+
+void Object367::func_ov129_020d2cd4()
+{
+	this->_1826[0] = 0;
+	this->_1826[1] = 1;
+	this->_1826[2] = 0;
+	this->_1826[3] = 1;
+}
+
+void Object367::func_ov129_020d2cf4()
+{
+	for (s32 i = 0; i < 4; i++) {
+		this->_1822[i] = 0;
+		this->_1826[i] = 0;
+	}
+	this->_182a = 0;
+	this->_182b = 0;
+	this->func_ov129_020d2c44();
+	this->func_ov129_020d14c4();
+	this->func_ov129_020d10f8();
+	this->func_ov129_020d0efc();
+	this->_1818[1] = 0;
+	this->_1818[0] = this->_1818[1];
+}
+
+void Object367::func_ov129_020d2d64()
+{
+	this->func_ov129_020d2cf4();
+	this->_1810 = 0;
 }
 
 void *Object367::create()

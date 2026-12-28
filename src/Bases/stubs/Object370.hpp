@@ -4,18 +4,128 @@
 #include "../UnkTypes.hpp"
 
 // MainProfileTable slot 370  |  ov129  |  profile @ 0x0211ab44
+struct Object370_1bc {
+	s32 _00; // 0x00
+	s32 _04; // 0x04
+	s32 _08; // 0x08
+	s32 _0c; // 0x0c
+	u8 _pad_10[0x8];
+	s32 _18; // 0x18
+	s32 _1c; // 0x1c
+	s32 _20; // 0x20
+	s32 _24; // 0x24
+	u8 _pad_28[0x8];
+	u16 _30; // 0x30
+	u16 _32; // 0x32
+	u16 _34; // 0x34
+	u16 _36; // 0x36
+	u8 _38; // 0x38
+	u8 _39; // 0x39
+	u8 _3a; // 0x3a
+	u8 _pad_3b[0x1];
+	u8 _3c; // 0x3c
+	u8 _3d; // 0x3d
+	u8 _3e; // 0x3e
+	u8 _3f; // 0x3f
+	u8 _40; // 0x40
+	u8 _pad_41[0x3];
+};
+NTR_SIZE_GUARD(Object370_1bc, 0x44);
+
+struct Object370_e7c {
+	s32 _00; // 0x00
+	s32 _04; // 0x04
+	s32 _08; // 0x08
+	s32 _0c; // 0x0c
+	s32 _10; // 0x10
+	u8 _pad_14[0x10];
+	s32 _24; // 0x24
+	u8 _pad_28[0x8];
+	u16 _30; // 0x30
+	u16 _32; // 0x32
+	u8 _34; // 0x34
+	u8 _35; // 0x35
+	u8 _36; // 0x36
+	u8 _pad_37[0x2];
+	u8 _39; // 0x39
+	u8 _pad_3a[0x1];
+	u8 _3b; // 0x3b
+	u8 _pad_3c[0x3];
+	u8 _3f; // 0x3f
+};
+NTR_SIZE_GUARD(Object370_e7c, 0x40);
+
+struct Object370_f7c {
+	s32 _00; // 0x00
+	s32 _04; // 0x04
+	u8 _pad_08[0x8];
+	u16 _10; // 0x10
+	u8 _pad_12[0x2];
+	u8 _14; // 0x14
+	u8 _15; // 0x15
+	u8 _16; // 0x16
+	u8 _pad_17[0x1];
+};
+NTR_SIZE_GUARD(Object370_f7c, 0x18);
+
+struct Object370_10fc {
+	s32 _00; // 0x00
+	s32 _04; // 0x04
+	s32 _08; // 0x08
+	u8 _pad_0c[0x4];
+	u16 _10; // 0x10
+	u8 _pad_12[0x2];
+	u8 _14; // 0x14
+	u8 _15; // 0x15
+	u8 _16; // 0x16
+	u8 _17; // 0x17
+	u8 _18; // 0x18
+	u8 _pad_19[0x3];
+};
+NTR_SIZE_GUARD(Object370_10fc, 0x1c);
+
+struct Object370_147c {
+	s32 _00; // 0x00
+	s32 _04; // 0x04
+	s32 _08; // 0x08
+	u8 _pad_0c[0x4];
+	u16 _10; // 0x10
+	u8 _pad_12[0x2];
+	u8 _14; // 0x14
+	u8 _15; // 0x15
+	u8 _16; // 0x16
+	u8 _17; // 0x17
+	u8 _18; // 0x18
+	u8 _19; // 0x19
+	u8 _1a; // 0x1a
+	u8 _1b; // 0x1b
+	u8 _1c; // 0x1c
+	u8 _1d; // 0x1d
+	u8 _1e; // 0x1e
+	u8 _pad_1f[0x1];
+};
+NTR_SIZE_GUARD(Object370_147c, 0x20);
+
 class Object370 : public Unk_ov129_020b9754 {
 public:
 	Unk_ov129_020c0bdc _0c0; // 0x0c0
-	u8 _pad_1bc[0x1302];
+	Object370_1bc _1bc[48]; // 0x1bc
+	Object370_e7c _e7c[4]; // 0xe7c
+	Object370_f7c _f7c[16]; // 0xf7c
+	Object370_10fc _10fc[32]; // 0x10fc
+	Object370_147c _147c[2]; // 0x147c
+	u16 _14bc; // 0x14bc
 	u16 _14be; // 0x14be
-	u8 _pad_14c0[0x1];
+	u8 _14c0; // 0x14c0
 	u8 _14c1; // 0x14c1
 	u8 _pad_14c2[0x2];
 	u32 _14c4; // 0x14c4
-	u8 _pad_14c8[0x16];
+	u8 _pad_14c8[0x4];
+	s32 _14cc; // 0x14cc
+	u8 _pad_14d0[0xe];
 	u16 _14de; // 0x14de
-	u8 _pad_14e0[0x4];
+	u8 _pad_14e0[0x3];
+	u8 _14e3; // 0x14e3
 	u8 _14e4; // 0x14e4
 	u8 _pad_14e5[0x203];
 
@@ -31,6 +141,23 @@ public:
 	void func_ov129_020f823c();
 	void func_ov129_020f65c8();
 	void func_ov129_020f55e8();
+
+	void func_ov129_020f5498();
+	void func_ov129_020f55d4();
+	void func_ov129_020f5654();
+	void func_ov129_020f6044(u32);
+	void func_ov129_020f60d8();
+	void func_ov129_020f6140();
+	void func_ov129_020f616c();
+	void func_ov129_020f6214();
+	void func_ov129_020f638c();
+	void func_ov129_020f6688();
+	void func_ov129_020f66c8(u32);
+	void func_ov129_020f79ac();
+	bool func_ov129_020f81b4(u32);
+	void func_ov129_020f8218();
+	void func_ov129_020f8bec(u32);
+	void func_ov129_020f8e04(u32);
 };
 NTR_SIZE_GUARD(Object370, 0x16e8);
 

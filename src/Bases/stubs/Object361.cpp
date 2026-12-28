@@ -1,5 +1,8 @@
 #include "Object361.hpp"
 
+extern u8 data_0208b5e8[];
+extern "C" bool func_020442b0(void *);
+
 extern "C" bool func_ov129_020b9690();
 extern "C" bool func_ov129_020b9cc0();
 
@@ -23,6 +26,38 @@ extern "C" bool func_ov129_02105b08()
 void Object361::func_ov129_02105b84()
 {
 	this->func_ov129_0210411c();
+}
+
+s32 Object361::func_ov129_02104f04(u32 arg0)
+{
+	return this->_1004[arg0];
+}
+
+void Object361::func_ov129_02107b3c(u32 arg0)
+{
+	this->_be44[arg0]._0c = 0;
+	this->_be44[arg0]._10 = (((u32)((0x7fff & ((u32)func_020442b0(data_0208b5e8) >> 16)) << 4) >> 15) << 4) + 0x300;
+	this->_be44[arg0]._1d = 1;
+	this->_be44[arg0]._18 = (u8)(((u32)((0x7fff & ((u32)func_020442b0(data_0208b5e8) >> 16)) << 5) >> 15) + 0x20);
+}
+
+void Object361::func_ov129_02108098(u32 arg0)
+{
+	this->_be44[arg0]._00 = this->_be44[arg0]._00 + this->_be44[arg0]._08;
+	this->_be44[arg0]._04 = this->_be44[arg0]._04 + this->_be44[arg0]._0c;
+	if (this->_be44[arg0]._08 > 0) {
+		this->_be44[arg0]._08 -= 0x20;
+		if ((s16)this->_be44[arg0]._08 < 0) {
+			this->_be44[arg0]._08 = 0;
+		}
+	} else if (this->_be44[arg0]._08 < 0) {
+		this->_be44[arg0]._08 += 0x20;
+		if (this->_be44[arg0]._08 > 0) {
+			this->_be44[arg0]._08 = 0;
+		}
+	} else {
+		this->_be44[arg0]._1c = 0;
+	}
 }
 
 void *Object361::create()

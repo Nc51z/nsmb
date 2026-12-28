@@ -4,15 +4,57 @@
 #include "../UnkTypes.hpp"
 
 // MainProfileTable slot 341  |  ov128  |  profile @ 0x020ff560
+struct Object341_2660 {
+	s32 _00; // 0x00
+	u8 _pad_04[0x4];
+	s32 _08; // 0x08
+	s32 _0c; // 0x0c
+	u16 _10; // 0x10
+	u16 _12; // 0x12
+	u8 _14; // 0x14
+	u8 _15; // 0x15
+	u8 _16; // 0x16
+	u8 _17; // 0x17
+};
+NTR_SIZE_GUARD(Object341_2660, 0x18);
+
 class Object341 : public Unk_ov128_020bb3b4 {
 public:
-	u8 _pad_2520[0x918];
+	u8 _pad_2520[0x140];
+	Object341_2660 _2660[2]; // 0x2660
+	s32 _2690; // 0x2690
+	s32 _2694; // 0x2694
+	s32 _2698; // 0x2698
+	u8 _pad_269c[0x3];
+	u8 _269f; // 0x269f
+	u8 _26a0; // 0x26a0
+	u8 _26a1; // 0x26a1
+	u8 _26a2; // 0x26a2
+	u8 _26a3; // 0x26a3
+	s32 _26a4; // 0x26a4
+	s32 _26a8; // 0x26a8
+	s32 _26ac; // 0x26ac
+	s32 _26b0; // 0x26b0
+	u8 _26b4; // 0x26b4
+	u8 _26b5; // 0x26b5
+	u8 _pad_26b6[0x2];
+	s32 _26b8[120]; // 0x26b8
+	s32 _2898[120]; // 0x2898
+	s32 _2a78[120]; // 0x2a78
+	s32 _2c58[120]; // 0x2c58
 	s32 _2e38; // 0x2e38
 	u8 _pad_2e3c[0x1e8];
 	u16 _3024; // 0x3024
-	u8 _pad_3026[0x6];
+	u16 _3026; // 0x3026
+	u16 _3028; // 0x3028
+	u8 _pad_302a[0x2];
 	u16 _302c; // 0x302c
-	u8 _pad_302e[0x2ea];
+	u8 _pad_302e[0x1f0];
+	u8 _321e[120]; // 0x321e
+	u8 _3296[120]; // 0x3296
+	u8 _pad_330e[0x5];
+	u8 _3313; // 0x3313
+	u8 _pad_3314[0x4];
 
 	static void *create();
 	inline Object341() {};
@@ -28,6 +70,12 @@ public:
 	void func_ov128_020d6d0c();
 	void func_ov128_020d6f60();
 	void func_ov128_020d6c84();
+
+	void func_ov128_020d5fe0();
+	void func_ov128_020d6248(u32);
+	void func_ov128_020d6380(u32);
+	void func_ov128_020d67c0(u32);
+	void func_ov128_020d7a80(u32);
 };
 NTR_SIZE_GUARD(Object341, 0x3318);
 
