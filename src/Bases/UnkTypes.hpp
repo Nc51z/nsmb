@@ -293,7 +293,7 @@ NTR_SIZE_GUARD(Unk_ov010_02127324, 0x484);
 
 class Unk_ov091_0217e228 : public StageEntity {
 public:
-	u8 _pad0[0x84];
+	s32 heights[33]; // 0x3f4
 	SegmentPlatform segmentPlatform[32]; // 0x478
 
 	inline Unk_ov091_0217e228() {};
