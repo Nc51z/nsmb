@@ -5,19 +5,24 @@
 #include "../../AAA.hpp"
 
 // MainProfileTable slot 54  |  ov068  |  profile @ 0x02179180
+struct SensorArea {
+	u32 flags; // 0x0
+	s32 start; // 0x4
+	s32 end; // 0x8
+};
+
+extern const s16 data_ov000_020c4ec8[];
+
 class Object54 : public StageEntity {
 public:
 	ModelAnm _3f4;
 	Model _49c;
 	bool (Object54::*_52c)(s32); // 0x52c
 	bool (Object54::*_534)(s32); // 0x534
-	u8 _pad_53c[0x1c];
-	s32 _558; // 0x558
-	u8 _pad_55c[0x8];
-	s32 _564; // 0x564
-	u8 _pad_568[0x8];
-	s32 _570; // 0x570
-	u8 _pad_574[0x8];
+	AcConfig _53c; // 0x53c
+	SensorArea _558; // 0x558
+	SensorArea _564; // 0x564
+	SensorArea _570; // 0x570
 	u16 _57c; // 0x57c
 	u16 _57e; // 0x57e
 	u8 _580; // 0x580
@@ -57,6 +62,7 @@ public:
 	bool func_ov068_0217731c(s32);
 	bool func_ov068_02176914(s32);
 	bool func_ov068_021767c0(s32);
+	virtual s32 onRender();
 };
 NTR_SIZE_GUARD(Object54, 0x584);
 

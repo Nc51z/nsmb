@@ -42,18 +42,18 @@ bool Object54::loadResources()
 void Object54::_13()
 {
 	StageEntity::_13();
-	this->_558 &= ~0x2700000;
-	this->_564 &= ~0x300000;
-	this->_570 &= ~0x2700000;
+	this->_558.flags &= ~0x2700000;
+	this->_564.flags &= ~0x300000;
+	this->_570.flags &= ~0x2700000;
 	this->collisionMgr._25e = -1;
 }
 
 void Object54::_12()
 {
 	StageEntity::_12();
-	this->_558 |= 0x2700000;
-	this->_564 |= 0x300000;
-	this->_570 |= 0x2700000;
+	this->_558.flags |= 0x2700000;
+	this->_564.flags |= 0x300000;
+	this->_570.flags |= 0x2700000;
 	this->collisionMgr._25e = this->linked_player;
 	this->_2c6 |= 1;
 	if (this->_580 != 0) {
@@ -115,9 +115,9 @@ void Object54::_11()
 void Object54::_19()
 {
 	StageEntity::_19();
-	this->_558 &= ~0x2700000;
-	this->_564 &= ~0x300000;
-	this->_570 &= ~0x2700000;
+	this->_558.flags &= ~0x2700000;
+	this->_564.flags &= ~0x300000;
+	this->_570.flags &= ~0x2700000;
 	this->collisionMgr.func_ov000_020ab010(this, &this->_564, &this->_558, &this->_570, 0);
 	this->collisionMgr._25e = -1;
 	this->_3df = 0;
@@ -364,13 +364,13 @@ void Object54::_18()
 {
 	StageEntity::_18();
 	if (this->isState(data_ov068_02179140)) {
-		this->_558 |= 0x2400000;
-		this->_570 |= 0x2400000;
+		this->_558.flags |= 0x2400000;
+		this->_570.flags |= 0x2400000;
 		this->collisionMgr.func_ov000_020ab010(this, data_ov068_02178fa4, &this->_558, &this->_570, 0);
 		this->collisionMgr._25e = -1;
 	} else {
-		this->_558 |= 0x2700000;
-		this->_570 |= 0x2700000;
+		this->_558.flags |= 0x2700000;
+		this->_570.flags |= 0x2700000;
 		this->collisionMgr.func_ov000_020ab010(this, data_ov000_020c1fa8, &this->_558, &this->_570, 0);
 		this->collisionMgr._25e = this->linked_player;
 	}
@@ -426,6 +426,28 @@ bool Object54::func_ov068_0217731c(s32 arg)
 			return true;
 		}
 		this->_3f4.update();
+	}
+	return true;
+}
+
+s32 Object54::onRender()
+{
+	Vec3_32 pos(this->position);
+	Vec3_16 rot(this->rotation);
+	this->wrapPosition((u32)&pos, (u32)&rot, 1);
+	MTX::setTranslation(Game_modelMatrix, pos.x, pos.y, pos.z);
+	MTX::rotateY(Game_modelMatrix, rot.y);
+	MTX::translate(Game_modelMatrix, 0, 0x6000, 0);
+	MTX::rotateX(Game_modelMatrix, rot.x);
+	MTX::translate(Game_modelMatrix, 0, -0x6000, 0);
+	MTX::rotateZ(Game_modelMatrix, rot.z);
+	this->applyFireballWiggle();
+	if (this->_581 == 2) {
+		this->_49c.matrix = Game_modelMatrix;
+		this->_49c.render((Vec3_32s *)&this->_35c.x);
+	} else {
+		this->_3f4.matrix = Game_modelMatrix;
+		this->_3f4.render((Vec3_32s *)&this->_35c.x);
 	}
 	return true;
 }
