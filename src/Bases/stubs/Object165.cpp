@@ -3,7 +3,8 @@
 
 extern Mat4x3 data_02085b20;
 extern "C" {
-	void func_ov010_020dc758(void *, s32, s32);
+	void func_ov010_020dc758(Unk_ov010_02125b80 *, s32, s32);
+	void func_ov010_020f8f70(void *, s32, s32, s32);
 	void func_ov010_020f8e78(void *, void *);
 }
 
@@ -276,7 +277,7 @@ bool Object165::func_ov010_020dd03c(u32 arg)
 
 s32 Unk_ov010_02125b80::onCreate()
 {
-	if (!this->prepareResourcesSafe(Memory::gameHeap, 0x40)) {
+	if (!this->prepareResourcesSafe(0x40, Memory_gameHeap)) {
 		return 0;
 	}
 	this->collisionType = 1;

@@ -213,7 +213,7 @@ s32 Object161::onCreate()
 
 s32 Unk_ov010_021257d0::onCreate()
 {
-	if (!this->prepareResourcesSafe(Memory::gameHeap, 0x40)) {
+	if (!this->prepareResourcesSafe(0x40, Memory_gameHeap)) {
 		return 0;
 	}
 	this->scale.set(0x1000, 0x1000, 0x1000);

@@ -3,7 +3,6 @@
 
 extern Mat4x3 data_02085b20;
 extern s16 data_ov010_02121724[];
-bool func_0200ae9c(Vec3_32 *, FxRect *, s8);
 
 extern "C" {
 	void func_ov010_020daf10(TextureVec3 *, Vec3_32 *, Vec3_32 *, s32, u16);
