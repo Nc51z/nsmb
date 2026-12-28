@@ -230,6 +230,7 @@ bool Object235::blow(u32)
 		case 1:
 			this->resizeLeft();
 			break;
+		case 0:
 		default:
 			this->resizeRight();
 			break;
