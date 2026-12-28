@@ -303,7 +303,11 @@ void Object250::func_ov098_021861a0()
 			item->_5ca = 1;
 		}
 	}
-	this->item->position.set(this->position.x, this->position.y - 0x8000 + this->itemOffset, 0);
+	s32 y = this->position.y - 0x8000 + this->itemOffset;
+	item = this->item;
+	item->position.x = this->position.x;
+	item->position.y = y;
+	item->position.z = 0;
 }
 
 void Object250::func_ov098_0218627c()
