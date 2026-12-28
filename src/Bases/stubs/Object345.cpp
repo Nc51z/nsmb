@@ -3648,12 +3648,16 @@ inline u32 packNormal(s32 x, s32 y, s32 z)
 	return (x >> 3 & 0x3ff) | (y >> 3 & 0x3ff) << 10 | (z >> 3 & 0x3ff) << 20;
 }
 
-inline void setVector(Vec3_32s *vector, s32 x, s32 y, s32 z)
-{
-	vector->x = x;
-	vector->y = y;
-	vector->z = z;
-}
+struct NormalVector : public Vec3_32s {
+	inline NormalVector(s32 value)
+	{
+		s32 *component = (s32 *)this;
+		*component++ = value;
+		*component++ = value;
+		*component++ = value;
+	}
+	inline ~NormalVector() {}
+};
 
 inline void sendVertex(const Vec3_32s *vertex)
 {
@@ -3727,9 +3731,9 @@ extern "C" bool func_ov128_020c26c8(Unk_ov128_020c218c *actors, s32 count)
 void Unk_ov128_020c492c::func_ov128_020c2740(const Vec3_32 *point, const Vec3_32 *direction)
 {
 	s32 speed = -dot(direction, &this->normal);
-	const s32 *factor = data_ov128_020fb39c;
 	s32 *weight = this->weights;
 	Vec3_32s *vertex = this->restVertices;
+	const s32 *factor = data_ov128_020fb39c;
 	for (s32 i = 0; i < 4; i++) {
 		for (s32 j = 0; j < 4; j++) {
 			Vec3_32s offset;
@@ -3751,10 +3755,8 @@ void Unk_ov128_020c492c::func_ov128_020c2840()
 	u32 *packed = this->packedNormals;
 	for (s32 i = 0; i < 4; i++) {
 		for (s32 j = 0; j < 4; j++) {
-			Vec3_32s horizontal;
-			Vec3_32s vertical;
-			setVector(&horizontal, 0, 0, 0);
-			setVector(&vertical, 0, 0, 0);
+			NormalVector horizontal(0);
+			NormalVector vertical(0);
 			if (j == 0) {
 				Nitro::Math_func_01ffce74(vertex, vertex + 1, &horizontal);
 			} else if (j == 3) {
@@ -4085,8 +4087,7 @@ inline s32 cross(const Vec2_16 &a, const Vec2_16 &b)
 extern "C" Unk_ov128_020c492c * func_ov128_020c44c8(Vec2_16 *start, Vec2_16 *end)
 {
 	Vec2_16 difference = func_02044280(start, end);
-	s16 width = difference.x < 0 ? (s16)-difference.x : difference.x;
-	if (width < 8) {
+	if (abs16(*(vs16 *)&difference.x) < 8) {
 		return 0;
 	}
 	Vec2_32 line(difference.x << 12, difference.y << 12);
@@ -4126,9 +4127,7 @@ extern "C" Unk_ov128_020c492c * func_ov128_020c44c8(Vec2_16 *start, Vec2_16 *end
 					}
 				}
 			}
-			Vec2_16 lineStart(*start);
-			Vec2_16 lineEnd(*end);
-			func_ov128_020c39d8(&data_ov128_02104dfc[i], &lineStart, &lineEnd);
+			func_ov128_020c39d8(&data_ov128_02104dfc[i], &Vec2_16(*start), &Vec2_16(*end));
 			data_ov128_02104dfc[i].lives = 1;
 			data_ov128_02104dfc[i].color = 0;
 			data_ov128_02104dfc[i].index = i;

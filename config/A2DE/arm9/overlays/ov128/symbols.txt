@@ -2343,12 +2343,7 @@ data_ov128_02104dd8 kind:bss addr:0x02104dd8
 data_ov128_02104ddc kind:bss addr:0x02104ddc
 data_ov128_02104de8 kind:bss addr:0x02104de8
 data_ov128_02104dfc kind:bss addr:0x02104dfc
-data_ov128_02105132 kind:bss addr:0x02105132
-data_ov128_02105138 kind:bss addr:0x02105138
-data_ov128_0210513a kind:bss addr:0x0210513a
 data_ov128_02105607 kind:bss addr:0x02105607
-data_ov128_021057c8 kind:bss addr:0x021057c8
-data_ov128_02105afc kind:bss addr:0x02105afc
 data_ov128_02105b0c kind:bss addr:0x02105b0c
 data_ov128_02105b2c kind:bss addr:0x02105b2c
 data_ov128_02105b4c kind:bss addr:0x02105b4c
