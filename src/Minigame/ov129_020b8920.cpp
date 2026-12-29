@@ -4418,15 +4418,18 @@ extern "C" void func_ov129_020babf4(Unk_ov129_020ba4b8 *self)
 	self->_008 = data_ov129_02118580;
 }
 
-static inline bool func_ov129_isInside(s32 x, s32 y, s32 left, s32 top, s32 right, s32 bottom)
+static inline bool func_ov129_tapA(s32 player)
 {
-	return x >= left && x < right && y >= top && y < bottom;
+	if (data_0208b4c8[player].pressed && data_0208b4c8[player].triggered) {
+		return true;
+	}
+	return false;
 }
 
 struct Unk_ov129_020c69f4 {
-	u8 _pad_000[0xc4];
-	Vec2_32 position[4]; // 0x0c4
-	u8 _pad_0f4[0x240];
+	u8 _pad_000[0xc0];
+	Vec2_32 position[4]; // 0x0c0
+	u8 _pad_0f0[0x244];
 	s32 charge[4]; // 0x334
 	u8 pushed[4];  // 0x344
 	u8 pushing[4]; // 0x348
@@ -4445,17 +4448,15 @@ extern "C" void func_ov129_020c69f4(Unk_ov129_020c69f4 *self)
 			continue;
 		}
 
-		bool tapped = data_0208b4c8[i].pressed && data_0208b4c8[i].triggered;
-
-		if (tapped) {
+		if (func_ov129_tapA(i)) {
 			self->pushing[i] = 0;
 			self->charge[i] = 0;
 		}
-		if (data_0208b4c8[i].pressed) {
+		if (((TouchState *)data_0208b4c8)[(u32)i].pressed) {
 			s32 x = data_0208b4c8[i].x;
 			s32 y = data_0208b4c8[i].y;
 
-			if (func_ov129_isInside(x, y, 0, 64, 16, 128) || func_ov129_isInside(x, y, 240, 64, 256, 128)) {
+			if ((x >= 0 && x < 16 && y >= 64 && y < 128) || (x >= 240 && x < 256 && y >= 64 && y < 128)) {
 				if (self->charge[i] < 5) {
 					self->charge[i]++;
 				} else {
