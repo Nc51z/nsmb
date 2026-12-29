@@ -11,6 +11,11 @@ public:
 	static void *create();
 	inline Object240() {};
 	inline ~Object240() {};
+
+	void func_ov010_020ceac0();
+	void func_ov010_020ceac4();
+	void func_ov010_020cecc8();
+	void func_ov010_020ceccc();
 };
 NTR_SIZE_GUARD(Object240, 0x400);
 

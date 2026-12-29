@@ -4,7 +4,6 @@
 
 extern "C" {
 	bool func_ov010_020daecc();
-	bool func_ov010_020dae94(void *);
 	void func_ov010_020f5f90(void *, void *, u32, u32, u32);
 	bool func_ov010_020e9f50(PlatformHandle_172 *);
 	Vec3_32 *func_ov010_020e9f24(PlatformHandle_172 *);
@@ -110,7 +109,7 @@ s32 Object172::onCreate()
 	if (!this->prepareResourcesSafe(0x40, Memory_gameHeap)) {
 		return 0;
 	}
-	if (!func_ov010_020dae94(this)) {
+	if (!this->Unk_ov010_021256bc::onCreate()) {
 		return 0;
 	}
 	this->scale.set(0x1000);

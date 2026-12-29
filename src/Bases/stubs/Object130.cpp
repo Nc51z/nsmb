@@ -1,14 +1,15 @@
 #include "Object130.hpp"
 
 extern const AcConfig data_ov101_02187440;
-extern "C" {
-	void func_ov101_02186b84(void *);
-}
+extern const s32 data_ov101_02187430[];
 
 extern s16 data_ov101_0218742c[];
 extern s16 data_ov101_02187438[];
 
-extern "C" void func_ov101_02186cac(void *, s32);
+static inline s32 fixedMul(s64 a, s32 b)
+{
+	return (s32)((a * b + 0x800) >> 12);
+}
 
 bool Object130::loadResources()
 {
@@ -19,7 +20,7 @@ bool Object130::loadResources()
 
 bool Object130::onUpdate_0()
 {
-	func_ov101_02186cac(this, 0);
+	this->updateState(0);
 	this->modelAnm.frameController.update();
 	this->destroyInactive(0);
 	return true;
@@ -45,8 +46,8 @@ ActorProfile Object130_Profile = { Object130::create, 130, 148, Object130::loadR
 Object130::Object130()
 {
 	StateFunction function = NULL;
-	this->_49c = function;
-	this->_4a4 = function;
+	this->updateFunction = function;
+	this->previousFunction = function;
 	this->scale.set(0x1000);
 }
 
@@ -85,6 +86,62 @@ s32 Object130::onCreate()
 	this->activeCollider.init(this, data_ov101_02187440, 0);
 	this->activeCollider._aa = 1;
 	this->activeCollider.link();
-	func_ov101_02186b84(this);
+	this->updateEnds();
 	return 1;
+}
+
+bool Object130::switchState(StateFunction function, u32 arg)
+{
+	if (this->updateFunction != function) {
+		if (this->updateFunction) {
+			this->updateStep = -1;
+			(this->*updateFunction)(arg);
+		}
+		this->previousFunction = this->updateFunction;
+		this->updateFunction = function;
+		this->updateStep = 0;
+		(this->*updateFunction)(arg);
+	}
+	return true;
+}
+
+void Object130::updateState(u32 arg)
+{
+	if (!this->updateFunction) {
+		this->switchState(&Object130::rotate, 0);
+	}
+	(this->*updateFunction)(arg);
+}
+
+bool Object130::rotate(u32)
+{
+	switch (this->updateStep) {
+	case -1:
+		break;
+	case 0:
+		this->updateStep++;
+		break;
+	default:
+		this->rotation.z += this->_4d4;
+		this->updateEnds();
+		break;
+	}
+	return true;
+}
+
+void Object130::updateEnds()
+{
+	s32 index = ((u16)this->rotation.z >> 4) * 2;
+	s32 next = index + 1;
+	s16 cosine = _FixedSinCosTbl[next];
+	s16 sine = _FixedSinCosTbl[index];
+	s32 x = fixedMul(data_ov101_02187430[0], cosine);
+	s32 y = fixedMul(data_ov101_02187430[0], sine);
+	this->activeCollider.rect.x = x;
+	this->activeCollider.rect.y = y - 0x3000;
+	this->_4ac[0].x = this->position.x + x;
+	this->_4ac[0].y = this->position.y + y;
+	s32 length = data_ov101_02187430[1];
+	this->_4ac[1].x = this->position.x + fixedMul(length, cosine);
+	this->_4ac[1].y = this->position.y + fixedMul(length, sine);
 }

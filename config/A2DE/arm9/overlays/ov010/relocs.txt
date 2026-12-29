@@ -109,8 +109,8 @@ from:0x020ce1ec kind:arm_call to:0x01ffc9c0 module:itcm
 from:0x020ce208 kind:arm_call to:0x020cddf4 module:overlay(10)
 from:0x020ce220 kind:load to:0x020ca8c0 module:overlay(0)
 from:0x020ce224 kind:load to:0x02039200 add:0x8 module:main
-from:0x020ce228 kind:load to:0x02123c8c module:overlay(10)
-from:0x020ce22c kind:load to:0x02123c90 module:overlay(10)
+from:0x020ce228 kind:load to:0x02123c88 add:0x4 module:overlay(10)
+from:0x020ce22c kind:load to:0x02123c88 add:0x8 module:overlay(10)
 from:0x020ce230 kind:load to:0x0208b6e8 module:autoload(3)
 from:0x020ce234 kind:load to:0x020caa54 module:overlay(0)
 from:0x020ce244 kind:arm_call to:0x020205ec module:main

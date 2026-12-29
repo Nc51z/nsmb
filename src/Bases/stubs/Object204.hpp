@@ -8,6 +8,11 @@ class Object203;
 class Object205;
 class PlayerBase;
 
+class Unk_ov059_021727e0 {
+public:
+	u8 _pad_000[0x38];
+};
+
 class Object204 : public StageEntity {
 public:
 	typedef bool (Object204::*StateFunc)(u32);

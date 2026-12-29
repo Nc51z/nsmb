@@ -288,15 +288,15 @@ from:0x0212db74 kind:load to:0x02021108 module:main
 from:0x0212db8c kind:arm_call to:0x0212e15c module:overlay(11)
 from:0x0212db94 kind:arm_call to:0x0212def4 module:overlay(11)
 from:0x0212db9c kind:arm_call to:0x0204c0b8 module:autoload(2)
-from:0x0212dba8 kind:load to:0x0212f868 module:overlay(11)
+from:0x0212dba8 kind:load to:0x0212f860 add:0x8 module:overlay(11)
 from:0x0212dbc0 kind:arm_call to:0x0212e15c module:overlay(11)
 from:0x0212dbc8 kind:arm_call to:0x0212def4 module:overlay(11)
-from:0x0212dbd4 kind:load to:0x0212f868 module:overlay(11)
+from:0x0212dbd4 kind:load to:0x0212f860 add:0x8 module:overlay(11)
 from:0x0212dbf0 kind:arm_call to:0x0212df20 module:overlay(11)
 from:0x0212dbf8 kind:arm_call to:0x0212e180 module:overlay(11)
 from:0x0212dc34 kind:arm_call to:0x0201fe9c module:main
 from:0x0212dc44 kind:arm_call to:0x01ffbbe0 module:itcm
-from:0x0212dc64 kind:load to:0x0212f868 module:overlay(11)
+from:0x0212dc64 kind:load to:0x0212f860 add:0x8 module:overlay(11)
 from:0x0212dca8 kind:arm_call to:0x02018e28 module:main
 from:0x0212dcd4 kind:arm_call to:0x0201fe9c module:main
 from:0x0212dce0 kind:load to:0x0212e5b4 module:overlay(11)
@@ -319,13 +319,13 @@ from:0x0212deb8 kind:load to:0x0212e5a4 module:overlay(11)
 from:0x0212ded4 kind:arm_call to:0x02018f58 module:main
 from:0x0212dedc kind:arm_call to:0x02019a10 module:main
 from:0x0212dee4 kind:arm_call to:0x0204c0b8 module:autoload(2)
-from:0x0212def0 kind:load to:0x0212f8b8 module:overlay(11)
+from:0x0212def0 kind:load to:0x0212f8b0 add:0x8 module:overlay(11)
 from:0x0212df08 kind:arm_call to:0x02018f58 module:main
 from:0x0212df10 kind:arm_call to:0x02019a10 module:main
-from:0x0212df1c kind:load to:0x0212f8b8 module:overlay(11)
+from:0x0212df1c kind:load to:0x0212f8b0 add:0x8 module:overlay(11)
 from:0x0212df34 kind:arm_call to:0x02019a30 module:main
 from:0x0212df3c kind:arm_call to:0x02018f68 module:main
-from:0x0212df48 kind:load to:0x0212f8b8 module:overlay(11)
+from:0x0212df48 kind:load to:0x0212f8b0 add:0x8 module:overlay(11)
 from:0x0212df5c kind:arm_call to:0x02009c64 module:main
 from:0x0212df60 kind:arm_call to:0x0205a380 module:autoload(2)
 from:0x0212dfac kind:arm_call to:0x02009c64 module:main
@@ -345,11 +345,11 @@ from:0x0212e104 kind:arm_call to:0x02009cb4 module:main
 from:0x0212e118 kind:arm_call to:0x02019948 module:main
 from:0x0212e144 kind:arm_call to:0x02019a10 module:main
 from:0x0212e14c kind:arm_call to:0x0204c0b8 module:autoload(2)
-from:0x0212e158 kind:load to:0x0212f8c8 module:overlay(11)
+from:0x0212e158 kind:load to:0x0212f8c0 add:0x8 module:overlay(11)
 from:0x0212e170 kind:arm_call to:0x02019a10 module:main
-from:0x0212e17c kind:load to:0x0212f8c8 module:overlay(11)
+from:0x0212e17c kind:load to:0x0212f8c0 add:0x8 module:overlay(11)
 from:0x0212e194 kind:arm_call to:0x02019a30 module:main
-from:0x0212e1a0 kind:load to:0x0212f8c8 module:overlay(11)
+from:0x0212e1a0 kind:load to:0x0212f8c0 add:0x8 module:overlay(11)
 from:0x0212e1b4 kind:arm_call to:0x02009c64 module:main
 from:0x0212e1b8 kind:arm_call to:0x0205a380 module:autoload(2)
 from:0x0212e20c kind:load to:0x0212f8ec module:overlay(11)

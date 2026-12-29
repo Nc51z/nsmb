@@ -21,6 +21,26 @@ public:
 NTR_SIZE_GUARD(Object310_Unknown, 0x38);
 
 // MainProfileTable slot 310  |  ov009  |  profile @ 0x020dafd0
+class Unk_ov009_020d7d24 {
+public:
+	u8 _pad_000[0xc];
+	u8 _00c; // 0x00c
+	u8 _pad_00d[0x7];
+	s32 _014; // 0x014
+	u8 _pad_018[0x4];
+	s32 _01c; // 0x01c
+	s32 _020; // 0x020
+	s32 _024; // 0x024
+	u8 _pad_028[0x4];
+	s32 _02c; // 0x02c
+	s32 _030; // 0x030
+	u8 _pad_034[0x4];
+
+	void func_ov009_020d7e2c();
+	void func_ov009_020d7eb8(u32, u32);
+	bool func_ov009_020d7ed4();
+};
+
 class Object310 : public Actor {
 public:
 	ModelAnm model; // 0x120
@@ -36,6 +56,8 @@ public:
 	virtual s32 onDestroy();
 
 	virtual bool onHeapCreated();
+
+	static bool loadResources();
 };
 
 extern ActorProfile Object310_Profile;

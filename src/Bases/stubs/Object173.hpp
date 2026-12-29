@@ -8,7 +8,6 @@ class Object173 : public Unk_ov010_021257d0 {
 public:
 	typedef bool (Object173::*StateFunction)(u32);
 
-	u8 _pad0[0xc];
 	RotatingPlatform rotatingPlatform; // 0x430
 	Vec3_32 _4a0; // 0x4a0
 	StateFunction updateFunction; // 0x4b0

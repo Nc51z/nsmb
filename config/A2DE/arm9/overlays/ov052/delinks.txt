@@ -6,7 +6,7 @@
     .bss        start:0x0215c880 end:0x0215cc60 kind:bss align:32
 
 src/Bases/stubs/VsIntroScene.cpp:
-    .text       start:0x02152bc8 end:0x02152bf0
+    .text       start:0x02152840 end:0x02153ab8
     .data       start:0x0215b5c0 end:0x0215b618
 
 src/Scenes/MPLevelSelectScene.cpp:
@@ -17,13 +17,13 @@ src/Scenes/MPLevelSelectScene.cpp:
     .bss        start:0x0215c8a4 end:0x0215ca00
 
 src/Bases/stubs/VsResultsScreen.cpp:
-    .text       start:0x02157034 end:0x021570b0
+    .text       start:0x02155d64 end:0x021570b0
     .data       start:0x0215bb9c end:0x0215bba4
 
 src/Bases/stubs/VsMainMenu.cpp:
-    .text       start:0x02159388 end:0x02159464
+    .text       start:0x021570b0 end:0x02159464
     .data       start:0x0215bdec end:0x0215bdfc
 
 src/Bases/stubs/Object304.cpp:
-    .text       start:0x0215aa58 end:0x0215aee4
+    .text       start:0x02159464 end:0x0215aee4
     .data       start:0x0215c67c end:0x0215c7b4

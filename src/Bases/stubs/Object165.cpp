@@ -3,14 +3,14 @@
 
 extern Mat4x3 data_02085b20;
 extern "C" {
-	void func_ov010_020dc758(void *, s32, s32);
+	void func_ov010_020dc758(Unk_ov010_02125b80 *, s32, s32);
+	void func_ov010_020f8f70(void *, s32, s32, s32);
 	void func_ov010_020f8e78(void *, void *);
 }
 
 extern "C" bool func_ov010_020f9620(void *);
 
 extern "C" void func_ov010_020f966c();
-extern "C" bool func_ov010_020dc774(void *);
 extern s32 data_ov000_020ca8c0;
 extern s16 data_ov010_02121728[];
 
@@ -84,7 +84,7 @@ bool Object165::onUpdate_0()
 
 bool Object165::func_ov010_020dc99c()
 {
-	if (!func_ov010_020dc774(this)) {
+	if (!this->Unk_ov010_02125b80::onCreate()) {
 		return false;
 	}
 	this->renderFunction = &Object165::func_ov010_020dcaa8;
@@ -273,4 +273,19 @@ bool Object165::func_ov010_020dd03c(u32 arg)
 		}
 	}
 	return true;
+}
+
+s32 Unk_ov010_02125b80::onCreate()
+{
+	if (!this->prepareResourcesSafe(0x40, Memory_gameHeap)) {
+		return 0;
+	}
+	this->collisionType = 1;
+	this->position.z = 0;
+	return 1;
+}
+
+void func_ov010_020dc758(Unk_ov010_02125b80 *self, s32 width, s32 height)
+{
+	func_ov010_020f8f70(self->texture, width - 2, height - 1, 0);
 }

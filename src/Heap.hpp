@@ -11,6 +11,7 @@ class Heap
 
 	void resizeToFit();
 	void destroy();
+	void dump();
 	void *allocate(u32, u32);
 	Heap *setCurrent();
 	u32 maxAllocationUnitSize();

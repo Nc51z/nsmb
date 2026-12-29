@@ -9,7 +9,6 @@ public:
 	typedef bool (Object174::*StateFunction)(u32);
 	typedef void (Object174::*RenderFunction)();
 
-	u8 _pad0[0xc];
 	RotatingPlatform rotatingPlatform; // 0x430
 	Vec3_32 _4a0; // 0x4a0
 	StateFunction updateFunction; // 0x4b0

@@ -19,6 +19,41 @@ bool Object310::onHeapCreated()
 	return false;
 }
 
+bool Object310::loadResources()
+{
+	FS::Cache::loadFile(0x571, false);
+	FS::Cache::loadFile(0x570, false);
+	return true;
+}
+
+void Unk_ov009_020d7d24::func_ov009_020d7e2c()
+{
+	if (this->_02c < 0x78000) {
+		this->_02c = 0x78000;
+	} else if (this->_02c > 0xc3000) {
+		this->_02c = 0xc3000;
+	}
+}
+
+void Unk_ov009_020d7d24::func_ov009_020d7eb8(u32 arg0, u32 arg1)
+{
+	this->_00c = arg0;
+	this->_014 = 0;
+	this->_01c = arg1;
+	this->_020 = this->_030;
+}
+
+bool Unk_ov009_020d7d24::func_ov009_020d7ed4()
+{
+	s32 value = (this->_01c * this->_014) - ((this->_024 * (this->_014 * this->_014)) >> 1);
+	this->_030 += value;
+	if (value < 0 && this->_030 < this->_020) {
+		this->_030 = this->_020;
+		return true;
+	}
+	return false;
+}
+
 void *Object310::create()
 {
 	return new Object310();
@@ -29,7 +64,7 @@ Object310::Object310() {
 }
 
 // 0x020dafd0
-ActorProfile Object310_Profile = { Object310::create, 310, 301, NULL /* TODO: 0x020d84e4 */ };
+ActorProfile Object310_Profile = { Object310::create, 310, 301, Object310::loadResources };
 
 Object310_Unknown::Object310_Unknown()
 {

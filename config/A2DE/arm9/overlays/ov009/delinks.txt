@@ -5,12 +5,15 @@
     .data       start:0x020da620 end:0x020dbb80 kind:data align:32
     .bss        start:0x020dbb80 end:0x020dc1e0 kind:bss align:32
 
+src/Scenes/ov009_020cc2e0.cpp:
+    .text       start:0x020cc2e0 end:0x020cecec
+
 src/Scenes/MainMenuScene.cpp:
     .text       start:0x020cecec end:0x020d38d4
     .data       start:0x020daa94 end:0x020daadc
 
 src/Bases/stubs/Object323.cpp:
-    .text       start:0x020d3d74 end:0x020d3df4
+    .text       start:0x020d38d4 end:0x020d3df4
     .data       start:0x020daadc end:0x020daae4
 
 src/Bases/ov009_020d9db8.cpp:
@@ -20,7 +23,7 @@ src/Bases/ov009_020d9db8.cpp:
     .bss        start:0x020dbf3c end:0x020dbf5c
 
 src/Bases/stubs/Object305.cpp:
-    .text       start:0x020d5014 end:0x020d52d0
+    .text       start:0x020d3df4 end:0x020d52d0
     .data       start:0x020dabb4 end:0x020dac18
 
 src/Bases/stubs/Object306.cpp:
@@ -58,11 +61,11 @@ src/Bases/ov009_020da4a8.cpp:
     .bss        start:0x020dc168 end:0x020dc188
 
 src/Bases/stubs/Object310.cpp:
-    .text       start:0x020d8564 end:0x020d8870
+    .text       start:0x020d7d24 end:0x020d8870
     .data       start:0x020dafd0 end:0x020db034
 
 src/Bases/stubs/Object311.cpp:
-    .text       start:0x020d8918 end:0x020d8c50
+    .text       start:0x020d8870 end:0x020d8c50
     .init       start:0x020da518 end:0x020da570
     .ctor       start:0x020da5fc end:0x020da600
     .data       start:0x020db034 end:0x020db0b0
@@ -79,5 +82,5 @@ src/Bases/ov009_020da570.cpp:
     .bss        start:0x020dc1a4 end:0x020dc1e0
 
 src/Bases/stubs/Object313.cpp:
-    .text       start:0x020d9320 end:0x020d9620
+    .text       start:0x020d8fe8 end:0x020d9620
     .data       start:0x020db134 end:0x020db198

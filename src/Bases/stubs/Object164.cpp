@@ -1,8 +1,5 @@
 #include "Object164.hpp"
 
-extern "C" {
-	bool func_ov010_020dae94(void *);
-}
 
 extern s32 data_ov100_02188f30[];
 
@@ -84,7 +81,7 @@ s32 Object164::onCreate()
 {
 	u32 type = this->settings & 1;
 	this->_56f = type;
-	if (!func_ov010_020dae94(this)) {
+	if (!this->Unk_ov010_021256bc::onCreate()) {
 		return 0;
 	}
 	if (!this->prepareResourcesSafe(0x40, Memory_gameHeap)) {

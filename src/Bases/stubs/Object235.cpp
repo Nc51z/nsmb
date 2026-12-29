@@ -1,7 +1,12 @@
 #include "Object235.hpp"
 #include "../Player/PlayerBase.hpp"
 
-extern "C" void func_ov101_021862b0(void *, s32);
+extern "C" {
+	u16 func_020433b0(u16 *);
+	void func_ov000_020a44b0(ActiveCollider *, u32);
+	s32 func_02022890(s32, s32, Vec3_32 *, s32, s32, s32, s32);
+}
+extern u32 data_ov000_020ca8c0;
 extern "C" s8 func_ov101_02186ab4(u32);
 extern s16 data_ov101_02187348[];
 extern s16 data_ov101_02187350[];
@@ -29,7 +34,7 @@ bool Object235::loadResources()
 
 bool Object235::onUpdate_0()
 {
-	func_ov101_021862b0(this, 0);
+	this->updateState(0);
 	this->destroyInactive(0);
 	this->animationCtrl.update();
 	this->collider.updatePosition();
@@ -101,7 +106,7 @@ s32 Object235::onCreate()
 	this->activeCollider.init(this, data_ov101_021873bc[type], 0);
 	this->collider.init(this, &data_ov101_02187370, 0, 0, 0);
 	this->collider.link();
-	this->func_ov101_02186310(data_ov101_02187598, 0);
+	this->switchState(data_ov101_02187598, 0);
 	if (data_0208b168._0->_c == 0x2f) {
 		this->_3e6 = 1;
 	}
@@ -137,4 +142,132 @@ Object235::Object235()
 	this->state = none;
 	this->_5d8 = none;
 	this->type = func_ov101_02186ab4(this->settings);
+}
+
+static inline s32 fixedMul(s64 a, s32 b)
+{
+	return (s32)((a * b + 0x800) >> 12);
+}
+
+bool Object235::switchState(StateFunc function, u32 arg)
+{
+	if (this->state != function) {
+		if (this->state) {
+			this->stateStep = -1;
+			(this->*state)(arg);
+		}
+		this->_5d8 = this->state;
+		this->state = function;
+		this->stateStep = 0;
+		(this->*state)(arg);
+	}
+	return true;
+}
+
+void Object235::updateState(u32 arg)
+{
+	if (!this->state) {
+		this->switchState(&Object235::rest, 0);
+	}
+	(this->*state)(arg);
+}
+
+bool Object235::rest(u32)
+{
+	if (this->stateStep == 0) {
+		this->stateStep++;
+		this->timer = 120;
+	} else if (this->stateStep != -1) {
+		if (!(data_ov000_020ca8c0 & 3)) {
+			if (this->timer < 45) {
+				Vec3_32s *offset = &data_ov101_0218738c[this->type];
+				Vec3_32 position(this->position.x + offset->x, this->position.y + offset->y, this->position.z);
+				this->_5e4 = func_02022890(this->_5e4, 0x6a, &position, (s32)&this->_55c, 0, 0, 0);
+			}
+			if (!func_020433b0((u16 *)&this->timer)) {
+				this->switchState(&Object235::blow, 0);
+			}
+		}
+	}
+	return true;
+}
+
+bool Object235::blow(u32)
+{
+	switch (this->stateStep) {
+	case -1:
+		break;
+	case 0:
+		this->stateStep++;
+		this->timer = 90;
+		break;
+	default:
+		if (this->stateStep == 1) {
+			this->stateStep++;
+			func_02012398(0x86, &this->position);
+		}
+		if (!func_020433b0((u16 *)&this->timer) || (data_ov000_020ca8c0 & 3)) {
+			this->scale.x -= 0x1e0;
+			if (this->scale.x < 0x100) {
+				this->scale.x = 0x100;
+				this->switchState(&Object235::rest, 0);
+			}
+			this->scale.y = this->scale.x;
+		} else {
+			this->scale.x += 0x1e0;
+			if (this->scale.x > 0x1000) {
+				this->scale.x = 0x1000;
+			}
+			this->scale.y = this->scale.x;
+		}
+		switch (this->type) {
+		case 2:
+			this->resizeUp();
+			break;
+		case 3:
+			this->resizeDown();
+			break;
+		case 1:
+			this->resizeLeft();
+			break;
+		case 0:
+		default:
+			this->resizeRight();
+			break;
+		}
+		func_ov000_020a44b0(&this->activeCollider, 0);
+		break;
+	}
+	return true;
+}
+
+void Object235::resizeRight()
+{
+	this->activeCollider.rect.x = fixedMul(data_ov101_021873bc[0].rect.x, this->scale.x);
+	this->activeCollider.rect.halfWidth = fixedMul(data_ov101_021873bc[0].rect.halfWidth, this->scale.x);
+	this->activeCollider.rect.halfHeight = fixedMul(data_ov101_021873bc[0].rect.halfHeight, this->scale.x);
+}
+
+void Object235::resizeLeft()
+{
+	const FxRect *rect = &data_ov101_021873bc[1].rect;
+	this->activeCollider.rect.x = fixedMul(rect->x, this->scale.x);
+	this->activeCollider.rect.halfWidth = fixedMul(rect->halfWidth, this->scale.x);
+	this->activeCollider.rect.halfHeight = fixedMul(rect->halfHeight, this->scale.x);
+}
+
+void Object235::resizeUp()
+{
+	const FxRect *rect = &data_ov101_021873bc[2].rect;
+	this->activeCollider.rect.y = fixedMul(rect->y, this->scale.x);
+	this->activeCollider.rect.halfWidth = fixedMul(rect->halfWidth, this->scale.x);
+	this->activeCollider.rect.halfHeight = fixedMul(rect->halfHeight, this->scale.x);
+}
+
+void Object235::resizeDown()
+{
+	const FxRect *rect = &data_ov101_021873bc[3].rect;
+	this->activeCollider.rect.y = fixedMul(rect->y, this->scale.x);
+	this->activeCollider.rect.halfWidth = fixedMul(rect->halfWidth, this->scale.x);
+	this->activeCollider.rect.halfHeight = fixedMul(rect->halfHeight, this->scale.x);
 }

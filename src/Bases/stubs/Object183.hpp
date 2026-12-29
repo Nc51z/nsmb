@@ -11,7 +11,6 @@ public:
 
 	Model model; // 0x3f4
 	TextureVec3 textureVec3; // 0x484
-	u8 _pad0[0x4];
 	Unk_ov096_02186ce4 _4b8[4]; // 0x4b8
 	RenderFunction renderFunction; // 0x6e8
 	StateFunction updateFunction; // 0x6f0

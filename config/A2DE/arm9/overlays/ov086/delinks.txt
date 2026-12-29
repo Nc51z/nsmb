@@ -9,5 +9,5 @@ src/Bases/stubs/Object175.cpp:
     .data       start:0x0217eb60 end:0x0217ec80
 
 src/Bases/stubs/Object225.cpp:
-    .text       start:0x0217e53c end:0x0217eb14
+    .text       start:0x0217e3c4 end:0x0217eb14
     .data       start:0x0217ec88 end:0x0217edc0

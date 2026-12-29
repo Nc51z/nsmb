@@ -31,6 +31,11 @@ bool Object200::onHeapCreated()
 	return func_ov116_0218cb44(&this->texture);
 }
 
+extern "C" void func_ov116_0218cb74()
+{
+	FS::Cache::loadFile(0x55b, false);
+}
+
 void *Object200::create()
 {
 	return new Object200();

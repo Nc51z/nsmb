@@ -1,5 +1,7 @@
 #include "Object211.hpp"
 
+extern "C" void func_ov010_020f45e8();
+
 extern "C" void func_ov000_020a4970(s32, s32, u8, u32, u32);
 extern "C" void func_ov010_020f64ac(PipeModel211 *, Vec3_32 *, u16);
 extern "C" void func_ov010_020f6528(PipeModel211 *, u32, u32, u32, u32, u32, u32);
@@ -426,6 +428,61 @@ s32 Object211::onDestroy()
 	this->collider.unlink();
 	this->activeCollider.unlink();
 	return 1;
+}
+
+void Object211::func_ov010_020ea1f0()
+{
+	this->func_ov010_020ebc94(0x20000, 0x145);
+}
+
+void Object211::func_ov010_020ea208()
+{
+	this->func_ov010_020ecb34(0x20000, 0x145);
+}
+
+void Object211::func_ov010_020ea220()
+{
+	this->func_ov010_020ed9dc(0x20000, 0x145);
+}
+
+void Object211::func_ov010_020ea238()
+{
+	this->func_ov010_020ee84c(0x20000, 0x145);
+}
+
+void Object211::func_ov010_020ea250()
+{
+	this->func_ov010_020ebc94(0x10000, 0x28b);
+}
+
+void Object211::func_ov010_020ea268()
+{
+	this->func_ov010_020ecb34(0x10000, 0x28b);
+}
+
+void Object211::func_ov010_020ea280()
+{
+	this->func_ov010_020ee84c(0x10000, 0x28b);
+}
+
+void Object211::func_ov010_020ea298()
+{
+	this->func_ov010_020ed9dc(0x10000, 0x28b);
+}
+
+void Object211::func_ov010_020f06fc()
+{
+}
+
+void Object211::func_ov010_020f4588()
+{
+	func_ov010_020f45e8();
+	this->func_ov010_020f45a4(0);
+}
+
+extern "C" bool func_ov010_020f4658()
+{
+	return true;
 }
 
 void *Object211::create()

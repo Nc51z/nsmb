@@ -7,9 +7,6 @@
 class Object182 : public Unk_ov010_021257d0 {
 public:
 	typedef bool (Object182::*StateFunction)(u32);
-	u8 _pad_424[0xa];
-	u8 _42e; // 0x42e
-	u8 _pad_42f[0x1];
 	RotatingPlatform rotatingPlatform; // 0x430
 	UnkPath _4a0; // 0x4a0
 	StateFunction updateFunction; // 0x514

@@ -6,7 +6,6 @@
 // MainProfileTable slot 178  |  ov020  |  profile @ 0x02133414
 class Object178 : public Unk_ov010_021257d0 {
 public:
-	u8 _pad0[0xc];
 	RotatingPlatform rotatingPlatform; // 0x430
 	u8 _4a0; // 0x4a0
 	u8 _pad_4a1[0x3];

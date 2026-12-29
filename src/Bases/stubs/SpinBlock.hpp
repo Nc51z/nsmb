@@ -27,6 +27,10 @@ public:
 	static void *create();
 	inline SpinBlock() {};
 	inline ~SpinBlock() {};
+
+	bool func_ov010_020d9fe4();
+	s32 func_ov010_020da300();
+	void func_ov010_020da9cc();
 };
 
 extern ActorProfile Object254_Profile;

@@ -19,6 +19,9 @@ public:
 	virtual s32 onCreate();
 	virtual s32 onUpdate();
 	virtual s32 onRender();
+
+	static bool loadResources();
+	void func_ov009_020d4bb8(u32);
 };
 
 extern ActorProfile Object305_Profile;

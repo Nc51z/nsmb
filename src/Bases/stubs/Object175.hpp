@@ -8,7 +8,6 @@ class Object175 : public Unk_ov010_021256bc {
 public:
 	Model model; // 0x3f4
 	TextureVec3 textureVec3; // 0x484
-	u8 _pad0[0x4];
 	RotatingPlatform rotatingPlatform[3]; // 0x4b8
 	Vec3_32 _608; // 0x608
 	s32 _618; // 0x618

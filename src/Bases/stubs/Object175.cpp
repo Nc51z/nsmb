@@ -8,7 +8,6 @@ extern u8 data_ov086_0217eb14[];
 extern Mat4x3 data_02085b20;
 extern s32 data_ov086_0217eb28[];
 extern "C" {
-	bool func_ov010_020dae94(void *);
 	void func_ov010_020db118(void *, s32);
 	void func_ov010_020daf10(void *, void *, void *, s32, s32);
 }
@@ -84,7 +83,7 @@ s32 Object175::onCreate()
 	if (!this->prepareResourcesSafe(0x40, Memory_gameHeap)) {
 		return 0;
 	}
-	if (!func_ov010_020dae94(this)) {
+	if (!this->Unk_ov010_021256bc::onCreate()) {
 		return 0;
 	}
 	func_ov010_020db118(&this->textureVec3, 0);

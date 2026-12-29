@@ -16,7 +16,8 @@ public:
 	Collider collider; // 0x55c
 	StateFunc state; // 0x5c8
 	StateFunc _5d0; // 0x5d0
-	u8 _pad_5d8[0x11];
+	u8 _pad_5d8[0x10];
+	s8 stateStep; // 0x5e8
 	s8 type; // 0x5e9
 	u8 _pad_5ea[0x2];
 
@@ -30,6 +31,10 @@ public:
 	virtual s32 onRender();
 	virtual bool onHeapCreated();
 	virtual s32 onCreate();
+
+	bool animate(u32);
+	void updateState(u32);
+	bool switchState(StateFunc, u32);
 };
 NTR_SIZE_GUARD(Object234, 0x5ec);
 

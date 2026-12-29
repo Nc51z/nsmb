@@ -1,5 +1,88 @@
 #include "Object379.hpp"
 
+extern "C" bool func_02043464(s32 *, s32, s32);
+
+extern "C" void func_ov129_020bc97c(void *, s32, s32);
+
+extern "C" bool func_02045ff4(void *, s32, s32);
+extern "C" bool func_ov129_020bc040(void *, s32);
+
+void Object379::func_ov129_020d964c(u32 arg0)
+{
+	func_ov129_020bc040(this, arg0);
+}
+
+void Object379::func_ov129_020d9658(u32 arg0)
+{
+	func_02045ff4(this, arg0 + 0x28, arg0 + 0x78);
+}
+
+void Object379::func_ov129_020d9670(u32 arg0)
+{
+	func_02045ff4(this, arg0 + 0x10, arg0 + 0x78);
+}
+
+void Object379::func_ov129_020d96b8(u32 arg0)
+{
+	func_02045ff4(this, arg0 + 0x1c, arg0 + 0x78);
+}
+
+extern "C" s32 func_ov129_020d98f0()
+{
+	return -0x60000;
+}
+
+extern "C" bool func_ov129_020d9ff4()
+{
+	return true;
+}
+
+void Object379::func_ov129_020da80c()
+{
+}
+
+void Object379::func_ov129_020dac40()
+{
+	this->func_ov129_020daba8();
+}
+
+void Object379::func_ov129_020db444()
+{
+}
+
+void Unk_ov129_020d96d0::func_ov129_020d96d0(u32 arg0, u32 arg1)
+{
+	func_ov129_020bc97c(this, arg0, arg1);
+	this->_020 = 0x8000;
+	this->_024 = 0xa0000;
+	this->_008 = 0x80000;
+	this->_00c = 0x12000;
+	if (arg1 == data_020887f0) {
+		this->_014 = 0xd0000;
+		this->_018 = 0x10000;
+		this->_02c = 0x10000;
+		this->_030 = 0x10000;
+		this->_020 = 0x8000;
+		this->_024 = 0x28000;
+	} else {
+		this->_014 = 0xd0000;
+		this->_018 = 0x80000;
+		this->_02c = 0x10000;
+		this->_030 = 0x88000;
+		this->_020 = 0x8000;
+		this->_024 = 0xa0000;
+	}
+	this->_008 = 0x80000;
+	this->_00c = 0x12000;
+}
+
+void Object379::func_ov129_020dac78()
+{
+	if (func_02043464(&this->_1a08.y, -0x70000, 0x6000)) {
+		this->func_ov129_020dac4c();
+	}
+}
+
 void *Object379::create()
 {
 	return new Object379();

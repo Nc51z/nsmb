@@ -1,5 +1,6 @@
 #pragma once
 #include "Scene.hpp"
+#include "../Vec.hpp"
 
 struct TitleScreenButton {
 	s32 posX;
@@ -9,7 +10,7 @@ struct TitleScreenButton {
 };
 typedef enum SaveStateFlag { Empty = 1, Saved = 2, StoryCompleted = 4, StandardLevelsCompleted = 8, GameCompleted = 16 } SaveStateFlag;
 struct SaveState {
-	SaveStateFlag flags;
+	u32 flags; /* SaveStateFlag */
 	u32 lives;
 	u32 coins;
 	u32 score;
@@ -46,16 +47,52 @@ class TitleScreenCutscene
 	TitleScreenCutscene();
 	~TitleScreenCutscene();
 	void func_ov009_020cd994();
+	void func_ov009_020cd884();
+	bool func_ov009_020cd9ac();
+	void func_ov009_020cd9bc();
+	void func_ov009_020ce35c(Base*);
 };
 NTR_SIZE_GUARD(TitleScreenCutscene, 0x908);
+// Titlescreen Logo
+class Logo
+{
+      public:
+	u32 _00;
+	u32 _04;
+	u32 _08;
+	u32 _0c;
+	s32 _10;
+	s32 _14;
+	s32 _18;
+	s16 _1c;
+	s16 _1e;
+	s16 _20;
+	u8 _pad_022[0x6];
+
+	void func_ov009_020cc914();
+	void func_ov009_020cc8ac();
+	void func_ov009_020cc87c(u32);
+	void func_ov009_020cd014();
+	void func_ov009_020ccf38();
+};
+NTR_SIZE_GUARD(Logo, 0x28);
 class TextLabel
 {
       public:
-	u8 _pad[0xb0];
+	u8 _pad[0x94];
+	Vec2_32 position; // 0x94
+	u8 _pad1[0x10];
 	TextLabel();
 	~TextLabel();
 
 	void func_02018060();
+	void func_02017bc4(u32* messageID, s32 x, s32 y);
+
+	inline void setMessage(u32 messageID, s32 x, s32 y) {
+		this->func_02017bc4(&messageID, x, y);
+	}
+	void func_020180a4();
+	void func_020180c0(u32);
 };
 
 class MainMenuScene : public Scene
@@ -63,7 +100,7 @@ class MainMenuScene : public Scene
       public:
 	u8 menuID;
 	u8 stateID;
-	u8 _pad0;	    /* unused? */
+	u8 nextStateID;	    /* state entered once the back button animation is over */
 	s8 buttonAnimTimer; /* used to animate the button pressed animation */
 	u8 fileSelectCurrentButton;
 	u8 fileCopySourceFile;	       /* 0-2=file id */
@@ -85,7 +122,7 @@ class MainMenuScene : public Scene
 	u8 fileEraseSelected;
 	u8 fileCopiedTimer;
 	u8 fileCopyCurrentButton;
-	u8 _pad1;		  /* used? */
+	u8 _7c;
 	bool fileOperationFailed; /* set to true when a file operation fails */
 	u8 _pad2;
 	u8 _pad3;
@@ -110,8 +147,21 @@ class MainMenuScene : public Scene
 
 	MainMenuScene();
 	void *create();
-	s32 onCreate();
-	s32 onRender();
+	virtual s32 onCreate();
+	virtual bool preCreate();
+	virtual bool preDestroy();
+	virtual s32 onRender();
+	virtual bool preRender();
+
+	inline void showMessage(u32 messageID) {
+		this->label.func_02017bc4(&messageID, 0, -this->guiTimer);
+	}
+
+	inline void updateLabel() {
+		s32 y = this->guiTimer;
+		this->label.position.x = 0;
+		this->label.position.y = -y;
+	}
 
 	u8 func_ov009_020ce8d8();
 	s32 func_ov009_020ce944(s32);
@@ -119,12 +169,97 @@ class MainMenuScene : public Scene
 	u8 func_ov009_020ce86c();
 	void func_ov009_020cea8c();
 	void func_ov009_020cea44(s32);
+	bool func_ov009_020ce6c4();
+	bool func_ov009_020ce6f0();
+	void func_ov009_020ce744();
+	void func_ov009_020ce7a4();
+	void func_ov009_020ce7b4(u32, u32, u32, u32, s32);
+	u8 func_ov009_020ce824(s32);
 
 	void onRender_0();
 	void onRender_1();
 	void onRender_2();
 	void onRender_3();
 	void onRender_4();
+
+	void func_ov009_020cf8a4();
+	void func_ov009_020cf950();
+	void func_ov009_020cf984();
+	void func_ov009_020cf9b0();
+	void func_ov009_020cf9e0();
+	void func_ov009_020cfcf0();
+	void func_ov009_020cfd88();
+	void func_ov009_020cfe44();
+	void func_ov009_020cff4c();
+	void func_ov009_020cffb4();
+	void func_ov009_020d0064();
+	void func_ov009_020d00cc();
+	void func_ov009_020d018c();
+	void func_ov009_020d0210();
+	void func_ov009_020d02a8();
+	void func_ov009_020d02f4();
+	void func_ov009_020d0338();
+	void func_ov009_020d0478();
+	void func_ov009_020d054c();
+	void func_ov009_020d0624(s32 offset);
+	void func_ov009_020d0674();
+	void func_ov009_020d06a4();
+	void func_ov009_020d0700();
+	void func_ov009_020d08e0();
+	void func_ov009_020d0900();
+	void func_ov009_020d0924();
+	void func_ov009_020d0b20();
+	void func_ov009_020d0b80();
+	void func_ov009_020d0c20();
+	void func_ov009_020d0dd8();
+	void func_ov009_020d0e94();
+	void func_ov009_020d0f38();
+	void func_ov009_020d10a8();
+	void func_ov009_020d1120();
+	void func_ov009_020d11a4();
+	void func_ov009_020d1378();
+	void func_ov009_020d13c4();
+	void func_ov009_020d1408(s32 offset);
+	void func_ov009_020d1490();
+	void func_ov009_020d1568();
+	void func_ov009_020d16b0();
+	void func_ov009_020d17b8();
+	void func_ov009_020d1830();
+	void func_ov009_020d1864();
+	void func_ov009_020d18bc();
+	void func_ov009_020d1a94();
+	void func_ov009_020d1afc();
+	void func_ov009_020d1b2c();
+	void func_ov009_020d1bb0();
+	void func_ov009_020d1c50();
+	void func_ov009_020d1dec();
+	void func_ov009_020d1e6c();
+	void func_ov009_020d1f0c();
+	void func_ov009_020d1f3c();
+	void func_ov009_020d1f64();
+	void func_ov009_020d2160();
+	void func_ov009_020d21c0();
+	void func_ov009_020d2288();
+	void func_ov009_020d24ec();
+	void func_ov009_020d25bc();
+	void func_ov009_020d2690();
+	void func_ov009_020d278c();
+	void func_ov009_020d2814();
+	void func_ov009_020d2858(s32 offset);
+	void func_ov009_020d28ac();
+	void func_ov009_020d2c04();
+	void func_ov009_020d2cd8();
+	void func_ov009_020d2d74();
+	void func_ov009_020d2e0c();
+	void func_ov009_020d2f2c();
+	void func_ov009_020d2fec();
+	void func_ov009_020d3008();
+	void func_ov009_020d302c();
+	void func_ov009_020d305c();
+	void func_ov009_020d31fc();
+	void func_ov009_020d3264();
+	void func_ov009_020d3294();
+	void func_ov009_020d34a0();
 };
 
 // #include "base_types.hpp"

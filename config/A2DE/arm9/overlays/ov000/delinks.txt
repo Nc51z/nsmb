@@ -19,8 +19,17 @@ src/Bases/StageActor.cpp:
     .data       start:0x020c6c84 end:0x020c6cdc
 
 src/Scenes/StageScene.cpp:
-    .text       start:0x020a12dc end:0x020a3a38
+    .text       start:0x020a12dc end:0x020a3abc
     .data       start:0x020c6d28 end:0x020c6eac
+
+src/Stage/ov000_020a3abc.cpp:
+    .text       start:0x020a3abc end:0x020a3d68
+
+src/Stage/ActiveCollider.cpp:
+    .text       start:0x020a3d68 end:0x020a489c
+
+src/Stage/CollisionManager.cpp:
+    .text       start:0x020a489c end:0x020ab18c
 
 src/Collision/Collider.cpp:
     .text       start:0x020ab18c end:0x020ab918
@@ -29,9 +38,15 @@ src/Collision/Collider.cpp:
     .data       start:0x020c71cc end:0x020c7234
     .bss        start:0x020cac0c end:0x020cac6c
 
+src/Stage/ov000_020ab918.cpp:
+    .text       start:0x020ab918 end:0x020acd84
+
 src/Bases/stubs/StageLayout.cpp:
-    .text       start:0x020bd0cc end:0x020bd0fc
+    .text       start:0x020acd84 end:0x020bd0fc
     .data       start:0x020c9388 end:0x020c9394
+
+src/Stage/StageMenu.cpp:
+    .text       start:0x020bd0fc end:0x020c0fa0
 
 src/menu/OptionsMenu.cpp:
     .text       start:0x020c0fa0 end:0x020c1f38

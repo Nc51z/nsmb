@@ -572,6 +572,22 @@ void Unk_ov010_02124048::func_ov010_020d0984(ActiveCollider *collider, ActiveCol
 	entity->_3e2 = self->isInFrontOfTarget(entity);
 }
 
+void Object240::func_ov010_020ceac0()
+{
+}
+
+void Object240::func_ov010_020ceac4()
+{
+}
+
+void Object240::func_ov010_020cecc8()
+{
+}
+
+void Object240::func_ov010_020ceccc()
+{
+}
+
 void *Object240::create()
 {
 	return new Unk_ov010_02124048();
