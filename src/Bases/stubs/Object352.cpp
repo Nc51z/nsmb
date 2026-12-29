@@ -89,3 +89,16 @@ extern "C" s16 func_ov128_020ed850(u8 *self)
 {
 	return *(s16 *)(self + 0x3e66);
 }
+
+// small wrappers
+extern "C" void data_ov010_021232a8(s32, s32);
+extern "C" void func_ov128_020ecb64(u8 *self, s32 a1);
+
+extern "C" void func_ov128_020ecb64(u8 *self, s32 a1)
+{
+	*(u16 *)(self + 0x0) = a1;
+	*(u16 *)(self + 0x2) = 0x3c;
+	*(s32 *)(self + 0x8) = 1;
+	*(s32 *)(self + 0x4) = 1;
+	data_ov010_021232a8(0x146, 1);
+}

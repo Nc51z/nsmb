@@ -1930,3 +1930,26 @@ extern "C" void func_ov129_020c13b4(u8 *self)
 {
 	*(Unk_Leaf::Func *)self = data_ov129_021188e4;
 }
+
+// small wrappers
+extern "C" void func_0200e7b8(s32, s32);
+extern "C" void func_ov129_020b9c18(u8 *self);
+extern "C" void func_ov129_020bb550(u8 *self);
+
+extern "C" void func_ov129_020b9c18(u8 *self)
+{
+	data_ov010_02123200((s32)(self + 0x80000));
+}
+
+extern "C" bool func_ov129_020b9ca8(s32 p0, s32 p1)
+{
+	u8 *self = (u8 *)p0;
+	s32 a1 = (s32)p1;
+	data_ov010_02123270((s32)self, (s32)a1 + 0x80000);
+}
+
+extern "C" void func_ov129_020bb550(u8 *self)
+{
+	*(s32 *)(self + 0x2c) = 0;
+	func_0200e7b8(0, 0);
+}
