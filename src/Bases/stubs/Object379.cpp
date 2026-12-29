@@ -90,3 +90,38 @@ void *Object379::create()
 
 // 0x021199f8
 ObjectProfile Object379_Profile = { Object379::create, 379, 379 };
+
+// small leaf helpers
+class Unk_Leaf {
+public:
+	typedef void (Unk_Leaf::*Func)();
+};
+
+extern Unk_Leaf::Func data_ov129_02119984;
+extern Unk_Leaf::Func data_ov129_021199cc;
+extern Unk_Leaf::Func data_ov129_02119994;
+extern Unk_Leaf::Func data_ov129_021199b4;
+
+extern "C" void func_ov129_020da810(u8 *self)
+{
+	*(Unk_Leaf::Func *)(self + 0x97c) = data_ov129_02119984;
+}
+
+extern "C" void func_ov129_020da890(u8 *self)
+{
+	*(u16 *)(self + 0x1a1a) = 0x78;
+	*(u16 *)(self + 0x1a1c) = 0x3c;
+	*(u16 *)(self + 0x1a1e) = 0;
+	*(Unk_Leaf::Func *)(self + 0x97c) = data_ov129_021199cc;
+}
+
+extern "C" void func_ov129_020dab4c(u8 *self)
+{
+	*(u16 *)(self + 0x1a1a) = 0x78;
+	*(Unk_Leaf::Func *)(self + 0x97c) = data_ov129_02119994;
+}
+
+extern "C" void func_ov129_020dacb0(u8 *self)
+{
+	*(Unk_Leaf::Func *)(self + 0x97c) = data_ov129_021199b4;
+}

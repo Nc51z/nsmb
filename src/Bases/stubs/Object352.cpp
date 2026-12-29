@@ -71,3 +71,21 @@ void *Object352::create()
 
 // 0x021006fc
 ObjectProfile Object352_Profile = { Object352::create, 352, 352 };
+
+// small leaf helpers
+extern s32 data_ov128_021064f8[];
+
+extern "C" void func_ov128_020ed810(u8 *self)
+{
+	data_ov128_021064f8[0] = 0;
+}
+
+extern "C" void func_ov128_020ed824(u8 *self)
+{
+	data_ov128_021064f8[0] = 1;
+}
+
+extern "C" s16 func_ov128_020ed850(u8 *self)
+{
+	return *(s16 *)(self + 0x3e66);
+}

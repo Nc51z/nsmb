@@ -68,3 +68,15 @@ void *Object353::create()
 
 // 0x020ff2bc
 ObjectProfile Object353_Profile = { Object353::create, 353, 353 };
+
+// small leaf helpers
+
+extern "C" void func_ov128_020d25b8(u8 *self)
+{
+	*(s32 *)(self + 0x58) = 0xa00;
+	*(u16 *)(self + 0x9a) = 0x600;
+	*(u16 *)(self + 0xa2) = 0;
+	*(u8 *)(self + 0xa7) = 0;
+	*(u8 *)(self + 0xa8) = 0;
+	*(u8 *)(self + 0xa9) = 2;
+}

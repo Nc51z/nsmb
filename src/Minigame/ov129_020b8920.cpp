@@ -1904,3 +1904,29 @@ extern "C" void func_ov129_020bee8c(u8 *self)
 		((Unk_ov129_020bde34 *)self)->func_ov129_020bf3ac();
 	}
 }
+
+// small leaf helpers
+class Unk_Leaf {
+public:
+	typedef void (Unk_Leaf::*Func)();
+};
+
+extern Unk_Leaf::Func data_ov129_021187e8;
+extern Unk_Leaf::Func data_ov129_021187d8;
+extern Unk_Leaf::Func data_ov129_021188e4;
+
+extern "C" void func_ov129_020bf300(u8 *self)
+{
+	*(Unk_Leaf::Func *)(self + 0x4c) = data_ov129_021187e8;
+}
+
+extern "C" void func_ov129_020bf380(u8 *self, s32 a1)
+{
+	*(u16 *)(self + 0x44) = a1;
+	*(Unk_Leaf::Func *)(self + 0x4c) = data_ov129_021187d8;
+}
+
+extern "C" void func_ov129_020c13b4(u8 *self)
+{
+	*(Unk_Leaf::Func *)self = data_ov129_021188e4;
+}

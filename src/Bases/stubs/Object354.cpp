@@ -624,3 +624,21 @@ void Object354::func_ov128_020ea808()
 		}
 	}
 }
+
+// small leaf helpers
+
+extern "C" void func_ov128_020ea14c(u8 *self)
+{
+	*(s32 *)(self + 0x2a60) = 0xa0000;
+	*(s32 *)(self + 0x2a64) = 0x60000;
+	*(u8 *)(self + 0x2a7c) = 1;
+	*(u8 *)(self + 0x2a79) = 1;
+	*(u8 *)(self + 0x2a7a) = 0;
+	*(u8 *)(self + 0x2a78) = 0;
+	*(u16 *)(self + 0x2a70) = 0;
+	*(u16 *)(self + 0x2a72) = 0;
+	*(u16 *)(self + 0x2a74) = 0;
+	*(u8 *)(self + 0x2a7b) = 0;
+	*(u8 *)(self + 0x2a7d) = 0;
+	*(u8 *)(self + 0x2a7e) = 0;
+}

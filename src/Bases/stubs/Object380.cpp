@@ -266,3 +266,16 @@ void *Object380::create()
 
 // 0x0211b294
 ObjectProfile Object380_Profile = { Object380::create, 380, 380 };
+
+// small leaf helpers
+class Unk_Leaf {
+public:
+	typedef void (Unk_Leaf::*Func)();
+};
+
+extern Unk_Leaf::Func data_ov129_0211b274;
+
+extern "C" void func_ov129_020fdbb4(u8 *self)
+{
+	*(Unk_Leaf::Func *)(self + 0xc0) = data_ov129_0211b274;
+}

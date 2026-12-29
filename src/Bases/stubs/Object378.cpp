@@ -95,3 +95,23 @@ void *Object378::create()
 
 // 0x0211b838
 ObjectProfile Object378_Profile = { Object378::create, 378, 378 };
+
+// small leaf helpers
+class Unk_Leaf {
+public:
+	typedef void (Unk_Leaf::*Func)();
+};
+
+extern Unk_Leaf::Func data_ov129_0211b810;
+extern Unk_Leaf::Func data_ov129_0211b820;
+
+extern "C" void func_ov129_0210e684(u8 *self)
+{
+	*(Unk_Leaf::Func *)(self + 0x152c) = data_ov129_0211b810;
+}
+
+extern "C" void func_ov129_0210e790(u8 *self)
+{
+	*(Unk_Leaf::Func *)(self + 0x152c) = data_ov129_0211b820;
+	*(s32 *)(self + 0x147c) = 0xf1;
+}

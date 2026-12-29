@@ -66,3 +66,21 @@ void *Object360::create()
 
 // 0x0211a01c
 ObjectProfile Object360_Profile = { Object360::create, 360, 360 };
+
+// small leaf helpers
+class Unk_Leaf {
+public:
+	typedef void (Unk_Leaf::*Func)();
+};
+
+extern Unk_Leaf::Func data_ov129_02119ff4;
+
+extern "C" void func_ov129_020e6984(u8 *self)
+{
+	*(u16 *)(self + 0x2a2c) = 0x78;
+	*(u16 *)(self + 0x2a2e) = 0x3c;
+	*(u16 *)(self + 0x2a30) = 0;
+	*(s32 *)(self + 0x2a20) = 0;
+	*(s32 *)(self + 0x2a24) = -0x800;
+	*(Unk_Leaf::Func *)(self + 0xf04) = data_ov129_02119ff4;
+}
