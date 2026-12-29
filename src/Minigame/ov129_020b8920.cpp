@@ -133,7 +133,7 @@ extern "C" bool func_ov129_020b936c(s32);
 extern "C" void func_ov129_020b9504(s32, s32);
 extern "C" void func_ov129_020b9c60(s32, s32, u8 *);
 extern "C" bool func_ov129_020b9ca8(s32, s32);
-extern "C" bool func_ov129_020bcfc4(s32);
+extern "C" void func_ov129_020bcfc4(s32);
 extern "C" void func_ov129_020bd0d0(s32);
 extern "C" void func_ov129_020bd2a8(s32);
 extern "C" void func_ov129_020bf98c(s32, void *);
@@ -3675,4 +3675,211 @@ extern "C" void func_ov129_020ba834(Unk_ov129_020ba4b8 *self)
 		func_ov130_021232a8(0xfc);
 	}
 	self->_008 = data_ov129_02118598;
+}
+
+extern "C" void func_ov127_02098c8c(void *, s32);
+extern "C" void func_ov127_02098d3c(s32);
+extern "C" void func_ov129_020bb550(u8 *self);
+extern "C" bool func_ov129_020ba500(u8 *self);
+extern "C" bool func_ov129_020bb568(Unk_ov129_020ba4b8 *self);
+extern "C" s32 func_02046030(s64);
+
+static inline void func_ov129_finishMessage(u8 *self, s32 *game)
+{
+	func_ov127_02098c8c(game, *(s32 *)(self + 0x20));
+	*(s32 *)(self + 0x24) = 0;
+	*(s32 *)(self + 0x20) = -1;
+	*(s32 *)(self + 0x28) = 0;
+	func_ov129_020bb550(self);
+}
+
+extern "C" void func_ov129_020bb3ac(u8 *self)
+{
+	s32 *game = data_ov129_021214c0;
+
+	if (func_ov129_020bb58c(self)) {
+		data_0208b614->fadeIn(30, 0);
+		func_ov127_020996ac(47);
+		func_ov129_finishMessage(self, game);
+	} else if (*(s32 *)(self + 0x24) == 0 && func_ov129_020ba500(self) &&
+		   func_ov129_020bb568((Unk_ov129_020ba4b8 *)self)) {
+		data_0208b614->fadeIn(30, 0);
+		func_ov127_020996ac(47);
+		func_ov129_finishMessage(self, game);
+	}
+}
+
+struct Unk_ov129_Touch {
+	u16 x;	   // 0x0
+	u16 y;	   // 0x2
+	u16 prevX; // 0x4
+	u16 prevY; // 0x6
+	u8 active; // 0x8
+	u8 held;   // 0x9
+	u8 _pad_a[0x2];
+	u8 state; // 0xc
+	u8 _pad_d[0x3];
+};
+
+extern "C" void func_ov129_020bcfc4(s32 address)
+{
+	Unk_ov129_Touch *self = (Unk_ov129_Touch *)address;
+
+	for (s32 i = 0; i < 4; i++) {
+		Unk_ov129_Touch *touch = &self[i];
+
+		if (touch->active && (u8)(touch->state - 1) <= 1) {
+			if (touch->held) {
+				if (data_0208b4c8[(u8)i].pressed == 0) {
+					touch->held = 0;
+				} else {
+					s32 dx = data_0208b4c8[i].x - touch->prevX;
+					s32 dy = data_0208b4c8[i].y - touch->prevY;
+
+					if (func_02046030((s64)dx * dx + (s64)dy * dy) >= 2) {
+						touch->x = data_0208b4c8[i].x;
+						touch->y = data_0208b4c8[i].y;
+						touch->prevX = touch->x;
+						touch->prevY = touch->y;
+					}
+				}
+			} else if (data_0208b4c8[i].pressed != 0) {
+				touch->held = 1;
+				touch->x = data_0208b4c8[i].x;
+				touch->y = data_0208b4c8[i].y;
+				touch->prevX = touch->x;
+				touch->prevY = touch->y;
+			}
+		}
+	}
+}
+
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_02118618;
+
+extern "C" void func_ov129_020ba964(Unk_ov129_020ba4b8 *self)
+{
+	if (!self->func_ov129_020bb500()) {
+		return;
+	}
+
+	u32 players = 0;
+	for (s32 i = 0; i < 4; i++) {
+		if (data_02088854[i] & 2) {
+			if (func_02010f68(i, self->_01c) == 0x40) {
+				players |= 1 << i;
+			}
+		}
+	}
+	self->_024 = 6;
+	data_ov127_020b6f64 = players;
+	if (func_02010f68(data_020887f0, self->_01c) == 0x40) {
+		data_ov129_021218d8 = 1;
+		func_ov127_02098d3c(23);
+	} else {
+		data_ov129_021218d8 = 1;
+		func_ov127_02098d3c(25);
+	}
+	func_ov127_0209987c(0x2e, data_ov129_02118568, data_ov129_02118554, 1, -1, 0);
+	self->_008 = data_ov129_02118618;
+}
+
+extern s32 data_ov129_02121b10;
+
+class Unk_ov129_020c2790 {
+public:
+	typedef void (Unk_ov129_020c2790::*StateFunc)();
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	virtual void v3();
+	virtual void v4();
+
+	u8 _pad_004[0x20];
+	s32 _024; // 0x024
+	u8 _pad_028[0x20];
+	s32 _048; // 0x048
+	u8 _pad_04c[0xc];
+	s32 _058; // 0x058
+	u8 _pad_05c[0x28];
+	s32 _084; // 0x084
+	s32 _088; // 0x088
+	s32 _08c; // 0x08c
+	u8 _pad_090[0x4];
+	StateFunc _094; // 0x094
+	Unk_ov130_021253f8 model; // 0x09c
+};
+
+extern Unk_ov129_020c2790::StateFunc data_ov129_0211892c;
+
+extern "C" void func_ov129_020c2790(void *object)
+{
+	Unk_ov129_020c2790 *self = (Unk_ov129_020c2790 *)object;
+
+	if (data_ov129_02121b10 == 0) {
+		self->_048 = (s32)(((s64)-self->_058 * 0xc00 + 0x800) >> 12);
+		data_ov129_02121b10 = 1;
+	} else {
+		self->_048 = (s32)(((s64)self->_058 * 0xc00 + 0x800) >> 12);
+		data_ov129_02121b10 = 0;
+	}
+	self->v4();
+	self->_088 = 0;
+	self->_084 = 0;
+	self->model.setAnimation(data_ov129_02121ae0, 0, 0x40000000, 0x800, 0);
+	((Unk_ov129_020c17e4 *)self)->func_ov129_020c3020(243, self->_024);
+	self->_08c = 0;
+	self->_094 = data_ov129_0211892c;
+}
+
+extern "C" Vec2_32 func_02045fb8(Vec2_32 *, Vec2_32 *);
+extern "C" Vec2_32 func_02045e88(Vec2_32 *, s32);
+extern "C" s32 func_02045e10(Vec2_32 *);
+
+struct Unk_ov129_020bbd88 {
+	u8 _pad_00[0x4];
+	s32 _04; // 0x04
+	s32 _08; // 0x08
+	s32 _0c; // 0x0c
+	u16 _10; // 0x10
+	u8 _pad_12[0x2];
+	s32 _14; // 0x14
+	u8 _pad_18[0xc];
+	s32 _24; // 0x24
+	s32 _28; // 0x28
+	u8 _pad_2c[0x4];
+	s32 _30; // 0x30
+	s32 _34; // 0x34
+	s32 _38; // 0x38
+	u16 _3c; // 0x3c
+	s16 _3e; // 0x3e
+};
+
+extern "C" void func_ov129_020bbd88(Unk_ov129_020bbd88 *self, const Vec2_32 *target, u16 from, s16 to)
+{
+	self->_24 = target->x;
+	self->_28 = target->y;
+	self->_08 = target->x;
+	self->_0c = target->y;
+	self->_3c = from;
+	self->_3e = to;
+	self->_14 = 1;
+	self->_10 = 32;
+
+	Vec2_32 direction;
+	if (to >= 0) {
+		Vec2_32 delta = func_02045fb8(&func_ov129_020bbef0((s16)self->_3c), (Vec2_32 *)&self->_04);
+		direction.x = delta.x;
+		direction.y = delta.y;
+	} else {
+		Vec2_32 delta = func_02045fb8(&func_ov129_020bbf50((s16)self->_3c), (Vec2_32 *)&self->_04);
+		direction.x = delta.x;
+		direction.y = delta.y;
+	}
+
+	{
+		Vec2_32 step = func_02045e88(&direction, 0x20000);
+		self->_30 = step.x;
+		self->_34 = step.y;
+	}
+	self->_38 = FixedDiv(func_02045e10(&direction), 0x20000);
 }
