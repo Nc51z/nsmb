@@ -182,6 +182,13 @@ extern u8 data_ov000_020cbfc0[];
 extern "C" bool func_ov010_0210a808(PlayerActor *player, PlayerActor *other, s32 *offset);
 extern "C" u8 func_020201b8(s8);
 extern "C" s32 func_0200acc4(s8);
+extern u32 data_ov010_02122690[];
+extern "C" bool func_ov054_02166d14(void *, s32);
+struct Unk_ov054_02166f24 {
+	u8 _0[0xe8];
+	Unk_ov054_02166f24();
+};
+extern "C" void func_ov010_020d0cec(Vec3_32 *);
 extern AcConfig data_ov010_021228a8;
 extern "C" void func_0201af68(void *, Vec3_32 *, u32);
 extern "C" void func_ov010_020f9e64(void *, PlayerActor *);
@@ -12485,4 +12492,96 @@ void PlayerActor::func_ov010_02113f14(void *arg)
 		break;
 	}
 	this->setState(&PlayerActor::groundState, &arg);
+}
+
+void PlayerActor::func_ov010_02105640(Vec3_32 *pos, s16 pitch, s16 yaw)
+{
+	this->rotation.x = 0x4000 - pitch;
+	this->rotation.y = yaw;
+	s32 sinX = _FixedSin((u16)this->rotation.x);
+	s32 cosX = _FixedCos((u16)this->rotation.x);
+	s32 sinY = _FixedSin((u16)this->rotation.y);
+	s32 cosY = _FixedCos((u16)this->rotation.y);
+	s32 radius = _FixedMul(sinX, 0x8000);
+	s32 offsetX = _FixedMul(radius, sinY);
+	s32 offsetY = _FixedMul(cosX, -0x8000);
+	s32 offsetZ = _FixedMul(radius, cosY);
+	this->position.x = pos->x + offsetX;
+	this->position.y = pos->y + offsetY;
+	this->position.z = pos->z + offsetZ;
+}
+
+bool PlayerActor::func_ov010_0211c1b8(void *arg)
+{
+	switch ((s32)this->_bad) {
+	case 0:
+		this->_bad++;
+		this->setAnimation(0x90, 0, 0, 0x1800, 0);
+		this->_b60 = 60;
+		this->func_ov010_0211c2e8();
+		func_ov010_020d0cec(&this->position);
+		this->func_ov011_0212b908();
+		break;
+	case -1:
+		func_ov000_020ae454(data_ov000_020cad40, this->linked_player);
+		break;
+	default:
+		switch (this->_bad) {
+		case 1:
+			if (this->func_ov010_02117ee4()) {
+				this->_bad++;
+				this->_b60 = 0x5f;
+				this->velocity.y = 0x1000;
+			}
+			break;
+		case 2:
+			this->func_ov010_0210da18(0);
+			this->position.y += this->velocity.y;
+			this->collisionMgr.func_ov000_020aa990(0);
+			if (this->func_ov010_02117ee4()) {
+				this->func_ov010_0211ee7c();
+				return true;
+			}
+			break;
+		}
+		this->updateAnimation();
+		break;
+	}
+	return true;
+}
+
+bool PlayerActor::onHeapCreated()
+{
+	if (!this->model.create(this->_7aa, data_ov010_02122690[this->_7aa])) {
+		return false;
+	}
+	if (!isVsMode()) {
+		if (FS::Cache::getFile(0x601) != NULL || FS::Cache::getFile(0x607) != NULL) {
+			this->_7c4 = new Unk_ov054_02166f24;
+			if (this->_7c4 == NULL) {
+				return false;
+			}
+			if (!func_ov054_02166d14(this->_7c4, 0)) {
+				return false;
+			}
+			Actor *created = (Actor *)this->_7c4;
+			created->velH = this->position.x;
+			created->minVelH = this->position.y;
+			created->accelV = this->position.z;
+		}
+		if (FS::Cache::getFile(0x603) != NULL || FS::Cache::getFile(0x605) != NULL) {
+			this->_7c8 = new Unk_ov054_02166f24;
+			if (this->_7c8 == NULL) {
+				return false;
+			}
+			if (!func_ov054_02166d14(this->_7c8, 1)) {
+				return false;
+			}
+			Actor *created = (Actor *)this->_7c8;
+			created->velH = this->position.x;
+			created->minVelH = this->position.y;
+			created->accelV = this->position.z;
+		}
+	}
+	return true;
 }
