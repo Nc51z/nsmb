@@ -5,12 +5,16 @@ class PendulumController
 {
       public:
 	PendulumController();
+
+      private:
+	u8 _0[0x1c];
 };
 
 class Unknown
 {
       public:
-	Vec3_32 a;
+	void *_0;
+	Vec3_32 pos; // 0x4
 	Unknown();
 	~Unknown();
 };
@@ -27,12 +31,28 @@ class PlayerActor : public PlayerBase
 	typedef bool (PlayerActor::*State)(void *arg);
 	typedef void (PlayerActor::*Action)();
 
-	u8 _pad0[0x48];
+	const s32 *gravityTable; // 0x7cc: vertical accelerations, see useGravity*
+	const s32 *fallSpeedTable; // 0x7d0: vertical speed limits
+	s32 _7d4; // 0x7d4
+	s32 _7d8; // 0x7d8
+	s32 _7dc; // 0x7dc
+	s32 _7e0; // 0x7e0
+	s32 _7e4; // 0x7e4
+	s32 _7e8; // 0x7e8
+	s32 _7ec; // 0x7ec
+	s32 _7f0; // 0x7f0
+	s32 _7f4; // 0x7f4
+	s32 _7f8; // 0x7f8
+	s32 _7fc; // 0x7fc
+	s32 _800; // 0x800
+	s32 _804; // 0x804
+	s32 _808; // 0x808
+	s32 _80c; // 0x80c
+	s32 _810; // 0x810
 	ActiveCollider _814;
 	PendulumController _8c4;
-	u8 _pad1[0x18];
 	Unknown _8e0;
-	u8 _pad2[0x24];
+	u8 _pad_8f4[0x20];
 	Vec3_16 _914;
 	Vec3_16 _920;
 	Vec3_32 _92c;
@@ -49,61 +69,186 @@ class PlayerActor : public PlayerBase
 	u32 animationStart; // 0x9a8
 	u32 animationBlend; // 0x9ac
 	u32 _9b0;
-	u8 _pad4[0x10];
+	u32 _9b4; // 0x9b4
+	s32 _9b8; // 0x9b8
+	s32 _9bc; // 0x9bc
+	s32 _9c0; // 0x9c0
 	u32 _9c4;
 	s32 _9c8; // 0x9c8
 	s32 _9cc; // 0x9cc
-	u8 _pad_9d0[0x3c];
+	s32 _9d0; // 0x9d0
+	u32 _9d4; // 0x9d4
+	u32 _9d8; // 0x9d8
+	u32 _9dc; // 0x9dc
+	u32 _9e0; // 0x9e0
+	u32 _9e4; // 0x9e4
+	u32 _9e8; // 0x9e8
+	u32 _9ec; // 0x9ec
+	u32 _9f0; // 0x9f0
+	u32 _9f4; // 0x9f4
+	u32 _9f8; // 0x9f8
+	u32 _9fc; // 0x9fc
+	u32 _a00; // 0xa00
+	u32 _a04; // 0xa04
+	u32 _a08; // 0xa08
 	s32 _a0c; // 0xa0c
 	s32 _a10; // 0xa10
-	u8 _pad_a14[0xc4];
+	u32 _a14; // 0xa14
+	u32 _a18; // 0xa18
+	u32 _a1c; // 0xa1c
+	u32 _a20; // 0xa20
+	u32 _a24; // 0xa24
+	u32 _a28; // 0xa28
+	u32 _a2c; // 0xa2c
+	u32 _a30; // 0xa30
+	u32 _a34; // 0xa34
+	u32 _a38; // 0xa38
+	u32 _a3c; // 0xa3c
+	u32 _a40; // 0xa40
+	u32 _a44; // 0xa44
+	u32 _a48; // 0xa48
+	u32 _a4c; // 0xa4c
+	u32 _a50; // 0xa50
+	u32 _a54; // 0xa54
+	u32 _a58; // 0xa58
+	u32 _a5c; // 0xa5c
+	u32 _a60; // 0xa60
+	u32 _a64; // 0xa64
+	u32 _a68; // 0xa68
+	u32 _a6c; // 0xa6c
+	u32 _a70; // 0xa70
+	u32 _a74; // 0xa74
+	u32 _a78; // 0xa78
+	u32 _a7c; // 0xa7c
+	u32 _a80; // 0xa80
+	u32 _a84; // 0xa84
+	u32 _a88; // 0xa88
+	u32 _a8c; // 0xa8c
+	u32 _a90; // 0xa90
+	u32 _a94; // 0xa94
+	u32 _a98; // 0xa98
+	u32 _a9c; // 0xa9c
+	u32 _aa0; // 0xaa0
+	u32 _aa4; // 0xaa4
+	u32 _aa8; // 0xaa8
+	u32 _aac; // 0xaac
+	u32 _ab0; // 0xab0
+	u32 _ab4; // 0xab4
+	u32 _ab8; // 0xab8
+	u32 _abc; // 0xabc
+	u32 _ac0; // 0xac0
+	u32 _ac4; // 0xac4
+	u32 _ac8; // 0xac8
+	u8 _pad_acc[0xc];
 	s32 _ad8; // 0xad8
-	u8 _pad_adc[0x8];
+	s32 _adc; // 0xadc
+	s32 _ae0; // 0xae0
 	s32 _ae4; // 0xae4
-	u8 _pad_ae8[0x28];
+	u8 _pad_ae8[0x4];
+	s32 _aec; // 0xaec
+	s32 _af0; // 0xaf0
+	s32 _af4; // 0xaf4
+	s32 _af8; // 0xaf8
+	s32 _afc; // 0xafc
+	s32 _b00; // 0xb00
+	s32 _b04; // 0xb04
+	s32 _b08; // 0xb08
+	u8 _pad_b0c[0x4];
 	s32 _b10; // 0xb10
 	s32 _b14; // 0xb14
-	u8 _pad_b18[0x30];
+	s32 _b18; // 0xb18
+	s32 _b1c; // 0xb1c
+	s32 _b20; // 0xb20
+	s32 _b24; // 0xb24
+	s32 _b28; // 0xb28
+	u8 _pad_b2c[0xc];
+	s32 _b38; // 0xb38
+	s32 _b3c; // 0xb3c
+	u8 _pad_b40[0x8];
 	s32 _b48; // 0xb48
 	u8 _pad_b4c[0x4];
 	s16 _b50; // 0xb50
 	s16 _b52; // 0xb52
 	s16 _b54; // 0xb54
 	s16 _b56; // 0xb56
-	u8 _pad_b58[0x8];
+	s16 _b58; // 0xb58
+	u8 _pad_b5a[0x6];
 	s16 _b60; // 0xb60
-	u8 _pad_b62[0x6];
+	s16 _b62; // 0xb62
+	u8 _pad_b64[0x4];
 	s16 _b68; // 0xb68
-	u8 _pad_b6a[0x6];
+	s16 _b6a; // 0xb6a
+	s16 _b6c; // 0xb6c
+	s16 _b6e; // 0xb6e
 	s16 _b70; // 0xb70
-	u8 _pad_b72[0x4];
+	s16 _b72; // 0xb72
+	u8 _pad_b74[0x2];
 	u16 _b76; // 0xb76
-	u8 _pad_b78[0x18];
+	u8 _pad_b78[0x2];
+	s16 _b7a; // 0xb7a
+	s16 _b7c; // 0xb7c
+	u16 _b7e; // 0xb7e
+	s16 _b80; // 0xb80
+	s16 _b82; // 0xb82
+	s16 _b84; // 0xb84
+	s16 _b86; // 0xb86
+	s16 _b88; // 0xb88
+	u8 _pad_b8a[0x2];
+	s16 _b8c; // 0xb8c
+	s16 _b8e; // 0xb8e
 	u16 _b90; // 0xb90
-	u8 _pad_b92[0xc];
+	s16 _b92; // 0xb92
+	u8 _pad_b94[0x4];
+	s16 _b98; // 0xb98
+	u16 _b9a; // 0xb9a
+	u8 _b9c; // 0xb9c
+	s8 _b9d; // 0xb9d
 	s8 _b9e; // 0xb9e
 	u8 _b9f; // 0xb9f
 	s8 _ba0; // 0xba0
-	u8 _pad_ba1[0x5];
+	s8 _ba1; // 0xba1
+	s8 _ba2; // 0xba2
+	u8 _ba3; // 0xba3
+	u8 _pad_ba4[0x1];
+	u8 _ba5; // 0xba5
 	s8 _ba6; // 0xba6
 	s8 _ba7; // 0xba7
-	u8 _pad_ba8[0x5];
+	s8 _ba8; // 0xba8
+	s8 _ba9; // 0xba9
+	u8 _baa; // 0xbaa
+	u8 _bab; // 0xbab
+	s8 _bac; // 0xbac
 	s8 _bad; // 0xbad
-	u8 _pad_bae[0x2];
+	u8 _bae; // 0xbae
+	s8 _baf; // 0xbaf
 	u8 _bb0; // 0xbb0
 	s8 _bb1; // 0xbb1
-	u8 _pad_bb2[0x9];
+	u8 _bb2; // 0xbb2
+	s8 _bb3; // 0xbb3
+	u8 _bb4; // 0xbb4
+	u8 _pad_bb5[0x1];
+	s8 _bb6; // 0xbb6
+	u8 _bb7; // 0xbb7
+	u8 _bb8; // 0xbb8
+	u8 _bb9; // 0xbb9
+	u8 _bba; // 0xbba
 	u8 _bbb; // 0xbbb
 	u8 _bbc; // 0xbbc
-	u8 _pad_bbd[0x2];
+	u8 _bbd; // 0xbbd
+	u8 _bbe; // 0xbbe
 	u8 _bbf; // 0xbbf
-	u8 _pad_bc0[0x3];
+	u8 _bc0; // 0xbc0
+	u8 _bc1; // 0xbc1
+	u8 _bc2; // 0xbc2
 	s8 _bc3; // 0xbc3
-	u8 _pad_bc4[0x3];
+	s8 _bc4; // 0xbc4
+	u8 _bc5; // 0xbc5
+	u8 _bc6; // 0xbc6
 	u8 _bc7; // 0xbc7
-	u8 _pad_bc8[0x2];
+	u8 _bc8; // 0xbc8
+	u8 _bc9; // 0xbc9
 	u8 _bca; // 0xbca
-	u8 _pad_bcb[0x1];
+	u8 _bcb; // 0xbcb
 
 	PlayerActor();
 	bool func_ov010_0210d3bc(void *);
@@ -130,7 +275,7 @@ class PlayerActor : public PlayerBase
 	bool setAnimation(u32, u32, u32, s32, u16);
 	void updateAnimation();
 	bool animationFinished();
-	bool animationPassing(u16);
+	bool animationPassing(s16);
 	s32 getAnimationSpeed();
 	bool setAnimationSpeed(s32);
 	u16 getCurrentAnimationFrame();

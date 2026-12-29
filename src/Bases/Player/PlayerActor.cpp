@@ -3,7 +3,6 @@
 extern s32 data_ov010_021226a8[];
 extern u8 data_ov011_0212e224[];
 extern "C" bool func_02020220(s32);
-extern "C" bool func_ov011_0212ccac(void *);
 
 extern s32 data_ov000_020cadc4[];
 extern s32 data_ov000_020cadf4[];
@@ -22,12 +21,6 @@ extern "C" bool func_02022890(s32, s32, s32, s32, s32, s32, s32);
 extern "C" bool func_ov000_020a6c68(void *);
 extern "C" bool func_ov000_020a7fd4(void *);
 extern "C" bool func_ov000_020a9c8c(void *);
-extern "C" bool func_ov011_0212cc8c(void *, s32);
-extern "C" bool func_ov011_0212cc9c(void *);
-extern "C" void func_ov011_0212cca4(void *, s32);
-extern "C" void func_ov011_0212ccd4(void *, s32);
-extern "C" void func_ov011_0212ccf0(void *);
-extern "C" bool func_ov011_0212ce00(void *, s32, s32);
 extern "C" bool func_ov054_02166b2c(void *);
 extern "C" bool func_ov054_02166bf0(void *);
 
@@ -1134,24 +1127,24 @@ void PlayerActor::func_ov010_021207fc()
 void PlayerActor::func_ov010_02120844(u32 arg0, u32 arg1)
 {
 	if (arg0 != arg1) {
-		func_ov011_0212ce00(&this->model, arg0, arg1);
+		this->model.switchBodyAnimations(arg0, arg1);
 	}
 }
 
-bool PlayerActor::animationPassing(u16 arg0)
+bool PlayerActor::animationPassing(s16 arg0)
 {
-	return func_ov011_0212cc8c(&this->model, arg0);
+	return this->model.animationPassing(arg0);
 }
 
 s32 PlayerActor::getAnimationSpeed()
 {
-	return func_ov011_0212cc9c(&this->model);
+	return this->model.getAnimationSpeed();
 }
 
 bool PlayerActor::setAnimationSpeed(s32 arg0)
 {
 	this->_ad8 = arg0;
-	func_ov011_0212cca4(&this->model, arg0);
+	this->model.setAnimationSpeed(arg0);
 }
 
 u16 PlayerActor::getCurrentAnimationFrame()
@@ -1161,7 +1154,7 @@ u16 PlayerActor::getCurrentAnimationFrame()
 
 void PlayerActor::setCurrentAnimationFrame(u16 arg0)
 {
-	func_ov011_0212ccd4(&this->model, arg0);
+	this->model.setCurrentAnimationFrame(arg0);
 }
 
 bool PlayerActor::animationFinished()
@@ -1171,7 +1164,7 @@ bool PlayerActor::animationFinished()
 
 void PlayerActor::updateAnimation()
 {
-	func_ov011_0212ccf0(&this->model);
+	this->model.update();
 }
 
 
@@ -1539,7 +1532,7 @@ void PlayerActor::func_ov010_02111e80()
 {
 	if (this->_76c != 0x37) {
 		this->setAnimation(0x37, 0, 0, 0x1000, 0);
-		this->setCurrentAnimationFrame((u16)(func_ov011_0212ccac(&this->model) - 1));
+		this->setCurrentAnimationFrame((u16)(this->model.getAnimationFrameCount() - 1));
 	}
 	this->setAnimationSpeed(-0x1000);
 	s32 arg = 1;
