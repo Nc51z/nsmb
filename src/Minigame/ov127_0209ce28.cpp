@@ -1000,12 +1000,14 @@ extern "C" void func_ov127_020a3e3c(u8 *self)
 	UNK_OV127_STATE(self, 0x4c) = data_ov127_020b1c5c;
 }
 
+struct Unk_ov127_Spawn {
+	s32 value;
+	s32 x;
+	s32 speed;
+};
+
 struct Unk_ov127_020a8558 {
-	struct {
-		s32 value;
-		s32 x;
-		s32 speed;
-	} entries[3];
+	Unk_ov127_Spawn entries[3];
 };
 
 struct Unk_ov127_020a710c {
@@ -1087,9 +1089,10 @@ extern "C" void func_ov127_020a0de4(u8 *self)
 extern "C" void func_ov127_020a3720()
 {
 	for (s32 i = 0; i < data_ov127_020b8770; i++) {
-		func_ov127_020a47c8((u8 *)&data_ov127_020b8778[i], data_ov127_020a8558[data_ov127_020b875c].entries[i].value);
-		UNK_OV127_WORD(&data_ov127_020b8778[i], 0x1c) = data_ov127_020a8558[data_ov127_020b875c].entries[i].x;
-		UNK_OV127_WORD(&data_ov127_020b8778[i], 0x2c) = _FixedMul(data_ov127_020b1c10, data_ov127_020a8558[data_ov127_020b875c].entries[i].speed);
+		Unk_ov127_Spawn *spawn = &data_ov127_020a8558[data_ov127_020b875c].entries[i];
+		func_ov127_020a47c8((u8 *)&data_ov127_020b8778[i], spawn->value);
+		UNK_OV127_WORD(&data_ov127_020b8778[i], 0x1c) = spawn->x;
+		UNK_OV127_WORD(&data_ov127_020b8778[i], 0x2c) = _FixedMul(data_ov127_020b1c10, spawn->speed);
 		func_ov127_020a397c((u8 *)&data_ov127_020b8778[i]);
 	}
 }
