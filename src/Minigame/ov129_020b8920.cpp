@@ -2307,7 +2307,8 @@ void Unk_ov129_020c0b74::func_ov129_020c0e7c()
 
 extern "C" void func_ov129_020b9c60(s32 kind, s32 index, u8 *ptr)
 {
-	s32 id = index + data_ov129_02114f28[kind];
+	s32 id = index;
+	id += data_ov129_02114f28[kind];
 	func_ov130_02123314(0, id, 4, 0, 0, func_ov129_020b9c18(ptr));
 }
 
