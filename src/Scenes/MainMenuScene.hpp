@@ -1,6 +1,7 @@
 #pragma once
 #include "Scene.hpp"
 #include "../Vec.hpp"
+#include "../Bases/UnkTypes.hpp"
 
 struct TitleScreenButton {
 	s32 posX;
@@ -22,40 +23,80 @@ class Actor;
 struct CutsceneFlag {
 	s32 value;
 };
+class Object305;
+class Object307;
+class Object308;
+class Object309;
+class Object311;
+// Pending fade of the title screen
+class TitleScreenFade {
+public:
+	s32 _0; // requested fade
+	s32 _4; // screen(s)
+	s32 _8; // last fade
+
+	TitleScreenFade();
+	~TitleScreenFade();
+};
+
 class TitleScreenCutscene
 {
       public:
 	typedef bool (TitleScreenCutscene::*StateTest)();
-	u32 _00;
 	s32 step; /* 0x04: current step of the title screen cutscene */
 	StateTest _008; // 0x008
-	u8 _pad_010[0x8];
-	Actor *_18;
-	u8 _pad3[0x14];
-	void *_30;
-	void *_34;
-	u8 _pad_038[0x4];
+	Object308 *_10;
+	Object308 *_14; // null when Luigi is not shown
+	Actor *_18;     // Object306
+	Object309 *_1c;
+	Object307 *_20;
+	Object305 *_24;
+	void *_28;
+	Object311 *_2c;
+	void *_30; // Object312
+	void *_34; // Object312
+	void *_38;
 	s32 _03c; // 0x03c
 	s32 _40;
 	s32 _44; /* 0x44: horizontal offset of the actors */
 	u8 _pad4[0x78];
 	u32 _c0;
-	u32 _c4;
-	u8 _pad2[0x24];
+	u32 _c4;     // camera shake (func_ov009_020cc310)
+	u32 _c8[5];
+	TitleScreenFade _dc;
+	u8 _e8[4];   // window mode (func_ov009_020cc5e8)
 	CutsceneFlag _ec; /* if set, Mario and Luigi make no footstep sounds */
-	u8 _pad5[0x815];
+	u32 _f0[8];  // raster scroll buffers (func_ov009_020ce2f8)
+	Unk_02023180 _110;
+	u8 _904; // 0 when Mario and Luigi are both shown
 	u8 _905;
 	u8 _906; /* if set, actors of the cutscene skip their update */
 	u8 _907; /* if set, actors of the cutscene skip their render */
 	TitleScreenCutscene();
-	~TitleScreenCutscene();
+	virtual ~TitleScreenCutscene();
 	void func_ov009_020cd994();
 	void func_ov009_020cd884();
 	bool func_ov009_020cd9ac();
 	void func_ov009_020cd9bc();
 	void func_ov009_020ce35c(Base*);
 
-	void func_ov009_020cd3dc(u32, u32);
+	inline class Unk_ov009_020cd138 *logo();
+	void func_ov009_020cd3dc();
+	void func_ov009_020cd2d0();
+	void func_ov009_020cd334();
+	void func_ov009_020cd464();
+	void func_ov009_020cd54c();
+	void func_ov009_020cd580();
+	void func_ov009_020cd5f0();
+	void func_ov009_020cd634();
+	void func_ov009_020cd740();
+	void func_ov009_020cd798();
+	void func_ov009_020cd84c();
+	void func_ov009_020cd9ec();
+	void func_ov009_020cdaac();
+	void func_ov009_020cdb24();
+	void func_ov009_020cdd0c();
+	void func_ov009_020cddb0();
 	void func_ov009_020cd660();
 	void func_ov009_020cd688();
 	void func_ov009_020cd6b0();
@@ -70,30 +111,40 @@ NTR_SIZE_GUARD(TitleScreenCutscene, 0x908);
 class Logo
 {
       public:
-	u32 _00;
-	u32 _04;
-	u32 _08;
-	u32 _0c;
+	typedef void (Logo::*StateFunc)(u32);
+	u32 _00; // state
+	StateFunc _04;
+	s32 _0c; // frames spent in the state
 	s32 _10;
 	s32 _14;
 	s32 _18;
 	s16 _1c;
 	s16 _1e;
 	s16 _20;
-	u8 _pad_022[0x2];
+	s16 _22;
 	s32 _024; // 0x024
 
 	void func_ov009_020cc914();
 	void func_ov009_020cc8ac();
 	void func_ov009_020cc87c(u32);
 	void func_ov009_020cd014();
-	void func_ov009_020ccf38();
+	void func_ov009_020ccf38(u32);
 
+	void func_ov009_020cc85c(u32);
 	void func_ov009_020cc978();
+	void func_ov009_020cc9c4();
 	void func_ov009_020cca0c();
 	void func_ov009_020cca4c();
+	void func_ov009_020cca8c();
 	void func_ov009_020ccb24();
 	void func_ov009_020ccb8c();
+	void func_ov009_020ccbec();
+	void func_ov009_020ccc50();
+	void func_ov009_020cccb8();
+	void func_ov009_020ccd4c();
+	void func_ov009_020ccd84();
+	void func_ov009_020cce14();
+	void func_ov009_020cce98(u32);
 	void func_ov009_020ccfc8(u32);
 };
 NTR_SIZE_GUARD(Logo, 0x28);
