@@ -1,5 +1,10 @@
 #include "Object372.hpp"
 
+extern u8 data_0208b594;
+namespace Nitro {
+	void func_02067258(const void *, void *);
+}
+
 extern "C" void func_ov129_020bc97c(void *, s32, s32);
 
 extern "C" bool func_ov129_020bbff0(void *, s32);
@@ -115,7 +120,7 @@ extern "C" void func_ov129_020d66a8(void *);
 extern "C" void func_ov129_020d7e50(void *);
 extern "C" void func_ov129_020d7f5c(void *);
 extern "C" void func_ov129_020d8040(void *);
-extern "C" void func_02045ff4(Vec2_32 *, void *, s32);
+extern "C" Vec2_32 func_02045ff4(const void *, const void *);
 extern "C" bool func_02045e2c(void *, void *);
 extern "C" bool func_02043d5c(void *, void *, s32);
 
@@ -134,9 +139,9 @@ extern "C" void func_ov129_020d59f8(void **self, s32 *value)
 	func_ov129_020d6c10(*self, *value);
 }
 
-extern "C" void func_ov129_020d5850(Vec2_32 *result, u8 *self)
+extern "C" Vec2_32 func_ov129_020d5850(u8 *self)
 {
-	func_02045ff4(result, self + 0x10, *(s32 *)(self + 0x74) + 4);
+	return func_02045ff4(self + 0x10, *(u8 **)(self + 0x74) + 4);
 }
 
 extern "C" void func_ov129_020d7980(void *self)
@@ -169,17 +174,6 @@ extern "C" void func_ov129_020d78a4(u8 *self)
 	}
 }
 
-extern "C" void func_ov129_020d5ce8(Unk_ov129_PieceList *self, s32 number)
-{
-	if (number == 0) {
-		return;
-	}
-
-	Unk_ov129_Piece *piece = (Unk_ov129_Piece *)(self->pieces + (number - 1) * 0x48);
-	if (self->pieces[(number - 1) * 0x48 + 0x45] == 0) {
-		self->pieces[(number - 1) * 0x48 + 0x45] = 1;
-	}
-}
 
 extern "C" void func_ov129_020d5d54(Unk_ov129_PieceList *self)
 {
@@ -278,15 +272,6 @@ extern "C" void func_ov129_020d81a8(u8 *self)
 	UNK_OV129_372_STATE(self, 0x97c) = data_ov129_02119780;
 }
 
-extern "C" void func_ov129_020d80c8(u8 *self)
-{
-	for (s32 i = 0; i < 4; i++) {
-		if (func_02045e2c(self + 0x1bc4 + i * 0x40, self + 0x1bd4 + i * 0x40)) {
-			return;
-		}
-	}
-	func_ov129_020d8040(self);
-}
 
 extern "C" void func_ov129_020d5de0(Unk_ov129_PieceList *self)
 {
@@ -296,18 +281,220 @@ extern "C" void func_ov129_020d5de0(Unk_ov129_PieceList *self)
 	func_02043d5c((u8 *)self + 0x4, (u8 *)self + 0x10, 0x8000);
 }
 
-extern "C" void func_ov129_020d5808(Vec2_32 *result, u8 *self)
+extern "C" Vec2_32 func_ov129_020d5808(u8 *self)
 {
-	Vec2_32 position;
-
-	func_02045ff4(&position, self + 0x28, *(s32 *)(self + 0x74) + 4);
-	func_02045ff4(result, &position, *(s32 *)(self + 0x7c));
+	Vec2_32 position = func_02045ff4(self + 0x28, *(u8 **)(self + 0x74) + 4);
+	return func_02045ff4(&position, self + 0x7c);
 }
 
-extern "C" void func_ov129_020d5874(Vec2_32 *result, u8 *self)
+extern "C" Vec2_32 func_ov129_020d5874(u8 *self)
 {
-	Vec2_32 position;
+	Vec2_32 position = func_02045ff4(self + 0x1c, *(u8 **)(self + 0x74) + 4);
+	return func_02045ff4(&position, self + 0x7c);
+}
 
-	func_02045ff4(&position, self + 0x1c, *(s32 *)(self + 0x74) + 4);
-	func_02045ff4(result, &position, *(s32 *)(self + 0x7c));
+struct Unk_ov129_020d5434_Item {
+	u8 _00[0x78];
+	Vec2_32 position; // 0x78
+	Vec2_32 size; // 0x84
+	s32 _90; // 0x90
+};
+
+extern "C" bool func_ov129_020d5434(void *self)
+{
+	bool result = true;
+	Unk_ov129_020d5434_Item *item = (Unk_ov129_020d5434_Item *)self;
+	for (s32 i = 0; i < 4; i++) {
+		if (data_02088854[i] & 2) {
+			if (!func_02043d5c(&item->position, &item->size, item->_90)) {
+				result = false;
+			}
+		}
+		item++;
+	}
+	return result;
+}
+
+// One of the five cards of a team
+struct Unk_ov129_020d59b0_Card {
+	u8 _00[0x34];
+	s32 _34; // 0x34
+	u8 _38[0x4];
+	s32 _3c; // 0x3c
+	u8 _40[0x2];
+	u8 _42; // 0x42
+	u8 _43[0x2];
+	u8 _45; // 0x45
+	u8 _46; // 0x46
+	u8 _47;
+};
+
+struct Unk_ov129_020d59b0_Team {
+	Unk_ov129_020d59b0_Card *cards; // 0x00
+	u8 _04[0x18];
+	s32 _1c; // 0x1c
+	s32 _20; // 0x20
+	s32 _24; // 0x24
+	s32 _28; // 0x28
+	s32 _2c; // 0x2c
+	s32 _30; // 0x30
+	s32 _34; // 0x34
+};
+
+extern "C" s32 func_ov129_020d59b0(Unk_ov129_020d59b0_Team *self)
+{
+	s32 mask = 0;
+	for (s32 i = 0; i < 5; i++) {
+		if (self->cards[i]._3c != 0) {
+			mask |= 1 << self->cards[i]._42;
+		}
+	}
+	return mask;
+}
+
+extern "C" void func_ov129_020d5a2c(Unk_ov129_020d59b0_Team *self)
+{
+	if (self->_2c == 0) {
+		self->_2c = 1;
+	}
+	for (s32 i = 0; i < 5; i++) {
+		self->cards[i]._46 = 1;
+		self->cards[i]._34 = 0;
+	}
+	func_ov129_020d6814((u8 *)self->cards);
+}
+
+extern "C" void func_ov129_020d5e24(Unk_ov129_020d59b0_Team *self)
+{
+	self->_1c = 0;
+	self->_20 = 0;
+	self->_28 = 0;
+	self->_2c = 0;
+	self->_34 = 0;
+	self->_24 = 0;
+	for (s32 i = 0; i < 5; i++) {
+		func_ov129_020d66a8(self->cards + i);
+	}
+}
+
+extern "C" void func_ov129_020d5f28(void *ptr)
+{
+	Unk_ov129_020d58bc *self = (Unk_ov129_020d58bc *)ptr;
+	self->_02c = -0x50000;
+	self->_030 = self->_00c;
+	*(s16 *)((u8 *)self + 0x40) = (0x80000 - self->_008) / 0x10000;
+	self->_020 = 0x10000;
+	self->_024 = 0;
+	self->_045 = 10;
+}
+
+struct Unk_ov129_020d5efc_Slot {
+	u8 _00[0x4];
+	Vec2_32 position; // 0x04
+	u8 _10[0x4];
+	Vec2_32 size; // 0x14
+	u8 _20[0x20];
+};
+
+extern "C" void func_ov129_020d861c(void *);
+extern "C" void func_ov129_020bcaf0(void *, u8);
+
+extern "C" void func_ov129_020d7fe4(u8 *self)
+{
+	s32 i;
+	Unk_ov129_020d5efc_Slot *slot = (Unk_ov129_020d5efc_Slot *)(self + 0x1bc0);
+	for (i = 0; i < 4; i++) {
+		if (data_02088854[i] & 2) {
+			if (!func_ov129_020d5d44((void **)slot, 8)) {
+				return;
+			}
+		}
+		slot++;
+	}
+	func_ov129_020d7f5c(self);
+}
+
+extern "C" void func_ov129_020d86d4(u8 *self)
+{
+	if (*(s16 *)(self + 0x1f26) == 1) {
+		func_ov129_020bcaf0(self + 0x160c, self[0xbc]);
+		*(s16 *)(self + 0x1f26) = 0;
+		return;
+	}
+	bool negative = *(s32 *)(self + 0x160c) < 0;
+	if (negative) {
+		func_ov129_020d861c(self);
+	}
+}
+
+struct Unk_ov129_021197b8_Pair {
+	s32 a, b;
+
+	inline void operator=(const Unk_ov129_021197b8_Pair &other)
+	{
+		s32 y = other.b;
+		s32 x = other.a;
+		a = x;
+		b = y;
+	}
+};
+extern Unk_ov129_021197b8_Pair data_ov129_021197b8;
+
+extern "C" void func_ov129_020d8738(u8 *self)
+{
+	data_0208b594 &= ~4;
+	if (data_0208b594 & 8) {
+		data_0208b594 &= ~8;
+		data_0208b594 |= 1;
+	}
+	*(s32 *)(self + 0x1f10) = 0;
+	*(s32 *)(self + 0x1f14) = 0;
+	*(s16 *)(self + 0x1f26) = 1;
+	*(Unk_ov129_021197b8_Pair *)(self + 0x97c) = data_ov129_021197b8;
+}
+
+extern "C" void func_ov129_020d87a0()
+{
+	u8 *dest = (u8 *)0x6600000 + 0x3000;
+	for (s32 i = 0; i < 4; i++) {
+		void *file = FS::loadExtFile(data_ov129_02115584[i]);
+		Nitro::func_02067258(file, dest);
+		FS::unloadFile(file);
+		dest += 0x400;
+	}
+}
+
+extern "C" void func_ov129_020d87f0()
+{
+	u8 *dest = (u8 *)0x6600000 + 0x3000;
+	for (s32 i = 0; i < 4; i++) {
+		void *file = FS::loadExtFile(data_ov129_02115574[i]);
+		Nitro::func_02067258(file, dest);
+		FS::unloadFile(file);
+		dest += 0x400;
+	}
+}
+
+extern "C" void func_ov129_020d5ce8(Unk_ov129_020d59b0_Team *self, s32 number)
+{
+	s32 index = number - 1;
+	if (number == 0) {
+		return;
+	}
+	if (self->cards[index]._45 == 0) {
+		self->cards[index]._45 = 1;
+	}
+}
+
+extern "C" void func_ov129_020d80c8(u8 *self)
+{
+	s32 i;
+	Unk_ov129_020d5efc_Slot *slot = (Unk_ov129_020d5efc_Slot *)(self + 0x1bc0);
+	for (i = 0; i < 4; i++) {
+		if (func_02045e2c(&slot->position, &slot->size)) {
+			return;
+		}
+		slot++;
+	}
+	func_ov129_020d8040(self);
 }
