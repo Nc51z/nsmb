@@ -438,3 +438,30 @@ extern "C" bool func_ov128_020d6aa8(void *self)
 	}
 	return count == 0;
 }
+
+extern u8 data_027e0000[];
+extern volatile s32 data_ov130_0213acf4;
+extern s32 data_ov130_0213acf8;
+extern u8 data_ov130_0213ad34[][0x300];
+
+extern "C" void func_ov128_020d5b94()
+{
+	data_ov130_0213acf4 = data_ov130_0213acf8;
+	Nitro::func_02066eac(data_ov130_0213ad34[data_ov130_0213acf4], (void *)0x4000040, 4);
+}
+
+extern "C" void func_ov128_020d5af4()
+{
+	*(vu32 *)((u32)&data_027e0000 + 0x3ff8) |= 2;
+	s32 line = *(vu16 *)0x4000006 + 1;
+	if (line >= 192) {
+		func_ov128_020d5b94();
+		return;
+	}
+	if (line > 192) {
+		return;
+	}
+	if (*(vu16 *)0x4000004 & 2) {
+		Nitro::func_02066eac(&data_ov130_0213ad34[data_ov130_0213acf4][line * 4], (void *)0x4000040, 4);
+	}
+}

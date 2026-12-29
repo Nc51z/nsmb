@@ -457,3 +457,15 @@ extern "C" void func_ov128_020e4d40(u8 *self)
 		}
 	}
 }
+
+extern "C" void func_ov128_020e46e8(s32 arg0, s32 x, s32 y, u32 color)
+{
+	for (s32 i = 0; i < 2; i++) {
+		for (s32 j = 0; j < 2; j++) {
+			s32 px = x - 1 + j;
+			s32 py = y - 1 + i;
+			u32 *tiles = (u32 *)Nitro::func_02061ee4();
+			tiles[((py >> 3) * 32 + (px >> 3)) * 8 + (py & 7)] |= color << ((px & 7) * 4);
+		}
+	}
+}

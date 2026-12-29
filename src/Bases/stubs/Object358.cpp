@@ -404,3 +404,486 @@ extern "C" bool func_ov129_020e34ac(u8 *self)
 	func_ov129_020bf920(self + 0xe50);
 	return true;
 }
+
+extern "C" s32 func_0200e6a4();
+
+class Card358 {
+public:
+	typedef void (Card358::*State)();
+	State state;     // 0x00
+	State prevState; // 0x08
+	State nextState; // 0x10
+	Vec2_32 pos[5];  // 0x18
+	s32 _54;         // 0x54
+	s32 _58;         // 0x58
+	u8 _5c[0x4];
+	s32 _60[5]; // 0x60
+	s32 _74;    // 0x74
+	s32 _78;    // 0x78
+	s32 _7c;    // 0x7c
+	s32 _80;    // 0x80
+	s32 _84;    // 0x84
+	u16 _88;    // 0x88
+	s16 _8a;    // 0x8a
+	s16 _8c;    // 0x8c
+	s16 _8e[5]; // 0x8e
+	s16 _98;    // 0x98
+	s16 _9a;    // 0x9a
+	s32 _9c;    // 0x9c
+	u16 _a0;    // 0xa0
+	s16 _a2;    // 0xa2
+	s16 _a4;    // 0xa4
+	u8 _a6;     // 0xa6
+	u8 _a7;     // 0xa7
+	u8 _a8;     // 0xa8
+	u8 _a9;     // 0xa9
+};
+
+extern "C" void func_ov129_020e266c(Card358 *self);
+extern "C" void func_ov129_020e28b0(Card358 *self, s32 index);
+extern "C" void func_ov129_020e2bfc(Card358 *self, s32 index);
+extern "C" void func_ov129_020e2d44(Card358 *self, s32 index);
+extern "C" void func_ov129_020e2f20(Card358 *self, s32 index);
+extern "C" bool func_0204354c(s16 *value, s16 target, s16 step);
+extern Card358::State data_ov129_02119d8c;
+extern Card358::State data_ov129_02119d84;
+extern Card358::State data_ov129_02119d94;
+extern Card358::State data_ov129_02119d6c;
+extern Card358::State data_ov129_02119e04;
+extern Card358::State data_ov129_02119e14;
+extern Card358::State data_ov129_02119d64;
+extern Card358::State data_ov129_02119d5c;
+extern Card358::State data_ov129_02119d54;
+extern Card358::State data_ov129_02119d4c;
+extern s16 data_ov129_02121ee4;
+extern u16 data_ov129_02121eec[];
+extern u16 data_ov129_02121ee0;
+extern u16 data_ov129_02121ef4[];
+extern s16 data_ov129_02121ee8;
+
+static inline void Grow358(Card358 *self)
+{
+	self->_74++;
+	for (s32 i = 0; i < 5; i++) {
+		if (self->_74 > (5 - i) * 3) {
+			func_020437a4(&self->_60[i], 0x9800, 0x400, 0x200 + i * 0x140);
+		}
+	}
+	func_ov129_020e24c4(self);
+}
+
+extern "C" void func_ov129_020e1798(Card358 *self)
+{
+	if (func_0204354c(&self->_a4, 0, 1)) {
+		self->_a8 = 0;
+		self->_a7 = 1;
+		self->_a2 = 33;
+		self->_58 = 0x1000;
+		self->_9a = 0x900;
+		self->_a9 = 6;
+	} else {
+		(self->*self->nextState)();
+		if (self->_a4 == 48) {
+			if (self->_a9 != 4) {
+				self->_a9 = 3;
+			}
+		}
+	}
+	if (self->_a9 == 6) {
+		Grow358(self);
+	}
+}
+
+extern "C" void func_ov129_020e1d2c(Card358 *self)
+{
+	if (self->state == data_ov129_02119d94) {
+		self->_a7 = 0;
+		self->_8c = 0x60;
+		if (self->_84 == 0) {
+			func_ov130_021232a8(364);
+		}
+		self->state = data_ov129_02119d6c;
+	} else {
+		if (self->state != data_ov129_02119e04) {
+			self->_a4 = 49;
+			self->nextState = self->prevState;
+			func_ov130_021232a8(368);
+		}
+		self->_74 = 0;
+		self->state = data_ov129_02119e14;
+	}
+}
+
+extern "C" void func_ov129_020e1e14(Card358 *self)
+{
+	if (self->state == data_ov129_02119d64) {
+		self->_a7 = 0;
+		self->_8c = 0x60;
+		if (self->_84 == 0) {
+			func_ov130_021232a8(364);
+		}
+		self->state = data_ov129_02119d5c;
+	} else {
+		self->_a9 = 5;
+		self->_74 = 0;
+		self->nextState = self->prevState;
+		self->state = data_ov129_02119d54;
+	}
+}
+
+extern "C" s32 func_ov129_020e1ef4(Card358 *self)
+{
+	s32 result = 0;
+	if (self->_a7 != 0) {
+		if (self->_a2 > 32) {
+			result = 1;
+		} else if (self->_a2 > 16) {
+			self->_a9 = 3;
+			result = 5;
+		} else if (self->_a2 > 0) {
+			result = 4;
+		}
+	} else if (self->state == data_ov129_02119d8c || self->state == data_ov129_02119d84) {
+		if (self->_a4 < 16) {
+			result = 5;
+		} else if (self->_a4 < 32) {
+			result = 4;
+		} else {
+			result = 0;
+		}
+	} else {
+		result = 0;
+	}
+	return result;
+}
+
+extern "C" u32 func_ov129_020e2030(s32 index, s32 mask)
+{
+	bool found = false;
+	for (s32 i = 0; i < data_ov129_02121ee4; i++) {
+		if (index == data_ov129_02121eec[i]) {
+			found = true;
+			break;
+		}
+	}
+	u32 value = (u16)(Wifi::random() & mask);
+	if (found) {
+				value = data_ov129_02121ee0 | (u16)(value & 0xf0);
+	}
+	for (s32 i = 0; i < index; i++) {
+		if (value == data_ov129_02121ef4[i]) {
+			value = (u16)(Wifi::random() & mask);
+			if (found) {
+								value = data_ov129_02121ee0 | (u16)(value & 0xf0);
+			}
+			i = -1;
+		}
+	}
+	data_ov129_02121ef4[index] = value;
+	return value;
+}
+
+extern "C" void func_ov129_020e2124(s32 count)
+{
+	data_ov129_02121ee0 = Wifi::random() & 15;
+	data_ov129_02121ee4 = count;
+	for (s32 i = 0; i < count; i++) {
+		s32 range = data_ov129_02119d38;
+		data_ov129_02121eec[i] = (range * func_0200e6a4()) >> 12;
+		for (s32 j = 0; j < i;) {
+			if (data_ov129_02121eec[j] != data_ov129_02121eec[i]) {
+				j++;
+			} else {
+				s32 max = data_ov129_02119d38;
+				data_ov129_02121eec[i] = (max * func_0200e6a4()) >> 12;
+				j = 0;
+			}
+		}
+	}
+}
+
+extern "C" void func_ov129_020e2bfc(Card358 *self, s32 index)
+{
+	self->_54 = 0xa00;
+	self->_58 = 0xa00;
+	for (s32 i = 0; i < 5; i++) {
+		self->pos[i].x = func_0200e6a4() << 8;
+		self->pos[i].y = func_0200e6a4() * 192;
+		self->_8e[i] = Wifi::random() >> 16;
+	}
+	self->_8a = (self->_8e[0] + self->_8e[1]) >> 1;
+	func_ov129_020e221c((Unk_ov129_e_020d2a54 *)self);
+	func_ov129_020e266c(self);
+	self->_8c = 30;
+	self->_7c = 0;
+	self->_80 = 0x16f;
+	self->state = data_ov129_02119d4c;
+	self->prevState = self->state;
+}
+
+extern "C" void func_ov129_020e3164(Card358 *self, s32 index, s32 arg2)
+{
+	self->_7c = 0;
+	self->_80 = 0;
+	self->_84 = 1;
+	self->_78 = index;
+	self->_a0 = 0;
+	self->_98 = Wifi::random() & 0xfff0;
+	self->_9a = 0x600;
+	self->_a7 = 0;
+	self->_a8 = 0;
+	self->_a9 = 2;
+	self->_9c = arg2;
+	self->_a6 = 1;
+	for (s32 i = 0; i < 5; i++) {
+		self->_60[i] = 0x10000;
+	}
+	self->_88 = func_ov129_020e2030(index, 0xff);
+	switch (data_ov129_02121ee8) {
+	case 0:
+		func_ov129_020e2f20(self, index);
+		break;
+	case 1:
+		func_ov129_020e2d44(self, index);
+		break;
+	case 2:
+		func_ov129_020e2bfc(self, index);
+		break;
+	case 3:
+	default:
+		func_ov129_020e28b0(self, index);
+		break;
+	}
+}
+
+extern Card358::State data_ov129_02119d3c;
+extern Card358::State data_ov129_02119d74;
+extern Card358::State data_ov129_02119da4;
+extern "C" void func_02045c28(Vec2_32 *, s16);
+extern "C" Vec2_32 func_02045fb8(Vec2_32 *, s32 *);
+extern "C" Vec2_32 func_02045ff4(Vec2_32 *, s32 *);
+extern "C" bool func_02045cd0(Vec2_32 *);
+extern "C" void func_02045f14(Vec2_32 *, s32);
+extern "C" s32 func_02043b6c(s32, s32);
+extern "C" s32 FixedDiv(s32, s32);
+extern "C" s32 func_ov130_02123120(s32, s32, s32, s32, s32, s32, s32, s32);
+extern "C" void func_ov129_020e2288(Card358 *self);
+
+static inline s16 Clamp358(s16 value)
+{
+	if (value > 0x2000) {
+		value = 0x2000;
+	} else if (value < -0x2000) {
+		value = -0x2000;
+	}
+	return value;
+}
+
+extern "C" void func_ov129_020e1a98(void *data)
+{
+	Card358 *self = (Card358 *)data;
+	if (self->state == data_ov129_02119d3c && self->_84 == 0) {
+		if (self->_98 < 0 && (s16)(self->_98 + self->_9a) > 0) {
+			func_ov130_021232a8(0x16b);
+		} else if (self->_98 > 0 && (s16)(self->_98 + self->_9a) < 0) {
+			func_ov130_021232a8(0x16a);
+		}
+	}
+	self->_98 += self->_9a;
+}
+
+extern "C" void func_ov129_020e1b4c(void *data)
+{
+	Card358 *self = (Card358 *)data;
+	if (self->_a6 != 0) {
+		s32 step = 0x1000;
+		if (self->_54 < 0xa00) {
+			step >>= 2;
+		}
+		func_02043464(&self->_54, self->_58, step);
+		Vec2_32 move(0, -self->_54);
+		func_02045c28(&move, self->_8e[1]);
+		self->pos[1].x += move.x;
+		self->pos[1].y += move.y;
+		if (self->_a7 != 0) {
+			self->_a2--;
+			if (self->_a2 == 0) {
+				func_ov129_020e1ec8((u8 *)self);
+			}
+		}
+	}
+	if (self->_80 != 0 && self->_84 == 0) {
+		s32 fade = 0;
+		if (self->_a7 != 0) {
+			fade = 500;
+		}
+		self->_7c = func_ov130_02123120(self->_7c, 1, self->_80, 2, 0, fade, 0, 0);
+	} else {
+		self->_7c = 0;
+	}
+	if (self->state != NULL) {
+		(self->*self->state)();
+	}
+	if (self->_a6 != 0) {
+		func_ov129_020e2288(self);
+	}
+}
+
+extern "C" void func_ov129_020e18a4(Card358 *self)
+{
+	func_02043464((s32 *)self->_5c, 0, 0x200);
+	if (func_0204354c(&self->_8c, 0, 1)) {
+		if (self->nextState == data_ov129_02119d74) {
+			self->_a8 = 1;
+			*(s32 *)self->_5c = 0x3000;
+			self->_a7 = 0;
+			self->_a9 = 0;
+		}
+	} else {
+		Vec2_32 offset(0, -0x10000);
+		func_020433f8(&self->_8e[0], (s16)(self->_8a - 0x1000), 0x400);
+		func_02045c28(&offset, self->_8e[0]);
+		{
+			Vec2_32 next = func_02045ff4(&self->pos[1], &offset.x);
+			self->pos[0].x = next.x;
+			self->pos[0].y = next.y;
+		}
+		if (self->_8c & 16) {
+			if (self->_8c < 56) {
+				self->_a9 = 1;
+			}
+		} else {
+			self->_a9 = 0;
+		}
+	}
+}
+
+extern "C" void func_ov129_020e24c4(void *data)
+{
+	Card358 *self = (Card358 *)data;
+	for (s32 i = 4; i >= 1; i--) {
+		s32 j = i - 1;
+		Vec2_32 delta = func_02045fb8(&self->pos[i], &self->pos[j].x);
+		if (func_02045cd0(&delta)) {
+			func_02045f14(&delta, self->_60[i] + i * 0x2000);
+		}
+		s16 angle = -func_02043b6c(delta.x, delta.y);
+		s16 bend = 0;
+		s16 diff = self->_8e[j] - angle;
+		if (diff > 0x2000) {
+			bend = diff - 0x2000;
+			angle = self->_8e[j] - 0x2000;
+		} else if (diff < -0x2000) {
+			bend = diff + 0x2000;
+			angle = self->_8e[j] + 0x2000;
+		}
+		func_02045c28(&delta, bend - (angle - self->_8e[i]));
+		Vec2_32 next = func_02045fb8(&self->pos[i], &delta.x);
+		self->pos[j].x = next.x;
+		self->pos[j].y = next.y;
+	}
+	Vec2_32 offset(0, -0x10000);
+	func_02045c28(&offset, self->_8e[0]);
+	Vec2_32 head = func_02045ff4(&self->pos[1], &offset.x);
+	self->pos[0].x = head.x;
+	self->pos[0].y = head.y;
+}
+
+extern "C" void func_ov129_020e266c(Card358 *self)
+{
+	for (s32 i = 2; i < 5; i++) {
+		s32 j = i - 1;
+		Vec2_32 delta = func_02045fb8(&self->pos[i], &self->pos[j].x);
+		if (func_02045cd0(&delta)) {
+			func_02045f14(&delta, (i * 2 + 16) << 12);
+		}
+		s16 angle = -func_02043b6c(delta.x, delta.y);
+		s16 bend = 0;
+		s16 diff = self->_8e[j] - angle;
+		if (diff > 0x2000) {
+			bend = diff - 0x2000;
+			angle = self->_8e[j] - 0x2000;
+		} else if (diff < -0x2000) {
+			bend = diff + 0x2000;
+			angle = self->_8e[j] + 0x2000;
+		}
+		self->_8e[i] = angle;
+		func_02045c28(&delta, bend - (angle - self->_8e[i]));
+		Vec2_32 next = func_02045ff4(&self->pos[i - 1], &delta.x);
+		self->pos[i].x = next.x;
+		self->pos[i].y = next.y;
+	}
+	Vec2_32 offset(0, -0x10000);
+	self->_8e[0] = self->_8e[1] + (s16)((self->_8e[1] - self->_8e[2]) >> 2);
+	func_02045c28(&offset, self->_8e[0]);
+	Vec2_32 head = func_02045ff4(&self->pos[1], &offset.x);
+	self->pos[0].x = head.x;
+	self->pos[0].y = head.y;
+}
+
+extern "C" void func_ov129_020e2ad4(Card358 *self)
+{
+	u8 walls = func_ov129_020e221c((Unk_ov129_e_020d2a54 *)self);
+	if (walls != 0) {
+		s32 x = self->pos[1].x;
+		s32 y = self->pos[1].y;
+		s32 targetX = x;
+		s32 targetY = y;
+		if (walls | 3) {
+			targetX = 0x80000;
+		}
+		if (walls | 12) {
+			targetY = 0x60000;
+		}
+		s16 turn = func_02043b6c(targetX - x, -(targetY - y)) - self->_8e[0];
+		turn = Clamp358(turn);
+		self->_8a = self->_8e[1] + turn;
+	} else {
+		self->_8c--;
+		if (self->_8c < 0) {
+			self->_8c = ((func_0200e6a4() * 30) >> 12) + 60;
+			s32 targetX = func_0200e6a4() << 8;
+			s32 targetY = func_0200e6a4() * 192;
+			s16 turn = func_02043b6c(targetX - self->pos[1].x, -(targetY - self->pos[1].y)) - self->_8e[0];
+			turn = Clamp358(turn);
+			self->_8a = self->_8e[1] + turn;
+		}
+	}
+}
+
+extern "C" void func_ov129_020e2d44(Card358 *self, s32 index)
+{
+	self->_54 = 0xa00;
+	self->_58 = 0xa00;
+	s32 last = data_ov129_02119d38 - 1;
+	s32 ratio = FixedDiv(index << 12, last << 12);
+	s32 rest = FixedDiv((last - index) << 12, last << 12);
+	s32 margin = (last - 2) * 8;
+	Vec2_32 start(0, 0);
+	start.y = (s32)(((s64)((40 - margin) << 12) * ratio + 0x800) >> 12) +
+	          (s32)(((s64)((margin + 152) << 12) * rest + 0x800) >> 12);
+	if (Wifi::random() & 0x8000000) {
+		self->_8a = -0x4000;
+		start.x = 0x80000;
+		start.x += func_0200e6a4() << 7;
+	} else {
+		self->_8a = 0x4000;
+		start.x = 0x80000;
+		start.x -= func_0200e6a4() << 7;
+	}
+	for (s32 i = 0; i < 5; i++) {
+		self->pos[i].x = start.x;
+		self->pos[i].y = start.y;
+		if (self->_8a < 0) {
+			self->pos[i].x += i * 0x20000;
+		} else {
+			self->pos[i].x -= i * 0x20000;
+		}
+		self->_8e[i] = self->_8a;
+	}
+	func_ov129_020e266c(self);
+	self->_7c = 0;
+	self->_80 = 0x16f;
+	self->state = data_ov129_02119da4;
+	self->prevState = self->state;
+}

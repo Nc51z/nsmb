@@ -6,6 +6,15 @@ extern Object381::StateFunc1 data_ov129_02121c20[];
 extern Object381::StateFunc1 data_ov129_02121c60[];
 
 extern s32 data_ov129_021150f0[];
+extern "C" void func_02044a50(s32);
+extern "C" void func_ov000_020a521c();
+extern "C" void func_ov127_020a6be0();
+struct Unk_Cell381 {
+	u8 flags[2];
+	u8 _rest[190];
+};
+
+extern "C" s32 func_ov127_020a6c18();
 extern "C" bool func_ov129_020b91cc(s32);
 extern "C" void func_ov129_020ba4a8(s32);
 extern "C" bool func_ov130_021232a8(s32);
@@ -21,7 +30,7 @@ void Object381::func_ov129_020ccd94()
 	u8 value = data_020887f0;
 	if (this->_8a8 != 0) {
 		if (this->_8a9 == 0) {
-			if (func_02010f68(value, this->_8b4)) {
+			if (func_02010f68(value, this->_8b0.slot)) {
 				this->_8a4 = 0;
 			} else {
 				this->_8a4++;
@@ -42,7 +51,7 @@ void Object381::func_ov129_020ccd94()
 				this->_8ab ^= 1;
 				func_ov127_02099680(0x1b, this->_8ab);
 			}
-			if (func_02010f68(value, this->_8b4)) {
+			if (func_02010f68(value, this->_8b0.slot)) {
 				this->_8ac = 1;
 			}
 			if (this->_8ac != 0 && this->_8aa == 0) {
@@ -52,7 +61,7 @@ void Object381::func_ov129_020ccd94()
 				func_ov127_02099680(0x1b, this->_8ab);
 			}
 		}
-		if (func_02010f68(value, this->_8bc)) {
+		if (func_02010f68(value, this->_8b8.slot)) {
 			this->func_ov129_020ccf4c();
 		}
 	}
@@ -89,7 +98,7 @@ void Object381::func_ov129_020cd380()
 	if (this->_844 != 0 && this->_840 != 0) {
 		this->_840--;
 		if (this->_840 == 0) {
-			func_02010fd4(this->_8c4, 1);
+			func_02010fd4(this->_8c0.slot, 1);
 		}
 	}
 }
@@ -241,7 +250,7 @@ void Object381::func_ov129_020cdca4()
 			}
 		}
 	}
-	if (func_02010f68(data_020887f0, this->_8b4)) {
+	if (func_02010f68(data_020887f0, this->_8b0.slot)) {
 		this->func_ov129_020cdde4();
 	}
 }
@@ -329,9 +338,9 @@ void Object381::func_ov129_020d0158()
 	this->func_ov129_020cd370();
 	this->func_ov129_020cd0fc();
 	this->func_ov129_020ccf4c();
-	func_02010fd4(this->_8b4, 0);
-	func_02010fd4(this->_8bc, 0);
-	func_02010fd4(this->_8c4, 0);
+	func_02010fd4(this->_8b0.slot, 0);
+	func_02010fd4(this->_8b8.slot, 0);
+	func_02010fd4(this->_8c0.slot, 0);
 	for (s32 i = 0; i < 4; i++) {
 		this->_986[i] = 0xff;
 		this->_97e[i] = 0xffff;
@@ -448,6 +457,26 @@ void *Object381::create()
 // 0x021191a0
 ObjectProfile Object381_Profile = { Object381::create, 381, 381 };
 
+Object381::Object381()
+{
+}
+
+Object381::~Object381()
+{
+	func_ov000_020a521c();
+	if (func_ov127_020a6c18() != 0) {
+		func_ov127_020a6be0();
+	}
+	if (this->_98c != 0) {
+		func_02044a50(this->_98c);
+		this->_98c = 0;
+	}
+	if (this->_990 != 0) {
+		func_02044a50(this->_990);
+		this->_990 = 0;
+	}
+}
+
 Unk_ov129_020ccd58::Unk_ov129_020ccd58()
 {
 }
@@ -503,4 +532,124 @@ extern "C" bool func_ov129_020d03e0(u8 *self)
 	((Object381 *)self)->func_ov129_020cd004();
 	func_ov129_020c16fc(self + 0x8c8);
 	return true;
+}
+
+extern "C" void func_ov127_020996ac(s32);
+extern s32 *data_ov129_02119190[];
+extern s32 *data_ov129_02119180[];
+extern u8 *data_02088854;
+
+extern "C" s32 func_ov129_020ceaec(u8 *self, s32 i, s32 index)
+{
+	u8 *item = self + i * 192;
+	s32 count = 0;
+	u8 *p = item;
+	for (s32 k = 0; k < 2; k++, p++) {
+		if (p[0x160] != 0) {
+			count++;
+		}
+	}
+	s32 found = 0;
+	for (s32 k = 0; k < count; k++, item++) {
+		if (k == index) {
+			break;
+		}
+		if (item[0x160] != 0) {
+			found++;
+		}
+	}
+	return data_ov129_02119190[count][found];
+}
+
+extern "C" s32 func_ov129_020ceb70(u8 *self, s32 i, s32 index)
+{
+	u8 *item = self + i * 192;
+	s32 count = 0;
+	u8 *p = item;
+	for (s32 k = 0; k < 2; k++, p++) {
+		if (p[0x160] != 0) {
+			count++;
+		}
+	}
+	s32 found = 0;
+	for (s32 k = 0; k < count; k++, item++) {
+		if (k == index) {
+			break;
+		}
+		if (item[0x160] != 0) {
+			found++;
+		}
+	}
+	return data_ov129_02119180[count][found];
+}
+
+extern "C" void func_ov129_020cebf4(u8 *self, s32 i)
+{
+	Unk_Cell381 *item = (Unk_Cell381 *)(self + 0x160) + i;
+	s32 count = 0;
+	for (s32 k = 0; k < 2; k++) {
+		if (item->flags[k] != 0) {
+			count++;
+		}
+	}
+	if (count != 1) {
+		func_ov130_021232a8(184);
+		return;
+	}
+	((Object381 *)self)->func_ov129_020ccf4c();
+	func_ov127_020996ac(27);
+	func_ov130_021232a8(185);
+	u8 *raw = self + i * 192;
+	raw[0x178] = 4;
+	raw[0x17b] = 3;
+	*(s32 *)(raw + 0xc8) = -0x1000;
+	*(u16 *)(raw + 0x14e) = 0;
+}
+
+extern "C" void func_ov129_020cea10(u8 *self)
+{
+	for (s32 i = 0; i < 4; i++, self += 192) {
+		if (data_02088854[i] & 2) {
+			self[0x17e] = 0;
+			for (s32 k = 0; k < 2; k++) {
+				self[0x172 + k] = 0;
+				self[0x160 + k] = 1;
+				self[0x163 + k] = 1;
+			}
+			for (s32 k = 0; k < 2; k++) {
+				u8 *entry = self + k * 4;
+				*(s32 *)(entry + 0xe8) = 0;
+				*(s32 *)(entry + 0xf4) = -0x10000;
+				*(s32 *)(entry + 0x130) = 0;
+				*(s32 *)(entry + 0x13c) = 0;
+				*(s32 *)(entry + 0xd0) = *(s32 *)(self + 0xc0) + *(s32 *)(entry + 0xe8);
+				*(s32 *)(entry + 0xdc) = *(s32 *)(self + 0xc4) + *(s32 *)(entry + 0xf4);
+				*(s32 *)(entry + 0x118) = 0xb00;
+				*(s32 *)(entry + 0x118) = 0xc00;
+			}
+			self[0x17b] = 1;
+			self[0x17c] = 0;
+			*(u16 *)(self + 0x14c) = 0;
+		}
+	}
+}
+
+extern "C" void func_ov129_020ce818(u8 *self, s32 i, s32 k)
+{
+	u8 *state = self + 0x166 + i * 192;
+	if (state[k] == 0) {
+		return;
+	}
+	u16 *timers = (u16 *)(self + 0x152 + i * 192);
+	timers[k]++;
+	if (timers[k] < 3) {
+		return;
+	}
+	timers[k] = 0;
+	state[k]++;
+	if (state[k] >= 4) {
+		self[i * 192 + k + 0x160] = 0;
+		self[i * 192 + k + 0x163] = 0;
+		state[k] = 0;
+	}
 }

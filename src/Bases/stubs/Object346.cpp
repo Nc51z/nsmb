@@ -124,3 +124,29 @@ extern "C" void func_ov128_020d4eec(s32 a, s32 b)
 	data_ov128_02105ee0 = b;
 	data_ov128_02105edc = 0;
 }
+
+extern "C" void func_ov128_020d4c0c(void *);
+
+extern "C" void func_ov128_020d4d90()
+{
+	Unk_ov128_020d4d78_Node *node = data_ov128_02105ed4;
+	while (node != NULL) {
+		((Unk_ov128_020d4bb4 *)node)->func_ov128_020d4bb4();
+		node = node->next;
+	}
+}
+
+extern "C" void func_ov128_020d4dc0()
+{
+	for (s32 i = 0; i < data_ov128_02105ee0; i++) {
+		func_ov128_020d4c0c((u8 *)data_ov128_02105ed8 + i * 0x30);
+	}
+}
+
+extern "C" void func_ov128_020d4e18()
+{
+	for (s32 i = 0; i < data_ov128_02105ee0; i++) {
+		*(u16 *)((u8 *)data_ov128_02105ed8 + i * 0x30 + 0x2c) = 0;
+	}
+	data_ov128_02105ed4 = NULL;
+}

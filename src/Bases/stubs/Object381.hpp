@@ -116,12 +116,10 @@ public:
 	u8 _8aa; // 0x8aa
 	u8 _8ab; // 0x8ab
 	u8 _8ac; // 0x8ac
-	u8 _pad_8ad[0x7];
-	s32 _8b4; // 0x8b4
-	u8 _pad_8b8[0x4];
-	s32 _8bc; // 0x8bc
-	u8 _pad_8c0[0x4];
-	s32 _8c4; // 0x8c4
+	u8 _pad_8ad[0x3];
+	SlotHandle _8b0; // 0x8b0
+	SlotHandle _8b8; // 0x8b8
+	SlotHandle _8c0; // 0x8c0
 	u8 _pad_8c8[0x8f];
 	u8 _957; // 0x957
 	u8 _pad_958[0x20];
@@ -129,14 +127,16 @@ public:
 	u16 _97c; // 0x97c
 	u16 _97e[4]; // 0x97e
 	u8 _986[4]; // 0x986
-	u8 _pad_98a[0xa];
+	u8 _pad_98a[0x2];
+	s32 _98c; // 0x98c
+	s32 _990; // 0x990
 	u8 _994; // 0x994
 	u8 _995; // 0x995
 	u8 _pad_996[0x2];
 
 	static void *create();
 	Object381();
-	inline ~Object381() {};
+	virtual ~Object381();
 
 	void func_ov129_020ccd94();
 	void func_ov129_020ccef0();

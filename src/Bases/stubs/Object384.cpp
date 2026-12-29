@@ -503,7 +503,7 @@ typedef void (Unk_State384::*Unk_State384Func)();
 #define STATE(offset) (*(Unk_State384Func *)((u8 *)self + (offset)))
 #define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
 
-extern s32 data_ov130_0213acf4;
+extern volatile s32 data_ov130_0213acf4;
 extern s32 data_ov130_0213acf8;
 extern u8 data_ov130_0213ad34[][0x300];
 extern s32 data_ov130_02139600;
@@ -672,4 +672,22 @@ extern "C" bool func_ov129_020ea888(u8 *self)
 	func_ov129_020bf920(self + 0x504);
 	func_ov129_020bf920(self + 0x610);
 	return true;
+}
+
+extern u8 data_027e0000[];
+
+extern "C" void func_ov129_020e7800()
+{
+	*(vu32 *)((u32)&data_027e0000 + 0x3ff8) |= 2;
+	s32 line = *(vu16 *)0x4000006 + 1;
+	if (line >= 192) {
+		func_ov129_020e78a0();
+		return;
+	}
+	if (line > 192) {
+		return;
+	}
+	if (*(vu16 *)0x4000004 & 2) {
+		Nitro::func_02066eac(&data_ov130_0213ad34[data_ov130_0213acf4][line * 4], (void *)0x4000040, 4);
+	}
 }
