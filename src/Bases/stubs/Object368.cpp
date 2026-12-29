@@ -274,7 +274,8 @@ extern "C" void func_ov129_020d49dc(void *ptr)
 {
 	u8 *self = (u8 *)ptr;
 	Unk_ov129_020d49dc_View *view = (Unk_ov129_020d49dc_View *)self;
-	for (s32 n = 0; n < view->count;) {
+	s32 n = 0;
+	do {
 		for (s32 i = 0; i < 8; i++) {
 			if (n == view->order[i]) {
 				(((Unk_State368 *)self)->*data_ov129_02121d70[view->cards[i].state])(i);
@@ -283,5 +284,5 @@ extern "C" void func_ov129_020d49dc(void *ptr)
 				break;
 			}
 		}
-	}
+	} while (n < view->count);
 }

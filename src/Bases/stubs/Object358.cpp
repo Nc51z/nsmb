@@ -366,12 +366,14 @@ extern "C" void func_ov129_020e19e0(Unk_ov129_func_ov129_020e16f4_View *self)
 		self->mode = 4;
 		self->_a2 = 120;
 		self->next = self->state;
-		return;
-	}
-	(((Unk_State358 *)self)->*self->state)();
-	if (self->timer == 48 && self->_84 == 0) {
-		func_ov130_021232a8(0x16d);
-		self->mode = 3;
+	} else {
+		(((Unk_State358 *)self)->*self->state)();
+		if (self->timer == 48) {
+			if (self->_84 == 0) {
+				func_ov130_021232a8(0x16d);
+				self->mode = 3;
+			}
+		}
 	}
 }
 
