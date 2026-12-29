@@ -381,7 +381,7 @@ struct Unk_ov128_020d3d34_Board {
 	Unk_ov128_func_ov128_020d1c68_Item items[1]; // 0x2538
 };
 
-extern "C" void func_ov128_020d3d34(u8 *self)
+extern "C" bool func_ov128_020d3d34(u8 *self)
 {
 	data_ov128_02105d20 += 0x800;
 	Unk_ov128_020d3d34_Board *board = (Unk_ov128_020d3d34_Board *)self;
@@ -394,4 +394,5 @@ extern "C" void func_ov128_020d3d34(u8 *self)
 	}
 	func_ov128_020d12e8();
 	func_ov128_020d0fd4(self + 0x2530);
+	return true;
 }
