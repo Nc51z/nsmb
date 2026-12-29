@@ -4333,7 +4333,9 @@ extern "C" void func_ov129_020c28a4(Unk_ov129_020c28a4 *self)
 			self->_048 = (s32)(((s64)self->_058 * 0xc00 + 0x800) >> 12);
 			data_ov129_02121b10 = 0;
 		}
-		self->_044 = (s32)(((s64)self->_060 * ((func_0200e6a4() - 0x800) * 2) + 0x800) >> 12);
+		s32 scale = self->_060;
+
+		self->_044 = (s32)(((s64)((func_0200e6a4() - 0x800) * 2) * scale + 0x800) >> 12);
 		self->model.setAnimation(data_ov129_02121ae0, 0, 0x40000000, 0x800, 0);
 		self->prevPosition = self->position;
 		((Unk_ov129_020c17e4 *)self)->func_ov129_020c393c(0x1000);
@@ -4414,4 +4416,250 @@ extern "C" void func_ov129_020babf4(Unk_ov129_020ba4b8 *self)
 	}
 	func_ov129_showResult(self);
 	self->_008 = data_ov129_02118580;
+}
+
+static inline bool func_ov129_isInside(s32 x, s32 y, s32 left, s32 top, s32 right, s32 bottom)
+{
+	return x >= left && x < right && y >= top && y < bottom;
+}
+
+struct Unk_ov129_020c69f4 {
+	u8 _pad_000[0xc4];
+	Vec2_32 position[4]; // 0x0c4
+	u8 _pad_0f4[0x240];
+	s32 charge[4]; // 0x334
+	u8 pushed[4];  // 0x344
+	u8 pushing[4]; // 0x348
+	u8 side[4];    // 0x34c
+};
+
+extern "C" void func_ov129_020c69f4(Unk_ov129_020c69f4 *self)
+{
+	s32 i;
+
+	for (i = 0; i < 4; i++) {
+		self->pushed[i] = 0;
+	}
+	for (i = 0; i < 4; i++) {
+		if (!(data_02088854[i] & 2)) {
+			continue;
+		}
+
+		bool tapped = data_0208b4c8[i].pressed && data_0208b4c8[i].triggered;
+
+		if (tapped) {
+			self->pushing[i] = 0;
+			self->charge[i] = 0;
+		}
+		if (data_0208b4c8[i].pressed) {
+			s32 x = data_0208b4c8[i].x;
+			s32 y = data_0208b4c8[i].y;
+
+			if (func_ov129_isInside(x, y, 0, 64, 16, 128) || func_ov129_isInside(x, y, 240, 64, 256, 128)) {
+				if (self->charge[i] < 5) {
+					self->charge[i]++;
+				} else {
+					for (s32 j = 0; j < 4; j++) {
+						if (self->position[j].y < -16) {
+							if (self->side[i] == 1) {
+								self->pushed[j] = 1;
+							}
+						} else {
+							if (self->side[i] == 0) {
+								self->pushed[j] = 1;
+							}
+						}
+					}
+					self->pushing[i] = 1;
+				}
+			} else {
+				self->pushing[i] = 0;
+				self->charge[i] = 0;
+			}
+		} else {
+			self->charge[i] = 0;
+		}
+	}
+}
+
+extern s32 data_ov129_02121b08;
+extern s32 data_ov129_0211891c[2];
+extern "C" void func_ov129_02113994(Vec2_32, s16);
+
+extern "C" void func_ov129_020c2a88(Unk_ov129_020c28a4 *self)
+{
+	if (--self->timer == 0) {
+		s16 amount;
+
+		data_ov129_02121b08--;
+		if (self->position.y > 0) {
+			func_02043464(&data_ov129_0211891c[1], 0, 1);
+			amount = 2 - data_ov129_0211891c[1];
+		} else {
+			func_02043464(&data_ov129_0211891c[0], 0, 1);
+			amount = 2 - data_ov129_0211891c[0];
+		}
+		func_ov130_021232a8(0xf5);
+		((Unk_ov129_Virt *)self)->v4();
+		*(s32 *)((u8 *)self + 0x88) = 0;
+
+		Vec2_32 target = func_ov129_020c18e4((s16 *)self);
+		if (target.y >= 0) {
+			target.y = 0xc0000;
+		} else {
+			target.y = -0xd0000 - func_ov127_02099ae0();
+		}
+		func_ov129_02113994(target, amount);
+		func_ov129_020c2a0c((Unk_ov129_Thrown *)self);
+	} else {
+		self->_044 = (s32)(((s64)self->_044 * 0xc00 + 0x800) >> 12);
+		if (self->position.x < -0x6c000) {
+			self->position.x = -0x6c000;
+		} else if (self->position.x > 0x6c000) {
+			self->position.x = 0x6c000;
+		}
+	}
+}
+
+struct Unk_ov129_020c8f64 {
+	u8 _pad_000[0x128];
+	s32 players; // 0x128
+	s32 state;   // 0x12c
+	u8 _130;     // 0x130
+	u8 _131;     // 0x131
+	u8 _pad_132[0x172];
+	s32 _2a4[4]; // 0x2a4
+	s32 _2b4[4]; // 0x2b4
+	u8 _pad_2c4[0x58];
+	s32 _31c; // 0x31c
+	s32 _320; // 0x320
+	u8 _pad_324[0x8];
+	s32 _32c; // 0x32c
+	u8 _pad_330[0x14];
+	u8 pushed[4]; // 0x344
+};
+
+extern "C" void func_ov129_020c6b74(Unk_ov129_020c8f64 *self);
+extern "C" void func_ov129_020c7794(Unk_ov129_020c8f64 *self, s32 player);
+extern "C" void func_ov129_020c8630(void *self);
+extern "C" void func_ov129_020b91cc(s32);
+
+extern "C" bool func_ov129_020c8f64(Unk_ov129_020c8f64 *self)
+{
+	switch (self->state) {
+	case 0:
+		func_ov129_020c8630(self);
+		self->state = 1;
+		// fallthrough
+	case 1:
+		func_ov129_020c69f4((Unk_ov129_020c69f4 *)self);
+		func_ov129_020c6b74(self);
+		if (self->_131 == 1) {
+			self->_31c = 60;
+			self->state = 2;
+		}
+		for (s32 i = 0; i < self->players; i++) {
+			if (self->pushed[i] == 1) {
+				self->_2b4[i] += 200;
+			} else {
+				self->_2b4[i] += self->_2a4[i];
+			}
+
+			s32 steps = self->_2b4[i] / 32;
+			self->_2b4[i] &= 31;
+			for (s32 j = 0; j < steps; j++) {
+				if (self->state != 1) {
+					break;
+				}
+				func_ov129_020c7794(self, i);
+			}
+		}
+		if (self->_320 > 0) {
+			self->_320--;
+		}
+		break;
+	case 2:
+		for (s32 i = 0; i < 4; i++) {
+			self->pushed[i] = 0;
+		}
+		if (self->_31c > 0) {
+			self->_31c--;
+		}
+		if (self->_31c == 0) {
+			if (self->_130 == 1) {
+				func_ov129_020b91cc(9);
+			} else {
+				func_ov129_020b91cc(11);
+			}
+			self->state = 3;
+		}
+		break;
+	case 3:
+		if (self->_32c > 0) {
+			self->_32c--;
+		}
+		func_ov129_020bd48c((s32)self + 0x36c);
+		break;
+	}
+	return true;
+}
+
+extern s32 data_ov129_02118744;
+extern s32 data_ov129_02118754;
+extern u8 data_ov129_021219dc;
+extern "C" void func_ov129_020bf08c(void *);
+extern "C" void func_ov129_020be8e0(void *);
+
+static inline s32 func_ov129_abs(s32 value)
+{
+	return value < 0 ? -value : value;
+}
+
+extern "C" void func_ov129_020be684(Unk_ov129_Cursor *object)
+{
+	u8 *self = (u8 *)object;
+	s32 player = *(s32 *)(self + 0x58);
+	bool tapped = data_0208b4c8[player].pressed && data_0208b4c8[player].triggered;
+
+	if (tapped) {
+		s32 x = *(s16 *)(self + 0x48);
+		s32 y = *(s16 *)(self + 0x4a) - 32;
+
+		if (func_ov129_abs(x - data_0208b4c8[player].x) < 24 && func_ov129_abs(y - data_0208b4c8[player].y) < 38) {
+			func_0204354c((s16 *)(self + 0x44), 0, 16);
+		}
+	}
+
+	s32 pos = *(s32 *)(self + 0x1c);
+	if (pos < -0x6c000) {
+		pos = -0x6c000;
+	} else if (pos > 0x6c000) {
+		pos = 0x6c000;
+	}
+	*(s32 *)(self + 0x1c) = pos;
+
+	if (*(u16 *)(self + 0x14) == 1) {
+		*(u16 *)(self + 0x14) = 0;
+		*(s32 *)(self + 0x30) = data_ov129_02118744;
+		((Unk_ov129_020bde34 *)self)->func_ov129_020befc0();
+		return;
+	}
+	if (func_0204354c((s16 *)(self + 0x44), 0, 1)) {
+		*(u16 *)(self + 0x14) = 0;
+		if (*(s32 *)(self + 0x30) > 0) {
+			func_ov129_020bf300(self);
+			func_ov129_020bf08c(self);
+		} else {
+			func_ov129_020bed5c(self);
+			func_ov129_020be8e0(self);
+		}
+		return;
+	}
+	if (*(s16 *)(self + 0x4a) >= data_ov129_02118754) {
+		if (data_ov129_021219dc == 0) {
+			func_ov129_020be580(object);
+		} else {
+			func_ov129_020be43c(object);
+		}
+	}
 }
