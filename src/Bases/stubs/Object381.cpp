@@ -6,6 +6,10 @@ extern Object381::StateFunc1 data_ov129_02121c20[];
 extern Object381::StateFunc1 data_ov129_02121c60[];
 
 extern s32 data_ov129_021150f0[];
+extern "C" void func_02044a50(s32);
+extern "C" void func_ov000_020a521c();
+extern "C" void func_ov127_020a6be0();
+extern "C" s32 func_ov127_020a6c18();
 extern "C" bool func_ov129_020b91cc(s32);
 extern "C" void func_ov129_020ba4a8(s32);
 extern "C" bool func_ov130_021232a8(s32);
@@ -21,7 +25,7 @@ void Object381::func_ov129_020ccd94()
 	u8 value = data_020887f0;
 	if (this->_8a8 != 0) {
 		if (this->_8a9 == 0) {
-			if (func_02010f68(value, this->_8b4)) {
+			if (func_02010f68(value, this->_8b0.slot)) {
 				this->_8a4 = 0;
 			} else {
 				this->_8a4++;
@@ -42,7 +46,7 @@ void Object381::func_ov129_020ccd94()
 				this->_8ab ^= 1;
 				func_ov127_02099680(0x1b, this->_8ab);
 			}
-			if (func_02010f68(value, this->_8b4)) {
+			if (func_02010f68(value, this->_8b0.slot)) {
 				this->_8ac = 1;
 			}
 			if (this->_8ac != 0 && this->_8aa == 0) {
@@ -52,7 +56,7 @@ void Object381::func_ov129_020ccd94()
 				func_ov127_02099680(0x1b, this->_8ab);
 			}
 		}
-		if (func_02010f68(value, this->_8bc)) {
+		if (func_02010f68(value, this->_8b8.slot)) {
 			this->func_ov129_020ccf4c();
 		}
 	}
@@ -89,7 +93,7 @@ void Object381::func_ov129_020cd380()
 	if (this->_844 != 0 && this->_840 != 0) {
 		this->_840--;
 		if (this->_840 == 0) {
-			func_02010fd4(this->_8c4, 1);
+			func_02010fd4(this->_8c0.slot, 1);
 		}
 	}
 }
@@ -241,7 +245,7 @@ void Object381::func_ov129_020cdca4()
 			}
 		}
 	}
-	if (func_02010f68(data_020887f0, this->_8b4)) {
+	if (func_02010f68(data_020887f0, this->_8b0.slot)) {
 		this->func_ov129_020cdde4();
 	}
 }
@@ -329,9 +333,9 @@ void Object381::func_ov129_020d0158()
 	this->func_ov129_020cd370();
 	this->func_ov129_020cd0fc();
 	this->func_ov129_020ccf4c();
-	func_02010fd4(this->_8b4, 0);
-	func_02010fd4(this->_8bc, 0);
-	func_02010fd4(this->_8c4, 0);
+	func_02010fd4(this->_8b0.slot, 0);
+	func_02010fd4(this->_8b8.slot, 0);
+	func_02010fd4(this->_8c0.slot, 0);
 	for (s32 i = 0; i < 4; i++) {
 		this->_986[i] = 0xff;
 		this->_97e[i] = 0xffff;
@@ -447,6 +451,26 @@ void *Object381::create()
 
 // 0x021191a0
 ObjectProfile Object381_Profile = { Object381::create, 381, 381 };
+
+Object381::Object381()
+{
+}
+
+Object381::~Object381()
+{
+	func_ov000_020a521c();
+	if (func_ov127_020a6c18() != 0) {
+		func_ov127_020a6be0();
+	}
+	if (this->_98c != 0) {
+		func_02044a50(this->_98c);
+		this->_98c = 0;
+	}
+	if (this->_990 != 0) {
+		func_02044a50(this->_990);
+		this->_990 = 0;
+	}
+}
 
 Unk_ov129_020ccd58::Unk_ov129_020ccd58()
 {

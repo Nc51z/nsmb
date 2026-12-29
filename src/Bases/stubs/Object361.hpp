@@ -68,7 +68,7 @@ public:
 
 	static void *create();
 	Object361();
-	inline ~Object361() {};
+	virtual ~Object361();
 
 	bool func_ov129_02105ae0();
 	void func_ov129_02105b84();
