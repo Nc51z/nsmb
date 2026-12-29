@@ -1364,6 +1364,21 @@ struct Unk_ov129_Virt {
 	virtual bool v20(s32);
 };
 
+// Same vtable slot seen with fewer parameters
+struct Unk_ov129_Virt1 {
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	virtual void v3(const Vec2_32 &pos);
+};
+
+struct Unk_ov129_Virt2 {
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	virtual void v3(Vec2_32 pos, s16 a);
+};
+
 struct Unk_ov129_Draw2 {
 	Vec2_32 pos;
 	s16 a;
@@ -1476,7 +1491,7 @@ extern "C" void func_ov129_020bd100(Unk_ov129_Entry10 *entries, s32 index)
 
 extern "C" void func_ov129_020bf8a4(Unk_ov129_Virt *self, const Unk_ov129_Draw2 *draw)
 {
-	self->v3(draw->pos, draw->a, 0);
+	((Unk_ov129_Virt2 *)self)->v3(draw->pos, draw->a);
 }
 
 extern "C" void func_ov129_020bbea0(Unk_ov129_Virt *self, const Unk_ov129_Draw2 *draw)
@@ -1538,7 +1553,7 @@ extern "C" void func_ov129_020c1894(u8 *self)
 	}
 	Nitro::func_0205a010(*(Ns3dModelData **)(self + 0xf4), 0x7fff);
 	Nitro::func_02059fd0(*(Ns3dModelData **)(self + 0xf4), 0x43ff);
-	((Unk_ov129_Virt *)(self + 0x9c))->v3(*(Vec2_32 *)&data_ov129_02114fdc, 0, 0);
+	((Unk_ov129_Virt1 *)(self + 0x9c))->v3(*(Vec2_32 *)&data_ov129_02114fdc);
 }
 
 extern "C" void func_ov129_020c3048(u8 *self)
