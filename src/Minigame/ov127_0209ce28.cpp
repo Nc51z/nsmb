@@ -2046,3 +2046,58 @@ Unk_ov127_020a4bb0::~Unk_ov127_020a4bb0()
 	data_ov127_020b8780 = NULL;
 	data_ov127_020b877c = NULL;
 }
+
+namespace Nitro { void Math_func_01ffbcac(const Vec3_32s *, const Mat4x3 *, Vec3_32s *); }
+
+struct Unk_ov127_Camera {
+	u8 mtx[0x30]; // 0x000, Mat4x3
+	u8 _pad_030[0x94];
+	s16 fov; // 0x0c4
+};
+
+struct Unk_ov127_VecS16 {
+	s16 x;
+	s16 y;
+};
+
+static inline s32 func_ov127_mul(s32 value, s64 factor)
+{
+	return (s32)((value * factor + 0x800) >> 12);
+}
+
+extern "C" void func_ov127_0209ce28(void *object, void *pos, void *out)
+{
+	Unk_ov127_Camera *camera = (Unk_ov127_Camera *)object;
+	const Vec3_32s *position = (const Vec3_32s *)pos;
+	Unk_ov127_VecS16 *screen = (Unk_ov127_VecS16 *)out;
+	Vec3_32s view;
+
+	Nitro::Math_func_01ffbcac(position, (const Mat4x3 *)camera, &view);
+
+	s32 slope = FixedDiv(_FixedSin(camera->fov), _FixedCos(camera->fov));
+	s32 height = (s32)(((s64)slope * -view.z + 0x800) >> 12);
+
+	screen->y = -((func_ov127_mul(FixedDiv(view.y, height), 0x5f800) - 0x5f800) >> 12);
+
+	s32 width = func_ov127_mul(height, 0x1555);
+
+	screen->x = (func_ov127_mul(FixedDiv(view.x, width), 0x7f800) + 0x7f800) >> 12;
+}
+
+extern "C" void func_ov127_0209cf5c(void *object, void *pos, s32 *x, s32 *y)
+{
+	Unk_ov127_Camera *camera = (Unk_ov127_Camera *)object;
+	const Vec3_32s *position = (const Vec3_32s *)pos;
+	Vec3_32s view;
+
+	Nitro::Math_func_01ffbcac(position, (const Mat4x3 *)camera, &view);
+
+	s32 slope = FixedDiv(_FixedSin(camera->fov), _FixedCos(camera->fov));
+	s32 height = (s32)(((s64)slope * -view.z + 0x800) >> 12);
+
+	*y = -((func_ov127_mul(FixedDiv(view.y, height), 0x5f800) - 0x5f800) >> 12);
+
+	s32 width = func_ov127_mul(height, 0x1555);
+
+	*x = (func_ov127_mul(FixedDiv(view.x, width), 0x7f800) + 0x7f800) >> 12;
+}
