@@ -72,3 +72,7 @@ extern "C" void func_ov128_020d54e4(u8 *self)
 	*(u16 *)(self + 0x3cec) = 0xf0;
 	*(Unk_Leaf::Func *)(self + 0x2eac) = data_ov128_020ff388;
 }
+
+Unk_ov128_020d59f8::~Unk_ov128_020d59f8()
+{
+}

@@ -428,3 +428,11 @@ void *Object375::create()
 
 // 0x0211ad68
 ObjectProfile Object375_Profile = { Object375::create, 375, 375 };
+
+Unk_ov129_020fc7b0::~Unk_ov129_020fc7b0()
+{
+}
+
+Unk_ov129_020fc778::~Unk_ov129_020fc778()
+{
+}

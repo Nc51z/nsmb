@@ -464,3 +464,11 @@ void *Object355::create()
 
 // 0x02100c00
 ObjectProfile Object355_Profile = { Object355::create, 355, 355 };
+
+Unk_ov128_020f7940::Unk_ov128_020f7940()
+{
+}
+
+Unk_ov128_020f7954::Unk_ov128_020f7954()
+{
+}

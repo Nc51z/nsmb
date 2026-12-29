@@ -322,3 +322,7 @@ void *Object361::create()
 
 // 0x0211b510
 ObjectProfile Object361_Profile = { Object361::create, 361, 361 };
+
+Unk_ov129_02102f54::Unk_ov129_02102f54()
+{
+}

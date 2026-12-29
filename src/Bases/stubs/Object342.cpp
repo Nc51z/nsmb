@@ -516,3 +516,7 @@ void *Object342::create()
 
 // 0x020ffbb0
 ObjectProfile Object342_Profile = { Object342::create, 342, 342 };
+
+Unk_ov128_020dcb94::Unk_ov128_020dcb94() : _04(0), _08(0)
+{
+}

@@ -404,3 +404,7 @@ void *Object341::create()
 
 // 0x020ff560
 ObjectProfile Object341_Profile = { Object341::create, 341, 341 };
+
+Unk_ov128_020d59f8::Unk_ov128_020d59f8()
+{
+}

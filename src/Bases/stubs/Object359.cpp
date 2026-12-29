@@ -33,3 +33,15 @@ void *Object359::create()
 
 // 0x02119f30
 ObjectProfile Object359_Profile = { Object359::create, 359, 359 };
+
+Unk_ov129_020e4128::Unk_ov129_020e4128()
+{
+}
+
+Unk_ov129_020e4160::Unk_ov129_020e4160()
+{
+}
+
+Unk_ov129_020e55e0::~Unk_ov129_020e55e0()
+{
+}

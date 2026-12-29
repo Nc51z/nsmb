@@ -54,3 +54,11 @@ extern "C" void func_ov129_02114870(u8 *self)
 	*(s32 *)(self + 0x29f4) = 0x1000;
 	*(Unk_Leaf::Func *)(self + 0xf04) = data_ov129_0211ba54;
 }
+
+Unk_ov129_02114efc::~Unk_ov129_02114efc()
+{
+}
+
+Unk_ov129_02114ec0::~Unk_ov129_02114ec0()
+{
+}

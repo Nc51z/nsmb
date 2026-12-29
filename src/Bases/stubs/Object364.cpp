@@ -98,3 +98,7 @@ void *Object364::create()
 
 // 0x02119c9c
 ObjectProfile Object364_Profile = { Object364::create, 364, 364 };
+
+Unk_ov129_020e0a18::~Unk_ov129_020e0a18()
+{
+}

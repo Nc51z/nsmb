@@ -4,24 +4,6 @@
 #include "../../system/SlotHandle.hpp"
 #include "../../AAA.hpp"
 
-class Unk_ov129_020fc7b0 {
-public:
-	u8 _pad_000[0x30];
-
-	Unk_ov129_020fc7b0();
-	~Unk_ov129_020fc7b0();
-};
-NTR_SIZE_GUARD(Unk_ov129_020fc7b0, 0x30);
-
-class Unk_ov129_020fc778 {
-public:
-	u8 _pad_000[0x30];
-
-	Unk_ov129_020fc778();
-	~Unk_ov129_020fc778();
-};
-NTR_SIZE_GUARD(Unk_ov129_020fc778, 0x30);
-
 // MainProfileTable slot 375  |  ov129  |  profile @ 0x0211ad68
 struct Object375_5e4 {
 	s32 _00; // 0x00

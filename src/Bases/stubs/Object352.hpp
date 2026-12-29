@@ -4,23 +4,6 @@
 #include "../../Minigame/MGActor.hpp"
 #include "../../AAA.hpp"
 
-class Unk_ov128_020ee598 {
-public:
-	u8 _pad_000[0x30];
-
-	Unk_ov128_020ee598();
-	~Unk_ov128_020ee598();
-};
-NTR_SIZE_GUARD(Unk_ov128_020ee598, 0x30);
-
-class Unk_ov128_020ecba0 {
-public:
-	u8 _pad_000[0x44];
-
-	Unk_ov128_020ecba0();
-};
-NTR_SIZE_GUARD(Unk_ov128_020ecba0, 0x44);
-
 // MainProfileTable slot 352  |  ov128  |  profile @ 0x021006fc
 class Unk_ov128_020eca9c {
 public:

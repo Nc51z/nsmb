@@ -304,3 +304,7 @@ void *Object347::create()
 
 // 0x02100828
 ObjectProfile Object347_Profile = { Object347::create, 347, 347 };
+
+Unk_ov128_020ee598::Unk_ov128_020ee598()
+{
+}

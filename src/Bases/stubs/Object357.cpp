@@ -131,3 +131,11 @@ extern "C" void func_ov128_020f626c(u8 *self)
 {
 	*(Unk_Leaf::Func *)(self + 0x3734) = data_ov128_02100a0c;
 }
+
+Unk_ov128_020f7954::~Unk_ov128_020f7954()
+{
+}
+
+Unk_ov128_020f7940::~Unk_ov128_020f7940()
+{
+}

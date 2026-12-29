@@ -117,3 +117,11 @@ void *Object366::create()
 
 // 0x0211a460
 ObjectProfile Object366_Profile = { Object366::create, 366, 366 };
+
+Unk_ov129_020ead20::Unk_ov129_020ead20()
+{
+}
+
+Unk_ov129_020ead58::Unk_ov129_020ead58()
+{
+}

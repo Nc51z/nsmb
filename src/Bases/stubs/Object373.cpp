@@ -102,3 +102,7 @@ extern "C" void func_ov129_02102c3c(u8 *self)
 	func_ov129_020bcec4((s32)self, (s32)(self + 0x68), 0x10);
 	func_ov129_02102a48((s32)self, (s32)(self + 0x74), 0x10);
 }
+
+Unk_ov129_02102f54::~Unk_ov129_02102f54()
+{
+}

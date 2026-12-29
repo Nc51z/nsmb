@@ -491,3 +491,7 @@ void *Object369::create()
 
 // 0x0211a948
 ObjectProfile Object369_Profile = { Object369::create, 369, 369 };
+
+Unk_ov129_020f0ab8::Unk_ov129_020f0ab8() : _04(0), _08(0)
+{
+}

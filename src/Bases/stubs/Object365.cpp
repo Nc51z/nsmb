@@ -461,3 +461,7 @@ void *Object365::create()
 
 // 0x02119ba0
 ObjectProfile Object365_Profile = { Object365::create, 365, 365 };
+
+Unk_ov129_020dbc48::Unk_ov129_020dbc48()
+{
+}

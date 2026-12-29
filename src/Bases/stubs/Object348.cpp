@@ -380,3 +380,11 @@ void *Object348::create()
 
 // 0x020ff0e0
 ObjectProfile Object348_Profile = { Object348::create, 348, 348 };
+
+Unk_ov128_020ce2b4::Unk_ov128_020ce2b4()
+{
+}
+
+Unk_ov128_020ce280::Unk_ov128_020ce280()
+{
+}

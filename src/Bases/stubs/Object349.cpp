@@ -47,3 +47,11 @@ void *Object349::create()
 
 // 0x020feea8
 ObjectProfile Object349_Profile = { Object349::create, 349, 349 };
+
+Unk_ov128_020ce2b4::~Unk_ov128_020ce2b4()
+{
+}
+
+Unk_ov128_020ce280::~Unk_ov128_020ce280()
+{
+}

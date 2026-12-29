@@ -20,3 +20,7 @@ void *Object351::create()
 
 // 0x020ff9a0
 ObjectProfile Object351_Profile = { Object351::create, 351, 351 };
+
+Unk_ov128_020dcb94::~Unk_ov128_020dcb94()
+{
+}

@@ -447,3 +447,7 @@ void *Object381::create()
 
 // 0x021191a0
 ObjectProfile Object381_Profile = { Object381::create, 381, 381 };
+
+Unk_ov129_020ccd58::Unk_ov129_020ccd58()
+{
+}

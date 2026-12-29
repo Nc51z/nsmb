@@ -498,3 +498,27 @@ extern "C" void func_ov129_020d80c8(u8 *self)
 	}
 	func_ov129_020d8040(self);
 }
+
+Unk_ov129_020d9124::~Unk_ov129_020d9124()
+{
+}
+
+Unk_ov129_020d5efc::~Unk_ov129_020d5efc()
+{
+}
+
+Unk_ov129_020d5efc::Unk_ov129_020d5efc() : _00(0), _04(0, 0), _10(0, 0)
+{
+}
+
+Unk_ov129_020d914c::~Unk_ov129_020d914c()
+{
+}
+
+Unk_ov129_020d5968::~Unk_ov129_020d5968()
+{
+}
+
+Unk_ov129_020d5968::Unk_ov129_020d5968() : _78(0, 0)
+{
+}

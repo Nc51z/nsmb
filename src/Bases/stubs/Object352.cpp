@@ -102,3 +102,11 @@ extern "C" void func_ov128_020ecb64(u8 *self, s32 a1)
 	*(s32 *)(self + 0x4) = 1;
 	data_ov010_021232a8(0x146, 1);
 }
+
+Unk_ov128_020ee598::~Unk_ov128_020ee598()
+{
+}
+
+Unk_ov128_020ecba0::Unk_ov128_020ecba0() : _04(0), _08(0)
+{
+}

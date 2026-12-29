@@ -472,3 +472,27 @@ void *Object384::create()
 
 // 0x0211a2ac
 ObjectProfile Object384_Profile = { Object384::create, 384, 384 };
+
+Unk_ov129_020e717c::Unk_ov129_020e717c()
+{
+}
+
+Unk_ov129_020e71b8::Unk_ov129_020e71b8()
+{
+}
+
+Unk_ov129_020e71f0::Unk_ov129_020e71f0()
+{
+}
+
+Unk_ov129_020e7228::Unk_ov129_020e7228()
+{
+}
+
+Unk_ov129_020ead58::~Unk_ov129_020ead58()
+{
+}
+
+Unk_ov129_020ead20::~Unk_ov129_020ead20()
+{
+}

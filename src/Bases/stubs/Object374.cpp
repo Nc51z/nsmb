@@ -313,3 +313,7 @@ void *Object374::create()
 
 // 0x02118fd0
 ObjectProfile Object374_Profile = { Object374::create, 374, 374 };
+
+Unk_ov129_020ccd58::~Unk_ov129_020ccd58()
+{
+}

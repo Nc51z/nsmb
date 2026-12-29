@@ -668,3 +668,7 @@ void Object344::func_ov128_020cb574()
 	this->func_ov128_020c8ab4(0, 0);
 	this->func_ov128_020c8844();
 }
+
+Unk_ov128_020c8318::Unk_ov128_020c8318()
+{
+}

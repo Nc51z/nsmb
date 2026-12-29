@@ -54,19 +54,6 @@ struct LineLevel {
 };
 NTR_SIZE_GUARD(LineLevel, 0x1c);
 
-// Star of the final fireworks
-class Unk_ov128_020c8318 {
-public:
-	Vec2_32 position; // 0x00
-	Vec2_32 speed; // 0x0c
-	s32 frame; // 0x18
-	u8 active; // 0x1c
-
-	Unk_ov128_020c8318();
-	inline ~Unk_ov128_020c8318() {}
-};
-NTR_SIZE_GUARD(Unk_ov128_020c8318, 0x20);
-
 // MainProfileTable slot 345  |  ov128  |  profile @ 0x020feb50
 // The characters slide along four ropes and along the lines drawn between them
 class Object345 : public Unk_ov128_020bb3b4 {
