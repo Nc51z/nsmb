@@ -2877,9 +2877,9 @@ extern "C" void func_ov129_020bedac(Unk_ov129_Cursor *self);
 
 extern "C" void func_ov129_020bdbb0(u8 *flags)
 {
+	data_ov129_02118748 = -0x4800;
 	data_ov129_021219d8 = 1;
 	data_ov129_02118758 = 0x100;
-	data_ov129_02118748 = -0x4800;
 	for (s32 i = 0; i < data_ov129_021219e8; i++) {
 		if (flags[((Unk_ov129_VirtC *)&data_ov129_021219ec[i])->v3()] != 0) {
 			func_ov129_020bef1c((Unk_ov129_Cursor *)&data_ov129_021219ec[i]);
