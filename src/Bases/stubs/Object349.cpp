@@ -143,3 +143,69 @@ extern "C" void func_ov128_020cdb5c(u8 *self)
 	}
 	func_ov129_020bfa64(level);
 }
+
+struct Object349_Piece {
+	u8 _00[0x8];
+	s32 x; // 0x08
+	s32 y; // 0x0c
+	u8 _10[0x24];
+	s32 frame; // 0x34
+	u8 _38[0x2];
+	u8 type; // 0x3a
+	u8 active; // 0x3b
+	u8 _3c[0x4];
+};
+
+extern u16 data_ov128_020fef30[];
+extern s32 data_ov128_02105c20[];
+extern "C" void func_ov127_02099dc8(s32, s32, s32, s32, s32);
+
+extern "C" void func_ov128_020cbcec(Object349_Piece *self)
+{
+	if (self->active == 0) {
+		return;
+	}
+	func_ov127_02099dc8(data_ov128_02105c20[data_ov128_020fef30[(self->type + 1) * 5 + (self->frame >> 12)]],
+	    (self->x >> 12) + 24, (self->y >> 12) + 24, -1, -1);
+}
+
+extern "C" void func_ov128_020cc174(Object349_Piece *self)
+{
+	if (self->active == 0) {
+		return;
+	}
+	func_ov127_02099dc8(data_ov128_02105c20[data_ov128_020fef30[(self->type + 1) * 5 + (self->frame >> 12)]],
+	    (self->x >> 12) + 24, (self->y >> 12) + 24, -1, -1);
+}
+
+extern "C" void func_ov128_020cc980(Object349_Piece *pieces)
+{
+	s16 counts[6] = { 0, 0, 0, 0, 0, 0 };
+	for (s32 i = 0; i < 5; i++) {
+		counts[pieces[i].type]++;
+	}
+	for (s32 i = 0; i < 5; i++) {
+		if (counts[pieces[i].type] == 1) {
+			pieces[i].active = 4;
+		}
+	}
+}
+
+extern "C" u8 func_ov128_020cce18()
+{
+	u8 result = 0;
+	s32 total = 0;
+	for (s32 i = 0; i < 6; i++) {
+		total += ((s32 *)data_ov128_020feee4)[i];
+	}
+	s32 value = ((s32)((Wifi::random() & 0x7fffffff) >> 19) * total) >> 12;
+	for (s32 i = 0; i < 6; i++) {
+		value -= ((s32 *)data_ov128_020feee4)[i];
+		if (value < 0) {
+			result = i;
+			((s32 *)data_ov128_020feee4)[i]--;
+			break;
+		}
+	}
+	return result;
+}

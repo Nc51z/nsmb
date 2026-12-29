@@ -34,7 +34,7 @@ NTR_SIZE_GUARD(Object346, 0x3cf0);
 
 	void func_ov128_020d5234();
 	void func_ov128_020d58b8();
-	bool func_ov128_020d5564();
+	void func_ov128_020d5564();
 };
 
 extern ObjectProfile Object346_Profile;
