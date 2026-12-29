@@ -54,7 +54,7 @@ void Object340::func_ov128_020d9de8()
 
 void Object340::func_ov128_020daf80(u32 arg0, u32 arg1)
 {
-	this->func_ov128_020d9a00(arg0, arg1);
+	this->func_ov128_020d9a00();
 	this->func_ov128_020d9850();
 	this->func_ov128_020d97c0();
 }
@@ -248,7 +248,7 @@ void Object340::func_ov128_020dadf0()
 
 void Object340::func_ov128_020daf18(u32 arg0, u32 arg1)
 {
-	this->func_ov128_020d9a00(arg0, arg1);
+	this->func_ov128_020d9a00();
 	if (this->_3386 != 0) {
 		this->_3386--;
 	}
@@ -309,7 +309,7 @@ void Object340::func_ov128_020da330()
 	}
 }
 
-void Object340::func_ov128_020d9a00(u32, u32)
+void Object340::func_ov128_020d9a00()
 {
 	for (s32 i = 0; i < 0x14; i++) {
 		if (this->_314c[i]._13 != 0) {
@@ -338,3 +338,16 @@ void *Object340::create()
 
 // 0x020ff76c
 ObjectProfile Object340_Profile = { Object340::create, 340, 340 };
+
+class Unk_State340;
+typedef void (Unk_State340::*Unk_State340Func)();
+#define STATE(offset) (*(Unk_State340Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern Unk_State340Func data_ov128_02106034[];
+
+extern "C" void func_ov128_020dafa0(u8 *self)
+{
+	(((Unk_State340 *)self)->*data_ov128_02106034[FIELD(s32, 0x337c)])();
+	((Object340 *)self)->func_ov128_020d9a00();
+}

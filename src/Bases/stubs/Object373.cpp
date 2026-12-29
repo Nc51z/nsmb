@@ -190,3 +190,23 @@ extern "C" s32 func_ov129_02101fe0(Unk_ov129_02101fe0_View *self, s32 index)
 	}
 	return removed;
 }
+
+class Unk_State373;
+typedef void (Unk_State373::*Unk_State373Func)();
+#define STATE(offset) (*(Unk_State373Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern "C" void func_ov129_020c16fc(void *);
+extern "C" void func_ov127_0209eb84(void *);
+extern "C" void func_ov129_02102478(void *);
+
+extern "C" bool func_ov129_0210252c(u8 *self)
+{
+	func_ov129_020c16fc(self + 0x588c);
+	func_ov127_0209eb84(self + 0x97c);
+	if (FIELD(s32, 0x5920) != 0) {
+		(((Unk_State373 *)self)->*STATE(0x5920))();
+	}
+	func_ov129_02102478(self);
+	return true;
+}

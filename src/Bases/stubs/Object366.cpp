@@ -32,7 +32,7 @@ void Object366::func_ov129_020eb6e4()
 
 void Object366::func_ov129_020ebecc(u32 arg0, u32 arg1)
 {
-	this->func_ov129_020eb0f4(arg0, arg1);
+	this->func_ov129_020eb0f4();
 	this->func_ov129_020eaeb0();
 	this->func_ov129_020eae48();
 }
@@ -62,7 +62,7 @@ void Object366::func_ov129_020eae48()
 
 void Object366::func_ov129_020ebe64(u32 arg0, u32 arg1)
 {
-	this->func_ov129_020eb0f4(arg0, arg1);
+	this->func_ov129_020eb0f4();
 	if (this->_1076 != 0) {
 		this->_1076--;
 	}
@@ -198,4 +198,32 @@ extern "C" void func_ov129_020eb9c8(Unk_ov129_020eb88c_View *self)
 	if (self->next >= data_ov129_02115888[self->level]) {
 		self->state = 2;
 	}
+}
+
+class Unk_State366;
+typedef void (Unk_State366::*Unk_State366Func)();
+#define STATE(offset) (*(Unk_State366Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern Unk_State366Func data_ov129_02122034[];
+extern "C" void func_ov129_020bc9f4(void *);
+extern Unk_State366Func data_ov129_0212200c[];
+extern "C" void func_ov129_020c0afc(void *);
+extern "C" void func_ov129_020bd48c(void *);
+extern "C" void func_ov127_0209eb84(void *);
+
+extern "C" void func_ov129_020ebeec(u8 *self)
+{
+	(((Unk_State366 *)self)->*data_ov129_02122034[FIELD(s32, 0x106c)])();
+	((Object366 *)self)->func_ov129_020eb0f4();
+}
+
+extern "C" bool func_ov129_020ec028(u8 *self)
+{
+	func_ov129_020bc9f4(self + 0xe28);
+	(((Unk_State366 *)self)->*data_ov129_0212200c[FIELD(s32, 0x1068)])();
+	func_ov129_020c0afc(self + 0xcec);
+	func_ov129_020bd48c(self + 0xde8);
+	func_ov127_0209eb84(self + 0x97c);
+	return true;
 }

@@ -123,7 +123,7 @@ public:
 	void func_ov128_020cb5cc(u32, u32);
 	void func_ov128_020cb64c();
 	bool func_ov128_020cb71c();
-	void func_ov128_020c8de0(u32, u32);
+	void func_ov128_020c8de0();
 	void func_ov128_020caae4();
 	void func_ov128_020caa4c();
 	bool func_ov128_020c8f80();
@@ -161,7 +161,7 @@ public:
 	void func_ov128_020cb52c();
 
 	void func_ov128_020c8844();
-	void func_ov128_020c8ab4(u32, u32);
+	void func_ov128_020c8ab4();
 	void func_ov128_020c9098(u32);
 	void func_ov128_020ca324(u32);
 	void func_ov128_020caa04(u32);

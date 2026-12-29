@@ -486,3 +486,21 @@ extern "C" void func_ov129_020ce74c(u8 *self, s32 index, s32 slot)
 	view->items[index]._10[slot] = view->items[index]._00 + view->items[index]._28[slot];
 	view->items[index]._1c[slot] = view->items[index]._04 + view->items[index]._34[slot];
 }
+
+class Unk_State381;
+typedef void (Unk_State381::*Unk_State381Func)();
+#define STATE(offset) (*(Unk_State381Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern Unk_State381Func data_ov129_02121c40[];
+extern "C" void func_ov129_020c16fc(void *);
+
+extern "C" bool func_ov129_020d03e0(u8 *self)
+{
+	(((Unk_State381 *)self)->*data_ov129_02121c40[FIELD(s32, 0x978)])();
+	((Object381 *)self)->func_ov129_020cdca4();
+	((Object381 *)self)->func_ov129_020cd380();
+	((Object381 *)self)->func_ov129_020cd004();
+	func_ov129_020c16fc(self + 0x8c8);
+	return true;
+}

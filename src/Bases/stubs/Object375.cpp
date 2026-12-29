@@ -476,3 +476,34 @@ extern "C" bool func_ov129_020fc1a8(u8 *self)
 	func_ov129_020fac28(self);
 	return true;
 }
+
+class Unk_State375;
+typedef void (Unk_State375::*Unk_State375Func)();
+#define STATE(offset) (*(Unk_State375Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern "C" void func_ov129_020f9d1c(void *);
+extern "C" void func_ov129_020faee4(void *);
+extern "C" void func_ov129_020f9c68(void *);
+extern Unk_State375Func data_ov129_02122418[];
+extern "C" void func_ov129_020c0afc(void *);
+extern "C" void func_ov129_020bd48c(void *);
+extern "C" void func_ov129_020bf920(void *);
+extern "C" void func_ov129_020fa01c(void *);
+
+extern "C" bool func_ov129_020fc1ec(u8 *self)
+{
+	((Object375 *)self)->func_ov129_020f9de8();
+	func_ov129_020f9d1c(self);
+	func_ov129_020faee4(self);
+	func_ov129_020f9c68(self);
+	(((Unk_State375 *)self)->*data_ov129_02122418[FIELD(s32, 0xbe4)])();
+	func_ov129_020c0afc(self + 0xd8);
+	func_ov129_020bd48c(self + 0x1d4);
+	func_ov129_020bf920(self + 0x394);
+	func_ov129_020bf920(self + 0x4a0);
+	((Object375 *)self)->func_ov129_020fa794();
+	((Object375 *)self)->func_ov129_020fa17c();
+	func_ov129_020fa01c(self);
+	return true;
+}

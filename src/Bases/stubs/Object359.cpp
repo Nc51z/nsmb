@@ -90,3 +90,21 @@ extern "C" void func_ov129_020e4d6c(u8 *self)
 	func_ov129_020bd1cc(self + 0x16b8, -1);
 	STATE(0xf04) = data_ov129_02119f08;
 }
+
+class Unk_State359;
+typedef void (Unk_State359::*Unk_State359Func)();
+#define STATE(offset) (*(Unk_State359Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern "C" void func_ov129_020e4840(void *);
+extern "C" void func_ov129_020bf920(void *);
+extern "C" void func_ov129_020bd48c(void *);
+
+extern "C" bool func_ov129_020e49d0(u8 *self)
+{
+	func_ov129_020e4840(self);
+	func_ov129_020bf920(self + 0x15ac);
+	func_ov129_020bd48c(self + 0x16b8);
+	(((Unk_State359 *)self)->*STATE(0xf04))();
+	return true;
+}

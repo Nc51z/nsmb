@@ -34,7 +34,7 @@ public:
 	void func_ov129_020eb6e4();
 	void func_ov129_020ebecc(u32, u32);
 	void func_ov129_020ebf34();
-	void func_ov129_020eb0f4(u32, u32);
+	void func_ov129_020eb0f4();
 	void func_ov129_020eaeb0();
 	void func_ov129_020eae48();
 	void func_ov129_020ebf84();

@@ -81,7 +81,7 @@ void Object344::func_ov128_020ca084()
 
 void Object344::func_ov128_020cb5cc(u32 arg0, u32 arg1)
 {
-	this->func_ov128_020c8de0(arg0, arg1);
+	this->func_ov128_020c8de0();
 	this->func_ov128_020caae4();
 	this->func_ov128_020caa4c();
 	this->func_ov128_020c8f80();
@@ -409,7 +409,7 @@ void Object344::func_ov128_020c8844()
 	}
 }
 
-void Object344::func_ov128_020c8ab4(u32, u32)
+void Object344::func_ov128_020c8ab4()
 {
 	for (s32 i = 0; i < 2; i++) {
 		if (this->_4140[i]._0d != 0) {
@@ -418,7 +418,7 @@ void Object344::func_ov128_020c8ab4(u32, u32)
 	}
 }
 
-void Object344::func_ov128_020c8de0(u32, u32)
+void Object344::func_ov128_020c8de0()
 {
 	for (s32 i = 0; i < 2; i++) {
 		if (this->_4120[i]._0d != 0) {
@@ -664,11 +664,26 @@ extern "C" void func_ov128_020ca5d8(u8 *self, s32 index)
 void Object344::func_ov128_020cb574()
 {
 	(this->*data_ov128_02105b4c[this->_4194])();
-	this->func_ov128_020c8de0(0, 0);
-	this->func_ov128_020c8ab4(0, 0);
+	this->func_ov128_020c8de0();
+	this->func_ov128_020c8ab4();
 	this->func_ov128_020c8844();
 }
 
 Unk_ov128_020c8318::Unk_ov128_020c8318()
 {
+}
+
+class Unk_State344;
+typedef void (Unk_State344::*Unk_State344Func)();
+#define STATE(offset) (*(Unk_State344Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+
+
+extern "C" void func_ov128_020cb574(u8 *self)
+{
+	(((Object344 *)self)->*data_ov128_02105b4c[FIELD(s32, 0x4194)])();
+	((Object344 *)self)->func_ov128_020c8de0();
+	((Object344 *)self)->func_ov128_020c8ab4();
+	((Object344 *)self)->func_ov128_020c8844();
 }

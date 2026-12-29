@@ -159,3 +159,19 @@ extern "C" s32 func_ov128_020f4830(u8 *self, s32 arg1)
 	}
 	return func_ov128_020f4858(self, arg1);
 }
+
+class Unk_State356;
+typedef void (Unk_State356::*Unk_State356Func)();
+#define STATE(offset) (*(Unk_State356Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern "C" void func_ov128_020f45fc(void *);
+
+extern "C" bool func_ov128_020f3dd8(u8 *self)
+{
+	if (FIELD(s32, 0x3c60) != 0) {
+		(((Unk_State356 *)self)->*STATE(0x3c60))();
+	}
+	func_ov128_020f45fc(self + 0x3010);
+	return true;
+}
