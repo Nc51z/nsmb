@@ -127,3 +127,15 @@ Unk_ov129_021103ec::~Unk_ov129_021103ec()
 Unk_ov129_021103d8::~Unk_ov129_021103d8()
 {
 }
+
+struct Unk_ov129_0210ddec_View {
+	u8 _000[0x1bc];
+	Unk_ov129_0210f4e8 items[4]; // 0x1bc
+};
+
+extern "C" void func_ov129_0210ddec(Unk_ov129_0210ddec_View *self)
+{
+	for (s32 i = 0; i < data_02088804; i++) {
+		self->items[i].func_ov129_0210fbf8();
+	}
+}

@@ -451,3 +451,38 @@ ObjectProfile Object381_Profile = { Object381::create, 381, 381 };
 Unk_ov129_020ccd58::Unk_ov129_020ccd58()
 {
 }
+
+void Object381::func_ov129_020cdf0c()
+{
+	u8 *self = (u8 *)this;
+	self[0x3e8] = 1;
+	self[0x3e9] = 1;
+	*(u16 *)(self + 0x3e4) = 3;
+	*(u16 *)(self + 0x3e6) = 0;
+	func_ov130_021232bc(22);
+}
+
+struct Unk_ov129_020ce74c_View {
+	struct Item {
+		s32 _00; // 0x00
+		s32 _04; // 0x04
+		u8 _08[0x8];
+		s32 _10[3]; // 0x10
+		s32 _1c[3]; // 0x1c
+		s32 _28[3]; // 0x28
+		s32 _34[3]; // 0x34
+		u8 _40[0x72];
+		u8 _b2[3]; // 0xb2
+		u8 _b5[0xb];
+	};
+	u8 _00[0xc0];
+	Item items[1]; // 0xc0
+};
+
+extern "C" void func_ov129_020ce74c(u8 *self, s32 index, s32 slot)
+{
+	Unk_ov129_020ce74c_View *view = (Unk_ov129_020ce74c_View *)self;
+	view->items[index]._b2[slot] = 1;
+	view->items[index]._10[slot] = view->items[index]._00 + view->items[index]._28[slot];
+	view->items[index]._1c[slot] = view->items[index]._04 + view->items[index]._34[slot];
+}

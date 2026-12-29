@@ -436,3 +436,43 @@ Unk_ov129_020fc7b0::~Unk_ov129_020fc7b0()
 Unk_ov129_020fc778::~Unk_ov129_020fc778()
 {
 }
+
+extern "C" void func_ov129_020bf8f0(void *);
+extern "C" void func_ov129_020c06dc(void *);
+extern "C" void func_ov129_020bd2a8(void *);
+extern "C" void func_ov129_020fac28(void *);
+
+void Object375::func_ov129_020fa584()
+{
+	u8 *self = (u8 *)this;
+	self[0x5e0] = 1;
+	*(s32 *)(self + 0x5d0) = 0;
+	*(s32 *)(self + 0x5d4) = 0;
+	*(s32 *)(self + 0x5d8) = 0;
+	*(s32 *)(self + 0x5dc) = 0;
+	self[0x5e2] = 0;
+	self[0x5e3] = 0;
+	self[0x5e1] = 0;
+	func_ov130_021232a8(0x180);
+}
+
+extern "C" void func_ov129_020fb694(u8 *self)
+{
+	for (s32 i = 0; i < 5; i++, self += 10) {
+		for (s32 j = 0; j < 10; j++) {
+			self[0xe08 + j] = 0xff;
+		}
+	}
+}
+
+extern "C" bool func_ov129_020fc1a8(u8 *self)
+{
+	((Object375 *)self)->func_ov129_020f9fb8();
+	func_ov129_020bf8f0(self + 0x394);
+	func_ov129_020bf8f0(self + 0x4a0);
+	func_ov129_020c06dc(self + 0xd8);
+	func_ov129_020bd2a8(self + 0x1d4);
+	((Object375 *)self)->func_ov129_020fa118();
+	func_ov129_020fac28(self);
+	return true;
+}
