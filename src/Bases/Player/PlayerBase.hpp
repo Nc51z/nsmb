@@ -34,9 +34,7 @@ class PlayerBase : public StageActor
 	FxRect _6c0;
 	SpinClass spin;
 	BlendColor _6f4;
-	u8 _pad12[0x17];
 	BlendColor _70c;
-	u8 _pad_70a[22];
 	Vec3_32 _724;
 	Vec3_32 _734;
 	Vec3_32 _744;

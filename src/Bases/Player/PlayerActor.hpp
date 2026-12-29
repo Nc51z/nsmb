@@ -15,6 +15,7 @@ class Unknown
       public:
 	void *_0;
 	Vec3_32 pos; // 0x4
+	inline Vec3_32 &getPos() { return this->pos; }
 	Unknown();
 	~Unknown();
 };
@@ -183,7 +184,7 @@ class PlayerActor : public PlayerBase
 	s32 _b00; // 0xb00
 	s32 _b04; // 0xb04
 	s32 _b08; // 0xb08
-	u8 _pad_b0c[0x4];
+	s32 _b0c; // 0xb0c
 	s32 _b10; // 0xb10
 	s32 _b14; // 0xb14
 	s32 _b18; // 0xb18
@@ -533,7 +534,7 @@ class PlayerActor : public PlayerBase
 	void func_ov010_0211807c();
 	bool func_ov010_021180c0(u32);
 	void func_ov010_0211810c();
-	bool func_ov010_02118128(u32);
+	void func_ov010_02118128(s32);
 	void func_ov010_0211cac0();
 	void func_ov010_0211cd50();
 	void func_ov010_0211f020();
@@ -572,7 +573,7 @@ class PlayerActor : public PlayerBase
 	bool func_ov010_02115fb0(u32);
 	bool func_ov010_02117854(u32);
 	bool func_ov010_02105e7c(u32, u32);
-	bool func_ov010_0210618c();
+	void func_ov010_0210618c();
 	bool func_ov010_0211c918();
 	void func_ov010_02108c94();
 	void func_ov010_02107e44(u32);
@@ -716,5 +717,30 @@ class PlayerActor : public PlayerBase
 	void func_ov010_02118218();
 	void func_ov010_020ff6d0();
 	bool func_ov010_02102bc4();
+	void func_ov010_020fda30();
+	u32 virt_48(s32);
+	void func_ov010_021041e8();
+	bool func_ov010_02116cb4();
+	bool func_ov010_0210b3b8();
+	void playPowerupSound();
+	void func_ov010_020fcf6c(u32);
+	bool func_ov010_020fd138();
+	void func_ov010_020fee44();
+	bool trySpinJump();
+	void updateMoveControl();
+	bool func_ov010_02118174();
+	void func_ov010_02118e6c();
+	void func_ov010_02108bec();
+	void func_ov010_0210bc20();
+	bool func_ov010_0210bb20();
+	void func_ov010_02116ba0(u32, s32);
+	void func_ov010_020fd8b0();
+	bool virt_30(void *);
+	bool virt_36(StageEntity *, Vec3_32 *, s16, s16);
+	void func_ov010_020fecd4();
+	void func_ov010_0211e5a8(u32);
+	bool func_ov011_0212bfb0();
+	bool virt_41();
+	bool virt_29(Vec2_32 *, u32);
 };
 NTR_SIZE_GUARD(PlayerActor, 0xbcc);
