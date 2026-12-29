@@ -26,12 +26,18 @@ NTR_SIZE_GUARD(Object347_74b0, 0x24);
 
 class Unk_ov128_020ee7d0 {
 public:
-	u8 _pad_000[0x14];
+	Vec3_32 _00; // 0x00
+	Vec3_32 _10; // 0x10
+
+	~Unk_ov128_020ee7d0();
 };
 
 class Unk_ov128_020f2388 {
 public:
-	u8 _pad_000[0x14];
+	Vec3_32 _00; // 0x00
+	Vec3_32 _10; // 0x10
+
+	Unk_ov128_020f2388();
 };
 
 class Object347 : public Unk_ov128_020bb3b4 {

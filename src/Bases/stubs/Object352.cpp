@@ -110,3 +110,34 @@ Unk_ov128_020ee598::~Unk_ov128_020ee598()
 Unk_ov128_020ecba0::Unk_ov128_020ecba0() : _04(0), _08(0)
 {
 }
+
+struct Unk_ov128_020eccb4_Node {
+	Unk_ov128_020eccb4_Node *next; // 0x0
+};
+
+extern Unk_ov128_020eccb4_Node *data_ov128_021064e8;
+extern s32 data_ov128_021064ec;
+extern s32 data_ov128_021064f0;
+
+extern "C" void func_ov128_020eccb4(Unk_ov128_020eccb4_Node *node)
+{
+	Unk_ov128_020eccb4_Node **head = &data_ov128_021064e8;
+	Unk_ov128_020eccb4_Node *current = *head;
+	if (current == node) {
+		*head = node->next;
+		return;
+	}
+	while (current->next != NULL) {
+		if (current->next == node) {
+			current->next = node->next;
+			return;
+		}
+		current = current->next;
+	}
+}
+
+extern "C" void func_ov128_020ecea4(s32 a, s32 b)
+{
+	data_ov128_021064f0 = a;
+	data_ov128_021064ec = b;
+}

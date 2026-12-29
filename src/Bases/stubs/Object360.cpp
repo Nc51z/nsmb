@@ -177,3 +177,43 @@ extern "C" void func_ov129_020e694c(u8 *self)
 		func_ov127_020a0050();
 	}
 }
+
+struct Unk_ov129_Virt360 {
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	virtual void v3(Vec2_32 pos, s16 a, s16 b);
+};
+
+struct Unk_ov129_Draw360 {
+	Vec2_32 pos;
+	s16 a;
+	s16 b;
+};
+
+struct Unk_ov129_020e5910_Args {
+	Vec2_32 position; // 0x0
+	s16 player; // 0xc
+	s16 amount; // 0xe
+
+	inline Unk_ov129_020e5910_Args(const Vec2_32 &position, s16 player, s16 amount)
+	{
+		this->position.x = position.x;
+		this->position.y = position.y;
+		this->player = player;
+		this->amount = amount;
+	}
+};
+
+extern "C" void func_ov129_020bf9e4(void *, Unk_ov129_020e5910_Args *);
+
+extern "C" void func_ov129_020e5910(void *self, const Vec2_32 &position, s16 player, s16 amount)
+{
+	Unk_ov129_020e5910_Args args(position, player, amount);
+	func_ov129_020bf9e4(self, &args);
+}
+
+extern "C" void func_ov129_020e5954(Unk_ov129_Virt360 *self, const Unk_ov129_Draw360 *draw)
+{
+	self->v3(draw->pos, draw->a, draw->b);
+}

@@ -341,3 +341,11 @@ extern "C" bool func_ov128_020f1e98(u8 *self)
 	}
 	return true;
 }
+
+Unk_ov128_020ee7d0::~Unk_ov128_020ee7d0()
+{
+}
+
+Unk_ov128_020f2388::Unk_ov128_020f2388()
+{
+}
