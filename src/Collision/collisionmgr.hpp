@@ -48,5 +48,7 @@ class CollisionManager
 	s32 func_ov000_020a6b7c();
 	s32 func_ov000_020a6c28();
 	s32 func_ov000_020a6ca8();
+
+	bool func_ov000_020a7ecc(u32);
 };
 NTR_SIZE_GUARD(CollisionManager, 0xb8);

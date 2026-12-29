@@ -81,3 +81,10 @@ u32 CollisionManager::getSolidTileType(fx32 arg0, fx32 arg1)
 {
 	return func_ov000_020a764c(arg0, arg1, 0x8990000);
 }
+
+
+u32 CollisionManager::func_ov000_020a7ea8(u8 arg0)
+{
+	bool value = this->func_ov000_020a7ecc(0);
+	return arg0 != 0 ? (s16)(value + 0x8000) : value;
+}
