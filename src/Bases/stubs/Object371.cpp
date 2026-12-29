@@ -538,6 +538,8 @@ extern "C" void func_ov129_0211291c(void *);
 extern "C" void func_ov129_0211137c(void *);
 extern "C" void func_ov129_02111778(void *);
 extern "C" void func_ov129_02111a90(void *);
+extern MGSprite *data_ov127_020b45e0[];
+
 extern "C" void func_ov129_02110dd4(void *);
 extern "C" void func_ov129_020c06dc(void *);
 extern "C" void func_ov129_020c0afc(void *);
@@ -702,4 +704,52 @@ extern "C" void func_ov129_02111568(void *ptr, s32 index)
 			return;
 		}
 	}
+}
+
+extern "C" void func_ov129_02110dd4(void *self)
+{
+	u8 *bytes = (u8 *)self;
+	if (bytes[0xa79] == 0) {
+		return;
+	}
+	func_ov130_02125c28(0, data_ov127_020b45e0[bytes[0xa78]], *(s32 *)(bytes + 0xa60) >> 12, *(s32 *)(bytes + 0xa64) >> 12, -1, 0, 0x1000, 0x1000, *(u16 *)(bytes + 0xa70), -1);
+}
+
+struct Unk_ov129_021110b0_View {
+	u8 _000[0xa68];
+	struct {
+		u8 _00[0x4];
+		s32 _04; // 0xa6c
+		u8 _08[0x2];
+		u16 timer; // 0xa72
+		u16 _0c; // 0xa74
+		u8 _0e[0x2];
+		u8 frame; // 0xa78
+		u8 _11;
+		u8 state; // 0xa7a
+		u8 _13[0x2];
+		u8 step; // 0xa7d
+		u8 _16[0xa];
+	} slots[2]; // 0xa68
+};
+
+extern u8 data_ov129_021161ac[];
+
+extern "C" void func_ov129_021110b0(Unk_ov129_021110b0_View *self, s32 index)
+{
+	if (++self->slots[index].timer < 8) {
+		return;
+	}
+	self->slots[index].timer = 0;
+	self->slots[index].step++;
+	if (self->slots[index].step < 8) {
+		self->slots[index].frame = data_ov129_021161ac[self->slots[index].step];
+		return;
+	}
+	self->slots[index].step = 0;
+	self->slots[index].frame = 0;
+	self->slots[index].state = 3;
+	self->slots[index]._0c = 0;
+	self->slots[index]._04 = 0x1000;
+	func_ov130_021232a8(0x17c);
 }
