@@ -274,7 +274,7 @@ bool Object112::func_ov046_021470c8()
 		if (this->spitTimer != 0) {
 			this->spitTimer--;
 		} else {
-			((PlayerActor *)Game::getPlayer(this->targetPlayer))->func_ov010_02104a74(this, 0, 0, 6);
+			((PlayerActor *)Game::getPlayer(this->targetPlayer))->takeDamage(this, 0, 0, 6);
 			this->switchState(&data_ov046_02148690);
 		}
 		this->modelAnm.frameController.update();

@@ -284,7 +284,7 @@ class PlayerActor : public PlayerBase
 	bool func_ov010_0210d3bc(void *);
 	void func_ov010_02104428();
 	void func_ov010_02104474(Vec3_32 *);
-	bool func_ov010_02104a74(Actor *, u32, u32, u32);
+	bool takeDamage(Actor *, u32, u32, u32);
 	bool func_ov010_02102108();
 	bool func_ov010_02102aec(u32);
 	~PlayerActor();
@@ -348,7 +348,7 @@ class PlayerActor : public PlayerBase
 	bool setAnimationSpeed(s32);
 	u16 getCurrentAnimationFrame();
 	void setCurrentAnimationFrame(u16);
-	void func_ov010_020fddac(void *);
+	void func_ov010_020fddac();
 	void func_ov010_02106a84();
 	void func_ov010_02106a90();
 	void func_ov010_02106b54();
@@ -381,13 +381,13 @@ class PlayerActor : public PlayerBase
 	bool func_ov010_021106d8(void *);
 	bool func_ov010_021109d0(void *);
 	bool func_ov010_02110b60(void *);
-	bool func_ov010_02110dc0(void *);
+	bool fireballState(void *);
 	bool shellState(void *);
 	bool crouchState(void *);
 	bool groundPoundState(void *);
 	bool spinJumpState(void *);
 	bool wallJumpState(void *);
-	bool func_ov010_021133cc(void *);
+	bool wallSlideState(void *);
 	bool jumpState(void *);
 	bool skidState(void *);
 	bool func_ov010_02114e9c(void *);
@@ -821,5 +821,14 @@ class PlayerActor : public PlayerBase
 	void func_ov010_0210ee44(Actor *, void *);
 	s32 func_ov010_02120004();
 	bool func_ov010_021206a0();
+	bool func_ov010_02113814();
+	void func_ov010_02115720();
+	void updateJump();
+	bool virt_25(void *, u32, u32, u32);
+	bool updateState(void *);
+	void updateSlopeAcceleration(u32);
+	void updateGroundMovement();
+	void updateAcceleration();
+	void updateFallSpeedLimit();
 };
 NTR_SIZE_GUARD(PlayerActor, 0xbcc);
