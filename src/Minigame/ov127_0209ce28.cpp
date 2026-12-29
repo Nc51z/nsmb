@@ -2221,9 +2221,13 @@ extern "C" void func_ov127_0209d5ec(void *object)
 	}
 	self->path = &data_ov127_020b1a3c[self->route];
 	self->index = 0;
-	self->position.x = self->path->points[self->index].x;
-	self->position.y = self->path->points[self->index].y;
-	self->position.z = self->path->points[self->index].z;
+	{
+		Vec3_32s *point = &self->path->points[self->index];
+
+		self->position.x = point->x;
+		self->position.y = point->y;
+		self->position.z = point->z;
+	}
 	self->index++;
 	{
 		Vec3_32 direction = self->position.sub(&self->path->points[self->index]);
@@ -2239,10 +2243,11 @@ extern "C" void func_ov127_0209d5ec(void *object)
 	}
 	{
 		Vec3_32 next;
+		Vec3_32s *point = &self->path->points[self->index];
 
-		next.x = self->path->points[self->index].x;
-		next.y = self->path->points[self->index].y;
-		next.z = self->path->points[self->index].z;
+		next.x = point->x;
+		next.y = point->y;
+		next.z = point->z;
 		self->angle = func_02043d30(&self->position, &next);
 	}
 	self->state = data_ov127_020b1a0c;
@@ -2282,10 +2287,11 @@ extern "C" void func_ov127_0209d3c4(void *object)
 			}
 			{
 				Vec3_32 next;
+				Vec3_32s *point = &self->path->points[self->index];
 
-				next.x = self->path->points[self->index].x;
-				next.y = self->path->points[self->index].y;
-				next.z = self->path->points[self->index].z;
+				next.x = point->x;
+				next.y = point->y;
+				next.z = point->z;
 				self->angle = func_02043d30(&self->position, &next);
 			}
 		} else {
@@ -2347,13 +2353,12 @@ extern "C" void func_ov127_020a44e8(void *object)
 	} else if (self->x > 0x6c000 && self->speed > 0) {
 		func_ov127_bounce(self);
 	} else {
-		switch (self->hit) {
-		case 1:
+		if (self->hit == 1) {
 			self->hit = 0;
 			self->bounces = data_ov127_020b1c14;
 			func_ov127_020a4424(self);
 			return;
-		case 2:
+		} else if (self->hit == 2) {
 			self->hit = 0;
 			func_ov127_020a3e3c((u8 *)self);
 			return;
