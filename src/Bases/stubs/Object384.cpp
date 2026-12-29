@@ -1,4 +1,5 @@
 #include "Object384.hpp"
+#include "../../Minigame/ov129_020b8920.hpp"
 
 extern Object384::StateTest1 data_ov129_02121f4c[];
 extern Object384::StateFunc1 data_ov129_02121f74[];
@@ -560,4 +561,73 @@ extern "C" void func_ov129_020ea730(u8 *self)
 			FIELD(u8, 0x1387) = 0;
 		}
 	}
+}
+
+class Unk_State384;
+typedef void (Unk_State384::*Unk_State384Func)();
+#define STATE(offset) (*(Unk_State384Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern "C" void func_02043f10(Vec2_32 *, Vec2_32 *, s32, s32);
+extern "C" void func_ov129_020c03d4(s32, s32);
+extern "C" void func_ov129_020c0428(s32, s32);
+extern "C" void func_ov129_020c029c(s32, s32);
+extern "C" void func_ov129_020e78e4(void *, s32);
+
+extern "C" void func_ov129_020e74b8(u8 *self)
+{
+	if (func_0204354c(&FIELD(s16, 0x10), 0, 1)) {
+		func_ov129_020c03d4(FIELD(s16, 0x20), 1);
+		((Unk_ov129_020bbbec *)self)->func_ov129_020bfa8c();
+		FIELD(s32, 0x14) = 0;
+	}
+	func_02043f10((Vec2_32 *)(self + 4), (Vec2_32 *)(self + 0x24), 0x800, 0x1000);
+}
+
+extern "C" void func_ov129_020e7668(u8 *self)
+{
+	if (func_0204354c(&FIELD(s16, 0x10), 0, 1)) {
+		func_ov129_020c0428(FIELD(s16, 0x20), 1);
+		func_ov129_020c029c(FIELD(s16, 0x20), 3);
+		((Unk_ov129_020bbbec *)self)->func_ov129_020bfa8c();
+		FIELD(s32, 0x14) = 0;
+	}
+	func_02043f10((Vec2_32 *)(self + 4), (Vec2_32 *)(self + 0x24), 0x800, 0x1000);
+}
+
+struct Unk_ov129_020e7a98_View {
+	u8 _000[0x348];
+	struct {
+		s32 y; // 0x00
+		u8 _04[0x5];
+		u8 step; // 0x09
+		u8 _0a[0xa];
+	} items[1]; // 0x348
+};
+
+extern "C" void func_ov129_020e7a98(Unk_ov129_020e7a98_View *self, s32 index)
+{
+	self->items[index].y += 0x2000;
+	func_ov129_020e78e4(self, index);
+	if ((self->items[index].y >> 12) >= 160) {
+		self->items[index].step++;
+		data_0208b594 &= ~4;
+	}
+}
+
+extern "C" void func_ov129_020bf8f0(void *);
+extern "C" void func_ov129_020e7dcc(void *);
+extern "C" void func_ov129_020c06dc(void *);
+
+extern "C" bool func_ov129_020ea834(u8 *self)
+{
+	((Object384 *)self)->func_ov129_020e770c();
+	func_ov129_020bf8f0(self + 0x504);
+	func_ov129_020bf8f0(self + 0x610);
+	func_ov129_020e7dcc(self);
+	func_ov129_020c06dc(self + 0xc0);
+	((Object384 *)self)->func_ov129_020e86f0();
+	((Object384 *)self)->func_ov129_020e8454();
+	((Object384 *)self)->func_ov129_020e8598();
+	return true;
 }
