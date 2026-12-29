@@ -88,6 +88,9 @@ public:
 	Unk_ov130_021244b8();
 	~Unk_ov130_021244b8();
 
+	virtual void update();
+	virtual void render();
+
 	void func_ov130_02124248(u32 arg0);
 	bool func_ov130_021242c4(s32 player);
 	void func_ov130_021243c4(s16 x, s16 y, u8 arg2, u8 arg3);
@@ -104,34 +107,57 @@ public:
 	Unk_ov130_0212421c();
 	~Unk_ov130_0212421c();
 
+	virtual void update();
+	virtual void render();
+
 	void func_ov130_02124088();
 	void func_ov130_02124154(s16 x, s16 y, u8 arg2, u8 arg3);
 };
 NTR_SIZE_GUARD(Unk_ov130_0212421c, 0x54);
 
-// Player slot
-class Unk_ov130_02123c78 : public MGButton {
+// Player name
+class Unk_ov130_02124068 : public MGButton {
 public:
-	u32 _pad_040[0x4];
+	u16 _40; // 0x40
+	u8 _42; // 0x42, player
+	u8 _43; // 0x43
+	u8 _44; // 0x44, blinks for the local player
+	u8 _45; // 0x45
+
+	Unk_ov130_02124068();
+	~Unk_ov130_02124068();
+
+	virtual void render();
+
+	void func_ov130_02123e18();
+	void func_ov130_02123f80(s32 player, s16 x, s16 y, u32 arg3);
+};
+NTR_SIZE_GUARD(Unk_ov130_02124068, 0x48);
+
+// Player slot
+class Unk_ov130_02123c78 : public Unk_ov130_02124068 {
+public:
+	s32 _48; // 0x48, score
+	u8 _4c; // 0x4c
+	u8 _4d; // 0x4d, rank
 
 	Unk_ov130_02123c78();
 	~Unk_ov130_02123c78();
+
+	virtual void render();
 
 	void func_ov130_02123b20(s32 player, u32 arg1, u8 arg2);
 };
 NTR_SIZE_GUARD(Unk_ov130_02123c78, 0x50);
 
 // Player name plate
-class Unk_ov130_02123df8 : public MGButton {
+class Unk_ov130_02123df8 : public Unk_ov130_02124068 {
 public:
-	u32 _pad_040[0x2];
-
 	Unk_ov130_02123df8();
 	~Unk_ov130_02123df8();
 
 	void func_ov130_02123c98();
 	void func_ov130_02123d8c(s32 player);
-	void func_ov130_02123e18();
 };
 NTR_SIZE_GUARD(Unk_ov130_02123df8, 0x48);
 
@@ -288,7 +314,7 @@ extern "C" {
 	void func_ov130_02125c28(s32, MGSprite *sprites, s32 x, s32 y, s32 palette, s32 priority, s32 scaleX, s32 scaleY, s32 rotation, s32);
 	void func_ov130_02122780();
 	u32 func_ov130_02122758(s32 player);
-	s32 func_ov130_02123108(s32, s32, s32);
+	s32 func_ov130_02123108(s32, s32, s16);
 	bool func_ov130_021234fc(s32, s32);
 	void func_ov130_02123688(s32);
 	void func_ov130_021236b0(s32);

@@ -694,12 +694,34 @@ public:
 };
 NTR_SIZE_GUARD(Unk_ov128_020f7940, 0x28);
 
+// Animated sprite
 class Unk_ov130_02125b30 {
 public:
-	u32 _pad[0xe];
+	struct MGSpriteFrame *_04; // 0x04, frames
+	struct MGSprite *_08; // 0x08, sprites of the current frame
+	Vec2_32 _0c; // 0x0c, scale
+	s32 _18; // 0x18, frame count
+	s32 _1c; // 0x1c, current frame
+	s32 _20; // 0x20, duration of the frame
+	s32 _24; // 0x24, timer
+	s32 _28; // 0x28
+	u16 _2c; // 0x2c, rotation
+	s8 _2e; // 0x2e, palette
+	s8 _2f; // 0x2f, priority
+	u8 _30; // 0x30, loops
+	u8 _31; // 0x31, playing
+	u8 _32; // 0x32, visible
+	u8 _33; // 0x33
+	s32 _34; // 0x34, screen
 
 	Unk_ov130_02125b30();
-	~Unk_ov130_02125b30();
+	virtual ~Unk_ov130_02125b30();
+
+	void func_ov130_02125750();
+	bool func_ov130_02125760(s32 frame);
+	void func_ov130_021257a8(s32 x, s32 y);
+	void func_ov130_021259e8();
+	void func_ov130_02125a7c(struct MGSpriteAnimation *animation, s32 screen, u8 loops, u8 playing, u8 visible);
 };
 NTR_SIZE_GUARD(Unk_ov130_02125b30, 0x38);
 
@@ -838,15 +860,6 @@ public:
 	~Unk_ov129_020e717c();
 };
 NTR_SIZE_GUARD(Unk_ov129_020e717c, 0x48);
-
-class Unk_ov130_02125664 {
-public:
-	u32 _pad[0x29];
-
-	Unk_ov130_02125664();
-	~Unk_ov130_02125664();
-};
-NTR_SIZE_GUARD(Unk_ov130_02125664, 0xa4);
 
 class Unk_ov010_02125b30 {
 public:

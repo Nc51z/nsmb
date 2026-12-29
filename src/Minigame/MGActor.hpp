@@ -2,24 +2,7 @@
 #include "../AAA.hpp"
 #include "../Vec.hpp"
 #include "MGSprite.hpp"
-#include "../graphics/3d/modelanm.hpp"
-
-// Animated model of the minigames
-class Unk_ov130_021253f8 : public Model {
-public:
-	FrameCtrl frameController; // 0x90
-	u32 _9c; // 0x9c
-	Ns3dAnimationData *animation; // 0xa0
-	u32 _a4; // 0xa4
-	u32 _a8; // 0xa8
-
-	Unk_ov130_021253f8();
-	~Unk_ov130_021253f8();
-
-	bool create(void *bmd, void *bca, u32 modelID, u32 animID, u32 polygonID);
-	void setAnimation(void *bca, u32 animID, u32 type, s32 speed, u16 frame);
-};
-NTR_SIZE_GUARD(Unk_ov130_021253f8, 0xac);
+#include "MGModel.hpp"
 
 // Object that bounces on the drawn lines
 class Unk_ov127_020a4f78 {
