@@ -531,7 +531,7 @@ typedef void (Unk_State369::*Unk_State369Func)();
 #define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
 
 typedef void (Unk_State369::*Unk_State369VoidFunc)();
-extern Unk_State369VoidFunc data_ov129_021221d4[];
+extern Unk_State369IndexFunc data_ov129_021221d4[];
 
 struct Unk_ov129_020f18c0_View {
 	u8 _000[0x10f4];
@@ -549,7 +549,7 @@ extern "C" void func_ov129_020f18c0(u8 *self)
 	Unk_ov129_020f18c0_View *view = (Unk_ov129_020f18c0_View *)self;
 	for (s32 i = 0; i < 10; i++) {
 		if (view->items[i].active != 0) {
-			(((Unk_State369 *)self)->*data_ov129_021221d4[view->items[i].state])();
+			(((Unk_State369 *)self)->*data_ov129_021221d4[view->items[i].state])(i);
 			if (view->items[i].drawn == 0) {
 				view->items[i].drawn = 1;
 			}

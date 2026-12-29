@@ -552,9 +552,8 @@ extern Unk_State342IndexFunc data_ov128_0210616c[];
 
 extern "C" void func_ov128_020dd134(u8 *self)
 {
-	if (FIELD(u8, 0x3ace) == 0) {
-		return;
+	if (FIELD(u8, 0x3ace) != 0) {
+		(((Unk_State342 *)self)->*data_ov128_0210616c[FIELD(u8, 0x3acf)])(0);
+		((Object342 *)self)->func_ov128_020dcc94();
 	}
-	(((Unk_State342 *)self)->*data_ov128_0210616c[FIELD(u8, 0x3acf)])(0);
-	((Object342 *)self)->func_ov128_020dcc94();
 }
