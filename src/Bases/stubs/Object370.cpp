@@ -573,24 +573,25 @@ struct Unk_ov129_020f7ba8_Item {
 struct Unk_ov129_020f7ba8_View {
 	u8 _000[0x1bc];
 	Unk_ov129_020f7ba8_Item items[1]; // 0x1bc
+	u8 _200[0x14e0 - 0x200];
+	u8 _14e0; // 0x14e0
 };
 
-extern "C" void func_ov129_020f7ba8(u8 *self)
+extern "C" void func_ov129_020f7ba8(Unk_ov129_020f7ba8_View *self)
 {
-	u8 index = FIELD(u8, 0x14e0);
-	if (index == 0) {
+	if (self->_14e0 == 0) {
 		return;
 	}
-	Unk_ov129_020f7ba8_Item *item = &((Unk_ov129_020f7ba8_View *)self)->items[index - 1];
-	s32 x = 128 - (item->x >> 12);
-	s32 y = 32 - (item->y >> 12);
+	s32 index = self->_14e0 - 1;
+	s32 x = 128 - (self->items[index].x >> 12);
+	s32 y = 32 - (self->items[index].y >> 12);
 	if (x < -6 || x > 6 || y < -6 || y > 6) {
 		return;
 	}
-	if (item->state != 2) {
+	if (self->items[index].state != 2) {
 		return;
 	}
-	FIELD(u8, 0x14e0) = 0;
+	self->_14e0 = 0;
 	MI_CpuFill16(G2S_GetBG1ScrPtr(), 0, 0x6000);
 }
 
@@ -618,4 +619,91 @@ extern "C" void func_ov129_020f7824(Unk_ov129_020f7824_View *self, s32 index)
 		self->items[index]._32 = *(s32 *)((u8 *)self + 0x14cc) + 1;
 		self->items[index]._37 = 0;
 	}
+}
+
+struct Unk_ov129_020f6eec_Item {
+	s32 x; // 0x00
+	s32 y; // 0x04
+	s32 _08; // 0x08
+	s32 _0c; // 0x0c
+	s32 _10; // 0x10
+	s32 _14; // 0x14
+	s32 _18; // 0x18
+	s32 _1c; // 0x1c
+	s32 _20; // 0x20
+	s32 _24; // 0x24
+	s32 _28; // 0x28
+	u8 _2c[0x9];
+	u8 _35; // 0x35
+	u8 _36; // 0x36
+	u8 _37; // 0x37
+	u8 _38; // 0x38
+	u8 _39[0x2];
+	u8 _3b; // 0x3b
+	u8 _3c[0x4];
+};
+
+struct Unk_ov129_020f6eec_View {
+	u8 _000[0xe7c];
+	Unk_ov129_020f6eec_Item items[1]; // 0xe7c
+};
+
+extern s32 *data_ov129_0211aae0[];
+extern s32 *data_ov129_0211aaf4[];
+extern s32 *data_ov129_0211ab08[];
+extern s32 *data_ov129_0211ab1c[];
+extern s32 *data_ov129_0211ab30[];
+extern s32 *data_ov129_0211ab58[];
+
+extern "C" void func_ov129_020f6eec(Unk_ov129_020f6eec_View *self, s32 index)
+{
+	u8 count = data_02088804;
+	self->items[index]._3b = 1;
+	self->items[index]._35 = 1;
+	s32 *table = data_ov129_0211ab58[count];
+	self->items[index].x = table[index] << 12;
+	self->items[index]._08 = table[count + index];
+	self->items[index].y = data_ov129_0211ab08[count][index] << 12;
+	self->items[index]._14 = 0x58000;
+	self->items[index]._18 = 0x48000;
+	self->items[index]._24 = table[count * 2 + index];
+	self->items[index]._28 = table[count * 3 + index];
+	self->items[index]._0c = 0x1800;
+}
+
+extern "C" void func_ov129_020f73f0(Unk_ov129_020f6eec_View *self, s32 index)
+{
+	u8 count = data_02088804;
+	self->items[index]._3b = 1;
+	self->items[index]._35 = 1;
+	s32 *table = data_ov129_0211ab1c[count];
+	self->items[index].x = table[index] << 12;
+	self->items[index]._08 = table[count + index];
+	self->items[index].y = data_ov129_0211ab30[count][index] << 12;
+	self->items[index]._38 = table[count * 2 + index];
+	self->items[index]._0c = 0x1800;
+}
+
+extern "C" void func_ov129_020f7710(Unk_ov129_020f6eec_View *self, s32 index)
+{
+	u8 count = data_02088804;
+	self->items[index]._3b = 1;
+	self->items[index]._35 = 1;
+	s32 *table = data_ov129_0211aae0[count];
+	self->items[index].x = table[index] << 12;
+	self->items[index]._08 = table[count + index];
+	self->items[index].y = data_ov129_0211aaf4[count][index] << 12;
+	self->items[index]._14 = 0x58000;
+	self->items[index]._18 = 0x58000;
+	self->items[index]._24 = table[count * 2 + index];
+	self->items[index]._0c = 0x1800;
+}
+
+extern "C" void func_ov129_020f74f8(Unk_ov129_020f6eec_View *self, s32 index)
+{
+	self->items[index].x = _FixedMul(_FixedCos(self->items[index]._24), self->items[index]._14) + 0x80000;
+	s32 height = _FixedMul(_FixedSin(self->items[index]._24), self->items[index]._18);
+	self->items[index].y = (height >> 1) + (height >> 2) - 0x80000;
+	self->items[index]._24 += self->items[index]._08;
+	self->items[index]._24 &= 0xffff;
 }
