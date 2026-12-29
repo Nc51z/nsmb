@@ -39,7 +39,6 @@ extern "C" void func_ov010_0210db4c(PlayerActor *player, s16 angle, s32 speed, V
 extern "C" void func_ov010_0210ae28(PlayerActor *player, s32 *offset, u32 arg2);
 extern "C" void func_ov010_0210ae5c(PlayerActor *player, s32 *offset, u32 arg2);
 extern "C" void func_ov010_0211f2a4(PlayerActor *player);
-extern "C" void func_ov010_0211f274(PlayerActor *player, bool arg);
 extern "C" bool func_ov000_020a44b0(ActiveCollider *, u32);
 extern s32 data_ov010_02122e04[][17];
 extern s32 data_ov010_02122948[][5];
@@ -11039,9 +11038,9 @@ bool PlayerActor::func_ov010_0211f184(void *arg)
 	return this->setTransition(&PlayerActor::func_ov010_02119ed4, arg);
 }
 
-extern "C" void func_ov010_0211f274(PlayerActor *player, bool arg)
+void PlayerActor::func_ov010_0211f274(u32 arg)
 {
-	player->setTransition(&PlayerActor::func_ov010_0211a2b0, &arg);
+	this->setTransition(&PlayerActor::func_ov010_0211a2b0, &arg);
 }
 
 extern "C" void func_ov010_0211f2a4(PlayerActor *player)
@@ -12109,4 +12108,70 @@ bool PlayerActor::func_ov010_0211f710(void *)
 	s32 arg = 0;
 	this->setState(&PlayerActor::groundState, (void*)&arg);
 	return this->setTransition(&PlayerActor::func_ov010_0211e024, NULL);
+}
+
+extern "C" Vec3_32 func_ov010_020fca8c(s32 index)
+{
+	return Vec3_32(0, data_ov010_02122c94[index][0][13] >> 1, 0);
+}
+
+void PlayerActor::func_ov010_020fdbcc(Vec3_32 *pos)
+{
+	u32 index = ((Wifi::random() & 0x7fff) * 3) >> 15;
+	s32 i;
+	u32 *effect = data_ov010_02122a70[index];
+	for (i = 0; i < 5; i++, effect++) {
+		func_02022b64(*effect, pos);
+	}
+}
+
+void PlayerActor::func_ov010_02115f50()
+{
+	this->position.x = this->_b08;
+	this->rotation.y += this->_b84;
+	if (this->rotation.y > -0x5800 && this->rotation.y < -0x2800) {
+		this->direction = 1;
+	} else if (this->rotation.y > 0x2800 && this->rotation.y < 0x5800) {
+		this->direction = 0;
+	}
+}
+
+void PlayerActor::func_ov010_0210da18(u32 index)
+{
+	if (this->animationPassing(data_ov010_02122708[index][0]) || this->animationPassing(data_ov010_02122708[index][1])) {
+		this->startFenceClimb();
+	}
+}
+
+void PlayerActor::func_ov010_02111804()
+{
+	if (this->_788 & 1) {
+		if (func_ov000_020a805c(&this->collisionMgr)) {
+			this->_b50 = 8;
+			this->minVelH = this->func_ov010_0211184c();
+		} else {
+			this->minVelH = 0;
+		}
+	}
+}
+
+struct PlayerPartialAnimation {
+	u32 fileID; // 0x0
+	u32 index;  // 0x4
+	u32 flags;  // 0x8
+};
+extern PlayerPartialAnimation data_ov010_02122844[];
+
+void PlayerActor::func_ov010_02120a34(u32 type)
+{
+	PlayerPartialAnimation *entry = &data_ov010_02122844[type];
+	void *file = FS::Cache::getFile(entry->fileID);
+	if (file == NULL) {
+		return;
+	}
+	void *animation = Ns_3dGetAnimation((Ns3dFileHeader *)file, entry->index);
+	if (animation == NULL) {
+		return;
+	}
+	this->model.initPartialAnimation(animation, entry->flags, 0, 0);
 }
