@@ -124,7 +124,8 @@ public:
 	s32 _2b24; // 0x2b24
 	u16 _2b28; // 0x2b28
 	u16 _2b2a; // 0x2b2a
-	u8 _pad_2b2c[0x8];
+	s32 _2b2c; // 0x2b2c
+	s32 _2b30; // 0x2b30
 	u8 _2b34; // 0x2b34
 	u8 _2b35; // 0x2b35
 	u8 _2b36; // 0x2b36
@@ -134,14 +135,17 @@ public:
 
 	static void *create();
 	Object355();
-	inline ~Object355() {};
+
+	virtual s32 onUpdate();
+	virtual s32 onRender();
+	virtual void virt_4c(s32 arg0);
+	virtual ~Object355();
 
 	void func_ov128_020f7a80();
 	void func_ov128_020f7fa4();
 	void func_ov128_020f890c();
 	void func_ov128_020f8958();
 	bool func_ov128_020fa758(u32, u32);
-	bool func_ov128_020fab68();
 	void func_ov128_020f7cbc();
 	void func_ov128_020fa100();
 	void func_ov128_020f8400();
@@ -173,13 +177,11 @@ public:
 	void func_ov128_020fa20c();
 	void func_ov128_020f8a14();
 
-	void func_ov128_020fab2c();
 	void func_ov128_020fa5b0();
 	void func_ov128_020f850c();
 
 	void func_ov128_020f7ba4();
 
-	bool func_ov128_020fab9c(u32, u32);
 	void func_ov128_020f9b78(u32);
 	void func_ov128_020f9480(u32);
 	void func_ov128_020f9934(u32);
