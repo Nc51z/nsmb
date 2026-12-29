@@ -164,3 +164,9 @@ src/Bases/stubs/Player.cpp:
 src/Bases/stubs/Object267.cpp:
     .text       start:0x02120e40 end:0x02121408
     .data       start:0x021291bc end:0x021291c8
+
+src/unknown/ov010_020d0be4.cpp:
+    .text       start:0x020d0c64 end:0x020d0d18
+
+src/unknown/ov010_020e0698.cpp:
+    .text       start:0x020e06f4 end:0x020e09ec

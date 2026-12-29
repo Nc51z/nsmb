@@ -87,3 +87,80 @@ s32 Object305::onRender()
 	}
 	return 1;
 }
+
+class PlayerModel;
+struct Unk_020d4688 {
+	u8 _pad_000[0x3c5];
+	u8 _3c5; // 0x3c5
+	u8 _pad_3c6[0xf];
+	s8 _3d5; // 0x3d5
+};
+
+class PlayerModel {
+public:
+	void switchBodyAnimations(u32, u32);
+};
+
+extern "C" void func_ov009_020d4688(void *, s32);
+
+extern "C" void func_ov009_020d4688(void *a0, s32 a1)
+{
+	Unk_020d4688 *p = (Unk_020d4688 *)a0;
+	if (a1 != p->_3d5) {
+		((PlayerModel *)((u8 *)a0 + 0x4))->switchBodyAnimations(p->_3d5, a1);
+		p->_3d5 = a1;
+		p->_3c5 = p->_3d5;
+	}
+}
+
+struct Unk_020d4bd8 {
+	u8 _pad_000[0x60];
+	s32 _060; // 0x060
+	s32 _064; // 0x064
+	s32 _068; // 0x068
+	u8 _pad_06c[0xb4];
+	u8 _120; // 0x120
+	u8 _121; // 0x121
+	u16 _122; // 0x122
+	u16 _124; // 0x124
+	u8 _pad_126[0x2];
+	s32 _128; // 0x128
+	u8 _pad_12c[0x8];
+	s32 _134; // 0x134
+	s32 _138; // 0x138
+	s32 _13c; // 0x13c
+	s32 _140; // 0x140
+	s32 _144; // 0x144
+	s32 _148; // 0x148
+	s32 _14c; // 0x14c
+	s32 _150; // 0x150
+	s32 _154; // 0x154
+	s32 _158; // 0x158
+};
+
+extern s32 data_ov009_020d98c8[];
+extern "C" void func_ov009_020d4bd8(void *);
+
+extern "C" void func_ov009_020d4bd8(void *a0)
+{
+	Unk_020d4bd8 *p = (Unk_020d4bd8 *)a0;
+	p->_121 = 0;
+	p->_060 = data_ov009_020d98c8[0];
+	p->_064 = -0x1e000;
+	p->_068 = 0;
+	p->_128 = 0;
+	p->_122 = 0;
+	p->_120 = 0xf0;
+	p->_124 = 0x99a;
+	p->_134 = 0;
+	p->_138 = 0;
+	p->_13c = 0;
+	p->_140 = 0;
+	p->_144 = 0;
+	p->_148 = 0;
+	p->_14c = 0;
+	p->_150 = 0;
+	p->_154 = 0;
+	p->_158 = 0;
+	((Object305 *)a0)->func_ov009_020d4bb8(0x1f);
+}

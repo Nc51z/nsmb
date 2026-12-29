@@ -91,3 +91,41 @@ void *Object249::create()
 
 // 0x02151d68
 ActorProfile Object249_Profile = { Object249::create, 249, 37, NULL /* TODO: 0x02148a20 */ };
+
+namespace FS { namespace Cache {
+}}
+
+class Object238 {
+public:
+	static void loadResources();
+};
+
+extern "C" s32 func_ov042_02148a20();
+
+extern "C" s32 func_ov042_02148a20()
+{
+	FS::Cache::loadFile(0x58d, 0);
+	FS::Cache::loadFile(0x58e, 0);
+	FS::Cache::loadFile(0x58c, 0);
+	Object238::loadResources();
+	return 1;
+}
+
+namespace FS { namespace Cache {
+}}
+
+class Object27 {
+public:
+	static void loadResources();
+};
+
+extern "C" s32 func_ov042_02148a68();
+
+extern "C" s32 func_ov042_02148a68()
+{
+	FS::Cache::loadFile(0xc705052f, 0);
+	FS::Cache::loadFile(0xc7060530, 0);
+	FS::Cache::loadFile(0xc7070531, 0);
+	Object27::loadResources();
+	return 1;
+}

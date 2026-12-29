@@ -43,7 +43,6 @@ s32 Object107::onCreate()
 	return 1;
 }
 
-
 bool Object107::func_ov070_02175ad8(u32 arg)
 {
 	if (this->updateStep == 0) {
@@ -83,7 +82,6 @@ bool Object107::func_ov070_02175ad8(u32 arg)
 	return true;
 }
 
-
 u32 Object107::func_ov070_02175c14(StageEntity *player)
 {
 	Vec3_32 position;
@@ -98,4 +96,16 @@ u32 Object107::func_ov070_02175c14(StageEntity *player)
 		return child->guid;
 	}
 	return 0;
+}
+
+class Object108 {
+public:
+	static void loadResources();
+};
+
+extern "C" void func_ov070_02175db4();
+
+extern "C" void func_ov070_02175db4()
+{
+	Object108::loadResources();
 }

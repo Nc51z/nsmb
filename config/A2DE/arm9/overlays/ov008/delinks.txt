@@ -106,3 +106,15 @@ src/Bases/ov008_020e57ac.cpp:
     .init       start:0x020e57ac end:0x020e57e0
     .ctor       start:0x020e580c end:0x020e5810
     .bss        start:0x020f15c4 end:0x020f1648
+
+src/unknown/ov008_020ccc04.cpp:
+    .text       start:0x020ccc68 end:0x020cd040
+
+src/unknown/ov008_020ddd74.cpp:
+    .text       start:0x020ddd94 end:0x020dde1c
+
+src/unknown/ov008_020de72c.cpp:
+    .text       start:0x020de770 end:0x020dec04
+
+src/unknown/ov008_020e23fc.cpp:
+    .text       start:0x020e244c end:0x020e2d34

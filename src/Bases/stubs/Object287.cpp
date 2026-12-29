@@ -228,3 +228,77 @@ ActorProfile Object294_Profile = { Object294_create, 294, 319, Object294_loadRes
 
 // 0x02124edc
 ActorProfile Object288_Profile = { Object288_create, 288, 313, Object288_loadResources };
+
+struct Unk_020d775c {
+	u8 _pad_000[0x450];
+	s32 _450; // 0x450
+	s32 _454; // 0x454
+};
+
+extern "C" void func_ov010_020d775c(void *, s32);
+
+extern "C" void func_ov010_020d775c(void *a0, s32 a1)
+{
+	Unk_020d775c *p = (Unk_020d775c *)a0;
+	p->_454 = (a1 & 0x30000) << 2;
+	p->_450 = a1 & 0xc0000;
+}
+
+struct Unk_020d7774 {
+	u8 _pad_000[0x450];
+	s32 _450; // 0x450
+	s32 _454; // 0x454
+};
+
+extern "C" void func_ov010_020d7774(void *, s32);
+
+extern "C" void func_ov010_020d7774(void *a0, s32 a1)
+{
+	Unk_020d7774 *p = (Unk_020d7774 *)a0;
+	p->_454 = a1 & 0x30000;
+	p->_450 = (u32)(a1 & 0xc0000) >> 2;
+}
+
+struct Unk_020d778c {
+	u8 _pad_000[0x470];
+	u16 _470; // 0x470
+	u8 _pad_472[0x2];
+	s32 _474; // 0x474
+};
+
+extern "C" void func_ov010_020d778c(void *, s32);
+
+extern "C" void func_ov010_020d778c(void *a0, s32 a1)
+{
+	Unk_020d778c *p = (Unk_020d778c *)a0;
+	p->_470 = (u32)(a1 & 0xf00000) >> 12;
+	p->_474 = (u32)(a1 & 0xf000000) >> 12;
+}
+
+struct Unk_020d6cc4 {
+	u8 _pad_000[0x46c];
+	u16 _46c; // 0x46c
+};
+
+extern s32 data_ov000_020cadac[];
+extern s32 data_ov000_020cae0c[];
+extern "C" s32 func_ov010_020d6cc4(void *);
+
+extern "C" s32 func_ov010_020d6cc4(void *a0)
+{
+	Unk_020d6cc4 *p = (Unk_020d6cc4 *)a0;
+	if (p->_46c <= 1) {
+		data_ov000_020cadac[data_02085a7c] = 0;
+		data_ov000_020cae0c[data_02085a7c] = 0;
+	}
+	return 1;
+}
+
+class Unk_ov010_02123528 {
+public:
+	static void func_ov010_020d6f10();
+};
+
+void Unk_ov010_02123528::func_ov010_020d6f10()
+{
+}

@@ -447,3 +447,44 @@ void *Object202::create()
 
 // 0x02127478
 ActorProfile Object202_Profile = { Object202::create, 202, 249, Object202::loadResources };
+
+extern "C" void func_ov010_020f5eb4();
+
+extern "C" void func_ov010_020f5eb4()
+{
+	*(volatile u32 *)0x4000440 = 3;
+	*(volatile u32 *)0x4000454 = 0;
+	*(volatile u32 *)0x4000440 = 2;
+}
+
+extern "C" void func_ov010_020f5ee0();
+
+extern "C" void func_ov010_020f5ee0()
+{
+	*(volatile u32 *)0x40004c0 = 0xffff;
+	*(volatile u32 *)0x40004c4 = 0;
+}
+
+struct Unk_020f64a0 {
+	s32 _000; // 0x000
+	s32 _004; // 0x004
+};
+
+extern "C" void func_ov010_020f64a0(void *, s32, s32);
+
+extern "C" void func_ov010_020f64a0(void *a0, s32 a1, s32 a2)
+{
+	Unk_020f64a0 *p = (Unk_020f64a0 *)a0;
+	p->_000 = a1;
+	p->_004 = a2;
+}
+
+namespace FS { namespace Cache {
+}}
+
+extern "C" bool func_ov010_020f62d4(void *);
+
+extern "C" bool func_ov010_020f62d4(void *a0)
+{
+	return ((Texture *)a0)->load((void *)FS::Cache::getFile(0x52d)) != 0;
+}

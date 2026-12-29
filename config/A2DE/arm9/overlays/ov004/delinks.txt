@@ -18,3 +18,6 @@ src/Bases/ov004_020ccc58.cpp:
 src/Bases/stubs/Object315.cpp:
     .text       start:0x020cc5e4 end:0x020ccc18
     .data       start:0x020ccd30 end:0x020ccdc0
+
+src/unknown/ov004_020cc2e0.cpp:
+    .text       start:0x020cc2e0 end:0x020cc57c

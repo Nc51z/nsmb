@@ -124,3 +124,30 @@ src/unknown/main_02026148.cpp:
 
 src/ProcessManager.cpp:
     .init       start:0x0202614c end:0x02026244
+
+src/unknown/main_02000b48.cpp:
+    .text       start:0x0200102c end:0x020019c0
+
+src/unknown/main_02003878.cpp:
+    .text       start:0x0200387c end:0x02003f3c
+
+src/unknown/main_02006444.cpp:
+    .text       start:0x020064a0 end:0x0200dd94
+
+src/unknown/main_0200dee0.cpp:
+    .text       start:0x0200e040 end:0x02013100
+
+src/unknown/main_020131d8.cpp:
+    .text       start:0x020131fc end:0x0201325c
+
+src/unknown/main_02013b98.cpp:
+    .text       start:0x02013ba8 end:0x02018b40
+
+src/unknown/main_02019c18.cpp:
+    .text       start:0x02019c4c end:0x0201ec30
+
+src/unknown/main_0201ec88.cpp:
+    .text       start:0x0201ed0c end:0x0201fbfc
+
+src/unknown/main_0201ff20.cpp:
+    .text       start:0x0201ff40 end:0x0202499c
