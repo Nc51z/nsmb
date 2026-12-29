@@ -12422,3 +12422,67 @@ void PlayerActor::func_ov010_0211c918()
 	this->_70c._e = -1;
 	this->_79c = 0x23;
 }
+
+void PlayerActor::func_ov010_0210200c()
+{
+	data_0208b334[this->linked_player] = 0;
+	if (this->linked_player != data_02085a7c) {
+		return;
+	}
+	if (data_0208b350[this->linked_player] <= 60) {
+		this->func_ov011_0212b710();
+		this->_6f4.set(data_ov000_020caa30);
+		this->_70c.set(data_ov000_020caa2c);
+	} else {
+		this->func_ov011_0212b740(2);
+	}
+}
+
+void PlayerActor::func_ov010_0210e740()
+{
+	s32 other = this->_7b4;
+	if (other == this->linked_player) {
+		return;
+	}
+	if (other >= 2) {
+		return;
+	}
+	PlayerActor *player = (PlayerActor *)Game::getPlayer(other);
+	Vec3_32 pos = player->position;
+	Game_modelMatrix = player->_68c;
+	MTX::translate(Game_modelMatrix, player->_744.x, player->_744.y, player->_744.z);
+	this->position.x = pos.x + Game_modelMatrix.v[3][0];
+	this->position.y = pos.y + Game_modelMatrix.v[3][1];
+	this->position.z = pos.z + Game_modelMatrix.v[3][2];
+	this->rotation.x = player->rotation.x;
+	this->rotation.y = player->rotation.y;
+	this->rotation.z = player->rotation.z;
+	this->direction = player->direction;
+}
+
+void PlayerActor::func_ov010_02113f14(void *arg)
+{
+	if (this->velH != 0 && this->minVelH != 0 && ((this->velH ^ this->minVelH) & 0x80000000)) {
+		this->rotation.y = this->func_ov011_0212c27c(this->velH < 0);
+		this->setState(&PlayerActor::skidState, NULL);
+		return;
+	}
+	switch (this->direction) {
+	case 1:
+		if (this->velH > 0) {
+			this->rotation.y = this->func_ov011_0212c27c(0);
+			this->setState(&PlayerActor::skidState, NULL);
+			return;
+		}
+		break;
+	case 0:
+	default:
+		if (this->velH < 0) {
+			this->rotation.y = this->func_ov011_0212c27c(1);
+			this->setState(&PlayerActor::skidState, NULL);
+			return;
+		}
+		break;
+	}
+	this->setState(&PlayerActor::groundState, &arg);
+}
