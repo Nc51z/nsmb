@@ -102,3 +102,33 @@ ObjectProfile Object364_Profile = { Object364::create, 364, 364 };
 Unk_ov129_020e0a18::~Unk_ov129_020e0a18()
 {
 }
+
+class Unk_State364;
+typedef void (Unk_State364::*Unk_State364Func)();
+#define STATE(offset) (*(Unk_State364Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern s32 data_ov130_02139600;
+extern Unk_State364Func data_ov129_02119c74;
+
+extern "C" bool func_ov129_020df06c(u8 *self)
+{
+	u32 limit = 3;
+	switch (data_ov130_02139600) {
+	case 1:
+		limit = 5;
+		break;
+	case 2:
+		limit = 7;
+		break;
+	}
+	return FIELD(s16, 0x242e) < limit;
+}
+
+extern "C" void func_ov129_020dfa68(u8 *self)
+{
+	bool done = FIELD(s32, 0x23cc) < 0;
+	if (done) {
+		STATE(0x2448) = data_ov129_02119c74;
+	}
+}

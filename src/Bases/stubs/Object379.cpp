@@ -145,3 +145,46 @@ Unk_ov129_020d977c::~Unk_ov129_020d977c()
 Unk_ov129_020d977c::Unk_ov129_020d977c()
 {
 }
+
+class Unk_State379;
+typedef void (Unk_State379::*Unk_State379Func)();
+#define STATE(offset) (*(Unk_State379Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern Unk_State379Func data_ov129_021199a4;
+bool func_0204354c(s16 *, s16, s16);
+extern "C" bool func_ov129_020d937c(void *);
+extern "C" void func_ov129_020da54c(void *);
+
+extern "C" Vec2_32 func_ov129_020d9688(u8 *self)
+{
+	Vec2_32 result;
+	result.x = FIELD(s32, 0x8);
+	result.y = FIELD(s32, 0xc);
+	result.y += FIELD(s32, 0x34);
+	return result;
+}
+
+extern "C" void func_ov129_020d97b8(u8 *self)
+{
+	FIELD(s32, 0x2c) = -0x28000;
+	FIELD(s32, 0x30) = FIELD(s32, 0xc);
+	FIELD(s16, 0x48) = (0x80000 - FIELD(s32, 0x8)) / 0x10000;
+	FIELD(s32, 0x20) = 0x10000;
+	FIELD(s32, 0x24) = 0;
+	FIELD(u8, 0x4e) = 7;
+}
+
+extern "C" void func_ov129_020da6fc(u8 *self)
+{
+	if (func_ov129_020d937c(self + 0x17c4)) {
+		func_ov129_020da54c(self);
+	}
+}
+
+extern "C" void func_ov129_020dab74(u8 *self)
+{
+	if (func_0204354c(&FIELD(s16, 0x1a1a), 0, 1)) {
+		func_ov129_020dab4c(self);
+	}
+}
