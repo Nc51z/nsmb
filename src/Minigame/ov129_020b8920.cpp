@@ -2985,14 +2985,17 @@ extern "C" void func_ov129_020c19d4(void *ptr)
 {
 	u8 *self = (u8 *)ptr;
 	s32 x = *(s32 *)(self + 0x28);
-	s32 *speed = (s32 *)(self + 0x48);
 
-	if ((x < 0 || (x < 0x30000 && *speed < 0)) && (x <= -0x30000 || *speed <= 0)) {
-		func_02043464(speed, *(s32 *)(self + 0x50), *(s32 *)(self + 0x68));
+	if ((x < 0 || (x < 0x30000 && *(s32 *)(self + 0x48) < 0)) && (x <= -0x30000 || *(s32 *)(self + 0x48) <= 0)) {
+		func_02043464((s32 *)(self + 0x48), *(s32 *)(self + 0x50), *(s32 *)(self + 0x68));
 	} else {
 		func_02043464((s32 *)(self + 0x48), -*(s32 *)(self + 0x50), *(s32 *)(self + 0x68));
 	}
-	*(s16 *)(self + 0x78) = *(s32 *)(self + 0x28) < 0 ? 0 : -0x8000;
+	if (*(s32 *)(self + 0x28) < 0) {
+		*(s16 *)(self + 0x78) = 0;
+	} else {
+		*(s16 *)(self + 0x78) = -0x8000;
+	}
 	Nitro::Math_AddVec3_32s((Vec3_32 *)(self + 0x20), (const Vec3_32s *)(self + 0x44), (Vec3_32 *)(self + 0x20));
 }
 
