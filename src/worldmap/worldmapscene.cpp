@@ -2,6 +2,7 @@
 #include "../Vec.hpp"
 #include "../AAA.hpp"
 #include "../menu/OptionsMenu.hpp"
+#include "../menu/StageMenu.hpp"
 #include "../unknown/Unk_02014820.hpp"
 #include "../Bases/Actor.hpp"
 #include "minimap.hpp"
@@ -140,8 +141,6 @@ void func_02012da4();
 void func_02022dd0(void*, s32);
 void func_0204dad8(u32);
 void func_ov000_020a3b24(u32);
-void func_ov000_020bd240();
-void func_ov000_020bd594();
 bool func_ov008_020d20ac();
 u32 GetHeldItem(u32);
 u32 func_0200658c();
@@ -1371,8 +1370,8 @@ s32 WorldmapScene::onCreate() {
 	G2S_BG1Mosaic(FALSE);
 	G2S_BG2Mosaic(FALSE);
 	G2S_BG3Mosaic(FALSE);
-	func_ov000_020bd594();
-	func_ov000_020bd240();
+	CommonMenu::loadWorldmap();
+	CommonMenu::transVramWorldmap();
 	OptionsMenu::taskID = 0;
 	OptionsMenu::restOffset = 0;
 	REG_DISPCNT_SUB = (REG_DISPCNT_SUB & 0xffcfffef) | Nitro::func_02055978(Layout::bncd[1]);
