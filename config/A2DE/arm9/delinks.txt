@@ -135,10 +135,7 @@ src/unknown/main_02006444.cpp:
     .text       start:0x020064a0 end:0x0200dd94
 
 src/unknown/main_0200dee0.cpp:
-    .text       start:0x0200e040 end:0x02012744
-
-src/unknown/main_02012764.cpp:
-    .text       start:0x02012764 end:0x02013100
+    .text       start:0x0200e040 end:0x02013100
 
 src/unknown/main_020131d8.cpp:
     .text       start:0x020131fc end:0x0201325c

@@ -1,5 +1,10 @@
 #include "../common.hpp"
 
+struct Data_save {
+	u8 _pad_000[0x8];
+	s32 _008; // 0x008
+};
+
 struct Unk_020e2a68 {
 	u8 _pad_000[0x14];
 	s32 _014; // 0x014
@@ -36,6 +41,7 @@ extern "C" void func_ov008_020e23fc(s32, s32);
 extern "C" void func_ov008_020e244c();
 extern "C" void func_ov008_020e24d8();
 extern "C" void func_ov008_020e2514();
+extern "C" void func_ov008_020e2550();
 extern "C" void func_ov008_020e29b4();
 extern "C" s32 func_ov008_020e2a68(void *);
 extern "C" s32 func_ov008_020e2a8c(void *);
@@ -44,6 +50,7 @@ extern "C" void func_ov008_020e2b14(s32, s32, s32);
 extern "C" s32 func_ov008_020e2c70();
 extern "C" void func_ov008_020e2d0c();
 extern "C" void func_ov008_020e2d20();
+extern Data_save save;
 
 extern "C" void func_ov008_020e244c()
 {
@@ -64,6 +71,14 @@ extern "C" void func_ov008_020e2514()
 	func_ov008_020e23fc(7, 1);
 	data_ov008_020f15b4 = 5;
 	data_ov008_020f15b0 = 0;
+}
+
+extern "C" void func_ov008_020e2550()
+{
+	if (data_ov008_020f15b4 == 0) {
+		data_ov008_020f15b4 = 1;
+		save._008 |= 0x20;
+	}
 }
 
 extern "C" void func_ov008_020e29b4()

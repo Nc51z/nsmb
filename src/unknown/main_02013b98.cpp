@@ -95,6 +95,16 @@ struct Unk_02015f48 {
 	s32 _010; // 0x010
 };
 
+struct Unk_02015f8c {
+	u8 _pad_000[0x8];
+	s32 _008; // 0x008
+	s32 _00c; // 0x00c
+	s32 _010; // 0x010
+	u8 _pad_014[0x4];
+	s32 _018; // 0x018
+	s32 _01c; // 0x01c
+};
+
 struct Unk_02015fe8 {
 	u8 _pad_000[0x14];
 	s32 _014; // 0x014
@@ -214,6 +224,7 @@ struct Unk_020180a4 {
 
 void func_020090f8(u32);
 namespace FS {
+s32 loadExtFile(u32);
 void unloadFile(void *);
 }
 
@@ -222,6 +233,7 @@ s32 loadFile(u32, u8);
 }}
 
 namespace Nitro {
+void func_0205731c(void *, s32);
 void func_02066fe8(void *, u32, u32);
 }
 
@@ -275,6 +287,7 @@ extern "C" void func_02015624(void *);
 extern "C" void func_02015874(s32, s32, s32);
 extern "C" void func_02015f08(void *);
 extern "C" void func_02015f48(void *);
+extern "C" s32 func_02015f8c(void *);
 extern "C" void func_02015fe8(void *);
 extern "C" void func_020161d8(void *, s32, s32);
 extern "C" s32 func_02016258(s32);
@@ -329,6 +342,7 @@ extern "C" s32 func_02018168();
 extern "C" void func_02018b1c();
 extern "C" void func_02018b40();
 extern "C" void func_02044a50(s32);
+extern "C" s32 func_02044a8c(s32, s32);
 extern "C" s32 func_ov052_02153a80();
 
 extern "C" u8 func_02013b98(u32 a0)
@@ -519,6 +533,21 @@ extern "C" void func_02015f48(void *a0)
 	p->_010 = 0;
 }
 
+extern "C" s32 func_02015f8c(void *a0)
+{
+	Unk_02015f8c *p = (Unk_02015f8c *)a0;
+	s32 value = (p->_018 * p->_01c) << 5;
+	s32 value2 = func_02044a8c(value, -4);
+	s32 value3 = func_02044a8c(value, -4);
+	p->_008 = value2;
+	p->_00c = value3;
+	p->_010 = value;
+	if (value2 != 0 && value3 != 0) {
+		return 1;
+	}
+	return 0;
+}
+
 extern "C" void func_02015fe8(void *a0)
 {
 	Unk_02015fe8 *p = (Unk_02015fe8 *)a0;
@@ -655,6 +684,11 @@ extern "C" s32 func_02017124(void *a0)
 {
 	Unk_02017124 *p = (Unk_02017124 *)a0;
 	return p->_000;
+}
+
+extern "C" void func_02017164(s32 a0, s32 a1)
+{
+	Nitro::func_0205731c((void *)a0, FS::loadExtFile(a1));
 }
 
 extern "C" void func_02017184(s32 a0, s32 a1)

@@ -26,6 +26,13 @@ struct Data_0208b520 {
 	s32 _010; // 0x010
 };
 
+struct Data_save {
+	u8 _pad_000[0x34];
+	s32 _034; // 0x034
+	u8 _pad_038[0x30c];
+	s32 _344; // 0x344
+};
+
 struct Unk_0202004c {
 	u8 _pad_000[0x4];
 	s32 _004; // 0x004
@@ -122,11 +129,13 @@ void func_02011e7c(u32, u32);
 void func_02020128(u32, u32);
 void func_02020150(u32, u32);
 void func_020201c8(s32, s32);
+void func_02020300(u32, u32);
 s32 func_0202046c(s32);
 void func_0202047c(u8, s32);
 void func_0202048c(s8);
 void func_02020544(u32);
 void func_02020580(u32, u32);
+s32 func_020205ec();
 void func_020221b4(Vec3_32 *);
 void func_020221d8(Vec3_32 *);
 void func_020221fc(Vec3_32 *);
@@ -147,6 +156,15 @@ namespace FS { namespace Cache {
 s32 loadFile(u32, u8);
 }}
 
+namespace Game {
+s32 getPlayer(u32);
+}
+
+namespace Nitro {
+void Reset();
+void func_02060ad8(s32);
+}
+
 class PlayerCap {
 public:
 	static void loadResources();
@@ -163,6 +181,12 @@ public:
 };
 
 
+extern "C" s32 GetHeldItem(s32);
+extern u8 HeldItem[];
+extern s32 Players[];
+extern "C" void SetHeldItem(s32, s32);
+extern "C" void TouchPad_init();
+extern s32 data_02085a7c;
 extern s32 data_02085a84;
 extern s32 data_02085a94;
 extern s8 data_0208b324[];
@@ -190,11 +214,13 @@ extern Data_0208b3b0 data_0208b3b0;
 extern u16 data_0208b3bc[];
 extern s32 data_0208b414[];
 extern Data_0208b4c8 data_0208b4c8[];
+extern s32 data_0208b4d8[];
 extern s32 data_0208b510;
 extern s32 data_0208b518;
 extern Data_0208b520 *data_0208b520;
 extern s32 data_0208b524;
 extern u8 data_0208b578;
+extern s32 data_0208b57c;
 extern s32 data_ov000_020ca8b4;
 extern "C" void func_020103bc(s32, s32, s32);
 extern "C" void func_0202000c(u32);
@@ -235,6 +261,7 @@ extern "C" void func_02020454(s32);
 extern "C" s32 func_020204c0(s32);
 extern "C" void func_020204d0(s32, s32);
 extern "C" s32 func_02020570(s32);
+extern "C" void func_02020618(s32, s32);
 extern "C" s32 func_02020700();
 extern "C" void func_020207f4();
 extern "C" void func_02020c64();
@@ -268,12 +295,17 @@ extern "C" void func_02023318(s32);
 extern "C" s32 func_0202334c(u32);
 extern "C" void func_020236bc();
 extern "C" void func_020236c0();
+extern "C" void func_020236c4();
+extern "C" void func_02023868(s32);
+extern "C" void func_02023f04(s32);
 extern "C" void func_0202411c();
 extern "C" void func_02024620();
 extern "C" void func_02024650(s32, s32);
 extern "C" void func_020246f4();
+extern "C" void func_020445e0();
 extern "C" void func_0204e52c(u32);
 extern "C" void func_ov130_02123768();
+extern Data_save save;
 
 void Actor::setPosX(u32 a0)
 {
@@ -394,6 +426,16 @@ extern "C" void func_02020230(s8 a0, u32 a1)
 	data_0208b328[a0] = a1;
 }
 
+extern "C" s32 GetHeldItem(s32 a0)
+{
+	return HeldItem[a0];
+}
+
+extern "C" void SetHeldItem(s32 a0, s32 a1)
+{
+	HeldItem[a0] = a1;
+}
+
 extern "C" u32 func_02020260(u8 a0)
 {
 	return data_0208b330[a0];
@@ -442,6 +484,14 @@ extern "C" s32 func_020202e0(s32 a0)
 extern "C" void func_020202f0(s32 a0, s32 a1)
 {
 	data_0208b38c[a0] = a1;
+}
+
+void func_02020300(u32 a0, u32 a1)
+{
+	if ((a0 & ~1) == 0) {
+		data_0208b384[a0] += a1;
+		save._034 += a1;
+	}
 }
 
 extern "C" s32 func_02020334(s32 a0)
@@ -523,6 +573,21 @@ void func_02020580(u32 a0, u32 a1)
 	data_0208b364[a0] = a1;
 }
 
+s32 func_020205ec()
+{
+	return Players[data_02085a7c];
+}
+
+s32 Game::getPlayer(u32 a0)
+{
+	return Players[a0];
+}
+
+extern "C" void func_02020618(s32 a0, s32 a1)
+{
+	Players[a1] = a0;
+}
+
 extern "C" s32 func_02020700()
 {
 	FS::Cache::loadFile(0x6e2, 1);
@@ -564,6 +629,14 @@ extern "C" void func_020215bc(s32 a0, s32 a1, s32 a2, s32 a3)
 	data_0208b4c8[a0]._000 = a1;
 	data_0208b4c8[a0]._002 = a2;
 	data_0208b4c8[a0]._003 = a3;
+}
+
+extern "C" void TouchPad_init()
+{
+	func_020445e0();
+	for (s32 i = 0; i < 4; i++) {
+		data_0208b4d8[i] = 0;
+	}
 }
 
 extern "C" void func_02021bf0(void *a0)
@@ -746,6 +819,38 @@ extern "C" void func_020236bc()
 
 extern "C" void func_020236c0()
 {
+}
+
+extern "C" void func_020236c4()
+{
+	Nitro::Reset();
+	*(volatile u32 *)0x4000440 = 3;
+	*(volatile u32 *)0x4000454 = 0;
+	*(volatile u32 *)0x4000440 = 2;
+}
+
+extern "C" void func_02023868(s32 a0)
+{
+	if (data_0208b578 != 0) {
+		Nitro::func_02060ad8(a0);
+		data_0208b57c = a0;
+	}
+}
+
+extern "C" void func_02023f04(s32 a0)
+{
+	save._344 = a0;
+	switch (a0) {
+	case 0:
+		func_02023868(1);
+		break;
+	case 1:
+		func_02023868(2);
+		break;
+	default:
+		func_02023868(0);
+		break;
+	}
 }
 
 extern "C" void func_02024620()
