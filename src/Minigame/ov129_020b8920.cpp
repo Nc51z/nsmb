@@ -4947,8 +4947,11 @@ struct Unk_ov129_020c75e0 {
 
 extern "C" bool func_ov129_020c75e0(Unk_ov129_020c75e0 *self, s32 index, s32 dir)
 {
-	s32 x = self->position[index].x;
-	s32 y = self->position[index].y + 0xb8;
+	s32 x;
+	s32 y;
+
+	y = self->position[index].y + 0xb8;
+	x = self->position[index].x;
 
 	switch (dir) {
 	case 0:
