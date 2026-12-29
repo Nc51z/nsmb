@@ -3095,9 +3095,9 @@ extern "C" void func_ov129_020c3ab0(u8 *self, Vec3_32 *start, Vec3_32 *end)
 {
 	s32 i;
 	s64 distance = -Nitro::Math_func_01ffce30(end, (const Vec3_32s *)(self + 0x1c));
-	const Vec3_32s *source = (const Vec3_32s *)(self + 0x134);
 	const s32 *table = data_ov129_02115038;
 	s32 *result = (s32 *)(self + 0x2b4);
+	const Vec3_32s *source = (const Vec3_32s *)(self + 0x134);
 
 	for (i = 0; i < 4; i++) {
 		for (s32 j = 0; j < 4; j++) {
