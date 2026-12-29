@@ -92,13 +92,18 @@ public:
 
 class Unk_ov129_020bde34 {
 public:
+	typedef void (Unk_ov129_020bde34::*StateFunc)();
 	u8 _pad_000[0x14];
 	u16 _014; // 0x014
 	u8 _pad_016[0xa];
 	s32 _020; // 0x020
 	u8 _pad_024[0xc];
 	s32 _030; // 0x030
-	u8 _pad_034[0x24];
+	u8 _pad_034[0x13];
+	u8 _047; // 0x047
+	u8 _pad_048[0x4];
+	StateFunc _04c; // 0x04c
+	u8 _pad_054[0x4];
 	s32 _058; // 0x058
 	u8 _pad_05c[0xac];
 
@@ -107,7 +112,7 @@ public:
 	void func_ov129_020bed78();
 	void func_ov129_020bf3a0();
 	bool func_ov129_020befc0();
-	bool func_ov129_020bf3ac();
+	void func_ov129_020bf3ac();
 };
 
 class Unk_ov129_020bf950 {
@@ -231,7 +236,9 @@ public:
 	u8 _08d; // 0x08d
 	u8 _pad_08e[0x1];
 	u8 _08f; // 0x08f
-	u8 _pad_090[0x4];
+	u8 _pad_090[0x1];
+	u8 _091; // 0x091
+	u8 _pad_092[0x2];
 
 	void func_ov129_020c0c04();
 	void func_ov129_020c17a0();
@@ -328,7 +335,7 @@ public:
 	u8 _pad_220[0x13c];
 
 	void func_ov129_020c94f0(u32);
-	bool func_ov129_020b94d0(u32);
+	void func_ov129_020b94d0(u32);
 };
 
 class Unk_ov129_020b9534 {

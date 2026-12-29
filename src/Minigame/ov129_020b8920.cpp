@@ -5,7 +5,6 @@ extern s32 data_ov129_021219b0;
 extern "C" bool func_02043464(s32 *, s32, s32);
 extern "C" void func_ov127_02099a00(MGSprite *, s32, s32, s32, s32);
 extern "C" void func_ov127_02099a64(MGSprite *, s32, s32, s32, s32);
-extern "C" bool func_ov129_020b94d0(void *, u32);
 extern "C" bool func_ov129_020b9534(void *);
 extern "C" s32 func_ov129_020b9f90(void *);
 extern "C" void func_ov129_020bf920(s32);
@@ -21,6 +20,29 @@ struct Unk_ov129_Draw {
 };
 
 extern "C" void func_ov129_020bf9e4(void *, Unk_ov129_Draw *);
+// Object with a state function at 0x94
+class Unk_ov129_State94 {
+public:
+	typedef void (Unk_ov129_State94::*StateFunc)();
+	u8 _pad_000[0x94];
+	StateFunc state; // 0x094
+};
+
+// Intrusive list of the sprites to draw
+struct Unk_ov129_Sprite {
+	u8 _pad_00[0x18];
+	Unk_ov129_Sprite *owner; // 0x18
+	Unk_ov129_Sprite *next;  // 0x1c
+};
+
+struct Unk_ov129_SpriteList {
+	u8 _pad_000[0x108];
+	Unk_ov129_Sprite *head; // 0x108
+};
+
+extern Unk_ov129_020bde34::StateFunc data_ov129_021187d0;
+extern "C" void func_ov129_020bfe7c(void *);
+
 extern Unk_ov129_020c3ab0::StateFunc data_ov129_021189c4;
 extern Unk_ov129_020c3ab0::StateFunc data_ov129_021189cc;
 extern Unk_ov129_020c3ab0::StateFunc data_ov129_021189d4;
@@ -80,8 +102,8 @@ extern "C" bool func_ov129_020b9ca8(s32, s32);
 extern "C" bool func_ov129_020bcfc4(s32);
 extern "C" void func_ov129_020bd0d0(s32);
 extern "C" void func_ov129_020bd2a8(s32);
-extern "C" bool func_ov129_020bf98c(s32, void *);
-extern "C" bool func_ov129_020bf9d0(s32, s32);
+extern "C" void func_ov129_020bf98c(s32, void *);
+extern "C" void func_ov129_020bf9d0(s32, s32);
 extern "C" bool func_ov129_020bfb78(s32, s32);
 extern "C" void func_ov129_020bfcb8(s32, s32, s32);
 extern "C" void func_ov129_020bfd00(s32, s32);
@@ -775,7 +797,7 @@ extern "C" void func_ov129_020c94f0(void *object, u32 arg0)
 		func_02044a50(self->_218);
 		func_02044a50(self->_21c);
 	}
-	func_ov129_020b94d0(self, arg0);
+	self->func_ov129_020b94d0(arg0);
 }
 
 extern "C" s32 func_ov129_020b9f90(void *object)
@@ -825,7 +847,7 @@ extern s32 data_ov129_021183a0[];
 extern s32 data_ov129_021219ac;
 extern s32 data_ov129_021188b4[];
 extern Unk_ov129_020ba4b8::StateFunc data_ov129_02118780;
-extern s32 data_ov129_021188ec[];
+extern Unk_ov129_State94::StateFunc data_ov129_021188ec;
 extern "C" void data_ov010_02123200(s32);
 extern "C" void data_ov010_02123270(s32, s32);
 extern "C" void func_ov129_020c2cb8(void *);
@@ -998,7 +1020,7 @@ struct Unk_ov129_Entry10 {
 	u8 _pad_0d[0x3];
 };
 
-struct Unk_ov129_Node {
+struct Unk_ov129_DrawNode {
 	u8 _pad_00[0x14];
 	s32 _14;
 };
@@ -1211,7 +1233,7 @@ extern "C" void func_ov129_020bd18c(Unk_ov129_Entry10 *entries, s32 index)
 extern "C" void func_ov129_020bf950(Unk_ov129_List *self)
 {
 	for (s32 i = 0; i < self->count; i++) {
-		((Unk_ov129_Node *)self->values[i])->_14 = 0;
+		((Unk_ov129_DrawNode *)self->values[i])->_14 = 0;
 	}
 	self->head = 0;
 }
@@ -2025,4 +2047,75 @@ extern "C" void func_ov129_020bb550(u8 *self)
 {
 	*(s32 *)(self + 0x2c) = 0;
 	func_0200e7b8(0, 0);
+}
+
+void Unk_ov129_020b94d0::func_ov129_020b94d0(u32 reason)
+{
+	if (reason == 2) {
+		func_ov127_020996ac(0x2f);
+	}
+	((Unk_ov127_02099be0 *)this)->Unk_ov127_02099be0::postDestroy(reason);
+}
+
+extern "C" void func_ov129_020bf98c(s32 list, void *ptr)
+{
+	Unk_ov129_SpriteList *self = (Unk_ov129_SpriteList *)list;
+	Unk_ov129_Sprite *node = (Unk_ov129_Sprite *)ptr;
+	Unk_ov129_Sprite *prev = self->head;
+
+	if (prev == node) {
+		self->head = node->next;
+		return;
+	}
+
+	for (Unk_ov129_Sprite *cur = prev->next; cur != NULL; cur = cur->next) {
+		if (cur == node) {
+			prev->next = node->next;
+			return;
+		}
+		prev = cur;
+	}
+}
+
+extern "C" void func_ov129_020bf9d0(s32 list, s32 ptr)
+{
+	Unk_ov129_SpriteList *self = (Unk_ov129_SpriteList *)list;
+	Unk_ov129_Sprite *node = (Unk_ov129_Sprite *)ptr;
+
+	node->next = self->head;
+	self->head = node;
+	node->owner = (Unk_ov129_Sprite *)self;
+}
+
+void Unk_ov129_020bde34::func_ov129_020bf3ac()
+{
+	this->_047 = 0;
+	this->_020 = 0;
+	this->_04c = data_ov129_021187d0;
+}
+
+extern "C" void func_ov129_020c0afc(void *self)
+{
+	func_ov129_020bfe7c(self);
+	((Unk_ov129_020bfe38 *)self)->func_ov129_020bfe38();
+}
+
+extern "C" void func_ov129_020c1324(Unk_ov129_020c0b74 *self, u8 value, s32 index)
+{
+	self->_008[index]._17 = value;
+	self->_091 = 1;
+}
+
+extern "C" void func_ov129_020c2f4c(Unk_ov129_State94 *self)
+{
+	self->state = data_ov129_021188ec;
+	func_ov129_020c2cb8(self);
+}
+
+extern "C" void func_ov129_020bc9b0(Unk_ov129_020bbff0 *self)
+{
+	if (self->_000 < 0) {
+		return;
+	}
+	func_ov129_020b90e4(self->_012, self->_00e, self->_010 + 8, self->_008, -1);
 }
