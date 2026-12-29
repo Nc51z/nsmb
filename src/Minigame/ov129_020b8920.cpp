@@ -4725,10 +4725,13 @@ extern "C" bool func_ov129_020bf568(void *object, s32 player)
 	u8 *self = (u8 *)object;
 
 	*(s32 *)(self + 0x58) = player;
-	if (*(s32 *)(self + 0x58) == 0) {
+	switch (*(s32 *)(self + 0x58)) {
+	case 0:
 		*(void **)(self + 0x54) = &data_ov129_02121a2c;
-	} else {
+		break;
+	default:
 		*(void **)(self + 0x54) = &data_ov129_02121a54;
+		break;
 	}
 	*(void **)&data_ov129_02121a00 = func_ov130_021249cc(&data_ov129_02121a24);
 	*(void **)&data_ov129_02121a0c = func_ov130_021249cc(&data_ov129_02121a44);
@@ -4738,8 +4741,7 @@ extern "C" bool func_ov129_020bf568(void *object, s32 player)
 	*(void **)&data_ov129_021219f0 = func_ov130_021249cc(&data_ov129_02121a5c);
 	*(void **)&data_ov129_02121a18 = func_ov130_021249cc(&data_ov129_02121a64);
 
-	Unk_ov130_021253f8 *model = (Unk_ov130_021253f8 *)(self + 0x64);
-	model->create(func_ov130_02124a00(*(void **)(self + 0x54)), *(void **)&data_ov129_02121a04, 0, 0, 0);
+	((Unk_ov130_021253f8 *)(self + 0x64))->create(func_ov130_02124a00(*(void **)(self + 0x54)), *(void **)&data_ov129_02121a04, 0, 0, 0);
 	*(s32 *)(self + 0x5c) = 0;
 	if (data_ov129_021214c4 != 0) {
 		func_ov127_0209ce28(data_ov129_021214c4, self + 0x1c, self + 0x48);
@@ -4748,7 +4750,7 @@ extern "C" bool func_ov129_020bf568(void *object, s32 player)
 		Nitro::func_0205a010(*(Ns3dModelData **)(self + 0xbc), 0x7fff);
 		Nitro::func_02059fd0(*(Ns3dModelData **)(self + 0xbc), 0x210);
 	}
-	model->setAnimation(*(void **)&data_ov129_02121a00, 0, 0x40000000, 0x800, 0);
+	((Unk_ov130_021253f8 *)(self + 0x64))->setAnimation(*(void **)&data_ov129_02121a00, 0, 0x40000000, 0x800, 0);
 	((Unk_ov129_020bde34 *)self)->func_ov129_020bf3ac();
 	return true;
 }
@@ -4795,7 +4797,7 @@ bool Unk_ov129_020b9534::func_ov129_020b9534()
 {
 	MGScene *scene = (MGScene *)this;
 
-	if (!scene->preCreate()) {
+	if (!scene->MGScene::preCreate()) {
 		return false;
 	}
 	MGScene::func_02024ad0(&data_ov130_0213ad08);
@@ -4809,10 +4811,10 @@ bool Unk_ov129_020b9534::func_ov129_020b9534()
 	u8 players = data_02088804;
 
 	*((u8 *)this + 0xbc) = func_0200eb10(data_020887f0) % players;
-	if (((Unk_ov129_Scene *)this)->v27()) {
-		func_02023bfc();
-	} else {
+	if (!((Unk_ov129_Scene *)this)->v27()) {
 		func_02023bd0();
+	} else {
+		func_02023bfc();
 	}
 	func_ov129_020bb98c();
 	for (s32 i = 0; i < 4; i++) {
@@ -4824,13 +4826,23 @@ bool Unk_ov129_020b9534::func_ov129_020b9534()
 	return true;
 }
 
+static inline void func_ov129_setLightVector(u32 value)
+{
+	*(volatile u32 *)0x040004c8 = value;
+}
+
+static inline void func_ov129_setLightColor(u32 value)
+{
+	*(volatile u32 *)0x040004cc = value;
+}
+
 extern "C" void func_ov129_020b9e04(Unk_ov129_020b94d0 *self, u32 reason)
 {
 	if (reason == 2) {
-		*(volatile u32 *)0x040004c8 = 0x296a5800;
-		*(volatile u32 *)0x040004cc = 0x7fff;
-		*(volatile u32 *)0x040004c8 = 0x696a5800;
-		*(volatile u32 *)0x040004cc = 0x40007fff;
+		func_ov129_setLightVector(0x296a5800);
+		func_ov129_setLightColor(0x7fff);
+		func_ov129_setLightVector(0x696a5800);
+		func_ov129_setLightColor(0x40007fff);
 		func_ov129_020b9fb4();
 		FS::unloadFile(data_ov129_021214d0);
 		FS::unloadFile(data_ov129_021214cc);
