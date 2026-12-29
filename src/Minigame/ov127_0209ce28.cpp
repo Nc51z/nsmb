@@ -970,10 +970,12 @@ extern "C" bool func_ov127_020a37fc(Unk_ov127_Big110 *objects, s32 count)
 		}
 		((Unk_ov127_020a38cc *)&data_ov127_020b8778[i])->func_ov127_020a47f4();
 		func_ov127_020a397c((u8 *)&data_ov127_020b8778[i]);
+		Unk_ov127_Big110 *object = &data_ov127_020b8778[i];
+		s32 total = data_ov127_020b8630;
 		if (i < 4) {
-			data_ov127_020b8714[i] = &data_ov127_020b8778[i];
+			data_ov127_020b8714[i] = object;
 		}
-		data_ov127_020b8630++;
+		data_ov127_020b8630 = total + 1;
 	}
 	data_ov127_020b1c18 = -0x1e00;
 	return true;
@@ -993,7 +995,7 @@ extern "C" void func_ov127_020a3e3c(u8 *self)
 	}
 	UNK_OV127_MODEL(self, 0x5c)->setAnimation(data_ov127_020b8780, 0, 0x40000000, 0x800, 0);
 	UNK_OV127_WORD(self, 0xf0) = 0;
-	func_ov128_020bb608((s32)data_ov127_020b8780, 6, UNK_OV127_WORD(self, 0x1c));
+	func_ov128_020bb608(0, 6, UNK_OV127_WORD(self, 0x1c));
 	*(s16 *)(self + 0x44) = 32;
 	UNK_OV127_STATE(self, 0x4c) = data_ov127_020b1c5c;
 }
