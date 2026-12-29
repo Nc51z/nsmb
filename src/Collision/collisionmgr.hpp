@@ -49,5 +49,11 @@ class CollisionManager
 	static u32 getSolidTileType(fx32 x, fx32 y);
 	bool func_01ffe778(s32*, u32);
 	virtual void _TEMP(); // To make sure size is correct
+
+	s32 func_ov000_020a6b7c();
+	s32 func_ov000_020a6c28();
+	s32 func_ov000_020a6ca8();
+
+	bool func_ov000_020a7ecc(u32);
 };
 NTR_SIZE_GUARD(CollisionManager, 0xb8);

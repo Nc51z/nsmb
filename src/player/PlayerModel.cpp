@@ -196,7 +196,8 @@ void PlayerModel::setBodyAnimation(void *anmResource, u32 blendSteps, u32 type, 
 		this->bodyFrameController.setAnimationType(type);
 		this->bodyFrameController.speed = speed;
 	} else {
-		Model *body = this->currentBody();
+		u32 lastIndex;
+		Model *body = this->models[this->modelState].body;
 		Ns3dModelData *modelData = body->model;
 		if (this->currentBodyAnmResource == this->lastBodyAnmResource && this->bodyAnmBlendRatio != 0x1000) {
 			this->bodyAnmBlendRatio = Ns_3dAnimationGetRatio(this->bodyAnimations[this->activeAnimationIndex]);
@@ -205,7 +206,7 @@ void PlayerModel::setBodyAnimation(void *anmResource, u32 blendSteps, u32 type, 
 		}
 		this->lastBodyAnmResource = this->currentBodyAnmResource;
 		this->currentBodyAnmResource = anmResource;
-		u32 lastIndex = this->activeAnimationIndex;
+		lastIndex = this->activeAnimationIndex;
 		this->activeAnimationIndex = lastIndex ^ 1;
 		Ns_3dDrawableDetachAnimation(&body->drawable, this->bodyAnimations[this->activeAnimationIndex]);
 		Ns_3dAnimationInit(this->bodyAnimations[this->activeAnimationIndex], this->currentBodyAnmResource, modelData, 0);
@@ -219,8 +220,9 @@ void PlayerModel::setBodyAnimation(void *anmResource, u32 blendSteps, u32 type, 
 		}
 	}
 	if (this->partialBodyActive) {
+		s32 node;
 		Ns3dAnimation *animation = this->bodyAnimations[this->activeAnimationIndex];
-		for (s32 node = this->animationNodeDisableIndex; node < animation->_19; node++) {
+		for (node = this->animationNodeDisableIndex; node < animation->_19; node++) {
 			(&animation->_1A)[node] &= ~0x100;
 		}
 	}
@@ -229,14 +231,25 @@ void PlayerModel::setBodyAnimation(void *anmResource, u32 blendSteps, u32 type, 
 // Gives the body and head materials the texture parameters of the "dead" textures (setDeathTexImageParams)
 void func_ov011_0212cfe4(void *object)
 {
+	Ns3dMaterialData *material;
+	u32 k;
+	u32 j;
+	u32 slot;
+	u32 *headSlots;
+	u32 i;
+	ModelCollection *collection;
+	u32 *bodySlots;
 	PlayerModel *model = (PlayerModel *)object;
-	for (u32 i = 0; i < 2; i++) {
-		Ns3dMaterialData *material = Ns_3dGetMaterial(model->models[i].body->getMaterialCollection(), 0);
-		material->textureParam = func_020201d8(PlayerModel::deadBodyTextureSlots[model->playerID][i]);
-		for (u32 j = 0; j < 4; j++) {
-			Ns3dMaterialList *materials = model->models[i].heads[j]->getMaterialCollection();
-			u32 slot = PlayerModel::deadHeadTextureSlots[model->playerID][i][j];
-			for (u32 k = 0; k < materials->dict.itemCount; k++) {
+	bodySlots = PlayerModel::deadBodyTextureSlots[model->playerID];
+	for (i = 0; i < 2; i++) {
+		collection = &model->models[i];
+		material = Ns_3dGetMaterial(collection->body->getMaterialCollection(), 0);
+		material->textureParam = func_020201d8(bodySlots[i]);
+		headSlots = PlayerModel::deadHeadTextureSlots[model->playerID][i];
+		for (j = 0; j < 4; j++) {
+			Ns3dMaterialList *materials = collection->heads[j]->getMaterialCollection();
+			slot = headSlots[j];
+			for (k = 0; k < materials->dict.itemCount; k++) {
 				Ns_3dGetMaterial(materials, k)->textureParam = func_020201d8(slot + k);
 			}
 		}
@@ -270,10 +283,10 @@ void PlayerModel::render(Mat4x3 &bodyModelMatrix, Vec3_32 *scale, s8 texPalette,
 	}
 	Ns3dMaterialData *material = this->currentBody()->getMaterialData(0);
 	material->paletteParam = func_020201f8(bodyPaletteSlots[this->playerID][this->modelState]) + bodyPaletteOffsets[texPalette];
-	Ns3dAnimation *animation = this->bodyAnimations[this->activeAnimationIndex];
-	Ns3dAnimation *lastAnimation = this->bodyAnimations[this->activeAnimationIndex ^ 1];
 	ModelCollection &collection = this->models[this->modelState];
 	Model *body = collection.body;
+	Ns3dAnimation *animation = this->bodyAnimations[this->activeAnimationIndex];
+	Ns3dAnimation *lastAnimation = this->bodyAnimations[this->activeAnimationIndex ^ 1];
 	if ((u8)(this->flags & F_RenderNoCapHead) || (u8)(this->flags & F_RenderSeparateCap)) {
 		if ((u8)(this->flags & F_RenderDeadHead)) {
 			this->headState = HS_DeadNoCap;
@@ -413,7 +426,13 @@ bool PlayerModel::loadHead()
 
 bool PlayerModel::loadBody(u32 animationFileID)
 {
-	for (s32 i = 0; i < 2; i++) {
+	Ns3dAnimationData *resource;
+	Ns3dFileHeader *file;
+	s32 i;
+	s32 node;
+	u32 size;
+	Model *body;
+	for (i = 0; i < 2; i++) {
 		this->models[i].body = new Model();
 		if (!this->models[i].body) {
 			return false;
@@ -426,18 +445,19 @@ bool PlayerModel::loadBody(u32 animationFileID)
 		}
 		Nitro::func_0205a270(this->models[i].body->model, 1, 0x30);
 	}
-	Model *body = this->currentBody();
-	Ns3dModelData *modelData = body->model;
-	Ns3dFileHeader *file = (Ns3dFileHeader *)FS::Cache::getFile(animationFileID);
+	Ns3dModelData *modelData;
+	body = this->models[this->modelState].body;
+	modelData = body->model;
+	file = (Ns3dFileHeader *)FS::Cache::getFile(animationFileID);
 	if (!file) {
 		return false;
 	}
-	Ns3dAnimationData *resource = Ns_3dGetAnimation(file, 0);
+	resource = Ns_3dGetAnimation(file, 0);
 	if (!resource) {
 		return false;
 	}
-	u32 size = Ns_3dAnimationGetSize(resource, modelData);
-	for (s32 i = 0; i < 2; i++) {
+	size = Ns_3dAnimationGetSize(resource, modelData);
+	for (i = 0; i < 2; i++) {
 		this->bodyAnimations[i] = (Ns3dAnimation *)new u8[size];
 		if (!this->bodyAnimations[i]) {
 			return false;
@@ -451,7 +471,7 @@ bool PlayerModel::loadBody(u32 animationFileID)
 	if (!this->bodyAnimationMapData) {
 		return false;
 	}
-	for (s32 node = 0; node < animation->_19; node++) {
+	for (node = 0; node < animation->_19; node++) {
 		this->bodyAnimationMapData[node] = (&animation->_1A)[node];
 	}
 	this->currentBodyAnmResource = resource;
