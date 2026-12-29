@@ -354,14 +354,12 @@ extern "C" void func_ov128_020e2554(u8 *self, u8 arg1)
 	((Object343 *)self)->func_ov128_020e4c74();
 }
 
-extern "C" void func_ov128_020e2724(u8 *self)
+extern "C" void func_ov128_020e2724(Object343 *self)
 {
 	for (s32 i = 0; i < 3; i++) {
-		if (FIELD(u8, 0x3154 + i * 64) != 0) {
-			FIELD(u8, 0x3156 + i * 64) = 14;
-		}
-		if (FIELD(u8, 0x3154 + i * 64) != 0) {
-			FIELD(u16, 0x3152 + i * 64) = 136;
+		if (self->_3120[i]._34 != 0) {
+			self->_3120[i]._36 = 14;
+			self->_3120[i]._32 = 136;
 		}
 	}
 }
@@ -468,4 +466,42 @@ extern "C" void func_ov128_020e46e8(s32 arg0, s32 x, s32 y, u32 color)
 			tiles[((py >> 3) * 32 + (px >> 3)) * 8 + (py & 7)] |= color << ((px & 7) * 4);
 		}
 	}
+}
+
+extern "C" bool data_ov010_02123270(s32, s32);
+extern "C" bool func_ov127_020996ac(s32);
+
+bool Object343::func_ov128_020e4c20(u32 index)
+{
+	this->_2520[index]._39 = 4;
+	this->_2520[index]._0c = (-this->_2520[index]._0c) >> 2;
+	this->_2520[index]._08 = 0;
+	this->_2520[index]._36 = 0;
+	this->_2520[index]._3d = 0;
+	this->_2520[index]._04 = 0xa8000;
+	return data_ov010_02123270(0x13a, this->_2520[index]._00);
+}
+
+struct Object343_View_64 {
+	u8 _00[0x64];
+	u32 score; // 0x64
+};
+
+extern "C" void func_ov128_020e5ad4(Object343 *self, s32 value)
+{
+	*(s32 *)((u8 *)self + 0x3520) = 0;
+	Object343_View_64 *view = (Object343_View_64 *)self;
+	if (value == 16) {
+		view->score++;
+		if (view->score > 9998) {
+			view->score = 9998;
+		}
+	} else {
+		view->score = 0;
+		if (view->score > 9998) {
+			view->score = 9998;
+		}
+	}
+	func_ov127_020996ac(0x2f);
+	self->func_ov128_020e5a18();
 }
