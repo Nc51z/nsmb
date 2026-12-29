@@ -286,3 +286,103 @@ extern "C" void func_ov129_020d49dc(void *ptr)
 		}
 	} while (n < view->count);
 }
+
+extern u16 data_ov129_02115420[];
+extern u16 *data_ov129_02119564[];
+extern "C" void func_ov129_020b91cc(s32);
+extern "C" void func_ov130_02122d50();
+
+void Object368::func_ov129_020d3060(u32 index, u32 frame)
+{
+	u32 offset = data_ov129_02115420[index] & ~1;
+	u8 *dest = (u8 *)Nitro::func_02061f2c() + offset;
+	Nitro::func_02066e7c((u8 *)Nitro::func_02061f2c() + (data_ov129_02119564[index][frame] & ~1), dest, 32);
+	u8 *dest2 = (u8 *)Nitro::func_02061ee4() + offset;
+	Nitro::func_02066e7c((u8 *)Nitro::func_02061ee4() + (data_ov129_02119564[index][frame] & ~1), dest2, 32);
+}
+
+extern "C" void func_ov129_020d491c(void *object)
+{
+	u8 *self = (u8 *)object;
+	s32 count = 0;
+	s32 index = 0;
+	for (s32 i = 0; i < 2; i++) {
+		if (((s32 *)(self + 0x618))[i] == 0) {
+			index = i;
+			count++;
+		}
+	}
+	if (count == 0) {
+		return;
+	}
+	if (count == 2) {
+		self[0x678] = 1;
+	} else {
+		self[0x677] = index;
+	}
+	*(s32 *)(self + 0x664) = 2;
+	*(u16 *)(self + 0x66e) = 128;
+	func_ov130_02122d50();
+}
+
+void Object368::func_ov129_020d498c()
+{
+	s32 count = 0;
+	do {
+		for (s32 i = 0; i < 8; i++) {
+			if (count == ((s32 *)((u8 *)this + 0x640))[i]) {
+				func_ov129_020d4064(this);
+				count++;
+				break;
+			}
+		}
+	} while (count < *(s32 *)((u8 *)this + 0x660));
+}
+
+struct Object368_View_66e {
+	u8 _000[0x66e];
+	u16 timer; // 0x66e
+};
+
+extern "C" void func_ov129_020d4ca4(Object368 *self)
+{
+	func_ov129_020d3c88(self);
+	func_ov129_020d49dc(self);
+	func_ov129_020d3c88(self);
+	self->func_ov129_020d3518();
+	Object368_View_66e *view = (Object368_View_66e *)self;
+	if (view->timer == 0) {
+		return;
+	}
+	view->timer--;
+	if (view->timer != 0) {
+		return;
+	}
+	if (*((u8 *)self + 0x678) != 0) {
+		func_ov129_020b91cc(12);
+	} else if (*((u8 *)self + 0x677) == data_020887f0) {
+		func_ov129_020b91cc(11);
+	} else {
+		func_ov129_020b91cc(9);
+	}
+}
+
+void Object368::func_ov129_020d4d9c()
+{
+	u8 *self = (u8 *)this;
+	for (s32 i = 0; i < 4; i++) {
+		(self + i)[0x672] = 0;
+	}
+	self[0x676] = 0;
+	self[0x677] = 0;
+	*(u16 *)(self + 0x66e) = 0;
+	self[0x678] = 0;
+	*(u16 *)(self + 0x670) = 0;
+	self[0x679] = 0;
+	this->func_ov129_020d4c78();
+	this->func_ov129_020d3d7c();
+	this->func_ov129_020d3c58();
+	this->func_ov129_020d3580();
+	this->func_ov129_020d3410();
+	this->func_ov129_020d31d8();
+}
