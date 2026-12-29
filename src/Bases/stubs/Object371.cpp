@@ -451,7 +451,7 @@ void Object371::func_ov129_021112d0()
 	}
 }
 
-void Object371::func_ov129_021128a4(u32, u32)
+void Object371::func_ov129_021128a4()
 {
 	for (s32 i = 0; i < 0x18; i++) {
 		if (this->_2a0[i]._17 != 0) {
@@ -752,4 +752,87 @@ extern "C" void func_ov129_021110b0(Unk_ov129_021110b0_View *self, s32 index)
 	self->slots[index]._0c = 0;
 	self->slots[index]._04 = 0x1000;
 	func_ov130_021232a8(0x17c);
+}
+
+extern MGSprite *data_ov127_020b2e34[];
+extern "C" void func_ov129_02112b6c(void *);
+extern "C" void func_ov129_021118ac(void *);
+extern "C" void func_ov129_02111920(void *);
+
+extern "C" void func_ov129_021130ec(Object371 *self)
+{
+	self->func_ov129_02110bb4();
+	func_ov129_02112b6c(self);
+	self->func_ov129_021128a4();
+	func_ov129_021118ac(self);
+	self->func_ov129_021104f4();
+	self->func_ov129_02110840();
+	func_ov129_02111920(self);
+}
+
+extern "C" void func_ov129_0211312c(Object371 *self)
+{
+	self->func_ov129_021112d0();
+	self->func_ov129_02110da0();
+	self->func_ov129_021128a4();
+}
+
+extern "C" void func_ov129_02111778(void *self)
+{
+	Unk_ov129_021104a8_View *view = (Unk_ov129_021104a8_View *)self;
+	for (s32 i = 0; i < 24; i++) {
+		if (view->_600[i]._0a != 0) {
+			s32 y = view->_600[i]._04 >> 12;
+			s32 x = view->_600[i]._00;
+			if (y <= 8) {
+				y = 8;
+			}
+			if (y >= 184) {
+				y = 184;
+			}
+			func_ov127_02099dc8((s32)data_ov127_020b2e34[0], x >> 12, y, -1, -1);
+		}
+	}
+}
+
+extern "C" void func_ov129_020b90e4(s32, s32, s32, s32, s32);
+
+extern "C" void func_ov129_0211137c(void *self)
+{
+	Unk_ov129_02111568_View *view = (Unk_ov129_02111568_View *)self;
+	for (s32 i = 0; i < 24; i++) {
+		if (view->dests[i]._11 != 0) {
+			s32 y = view->dests[i].y >> 12;
+			s32 x = view->dests[i].x;
+			if (y <= 8) {
+				y = 8;
+			}
+			if (y >= 184) {
+				y = 184;
+			}
+			func_ov129_020b90e4(view->dests[i]._14, x >> 12, y, 0, -1);
+		}
+	}
+}
+
+extern "C" void func_ov129_021118ac(void *ptr)
+{
+	u8 *self = (u8 *)ptr;
+	if (self[0xad4] != 0) {
+		return;
+	}
+	s32 count = 0;
+	Unk_ov129_021104a8_View *view = (Unk_ov129_021104a8_View *)self;
+	for (s32 i = 0; i < 24; i++) {
+		if (view->_2a0[i]._17 != 0 && view->_2a0[i]._18 <= 2) {
+			count++;
+			break;
+		}
+	}
+	if (count != 0) {
+		return;
+	}
+	func_ov127_020996ac(13);
+	((Object371 *)self)->func_ov129_02110b38();
+	self[0xad4]++;
 }
