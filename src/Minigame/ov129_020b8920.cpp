@@ -4269,3 +4269,149 @@ extern "C" void func_ov129_020bbc34(Unk_ov129_020bbd88 *self)
 		func_02043d5c(&self->_04, &func_ov129_020bbf50((s16)self->_3c), self->_38);
 	}
 }
+
+extern "C" void *func_ov130_02124a00(void *);
+extern "C" void *func_ov130_021249cc(void *);
+extern "C" void func_ov127_0209ce28(void *, void *, void *);
+
+extern "C" bool func_ov129_020c3130(void *object)
+{
+	u8 *self = (u8 *)object;
+	Unk_ov130_021253f8 *model = (Unk_ov130_021253f8 *)(self + 0x9c);
+	void *bmd = func_ov130_02124a00(&data_ov129_02121b54);
+
+	data_ov129_02121af8 = func_ov130_021249cc(&data_ov129_02121b3c);
+	*(void **)&data_ov129_02121ae8 = func_ov130_021249cc(&data_ov129_02121b34);
+	*(void **)&data_ov129_02121ae0 = func_ov130_021249cc(&data_ov129_02121b14);
+	*(void **)&data_ov129_02121afc = func_ov130_021249cc(&data_ov129_02121b24);
+	*(void **)&data_ov129_02121aec = func_ov130_021249cc(&data_ov129_02121b1c);
+	*(void **)&data_ov129_02121af0 = func_ov130_021249cc(&data_ov129_02121b4c);
+	*(void **)&data_ov129_02121ae4 = func_ov130_021249cc(&data_ov129_02121b44);
+	*(void **)&data_ov129_02121adc = func_ov130_021249cc(&data_ov129_02121b2c);
+
+	bool created = model->create(bmd, data_ov129_02121af8, 0, 0, 0);
+	*(s32 *)(self + 0x84) = 0;
+	if (data_ov129_021214c4 != 0) {
+		func_ov127_0209ce28(data_ov129_021214c4, self + 0x24, self + 0x7c);
+	}
+	*(s32 *)(self + 0x68) = 0;
+	Nitro::func_0205a010(*(Ns3dModelData **)(self + 0xf4), 0x7fff);
+	Nitro::func_02059fd0(*(Ns3dModelData **)(self + 0xf4), 0x43ff);
+	func_ov129_020c30a4(self);
+	return created;
+}
+
+struct Unk_ov129_020c28a4 {
+	u8 _pad_000[0x20];
+	Vec3_32 position;     // 0x020
+	Vec3_32 prevPosition; // 0x030
+	u8 _pad_040[0x4];
+	s32 _044; // 0x044
+	s32 _048; // 0x048
+	u8 _pad_04c[0xc];
+	s32 _058; // 0x058
+	u8 _pad_05c[0x4];
+	s32 _060; // 0x060
+	u8 _pad_064[0x2c];
+	s16 timer; // 0x090
+	u8 _pad_092[0xa];
+	Unk_ov130_021253f8 model; // 0x09c
+};
+
+extern "C" s32 func_0200e6a4();
+extern "C" void func_ov129_020c2f4c(Unk_ov129_State94 *self);
+
+extern "C" void func_ov129_020c28a4(Unk_ov129_020c28a4 *self)
+{
+	if (--self->timer == 0) {
+		self->position.y = 0;
+		self->position.x = (func_0200e6a4() - 0x800) * 192;
+		if (data_ov129_02121b10 == 0) {
+			self->_048 = (s32)(((s64)-self->_058 * 0xc00 + 0x800) >> 12);
+			data_ov129_02121b10 = 1;
+		} else {
+			self->_048 = (s32)(((s64)self->_058 * 0xc00 + 0x800) >> 12);
+			data_ov129_02121b10 = 0;
+		}
+		self->_044 = (s32)(((s64)self->_060 * ((func_0200e6a4() - 0x800) * 2) + 0x800) >> 12);
+		self->model.setAnimation(data_ov129_02121ae0, 0, 0x40000000, 0x800, 0);
+		self->prevPosition = self->position;
+		((Unk_ov129_020c17e4 *)self)->func_ov129_020c393c(0x1000);
+		func_ov129_020c2f4c((Unk_ov129_State94 *)self);
+	} else {
+		self->position.y = 0;
+		self->_048 = 0;
+	}
+}
+
+static inline void func_ov129_finishMessageAt(u8 *self, s32 *game)
+{
+	data_0208b614->fadeIn(30, 0);
+	func_ov127_020996ac(47);
+	func_ov129_finishMessage(self, game);
+}
+
+extern "C" void func_ov129_020bb084(u8 *self)
+{
+	s32 *game = data_ov129_021214c0;
+
+	if (data_0208b614->isFadedOut()) {
+		if (func_ov129_020ba500(self)) {
+			func_ov129_finishMessageAt(self, game);
+		}
+	} else if (func_ov129_020bb58c(self)) {
+		if (!data_0208b614->isFading()) {
+			data_0208b614->fadeOut(30, 0);
+		}
+	} else if (*(s32 *)(self + 0x24) == 0 && func_ov129_020ba500(self) &&
+		   func_ov129_020bb568((Unk_ov129_020ba4b8 *)self)) {
+		if (!data_0208b614->isFading()) {
+			data_0208b614->fadeOut(30, 0);
+		}
+	}
+}
+
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_02118580;
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_02118590;
+
+static inline void func_ov129_showResult(Unk_ov129_020ba4b8 *self)
+{
+	u32 players = 0;
+	for (s32 i = 0; i < 4; i++) {
+		if (data_02088854[i] & 2) {
+			if (func_02010f68(i, self->_01c) == 0x40) {
+				players |= 1 << i;
+			}
+		}
+	}
+	self->_024 = 6;
+	data_ov127_020b6f64 = players;
+	if (func_02010f68(data_020887f0, self->_01c) == 0x40) {
+		data_ov129_021218d8 = 1;
+		func_ov127_02098d3c(23);
+		func_ov127_0209987c(9, data_ov129_02118568, data_ov129_02118554, 0, -1, 15);
+	} else {
+		data_ov129_021218d8 = 1;
+		func_ov127_02098d3c(25);
+		func_ov127_0209987c(0x2e, data_ov129_02118560, data_ov129_0211856c, 1, -1, 0);
+		func_ov127_0209987c(10, data_ov129_0211855c, data_ov129_02118564, 0, -1, 15);
+	}
+}
+
+extern "C" void func_ov129_020baa78(Unk_ov129_020ba4b8 *self)
+{
+	if (!self->func_ov129_020bb500()) {
+		return;
+	}
+	func_ov129_showResult(self);
+	self->_008 = data_ov129_02118590;
+}
+
+extern "C" void func_ov129_020babf4(Unk_ov129_020ba4b8 *self)
+{
+	if (!self->func_ov129_020bb500()) {
+		return;
+	}
+	func_ov129_showResult(self);
+	self->_008 = data_ov129_02118580;
+}
