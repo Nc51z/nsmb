@@ -638,3 +638,8 @@ extern "C" void func_ov127_0209f984(u8 *self)
 		}
 	}
 }
+
+Unk_ov127_0209fd28::Unk_ov127_0209fd28()
+{
+	this->_14 = 0;
+}

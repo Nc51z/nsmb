@@ -2135,3 +2135,11 @@ extern "C" void func_ov129_020bc9b0(Unk_ov129_020bbff0 *self)
 	}
 	func_ov129_020b90e4(self->_012, self->_00e, self->_010 + 8, self->_008, -1);
 }
+
+Unk_ov129_020bf818::Unk_ov129_020bf818() : _054(0)
+{
+}
+
+Unk_ov129_020c33b8::Unk_ov129_020c33b8()
+{
+}

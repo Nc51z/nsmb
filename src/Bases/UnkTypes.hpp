@@ -3,6 +3,7 @@
 #include "../AAA.hpp"
 #include "../Minigame/MGScene.hpp"
 #include "../Minigame/MGButton.hpp"
+#include "../Minigame/MGActor.hpp"
 #include "../Collision/Collider.hpp"
 #include "../Collision/activecollider.hpp"
 #include "../Collision/collisionmgr.hpp"
@@ -821,12 +822,30 @@ public:
 };
 NTR_SIZE_GUARD(Unk_ov129_020ba238, 0xf04);
 
-class Unk_ov129_020bf818 {
+class Unk_ov127_0209fd28 {
 public:
-	u32 _pad[0x46];
+	Vec3_32 _04; // 0x04
+	u16 _14; // 0x14
+
+	Unk_ov127_0209fd28();
+	virtual void virt_00();
+};
+NTR_SIZE_GUARD(Unk_ov127_0209fd28, 0x18);
+
+class Unk_ov129_020bf818 : public Unk_ov127_0209fd28 {
+public:
+	Vec3_32 _018; // 0x018
+	Vec3_32 _028; // 0x028
+	Vec3_16 _038; // 0x038
+	u8 _pad_044[0x10];
+	s32 _054; // 0x054
+	u8 _pad_058[0xc];
+	Unk_ov130_021253f8 _064; // 0x064
+	u8 _pad_110[0x8];
 
 	Unk_ov129_020bf818();
 	~Unk_ov129_020bf818();
+	virtual void virt_00();
 };
 NTR_SIZE_GUARD(Unk_ov129_020bf818, 0x118);
 
@@ -996,9 +1015,20 @@ public:
 };
 NTR_SIZE_GUARD(Unk_ov129_020ccd58, 0x7c);
 
-class Unk_ov129_020c33b8 {
+class Unk_ov129_020c33b8 : public Unk_ov127_020a4f78 {
 public:
-	u32 _pad[0x52];
+	Vec3_32 position; // 0x20
+	Vec3_32 prevPosition; // 0x30
+	Vec3_32 velocity; // 0x40
+	u8 _pad_050[0x20];
+	Vec3_16 rotation; // 0x70
+	u8 _pad_07c[0x20];
+	Unk_ov130_021253f8 model; // 0x9c
+
+	virtual Vec3_32 &getPosition();
+	virtual Vec3_32 &getPrevPosition();
+	virtual Vec3_32 &getVelocity();
+	virtual bool virt_0c();
 
 	Unk_ov129_020c33b8();
 	~Unk_ov129_020c33b8();
