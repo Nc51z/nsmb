@@ -168,6 +168,20 @@ public:
 	inline Object369() {};
 	inline ~Object369() {};
 
+	typedef void (Object369::*Func)(u32);
+
+	void func_ov129_020f1700(u32);
+	void func_ov129_020f1770(u32);
+	void func_ov129_020f14a4(u32);
+	void func_ov129_020f19dc();
+	void func_ov129_020f1eb8();
+	u8 func_ov129_020f1f28(u8);
+	void func_ov129_020f2994(u32);
+	void func_ov129_020f2d38(u32);
+	void func_ov129_020f2d80(u32);
+	void func_ov129_020f336c(s32, s32, u8, u16);
+	void func_ov129_020f3fd8();
+	void func_ov129_020f4d54();
 	void func_ov129_020f1a1c();
 	void func_ov129_020f4ca8();
 	bool func_ov129_020f4d7c();
@@ -203,7 +217,7 @@ public:
 	void func_ov129_020f3f1c();
 	void func_ov129_020f46a4(u32);
 	void func_ov129_020f4bc0();
-	bool func_ov129_020f1dec(u32, u32);
+	void func_ov129_020f1dec(u32, u32);
 	bool func_ov129_020f193c(u32);
 	void func_ov129_020f3978(u32);
 };
