@@ -19,8 +19,21 @@ public:
 	class CollisionManagerImpl *user; // 0x18
 	u8 _pad_1c[0x10];
 	s16 angle; // 0x2c
-	u8 _pad_2e[0x20];
+	u8 _pad_2e[0x3];
+	u8 kind; // 0x31
+	u8 sides; // 0x32
+};
+
+// Object that carries a CollisionPlatform
+class PlatformObject {
+public:
+	u8 _pad_00[0x4e];
 	u16 flags; // 0x4e
+	u8 _pad_50[0x4];
+	u8 _54;
+	u8 groundType; // 0x55
+	u8 _pad_56[0x14];
+	u8 _6a;
 };
 
 // Full layout of CollisionManager, as seen by its own code
@@ -31,18 +44,22 @@ public:
 	TileSensor *bottom; // 0x8
 	TileSensor *top; // 0xc
 	TileSensor *side; // 0x10
-	u32 _14;
+	TileSensor *body; // 0x14
 	Vec3_32 *position; // 0x18
 	Vec3_32 *velocity; // 0x1c
 	s8 *playerIdSource; // 0x20
 	CollisionPlatform *platform; // 0x24
-	u8 _pad_28[0x30];
+	u8 _pad_28[0xc];
+	class PlatformObject *_34;
+	void *_38;
+	u8 _pad_3c[0x1c];
 	s32 _58; // speed given by the ground
 	s32 _5c;
 	s32 _60;
 	u8 _pad_64[0x4];
 	s32 previousX; // 0x68
-	u8 _pad_6c[0x8];
+	s32 previousY; // 0x6c
+	u8 _pad_70[0x4];
 	s32 _74;
 	s32 _78;
 	u32 result; // 0x7c
@@ -63,7 +80,8 @@ public:
 	u8 _9f;
 	u16 sideTile[2]; // 0xa0
 	u8 sidePriority[2]; // 0xa4
-	u8 _pad_a6[0x3];
+	u8 _pad_a6[0x2];
+	u8 _a8;
 	u8 bottomSlope; // 0xa9
 	u8 topSlope; // 0xaa
 	u8 onLedge; // 0xab
