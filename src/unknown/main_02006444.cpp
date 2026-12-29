@@ -188,7 +188,6 @@ s32 func_0206a428(s32, s32);
 s32 func_0206a54c(s32, s32);
 }
 
-
 extern "C" s32 FS_LoadOverlayInfo(void *, s32, s32);
 extern u16 FileCount;
 extern "C" void Graphics_2DStep();
@@ -868,4 +867,47 @@ extern "C" void func_0200b87c()
 	for (s32 i = 0; i < 0x1c; i++) {
 		data_ov011_0212f62c[i]._004 = 0;
 	}
+}
+
+extern "C" void func_02008588(s32, s32);
+
+extern "C" void func_02008588(s32 a0, s32 a1)
+{
+	FS_UnloadOverlay(a0, a1);
+}
+
+extern "C" s32 func_02008594(s32, s32);
+
+extern "C" s32 func_02008594(s32 a0, s32 a1)
+{
+	return FS_LoadOverlay(a0, a1);
+}
+
+namespace FS {
+void Unknown();
+}
+
+namespace FS { namespace Overlays {
+void init();
+}}
+
+namespace Nitro {
+s32 func_02069c50(s32, s32);
+}
+
+extern "C" s32 MB_IsMultiBootChild();
+extern u8 data_0203ab54[];
+extern s32 data_02085d08;
+extern "C" void func_0200984c();
+
+void FS::Unknown()
+{
+	if (MB_IsMultiBootChild() != 0) {
+		FS_Init(-1);
+	} else {
+		FS_Init(2);
+	}
+	data_02085d08 = Nitro::func_02069c50((s32)data_0203ab54, 3);
+	FS::Overlays::init();
+	func_0200984c();
 }

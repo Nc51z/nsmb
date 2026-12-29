@@ -399,3 +399,13 @@ void *Object209::create()
 
 // 0x02182578
 ActorProfile Object209_Profile = { Object209::create, 209, 275, Object209::loadResources };
+
+namespace FS { namespace Cache {
+}}
+
+extern "C" bool func_ov088_02180ce4(void *);
+
+extern "C" bool func_ov088_02180ce4(void *a0)
+{
+	return ((Texture *)a0)->load((void *)FS::Cache::getFile(0x5aa)) != 0;
+}

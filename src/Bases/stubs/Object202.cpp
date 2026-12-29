@@ -478,3 +478,13 @@ extern "C" void func_ov010_020f64a0(void *a0, s32 a1, s32 a2)
 	p->_000 = a1;
 	p->_004 = a2;
 }
+
+namespace FS { namespace Cache {
+}}
+
+extern "C" bool func_ov010_020f62d4(void *);
+
+extern "C" bool func_ov010_020f62d4(void *a0)
+{
+	return ((Texture *)a0)->load((void *)FS::Cache::getFile(0x52d)) != 0;
+}

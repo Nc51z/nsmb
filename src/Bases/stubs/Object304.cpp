@@ -427,3 +427,98 @@ extern "C" void func_ov052_0215aa28(void *a0, s32 a1)
 	p->_002 = a1;
 	p->_003 = func_02020260(p->_002);
 }
+
+struct Unk_02159c6c {
+	u8 _pad_000[0x8];
+	s16 _008; // 0x008
+	u8 _pad_00a[0x2];
+	u8 _00c; // 0x00c
+};
+
+struct Unk_02159c6c_2 {
+	u8 _pad_000[0x2];
+	u8 _002; // 0x002
+};
+
+extern "C" void func_ov052_02159c6c(void *, void *);
+
+extern "C" void func_ov052_02159c6c(void *a0, void *a1)
+{
+	Unk_02159c6c *p = (Unk_02159c6c *)a0;
+	if (func_ov052_0215acf4(((Unk_02159c6c_2 *)a1)->_002) != 0) {
+		p->_00c = 3;
+		((Unk_ov052_02159c6c *)a0)->func_ov052_02159eb0(1);
+	} else if (p->_008 == 0) {
+		((Unk_ov052_02159c6c *)a0)->func_ov052_02159eb0(4);
+	}
+}
+
+struct Unk_02159ce0 {
+	u8 _pad_000[0x8];
+	s16 _008; // 0x008
+	u8 _pad_00a[0x2];
+	u8 _00c; // 0x00c
+};
+
+struct Unk_02159ce0_2 {
+	u8 _pad_000[0x2];
+	u8 _002; // 0x002
+};
+
+extern "C" void func_ov052_02159ce0(void *, void *);
+
+extern "C" void func_ov052_02159ce0(void *a0, void *a1)
+{
+	Unk_02159ce0 *p = (Unk_02159ce0 *)a0;
+	if (func_ov052_0215acf4(((Unk_02159ce0_2 *)a1)->_002) != 0) {
+		p->_00c = 3;
+		((Unk_ov052_02159c6c *)a0)->func_ov052_02159eb0(1);
+	} else if (p->_008 == 0) {
+		((Unk_ov052_02159c6c *)a0)->func_ov052_02159eb0(5);
+	}
+}
+
+struct Unk_02159d58 {
+	u8 _pad_000[0xb];
+	u8 _00b; // 0x00b
+};
+
+struct Unk_02159d58_2 {
+	u8 _pad_000[0x2];
+	u8 _002; // 0x002
+};
+
+extern "C" void func_ov052_02159d58(void *, void *);
+
+extern "C" void func_ov052_02159d58(void *a0, void *a1)
+{
+	Unk_02159d58 *p = (Unk_02159d58 *)a0;
+	if (func_ov052_0215acf4(((Unk_02159d58_2 *)a1)->_002) == 0) {
+		if (p->_00b == 1) {
+			((Unk_ov052_02159c6c *)a0)->func_ov052_02159eb0(4);
+		} else {
+			((Unk_ov052_02159c6c *)a0)->func_ov052_02159eb0(0);
+		}
+	}
+}
+
+struct Unk_02159e80 {
+	u8 _pad_000[0xc];
+	u8 _00c; // 0x00c
+};
+
+struct Unk_02159e80_2 {
+	u8 _pad_000[0x2];
+	u8 _002; // 0x002
+};
+
+extern "C" void func_ov052_02159e80(void *, void *);
+
+extern "C" void func_ov052_02159e80(void *a0, void *a1)
+{
+	Unk_02159e80 *p = (Unk_02159e80 *)a0;
+	if (func_ov052_0215acf4(((Unk_02159e80_2 *)a1)->_002) != 0) {
+		p->_00c = 3;
+		((Unk_ov052_02159c6c *)a0)->func_ov052_02159eb0(1);
+	}
+}

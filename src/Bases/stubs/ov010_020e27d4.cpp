@@ -380,3 +380,26 @@ extern "C" s32 func_ov010_020e9120(s32, void *a1, s32 a2, s32 a3)
 	}
 	return (s16)((a2 - ((Unk_020e9120 *)a1)->_000) < 0 ? (-(a2 - ((Unk_020e9120 *)a1)->_000)) : (a2 - ((Unk_020e9120 *)a1)->_000));
 }
+
+struct Unk_020e58e0 {
+	u8 _pad_000[0xa0];
+	u16 _0a0; // 0x0a0
+	u8 _pad_0a2[0xd];
+	s8 _0af; // 0x0af
+};
+
+struct Unk_020e58e0_2 {
+	u8 _pad_000[0x2be];
+	u8 _2be; // 0x2be
+};
+
+namespace Game {
+}
+
+extern "C" void func_ov010_020e58e0(void *);
+
+extern "C" void func_ov010_020e58e0(void *a0)
+{
+	Unk_020e58e0 *p = (Unk_020e58e0 *)a0;
+	p->_0a0 = ((Unk_020e58e0_2 *)Game::getPlayer(p->_0af))->_2be;
+}

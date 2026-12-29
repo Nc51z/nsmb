@@ -349,3 +349,13 @@ void Object200::func_ov116_0218d5dc()
 	} while (point < end);
 	Nitro::func_02066eac(this->_1284, this->_141c, sizeof(this->_1284));
 }
+
+namespace FS { namespace Cache {
+}}
+
+extern "C" bool func_ov116_0218cb44(void *);
+
+extern "C" bool func_ov116_0218cb44(void *a0)
+{
+	return ((Texture *)a0)->load((void *)FS::Cache::getFile(0x55b)) != 0;
+}

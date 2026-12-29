@@ -274,3 +274,31 @@ extern "C" void func_ov010_020d778c(void *a0, s32 a1)
 	p->_470 = (u32)(a1 & 0xf00000) >> 12;
 	p->_474 = (u32)(a1 & 0xf000000) >> 12;
 }
+
+struct Unk_020d6cc4 {
+	u8 _pad_000[0x46c];
+	u16 _46c; // 0x46c
+};
+
+extern s32 data_ov000_020cadac[];
+extern s32 data_ov000_020cae0c[];
+extern "C" s32 func_ov010_020d6cc4(void *);
+
+extern "C" s32 func_ov010_020d6cc4(void *a0)
+{
+	Unk_020d6cc4 *p = (Unk_020d6cc4 *)a0;
+	if (p->_46c <= 1) {
+		data_ov000_020cadac[data_02085a7c] = 0;
+		data_ov000_020cae0c[data_02085a7c] = 0;
+	}
+	return 1;
+}
+
+class Unk_ov010_02123528 {
+public:
+	static void func_ov010_020d6f10();
+};
+
+void Unk_ov010_02123528::func_ov010_020d6f10()
+{
+}

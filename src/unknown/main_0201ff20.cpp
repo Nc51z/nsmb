@@ -185,7 +185,6 @@ public:
 	static void sleepSystemThread();
 };
 
-
 extern "C" s32 GetHeldItem(s32);
 extern u8 HeldItem[];
 extern s32 Players[];
@@ -920,4 +919,41 @@ extern "C" void func_020246d0()
 extern "C" void func_020246f4()
 {
 	func_020103bc((s32)(void *)func_02024620, (s32)(void *)func_0202411c, (s32)(void *)func_02024650);
+}
+
+namespace FS {
+s32 loadExtFile(u32);
+s32 loadFileLZ77(u32, void *);
+void unloadFile(void *);
+}
+
+namespace Nitro {
+s32 func_02061e34();
+s32 func_02061e84();
+s32 func_0206202c();
+s32 func_020620ac();
+s32 func_02062138();
+void func_02063a88(u32, u32, u32);
+}
+
+class Nitro_ {
+public:
+	static void func_02063af0(u16 *, u32, u32);
+};
+
+extern "C" void func_02024564();
+
+extern "C" void func_02024564()
+{
+	FS::loadFileLZ77(0xc80d, (void *)Nitro::func_02061e84());
+	FS::loadFileLZ77(0xc80d, (void *)Nitro::func_02061e34());
+	s32 value = FS::loadExtFile(0xc809);
+	Nitro_::func_02063af0((u16 *)value, 0, 0x200);
+	MIi_CpuClear16(0, (void *)0x5000000, 2);
+	Nitro::func_02063a88(value, 0, 0x200);
+	MIi_CpuClear16(0, (void *)0x5000400, 2);
+	FS::unloadFile((void *)value);
+	FS::loadFileLZ77(0xc808, (void *)Nitro::func_020620ac());
+	FS::loadFileLZ77(0xc808, (void *)Nitro::func_0206202c());
+	FS::loadFileLZ77(0xc805, (void *)Nitro::func_02062138());
 }

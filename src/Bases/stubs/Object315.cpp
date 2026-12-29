@@ -144,3 +144,12 @@ s32 Object315::onCreate()
 	FS::unloadFile(bmg);
 	return 1;
 }
+
+class Unk_ov004_020ccc58 {
+public:
+	static void func_ov004_020cc5e4();
+};
+
+void Unk_ov004_020ccc58::func_ov004_020cc5e4()
+{
+}

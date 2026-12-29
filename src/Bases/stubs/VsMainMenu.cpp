@@ -171,3 +171,27 @@ extern "C" void func_ov052_02159370(s32 a0, s32 a1)
 {
 	func_ov052_02157454((void *)a1, a0);
 }
+
+struct Unk_02158de4 {
+	u8 _pad_000[0x15c];
+	s32 _15c; // 0x15c
+	s32 _160; // 0x160
+	u8 _pad_164[0x1b];
+	u8 _17f; // 0x17f
+};
+
+extern "C" void func_ov052_02158de4(void *, s32, s32, s32);
+
+extern "C" void func_ov052_02158de4(void *a0, s32 a1, s32 a2, s32 a3)
+{
+	Unk_02158de4 *p = (Unk_02158de4 *)a0;
+	p->_15c = a1;
+	p->_160 = a2;
+	if (a3 != 0) {
+		if (p->_17f != 0) {
+			func_02012398(0xea, 0);
+		} else {
+			func_02012398(0xe9, 0);
+		}
+	}
+}
