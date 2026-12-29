@@ -108,10 +108,10 @@ public:
 	u8 _pad_05c[0xac];
 
 	s32 func_ov129_020be074();
-	bool func_ov129_020be660();
+	void func_ov129_020be660();
 	void func_ov129_020bed78();
 	void func_ov129_020bf3a0();
-	bool func_ov129_020befc0();
+	void func_ov129_020befc0();
 	void func_ov129_020bf3ac();
 };
 
@@ -261,15 +261,21 @@ class Unk_ov129_020c17e4 {
 public:
 	u8 _pad_000[0x28];
 	s32 _028; // 0x028
-	u8 _pad_02c[0x38];
+	u8 _pad_02c[0x24];
+	s32 _050; // 0x050
+	u8 _pad_054[0x4];
+	s32 _058; // 0x058
+	s32 _05c; // 0x05c
+	s32 _060; // 0x060
 	s32 _064; // 0x064
-	u8 _pad_068[0xd8];
+	s32 _068; // 0x068
+	u8 _pad_06c[0xd4];
 
 	void func_ov129_020c2ffc(u32, u32);
 	void func_ov129_020c3020(u32, u32);
 	void func_ov129_020c3098();
 	void func_ov129_020c3928(u32);
-	bool func_ov129_020c393c(s32);
+	void func_ov129_020c393c(s32);
 };
 
 class Unk_ov129_020bc040 {

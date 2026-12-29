@@ -76,6 +76,7 @@ extern "C" void func_ov129_020c19d4(void *);
 extern "C" void func_ov129_020c190c(u8 *);
 extern "C" void func_ov129_020c2fcc(u8 *, s16);
 extern "C" void func_ov129_020c30a4(void *);
+extern "C" void func_ov129_020be0a4(u8 *);
 extern Unk_ov129_020c3ab0::StateFunc data_ov129_021189c4;
 extern Unk_ov129_020c3ab0::StateFunc data_ov129_021189cc;
 extern Unk_ov129_020c3ab0::StateFunc data_ov129_021189d4;
@@ -551,11 +552,11 @@ s32 Unk_ov129_020bde34::func_ov129_020be074()
 	return this->_058;
 }
 
-bool Unk_ov129_020bde34::func_ov129_020be660()
+void Unk_ov129_020bde34::func_ov129_020be660()
 {
 	this->_014 = 0;
 	this->_030 = data_ov129_02118744;
-	return this->func_ov129_020befc0();
+	this->func_ov129_020befc0();
 }
 
 void Unk_ov129_020bde34::func_ov129_020bed78()
@@ -2729,4 +2730,200 @@ extern "C" void func_ov129_020be4b0(Unk_ov129_Cursor *self)
 	} else if (self->_01c > 0x6c000) {
 		self->_01c = 0x6c000;
 	}
+}
+
+namespace Nitro
+{
+void func_02063624(void *, u32, u32);
+void func_0206368c(void *, u32, u32);
+void func_020638f4(void *, u32, u32);
+s32 Math_func_01ffc918(s32);
+}
+
+extern "C" void func_02007684(void *, u32);
+
+extern u8 data_0208b590;
+extern u8 data_0208b594;
+
+#define MG_BG1CNT_MAIN (*(vu16 *)0x400000e)
+#define MG_BG1CNT_SUB (*(vu16 *)0x400100e)
+#define MG_BG3OFS_MAIN (*(vu32 *)0x400001c)
+#define MG_BG3OFS_SUB (*(vu32 *)0x400101c)
+
+extern "C" void func_ov129_020b97fc()
+{
+	void *file = FS::loadExtFile(0xcd00);
+	data_0208b590 |= 8;
+	MG_BG1CNT_SUB = (MG_BG1CNT_SUB & 0x43) | 0x214;
+	Nitro::func_02067258(file, Nitro::func_02061e34());
+	FS::unloadFile(file);
+
+	file = FS::loadExtFile(0xcd01);
+	Nitro::func_02063a88((u32)file, 0x60, 0x1a0);
+	FS::unloadFile(file);
+
+	file = FS::loadExtFile(0xcd02);
+	Nitro::func_02063624(file, 0, 0x800);
+	FS::unloadFile(file);
+
+	MG_BG1CNT_SUB &= ~0x40;
+	MG_BG3OFS_SUB = 0;
+	MG_BG1CNT_SUB = (MG_BG1CNT_SUB & ~3) | 1;
+}
+
+extern "C" void func_ov129_020b98cc()
+{
+	void *file = FS::loadExtFile(0xcd00);
+	data_0208b594 |= 8;
+	MG_BG1CNT_MAIN = (MG_BG1CNT_MAIN & 0x43) | 0x214;
+	Nitro::func_02067258(file, Nitro::func_02061e84());
+	FS::unloadFile(file);
+
+	file = FS::loadExtFile(0xcd01);
+	Nitro_::func_02063af0((u16 *)file, 0x60, 0x1a0);
+	FS::unloadFile(file);
+
+	file = FS::loadExtFile(0xcd03);
+	Nitro::func_0206368c(file, 0, 0x800);
+	FS::unloadFile(file);
+
+	MG_BG1CNT_MAIN &= ~0x40;
+	MG_BG3OFS_MAIN = 0;
+	MG_BG1CNT_MAIN = (MG_BG1CNT_MAIN & ~3) | 1;
+}
+
+// One entry of the object attribute memory
+struct Unk_ov129_Oam {
+	u32 attr01;
+	u16 attr2;
+	u16 _06;
+};
+
+extern Unk_ov129_Oam data_ov129_021214d8[128];
+
+extern "C" void func_ov129_020ba284()
+{
+	s32 n = 0;
+
+	*(vu32 *)0x4001000 = (*(vu32 *)0x4001000 & ~0x60) | 0x20;
+	for (s32 i = 0; i < 128; i++) {
+		data_ov129_021214d8[i].attr01 = 0;
+		*(u32 *)&data_ov129_021214d8[i].attr2 = 0;
+	}
+	for (s32 y = 0, row = 0; y < 192; y += 64, row += 8) {
+		for (s32 x = 0, column = 0; x < 256; x += 64, column += 8) {
+			data_ov129_021214d8[n].attr01 = (u8)y | 0xc0000c00 | ((x & 0x1ff) << 16);
+			data_ov129_021214d8[n].attr2 = (column + (row << 5)) | 0xf000;
+			n++;
+		}
+	}
+	func_02007684(data_ov129_021214d8, 0x400);
+	Nitro::func_020638f4(data_ov129_021214d8, 0, 0x400);
+}
+
+static inline s32 fixedMul64(s64 x, s64 y)
+{
+	return (s32)((x * y + 0x800) >> 12);
+}
+
+void Unk_ov129_020c17e4::func_ov129_020c393c(s32 speed)
+{
+	if (speed > 0x3000) {
+		speed = 0x3000;
+	}
+	s32 value = Nitro::Math_func_01ffc918(speed);
+	this->_064 = speed;
+	this->_050 = fixedMul64(value, -0x1800);
+	this->_068 = fixedMul64(speed, 0xc0);
+	this->_058 = fixedMul64(value, 0x5800);
+	this->_05c = fixedMul64(value, 0x6000);
+	this->_060 = fixedMul64(value, 0x180);
+}
+
+extern u8 data_ov129_021219dc;
+extern s32 data_ov129_021219f4;
+extern s32 data_ov129_02121a08;
+extern s32 data_ov129_02118748;
+extern s32 data_ov129_0211874c;
+extern s32 data_ov129_02118754;
+extern s32 data_ov129_02118758;
+extern s32 data_ov127_020b3870;
+extern "C" void func_ov129_020bd4d8(s32);
+
+extern "C" void func_ov129_020bda44()
+{
+	func_ov129_020bd4d8(0x1000);
+	data_ov129_0211874c = 0xe0;
+	for (s32 i = 0; i < data_ov129_021219e8; i++) {
+		((Unk_ov129_020bde34 *)&data_ov129_021219ec[i])->func_ov129_020bf3ac();
+	}
+
+	s32 value = data_ov127_020b3870;
+	data_ov129_02121a08 = 0;
+	data_ov129_02118754 = 0xbc;
+	data_ov129_021219dc = 0;
+	data_ov129_021219f4 = value;
+	data_ov129_021219d8 = 0;
+}
+
+struct Unk_ov129_VirtC {
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	virtual s32 v3();
+};
+
+extern "C" void func_ov129_020bedac(Unk_ov129_Cursor *self);
+
+extern "C" void func_ov129_020bdbb0(u8 *flags)
+{
+	data_ov129_021219d8 = 1;
+	data_ov129_02118758 = 0x100;
+	data_ov129_02118748 = -0x4800;
+	for (s32 i = 0; i < data_ov129_021219e8; i++) {
+		if (flags[((Unk_ov129_VirtC *)&data_ov129_021219ec[i])->v3()] != 0) {
+			func_ov129_020bef1c((Unk_ov129_Cursor *)&data_ov129_021219ec[i]);
+		} else {
+			func_ov129_020bedac((Unk_ov129_Cursor *)&data_ov129_021219ec[i]);
+		}
+		func_ov129_020be0a4((u8 *)&data_ov129_021219ec[i]);
+	}
+}
+
+extern Unk_ov129_Cursor::StateFunc data_ov129_02118768;
+extern Unk_ov129_Cursor::StateFunc data_ov129_02118770;
+extern Unk_ov129_Cursor::StateFunc data_ov129_021187f0;
+extern Unk_ov129_Cursor::StateFunc data_ov129_02118800;
+
+extern "C" void func_ov129_020bedac(Unk_ov129_Cursor *self)
+{
+	if (self->state == data_ov129_02118768) {
+		self->_030 = 0;
+		((Unk_ov129_020bde34 *)self)->func_ov129_020bf3ac();
+		return;
+	}
+	if (((Unk_ov129_Virt8 *)self)->v2() == 0) {
+		return;
+	}
+	self->_02c = 0;
+	self->_030 = 0x2000;
+	func_ov130_021232a8(self->_058 + 0xa4);
+	self->getModel()->setAnimation(data_ov129_021219f0, 0, 0, 0x800, 0);
+	self->_0f8 = 0;
+	self->state = data_ov129_02118770;
+}
+
+void Unk_ov129_020bde34::func_ov129_020befc0()
+{
+	Unk_ov129_Cursor *self = (Unk_ov129_Cursor *)this;
+
+	self->getModel()->setAnimation(data_ov129_02121a04, 0, 0x40000000, 0x800, 0);
+	self->_0f8 = 0;
+	if (self->state == data_ov129_021187f0) {
+		func_ov130_02123270(self->_058 + 0x98, self->_048 << 12);
+	} else {
+		func_ov130_02123270(self->_058 + 0x9c, self->_048 << 12);
+	}
+	func_ov130_02123270(0x144, self->_048 << 12);
+	self->state = data_ov129_02118800;
 }
