@@ -1388,6 +1388,7 @@ extern "C" void func_02045abc(void *, s32);
 
 namespace Nitro
 {
+void func_02059f90(Ns3dModelData *, u32);
 void func_0205a010(Ns3dModelData *, u32);
 void func_02059fd0(Ns3dModelData *, u32);
 }
@@ -1564,4 +1565,179 @@ extern "C" void func_ov127_020a2b74(void *ptr, void *source)
 	*(u16 *)(self + 0x146) = 0;
 	UNK_OV127_WORD(self, 0x13c) = 0;
 	UNK_OV127_STATE(self, 0x30) = data_ov127_020b1b64;
+}
+
+extern Unk_ov127_State::Func data_ov127_020b1b4c;
+extern Unk_ov127_State::Func data_ov127_020b1b94;
+extern Unk_ov127_State::Func data_ov127_020b1bec;
+extern Unk_ov127_State::Func data_ov127_020b1bbc;
+extern s32 data_ov127_020b865c;
+extern void *data_ov129_021214d4;
+extern void *data_ov128_0210439c;
+extern "C" s32 func_ov127_02099ae0();
+extern "C" void *_Z13func_02022b64mP7Vec3_32(u32, Vec3_32 *);
+extern "C" bool func_0202334c(u16);
+extern "C" void func_ov128_020d4e80(s32, s32, s16);
+extern "C" void func_ov127_020a0adc(void *);
+
+extern "C" void func_ov127_020a2f54(void *ptr, void *source)
+{
+	u8 *self = (u8 *)ptr;
+	Unk_ov127_Setup *setup = (Unk_ov127_Setup *)source;
+
+	static Vec3_32 left(-0x100000, 0, 0);
+	static Vec3_32 right(0x100000, 0, 0);
+
+	*(Unk_ov127_Setup *)self = *setup;
+	if (*(volatile s32 *)(self + 0x20) > 0) {
+		UNK_OV127_WORD(self, 0xe8) = UNK_OV127_WORD(self, 0x20);
+		UNK_OV127_WORD(self, 0xec) = UNK_OV127_WORD(self, 0x24);
+		UNK_OV127_WORD(self, 0xf0) = UNK_OV127_WORD(self, 0x28);
+		Nitro::Math_AddVec3_32s((Vec3_32 *)(self + 0xe4), (const Vec3_32s *)&right.x, (Vec3_32 *)(self + 0xe4));
+	} else {
+		UNK_OV127_WORD(self, 0xe8) = UNK_OV127_WORD(self, 0x20);
+		UNK_OV127_WORD(self, 0xec) = UNK_OV127_WORD(self, 0x24);
+		UNK_OV127_WORD(self, 0xf0) = UNK_OV127_WORD(self, 0x28);
+		Nitro::Math_AddVec3_32s((Vec3_32 *)(self + 0xe4), (const Vec3_32s *)&left.x, (Vec3_32 *)(self + 0xe4));
+	}
+	UNK_OV127_WORD(self, 0x128) = 0x1400;
+	UNK_OV127_WORD(self, 0x12c) = 0x1400;
+	UNK_OV127_WORD(self, 0x130) = 0x1400;
+	UNK_OV127_WORD(self, 0x134) = UNK_OV127_WORD(self, 0);
+	*(u16 *)(self + 0x146) = 0;
+	*(u16 *)(self + 0x14e) = 8;
+	UNK_OV127_WORD(self, 0x13c) = 0;
+	UNK_OV127_STATE(self, 0x30) = data_ov127_020b1b4c;
+}
+
+inline bool mg127SameId(u16 id, u16 other)
+{
+	return id == other;
+}
+
+extern "C" bool func_ov127_020a3128(void *ptr)
+{
+	u8 *self = (u8 *)ptr;
+	void *bmd = func_ov130_02124a00(&data_ov127_020b8670);
+	void *animation = func_ov130_021249cc(&data_ov127_020b8668);
+
+	if (!((Unk_ov130_021253f8 *)(self + 0x38))->create(bmd, animation, 0, 0, 0)) {
+		return false;
+	}
+	UNK_OV127_MODEL(self, 0x38)->setAnimation(animation, 0, 0, 0x800, 0);
+	Nitro::func_02059f90(*(Ns3dModelData **)(self + 0x90), 2);
+	u16 id = *(u16 *)((u8 *)data_0208b61c + 0xc);
+	if (mg127SameId(id, 0x15a) || mg127SameId(id, 0x168)) {
+		Nitro::func_0205a010(*(Ns3dModelData **)(self + 0x90), 0x63ff);
+		Nitro::func_02059fd0(*(Ns3dModelData **)(self + 0x90), 0x6214);
+	}
+	func_ov127_020a0adc(self);
+	func_ov127_020a0bf4(self);
+	return true;
+}
+
+inline void mg127Turn(u8 *self)
+{
+	{
+		Vec3_32 delta = ((Vec3_32 *)(self + 0x104))->sub((Vec3_32s *)(self + 0xe8));
+		UNK_OV127_WORD(self, 0xf8) = delta.x;
+		UNK_OV127_WORD(self, 0xfc) = delta.y;
+		UNK_OV127_WORD(self, 0x100) = delta.z;
+	}
+	func_02045908((Vec3_32 *)(self + 0xf4));
+	func_02045abc(self + 0xf4, UNK_OV127_WORD(self, 0x138));
+	*(u16 *)(self + 0x14c) = 0;
+}
+
+extern "C" void func_ov127_020a1e90(u8 *self)
+{
+	s32 speed = UNK_OV127_WORD(self, 0xf8);
+	bool doneX = func_02043464((s32 *)(self + 0xe8), UNK_OV127_WORD(self, 0x108), speed < 0 ? -speed : speed);
+	speed = UNK_OV127_WORD(self, 0xfc);
+	bool doneY = func_02043464((s32 *)(self + 0xec), UNK_OV127_WORD(self, 0x10c), speed < 0 ? -speed : speed);
+
+	if (doneX && doneY && UNK_OV127_WORD(self, 0x10c) == UNK_OV127_WORD(self, 0x18)) {
+		if (UNK_OV127_WORD(self, 0xf8) > 0) {
+			UNK_OV127_WORD(self, 0x108) = UNK_OV127_WORD(self, 0x14);
+			UNK_OV127_WORD(self, 0x10c) = UNK_OV127_WORD(self, 0x1c);
+		} else {
+			UNK_OV127_WORD(self, 0x108) = UNK_OV127_WORD(self, 0x10);
+			UNK_OV127_WORD(self, 0x10c) = UNK_OV127_WORD(self, 0x1c);
+		}
+		mg127Turn(self);
+	} else if (doneX && doneY && UNK_OV127_WORD(self, 0x10c) == UNK_OV127_WORD(self, 0x1c)) {
+		UNK_OV127_WORD(self, 0x108) = (UNK_OV127_WORD(self, 0x10) + UNK_OV127_WORD(self, 0x14)) >> 1;
+		UNK_OV127_WORD(self, 0x10c) = UNK_OV127_WORD(self, 0x18);
+		mg127Turn(self);
+	}
+	if (UNK_OV127_WORD(self, 0xf8) > 0) {
+		func_020433f8(self + 0x146, 0x3000, 0x200);
+	} else {
+		func_020433f8(self + 0x146, -0x3000, 0x200);
+	}
+	func_ov127_020a07ec(self);
+}
+
+extern "C" void func_ov127_020a2738(void *ptr)
+{
+	u8 *self = (u8 *)ptr;
+
+	if (!(UNK_OV127_STATE(self, 0x30) != data_ov127_020b1b94)) {
+		return;
+	}
+	if (!(UNK_OV127_STATE(self, 0x30) != data_ov127_020b1bec)) {
+		return;
+	}
+	static Vec3_32 left(-0x100000, 0, 0);
+	static Vec3_32 right(0x100000, 0, 0);
+	Vec3_32 unused;
+
+	if (UNK_OV127_WORD(self, 0xe8) > 0) {
+		Vec3_32 target = func_02045bdc((const Vec3_32 *)(self + 0xe4), (const Vec3_32s *)&right.x);
+		UNK_OV127_WORD(self, 0x108) = target.x;
+		UNK_OV127_WORD(self, 0x10c) = target.y;
+		UNK_OV127_WORD(self, 0x110) = target.z;
+	} else {
+		Vec3_32 target = func_02045bdc((const Vec3_32 *)(self + 0xe4), (const Vec3_32s *)&left.x);
+		UNK_OV127_WORD(self, 0x108) = target.x;
+		UNK_OV127_WORD(self, 0x10c) = target.y;
+		UNK_OV127_WORD(self, 0x110) = target.z;
+	}
+	UNK_OV127_WORD(self, 0x128) = 0x1400;
+	UNK_OV127_WORD(self, 0x12c) = 0x1400;
+	UNK_OV127_WORD(self, 0x130) = 0x1400;
+	UNK_OV127_STATE(self, 0x30) = data_ov127_020b1bbc;
+}
+
+extern "C" void func_ov127_020a0c10(void *ptr)
+{
+	u8 *self = (u8 *)ptr;
+	u8 *first = (u8 *)_Z13func_02022b64mP7Vec3_32(9, &Vec3_32(*(Vec3_32 *)(self + 0xe4)));
+	void *second = _Z13func_02022b64mP7Vec3_32(10, &Vec3_32(*(Vec3_32 *)(self + 0xe4)));
+	s16 angle = (UNK_OV127_WORD(self, 0x134) << 28) >> 16;
+
+	if (first != NULL) {
+		*(s32 *)(first + 0x70) = angle;
+	}
+	if (second != NULL) {
+		*(s32 *)(first + 0x70) = angle;
+	}
+	func_02043464(&data_ov127_020b8640, 0, 1);
+	func_02043464((s32 *)&data_ov127_020b865c, 0x270f, 1);
+	if (data_ov127_020b8634 != 0) {
+		s32 x;
+		s32 y;
+		u16 id = *(u16 *)((u8 *)data_0208b61c + 0xc);
+		if (UNK_OV127_WORD(self, 0xec) > 0) {
+			func_ov127_0209cf5c((u16)(id - 0x167) <= 1 ? data_ov129_021214d4 : data_ov128_0210439c, self + 0xe8, &x, &y);
+			y -= func_ov127_02099ae0() + 0xc0;
+		} else {
+			func_ov127_0209cf5c((u16)(id - 0x167) <= 1 ? data_ov129_021214c4 : data_ov128_0210438c, self + 0xe8, &x, &y);
+		}
+		y -= 0x20;
+		if (func_0202334c(id)) {
+			func_ov128_020d4e80(x << 12, y << 12, data_ov127_020b865c);
+		}
+	}
+	func_ov127_020a0bf4(self);
 }
