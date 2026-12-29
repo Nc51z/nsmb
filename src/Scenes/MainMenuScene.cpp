@@ -1,6 +1,7 @@
 #include "MainMenuScene.hpp"
 #include "../AAA.hpp"
 #include "../system/app.hpp"
+#include "../menu/StageMenu.hpp"
 
 namespace Nitro {
 	s32 func_02055a0c(const void*, u32, u32);
@@ -45,8 +46,6 @@ void func_02011ce4(u32, u32);
 u32 func_02012d98(u32, Save*);
 u32 func_0201301c(OptionSave*);
 void func_0204dad8(u32);
-void func_ov000_020bd604();
-void func_ov000_020bd63c();
 void func_02021808();
 void func_020131fc(u32, u32);
 u32 func_02012934(u32);
@@ -111,8 +110,8 @@ s32 MainMenuScene::onCreate() {
 		GX_SetBankForSubBG(0x80);
 		Nitro::func_0206134c(0x100);
 		this->func_ov009_020d34a0();
-		func_ov000_020bd63c();
-		func_ov000_020bd604();
+		CommonMenu::loadCommonBackdrop();
+		CommonMenu::loadCommonOverlay();
 		u16 backdrop = 0;
 		Nitro::func_02063a88((u32)&backdrop, 0, 2);
 		*(vu16*)0x400100a = (*(vu16*)0x400100a & ~3) | 1;
@@ -384,7 +383,7 @@ void MainMenuScene::func_ov009_020d2d74() {
 	*(vu32*)0x4001000 = (*(vu32*)0x4001000 & 0xffcfffef) | 0x10;
 	FS::loadFileLZ77(0x79f, (void*)0x6600000);
 	FS::loadFileLZ77(0x776, (void*)0x5000600);
-	func_ov000_020bd604();
+	CommonMenu::loadCommonOverlay();
 
 }
 
@@ -2025,7 +2024,7 @@ void MainMenuScene::onRender_1()
 		this->label.func_02018060();
 		s32 i = 0;
 		do {
-			s32 v = this->func_ov009_020ce944(i);
+			u8 v = this->func_ov009_020ce944(i);
 			this->func_ov009_020ceaec(i, v);
 			i += 1;
 		} while (i <= 2);

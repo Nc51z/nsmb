@@ -45,8 +45,8 @@ bool PlayerCap::render(BOOL skip, s32 frame, s8 texPalette, u32 diffuse, u32 amb
 	material->paletteParam = paletteOffsets[texPalette] + paletteParams[this->playerID];
 	Ns_3dModelUseModelDiffuse(this->model.model);
 	Ns_3dModelUseModelAmbient(this->model.model);
-	Nitro::func_0205a010(this->model.model, (u16)diffuse);
-	Nitro::func_02059fd0(this->model.model, (u16)ambient);
+	Nitro::func_0205a010(this->model.model, (u16 &)diffuse);
+	Nitro::func_02059fd0(this->model.model, (u16 &)ambient);
 	if (toon) {
 		Nitro::func_02059f50(this->model.model, 2);
 		material->textureParam = 0;

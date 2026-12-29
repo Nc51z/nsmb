@@ -2965,7 +2965,7 @@ void Unk_ov128_020c218c::func_ov128_020c002c()
 		(this->*this->state)();
 	}
 	this->func_ov128_020c014c();
-	if (this->velocity.y > _FixedMul(this->_54, 0xb4b) && this->model.animation == getAnimation(data_ov128_02104cf4)) {
+	if (this->velocity.y > _FixedMul(this->_54, 0xb4b) && this->model.animationData == getAnimation(data_ov128_02104cf4)) {
 		this->effect = playEffect(this->effect, 8, this->position.x, this->position.y, this->position.z);
 	}
 	this->func_ov128_020bffdc();
@@ -3006,7 +3006,7 @@ void Unk_ov128_020c218c::func_ov128_020c02b4()
 		this->position.y = data_ov128_02104cb4[this->platform];
 		this->velocity.y = 0;
 	}
-	if (this->model.animation == getAnimation(data_ov128_02104ccc)) {
+	if (this->model.animationData == getAnimation(data_ov128_02104ccc)) {
 		func_02043604(&this->rotation.y, 0, 2, 0x1000);
 		if (this->model.frameController.finished()) {
 			this->setAnimation(data_ov128_02104c58, 0);
@@ -3070,7 +3070,7 @@ void Unk_ov128_020c218c::func_ov128_020c05c0()
 	}
 	this->velocity.x = 0;
 	this->velocity.y = 0;
-	if (this->model.animation == getAnimation(data_ov128_02104cdc) && this->model.frameController.finished()) {
+	if (this->model.animationData == getAnimation(data_ov128_02104cdc) && this->model.frameController.finished()) {
 		if (this->platform == data_ov128_02104c54) {
 			this->func_ov128_020c0524();
 		} else {
@@ -3130,7 +3130,7 @@ void Unk_ov128_020c218c::func_ov128_020c0824()
 		this->func_ov128_020c1628();
 		return;
 	}
-	if (this->model.animation == getAnimation(data_ov128_02104cf4)) {
+	if (this->model.animationData == getAnimation(data_ov128_02104cf4)) {
 		if (this->model.frameController.passing(12) || this->model.frameController.passing(24)) {
 			func_ov130_02123270(0x144, this->position.x + 0x80000);
 		}
@@ -3434,11 +3434,11 @@ void Unk_ov128_020c218c::func_ov128_020c16a0()
 void Unk_ov128_020c218c::func_ov128_020c1730()
 {
 	this->position.y = data_ov128_02104cb4[this->platform];
-	if (this->model.animation == getAnimation(data_ov128_02104d24) && this->model.frameController.finished()) {
+	if (this->model.animationData == getAnimation(data_ov128_02104d24) && this->model.frameController.finished()) {
 		this->setAnimation(data_ov128_02104c58, 0);
 		return;
 	}
-	if (this->model.animation == getAnimation(data_ov128_02104cbc)) {
+	if (this->model.animationData == getAnimation(data_ov128_02104cbc)) {
 		if (this->velocity.x > 0) {
 			if (this->position.x <= 0x70000) {
 				return;
@@ -3453,11 +3453,11 @@ void Unk_ov128_020c218c::func_ov128_020c1730()
 		}
 		return;
 	}
-	if (this->model.animation == getAnimation(data_ov128_02104cec) && this->model.frameController.finished()) {
+	if (this->model.animationData == getAnimation(data_ov128_02104cec) && this->model.frameController.finished()) {
 		this->setAnimation(data_ov128_02104c8c, 0x40000000);
 		return;
 	}
-	if (this->model.animation == getAnimation(data_ov128_02104d14) && this->model.frameController.finished()) {
+	if (this->model.animationData == getAnimation(data_ov128_02104d14) && this->model.frameController.finished()) {
 		this->func_ov128_020c16a0();
 	}
 }
@@ -3508,11 +3508,11 @@ void Unk_ov128_020c218c::func_ov128_020c1a24()
 void Unk_ov128_020c218c::func_ov128_020c1b08()
 {
 	this->position.y = data_ov128_02104cb4[0];
-	if (this->model.animation == getAnimation(data_ov128_02104d24) && this->model.frameController.finished()) {
+	if (this->model.animationData == getAnimation(data_ov128_02104d24) && this->model.frameController.finished()) {
 		this->setAnimation(data_ov128_02104c58, 0);
 		return;
 	}
-	if (this->model.animation == getAnimation(data_ov128_02104cbc)) {
+	if (this->model.animationData == getAnimation(data_ov128_02104cbc)) {
 		if (this->velocity.x < 0) {
 			if (this->position.x >= -0x70000) {
 				return;
@@ -3527,11 +3527,11 @@ void Unk_ov128_020c218c::func_ov128_020c1b08()
 		}
 		return;
 	}
-	if (this->model.animation == getAnimation(data_ov128_02104cec) && this->model.frameController.finished()) {
+	if (this->model.animationData == getAnimation(data_ov128_02104cec) && this->model.frameController.finished()) {
 		this->setAnimation(data_ov128_02104c8c, 0x40000000);
 		return;
 	}
-	if (this->model.animation == getAnimation(data_ov128_02104d14) && this->model.frameController.finished()) {
+	if (this->model.animationData == getAnimation(data_ov128_02104d14) && this->model.frameController.finished()) {
 		this->func_ov128_020c1a24();
 	}
 }

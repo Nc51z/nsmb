@@ -73,11 +73,6 @@ extern s8 data_0203bcd4; // language of the ROM
 extern u8 data_0208b5e8;
 extern Unk_0208b61c *data_0208b61c;
 
-struct ScaleRotation {
-	s32 m00, m01;
-	s32 m10, m11;
-};
-
 extern "C" {
 	s32 func_0202334c(u16);
 	bool func_02043464(s32 *value, s32 target, s32 step);
