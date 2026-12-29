@@ -142,6 +142,12 @@ static inline BOOL isTouchStarted(u32 player)
 	return (&data_0208b4f0)[player] && data_0208b4ec[player];
 }
 
+static inline void setHeldItemSize(u32 player, s32 size)
+{
+	data_ov000_020cc14c[player].x = size;
+	data_ov000_020cc14c[player].y = size;
+}
+
 void StageMenu::drawOptions(u32 player)
 {
 	OptionsMenu::menuDraw();
@@ -716,7 +722,7 @@ void StageMenuUi::drawStarCoins()
 	for (s32 i = 0; i < 3; i++) {
 		if (data_ov000_020cc0b8 & (1 << i)) {
 			this->starCoinFrame[i] = 1;
-			data_ov000_020cc0b8 = data_ov000_020cc0b8 & ~(1 << i);
+			data_ov000_020cc0b8 &= ~(1 << i);
 			func_02012398(292, NULL);
 		}
 	}
@@ -1273,7 +1279,7 @@ void StageMenuUi::stateResult(u32 player)
 		if (Nitro::func_02055a0c(Layout::bnbl[1], data_0208b4e8[0], data_0208b4f4[0]) == 1) {
 			pressed = 1;
 		}
-	} else if (Input::consoleKeys[0][1] & 1) {
+	} else if (data_02087650[0][1] & 1) {
 		pressed = 1;
 	}
 	if (!pressed) {
@@ -1463,7 +1469,8 @@ void StageMenuUi::init(u32 player)
 		}
 	}
 	data_ov000_020cc0e0[player] = 0;
-	data_ov000_020cc0e8[player] = ((Wifi::random() & 0x7fff) * 90) >> 15;
+	s32 delay = ((Wifi::random() & 0x7fff) * 90) >> 15;
+	data_ov000_020cc0e8[player] = delay;
 	data_ov000_020cc14c[player].x = 0x1000;
 	data_ov000_020cc14c[player].y = 0x1000;
 	data_ov000_020cc0d0[player] = 0;
