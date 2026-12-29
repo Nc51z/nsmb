@@ -534,3 +534,12 @@ extern "C" void func_ov128_020e65a4(u8 *self)
 	*(u8 *)(self + 0x2565) = 0;
 	data_ov010_021232a8(0x180, (s32)(self + 0x2000), 0);
 }
+
+extern "C" void func_ov128_020e80f0(u8 *self)
+{
+	for (s32 i = 0; i < 5; i++, self += 10) {
+		for (s32 j = 0; j < 10; j++) {
+			self[0x2d88 + j] = 0xff;
+		}
+	}
+}
