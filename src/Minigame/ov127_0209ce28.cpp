@@ -705,7 +705,7 @@ namespace Nitro
 {
 void Math_func_01ffb74c(Mat3x3 *, s32, s32);
 void Math_func_01ffb79c(const void *, void *, void *);
-void Math_func_01ffb820(const u32 *, const Mat3x3 *, u32 *);
+void Math_func_01ffb820(const u32 *, const Mat4x3 *, u32 *);
 }
 
 extern s16 _FixedSinCosTbl[];
@@ -720,11 +720,11 @@ extern "C" void func_ov127_0209da94(u8 *self, u8 *object)
 	if (index != 6) {
 		return;
 	}
-	s32 angle = *(u16 *)(self + 0x14a) >> 4;
+	s32 angle = *(u16 *)(self + 0x14a);
 	u8 *render = *(u8 **)(object + 0xb4);
 	Mat3x3 rotation;
-	Nitro::Math_func_01ffb74c(&rotation, _FixedSinCosTbl[angle * 2], _FixedSinCosTbl[angle * 2 + 1]);
-	Nitro::Math_func_01ffb820((u32 *)(render + 0x28), &rotation, (u32 *)(render + 0x28));
+	Nitro::Math_func_01ffb74c(&rotation, _FixedSin(angle), _FixedCos(angle));
+	Nitro::Math_func_01ffb820((const u32 *)&rotation, (const Mat4x3 *)(render + 0x28), (u32 *)(render + 0x28));
 }
 
 extern "C" void func_ov127_0209f188(void *ptr)
