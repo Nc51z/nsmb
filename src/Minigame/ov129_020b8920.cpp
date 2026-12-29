@@ -3551,17 +3551,17 @@ extern "C" void func_ov129_020bccdc(Unk_ov129_Slider *self)
 	self->v0c();
 	if (self->_48[data_020887f0] != 0) {
 		Vec2_32 position = self->getPosition();
-		s32 value = self->_30[data_020887f0];
 		s32 x = position.x >> 12;
+		s32 value = self->_30[data_020887f0];
 		s32 y = position.y >> 12;
 		s32 frame;
 
 		if (value < 0x3000) {
 			frame = value >> 12;
 		} else if (value < 0x4000) {
-			frame = (self->_28 * 13 + self->_29 - 1) * 2 + 4;
+			frame = ((self->_29 - 1) + self->_28 * 13) * 2 + 4;
 		} else {
-			frame = (self->_28 * 13 + self->_29 - 1) * 2 + 3;
+			frame = ((self->_29 - 1) + self->_28 * 13) * 2 + 3;
 		}
 		func_ov127_0209a024(data_ov129_0211d12c[frame], x, y, -1, self->_50);
 	}
