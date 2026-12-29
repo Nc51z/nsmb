@@ -153,7 +153,7 @@ extern Unk_ov127_State::Func data_ov127_020b1c74;
 extern Unk_ov127_State::Func data_ov127_020b1c84;
 
 extern "C" void func_ov127_0209d760(void *);
-extern "C" void func_ov127_0209da94(void *, void *);
+extern "C" void func_ov127_0209da94(u8 *, u8 *);
 extern "C" void func_ov127_0209f188(void *);
 extern "C" void func_ov127_0209f77c(void *);
 extern "C" void func_ov127_020a0adc(void *);
@@ -167,7 +167,7 @@ Unk_ov127_0209d2b8::Unk_ov127_0209d2b8()
 
 extern "C" void func_ov127_0209db08(Unk_ov127_Child *self)
 {
-	func_ov127_0209da94(self->owner->_02c, self);
+	func_ov127_0209da94((u8 *)self->owner->_02c, (u8 *)self);
 }
 
 extern "C" void func_ov127_0209eea8(u8 *self, Unk_ov127_Target *target)
@@ -699,4 +699,42 @@ Unk_ov127_020a3280::~Unk_ov127_020a3280()
 
 Unk_ov127_020a4bb0::Unk_ov127_020a4bb0()
 {
+}
+
+namespace Nitro
+{
+void Math_func_01ffb74c(Mat3x3 *, s32, s32);
+void Math_func_01ffb79c(const void *, void *, void *);
+void Math_func_01ffb820(const u32 *, const Mat3x3 *, u32 *);
+}
+
+extern s16 _FixedSinCosTbl[];
+extern u32 data_ov127_020a6dd0[];
+extern "C" void func_ov130_021379bc(void *, Mat4x3 *);
+extern "C" void func_ov127_020a397c(u8 *self);
+
+extern "C" void func_ov127_0209da94(u8 *self, u8 *object)
+{
+	s32 index = (*(u32 *)(object + 0x8) & 0x10) != 0 ? object[0xae] : -1;
+
+	if (index != 6) {
+		return;
+	}
+	s32 angle = *(u16 *)(self + 0x14a) >> 4;
+	u8 *render = *(u8 **)(object + 0xb4);
+	Mat3x3 rotation;
+	Nitro::Math_func_01ffb74c(&rotation, _FixedSinCosTbl[angle * 2], _FixedSinCosTbl[angle * 2 + 1]);
+	Nitro::Math_func_01ffb820((u32 *)(render + 0x28), &rotation, (u32 *)(render + 0x28));
+}
+
+extern "C" void func_ov127_0209f188(void *ptr)
+{
+	u8 *self = (u8 *)ptr;
+	Mat4x3 rotation;
+
+	func_ov130_021379bc(self + 0x40, &rotation);
+	Nitro::Math_func_01ffb79c(data_ov127_020a6dd0, &rotation, self + 0x34);
+	MTX::setTranslation(Game_modelMatrix, UNK_OV127_WORD(self, 0x4), UNK_OV127_WORD(self, 0x8), UNK_OV127_WORD(self, 0xc));
+	ConcatMat4x3(&rotation, &Game_modelMatrix, &Game_modelMatrix);
+	*(Mat4x3 *)(self + 0xb4) = Game_modelMatrix;
 }

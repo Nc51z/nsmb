@@ -742,7 +742,7 @@ from:0x0209f128 kind:load to:0x020391f0 add:0x8 module:main
 from:0x0209f170 kind:arm_call to:0x02124c48 module:overlay(130)
 from:0x0209f178 kind:arm_call to:0x0204c0b8 module:autoload(2)
 from:0x0209f184 kind:load to:0x020b1b04 add:0x8 module:overlay(127)
-from:0x0209f19c kind:arm_call to:0x021379bc module:overlays(13,130)
+from:0x0209f19c kind:arm_call to:0x021379bc module:overlay(130)
 from:0x0209f1ac kind:arm_call to:0x01ffb79c module:itcm
 from:0x0209f1c0 kind:arm_call to:0x02044814 module:autoload(2)
 from:0x0209f1d0 kind:arm_call to:0x01ffbd60 module:itcm
