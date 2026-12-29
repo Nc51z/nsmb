@@ -11,7 +11,6 @@ extern "C" bool func_ov010_020e6c10(s32);
 extern s32 data_ov010_02129484;
 extern "C" bool func_ov010_020e3e8c(s32, s32, s32, s32, s32);
 
-
 void Unk_ov010_020e2a10::func_ov010_020e2a10()
 {
 	if (this->_081 <= 1) {
@@ -54,7 +53,6 @@ extern "C" void func_ov010_020e3dec(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
 	func_ov010_020e3e8c(data_ov010_02129484, arg0, arg1, arg2, arg3);
 }
-
 
 extern "C" bool func_ov010_020e4008()
 {
@@ -239,4 +237,146 @@ bool Unk_ov010_020e69f4::func_ov010_020e8dc8()
 		this->func_ov010_020e69f4();
 	}
 	return true;
+}
+
+extern s32 data_ov010_02129484;
+extern "C" void func_ov010_020e3e24();
+extern "C" void func_ov010_020e3ee0(void *);
+
+extern "C" void func_ov010_020e3e24()
+{
+	func_ov010_020e3ee0((void *)data_ov010_02129484);
+}
+
+extern s32 data_ov010_02129484;
+extern "C" void func_ov010_020e3e3c();
+extern "C" void func_ov010_020e3f1c(void *);
+
+extern "C" void func_ov010_020e3e3c()
+{
+	func_ov010_020e3f1c((void *)data_ov010_02129484);
+}
+
+extern s32 data_ov010_02129484;
+extern "C" void func_ov010_020e3e54();
+extern "C" void func_ov010_020e3f58(void *);
+
+extern "C" void func_ov010_020e3e54()
+{
+	func_ov010_020e3f58((void *)data_ov010_02129484);
+}
+
+extern "C" s32 func_ov010_020e3e84();
+
+extern "C" s32 func_ov010_020e3e84()
+{
+	return 1;
+}
+
+struct Unk_020e4ed4 {
+	u8 _pad_000[0xaa];
+	s8 _0aa; // 0x0aa
+};
+
+extern "C" BOOL func_0200b44c(void *);
+extern "C" void func_ov010_020e4ed4(void *);
+extern "C" bool func_ov010_020e64f0(s32);
+
+extern "C" void func_ov010_020e4ed4(void *a0)
+{
+	Unk_020e4ed4 *p = (Unk_020e4ed4 *)a0;
+	if (func_0200b44c(((u8 *)a0 + 0x14)) != 0) {
+		func_ov010_020e64f0(p->_0aa);
+	}
+}
+
+extern u8 data_ov011_0212ed10[];
+extern "C" void func_0200b510(void *, void *, u32, u32, s32, u32);
+extern "C" void func_ov010_020e4f74(s32);
+
+extern "C" void func_ov010_020e4f74(s32 a0)
+{
+	func_0200b510((void *)(a0 + 0x14), data_ov011_0212ed10, 1, 2, 0x1000, 0);
+}
+
+extern s32 data_ov010_0212a420;
+extern "C" void func_ov010_020e650c(s32, s32, s32);
+extern "C" void func_ov010_020e66bc(void *, s32, s32);
+
+extern "C" void func_ov010_020e650c(s32, s32 a1, s32 a2)
+{
+	func_ov010_020e66bc((void *)data_ov010_0212a420, a1, a2);
+}
+
+extern s32 data_ov010_0212a680;
+extern "C" void func_ov010_020e694c();
+extern "C" void func_ov010_020e6a40(void *);
+
+extern "C" void func_ov010_020e694c()
+{
+	func_ov010_020e6a40((void *)data_ov010_0212a680);
+}
+
+extern s32 data_ov010_0212a680;
+extern "C" void func_ov010_020e69dc();
+extern "C" void func_ov010_020e6abc(void *);
+
+extern "C" void func_ov010_020e69dc()
+{
+	func_ov010_020e6abc((void *)data_ov010_0212a680);
+}
+
+extern s32 data_ov010_0212a680;
+extern "C" void func_ov010_020e6a10(s32, s32, s32);
+extern "C" void func_ov010_020e6b24(void *, s32, s32);
+
+extern "C" void func_ov010_020e6a10(s32, s32 a1, s32 a2)
+{
+	func_ov010_020e6b24((void *)data_ov010_0212a680, a1, a2);
+}
+
+struct Unk_020e7ac4 {
+	u8 _pad_000[0x9c];
+	s32 _09c; // 0x09c
+};
+
+struct Unk_020e7ac4_2 {
+	u8 _pad_000[0x4];
+	s32 _004; // 0x004
+};
+
+struct Unk_020e7ac4_3 {
+	u8 _pad_000[0xc];
+	u16 _00c; // 0x00c
+	u8 _pad_00e[0x10e];
+	u8 _11c; // 0x11c
+};
+
+extern "C" void func_ov010_020e7ac4(void *, void *);
+
+extern "C" void func_ov010_020e7ac4(void *a0, void *a1)
+{
+	Unk_020e7ac4 *p = (Unk_020e7ac4 *)a0;
+	if (((Unk_020e7ac4_3 *)((Unk_020e7ac4_2 *)a1)->_004)->_11c == 2 && ((Unk_020e7ac4_3 *)((Unk_020e7ac4_2 *)a1)->_004)->_00c == 0x59) {
+		p->_09c = 1;
+	}
+}
+
+struct Unk_020e9120 {
+	s16 _000; // 0x000
+};
+
+extern "C" s32 func_ov010_020e9120(s32, void *, s32, s32);
+
+extern "C" s32 func_ov010_020e9120(s32, void *a1, s32 a2, s32 a3)
+{
+	((Unk_020e9120 *)a1)->_000 += a3;
+	if (a3 < 0) {
+		if (((Unk_020e9120 *)a1)->_000 < a2) {
+			((Unk_020e9120 *)a1)->_000 = a2;
+		}
+	} else if (a3 > 0 && ((Unk_020e9120 *)a1)->_000 > a2) {
+		((Unk_020e9120 *)a1)->_000 = a2;
+	}
+	return (s16)((a2 - ((Unk_020e9120 *)a1)->_000) < 0 ? (-(a2 - ((Unk_020e9120 *)a1)->_000)) : (a2 - ((Unk_020e9120 *)a1)->_000));
 }

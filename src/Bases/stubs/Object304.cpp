@@ -259,3 +259,171 @@ s32 Object304::onCreate()
 	this->winner = -1;
 	return 1;
 }
+
+extern "C" void func_ov052_0215954c(s32);
+
+extern "C" void func_ov052_0215954c(s32 a0)
+{
+	((Object304 *)(a0 + 0xbc))->func_ov052_02159680(a0);
+}
+
+extern "C" void func_ov052_02159560(s32);
+
+extern "C" void func_ov052_02159560(s32 a0)
+{
+	((Object304 *)(a0 + 0xbc))->func_ov052_02159694(a0);
+}
+
+struct Unk_0215986c {
+	u8 _pad_000[0x14];
+	s16 _014; // 0x014
+};
+
+extern "C" void func_ov052_0215986c(void *, s32);
+
+extern "C" void func_ov052_0215986c(void *a0, s32 a1)
+{
+	Unk_0215986c *p = (Unk_0215986c *)a0;
+	if (p->_014 == 0) {
+		((Object304 *)a0)->func_ov052_02159a68(3, a1);
+	}
+}
+
+struct Unk_021598cc {
+	u8 _pad_000[0x14];
+	s16 _014; // 0x014
+	u8 _pad_016[0x4];
+	u8 _01a; // 0x01a
+};
+
+extern "C" void func_ov052_021598cc(void *, s32);
+
+extern "C" void func_ov052_021598cc(void *a0, s32 a1)
+{
+	Unk_021598cc *p = (Unk_021598cc *)a0;
+	if (p->_01a == 0) {
+		((Object304 *)a0)->func_ov052_02159a68(0, a1);
+	} else if (p->_014 == 0) {
+		((Object304 *)a0)->func_ov052_02159a68(4, a1);
+	}
+}
+
+struct Unk_02159938 {
+	u8 _pad_000[0xc];
+	s32 _00c; // 0x00c
+	s32 _010; // 0x010
+	s16 _014; // 0x014
+	u8 _pad_016[0x4];
+	u8 _01a; // 0x01a
+};
+
+extern "C" void func_ov052_02159938(void *, s32);
+
+extern "C" void func_ov052_02159938(void *a0, s32 a1)
+{
+	Unk_02159938 *p = (Unk_02159938 *)a0;
+	if (p->_014 == 0) {
+		p->_00c = 0x1000;
+		p->_010 = 0x1000;
+		p->_01a = 5;
+		((Object304 *)a0)->func_ov052_02159a68(3, a1);
+	} else {
+		p->_00c -= 0xcd;
+		p->_010 = p->_00c;
+	}
+}
+
+struct Unk_021599bc {
+	u8 _pad_000[0x14];
+	s16 _014; // 0x014
+	u8 _pad_016[0x1];
+	u8 _017; // 0x017
+	u8 _018; // 0x018
+	u8 _019; // 0x019
+};
+
+struct Unk_021599bc_2 {
+	u8 _pad_000[0x2];
+	u8 _002; // 0x002
+};
+
+extern u8 data_ov052_0215c8a0[];
+extern "C" void func_ov052_021599bc(void *, void *);
+
+extern "C" void func_ov052_021599bc(void *a0, void *a1)
+{
+	Unk_021599bc *p = (Unk_021599bc *)a0;
+	p->_017 = 1;
+	if (p->_014 == 0) {
+		if (data_ov052_0215c8a0[((Unk_021599bc_2 *)a1)->_002] != p->_019) {
+			p->_018 = data_ov052_0215c8a0[((Unk_021599bc_2 *)a1)->_002] - 1;
+			((Object304 *)a0)->func_ov052_02159a68(2, (u32)a1);
+		} else {
+			((Object304 *)a0)->func_ov052_02159a68(0, (u32)a1);
+		}
+	}
+}
+
+struct Unk_02159d9c {
+	u8 _pad_000[0xb];
+	u8 _00b; // 0x00b
+};
+
+extern "C" s32 func_ov052_02159d9c(void *);
+
+extern "C" s32 func_ov052_02159d9c(void *a0)
+{
+	Unk_02159d9c *p = (Unk_02159d9c *)a0;
+	if (p->_00b != 0) {
+		p->_00b--;
+	}
+	return 1;
+}
+
+struct Unk_0215aa04 {
+	u8 _000; // 0x000
+	u8 _001; // 0x001
+};
+
+extern "C" void func_ov052_0215aa04(void *);
+
+extern "C" void func_ov052_0215aa04(void *a0)
+{
+	Unk_0215aa04 *p = (Unk_0215aa04 *)a0;
+	p->_001 = p->_000;
+}
+
+struct Unk_0215aa10 {
+	u8 _000; // 0x000
+	u8 _pad_001[0x1];
+	u8 _002; // 0x002
+};
+
+s32 func_0202046c(s32);
+
+extern "C" void func_ov052_0215aa10(void *);
+
+extern "C" void func_ov052_0215aa10(void *a0)
+{
+	Unk_0215aa10 *p = (Unk_0215aa10 *)a0;
+	p->_000 = func_0202046c(p->_002);
+}
+
+struct Unk_0215aa28 {
+	u8 _000; // 0x000
+	u8 _001; // 0x001
+	u8 _002; // 0x002
+	u8 _003; // 0x003
+};
+
+extern "C" u32 func_02020260(u8);
+extern "C" void func_ov052_0215aa28(void *, s32);
+
+extern "C" void func_ov052_0215aa28(void *a0, s32 a1)
+{
+	Unk_0215aa28 *p = (Unk_0215aa28 *)a0;
+	p->_000 = 0;
+	p->_001 = 0;
+	p->_002 = a1;
+	p->_003 = func_02020260(p->_002);
+}

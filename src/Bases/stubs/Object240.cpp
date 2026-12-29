@@ -595,3 +595,10 @@ void *Object240::create()
 
 // 0x02124014
 ActorProfile Object240_Profile = { Object240::create, 240, 43, NULL };
+
+extern "C" void func_ov010_020ceac8(s32);
+
+extern "C" void func_ov010_020ceac8(s32 a0)
+{
+	((FrameCtrl *)(a0 + 0x484))->update();
+}

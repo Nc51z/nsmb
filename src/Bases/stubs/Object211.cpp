@@ -492,3 +492,157 @@ void *Object211::create()
 
 // 0x0212704c
 ActorProfile Object211_Profile = { Object211::create, 211, 257, NULL };
+
+struct Unk_020ea008 {
+	s32 _000; // 0x000
+};
+
+extern "C" void func_ov010_020ea008(void *, s32);
+
+extern "C" void func_ov010_020ea008(void *a0, s32 a1)
+{
+	Unk_020ea008 *p = (Unk_020ea008 *)a0;
+	p->_000 = a1;
+}
+
+struct Unk_020ea0bc {
+	u8 _pad_000[0x4];
+	s32 _004; // 0x004
+	s32 _008; // 0x008
+};
+
+struct Unk_020ea0bc_2 {
+	u8 _pad_000[0x4];
+	s32 _004; // 0x004
+	s32 _008; // 0x008
+};
+
+namespace Nitro {
+void Terminate();
+}
+
+extern "C" void func_ov010_020ea0bc(u32, void *, u32);
+
+extern "C" void func_ov010_020ea0bc(u32 a0, void *a1, u32 a2)
+{
+	if (a2 >= 3) {
+		Nitro::Terminate();
+	}
+	((Unk_020ea0bc_2 *)((a2 * 0xc) + a0))->_004 = ((Unk_020ea0bc *)a1)->_004;
+	((Unk_020ea0bc_2 *)((a2 * 0xc) + a0))->_008 = ((Unk_020ea0bc *)a1)->_008;
+}
+
+struct Unk_020ea0f4 {
+	u8 _pad_000[0x68];
+	s32 _068; // 0x068
+	u8 _pad_06c[0x5];
+	u8 _071; // 0x071
+};
+
+extern "C" s32 func_ov010_020ea0f4(void *, s32);
+
+extern "C" s32 func_ov010_020ea0f4(void *a0, s32 a1)
+{
+	Unk_020ea0f4 *p = (Unk_020ea0f4 *)a0;
+	p->_068 = p->_071 != 0 ? (-a1) : a1;
+	return p->_068;
+}
+
+struct Unk_020ea10c {
+	u8 _pad_000[0x3c];
+	s32 _03c; // 0x03c
+	s32 _040; // 0x040
+};
+
+struct Unk_020ea10c_2 {
+	u8 _pad_000[0x4];
+	s32 _004; // 0x004
+	s32 _008; // 0x008
+};
+
+extern "C" void func_ov010_020ea10c(void *, void *);
+
+extern "C" void func_ov010_020ea10c(void *a0, void *a1)
+{
+	Unk_020ea10c *p = (Unk_020ea10c *)a0;
+	p->_03c = ((Unk_020ea10c_2 *)a1)->_004;
+	p->_040 = ((Unk_020ea10c_2 *)a1)->_008;
+}
+
+struct Unk_020ea18c {
+	u8 _pad_000[0x30];
+	s32 _030; // 0x030
+	s32 _034; // 0x034
+	u8 _pad_038[0x4];
+	s32 _03c; // 0x03c
+	s32 _040; // 0x040
+	u8 _pad_044[0x4];
+	s32 _048; // 0x048
+	s32 _04c; // 0x04c
+	u8 _pad_050[0x18];
+	s32 _068; // 0x068
+	u8 _pad_06c[0x3];
+	u8 _06f; // 0x06f
+	u8 _070; // 0x070
+	u8 _071; // 0x071
+	u8 _072; // 0x072
+};
+
+struct Unk_020ea18c_2 {
+	u8 _pad_000[0x4];
+	s32 _004; // 0x004
+	s32 _008; // 0x008
+};
+
+extern "C" void func_ov010_020ea18c(void *, void *, s32, s32);
+extern "C" void func_ov010_020f1260(void *);
+extern "C" void func_ov010_020f4350(void *);
+
+extern "C" void func_ov010_020ea18c(void *a0, void *a1, s32 a2, s32 a3)
+{
+	Unk_020ea18c *p = (Unk_020ea18c *)a0;
+	p->_072 = a3;
+	func_ov010_020f4350(a0);
+	p->_030 = 0;
+	p->_034 = 0;
+	p->_03c = ((Unk_020ea18c_2 *)a1)->_004;
+	p->_040 = ((Unk_020ea18c_2 *)a1)->_008;
+	p->_048 = ((Unk_020ea18c_2 *)a1)->_004;
+	p->_04c = ((Unk_020ea18c_2 *)a1)->_008;
+	p->_068 = a2;
+	p->_071 = 0;
+	p->_06f = 0;
+	func_ov010_020f1260(a0);
+	p->_070 = 0;
+}
+
+struct Unk_020eb8c4 {
+	u8 _pad_000[0x40];
+	s32 _040; // 0x040
+};
+
+extern "C" void func_ov010_020eb8c4(void *);
+extern "C" void func_ov010_020efd10(void *);
+
+extern "C" void func_ov010_020eb8c4(void *a0)
+{
+	Unk_020eb8c4 *p = (Unk_020eb8c4 *)a0;
+	p->_040--;
+	func_ov010_020efd10(a0);
+}
+
+struct Unk_020f4370 {
+	u8 _pad_000[0x68];
+	s32 _068; // 0x068
+	u8 _pad_06c[0x5];
+	u8 _071; // 0x071
+};
+
+extern "C" void func_ov010_020f4370(void *);
+
+extern "C" void func_ov010_020f4370(void *a0)
+{
+	Unk_020f4370 *p = (Unk_020f4370 *)a0;
+	p->_068 = -p->_068;
+	p->_071 ^= 1;
+}

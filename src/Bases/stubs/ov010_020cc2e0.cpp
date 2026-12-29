@@ -13,7 +13,6 @@ extern "C" void func_ov010_020cd5e4(void *);
 extern "C" void func_ov010_020cd644(void *, u32, u32);
 extern "C" void func_ov010_020cd6c4(void *, u32, u32);
 
-
 extern "C" void func_ov010_020cc2e0(void *object)
 {
 	Unk_ov010_020cc2e0 *self = (Unk_ov010_020cc2e0 *)object;
@@ -125,4 +124,48 @@ void Unk_ov010_020cd400::func_ov010_020cd95c()
 void Unk_ov010_020cd400::func_ov010_020cda10()
 {
 	this->func_ov010_020cdad0();
+}
+
+struct Unk_020cd690 {
+	u8 _pad_000[0xea];
+	u8 _0ea; // 0x0ea
+};
+
+namespace Nitro {
+void func_01ff9010();
+void func_02062418(void *);
+}
+
+extern u8 data_02085b20[];
+extern "C" void func_ov010_020cd264(void *, void *);
+extern "C" void func_ov010_020cd690(void *);
+
+extern "C" void func_ov010_020cd690(void *a0)
+{
+	Unk_020cd690 *p = (Unk_020cd690 *)a0;
+	if (p->_0ea == 0) {
+		Nitro::func_01ff9010();
+		Nitro::func_02062418(data_02085b20);
+		func_ov010_020cd264(a0, ((u8 *)a0 + 0xa8));
+	}
+}
+
+struct Data_ov010_02129220 {
+	u16 _000; // 0x000
+	u16 _002; // 0x002
+	u16 _004; // 0x004
+	u16 _006; // 0x006
+};
+
+extern Data_ov010_02129220 data_ov010_02129220[];
+extern "C" void func_ov010_020cdcd0();
+
+extern "C" void func_ov010_020cdcd0()
+{
+	for (s32 i = 0; i < 0x20; i++) {
+		data_ov010_02129220[i]._000 = 0xffff;
+		data_ov010_02129220[i]._002 = 0;
+		data_ov010_02129220[i]._004 = 0;
+		data_ov010_02129220[i]._006 = 0;
+	}
 }

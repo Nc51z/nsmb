@@ -30,7 +30,6 @@ void func_02063cd0(void *, u32, u32);
 void func_02063e34();
 }
 
-
 extern u8 data_ov008_020f15b0;
 extern u8 data_ov008_020f15b4;
 extern s32 data_ov008_020f15b8;
@@ -127,4 +126,34 @@ extern "C" void func_ov008_020e2d0c()
 extern "C" void func_ov008_020e2d20()
 {
 	data_ov008_020f1648 = 0;
+}
+
+namespace FS {
+s32 loadExtFile(u32);
+}
+
+extern s32 data_02087700;
+extern u8 data_ov008_020f15b0;
+extern u8 data_ov008_020f15b4;
+extern s32 data_ov008_020f15c0;
+extern u8 data_ov008_020f15d0[];
+extern "C" void func_02009a30(s32, s32, s32);
+extern "C" void func_0200b83c(s32);
+extern "C" void func_0200b87c();
+extern "C" void func_0201443c(s32);
+extern "C" void func_020144a8(void *);
+extern "C" s32 func_02017190(s32);
+extern "C" void func_ov008_020e29cc();
+
+extern "C" void func_ov008_020e29cc()
+{
+	data_ov008_020f15b4 = 0;
+	data_ov008_020f15b0 = 0;
+	func_0200b87c();
+	data_02087700 = 0;
+	func_0200b83c(0);
+	func_02009a30(0x75c, 0, 1);
+	func_020144a8(data_ov008_020f15d0);
+	func_0201443c((s32)data_ov008_020f15d0);
+	data_ov008_020f15c0 = FS::loadExtFile(func_02017190(0));
 }

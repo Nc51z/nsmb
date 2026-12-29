@@ -45,3 +45,52 @@ VsResultsScreen::VsResultsScreen()
 
 // 0x0215bb9c
 ObjectProfile Object10_Profile = { VsResultsScreen::create, 10, 17 };
+
+struct Unk_02155f54 {
+	u8 _pad_000[0x70];
+	u8 _070; // 0x070
+};
+
+namespace Nitro {
+void func_02066eac(const void *, void *, u32);
+}
+
+extern u8 data_ov052_0215af18[];
+extern "C" void func_ov052_02155f54(void *, s32);
+
+extern "C" void func_ov052_02155f54(void *a0, s32 a1)
+{
+	Unk_02155f54 *p = (Unk_02155f54 *)a0;
+	Nitro::func_02066eac((void *)(data_ov052_0215af18[(p->_070 == 5 ? (a1 + 2) : a1)] + 0x5000400), (void *)0x5000400, 0x20);
+}
+
+struct Unk_021568d8 {
+	u8 _pad_000[0x71];
+	u8 _071; // 0x071
+};
+
+void func_ov052_02152bf0();
+namespace FS { namespace Cache {
+void clear();
+}}
+
+extern s32 data_0208ae58;
+extern "C" void func_0200e7b8(s32);
+extern "C" void func_020180a4(void *);
+extern "C" s32 func_ov052_021568d8(void *);
+
+extern "C" s32 func_ov052_021568d8(void *a0)
+{
+	Unk_021568d8 *p = (Unk_021568d8 *)a0;
+	func_020180a4(((u8 *)a0 + 0x9c));
+	func_0200e7b8(0);
+	if (p->_071 != 0) {
+		FS::Cache::clear();
+		if (data_0208ae58 != 0) {
+			func_ov052_02152bf0();
+			data_0208ae58 = 0;
+		}
+	}
+	*(volatile u32 *)0x4000010 = 0;
+	return 1;
+}

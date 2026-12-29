@@ -12,7 +12,6 @@ extern "C" bool func_ov000_020b05ac(s32);
 extern "C" void func_ov010_020f8f70(void *, u32, u32, u32);
 extern "C" bool func_ov010_020f99f4();
 
-
 extern "C" void func_ov010_020f8f70(void *object, u32 arg0, u32 arg1, u32 arg2)
 {
 	Unk_ov010_020f8e78 *self = (Unk_ov010_020f8e78 *)object;
@@ -82,4 +81,50 @@ extern "C" void func_ov010_020fac88(s32 arg0, s32 arg1)
 		data_ov000_020cadb4[arg1] = value;
 		data_ov010_0212ae6c[arg1] = value;
 	}
+}
+
+extern u8 data_ov010_0212ad58;
+extern s32 data_ov010_0212ad60;
+extern "C" void func_ov010_020f9d64();
+
+extern "C" void func_ov010_020f9d64()
+{
+	data_ov010_0212ad60 = 0;
+	data_ov010_0212ad58 = 0;
+}
+
+struct Data_ov010_0212ad68 {
+	s32 _000; // 0x000
+	s32 _004; // 0x004
+};
+
+struct Data_ov010_0212adbc {
+	s32 _000; // 0x000
+	s32 _004; // 0x004
+};
+
+extern u8 data_ov010_0212ad58;
+extern s32 data_ov010_0212ad5c;
+extern s32 data_ov010_0212ad60;
+extern s32 data_ov010_0212ad64;
+extern Data_ov010_0212ad68 data_ov010_0212ad68;
+extern s32 data_ov010_0212ad70[];
+extern Data_ov010_0212adbc data_ov010_0212adbc[];
+extern "C" void func_ov010_020f9f50();
+
+extern "C" void func_ov010_020f9f50()
+{
+	data_ov010_0212ad5c = 0;
+	data_ov010_0212ad68._000 = -1;
+	data_ov010_0212ad68._004 = -1;
+	for (s32 i = 0; i < 0x10; i++) {
+		data_ov010_0212adbc[i]._000 = 0;
+		data_ov010_0212adbc[i]._004 = 0;
+	}
+	for (s32 i = 0; i < 0x13; i++) {
+		data_ov010_0212ad70[i] = 0;
+	}
+	data_ov010_0212ad64 = 0;
+	data_ov010_0212ad60 = 0;
+	data_ov010_0212ad58 = 0;
 }

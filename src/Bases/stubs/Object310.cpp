@@ -113,3 +113,23 @@ s32 Object310::onRender()
 	}
 	return 1;
 }
+
+struct Unk_020d7f24 {
+	u8 _pad_000[0x4];
+	s32 _004; // 0x004
+	s32 _008; // 0x008
+};
+
+struct Unk_020d7f24_2 {
+	u8 _pad_000[0x4];
+	s32 _004; // 0x004
+	s32 _008; // 0x008
+};
+
+extern "C" s32 func_02043b6c(s32, s32);
+extern "C" s32 func_ov009_020d7f24(s32, void *, void *);
+
+extern "C" s32 func_ov009_020d7f24(s32, void *a1, void *a2)
+{
+	return func_02043b6c(((Unk_020d7f24 *)a2)->_004 - ((Unk_020d7f24_2 *)a1)->_004, ((Unk_020d7f24 *)a2)->_008 - ((Unk_020d7f24_2 *)a1)->_008);
+}

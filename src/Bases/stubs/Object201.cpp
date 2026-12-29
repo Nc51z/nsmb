@@ -319,3 +319,24 @@ void *Object201::create()
 
 // 0x021734e0
 ActorProfile Object201_Profile = { Object201::create, 201, 248, Object201::loadResources };
+
+struct Unk_02172958 {
+	u8 _pad_000[0x8];
+	s32 _008; // 0x008
+	s32 _00c; // 0x00c
+	s32 _010; // 0x010
+	s32 _014; // 0x014
+};
+
+extern "C" s32 func_ov010_020f5fc4(s32, s32);
+extern "C" s32 func_ov010_020f5ff0(s32, s32);
+extern "C" void func_ov060_02172958(void *);
+
+extern "C" void func_ov060_02172958(void *a0)
+{
+	Unk_02172958 *p = (Unk_02172958 *)a0;
+	p->_008 = func_ov010_020f5ff0((s32)a0, 0) | 0x10000;
+	p->_00c = func_ov010_020f5ff0((s32)a0, 1);
+	p->_010 = func_ov010_020f5ff0((s32)a0, 2);
+	p->_014 = func_ov010_020f5fc4((s32)a0, 0);
+}

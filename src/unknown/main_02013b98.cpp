@@ -248,7 +248,6 @@ void func_0205731c(void *, s32);
 void func_02066fe8(void *, u32, u32);
 }
 
-
 extern "C" void Font_updateFont();
 extern s32 data_0202665c[];
 extern s32 data_02026ae4[];
@@ -877,4 +876,33 @@ extern "C" void func_02018b1c()
 extern "C" void func_02018b40()
 {
 	func_02009190(data_02026ae4[func_ov052_02153a80()], 0);
+}
+
+extern "C" s32 func_02014aa8();
+extern "C" void func_020158a0(s32, s32, s32, s32);
+extern "C" s32 func_020161e4(s32, void *, s32, s32);
+
+extern "C" void func_020158a0(s32 a0, s32 a1, s32 a2, s32 a3)
+{
+	func_020161e4(func_02014aa8(), (void *)((a1 * 0x64) + (a0 + 0x1664)), a2, a3);
+}
+
+struct Unk_020180c0 {
+	u8 _pad_000[0x4];
+	s32 _004; // 0x004
+};
+
+namespace FS {
+s32 loadExtFile(u32);
+}
+
+extern "C" s32 func_02017190(s32);
+extern "C" void func_0201803c(void *);
+extern "C" void func_020180c0(void *, s32);
+
+extern "C" void func_020180c0(void *a0, s32 a1)
+{
+	Unk_020180c0 *p = (Unk_020180c0 *)a0;
+	p->_004 = FS::loadExtFile(func_02017190(a1));
+	func_0201803c(a0);
 }

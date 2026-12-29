@@ -44,3 +44,16 @@ ActorProfile Object255_Profile = { Object255::create, 255, 92, NULL };
 
 // 0x02125354
 ActorProfile Object256_Profile = { Object256::create, 256, 93, NULL };
+
+struct Unk_020da3c0 {
+	u8 _pad_000[0x424];
+	s32 _424; // 0x424
+};
+
+extern "C" void func_ov010_020da3c0(void *, s32);
+
+extern "C" void func_ov010_020da3c0(void *a0, s32 a1)
+{
+	Unk_020da3c0 *p = (Unk_020da3c0 *)a0;
+	p->_424 = a1;
+}

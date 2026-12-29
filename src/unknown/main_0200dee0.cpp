@@ -128,7 +128,6 @@ public:
 	static void sleepSystemThread();
 };
 
-
 extern "C" s32 MB_IsMultiBootChild();
 extern "C" void Save_clearLoadedSaves();
 extern "C" void Save_onStartup();
@@ -742,4 +741,12 @@ extern "C" void func_02013064(void *a0)
 extern "C" void Save_clearLoadedSaves()
 {
 	Nitro::func_02066fe8(save, 0, 0x350);
+}
+
+extern "C" s32 func_02012d98(s32, s32);
+extern "C" s32 func_02012f24(s32, void *);
+
+extern "C" s32 func_02012d98(s32 a0, s32 a1)
+{
+	return func_02012f24(a0, (void *)a1);
 }
