@@ -520,3 +520,102 @@ extern "C" void func_ov129_020f55a0(u8 *self)
 	*(u16 *)(self + 0x14bc) = 0;
 	data_ov010_021232bc(0x16, 0, (s32)(self + 0x1400), 1);
 }
+
+class Unk_State370;
+typedef void (Unk_State370::*Unk_State370Func)();
+#define STATE(offset) (*(Unk_State370Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+struct Unk_ov129_020f63f0_Item {
+	s32 _00; // 0x00
+	s32 _04; // 0x04
+	s32 _08; // 0x08
+	s32 _0c; // 0x0c
+	u16 _10; // 0x10
+	u8 _12; // 0x12
+	u8 _13; // 0x13
+	u8 _14; // 0x14
+	u8 _15; // 0x15
+	u8 active; // 0x16
+	u8 _17;
+};
+
+struct Unk_ov129_020f63f0_View {
+	u8 _000[0xf7c];
+	Unk_ov129_020f63f0_Item items[16]; // 0xf7c
+};
+
+extern "C" void func_ov129_020f63f0(Unk_ov129_020f63f0_View *self, s32 x, s32 y)
+{
+	for (s32 i = 0; i < 16; i++) {
+		if (self->items[i].active == 0) {
+			self->items[i]._00 = x;
+			self->items[i]._04 = y;
+			self->items[i].active = 1;
+			self->items[i]._10 = 0;
+			self->items[i]._08 = 0;
+			self->items[i]._0c = 0;
+			self->items[i]._14 = 1;
+			self->items[i]._15 = 0;
+			return;
+		}
+	}
+}
+
+struct Unk_ov129_020f7ba8_Item {
+	s32 x; // 0x00
+	s32 y; // 0x04
+	u8 _08[0x31];
+	u8 state; // 0x39
+	u8 _3a[0xa];
+};
+
+struct Unk_ov129_020f7ba8_View {
+	u8 _000[0x1bc];
+	Unk_ov129_020f7ba8_Item items[1]; // 0x1bc
+};
+
+extern "C" void func_ov129_020f7ba8(u8 *self)
+{
+	u8 index = FIELD(u8, 0x14e0);
+	if (index == 0) {
+		return;
+	}
+	Unk_ov129_020f7ba8_Item *item = &((Unk_ov129_020f7ba8_View *)self)->items[index - 1];
+	s32 x = 128 - (item->x >> 12);
+	s32 y = 32 - (item->y >> 12);
+	if (x < -6 || x > 6 || y < -6 || y > 6) {
+		return;
+	}
+	if (item->state != 2) {
+		return;
+	}
+	FIELD(u8, 0x14e0) = 0;
+	MI_CpuFill16(G2S_GetBG1ScrPtr(), 0, 0x6000);
+}
+
+struct Unk_ov129_020f7824_View {
+	u8 _000[0xe80];
+	struct {
+		u8 _00[0x2e];
+		u16 timer; // 0x2e
+		u8 _30[0x2];
+		u8 _32; // 0x32
+		u8 _33[0x4];
+		u8 _37; // 0x37
+		u8 _38[0x8];
+	} items[1]; // 0xe80
+};
+
+extern "C" void func_ov129_020f7824(Unk_ov129_020f7824_View *self, s32 index)
+{
+	if (self->items[index].timer != 0) {
+		self->items[index].timer--;
+		if ((s16)self->items[index].timer < 0) {
+			self->items[index].timer = 0;
+		}
+	} else {
+		self->items[index]._32 = *(s32 *)((u8 *)self + 0x14cc) + 1;
+		self->items[index]._37 = 0;
+	}
+}
