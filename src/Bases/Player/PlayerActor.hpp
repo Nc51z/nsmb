@@ -312,6 +312,7 @@ class PlayerActor : public PlayerBase
 	inline void updateHover();
 	inline BOOL isState(State s) { return this->state == s; }
 	inline BOOL isPreviousState(State s) { return this->previousState == s; }
+	inline BOOL isSmall();
 	inline BOOL isTransition(State s) { return this->transition == s; }
 	inline BOOL isMoveControl(Action s) { return this->moveControl == s; }
 	inline BOOL isSubstate(Action s) { return this->substate == s; }

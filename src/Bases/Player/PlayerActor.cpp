@@ -97,6 +97,8 @@ extern "C" s32 func_ov000_020a7e20(void *, u32);
 extern s32 data_ov010_02122874[][3];
 extern s32 data_ov000_020ca8b4;
 extern u8 data_ov000_020cace0[];
+extern Vec3_32 data_ov010_0212afa8;
+extern "C" s32 func_02020570(s32);
 extern u8 data_ov000_020ca898;
 extern u8 data_ov000_020caca0[];
 extern s16 data_0208b344[];
@@ -12174,4 +12176,116 @@ void PlayerActor::func_ov010_02120a34(u32 type)
 		return;
 	}
 	this->model.initPartialAnimation(animation, entry->flags, 0, 0);
+}
+
+void PlayerActor::func_ov010_02108bec()
+{
+	s32 **entry = (s32 **)data_ov010_02122c94[this->powerup];
+	this->_95c.x = entry[2][0];
+	this->_95c.y = entry[2][1];
+	if (this->collisionMgr._af == 0) {
+		s32 *size = entry[2];
+		this->activeCollider.rect.halfWidth = size[2];
+		this->activeCollider.rect.halfHeight = size[3];
+		return;
+	}
+	this->activeCollider.rect.halfWidth = _FixedMul(data_ov010_0212afa8.x, this->_758);
+	this->activeCollider.rect.halfHeight = _FixedMul(data_ov010_0212afa8.y, this->_758);
+}
+
+void PlayerActor::func_ov010_02120618()
+{
+	this->_ba6 = 2;
+	this->func_ov010_021207d8();
+	this->_784 |= 0x40;
+	this->func_ov010_02120868();
+	this->_adc = (*(s32 *)data_ov010_02122c94[this->runtimePowerup][0] - this->_758) / 60;
+	this->_6bc = (UnkPlayer6bc *)data_ov010_02122c94[this->powerup][0];
+	this->_ba7 = 60;
+}
+
+inline BOOL PlayerActor::isSmall()
+{
+	return this->powerup == 3;
+}
+
+void PlayerActor::func_ov011_0212bf24()
+{
+	if (this->isSmall()) {
+		return;
+	}
+	s32 i;
+	s32 oldest;
+	s32 lowest = this->_b92[0];
+	oldest = 0;
+	for (i = 0; i < 3; i++) {
+		if (this->_b92[i] == 0) {
+			this->_b92[i] = 30;
+			return;
+		}
+		if (lowest > this->_b92[i]) {
+			oldest = i;
+			lowest = this->_b92[i];
+		}
+	}
+	this->_b92[oldest] = 30;
+}
+
+void PlayerActor::func_ov010_0211f1d0()
+{
+	BOOL busy = !(this->transition != &PlayerActor::checkTransitions);
+	if (busy) {
+		return;
+	}
+	this->st1 &= ~0x80;
+	this->st1 &= ~0x100;
+	this->st1 &= ~0x200;
+	this->setTransition(&PlayerActor::checkTransitions, NULL);
+	this->func_ov010_02103074(0);
+}
+
+void PlayerActor::func_ov010_02115fb0(u32 arg)
+{
+	switch (this->_76c) {
+	case 1:
+	case 2:
+	case 0x1e:
+	case 0x40:
+	case 0x7a:
+		if (this->_7a0 & 0x30) {
+			break;
+		}
+	default:
+		this->setCurrentAnimationFrame(0);
+		break;
+	case 0:
+	case 0x37:
+	case 0x66:
+	case 0x7b:
+	case 0x82:
+	case 0x83:
+		break;
+	}
+	this->func_ov010_021160a4(arg, 1);
+}
+
+void PlayerActor::func_ov010_02119c8c()
+{
+	s8 player = this->linked_player;
+	data_ov000_020ca898 |= 8;
+	data_ov000_020caca0[player] = 1;
+	func_02020230(player, 1);
+	this->_7a9 = 5;
+	func_02020150(this->linked_player, 0);
+	data_0208b350[this->linked_player] = 0;
+	data_0208b344[this->linked_player] = 0;
+	this->func_ov011_0212b954();
+	this->func_ov011_0212b984();
+	this->_7b5 = 1;
+	this->func_ov011_0212c130();
+	data_02088b8c[player] = 1;
+	if (func_02020570(player) > 1) {
+		StageEntity::func_ov000_0209e13c(this, 1, 0);
+	}
+	this->powerup = 0;
 }
