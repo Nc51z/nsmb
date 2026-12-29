@@ -496,3 +496,104 @@ extern "C" void func_ov129_020cc33c(void *, s32 *array, s32 count)
 		array[b] = temp;
 	}
 }
+
+class Unk_State374;
+typedef void (Unk_State374::*Unk_State374Func)();
+#define STATE(offset) (*(Unk_State374Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern s32 data_ov130_02139600;
+extern "C" bool func_ov129_020c9da8(void *, s32);
+extern "C" void func_ov129_020bcdd4(void *);
+bool func_02043464(s32 *, s32, s32);
+
+s32 Object374::func_ov129_020c9e38(s32 index)
+{
+	if (index == data_020887f0) {
+		return 0x90000;
+	}
+	if (index < data_020887f0) {
+		return (32 - ((data_02088804 - 1 - index) << 6)) << 12;
+	}
+	return (-((data_02088804 - 1 - index) << 6) - 32) << 12;
+}
+
+extern "C" bool func_ov129_020c9c50(void *self, s32 player)
+{
+	bool touching = data_0208b4c8[player].pressed != 0 && data_0208b4c8[player].triggered != 0;
+	if (!touching) {
+		return false;
+	}
+	if (!func_ov129_020c9da8(self, player)) {
+		return false;
+	}
+	s32 x = data_0208b4c8[player].x - 128;
+	s32 y = data_0208b4c8[player].y - 72;
+	if (x >= -64 && x <= 64 && y >= -16 && y <= 16) {
+		return true;
+	}
+	return false;
+}
+
+extern "C" bool func_ov129_020c9cfc(void *self, s32 player)
+{
+	bool touching = data_0208b4c8[player].pressed != 0 && data_0208b4c8[player].triggered != 0;
+	if (!touching) {
+		return false;
+	}
+	if (!func_ov129_020c9da8(self, player)) {
+		return false;
+	}
+	s32 x = data_0208b4c8[player].x - 128;
+	s32 y = data_0208b4c8[player].y - 32;
+	if (x >= -64 && x <= 64 && y >= -16 && y <= 16) {
+		return true;
+	}
+	return false;
+}
+
+extern "C" bool func_ov129_020cc5c8(u8 *self)
+{
+	u8 *flags = data_02088854;
+	for (s32 i = 0; i < 4; i++, flags++) {
+		if (*flags & 2) {
+			if (FIELD(s32, 0x8250 + i * 4) <= 0) {
+				return false;
+			}
+		}
+	}
+	u32 limit = 3;
+	switch (data_ov130_02139600) {
+	case 1:
+		limit = 5;
+		break;
+	case 2:
+		limit = 7;
+		break;
+	}
+	return FIELD(s16, 0x8300) < limit;
+}
+
+struct Unk_ov129_020cc0f4_Item {
+	u8 _00[0x7c];
+};
+
+struct Unk_ov129_020cc0f4_View {
+	u8 _0000[0xcec];
+	Unk_ov129_020cc0f4_Item items[208]; // 0x0cec
+	u8 _71ac[0x8304 - 0x71ac];
+	s32 shown[4]; // 0x8304
+	s32 score[4]; // 0x8314
+};
+
+extern "C" void func_ov129_020cc0f4(Unk_ov129_020cc0f4_View *self)
+{
+	for (s32 i = 0; i < 208; i++) {
+		func_ov129_020bcdd4(&self->items[i]);
+	}
+	for (s32 i = 0; i < 4; i++) {
+		if (data_02088854[i] & 2) {
+			func_02043464(&self->shown[i], self->score[i], 0x4000);
+		}
+	}
+}
