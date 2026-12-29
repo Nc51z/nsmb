@@ -3262,7 +3262,15 @@ extern "C" void func_ov129_020b8924(s32, s32, s32, s32, s32, s32, s32);
 
 extern "C" void func_ov129_020b9018(s32 arg0, s32 x, s32 y, s32 arg3, s32 arg4)
 {
-	s32 kind = data_ov130_02139600 == 1 ? 5 : data_ov130_02139600 == 2 ? 7 : 3;
+	s32 kind = 3;
+	switch (data_ov130_02139600) {
+	case 1:
+		kind = 5;
+		break;
+	case 2:
+		kind = 7;
+		break;
+	}
 	MGSprite *sprite;
 
 	switch (kind) {
@@ -3291,19 +3299,23 @@ extern "C" void func_ov129_020bb218(u8 *self)
 	if (func_ov129_020bb58c(self)) {
 		func_ov127_020996ac(0x2f);
 		func_ov127_02098c8c(game, *(s32 *)(self + 0x20));
-	} else {
-		if (*(s32 *)(self + 0x24) != 0) {
-			return;
-		}
-		if (!func_ov129_020ba500(self)) {
-			return;
-		}
-		if (!func_ov129_020bb568((Unk_ov129_020ba4b8 *)self)) {
-			return;
-		}
-		func_ov127_020996ac(0x2f);
-		func_ov127_02098c8c(game, *(s32 *)(self + 0x20));
+		*(s32 *)(self + 0x24) = 0;
+		*(s32 *)(self + 0x20) = -1;
+		*(s32 *)(self + 0x28) = 0;
+		func_ov129_020bb550(self);
+		return;
 	}
+	if (*(s32 *)(self + 0x24) != 0) {
+		return;
+	}
+	if (!func_ov129_020ba500(self)) {
+		return;
+	}
+	if (!func_ov129_020bb568((Unk_ov129_020ba4b8 *)self)) {
+		return;
+	}
+	func_ov127_020996ac(0x2f);
+	func_ov127_02098c8c(game, *(s32 *)(self + 0x20));
 	*(s32 *)(self + 0x24) = 0;
 	*(s32 *)(self + 0x20) = -1;
 	*(s32 *)(self + 0x28) = 0;
