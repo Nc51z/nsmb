@@ -139,3 +139,34 @@ extern "C" void func_ov129_0210ddec(Unk_ov129_0210ddec_View *self)
 		self->items[i].func_ov129_0210fbf8();
 	}
 }
+
+extern "C" Vec2_32 func_02045fb8(Vec2_32 *, s32 *);
+
+extern "C" bool func_ov129_0211017c(Vec2_32 *self, Vec2_32 *other)
+{
+	Vec2_32 delta = func_02045fb8(self, &other->x);
+	s32 x = (s32)(((s64)delta.x * delta.x + 0x800) >> 12);
+	s32 y = (s32)(((s64)delta.y * delta.y + 0x800) >> 12);
+	return x + y <= 0x24000;
+}
+
+struct Unk_ov129_0211024c {
+	u8 _00[0x4];
+	s32 x; // 0x04
+	s32 y; // 0x08
+	u8 _0c[0x4];
+	s32 speedX; // 0x10
+	s32 speedY; // 0x14
+	u8 active; // 0x18
+};
+
+extern "C" void func_ov129_0211024c(Unk_ov129_0211024c *self)
+{
+	if (self->active != 0) {
+		self->x += self->speedX;
+		self->y += self->speedY;
+		if (self->x < -0x10000 || self->x >= 0x120000 || self->y < -0x20000 || self->y > 0xe0000) {
+			self->active = 0;
+		}
+	}
+}
