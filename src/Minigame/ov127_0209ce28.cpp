@@ -2122,6 +2122,7 @@ extern "C" void func_ov127_0209d81c(void *object)
 	(self->*self->state)();
 	((Unk_ov130_0212514c *)(bytes + 0x20))->update();
 	if (*(s32 *)(bytes + 0x150) != 0) {
+		s16 turn;
 		s32 angle;
 
 		{
@@ -2133,7 +2134,7 @@ extern "C" void func_ov127_0209d81c(void *object)
 			angle = func_02043d30((Vec3_32 *)(bytes + 0x114), &target);
 		}
 
-		s16 turn = angle - *(s16 *)(bytes + 0x142);
+		turn = angle - *(s16 *)(bytes + 0x142);
 
 		if (turn < -0x3000) {
 			turn = -0x3000;
