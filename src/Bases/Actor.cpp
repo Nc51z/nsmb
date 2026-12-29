@@ -199,17 +199,15 @@ void Actor::applyVelocity()
 	this->applyVelocityToPosition(newVelocity);
 }
 
-void Actor::applyDirectionalVelocity(u16 angle)
+void Actor::applyDirectionalVelocity(s16 angle)
 {
+	Vec3_32 direction;
 	s32 speed = this->velocity.x;
-	s32 cosine = _FixedCos(angle);
-	s32 sine = _FixedSin(angle);
 	if (speed < 0) {
 		speed = -speed;
 	}
-	Vec3_32 direction;
-	direction.x = _FixedMul(speed, cosine);
-	direction.y = this->velocity.y + _FixedMul(speed, sine);
+	direction.x = _FixedMul(speed, _FixedCos((u16)angle));
+	direction.y = this->velocity.y + _FixedMul(speed, _FixedSin((u16)angle));
 	direction.z = this->velocity.z;
 	Vec3_32 newVelocity = this->applyAcceleration(&direction);
 	this->applyVelocityToPosition(newVelocity);

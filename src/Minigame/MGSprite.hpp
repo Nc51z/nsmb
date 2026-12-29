@@ -22,6 +22,11 @@ struct MGSprite {
 };
 NTR_SIZE_GUARD(MGSprite, 0x8);
 
+struct ScaleRotation {
+	s32 m00, m01;
+	s32 m10, m11;
+};
+
 struct Vec2_16 {
 	s16 x;
 	s16 y;

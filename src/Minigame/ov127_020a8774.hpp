@@ -1,11 +1,26 @@
 #pragma once
-#include "../nsmb_nitro.hpp"
+#include "MGGame.hpp"
 
-// Placeholder name: only known from the ov127 __sinit and its out-of-line ctor.
-class MGUnk8
-{
-      public:
-	u8 _0[8];
+class Unk_0203d088 {
+public:
+	inline Unk_0203d088() {}
+
+	virtual bool virt_00();
+	virtual bool virt_04();
+	virtual bool virt_08();
+	virtual bool virt_0c();
+};
+
+// Forwards the pause menu to the current minigame
+class MGUnk8 : public Unk_0203d088 {
+public:
+	Unk_ov127_02099be0 *game; // 0x04
 
 	MGUnk8();
+
+	virtual bool virt_00();
+	virtual bool virt_04();
+	virtual bool virt_08();
+	virtual bool virt_0c();
 };
+NTR_SIZE_GUARD(MGUnk8, 0x8);

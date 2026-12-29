@@ -1,61 +1,56 @@
 #pragma once
-#include "../Bases/StageEntity.hpp"
-#include "../AAA.hpp"
-#include "../Bases/UnkTypes.hpp"
-#include "MGSprite.hpp"
+#include "MGButton.hpp"
 
-// Shared minigame code
-class Unk_ov130_021352a0 {
+// Window bounds of a line
+struct WindowLine {
+	u8 right0;
+	u8 left0;
+	u8 right1;
+	u8 left1;
+};
+
+// Circular screen transition of the minigames
+class Unk_ov130_021361e0 : public Unk_0208b658 {
 public:
-	u8 _pad_000[0xe];
-	u8 _00e; // 0x00e
-	u8 _00f; // 0x00f
-	u32 _010; // 0x010
-	s32 _014; // 0x014
-	s32 _018; // 0x018
-	s32 _01c; // 0x01c
-	s32 _020; // 0x020
-	s32 _024; // 0x024
-	u8 _028; // 0x028
-	u8 _pad_029[0x3];
+	u8 _0e; // 0x0e
+	u8 active; // 0x0f
+	u32 state; // 0x10
+	s32 type; // 0x14
+	s32 nextType; // 0x18
+	s32 radius; // 0x1c
+	s32 speed; // 0x20
+	s32 acceleration; // 0x24
+	u8 typePending; // 0x28
+
+	Unk_ov130_021361e0();
+	~Unk_ov130_021361e0();
+
+	virtual void virt_02();
+	virtual bool fadeIn(s32 duration, s32 arg1);
+	virtual bool fadeOut(s32 duration, s32 arg1);
+	virtual bool isDone();
+	virtual bool isFadedOut();
+	virtual bool isFading();
+	virtual void virt_08();
+	virtual void virt_09();
 
 	void func_ov130_021352a0();
+	void func_ov130_021353f8();
+	void func_ov130_021354f8();
 	void func_ov130_021357dc();
-	bool func_ov130_021353f8();
-	bool func_ov130_021354f8();
+	void func_ov130_02135b24();
+	void func_ov130_021360dc();
+};
+NTR_SIZE_GUARD(Unk_ov130_021361e0, 0x2c);
+
+// Rotation
+struct Quaternion {
+	s32 x;
+	s32 y;
+	s32 z;
+	s32 w;
 };
 
-class Unk_ov130_02136234 {
-public:
-	u8 _pad_000[0x20];
-	s32 _020; // 0x020
-	u8 _pad_024[0x20];
-
-	void func_ov130_0213640c(u32);
+struct MGMatrix {
+	s32 m[12];
 };
-
-class Unk_ov130_02136630 {
-public:
-	u8 _pad_000[0x48];
-};
-
-class Unk_ov130_02136d68 {
-public:
-	u8 _pad_000[0x138];
-};
-
-class Unk_ov130_02137528 {
-public:
-	u8 _pad_000[0x10];
-};
-
-class Unk_ov130_02135304 {
-public:
-	u8 _pad_000[0x28];
-};
-
-class Unk_ov130_0213672c {
-public:
-	u8 _pad_000[0x210];
-};
-

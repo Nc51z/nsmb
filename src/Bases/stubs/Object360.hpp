@@ -2,6 +2,7 @@
 #include "../StageEntity.hpp"
 #include "../../AAA.hpp"
 #include "../UnkTypes.hpp"
+#include "../../Minigame/MGModel.hpp"
 
 // MainProfileTable slot 360  |  ov129  |  profile @ 0x0211a01c
 class Unk_ov129_020e5bb0 {
@@ -27,6 +28,7 @@ public:
 
 class Object360 : public Unk_ov129_020ba238 {
 public:
+	u32 _f04[2]; // 0xf04
 	Unk_ov129_020bf818 _f0c[4]; // 0xf0c
 	Unk_ov127_020a3280 _136c[6]; // 0x136c
 	Unk_ov129_020e7228 _1b64[16]; // 0x1b64
@@ -37,6 +39,7 @@ public:
 	Unk_ov129_020c0bdc _2854; // 0x2854
 	u8 _pad1[0x40];
 	Unk_ov130_02125664 _2990; // 0x2990
+	u32 _2a20[5]; // 0x2a20
 
 	static void *create();
 	inline Object360() {};
