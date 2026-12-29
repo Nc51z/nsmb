@@ -405,7 +405,7 @@ extern "C" void func_ov128_020ceb3c(u8 *self, s32 index)
 
 extern "C" void func_ov128_020d0a74(u8 *self)
 {
-	if (FIELD(u8, 0xb3) == 0) {
+	if (self[0xb3] == 0) {
 		FIELD(u8, 0xb2) = 1;
 		FIELD(u8, 0xb3) = 1;
 		FIELD(u16, 0xb0) = 0;
