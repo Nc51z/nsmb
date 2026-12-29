@@ -146,6 +146,26 @@ extern "C" void func_ov000_020bc870()
 	data_ov000_020cad0c = 0x1f;
 }
 
+void StageLayout::func_ov000_020b0a38(u32 arg0)
+{
+	bool value3;
+	bool value2;
+	bool value;
+	value = this->func_ov000_020ae50c(this->_5ac[arg0], 0x1000);
+	this->_5ac[arg0] = value;
+	if (!value) {
+		value2 = this->func_ov000_020ae50c(this->_781c[arg0], 0x1000);
+		this->_781c[arg0] = value2;
+		if (!value2) {
+			value3 = this->func_ov000_020ae50c(this->_564[arg0], 0x1000);
+			this->_564[arg0] = value3;
+			if (!value3) {
+				data_ov000_020cac74 = 2;
+			}
+		}
+	}
+}
+
 void *StageLayout::create()
 {
 	return new StageLayout();

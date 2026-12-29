@@ -50,12 +50,17 @@ public:
 	u8 _pad_05c[0x482];
 	u16 _4de; // 0x4de
 	u16 _4e0; // 0x4e0
-	u8 _pad_4e2[0xee];
+	u8 _pad_4e2[0x82];
+	s32 _564[6]; // 0x564
+	u8 _pad_57c[0x30];
+	s32 _5ac[9]; // 0x5ac
 	StageLayout_5d0 _5d0[1]; // 0x5d0
 	u8 _pad_60c[0x2c];
 	StageLayout_638 _638[2]; // 0x638
 	StageLayout_658 _658[6]; // 0x658
-	u8 _pad_6b8[0xa298];
+	u8 _pad_6b8[0x7164];
+	s32 _781c[194]; // 0x781c
+	u8 _pad_7b24[0x2e2c];
 	
 	static void *create();
 	inline StageLayout() {};
@@ -72,6 +77,9 @@ public:
 	void func_ov000_020bb460();
 	void func_ov000_020af0cc(u32);
 	void func_ov000_020aef4c(u32);
+
+	void func_ov000_020b0a38(u32);
+	bool func_ov000_020ae50c(s32, u32);
 };
 
 extern ActorProfile StageLayout_Profile;

@@ -14,6 +14,10 @@ public:
 
 class Unk_ov009_020cea8c {
 public:
-	u8 _pad_000[0xa0];
+	u8 _pad_000[0x71];
+	u8 _071; // 0x071
+	u8 _pad_072[0x26];
+	s32 _098; // 0x098
+	s32 _09c; // 0x09c
 };
 
