@@ -33,7 +33,7 @@ u32 func_ov052_02153a64();
 s32 func_ov052_02153a80();
 s32 func_ov052_02153a9c();
 }
-s32 func_0202046c(u8);
+
 void func_ov000_020a183c(u32, u32);
 
 extern u32 data_02085a84; // Mario vs Luigi
@@ -812,7 +812,9 @@ void StageMenuUi::drawScreen(u32 player)
 // Mario vs Luigi: gives a random item, better for the player who has fewer stars
 extern "C" void func_ov000_020bf150(u32 player)
 {
-	Vec3_32 playerPos = ((StageEntity *)Game::getPlayer(player))->position;
+	StageEntity *actor = (StageEntity *)Game::getPlayer(player);
+	Vec3_32 *actorPos = &actor->position;
+	Vec3_32 playerPos = *actorPos;
 	Vec3_32 pos(0, 0, 0);
 	pos.x = playerPos.x & data_02085aa4;
 	pos.y = -0x2000 - Game::cameraY[player];
@@ -939,7 +941,9 @@ void StageMenuUi::itemTouched(u32 player)
 void StageMenuUi::itemSpawn(u32 player)
 {
 	Vec3_32 pos(0, 0, 0);
-	pos.x = this->itemX[player] & data_02085aa4;
+	s32 x = this->itemX[player];
+	x &= data_02085aa4;
+	pos.x = x;
 	pos.y = this->itemY[player];
 	Actor::spawnActor(this->itemObject[player], this->itemSettings[player], &pos, NULL, NULL, NULL);
 	SetHeldItem(player, 0);
@@ -1312,11 +1316,12 @@ void StageMenuUi::statePlay(u32 player)
 		func_0200b580(data_ov053_0216f4c4, data_ov053_0216f554, func_02020334(player), 8, 1);
 		func_0200b580(data_ov000_020ca00c[Game::character], data_ov053_0216f554, func_02020570(player), 2, 3);
 	} else {
-		u32 other = player ^ 1;
 		u8 wins = data_ov052_0215c8a0[player];
+		u32 other = player ^ 1;
 		u8 otherWins = data_ov052_0215c8a0[other];
 		if (wins != this->wins[player] || otherWins != this->wins[other]) {
-			if (wins == func_ov052_02153a64() || otherWins == func_ov052_02153a64()) {
+			u32 target = func_ov052_02153a64();
+			if (wins == target || otherWins == target) {
 				this->state[player] = 7;
 				this->timer[player] = 300;
 				return;
@@ -1344,10 +1349,11 @@ void StageMenuUi::statePlay(u32 player)
 		return;
 	}
 	s32 button = Nitro::func_02055a0c(Layout::bnbl[1], data_0208b4e8[player], data_0208b4f4[player]);
-	if (!isVersus() && button != 0) {
+	BOOL versus = isVersus();
+	if (!versus && button != 0) {
 		return;
 	}
-	if (isVersus() && button != 0) {
+	if (versus && button != 0) {
 		return;
 	}
 	PlayerBase *actor = (PlayerBase *)Game::getPlayer(player);
@@ -1370,11 +1376,13 @@ void StageMenuUi::statePlay(u32 player)
 	if (data_ov000_020cc0e0[player] > 3) {
 		return;
 	}
-	s32 item = GetHeldItem(player) - 1;
+	s32 heldItem = GetHeldItem(player);
 	if (!actor) {
 		return;
 	}
-	Vec3_32 pos = actor->position;
+	s32 item = heldItem - 1;
+	Vec3_32 *actorPos = &actor->position;
+	Vec3_32 pos = *actorPos;
 	this->itemObject[player] = data_ov000_020c2d70[item];
 	this->itemSettings[player] = data_ov000_020c2da8[item] | ((player & 1) << 16);
 	this->itemX[player] = pos.x;

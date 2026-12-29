@@ -709,7 +709,7 @@ extern s16 data_ov000_020c4ed4[2];
 void func_02020300(u32, u32);
 void func_02020544(u32);
 void func_020200d4(s32, u32);
-s32 func_0202046c(u8);
+s32 func_0202046c(s32);
 void func_0202047c(u8, s32);
 class ActiveCollider;
 class PlayerBase;
