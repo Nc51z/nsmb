@@ -345,7 +345,7 @@ struct Unk_ov129_02100074_Item {
 
 extern "C" void func_ov129_02100074(Unk_ov129_02100074_Item *self)
 {
-	if (self->delay > 0) {
+	if (self->delay <= 0) {
 		return;
 	}
 	self->delay = 0;
@@ -368,4 +368,126 @@ extern "C" void func_ov129_021000bc(Unk_ov129_02100074_Item *self, s32 next, s32
 	}
 	self->current = self->next;
 	((Object380 *)self->next)->func_ov129_020fdbd0(1);
+}
+
+struct Object380_Grid {
+	u8 _000[0x19c];
+	s32 cells[11][11]; // 0x19c
+};
+
+struct Object380_Item {
+	Vec2_32 position; // 0x00
+	Vec2_32 origin; // 0x0c
+	s32 _18; // 0x18
+	s32 _1c; // 0x1c
+	s32 _20; // 0x20
+	u8 _24[0x4];
+	s32 _28; // 0x28
+	Unk_ov130_02125b30 sprite; // 0x2c
+};
+
+struct Object380_Items {
+	u8 _000[0x854];
+	Object380_Item items[11][11]; // 0x854
+};
+
+extern Object380::StateFunc data_ov129_0211b1b4;
+extern MGSpriteAnimation data_ov129_0211ede8;
+extern MGSpriteAnimation data_ov129_0211eab0;
+extern "C" bool func_ov129_020fe2d0(Object380 *, s32, s32, s32);
+extern "C" s32 func_ov127_02099ae0();
+
+extern "C" void func_ov129_020fcf60(Object380 *self)
+{
+	for (s32 i = 0; i < 11; i++) {
+		for (s32 j = 0; j < 11; j++) {
+			if (((Object380_Items *)self)->items[i][j]._28 > 0) {
+				return;
+			}
+		}
+	}
+	self->_0c0 = data_ov129_0211b1b4;
+}
+
+extern "C" void func_ov129_020fdfcc(Object380 *self)
+{
+	self->_124 = 0x20;
+	((Unk_ov130_02125b30 *)&self->_71c[*(s32 *)((u8 *)self + 0x118)])->func_ov130_02125a7c(&data_ov129_0211eab0, 0, 1, 1, 1);
+}
+
+extern "C" s32 func_ov129_020fe764(Object380 *self, s32 value)
+{
+	s32 count = 0;
+	for (s32 i = 1; i <= self->_0e0; i++) {
+		for (s32 j = 1; j <= self->_0e0; j++) {
+			if (value == ((Object380_Grid *)self)->cells[i][j]) {
+				count++;
+			}
+		}
+	}
+	return count;
+}
+
+bool Object380::func_ov129_020fe830()
+{
+	for (s32 i = 1; i <= this->_0e0; i++) {
+		for (s32 j = 1; j <= this->_0e0; j++) {
+			if (((Object380_Grid *)this)->cells[i][j] == -1) {
+				return false;
+			}
+		}
+	}
+	return true;
+}
+
+bool Object380::func_ov129_020fe7cc()
+{
+	s32 done = 0;
+	for (s32 i = 0; i < data_02088804; i++) {
+		if (func_ov129_020fe764(this, i) <= 0) {
+			done++;
+		}
+	}
+	return done >= data_02088804 - 1;
+}
+
+bool Object380::func_ov129_020fe894(u32 player)
+{
+	for (s32 i = 1; i <= this->_0e0; i++) {
+		for (s32 j = 1; j <= this->_0e0; j++) {
+			if (func_ov129_020fe2d0(this, i, j, ((s32 *)((u8 *)this + 0xd0))[player])) {
+				return false;
+			}
+		}
+	}
+	return true;
+}
+
+extern "C" void func_ov129_020fe904(Object380 *self, s32 row, s32 column, s32 value, s32 arg4)
+{
+	((Object380_Grid *)self)->cells[row][column] = value;
+	func_ov129_021000bc((Unk_ov129_02100074_Item *)&((Object380_Items *)self)->items[row][column], value, arg4);
+}
+
+extern "C" void func_ov129_02100100(Object380_Item *self)
+{
+	if (*((u8 *)self + 0x5d) == 0) {
+		return;
+	}
+	self->sprite.func_ov130_021257a8(self->position.x >> 12, self->position.y >> 12);
+}
+
+extern "C" void func_ov129_021002a0(Object380_Item *self, const Vec2_32 *position, s32 value)
+{
+	self->position.x = position->x;
+	self->position.y = position->y;
+	self->origin.x = self->position.x;
+	self->origin.y = self->position.y;
+	self->_18 = value;
+	self->_1c = value;
+	self->_20 = 0;
+	self->_28 = 0;
+	self->sprite.func_ov130_02125a7c(&data_ov129_0211ede8, 1, 1, 1, 1);
+	*((u8 *)self + 0x5d) = 0;
+	*(s32 *)((u8 *)self + 0x54) = func_ov127_02099ae0();
 }
