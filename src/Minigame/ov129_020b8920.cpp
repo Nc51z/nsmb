@@ -3587,13 +3587,12 @@ extern "C" void func_ov129_020bc114(u8 *self, s32 amount)
 
 extern "C" void func_ov129_020bcf1c(Unk_ov129_Slider *self, const Vec2_32 *pos, u8 a, u8 b, u8 c)
 {
-	Vec2_32 *position = (Vec2_32 *)&self->_pad_004;
-
 	self->_44 = -1;
 	self->_28 = a;
 	self->_29 = b;
 	self->_08 = pos->x;
 	self->_0c = pos->y;
+	Vec2_32 *position = (Vec2_32 *)&self->_pad_004;
 	self->_14 = position->x;
 	self->_18 = position->y;
 	self->_20 = 0;
