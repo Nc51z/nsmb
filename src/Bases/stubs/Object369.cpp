@@ -380,8 +380,9 @@ void Object369::func_ov129_020f1770(u32 arg0)
 void Object369::func_ov129_020f19dc()
 {
 	this->_1bb0 += this->_1bb4;
-	G2_SetBG0Offset(this->_1bb0 >> 12, 0);
-	G2S_SetBG0Offset(this->_1bb0 >> 12, 0);
+	s32 x = this->_1bb0 >> 12;
+	G2_SetBG0Offset(x, 0);
+	G2S_SetBG0Offset(x, 0);
 }
 
 void Object369::func_ov129_020f1dec(u32 arg0, u32 index)
@@ -447,7 +448,7 @@ void Object369::func_ov129_020f2d80(u32 index)
 	this->_e50[index]._24 = value;
 }
 
-void Object369::func_ov129_020f336c(s32 x, s32 y, u8 arg2, u16 arg3)
+void Object369::func_ov129_020f336c(s32 x, s32 y, u8 arg2, s32 arg3)
 {
 	for (s32 i = 0; i < 10; i++) {
 		if (this->_d88[i]._0c == 0) {

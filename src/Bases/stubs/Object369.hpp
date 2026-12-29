@@ -179,7 +179,7 @@ public:
 	void func_ov129_020f2994(u32);
 	void func_ov129_020f2d38(u32);
 	void func_ov129_020f2d80(u32);
-	void func_ov129_020f336c(s32, s32, u8, u16);
+	void func_ov129_020f336c(s32, s32, u8, s32);
 	void func_ov129_020f3fd8();
 	void func_ov129_020f4d54();
 	void func_ov129_020f1a1c();
