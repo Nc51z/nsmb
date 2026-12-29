@@ -156,7 +156,7 @@ NTR_SIZE_GUARD(Unk_ov129_020bff80_18, 0x14);
 struct Unk_ov129_020bff80_68 {
 	s32 _00; // 0x00
 	s32 _04; // 0x04
-	u8 _pad_08[0x2];
+	s16 _08; // 0x08
 	s16 _0a; // 0x0a
 	u8 _0c; // 0x0c
 	u8 _0d; // 0x0d
@@ -235,19 +235,24 @@ NTR_SIZE_GUARD(Unk_ov129_020c0b74_8, 0x20);
 
 class Unk_ov129_020c0b74 {
 public:
-	u8 _pad_000[0x8];
+	typedef void (Unk_ov129_020c0b74::*StateFunc)();
+	StateFunc _000; // 0x000
 	Unk_ov129_020c0b74_8 _008[4]; // 0x008
 	u16 _088; // 0x088
 	u16 _08a; // 0x08a
 	u8 _pad_08c[0x1];
 	u8 _08d; // 0x08d
-	u8 _pad_08e[0x1];
+	u8 _08e; // 0x08e
 	u8 _08f; // 0x08f
 	u8 _pad_090[0x1];
 	u8 _091; // 0x091
 	u8 _pad_092[0x2];
 
 	void func_ov129_020c0c04();
+	void func_ov129_020c0c60();
+	void func_ov129_020c0d14();
+	void func_ov129_020c0dc8();
+	void func_ov129_020c0e7c();
 	void func_ov129_020c17a0();
 	void func_ov129_020c173c();
 };
