@@ -2371,7 +2371,7 @@ struct Unk_ov129_Cursor {
 	u16 _044; // 0x044
 	u8 _pad_046;
 	u8 _047; // 0x047
-	u8 _pad_048[0x2];
+	s16 _048; // 0x048
 	s16 _04a; // 0x04a
 	StateFunc state; // 0x04c
 	u8 _pad_054[0x4];
@@ -2524,3 +2524,113 @@ extern "C" void func_ov129_020bc040(s32 *self, s32 height)
 	self[0x40 / 4] = 1;
 	func_ov130_021232a8(0x10f);
 }
+
+struct Unk_ov129_Virt8 {
+	virtual void v0();
+	virtual void v1();
+	virtual s32 v2();
+};
+
+extern s32 data_ov129_02118750;
+extern void *data_ov129_02121a04;
+extern void *data_ov129_02121ae4;
+extern s32 data_ov129_0211891c[2];
+extern Unk_ov129_Cursor::StateFunc data_ov129_02118808;
+extern Unk_ov129_Thrown::StateFunc data_ov129_0211890c;
+extern s32 data_ov129_02118834[];
+extern s32 data_ov129_02118864[][4];
+extern "C" void func_ov130_02123270(s32, s32);
+extern "C" bool func_020435a8(void *, s32, s32);
+extern "C" void func_ov129_020c3bb0(void *);
+
+extern "C" void func_ov129_020bef1c(Unk_ov129_Cursor *self)
+{
+	if (((Unk_ov129_Virt8 *)self)->v2() == 0) {
+		return;
+	}
+	self->_02c = 0;
+	self->_030 = data_ov129_02118750;
+	self->getModel()->setAnimation(data_ov129_02121a04, 0, 0x40000000, 0x800, 0);
+	self->_0f8 = 0;
+	func_ov130_021232a8(self->_058 + 0xa8);
+	func_ov130_02123270(0x144, self->_048 << 12);
+	self->state = data_ov129_02118808;
+}
+
+extern "C" void func_ov129_020c2c1c(void *ptr)
+{
+	Unk_ov129_Thrown *self = (Unk_ov129_Thrown *)ptr;
+
+	if (data_ov129_0211891c[1] > 1 && data_ov129_0211891c[0] > 1) {
+		((Unk_ov129_020c17e4 *)self)->func_ov129_020c3020(self->position.x, 0x156);
+	} else {
+		func_ov130_021232a8(0x155);
+	}
+	self->getModel()->setAnimation(data_ov129_02121ae4, 0, 0, 0x800, 0);
+	self->_090 = 40;
+	self->state = data_ov129_0211890c;
+}
+
+struct Unk_ov129_Faller {
+	u8 _pad_000[0x3c];
+	s32 _03c[3]; // 0x03c
+	u8 _pad_048[0x2ec];
+	s32 _334; // 0x334
+	u8 _pad_338[0xc];
+	u8 _344; // 0x344
+	u8 _345; // 0x345
+};
+
+extern "C" void func_ov129_020c4218(Unk_ov129_Faller *self)
+{
+	if (func_020435a8(&self->_345, 1, 2)) {
+		if (self->_334 != 0) {
+			data_ov129_02121bd8--;
+		} else {
+			data_ov129_02121bcc--;
+		}
+		self->_344 = 0;
+	} else {
+		self->_03c[0] += 0x80;
+		self->_03c[1] += 0x80;
+		self->_03c[2] += 0x80;
+		func_ov129_020c3bb0(self);
+	}
+}
+
+extern "C" void func_ov129_020bdc6c()
+{
+	s32 *table;
+
+	if (data_ov129_021219e8 == 6) {
+		table = data_ov129_02118834;
+	} else {
+		table = data_ov129_02118864[data_ov129_021219e8 - 2];
+	}
+	for (s32 i = 0; i < data_ov129_021219e8; i++) {
+		func_ov129_020bf380((u8 *)&data_ov129_021219ec[i], i);
+		*(s32 *)((u8 *)&data_ov129_021219ec[i] + 0x1c) = table[i];
+		*(s32 *)((u8 *)&data_ov129_021219ec[i] + 0x2c) = 0;
+		func_ov129_020be0a4((u8 *)&data_ov129_021219ec[i]);
+	}
+}
+
+struct Unk_ov129_Spring {
+	virtual void v0();
+	virtual void v1();
+	Vec2_32 _004;  // 0x004
+	Vec2_32 _010;  // 0x010
+	u8 _pad_01c[0x4];
+	s32 _020;      // 0x020
+	s32 _024;      // 0x024
+	u8 _028;       // 0x028
+	u8 _029;       // 0x029
+	u8 _02a[4];    // 0x02a
+	u8 _pad_02e[0x2];
+	s32 _030[4];   // 0x030
+	s32 _040;      // 0x040
+	s32 _044;      // 0x044
+	u8 _048[4];    // 0x048
+	s32 _04c;      // 0x04c
+	s32 _050;      // 0x050
+};
