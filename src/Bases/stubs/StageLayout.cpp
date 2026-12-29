@@ -61,7 +61,7 @@ extern u16 data_ov000_020cace4;
 extern s32 data_ov000_020cacf4;
 extern u8 data_ov000_020ca880;
 extern u16 data_ov000_020c7324[];
-extern u16 data_ov000_020c7374[];
+extern u16 data_ov000_020c7374[]; // order of the frames
 extern u16 data_ov000_020c7638[];
 extern u16 data_ov000_020c7648[];
 extern u16 data_ov000_020c7658[];
@@ -1188,36 +1188,36 @@ void StageLayout::func_ov000_020bcf40(u32 tileset)
 void StageLayout::func_ov000_020acf50(s32 position, u32 side)
 {
 	s32 limit;
+	s32 value = position << 12;
 	u32 player = data_02085a7c;
-	position <<= 12;
 	switch (side) {
 	case 0:
 		limit = data_ov000_020cae64[player].x;
-		if (position > limit) {
-			position = limit;
+		if (value > limit) {
+			value = limit;
 		}
-		this->_a8f4[player]._0c = position;
+		this->_a8f4[player]._0c = value;
 		break;
 	case 1:
 		limit = data_ov000_020cae60[player].x;
-		if (position < limit) {
-			position = limit;
+		if (value < limit) {
+			value = limit;
 		}
-		this->_a8f4[player]._08 = position;
+		this->_a8f4[player]._08 = value;
 		break;
 	case 2:
 		limit = data_ov000_020cae74[player].x;
-		if (position > limit) {
-			position = limit;
+		if (value > limit) {
+			value = limit;
 		}
-		this->_a8f4[player]._04 = position;
+		this->_a8f4[player]._04 = value;
 		break;
 	case 3:
 		limit = data_ov000_020cae70[player].x;
-		if (position < limit) {
-			position = limit;
+		if (value < limit) {
+			value = limit;
 		}
-		this->_a8f4[player]._00 = position;
+		this->_a8f4[player]._00 = value;
 		break;
 	}
 }
@@ -1260,17 +1260,18 @@ void StageLayout::func_ov000_020ae638(u32 type, u16 x, u16 y)
 		next = 0;
 	}
 	this->nextDelayedBreak = next;
-	this->delayedBreaks[next].x = x;
-	this->delayedBreaks[next].y = y;
+	DelayedBreak *entry = &this->delayedBreaks[next];
+	entry->x = x;
+	entry->y = y;
 	if (type == 42) {
-		this->delayedBreaks[next].timer = 28;
-		this->delayedBreaks[next].tile = 16;
+		entry->timer = 28;
+		entry->tile = 16;
 	} else {
-		this->delayedBreaks[next].tile = 5;
+		entry->tile = 5;
 		if (type == 40) {
-			this->delayedBreaks[next].timer = 32;
+			entry->timer = 32;
 		} else {
-			this->delayedBreaks[next].timer = 56;
+			entry->timer = 56;
 		}
 	}
 	u8 block = this->func_ov000_020b0308(x, y);
@@ -1302,29 +1303,49 @@ void StageLayout::func_ov000_020b04c4()
 // Moves the objects of type 2 with the background that carries them
 void StageLayout::func_ov000_020b0ea4(u32 player)
 {
-	Actor *actor = (Actor *)ProcessManager::getNextObjectByType(2, NULL);
+	Vec3_32 *cameraY;
+	Actor *actor;
+	s32 x;
+	actor = (Actor *)ProcessManager::getNextObjectByType(2, NULL);
 	if (actor == NULL) {
 		return;
 	}
-	actor->position.x = actor->position.x - data_ov000_020caf20[player].value + this->_a8d8;
-	actor->position.y = -(-actor->position.y - data_ov000_020caf40[player].value + this->_a8dc);
+	x = actor->position.x - data_ov000_020caf20[player].value;
+	x += this->_a8d8;
+	actor->position.x = x;
+	s32 y = -actor->position.y;
+	y -= data_ov000_020caf40[player].value;
+	y += this->_a8dc;
+	actor->position.y = -y;
+	Vec3_32 *cameraX = &data_ov000_020caf18[player];
+	cameraY = &data_ov000_020caf38[player];
 	while ((actor = (Actor *)ProcessManager::getNextObjectByType(2, actor)) != NULL) {
-		actor->position.x = actor->position.x - data_ov000_020caf18[player].y + this->_a8d8;
-		actor->position.y = -(-actor->position.y - data_ov000_020caf38[player].y + this->_a8dc);
+		x = actor->position.x - cameraX->y;
+		x += this->_a8d8;
+		actor->position.x = x;
+		y = -actor->position.y;
+		y -= cameraY->y;
+		y += this->_a8dc;
+		actor->position.y = -y;
 	}
 }
 
 // Finds the area under the player
 void StageLayout::func_ov000_020b10b4(Vec3_32 *position, u32 player)
 {
-	u8 index = this->_478[player];
-	u8 count = this->_7824[index].count;
+	LayoutArea *area;
+	u8 index;
+	u8 i;
+	s32 y;
+	u8 count;
+	index = this->_478[player];
+	count = this->_7824[index].count;
 	if (count == 0 || data_ov000_020cacd8[player] != 0) {
 		return;
 	}
-	s32 y = -position->y;
-	for (u8 i = 0; i < count; i++) {
-		LayoutArea *area = &this->_7824[index].groups[i].area;
+	y = -position->y;
+	for (i = 0; i < count; i++) {
+		area = &this->_7824[index].groups[i].area;
 		if (area->_00 < y && area->_04 > y && area->_08 < position->x && area->_0c > position->x) {
 			data_ov000_020cacd8[player] = i + 1;
 			data_ov000_020cacb8[player] = 0;
@@ -1405,20 +1426,23 @@ void StageLayout::func_ov000_020b5cc4(u32 arg0, u32 player)
 // Animates the palettes: each one waits for a random time between two cycles
 void StageLayout::func_ov000_020b659c()
 {
-	for (u8 i = 0; i < 4; i++) {
-		u16 timer;
+	u16 timer;
+	u16 frame;
+	u32 offset;
+	u8 i;
+	for (i = 0; i < 4; i++) {
 		if (this->_4f2[i].timer != 0) {
 			timer = this->_4f2[i].timer - 1;
 		} else {
 			timer = 4;
 			this->_4f2[i].frame++;
-			u16 frame = this->_4f2[i].frame;
+			frame = this->_4f2[i].frame;
 			if (frame >= 6) {
 				frame = 0;
 				timer = Wifi::random() >> 8 & 0x7f;
 			}
 			this->_4f2[i].frame = frame;
-			u32 offset = (data_ov000_020c7570[frame] + i * 4) * 16;
+			offset = (data_ov000_020c7570[frame] + i * 4) * 16;
 			Nitro::func_02065ce8(data_ov000_020cad3c + offset, 16);
 			Nitro::func_02063450();
 			Nitro::func_020633d0(data_ov000_020cad3c + offset, i * 32 + 0x4600, 16);
@@ -1586,12 +1610,12 @@ s32 StageLayout::func_ov000_020b9820(s32 y, u32 player)
 s32 StageLayout::func_ov000_020b9900(StageLayout_a864 *origin, s32 y, u32 player)
 {
 	data_ov000_020cacc8[player] = 0;
+	s32 zoom = data_ov000_020cadb4[player];
 	s32 center = origin->_06 << 12;
-	s32 top = _FixedMul(y - center, data_ov000_020cadb4[player]) + center;
-	s32 limit = data_ov000_020cad64[player];
+	s32 top = _FixedMul(y - center, zoom) + center;
 	s32 lowest = this->_57c[player] - Game::cameraZoomY[player];
-	if (limit != 0) {
-		lowest = limit - Game::cameraZoomY[player];
+	if (data_ov000_020cad64[player] != 0) {
+		lowest = data_ov000_020cad64[player] - Game::cameraZoomY[player];
 	}
 	if (top >= lowest) {
 		y -= FixedDiv(top - lowest, data_ov000_020cadb4[player]);
