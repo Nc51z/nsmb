@@ -108,7 +108,7 @@ public:
 	virtual s32 onRender();
 	virtual void pendingDestroy();
 
-	void func_ov126_02098e60();
+	static void func_ov126_02098e60();
 	void func_ov126_02098e64();
 	s32 func_ov126_02098da8();
 	void func_ov126_02098ea8();

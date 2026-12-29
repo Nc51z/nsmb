@@ -32,11 +32,11 @@ extern "C" {
 	u32 func_020442b0(u32 *);
 	s32 func_0201289c(void *);
 	s32 func_0202334c(u16);
+	void func_02009800();
+	void func_02009190(s32, s32);
 }
-void func_02023f80(s32, s32);
+void func_02023f80(s32, s32, s32);
 void func_020097ec();
-void func_02009800();
-void func_02009190(s32, s32);
 void func_ov130_02122f84(s32);
 void func_ov130_021226e0();
 void func_ov130_02122d88();
@@ -57,9 +57,11 @@ void Unk_ov126_02098854::func_ov126_02098854(bool selected)
 		index = 4;
 	}
 	if (selected) {
-		drawLayout(index * 2 + 0x57, FX_PIXEL(this->position.x), FX_PIXEL(this->position.y));
+		index = index * 2 + 0x57;
+		drawLayout(index, FX_PIXEL(this->position.x), FX_PIXEL(this->position.y));
 	} else {
-		drawLayout(index * 2 + 0x56, FX_PIXEL(this->position.x), FX_PIXEL(this->position.y));
+		index = index * 2 + 0x56;
+		drawLayout(index, FX_PIXEL(this->position.x), FX_PIXEL(this->position.y));
 	}
 }
 
@@ -185,7 +187,7 @@ s32 Object339::func_ov126_02098da8()
 		if (result != 0) {
 			this->_36c = 60;
 		} else {
-			func_02023f80(0xa4, 4);
+			func_02023f80(0xa4, 4, 0);
 		}
 		return result;
 	}
@@ -394,66 +396,66 @@ s32 Object339::onUpdate()
 	}
 	if (this->_364 == 1) {
 		this->func_ov126_02099374();
-		return 1;
-	}
-	switch (this->menuState) {
-	case 0:
-		for (s32 i = 0; i < 4; i++) {
-			this->_068[i].func_ov126_02098904();
+	} else {
+		switch (this->menuState) {
+		case 0:
+			for (s32 i = 0; i < 4; i++) {
+				this->_068[i].func_ov126_02098904();
+			}
+			if (hasReached(this->_068[3].position, this->_068[3].target)) {
+				this->menuState = 1;
+				this->_370._58 = 1;
+				this->_3d0._4c = 1;
+			}
+			return 1;
+		case 1:
+			this->_370.update();
+			this->_3d0.update();
+			func_02043fe0(&this->scroll, &this->scrollTarget, 0x400, 0x20000, 0x800);
+			if (this->_370.isStopped() == true && this->_3d0.isStopped() == true && this->scroll.x == this->scrollTarget.x) {
+				this->menuState = 2;
+				func_02023b6c(this->_110, this->_114);
+				if (data_ov126_0209a758[data_ov130_021395f8] == 5) {
+					func_02023b44(0, 0);
+				} else {
+					func_02023b44(0x100, 0);
+				}
+				data_ov126_0209a92c._410 = 1;
+			} else {
+				func_02023b6c(FX_PIXEL(this->scroll.x), 0);
+				func_02023b44(FX_PIXEL(this->scroll.x), 0);
+			}
+			return 1;
+		case 2:
+			this->menuState = 3;
+			return 1;
+		case 3:
+		default:
+			break;
 		}
-		if (hasReached(this->_068[3].position, this->_068[3].target)) {
-			this->_370._58 = 1;
-			this->_3d0._4c = 1;
-			this->menuState = 1;
-		}
-		return 1;
-	case 1:
+
 		this->_370.update();
 		this->_3d0.update();
-		func_02043fe0(&this->scroll, &this->scrollTarget, 0x400, 0x20000, 0x800);
-		if (this->_370.isStopped() == true && this->_3d0.isStopped() == true && this->scroll.x == this->scrollTarget.x) {
-			this->menuState = 2;
-			func_02023b6c(this->_110, this->_114);
-			if (data_ov126_0209a758[data_ov130_021395f8] == 5) {
-				func_02023b44(0, 0);
-			} else {
-				func_02023b44(0x100, 0);
-			}
-			data_ov126_0209a92c._410 = 1;
+		if (this->_124 == 0 && func_ov130_02122758(0)) {
+			this->_364 = 1;
+			this->_128.func_ov130_02136a5c(1);
 		} else {
-			func_02023b6c(FX_PIXEL(this->scroll.x), 0);
-			func_02023b44(FX_PIXEL(this->scroll.x), 0);
-		}
-		return 1;
-	case 2:
-		this->menuState = 3;
-		return 1;
-	case 3:
-	default:
-		break;
-	}
-
-	this->_370.update();
-	this->_3d0.update();
-	if (this->_124 == 0 && func_ov130_02122758(0)) {
-		this->_364 = 1;
-		this->_128.func_ov130_02136a5c(1);
-	} else {
-		if (this->_368 > 0) {
-			this->_368--;
-			if (this->_368 == 0) {
-				this->func_ov126_02099488(data_ov130_021395f8);
+			if (this->_368 > 0) {
+				this->_368--;
+				if (this->_368 == 0) {
+					this->func_ov126_02099488(data_ov130_021395f8);
+				}
 			}
+			if (Input::consoleKeys[Input::localConsoleID][0] != 0) {
+				func_ov130_021232bc(9);
+			}
+			func_020442b0(&data_0208b5e8);
+			Wifi::random();
+			this->func_ov126_02099484();
+			this->func_ov126_02099184();
+			this->func_ov126_02098ea8();
+			this->func_ov126_02098e64();
 		}
-		if (Input::consoleKeys[Input::localConsoleID][0] != 0) {
-			func_ov130_021232bc(9);
-		}
-		func_020442b0(&data_0208b5e8);
-		Wifi::random();
-		this->func_ov126_02099484();
-		this->func_ov126_02099184();
-		this->func_ov126_02098ea8();
-		this->func_ov126_02098e64();
 	}
 	return 1;
 }
@@ -523,11 +525,10 @@ s32 Object339::onCreate()
 	data_ov130_0213ace0 = 0;
 	func_ov130_02122f84(2);
 	func_02023bd0();
-	u32 *flags = (u32 *)((u8 *)&save + 0x24c);
-	if (!(*flags & 0x80000000)) {
+	if (!(*(u32 *)((u8 *)&save + 0x24c) & 0x80000000)) {
 		func_ov130_021226e0();
+		*(u32 *)((u8 *)&save + 0x24c) |= 0x80000000;
 		data_ov130_021395e0 = 1;
-		*flags |= 0x80000000;
 	}
 	data_0208b594 = 0;
 	data_0208b590 = 0;
@@ -554,8 +555,13 @@ s32 Object339::onCreate()
 	G2_BG0Mosaic(false);
 	G2_SetBG0Offset(0, 0);
 	func_02023bbc(0, 0);
+	G2_SetBG1Priority(0);
+	G2_SetBG1Control(0, 0, 1, 2, 0);
+	G2_BG1Mosaic(false);
+	G2_SetBG1Priority(0);
+	func_02023ba8(0, 0);
 	G2_SetBG2Priority(1);
-	G2_SetBG2Control(0, 0, 2, 2, 0);
+	G2_SetBG2Control(1, 0, 2, 2, 0);
 	G2_BG2Mosaic(false);
 	G2_SetBG2Offset(0, 0);
 	func_02023b94(0, 0);
@@ -673,14 +679,13 @@ s32 Object339::onDestroy()
 	s32 selected = data_ov130_02137df4;
 	data_0208b5e4 = NULL;
 	if (selected >= 0) {
-		this->func_ov126_02098e60();
-	} else {
-		func_ov130_02122f60();
+		Object339::func_ov126_02098e60();
 	}
+	func_ov130_02122f60();
 	if (!func_0202334c(data_0203d2b0)) {
 		func_020090f8(20);
+		func_020097ec();
 	}
-	func_020097ec();
 	data_ov130_021395e8 = 0;
 	return 1;
 }
