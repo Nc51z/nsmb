@@ -2185,3 +2185,183 @@ extern "C" void func_ov127_0209e050(void *object)
 		func_ov127_0209e81c(self);
 	}
 }
+
+struct Unk_ov127_Path {
+	s32 count;
+	Vec3_32s *points;
+};
+
+extern Unk_ov127_Path data_ov127_020b1a3c[];
+extern Unk_ov127_0209d81c::StateFunc data_ov127_020b1a0c;
+
+struct Unk_ov127_PathWalker {
+	u8 _pad_000[0x1c];
+	void *file; // 0x01c
+	u8 _pad_020[0xd8];
+	Unk_ov127_Path *path;			 // 0x0f8
+	Unk_ov127_0209d81c::StateFunc state; // 0x0fc
+	u8 _pad_104[0x10];
+	Vec3_32 position; // 0x114
+	Vec3_32 velocity; // 0x124
+	s32 index;	  // 0x134
+	s32 route;	  // 0x138
+	u8 _pad_13c[0xc];
+	s16 angle; // 0x148
+};
+
+extern "C" void func_ov127_0209d5ec(void *object)
+{
+	Unk_ov127_PathWalker *self = (Unk_ov127_PathWalker *)object;
+
+	((Unk_ov130_0212514c *)((u8 *)self + 0x20))->setAnimation(self->file, 0, 0, 0, 0x800, 0);
+	if (self->route < 3) {
+		self->route++;
+	} else {
+		self->route = 0;
+	}
+	self->path = &data_ov127_020b1a3c[self->route];
+	self->index = 0;
+	self->position.x = self->path->points[self->index].x;
+	self->position.y = self->path->points[self->index].y;
+	self->position.z = self->path->points[self->index].z;
+	self->index++;
+	{
+		Vec3_32 direction = self->position.sub(&self->path->points[self->index]);
+
+		self->velocity.x = direction.x;
+		self->velocity.y = direction.y;
+		self->velocity.z = direction.z;
+	}
+	if (!func_020458b0(&self->velocity)) {
+		self->velocity.x = 0xb50;
+		self->velocity.y = 0xb50;
+		self->velocity.z = 0;
+	}
+	{
+		Vec3_32 next;
+
+		next.x = self->path->points[self->index].x;
+		next.y = self->path->points[self->index].y;
+		next.z = self->path->points[self->index].z;
+		self->angle = func_02043d30(&self->position, &next);
+	}
+	self->state = data_ov127_020b1a0c;
+}
+
+extern "C" void func_ov127_0209d360(u8 *self);
+extern "C" bool func_02043464(s32 *, s32, s32);
+
+static inline s32 func_ov127_abs(s32 value)
+{
+	return value < 0 ? -value : value;
+}
+
+extern "C" void func_ov127_0209d3c4(void *object)
+{
+	Unk_ov127_PathWalker *self = (Unk_ov127_PathWalker *)object;
+
+	func_02043604((s16 *)((u8 *)self + 0x142), self->angle, 8, 0x100);
+
+	bool arrivedX = func_02043464(&self->position.x, self->path->points[self->index].x, func_ov127_mul(func_ov127_abs(self->velocity.x), 0x1a9));
+	bool arrivedZ = func_02043464(&self->position.z, self->path->points[self->index].z, func_ov127_mul(func_ov127_abs(self->velocity.z), 0x1a9));
+
+	if (arrivedX && arrivedZ) {
+		if (self->index < self->path->count - 1) {
+			self->index++;
+			{
+				Vec3_32 direction = self->position.sub(&self->path->points[self->index]);
+
+				self->velocity.x = direction.x;
+				self->velocity.y = direction.y;
+				self->velocity.z = direction.z;
+			}
+			if (!func_020458b0(&self->velocity)) {
+				self->velocity.x = 0xb50;
+				self->velocity.y = 0xb50;
+				self->velocity.z = 0;
+			}
+			{
+				Vec3_32 next;
+
+				next.x = self->path->points[self->index].x;
+				next.y = self->path->points[self->index].y;
+				next.z = self->path->points[self->index].z;
+				self->angle = func_02043d30(&self->position, &next);
+			}
+		} else {
+			func_ov127_0209d5ec(self);
+		}
+	} else if (func_0204354c((s16 *)((u8 *)self + 0x14c), 0, 1) && ((FrameCtrl *)((u8 *)self + 0xb0))->passing(0)) {
+		func_ov127_0209d360((u8 *)self);
+	}
+}
+
+extern "C" void func_ov127_020a3f0c(void *);
+extern "C" void func_ov127_020a4424(void *);
+extern "C" void func_ov127_020a3e3c(u8 *self);
+extern "C" void func_ov130_02123270(s32, s32);
+extern "C" void func_ov128_020bb608(s32, s32, s32);
+extern s32 data_ov127_020b1c14;
+extern void **data_ov127_020b1c94[];
+
+struct Unk_ov127_Ball {
+	u8 _pad_00[0x14];
+	u16 hit; // 0x14
+	u8 _pad_16[0x6];
+	s32 x; // 0x1c
+	u8 _pad_20[0xc];
+	s32 speed; // 0x2c
+	s32 bounces; // 0x30
+	u8 _pad_34[0xa];
+	s16 spin; // 0x3e
+	u8 _pad_40[0x14];
+	s32 kind; // 0x54
+};
+
+static inline void func_ov127_bounce(Unk_ov127_Ball *self)
+{
+	self->speed = -func_ov127_mul(self->speed, 0xd00);
+	if (self->bounces > 0) {
+		self->kind = 2;
+		((Unk_ov130_021253f8 *)((u8 *)self + 0x5c))->setAnimation(*data_ov127_020b1c94[self->kind], 0, 0x40000000, 0x800, 0);
+		*(s32 *)((u8 *)self + 0xf0) = 0;
+		func_ov128_020bb608(0, self->kind, self->x);
+	}
+}
+
+extern "C" void func_ov127_020a44e8(void *object)
+{
+	Unk_ov127_Ball *self = (Unk_ov127_Ball *)object;
+
+	if (self->bounces < 0) {
+		func_ov127_020a4310(self);
+		func_ov127_020a3f0c(self);
+		return;
+	}
+	if (*(Ns3dAnimationData **)((u8 *)self + 0xfc) == Ns_3dGetAnimation((Ns3dFileHeader *)((void **)&data_ov127_020b8794)[1], 0) &&
+	    (((FrameCtrl *)((u8 *)self + 0xec))->passing(12) || ((FrameCtrl *)((u8 *)self + 0xec))->passing(24))) {
+		func_ov130_02123270(0x144, self->x + 0x80000);
+	}
+	if (self->x < -0x6c000 && self->speed < 0) {
+		func_ov127_bounce(self);
+	} else if (self->x > 0x6c000 && self->speed > 0) {
+		func_ov127_bounce(self);
+	} else {
+		switch (self->hit) {
+		case 1:
+			self->hit = 0;
+			self->bounces = data_ov127_020b1c14;
+			func_ov127_020a4424(self);
+			return;
+		case 2:
+			self->hit = 0;
+			func_ov127_020a3e3c((u8 *)self);
+			return;
+		}
+	}
+	if (self->speed > 0) {
+		func_02043604(&self->spin, 0x2800, 2, 0x1000);
+	} else {
+		func_02043604(&self->spin, -0x2800, 2, 0x1000);
+	}
+}
