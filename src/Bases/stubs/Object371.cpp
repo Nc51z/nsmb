@@ -655,3 +655,51 @@ void Object371::func_ov129_0211171c(u32 index)
 		}
 	}
 }
+
+struct Unk_ov129_02111568_Source {
+	s32 x; // 0x00
+	s32 y; // 0x04
+	u8 _08[0x18];
+	u8 _20; // 0x20
+	u8 _21;
+	u8 _22; // 0x22
+	u8 _23;
+};
+
+struct Unk_ov129_02111568_Dest {
+	s32 x; // 0x00
+	s32 y; // 0x04
+	u8 _08[0x4];
+	s32 _0c; // 0x0c
+	u8 active; // 0x10
+	u8 _11; // 0x11
+	u8 _12; // 0x12
+	u8 _13; // 0x13
+	u8 _14; // 0x14
+	u8 _15[0x3];
+};
+
+struct Unk_ov129_02111568_View {
+	u8 _000[0x2a0];
+	Unk_ov129_02111568_Source sources[24]; // 0x2a0
+	u8 _600[0x220];
+	Unk_ov129_02111568_Dest dests[24]; // 0x820
+};
+
+extern "C" void func_ov129_02111568(void *ptr, s32 index)
+{
+	Unk_ov129_02111568_View *self = (Unk_ov129_02111568_View *)ptr;
+	for (s32 i = 0; i < 24; i++) {
+		if (self->dests[i].active == 0) {
+			self->dests[i].active = 1;
+			self->dests[i]._11 = 0;
+			self->dests[i].x = self->sources[index].x;
+			self->dests[i].y = self->sources[index].y - 0x10000;
+			self->dests[i]._0c = self->sources[index]._20 * 30 + 16;
+			self->dests[i]._13 = 0;
+			self->dests[i]._12 = self->sources[index]._20;
+			self->dests[i]._14 = self->sources[index]._22;
+			return;
+		}
+	}
+}

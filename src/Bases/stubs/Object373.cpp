@@ -142,3 +142,30 @@ extern "C" void func_ov129_02100cc8(u8 *self)
 	func_ov127_020996ac(23);
 	STATE(0x5920) = data_ov129_0211b358;
 }
+
+extern "C" void func_ov129_021007d8(void *, s32 *array, s32 count)
+{
+	for (s32 i = 0; i < count; i++) {
+		s32 a = ((Wifi::random() >> 16 & 0x7fff) * count) >> 15;
+		s32 b = ((Wifi::random() >> 16 & 0x7fff) * count) >> 15;
+		s32 temp = array[b];
+		array[b] = array[a];
+		array[a] = temp;
+	}
+}
+
+struct Unk_ov129_02100838 {
+	u8 _00[0x29];
+	u8 type; // 0x29
+};
+
+extern "C" bool func_ov129_02100838(void *, const Unk_ov129_02100838 *a, const Unk_ov129_02100838 *b)
+{
+	if (a->type == 1) {
+		return b->type == 2 || b->type == 13;
+	}
+	if (a->type == 13) {
+		return b->type == 1 || b->type == 12;
+	}
+	return b->type == a->type - 1 || b->type == a->type + 1;
+}
