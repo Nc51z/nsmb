@@ -187,7 +187,7 @@ public:
 
 	void func_ov129_020dcb10();
 	void func_ov129_020dd01c();
-	void func_ov129_020dd904(u32, u32);
+	void func_ov129_020dd904();
 	bool func_ov129_020deb2c();
 	void func_ov129_020dc5d4();
 	void func_ov129_020dc18c();

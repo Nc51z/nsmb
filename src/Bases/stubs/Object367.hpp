@@ -120,10 +120,10 @@ public:
 	void func_ov129_020d22e8(u32);
 	void func_ov129_020d10a4(u32, u32);
 
-	void func_ov129_020d0ea4(u32, u32);
-	void func_ov129_020d13e4(u32, u32);
+	void func_ov129_020d0ea4();
+	void func_ov129_020d13e4();
 	void func_ov129_020d2004(u32);
-	void func_ov129_020d2974(u32, u32);
+	void func_ov129_020d2974();
 	void func_ov129_020d1c74(u32);
 	bool func_ov129_020d26f4();
 };
