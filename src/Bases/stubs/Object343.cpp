@@ -330,3 +330,48 @@ void *Object343::create()
 
 // 0x020ffda8
 ObjectProfile Object343_Profile = { Object343::create, 343, 343 };
+
+class Unk_State343;
+typedef void (Unk_State343::*Unk_State343Func)();
+#define STATE(offset) (*(Unk_State343Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+struct Unk_ov128_020e2724_Item {
+	u8 _00[0x14];
+	u8 active; // 0x14
+	u8 _15;
+	u8 _16; // 0x16
+	u8 _17[0x3b];
+	u8 _pad[0x0];
+};
+
+extern "C" void func_ov128_020e2554(u8 *self, u8 arg1)
+{
+	FIELD(s32, 0x3520) = 3;
+	FIELD(u16, 0x352e) = 64;
+	MI_CpuFill16(G2S_GetBG1ScrPtr(), 0, 0x6000);
+	FIELD(u8, 0x3537) = arg1;
+	((Object343 *)self)->func_ov128_020e4c74();
+}
+
+extern "C" void func_ov128_020e2724(u8 *self)
+{
+	for (s32 i = 0; i < 3; i++) {
+		if (FIELD(u8, 0x3154 + i * 64) != 0) {
+			FIELD(u8, 0x3156 + i * 64) = 14;
+		}
+		if (FIELD(u8, 0x3154 + i * 64) != 0) {
+			FIELD(u16, 0x3152 + i * 64) = 136;
+		}
+	}
+}
+
+bool Object343::func_ov128_020e2134()
+{
+	u8 *self = (u8 *)this;
+	for (s32 i = 0; i < 2; i++) {
+		self[0x34f4 + i * 32] = 0;
+		self[0x34f9 + i * 32] = 0;
+		self[0x34fb + i * 32] = 0;
+	}
+}

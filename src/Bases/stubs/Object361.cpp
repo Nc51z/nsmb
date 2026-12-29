@@ -346,8 +346,9 @@ extern "C" void *func_ov130_02124a00(void *);
 
 extern "C" s32 func_ov129_02104f14(u8 *self)
 {
-	for (s32 i = 0; i < 4; i++) {
-		if (data_02088854[i] & 2) {
+	u8 *flags = data_02088854;
+	for (s32 i = 0; i < 4; i++, flags++) {
+		if (*flags & 2) {
 			if (FIELD(s32, 0x1004 + i * 4) > 0) {
 				return 0;
 			}

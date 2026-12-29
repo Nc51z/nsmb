@@ -520,3 +520,24 @@ ObjectProfile Object342_Profile = { Object342::create, 342, 342 };
 Unk_ov128_020dcb94::Unk_ov128_020dcb94() : _04(0), _08(0)
 {
 }
+
+extern "C" void func_ov127_0209a024(s32, s32, s32, s32, s32);
+
+extern u8 data_0208b594;
+extern MGSprite *data_ov127_020b3f60[];
+
+void Object342::func_ov128_020dd1f8()
+{
+	u8 *self = (u8 *)this;
+	data_0208b594 &= ~4;
+	self[0x3ace] = 0;
+}
+
+void Object342::func_ov128_020dd308()
+{
+	u8 *self = (u8 *)this;
+	if (self[0x3a87] == 0) {
+		return;
+	}
+	func_ov127_0209a024((s32)data_ov127_020b3f60[self[0x3a89]], *(s32 *)(self + 0x3a70) >> 12, *(s32 *)(self + 0x3a74) >> 12, -1, -1);
+}
