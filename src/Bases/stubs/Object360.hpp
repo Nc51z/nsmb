@@ -28,6 +28,7 @@ public:
 
 class Object360 : public Unk_ov129_020ba238 {
 public:
+	u32 _f04[2]; // 0xf04
 	Unk_ov129_020bf818 _f0c[4]; // 0xf0c
 	Unk_ov127_020a3280 _136c[6]; // 0x136c
 	Unk_ov129_020e7228 _1b64[16]; // 0x1b64
