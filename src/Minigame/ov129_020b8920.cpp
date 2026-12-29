@@ -5056,3 +5056,49 @@ extern "C" void func_ov129_020ba634(Unk_ov129_020ba4b8 *self)
 Object362::~Object362()
 {
 }
+
+extern "C" void GX_SetBankForBGExtPltt(s32);
+
+static inline u8 *func_ov129_objVram()
+{
+	return (u8 *)0x06400000;
+}
+
+extern "C" void func_ov129_020b9fc8(MGScene *scene)
+{
+	*(vu32 *)0x04001000 |= 0x10000;
+	data_0208b594 = 0x10;
+	data_0208b590 = 0x10;
+	func_ov127_0209a368();
+	func_ov127_0209a3d8();
+	data_0208b5f8 = 1;
+	scene->func_02024ee0();
+	GX_SetBankForTex(1);
+	GX_SetBankForTexPltt(0x40);
+	*(vu32 *)0x04000000 &= ~0x07000000;
+	*(vu32 *)0x04000000 &= ~0x38000000;
+	GX_SetBankForBGExtPltt(0);
+	GX_SetBankForOBJ(0x10);
+	Nitro::func_02061ac4(2);
+
+	data_ov129_021214d0 = FS::loadExtFile(0xdb01);
+	Nitro::func_02067258(data_ov129_021214d0, func_ov129_objVram() + 0x4000);
+	data_ov129_021214cc = FS::loadExtFile(0xdb00);
+	Nitro::func_02063a20(data_ov129_021214cc, 0x100, 0x100);
+	Nitro::func_020639b8(data_ov129_021214cc, 0x100, 0x100);
+	func_ov127_020986e4();
+	func_ov127_020998f8();
+	func_ov129_020ba284();
+	func_02006674(1);
+	GX_SetGraphicsMode(1, 0, 1);
+	Nitro::func_02060d5c(5);
+	*(vu32 *)0x04000000 &= 0xffcfffef;
+
+	if (data_020887f0 != 0xff) {
+		data_ov129_021214c4 = (u8 *)data_ov129_021214c0 + 200 + data_020887f0 * 2 * 200;
+	}
+	if (data_020887f0 != 0xff) {
+		data_ov129_021214d4 = (u8 *)data_ov129_021214c0 + 200 + (data_020887f0 * 2 + 1) * 200;
+	}
+	data_ov129_021214c8 = data_ov129_021214c4;
+}
