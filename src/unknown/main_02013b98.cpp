@@ -977,3 +977,65 @@ extern "C" void func_02018aa4(s32 a0)
 	data_0208ae48 = a0 + 0;
 }
 #pragma thumb off
+
+class Vt2_0;
+struct Unk_02016890 {
+	u8 _pad_000[0x4];
+	s32 _004; // 0x004
+};
+
+struct Vt2_0 {
+	virtual void v00();
+	virtual void v01();
+	virtual s32 v02();
+};
+extern "C" void func_02016890(void *, s32);
+
+extern "C" void func_02016890(void *a0, s32 a1)
+{
+	Unk_02016890 *p = (Unk_02016890 *)a0;
+	p->_004 = a1;
+	((Vt2_0 *)a0)->v02();
+}
+
+class Vt6_0;
+class Vt7_0;
+struct Unk_02018170 {
+	u8 _pad_000[0x24];
+	u16 _024; // 0x024
+	u16 _026; // 0x026
+};
+
+namespace Nitro {
+void func_02066fe8(void *, u32, u32);
+}
+
+struct Vt6_0 {
+	virtual void v00();
+	virtual void v01();
+	virtual void v02();
+	virtual void v03();
+	virtual void v04();
+	virtual void v05();
+	virtual s32 v06();
+};
+struct Vt7_0 {
+	virtual void v00();
+	virtual void v01();
+	virtual void v02();
+	virtual void v03();
+	virtual void v04();
+	virtual void v05();
+	virtual void v06();
+	virtual s32 v07();
+};
+extern "C" void func_02018170(void *, s32);
+
+extern "C" void func_02018170(void *a0, s32 a1)
+{
+	Unk_02018170 *p = (Unk_02018170 *)a0;
+	s32 value = ((Vt6_0 *)a0)->v06();
+	Nitro::func_02066fe8((void *)((Vt7_0 *)a0)->v07(), 0, value);
+	p->_024 = a1;
+	p->_026 = 0;
+}

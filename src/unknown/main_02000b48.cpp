@@ -92,3 +92,109 @@ extern "C" void func_020017b0()
 	func_0202367c(0xa, 0x3c);
 }
 #pragma thumb off
+
+namespace Wifi {
+void func_020010a8();
+}
+
+namespace Net { extern u8 connectionState; }
+extern u8 data_02088814;
+extern u16 data_02088844;
+
+void Wifi::func_020010a8()
+{
+	if (Net::connectionState == 1 && data_02088814 == 0) {
+		data_02088814 = 1;
+		data_02088844 = 0xe10;
+	}
+}
+
+namespace Wifi {
+s32 func_020010e8();
+}
+
+extern u8 IS_MULTIBOOT;
+namespace Net { extern u8 connectionState; }
+extern u8 data_02088818;
+extern s32 data_02088858;
+extern "C" void func_0200f4e0(s32);
+extern "C" void func_0200f608();
+extern "C" void func_0200f7cc(s32);
+extern "C" s32 func_02046644(s32);
+
+s32 Wifi::func_020010e8()
+{
+	if ((data_02088818 == 6 ? 1 : 0) == 0) {
+		return 0;
+	}
+	s32 value = 0;
+	s32 value2 = 0;
+	if (Net::connectionState != 0) {
+		value = Net::connectionState;
+		value2 = Net::connectionState != 9 ? 1 : 0;
+	}
+	if (value2 != 0) {
+		return 0;
+	}
+	func_0200f608();
+	if (func_02046644(data_02088858) == 0) {
+		return 0;
+	}
+	func_0200f4e0(0);
+	IS_MULTIBOOT = 1;
+	func_0200f7cc(2);
+	return 1;
+}
+
+struct Data_02088854 {
+	u8 _000; // 0x000
+};
+
+struct Unk_44b30ae1 {
+	u8 _pad_000[0x1c];
+	u8 _01c; // 0x01c
+};
+
+namespace Wifi {
+s32 func_02001198(void *);
+}
+
+extern u8 IS_MULTIBOOT;
+namespace Net { extern u8 connectionState; }
+extern u8 data_020887e8;
+extern u8 data_020887f0;
+extern u8 data_02088818;
+extern Data_02088854 *data_02088854;
+extern s32 data_02088858;
+extern "C" void func_0200f4e0(s32);
+extern "C" void func_0200f608();
+extern "C" void func_0200f7cc(s32);
+extern "C" s32 func_02046adc(s32, s32);
+
+s32 Wifi::func_02001198(void *a0)
+{
+	Unk_44b30ae1 *p = (Unk_44b30ae1 *)a0;
+	if ((data_02088818 == 6 ? 1 : 0) == 0) {
+		return 0;
+	}
+	s32 value = 0;
+	s32 value2 = 0;
+	if (Net::connectionState != 0) {
+		value = Net::connectionState;
+		value2 = Net::connectionState != 9 ? 1 : 0;
+	}
+	if (value2 != 0) {
+		return 0;
+	}
+	func_0200f608();
+	p->_01c = data_020887e8;
+	if (func_02046adc(data_02088858, (s32)a0) == 0) {
+		return 0;
+	}
+	func_0200f4e0(1);
+	data_020887f0 = 0;
+	IS_MULTIBOOT = 1;
+	func_0200f7cc(1);
+	data_02088854->_000 |= 2;
+	return 1;
+}

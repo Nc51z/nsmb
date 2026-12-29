@@ -1169,3 +1169,35 @@ extern "C" void func_02023c28()
 	}
 }
 #pragma thumb off
+
+class Vt5_0;
+class Vt6_0;
+
+struct Vt5_0 {
+	virtual void v00();
+	virtual void v01();
+	virtual void v02();
+	virtual void v03();
+	virtual void v04();
+	virtual s32 v05();
+};
+struct Vt6_0 {
+	virtual void v00();
+	virtual void v01();
+	virtual void v02();
+	virtual void v03();
+	virtual void v04();
+	virtual void v05();
+	virtual s32 v06();
+};
+extern "C" s32 func_02023968(void *);
+
+#pragma thumb on
+extern "C" s32 func_02023968(void *a0)
+{
+	if (((Vt5_0 *)a0)->v05() == 0 && ((Vt6_0 *)a0)->v06() == 0) {
+		return 1;
+	}
+	return 0;
+}
+#pragma thumb off

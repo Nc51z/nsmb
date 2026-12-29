@@ -569,3 +569,22 @@ extern "C" void func_0201e808(u32 a0)
 	data_0208b09c = data_02085a94;
 	data_ov000_020ca8d0 |= 0x400;
 }
+
+s32 func_0201f53c(u32, u32, u32);
+
+namespace Stage { extern u8 stageGroup; }
+namespace Stage { extern u8 stageID; }
+extern s32 data_02085a94;
+extern u8 data_0208b084;
+extern s32 data_0208b09c;
+extern "C" void func_0201e864(u32, u32);
+
+extern "C" void func_0201e864(u32 a0, u32 a1)
+{
+	if (a1 == 0) {
+		data_0208b09c = data_02085a94;
+	} else {
+		data_0208b09c = func_0201f53c(Stage::stageGroup, Stage::stageID, a1 - 1);
+	}
+	data_0208b084 = a0;
+}

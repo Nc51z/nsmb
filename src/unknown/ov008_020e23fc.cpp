@@ -157,3 +157,17 @@ extern "C" void func_ov008_020e29cc()
 	func_0201443c((s32)data_ov008_020f15d0);
 	data_ov008_020f15c0 = FS::loadExtFile(func_02017190(0));
 }
+
+namespace App { extern u8 sleepControl; }
+extern u8 data_ov008_020f15b4;
+extern s32 data_ov008_020f15b8;
+extern "C" void func_ov008_020e23fc(s32, s32);
+extern "C" void func_ov008_020e2488();
+
+extern "C" void func_ov008_020e2488()
+{
+	func_ov008_020e23fc(0xb, 0);
+	data_ov008_020f15b4 = 7;
+	data_ov008_020f15b8 = 0x78;
+	App::sleepControl |= 0x10;
+}

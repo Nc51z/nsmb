@@ -750,3 +750,49 @@ extern "C" s32 func_02012d98(s32 a0, s32 a1)
 {
 	return func_02012f24(a0, (void *)a1);
 }
+
+struct Unk_0200e61c {
+	s32 _000; // 0x000
+};
+
+struct Unk_0200e61c_2 {
+	u8 _pad_000[0x8];
+	s32 _008; // 0x008
+};
+
+extern u8 data_020887e0;
+extern s32 data_020887e4;
+extern "C" void func_0200e61c();
+
+extern "C" void func_0200e61c()
+{
+	s32 value = data_020887e4;
+	data_020887e0 = 0;
+	if (value != 0) {
+		((s32 (*)(s32))((Unk_0200e61c_2 *)((Unk_0200e61c *)value)->_000)->_008)(value);
+	}
+}
+
+extern "C" s32 MB_IsMultiBootChild();
+namespace Net { extern u8 connectionState; }
+extern u8 data_02088830;
+extern "C" void func_0200ed1c(s32);
+
+extern "C" void func_0200ed1c(s32 a0)
+{
+	if (MB_IsMultiBootChild() != 0 && (u32)(u8)(Net::connectionState + 0xfa) <= 1) {
+		data_02088830 = a0;
+	}
+}
+
+namespace Net { extern u8 connectionState; }
+extern u8 data_02088814;
+extern u16 data_02088844;
+extern "C" void func_0200f7cc(s32);
+
+extern "C" void func_0200f7cc(s32 a0)
+{
+	Net::connectionState = a0;
+	data_02088814 = 0;
+	data_02088844 = 0;
+}
