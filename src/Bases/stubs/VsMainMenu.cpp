@@ -68,6 +68,13 @@ void Unk_ov052_021571fc::func_ov052_021572f0()
 	Layout::drawCellSub(this->_01c, (void const*)data_ov052_0215befc[this->_020], 0, this->_025, false, NULL, 0, NULL, false, this->_008 >> 12, this->_00c >> 12);
 }
 
+void Unk_ov052_021571dc::func_ov052_02157298(u32 arg0, u32 arg1)
+{
+	this->_014 = arg0 << 12;
+	this->_018 = arg1 << 12;
+	this->_026 = 1;
+}
+
 void *VsMainMenu::create()
 {
 	return new VsMainMenu();

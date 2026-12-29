@@ -10,7 +10,10 @@ public:
 
 class Unk_ov052_021571dc {
 public:
-	u8 _pad_000[0x24];
+	u8 _pad_000[0x14];
+	s32 _014; // 0x014
+	s32 _018; // 0x018
+	u8 _pad_01c[0x8];
 	u8 _024; // 0x024
 	u8 _025; // 0x025
 	u8 _026; // 0x026
@@ -19,7 +22,7 @@ public:
 
 	void func_ov052_021571dc(u32, u32, u32);
 	void func_ov052_0215727c();
-	bool func_ov052_02157298(u32, u32);
+	void func_ov052_02157298(u32, u32);
 };
 
 class Unk_ov052_021571fc {

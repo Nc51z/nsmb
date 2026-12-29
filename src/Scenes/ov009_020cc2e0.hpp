@@ -2,9 +2,14 @@
 #include "../Bases/StageEntity.hpp"
 #include "../AAA.hpp"
 #include "../Bases/UnkTypes.hpp"
+#include "MainMenuScene.hpp"
+
 class Unk_ov009_020cd138 {
 public:
-	u8 _pad_000[0x7c];
+	Logo _000[3]; // 0x000
+	s32 _078; // 0x078
+
+	void func_ov009_020cd1c0();
 };
 
 class Unk_ov009_020ce6c4 {

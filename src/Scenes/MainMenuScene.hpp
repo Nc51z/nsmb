@@ -25,14 +25,17 @@ struct CutsceneFlag {
 class TitleScreenCutscene
 {
       public:
+	typedef bool (TitleScreenCutscene::*StateTest)();
 	u32 _00;
 	s32 step; /* 0x04: current step of the title screen cutscene */
-	u8 _pad0[0x10];
+	StateTest _008; // 0x008
+	u8 _pad_010[0x8];
 	Actor *_18;
 	u8 _pad3[0x14];
 	void *_30;
 	void *_34;
-	u8 _pad1[0x8];
+	u8 _pad_038[0x4];
+	s32 _03c; // 0x03c
 	s32 _40;
 	s32 _44; /* 0x44: horizontal offset of the actors */
 	u8 _pad4[0x78];
@@ -51,6 +54,16 @@ class TitleScreenCutscene
 	bool func_ov009_020cd9ac();
 	void func_ov009_020cd9bc();
 	void func_ov009_020ce35c(Base*);
+
+	void func_ov009_020cd3dc(u32, u32);
+	void func_ov009_020cd660();
+	void func_ov009_020cd688();
+	void func_ov009_020cd6b0();
+	void func_ov009_020cd6d8();
+	void func_ov009_020cd770();
+	void func_ov009_020cd7c8();
+	void func_ov009_020cd7f0();
+	void func_ov009_020cd818();
 };
 NTR_SIZE_GUARD(TitleScreenCutscene, 0x908);
 // Titlescreen Logo
@@ -67,13 +80,21 @@ class Logo
 	s16 _1c;
 	s16 _1e;
 	s16 _20;
-	u8 _pad_022[0x6];
+	u8 _pad_022[0x2];
+	s32 _024; // 0x024
 
 	void func_ov009_020cc914();
 	void func_ov009_020cc8ac();
 	void func_ov009_020cc87c(u32);
 	void func_ov009_020cd014();
 	void func_ov009_020ccf38();
+
+	void func_ov009_020cc978();
+	void func_ov009_020cca0c();
+	void func_ov009_020cca4c();
+	void func_ov009_020ccb24();
+	void func_ov009_020ccb8c();
+	void func_ov009_020ccfc8(u32);
 };
 NTR_SIZE_GUARD(Logo, 0x28);
 class TextLabel
