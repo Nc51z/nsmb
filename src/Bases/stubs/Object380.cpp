@@ -18,6 +18,7 @@ extern Object380::StateFunc data_ov129_0211b254;
 extern Object380::StateFunc data_ov129_0211b25c;
 extern Object380::StateFunc data_ov129_0211b264;
 extern Object380::StateFunc data_ov129_0211b27c;
+extern Object380::StateFunc data_ov129_0211b26c;
 extern "C" bool func_02046c28();
 extern "C" bool func_ov129_020b91cc(s32);
 extern "C" void func_ov129_020ba4a8(s32);
@@ -290,4 +291,81 @@ Unk_ov129_020fc7b0::Unk_ov129_020fc7b0()
 
 Unk_ov129_02100490::~Unk_ov129_02100490()
 {
+}
+
+struct Unk_ov129_020fdc1c_Grid {
+	u8 _00[0xe4];
+	s32 left; // 0xe4
+	s32 top; // 0xe8
+};
+
+extern "C" void func_ov129_020fdb80(Object380 *self)
+{
+	bool done = *(s32 *)((u8 *)self + 0x3798) < 0;
+	if (done) {
+		self->_0c0 = data_ov129_0211b26c;
+	}
+}
+
+extern "C" Vec2_32 func_ov129_020fdc1c(Unk_ov129_020fdc1c_Grid *self, const Vec2_32 &cell)
+{
+	Vec2_32 result;
+	result.x = self->left + (cell.x - 1) * 16 + 8;
+	result.y = self->top + (cell.y - 1) * 16 + 8;
+	return result;
+}
+
+extern "C" Vec2_32 func_ov129_020fdc5c(Unk_ov129_020fdc1c_Grid *self, const Vec2_32 &position)
+{
+	Vec2_32 result;
+	result.x = (position.x - self->left) / 16 + 1;
+	result.y = (position.y - self->top) / 16 + 1;
+	return result;
+}
+
+extern "C" s32 func_ov129_020fe4e8(Object380 *self, s32 count)
+{
+	s32 player = self->_0c8;
+	for (s32 i = 0; i < count; i++) {
+		player++;
+		if (player >= data_02088804) {
+			player = 0;
+		}
+	}
+	return player;
+}
+
+struct Unk_ov129_02100074_Item {
+	u8 _00[0x18];
+	s32 current; // 0x18
+	s32 next; // 0x1c
+	u8 _20[0x8];
+	s32 delay; // 0x28
+};
+
+extern "C" void func_ov129_02100074(Unk_ov129_02100074_Item *self)
+{
+	if (self->delay > 0) {
+		return;
+	}
+	self->delay = 0;
+	if (self->current >= 0) {
+		((Object380 *)self->current)->func_ov129_020fdbd0(-1);
+	}
+	((Object380 *)self->next)->func_ov129_020fdbd0(1);
+	self->current = self->next;
+}
+
+extern "C" void func_ov129_021000bc(Unk_ov129_02100074_Item *self, s32 next, s32 delay)
+{
+	self->next = next;
+	self->delay = delay;
+	if (delay > 0) {
+		return;
+	}
+	if (self->current >= 0) {
+		((Object380 *)self->current)->func_ov129_020fdbd0(-1);
+	}
+	self->current = self->next;
+	((Object380 *)self->next)->func_ov129_020fdbd0(1);
 }
