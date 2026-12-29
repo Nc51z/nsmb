@@ -95,3 +95,11 @@ extern "C" void func_ov129_020f077c(u8 *self)
 Unk_ov129_020f0ab8::~Unk_ov129_020f0ab8()
 {
 }
+
+Unk_ov129_020ee778::Unk_ov129_020ee778()
+{
+}
+
+Unk_ov129_020ee6cc::Unk_ov129_020ee6cc()
+{
+}

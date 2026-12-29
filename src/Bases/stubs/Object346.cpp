@@ -76,3 +76,7 @@ extern "C" void func_ov128_020d54e4(u8 *self)
 Unk_ov128_020d59f8::~Unk_ov128_020d59f8()
 {
 }
+
+Unk_ov128_020d4a18::Unk_ov128_020d4a18()
+{
+}

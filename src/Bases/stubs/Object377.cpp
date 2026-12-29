@@ -59,3 +59,11 @@ extern "C" void func_ov129_020ed408(u8 *self, s32 a1)
 {
 	*(s32 *)(self + 0x6b8) = a1;
 }
+
+Unk_ov129_020ee778::~Unk_ov129_020ee778()
+{
+}
+
+Unk_ov129_020ee6cc::~Unk_ov129_020ee6cc()
+{
+}

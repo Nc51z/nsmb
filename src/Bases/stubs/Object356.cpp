@@ -69,3 +69,7 @@ extern "C" void func_ov128_020f43c0(u8 *self, s32 a1)
 {
 	*(s32 *)(self + 0x6b8) = a1;
 }
+
+Unk_ov128_020f553c::~Unk_ov128_020f553c()
+{
+}

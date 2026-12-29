@@ -284,3 +284,7 @@ extern "C" void func_ov128_020d3734(u8 *self)
 {
 	func_020433f8(self + 0x8e, *(s16 *)(self + 0x8a) - 0x2000, 0x100);
 }
+
+Unk_ov128_020d4a18::~Unk_ov128_020d4a18()
+{
+}
