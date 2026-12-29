@@ -556,3 +556,123 @@ extern "C" void func_ov129_020f18c0(u8 *self)
 		}
 	}
 }
+
+struct Object369_Effect {
+	s32 timer; // 0x00
+	u8 active; // 0x04
+	u8 _05; // 0x05
+	u8 type; // 0x06
+	u8 _07; // 0x07
+	u8 _08; // 0x08
+	u8 _09[0xb];
+};
+
+struct Object369_View_10f0 {
+	u8 _0000[0x10f0];
+	Object369_Effect effects[10]; // 0x10f0
+};
+
+struct Object369_Ball {
+	s32 x; // 0x00
+	s32 y; // 0x04
+	u8 _08[0x11];
+	u8 active; // 0x19
+	u8 _1a[0x2];
+};
+
+struct Object369_View_1008 {
+	u8 _0000[0x1008];
+	Object369_Ball balls[8]; // 0x1008
+};
+
+struct Object369_Coin {
+	s32 x; // 0x00
+	s32 y; // 0x04
+	u8 _08[0x5];
+	u8 frame; // 0x0d
+	u8 active; // 0x0e
+	u8 _0f[0x5];
+};
+
+struct Object369_View_d88 {
+	u8 _000[0xd88];
+	Object369_Coin coins[10]; // 0xd88
+};
+
+extern u8 data_020887f0;
+extern s32 data_ov129_02120904;
+extern s32 data_ov127_020b3160[];
+extern "C" void func_ov127_0209a024(s32, s32, s32, s32, s32);
+extern "C" void MIi_CpuClear16(u32, void *, u32);
+extern "C" void func_ov129_020c0160(void *, s32);
+extern "C" void func_ov130_02122d50();
+
+u8 Object369::func_ov129_020f193c(u32 type)
+{
+	Object369_View_10f0 *self = (Object369_View_10f0 *)this;
+	u8 result = 255;
+	for (s32 i = 0; i < 10; i++) {
+		if (self->effects[i].active == 0) {
+			self->effects[i].active = 1;
+			self->effects[i].type = type;
+			self->effects[i].timer = 0x1800;
+			self->effects[i]._05 = 0;
+			self->effects[i]._08 = 0;
+			self->effects[i]._07 = 0;
+			result = i;
+			break;
+		}
+	}
+	return result;
+}
+
+void Object369::func_ov129_020f1e38()
+{
+	Object369_View_1008 *self = (Object369_View_1008 *)this;
+	for (s32 i = 0; i < 8; i++) {
+		if (self->balls[i].active != 0) {
+			s32 x = self->balls[i].x >> 12;
+			s32 y = self->balls[i].y >> 12;
+			if (data_020887f0 != 0) {
+				y = -(y + 32);
+				x = 256 - x;
+			}
+			func_ov127_0209a024(data_ov129_02120904, x, y, -1, -1);
+		}
+	}
+}
+
+void Object369::func_ov129_020f3234()
+{
+	Object369_View_d88 *self = (Object369_View_d88 *)this;
+	for (s32 i = 0; i < 10; i++) {
+		if (self->coins[i].active != 0) {
+			s32 x = self->coins[i].x >> 12;
+			s32 y = self->coins[i].y >> 12;
+			u8 frame = self->coins[i].frame;
+			if (data_020887f0 != 0) {
+				y = -(y + 32);
+				x = 256 - x;
+			}
+			func_ov127_0209a024(data_ov127_020b3160[frame], x, y, -1, -1);
+		}
+	}
+}
+
+extern "C" void func_ov129_020f33d4(Object369 *self)
+{
+	u8 *base = (u8 *)self;
+	if (base[0x2088] != 0) {
+		return;
+	}
+	if (*(s32 *)(base + 0x2074) != 1) {
+		return;
+	}
+	*(s32 *)(base + 0x2074) = 2;
+	*(u16 *)(base + 0x207c) = 64;
+	MIi_CpuClear16(0, (void *)Nitro::func_02061f2c(), 0x6000);
+	MIi_CpuClear16(0, (void *)Nitro::func_02061ee4(), 0x6000);
+	self->func_ov129_020f3f1c();
+	func_ov129_020c0160(base + 0x1f78, 0xc0000);
+	func_ov130_02122d50();
+}

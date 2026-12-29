@@ -422,3 +422,120 @@ void Object348::func_ov128_020cea08()
 	}
 	func_ov127_02099ea8((s32)data_ov127_020b44c8[FIELD(u8, 0x3123)], FIELD(s32, 0x3114) >> 12, FIELD(s32, 0x3118) >> 12, -1, -1);
 }
+
+struct Object348_Slot28 {
+	u16 timer; // 0x00
+	u8 _02[0x1a];
+};
+
+struct Object348_Slot20 {
+	u16 timer; // 0x00
+	u16 frame; // 0x02
+	u8 _04;
+	u8 active; // 0x05
+	u8 _06[0xe];
+};
+
+struct Object348_View {
+	u8 _0000[0x3134];
+	s32 _3134; // 0x3134
+	u8 _3138[0x2];
+	Object348_Slot28 slots[1]; // 0x313a
+};
+
+struct Object348_View_311c {
+	u8 _0000[0x311c];
+	Object348_Slot20 slots[1]; // 0x311c
+};
+
+struct Object348_Shake {
+	u8 _0000[0x3156];
+	u16 timer; // 0x3156
+};
+
+extern "C" void func_02023b80(s32, s32);
+extern "C" bool func_ov130_021232a8(s32);
+
+void Object348::func_ov128_020ce324()
+{
+	Object348_Shake *self = (Object348_Shake *)this;
+	if (self->timer == 0) {
+		return;
+	}
+	self->timer--;
+	s32 timer = self->timer;
+	s32 offset;
+	if (timer == 0) {
+		offset = 0;
+	} else {
+		s32 shift;
+		if (timer >= 48) {
+			offset = 2;
+			shift = 3;
+		} else if (timer >= 32) {
+			offset = 1;
+			shift = 3;
+		} else {
+			offset = 1;
+			shift = 2;
+		}
+		if (((timer >> shift) & 1) == 0) {
+			offset = -offset;
+		}
+	}
+	func_02023b80(0, offset);
+}
+
+extern "C" void func_ov128_020ce7b8(Object348 *self, s32 index)
+{
+	Object348_View *view = (Object348_View *)self;
+	if (view->slots[index].timer != 0) {
+		view->slots[index].timer--;
+		return;
+	}
+	u8 *base = (u8 *)self + index * 28;
+	base[0x313f] = 3;
+	*(s32 *)(base + 0x3134) = 0;
+	base[0x3140] = 1;
+	base[0x3141] = 0;
+	self->func_ov128_020d03b4();
+}
+
+extern "C" void func_ov128_020ced54(Object348_View_311c *self, s32 index)
+{
+	if (self->slots[index].timer != 0) {
+		self->slots[index].timer--;
+		if (self->slots[index].timer == 24) {
+			func_ov130_021232a8(0x76);
+		}
+		return;
+	}
+	self->slots[index].active = 1;
+	self->slots[index].frame = 0;
+}
+
+void Object348::func_ov128_020ceecc()
+{
+	if (*(s32 *)((u8 *)this + 0x3144) == 5 && *(s32 *)((u8 *)this + 0x3148) == 0) {
+		return;
+	}
+	for (s32 i = 0; i < 24; i++) {
+		if (this->_2f94[i]._0d != 0) {
+			func_ov128_020b8ecc(this->_2f94[i]._00 >> 12, this->_2f94[i]._04 >> 12, this->_2f94[i]._0a, 0, -1, 0, 0);
+		}
+	}
+}
+
+void Object348::func_ov128_020cef58()
+{
+	for (s32 i = 0; i < 24; i++) {
+		if (this->_2f94[i]._0c != 0) {
+			if (this->_2f94[i]._08 != 0) {
+				this->_2f94[i]._08--;
+				if ((s16)this->_2f94[i]._08 <= 0) {
+					this->_2f94[i]._0d = 1;
+				}
+			}
+		}
+	}
+}

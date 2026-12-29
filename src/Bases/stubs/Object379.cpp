@@ -236,3 +236,60 @@ extern "C" bool func_ov129_020db350(u8 *self)
 	}
 	return true;
 }
+
+#include "../../Minigame/ov129_020b8920.hpp"
+
+struct Object379_View {
+	u8 _0000[0x1a14];
+	s16 count; // 0x1a14
+	u8 _1a16[0x4];
+	s16 state; // 0x1a1a
+};
+
+extern Unk_State379Func data_ov129_0211998c;
+extern u8 data_0208b594;
+extern "C" void func_ov129_020bcaf0(void *, s32);
+extern "C" void func_ov129_020db1f8(u8 *);
+
+void Object379::func_ov129_020dac4c()
+{
+	((Object379_View *)this)->count++;
+	*(Unk_State379Func *)((u8 *)this + 0x97c) = data_ov129_021199a4;
+}
+
+extern "C" void func_ov129_020db294(u8 *self)
+{
+	if (((Object379_View *)self)->state == 1) {
+		func_ov129_020bcaf0(self + 0x129c, self[0xbc]);
+		((Object379_View *)self)->state = 0;
+		return;
+	}
+	bool negative = *(s32 *)(self + 0x129c) < 0;
+	if (negative) {
+		func_ov129_020db1f8(self);
+	}
+}
+
+extern "C" void func_ov129_020db2f8(u8 *self)
+{
+	data_0208b594 &= ~4;
+	if (data_0208b594 & 8) {
+		data_0208b594 &= ~8;
+		data_0208b594 |= 1;
+	}
+	((Object379_View *)self)->state = 1;
+	*(Unk_State379Func *)(self + 0x97c) = data_ov129_0211998c;
+}
+
+extern "C" bool func_ov129_020db4ec(u8 *self)
+{
+	Unk_ov129_020ba4b8 *players = (Unk_ov129_020ba4b8 *)(self + 0x17c4);
+	for (s32 i = 0; i < 4; i++) {
+		if (data_02088854[i] & 2) {
+			if (!((Unk_ov129_020ba4b8 *)((u8 *)players + i * 144))->func_ov129_020bc25c()) {
+				return false;
+			}
+		}
+	}
+	return ((Object379_View *)self)->count < *(s32 *)(self + 0x1a04);
+}

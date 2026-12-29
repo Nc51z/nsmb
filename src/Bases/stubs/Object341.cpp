@@ -351,7 +351,7 @@ void Object341::func_ov128_020d68f0(u32 arg0)
 	(this->*data_ov128_02105ee4[this->_2660[arg0]._17])(arg0);
 }
 
-void Object341::func_ov128_020d7ad0(u32, u32)
+void Object341::func_ov128_020d7ad0()
 {
 	for (s32 i = 0; i < 0x78; i++) {
 		if (this->_31a6[i] != 0) {
@@ -464,4 +464,150 @@ extern "C" void func_ov128_020d5af4()
 	if (*(vu16 *)0x4000004 & 2) {
 		Nitro::func_02066eac(&data_ov130_0213ad34[data_ov130_0213acf4][line * 4], (void *)0x4000040, 4);
 	}
+}
+
+struct Object341_Faller {
+	s32 y; // 0x00
+	u8 _04[0x5];
+	u8 count; // 0x09
+	u8 _0a[0xa];
+};
+
+struct Object341_View_26ac {
+	u8 _0000[0x26ac];
+	Object341_Faller fallers[1]; // 0x26ac
+};
+
+struct Object341_View {
+	u8 _0000[0x2690];
+	s32 cursorX; // 0x2690
+	s32 cursorY; // 0x2694
+	u8 _2698[0xb];
+	u8 cursorActive; // 0x26a3
+	u8 _26a4[0x14];
+	s32 x[120]; // 0x26b8
+	s32 y[120]; // 0x2898
+	u8 _2a78[0x3c0];
+	s32 phase; // 0x2e38
+	u8 _2e3c[0x1f2];
+	u16 level; // 0x302e
+	u8 _3030[0x2de];
+	u8 finished; // 0x330e
+	u8 _330f[0x2];
+	u8 _3311; // 0x3311
+	u8 _3312[0x5e];
+	u16 blinkTimer; // 0x3370
+	u8 _3372[0x2];
+	u8 blinking; // 0x3374
+	u8 blink; // 0x3375
+};
+
+extern u8 data_ov128_020ff538[];
+extern u8 data_0208b594;
+extern s32 data_ov128_02103088[];
+extern "C" void func_ov128_020d5bd8(Object341 *, s32);
+extern "C" void func_ov128_020d7be4(Object341 *);
+extern "C" void func_ov128_020d8390(Object341 *);
+
+extern "C" void func_ov128_020d5da8(Object341 *self, s32 index)
+{
+	Object341_View_26ac *view = (Object341_View_26ac *)self;
+	view->fallers[index].y += 0x2000;
+	func_ov128_020d5bd8(self, index);
+	if ((view->fallers[index].y >> 12) >= 160) {
+		view->fallers[index].count++;
+		data_0208b594 &= ~4;
+	}
+}
+
+void Object341::func_ov128_020d6024()
+{
+	Object341_View *self = (Object341_View *)this;
+	if (self->cursorActive == 0) {
+		return;
+	}
+	s32 x = self->cursorX >> 12;
+	s32 y = self->cursorY >> 12;
+	if (x <= 8) {
+		x = 8;
+	}
+	if (x >= 240) {
+		x = 240;
+	}
+	if (y <= 8) {
+		y = 8;
+	}
+	if (y >= 184) {
+		y = 184;
+	}
+	func_ov127_02099e54(data_ov128_02100dec[10], x - 8, y, 0);
+	func_ov127_02099e54(data_ov128_02103088[25], x + 8, y, 0);
+}
+
+void Object341::func_ov128_020d7a00(u32 index)
+{
+	Object341_View *self = (Object341_View *)this;
+	s32 x = self->x[index] >> 12;
+	s32 y = self->y[index] >> 12;
+	if (x > 272) {
+		self->x[index] = -0x10000;
+	}
+	if (x < -16) {
+		self->x[index] = 0x110000;
+	}
+	if (y > 208) {
+		self->y[index] = -0x10000;
+	}
+	if (y < -16) {
+		self->y[index] = 0xd0000;
+	}
+}
+
+extern "C" void func_ov128_020d7a98(Object341_View *self, s32 index)
+{
+	u16 level = self->level;
+	u8 *base = (u8 *)self + index;
+	base[0x3296] = 1;
+	base[0x312e] = 0;
+	base[0x30b6] = data_ov128_020ff538[level] + 1;
+}
+
+extern "C" void func_ov128_020d8d58(Object341 *self)
+{
+	self->func_ov128_020d6be4();
+	if (((Object341_View *)self)->phase == 3) {
+		return;
+	}
+	self->func_ov128_020d7ad0();
+	func_ov128_020d7be4(self);
+	self->func_ov128_020d6de0();
+}
+
+extern "C" void func_ov128_020d8d90(Object341 *self)
+{
+	for (s32 i = 0; i < 8; i++) {
+		func_ov128_020d8390(self);
+	}
+	if (!func_ov128_020d6aa8(self)) {
+		return;
+	}
+	Object341_View *view = (Object341_View *)self;
+	if (view->finished != 0) {
+		view->phase = 2;
+		view->_3311 = 0;
+	}
+}
+
+extern "C" void func_ov128_020d94b8(Object341_View *self)
+{
+	if (self->blinking == 0) {
+		return;
+	}
+	self->blinkTimer++;
+	if (self->blinkTimer < 20) {
+		return;
+	}
+	self->blinkTimer = 0;
+	self->blink++;
+	self->blink &= 1;
 }

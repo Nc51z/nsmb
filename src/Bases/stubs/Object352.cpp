@@ -198,3 +198,133 @@ extern "C" void func_ov128_020ecdc8()
 	}
 	data_ov128_021064e8 = NULL;
 }
+
+struct Unk_ov128_020ecb00 {
+	u8 _00[0x2];
+	s16 timer; // 0x02
+	s32 active; // 0x04
+	s32 visible; // 0x08
+};
+
+struct Object352_View {
+	u8 _0000[0x2eac];
+	Unk_State352Func state; // 0x2eac
+};
+
+struct Object352_View_3e00 {
+	u8 _0000[0x3e00];
+	u8 _3e00[0x3c];
+	s32 _3e3c; // 0x3e3c
+	u8 _3e40[0x1c];
+	s16 _3e5c; // 0x3e5c
+	s16 _3e5e; // 0x3e5e
+	s16 _3e60; // 0x3e60
+	s16 _3e62; // 0x3e62
+	s16 _3e64; // 0x3e64
+	s16 _3e66; // 0x3e66
+};
+
+extern s16 data_ov128_02104c54;
+extern s16 data_ov128_020fb340;
+extern s16 data_ov128_020fb348;
+extern Unk_State352Func data_ov128_021006c8;
+extern Unk_State352Func data_ov128_021006d0;
+extern Unk_State352Func data_ov128_021006d8;
+extern Unk_State352Func data_ov128_021006e0;
+extern "C" void func_02045f14(Vec2_32 *, s32);
+extern "C" bool func_02043464(s32 *, s32, s32);
+extern "C" void func_ov128_020c2424(Object352 *);
+extern "C" void func_ov128_020c225c(Object352 *);
+extern "C" bool func_ov128_020c21d4();
+extern "C" void func_ov128_020ba26c(s32);
+extern "C" void func_ov130_021232a8(s32);
+
+extern "C" void func_ov128_020ecb00(void *object)
+{
+	Unk_ov128_020ecb00 *self = (Unk_ov128_020ecb00 *)object;
+	if (self->active == 0) {
+		return;
+	}
+	if (func_0204354c(&self->timer, 0, 1)) {
+		self->active = 0;
+	}
+	if ((self->timer / 10) & 1) {
+		self->visible = 0;
+	} else {
+		self->visible = 1;
+	}
+}
+
+extern "C" void func_ov128_020ecbfc(void *object)
+{
+	Unk_ov128_020ecbb0 *self = (Unk_ov128_020ecbb0 *)object;
+	if (self->_02c == 0) {
+		return;
+	}
+	if (func_0204354c((s16 *)&self->_028, 0, 1)) {
+		func_ov128_020eccb4((Unk_ov128_020eccb4_Node *)self);
+		self->_02c = 0;
+	}
+	self->_008 += self->_020;
+	func_02043464(&self->_00c, self->_018, 0x1800);
+	func_02045f14((Vec2_32 *)((u8 *)self + 0x1c), 0xf00);
+}
+
+void Unk_ov128_020ecbb0::func_ov128_020ecd00()
+{
+	this->_000 = (Unk_ov128_020ecbb0 *)data_ov128_021064e8;
+	data_ov128_021064e8 = (Unk_ov128_020eccb4_Node *)this;
+	Unk_ov128_020ecbb0 *node = this->_000;
+	s32 position = this->_00c - 0x10000;
+	while (node != NULL) {
+		node->_018 = position;
+		node = node->_000;
+		position -= 0x10000;
+	}
+}
+
+extern "C" void func_ov128_020ece30(u32 arg0, u32 arg1)
+{
+	for (s32 i = data_ov128_021064ec - 1; i >= 0; i--) {
+		if (((Unk_ov128_020ecbb0 *)data_ov128_021064f0)[i]._02c == 0) {
+			((Unk_ov128_020ecbb0 *)data_ov128_021064f0)[i].func_ov128_020ecc68(arg0, arg1);
+			return;
+		}
+	}
+}
+
+extern "C" void func_ov128_020ed838(Object352_View_3e00 *self, s16 value)
+{
+	data_ov128_02104c54 = value;
+	self->_3e66 = value;
+}
+
+extern "C" void func_ov128_020ed990(Object352 *self)
+{
+	func_ov128_020c225c(self);
+	*(s32 *)((u8 *)self + 0x3e3c) = 90;
+	((Object352_View *)self)->state = data_ov128_021006d8;
+}
+
+extern "C" void func_ov128_020edd94(Object352 *self)
+{
+	*(s32 *)((u8 *)self + 0x3e3c) = 30;
+	((Object352_View_3e00 *)self)->_3e64 = 1;
+	func_ov128_020ecb64((u8 *)self + 0x3e30, ((Object352_View_3e00 *)self)->_3e66);
+	*(s32 *)((u8 *)self + 0x3e58) = 0;
+	func_ov130_021232a8(0x145);
+	((Object352_View *)self)->state = data_ov128_021006d0;
+}
+
+extern "C" void func_ov128_020edf6c(Object352_View_3e00 *self)
+{
+	*(s32 *)((u8 *)self + 0x3e3c) = 90;
+	s16 x = data_ov128_020fb348;
+	self->_3e60 = x;
+	s16 y = data_ov128_020fb340;
+	self->_3e62 = y;
+	self->_3e5c = x;
+	self->_3e5e = y;
+	*(s32 *)((u8 *)self + 0x3e58) = 0;
+	((Object352_View *)self)->state = data_ov128_021006c8;
+}

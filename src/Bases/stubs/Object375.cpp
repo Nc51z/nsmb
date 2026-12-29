@@ -507,3 +507,62 @@ extern "C" bool func_ov129_020fc1ec(u8 *self)
 	func_ov129_020fa01c(self);
 	return true;
 }
+
+#include "../../Minigame/ov129_020b8920.hpp"
+
+struct Unk_ov129_020f9a60 {
+	u8 _00[0x4];
+	Vec2_32 position; // 0x04
+	s16 timer; // 0x10
+	u8 _12[0x2];
+	s32 active; // 0x14
+	u8 _18[0x8];
+	s16 sound; // 0x20
+	u8 _22[0x2];
+	Vec2_32 speed; // 0x24
+};
+
+bool func_0204354c(s16 *, s16, s16);
+extern "C" void func_02043f10(Vec2_32 *, Vec2_32 *, s32, s32);
+extern "C" void func_ov129_020c029c(s32, s32);
+
+extern "C" void func_ov129_020f9a60(Unk_ov129_020f9a60 *self)
+{
+	if (func_0204354c(&self->timer, 0, 1)) {
+		((Unk_ov129_020bbbec *)self)->func_ov129_020bfa8c();
+		self->active = 0;
+	} else {
+		func_02043f10(&self->position, &self->speed, 0x800, 0x1000);
+	}
+}
+
+extern "C" void func_ov129_020f9bcc(Unk_ov129_020f9a60 *self)
+{
+	if (func_0204354c(&self->timer, 0, 1)) {
+		func_ov129_020c029c(self->sound, 3);
+		((Unk_ov129_020bbbec *)self)->func_ov129_020bfa8c();
+		self->active = 0;
+	} else {
+		func_02043f10(&self->position, &self->speed, 0x800, 0x1000);
+	}
+}
+
+void Object375::func_ov129_020fade4()
+{
+	u8 *self = (u8 *)this;
+	s32 count = 0;
+	if (self[0xf4c] != 0) {
+		return;
+	}
+	for (s32 i = 0; i < *(s32 *)(self + 0xbf4); i++) {
+		if ((self + i)[0xe5e] != (self + i)[0xe82]) {
+			count++;
+			break;
+		}
+	}
+	if (count != 0) {
+		return;
+	}
+	func_02010fd4(*(s32 *)(self + 0xc4), 1);
+	self[0xf51] = 1;
+}

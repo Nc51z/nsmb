@@ -314,3 +314,29 @@ extern "C" bool func_ov129_020d2da4(u8 *self)
 	((Object367 *)self)->func_ov129_020d0ea4();
 	return true;
 }
+
+extern "C" void func_ov129_020d16c4(u8 *);
+extern "C" void func_ov129_020d15ac(u8 *, s32);
+
+extern "C" void func_ov129_020d14ec(u8 *self, s32 index)
+{
+	(self + (self + 255)[index * 68])[0x1822] = 0;
+	(self + index * 68)[247] = 1;
+	*(u16 *)(self + 242 + index * 68) += 64;
+	(self + 255)[index * 68] = 0xff;
+	func_ov129_020d16c4(self);
+	func_ov129_020d15ac(self, index);
+}
+
+extern "C" void func_ov129_020d1550(u8 *self, s32 index)
+{
+	u8 *selected = self + index * 68;
+	for (s32 i = 0; i < 84; i++) {
+		if ((self + i * 68)[248] != 0 && i != index) {
+			if (selected[256] == (self + i * 68)[256]) {
+				(self + i * 68)[247] = 3;
+				*(u16 *)(self + i * 68 + 240) = 32;
+			}
+		}
+	}
+}

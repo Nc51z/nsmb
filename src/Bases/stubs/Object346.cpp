@@ -150,3 +150,119 @@ extern "C" void func_ov128_020d4e18()
 	}
 	data_ov128_02105ed4 = NULL;
 }
+
+struct Object346_View {
+	u8 _0000[0x2eac];
+	Unk_State346Func state; // 0x2eac
+	u8 _2eb4[0xe28];
+	s32 _3cdc; // 0x3cdc
+	s32 _3ce0; // 0x3ce0
+	u8 _3ce4[0x8];
+	s16 timer; // 0x3cec
+};
+
+struct Unk_ov128_020d4c0c_Item {
+	u8 _00[0x8];
+	s32 x; // 0x08
+	s32 y; // 0x0c
+	u8 _10[0x4];
+	s32 targetX; // 0x14
+	s32 targetY; // 0x18
+	u8 _1c[0x4];
+	s32 speedX; // 0x20
+	s32 speedY; // 0x24
+	s16 timer; // 0x28
+	u8 _2a[0x2];
+	s16 active; // 0x2c
+	u8 _2e[0x2];
+};
+
+extern s32 data_ov127_020b865c;
+extern Unk_State346Func data_ov128_020ff370;
+extern Unk_State346Func data_ov128_020ff378;
+extern "C" bool func_ov127_020a3610();
+extern "C" bool func_ov127_0209fd4c();
+extern "C" void func_ov128_020b949c(s32);
+extern "C" void func_ov128_020ba26c(s32);
+extern "C" void func_ov127_020a0050();
+extern "C" void func_ov127_020a3458();
+extern "C" void func_ov127_020a3698();
+extern "C" void func_ov127_0209fdd4();
+extern "C" void func_ov127_020a3720();
+extern "C" void func_ov128_020d4c78(Unk_ov128_020d4c0c_Item *, u32, u32, u32);
+extern "C" bool func_02043464(s32 *, s32, s32);
+extern "C" void func_02045f14(Vec2_32 *, s32);
+bool func_0204354c(s16 *value, s16 target, s16 step);
+
+extern "C" void func_ov128_020d4c0c(void *object)
+{
+	Unk_ov128_020d4c0c_Item *self = (Unk_ov128_020d4c0c_Item *)object;
+	if (self->active == 0) {
+		return;
+	}
+	if (func_0204354c(&self->timer, 0, 1)) {
+		func_ov128_020d4d2c((Unk_ov128_020d4d78_Node *)self);
+		self->active = 0;
+	}
+	func_02043464(&self->x, self->targetX, self->speedX);
+	func_02043464(&self->y, self->targetY, self->speedY);
+	func_02045f14((Vec2_32 *)((u8 *)self + 0x1c), 0xf00);
+}
+
+extern "C" void func_ov128_020d4e80(u32 arg0, u32 arg1, u32 arg2)
+{
+	for (s32 i = data_ov128_02105ee0 - 1; i >= 0; i--) {
+		if (((Unk_ov128_020d4c0c_Item *)data_ov128_02105ed8)[i].active == 0) {
+			func_ov128_020d4c78(&((Unk_ov128_020d4c0c_Item *)data_ov128_02105ed8)[i], arg0, arg1, arg2);
+			return;
+		}
+	}
+}
+
+extern "C" void func_ov128_020d5238(Object346 *self)
+{
+	if (func_ov127_020a3610() && func_ov127_0209fd4c()) {
+		func_ov128_020b949c(data_ov127_020b865c);
+		func_ov128_020ba26c(0x12);
+		*((u8 *)self + 0xb2) = 0;
+		((Object346_View *)self)->state = data_ov128_020ff370;
+	}
+	func_ov127_020a0050();
+	func_ov127_020a3458();
+}
+
+extern "C" void func_ov128_020d52a0(Object346_View *self)
+{
+	self->_3cdc += self->_3ce0;
+	func_ov127_020a0050();
+	func_ov127_020a3458();
+	if (func_0204354c(&self->timer, 0, 1)) {
+		func_ov127_020a3698();
+		func_ov127_0209fdd4();
+		self->state = data_ov128_020ff378;
+	}
+}
+
+extern "C" void func_ov128_020d5510(Object346_View *self)
+{
+	self->timer--;
+	if (self->timer == 0) {
+		if (*((u8 *)self + 0xb3) == 0) {
+			*((u8 *)self + 0xb2) = 1;
+			*((u8 *)self + 0xb3) = 1;
+			*(u16 *)((u8 *)self + 0xb0) = 0;
+		}
+		func_ov127_020a3720();
+		func_ov128_020d54e4((u8 *)self);
+	}
+	func_ov127_020a0050();
+}
+
+void Object346::func_ov128_020d5564()
+{
+	((Object346_View *)this)->timer = 120;
+	((Object346_View *)this)->_3cdc = 0;
+	((Object346_View *)this)->_3ce0 = -0x800;
+	func_ov127_020a35fc();
+	((Object346_View *)this)->state = data_ov128_020ff380;
+}

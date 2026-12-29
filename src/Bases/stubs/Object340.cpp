@@ -351,3 +351,135 @@ extern "C" void func_ov128_020dafa0(u8 *self)
 	(((Unk_State340 *)self)->*data_ov128_02106034[FIELD(s32, 0x337c)])();
 	((Object340 *)self)->func_ov128_020d9a00();
 }
+
+struct Object340_Card {
+	u8 active; // 0x00
+	u8 state; // 0x01
+	u8 _02[0x16];
+};
+
+struct Object340_View_315f {
+	u8 _0000[0x315f];
+	Object340_Card cards[20]; // 0x315f
+};
+
+struct Object340_Spark {
+	u16 delay; // 0x00
+	u8 visible; // 0x02
+	u8 _03;
+	u8 frame; // 0x04
+	u8 _05[0xf];
+};
+
+struct Object340_View {
+	u8 _0000[0x3378];
+	s32 state; // 0x3378
+	s32 timer; // 0x337c
+	u8 _3380[0xe];
+	u16 speed; // 0x338e
+	u8 _3390[0x21];
+	u8 rounds; // 0x33b1
+	u8 level; // 0x33b2
+};
+
+extern s32 *data_ov128_02104384;
+extern s32 data_ov128_020fe5c0;
+extern "C" void func_ov128_020bfdc8();
+
+void Object340::func_ov128_020d9744()
+{
+	s32 count = data_ov128_02104384 != NULL ? data_ov128_02104384[39] : 0;
+	if (count >= 5) {
+		count = 5;
+	}
+	((Object340_View *)this)->rounds = count;
+	for (s32 i = 0; i < count; i++) {
+		u8 *base = (u8 *)this + i * 20;
+		base[0x333c] = 1;
+		base[0x333e] = 0;
+		*(u16 *)(base + 0x333a) = i * 16;
+	}
+}
+
+extern "C" void func_ov128_020da3a8(Object340_View_315f *self)
+{
+	s32 count = 0;
+	for (s32 i = 0; i < 20; i++) {
+		if (self->cards[i].active != 0) {
+			if (self->cards[i].state != 1) {
+				count++;
+				break;
+			}
+		}
+	}
+	if (count != 0) {
+		return;
+	}
+	for (s32 i = 0; i < 20; i++) {
+		self->cards[i].state = 2;
+	}
+	((Object340_View *)self)->timer = 0;
+	((Object340_View *)self)->state = 2;
+}
+
+extern "C" void func_ov128_020da434(Object340_View_315f *self)
+{
+	s32 count = 0;
+	for (s32 i = 0; i < 20; i++) {
+		if (self->cards[i].active != 0) {
+			if (self->cards[i].state == 2) {
+				self->cards[i].state = 1;
+			}
+		}
+	}
+	for (s32 i = 0; i < 20; i++) {
+		if (self->cards[i].active != 0) {
+			if (self->cards[i].state != 1) {
+				count++;
+				break;
+			}
+		}
+	}
+	if (count == 0) {
+		((Object340_View *)self)->timer = 8;
+	}
+}
+
+void Object340::func_ov128_020db024(u32, u32)
+{
+	Object340_View *self = (Object340_View *)this;
+	s32 score = *(s32 *)((u8 *)this + 0xa8);
+	s32 level;
+	if (score >= 15) {
+		level = 3;
+	} else if (score >= 10) {
+		level = 2;
+	} else if (score >= 5) {
+		level = 1;
+	} else {
+		level = 0;
+	}
+	self->level = level;
+	if (self->level == 0) {
+		self->speed = 4;
+	} else if (self->level == 1) {
+		self->speed = 6;
+	} else if (self->level == 2) {
+		self->speed = 8;
+	} else if (self->level == 3) {
+		self->speed = 10;
+	}
+}
+
+extern "C" void func_ov128_020db128(Object340 *self)
+{
+	self->func_ov128_020dadf0();
+	((Object340_View *)self)->state = 0;
+	s32 count = data_ov128_02104384 != NULL ? data_ov128_02104384[39] : 0;
+	if (count >= 3) {
+		count = 3;
+	}
+	func_ov128_020bfdc8();
+	data_ov128_020fe5c0 = 1;
+	((Object340_View *)self)->rounds = count;
+}

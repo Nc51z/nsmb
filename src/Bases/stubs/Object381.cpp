@@ -310,7 +310,7 @@ void Object381::func_ov129_020cfa7c()
 
 void Object381::func_ov129_020cff64(u32 arg0, u32 arg1)
 {
-	this->func_ov129_020cd880(arg0, arg1);
+	this->func_ov129_020cd880();
 	this->func_ov129_020cf670();
 	this->func_ov129_020cf814();
 	if (this->_957 != 0 && this->_97c != 0) {
@@ -411,7 +411,7 @@ void Object381::func_ov129_020cd284()
 	}
 }
 
-void Object381::func_ov129_020cd880(u32, u32)
+void Object381::func_ov129_020cd880()
 {
 	for (s32 i = 0; i < 0x18; i++) {
 		if (this->_41c[i]._24 != 0) {
@@ -652,4 +652,159 @@ extern "C" void func_ov129_020ce818(u8 *self, s32 i, s32 k)
 		self[i * 192 + k + 0x163] = 0;
 		state[k] = 0;
 	}
+}
+
+struct Object381_Sprite {
+	s32 x; // 0x00
+	s32 y; // 0x04
+	u8 _08[0x1d];
+	u8 active; // 0x25
+	u8 frame; // 0x26
+	u8 color; // 0x27
+	u8 _28;
+	u8 size; // 0x29
+	u8 _2a[0x2];
+};
+
+struct Object381_View_41c {
+	u8 _000[0x3dc];
+	s32 scroll; // 0x3dc
+	u8 _3e0[0x3c];
+	Object381_Sprite sprites[24]; // 0x41c
+};
+
+struct Object381_Marker {
+	u16 x; // 0x00
+	u16 y; // 0x02
+	u8 _04[0x5];
+	u8 active; // 0x09
+	u8 _0a[0x2];
+};
+
+struct Object381_View_3ec {
+	u8 _000[0x3dc];
+	s32 scroll; // 0x3dc
+	u8 _3e0[0xc];
+	Object381_Marker markers[4]; // 0x3ec
+};
+
+struct Object381_View_900 {
+	u8 _000[0x97c];
+	u16 timer; // 0x97c
+};
+
+extern s32 data_ov127_020b56ec[];
+extern s32 data_ov127_020b555c[];
+extern u8 data_ov129_02119138[];
+extern "C" void func_ov127_0209a024(s32, s32, s32, s32, s32);
+extern "C" void func_ov129_020b90e4(s32, s32, s32, s32, s32);
+extern "C" bool func_ov130_021232a8(s32);
+
+extern "C" void func_ov129_020c1400(void *);
+extern "C" void func_ov129_020cd120(Object381 *);
+extern "C" void func_ov129_020cdc18(Object381_View_3ec *);
+extern "C" void func_ov129_020cf518(Object381 *);
+extern "C" void func_ov129_020cd7f4(Object381_View_41c *);
+extern "C" void func_ov129_020ccf60(Object381 *);
+
+extern "C" void func_ov129_020cd7f4(Object381_View_41c *self)
+{
+	for (s32 i = 0; i < 24; i++) {
+		if (self->sprites[i].active != 0) {
+			func_ov127_0209a024(data_ov127_020b56ec[self->sprites[i].frame + self->sprites[i].color * 3 + self->sprites[i].size * 6],
+			    self->sprites[i].x >> 12, ((self->sprites[i].y - self->scroll) >> 12) - 224, -1, -1);
+		}
+	}
+}
+
+extern "C" void func_ov129_020cdc18(Object381_View_3ec *self)
+{
+	for (s32 i = 0; i < 4; i++) {
+		if (self->markers[i].active != 0) {
+			s32 y = self->markers[i].y - 224 - (self->scroll >> 12);
+			s32 x = self->markers[i].x;
+			func_ov129_020b90e4(i, x, y - 16, -1, -1);
+			func_ov127_0209a024(data_ov127_020b555c[i], x, y, -1, -1);
+		}
+	}
+}
+
+extern "C" void func_ov129_020ce788(u8 *self, s32 index)
+{
+	u8 *group = self + index * 192;
+	s32 count = 0;
+	s32 i = 0;
+	u8 *part = group;
+	for (; i < 2; i++, part++) {
+		if (part[0x160] != 0 && part[0x166] == 0) {
+			part[0x166] = 1;
+			group[0x178] = 4;
+			group[0x17b] = 3;
+			*(u16 *)(group + 0x14e) = 0;
+			*(s32 *)(group + 0xc8) = -0x1000;
+			group[0x17c] = 0;
+			*(u16 *)(group + 0x14c) = 0;
+			count++;
+		}
+	}
+	if (count != 0) {
+		func_ov130_021232a8(0xb9);
+	}
+}
+
+extern "C" void func_ov129_020cf298(u8 *self, s32 index)
+{
+	if ((self + index * 192)[0x17c] != data_ov129_02119138[(self + index * 192)[0x17b]] - 1) {
+		return;
+	}
+	(self + index * 192)[0x178] = 1;
+	(self + index * 192)[0x17b] = 1;
+	(self + index * 192)[0x17c] = 0;
+	*(u16 *)(self + index * 192 + 0x14c) = 0;
+}
+
+void Object381::func_ov129_020cf7bc()
+{
+	u8 *group = (u8 *)this;
+	for (s32 i = 0; i < 4; i++, group += 192) {
+		*(s32 *)(group + 0xc0) = 0;
+		*(s32 *)(group + 0xc4) = 0;
+		group[0x179] = 0;
+		group[0x17a] = 0;
+		for (s32 j = 0; j < 3; j++) {
+			(group + j)[0x160] = 0;
+			(group + j)[0x163] = 0;
+		}
+	}
+}
+
+extern "C" void func_ov129_020d00c8(Object381 *self)
+{
+	self->func_ov129_020cde54();
+	self->func_ov129_020cf670();
+	self->func_ov129_020cd880();
+	if (*((u8 *)self + 0x3e8) != 0) {
+		return;
+	}
+	((Object381_View_900 *)self)->timer++;
+	if (((Object381_View_900 *)self)->timer < 60) {
+		return;
+	}
+	func_ov127_020996ac(13);
+	*(s32 *)((u8 *)self + 0x978) = 2;
+	func_ov129_020cea10((u8 *)self);
+	self->func_ov129_020cd330();
+	self->func_ov129_020ccef0();
+}
+
+extern "C" bool func_ov129_020d0390(Object381 *self)
+{
+	func_ov129_020c1400((u8 *)self + 0x8c8);
+	self->func_ov129_020cde08();
+	func_ov129_020cd120(self);
+	func_ov129_020cdc18((Object381_View_3ec *)self);
+	func_ov129_020cf518(self);
+	func_ov129_020cd7f4((Object381_View_41c *)self);
+	func_ov129_020ccf60(self);
+	return true;
 }

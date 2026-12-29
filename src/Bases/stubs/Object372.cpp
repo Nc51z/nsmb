@@ -432,10 +432,8 @@ struct Unk_ov129_021197b8_Pair {
 
 	inline void operator=(const Unk_ov129_021197b8_Pair &other)
 	{
-		s32 y = other.b;
-		s32 x = other.a;
-		a = x;
-		b = y;
+		a = other.a;
+		b = other.b;
 	}
 };
 extern Unk_ov129_021197b8_Pair data_ov129_021197b8;
@@ -450,28 +448,30 @@ extern "C" void func_ov129_020d8738(u8 *self)
 	*(s32 *)(self + 0x1f10) = 0;
 	*(s32 *)(self + 0x1f14) = 0;
 	*(s16 *)(self + 0x1f26) = 1;
-	*(Unk_ov129_021197b8_Pair *)(self + 0x97c) = data_ov129_021197b8;
+	typedef void (Object372::*Func)();
+	*(Func *)(self + 0x97c) = *(Func *)&data_ov129_021197b8;
 }
 
+static inline u32 getSubObjChar372() { return 0x6600000; }
 extern "C" void func_ov129_020d87a0()
 {
-	u8 *dest = (u8 *)0x6600000 + 0x3000;
+	u8 *dest = (u8 *)getSubObjChar372() + 0x3000;
 	for (s32 i = 0; i < 4; i++) {
 		void *file = FS::loadExtFile(data_ov129_02115584[i]);
 		Nitro::func_02067258(file, dest);
-		FS::unloadFile(file);
 		dest += 0x400;
+		FS::unloadFile(file);
 	}
 }
 
 extern "C" void func_ov129_020d87f0()
 {
-	u8 *dest = (u8 *)0x6600000 + 0x3000;
+	u8 *dest = (u8 *)getSubObjChar372() + 0x3000;
 	for (s32 i = 0; i < 4; i++) {
 		void *file = FS::loadExtFile(data_ov129_02115574[i]);
 		Nitro::func_02067258(file, dest);
-		FS::unloadFile(file);
 		dest += 0x400;
+		FS::unloadFile(file);
 	}
 }
 
@@ -481,8 +481,9 @@ extern "C" void func_ov129_020d5ce8(Unk_ov129_020d59b0_Team *self, s32 number)
 	if (number == 0) {
 		return;
 	}
-	if (self->cards[index]._45 == 0) {
-		self->cards[index]._45 = 1;
+	Unk_ov129_020d59b0_Card *card = &self->cards[index];
+	if (card->_45 == 0) {
+		card->_45 = 1;
 	}
 }
 
@@ -558,4 +559,21 @@ extern "C" bool func_ov129_020d88d0(u8 *self)
 		func_ov129_020bc63c(&view->pieces[i]);
 	}
 	return true;
+}
+
+struct Unk_ov129_020d5d80_Item {
+	virtual void draw(Vec2_32 position);
+	u8 _04[0x44];
+};
+
+struct Unk_ov129_020d5d80_Self {
+	Unk_ov129_020d5d80_Item *items; // 0x00
+	Vec2_32 position; // 0x04
+};
+
+extern "C" void func_ov129_020d5d80(Unk_ov129_020d5d80_Self *self)
+{
+	for (s32 i = 4; i >= 0; i--) {
+		self->items[i].draw(self->position);
+	}
 }

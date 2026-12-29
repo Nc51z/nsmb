@@ -28,7 +28,7 @@ public:
 
 	void func_ov129_02114678();
 	void func_ov129_0211483c();
-	bool func_ov129_021147fc();
+	void func_ov129_021147fc();
 };
 NTR_SIZE_GUARD(Object376, 0x2c24);
 

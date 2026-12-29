@@ -660,3 +660,59 @@ extern "C" void func_ov128_020fa8ec(Object355 *self)
 		}
 	}
 }
+
+struct Object355_Sprite {
+	s32 x; // 0x00
+	s32 y; // 0x04
+	u8 _08[0x21];
+	u8 active; // 0x29
+	u8 frame; // 0x2a
+	u8 color; // 0x2b
+	u8 _2c;
+	u8 size; // 0x2d
+	u8 _2e[0x2];
+};
+
+struct Object355_View_2618 {
+	u8 _0000[0x25fc];
+	s32 scroll; // 0x25fc
+	u8 _2600[0x18];
+	Object355_Sprite sprites[24]; // 0x2618
+};
+
+extern s32 data_ov127_020b56ec[];
+extern u8 data_ov128_02100b88[];
+extern "C" void func_ov127_0209a024(s32, s32, s32, s32, s32);
+extern "C" void data_ov010_021232bc(s32);
+
+void Object355::func_ov128_020f8400()
+{
+	Object355_View_2618 *self = (Object355_View_2618 *)this;
+	for (s32 i = 0; i < 24; i++) {
+		if (self->sprites[i].active != 0) {
+			func_ov127_0209a024(data_ov127_020b56ec[self->sprites[i].frame + self->sprites[i].color * 3 + self->sprites[i].size * 6],
+			    self->sprites[i].x >> 12, ((self->sprites[i].y - self->scroll) >> 12) - 224, -1, -1);
+		}
+	}
+}
+
+void Object355::func_ov128_020f8a14()
+{
+	u8 *self = (u8 *)this;
+	self[0x2608] = 1;
+	self[0x2609] = 1;
+	*(u16 *)(self + 0x2604) = 3;
+	*(u16 *)(self + 0x2606) = 0;
+	data_ov010_021232bc(22);
+}
+
+extern "C" void func_ov128_020f9ec8(u8 *self, s32 index)
+{
+	if ((self + index * 192)[0x25dc] != data_ov128_02100b88[(self + index * 192)[0x25db]] - 1) {
+		return;
+	}
+	(self + index * 192)[0x25d8] = 1;
+	(self + index * 192)[0x25db] = 1;
+	(self + index * 192)[0x25dc] = 0;
+	*(u16 *)(self + index * 192 + 0x25ac) = 0;
+}

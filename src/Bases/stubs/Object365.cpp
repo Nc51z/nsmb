@@ -526,3 +526,224 @@ void Object365::func_ov129_020dc4a8()
 	}
 	self[0x109a] = 0;
 }
+
+struct Object365_Timer {
+	u16 time; // 0x00
+	u8 _02[0x3];
+	u8 _05; // 0x05
+	u8 _06[0x3];
+	u8 _09; // 0x09
+	u8 _0a[0x16];
+};
+
+struct Object365_View_220 {
+	u8 _000[0x220];
+	Object365_Timer timers[1]; // 0x220
+};
+
+extern "C" void func_ov129_020de1e4(Object365_View_220 *self, s32 index)
+{
+	if (self->timers[index].time != 0) {
+		self->timers[index].time--;
+		if ((s16)self->timers[index].time < 0) {
+			self->timers[index].time = 0;
+		}
+		return;
+	}
+	self->timers[index]._05 = 1;
+	self->timers[index]._09 = 1;
+}
+
+struct Object365_Shake {
+	u8 _0000[0x1090];
+	u16 timer; // 0x1090
+};
+
+struct Object365_Offset {
+	u16 x; // 0x00
+	u16 y; // 0x02
+	u8 _04;
+	u8 _05; // 0x05
+	u8 _06[0x2];
+};
+
+struct Object365_View_1060 {
+	u8 _0000[0x1060];
+	Object365_Offset offsets[6]; // 0x1060
+	u8 _1090[0x7];
+	u8 level; // 0x1097
+};
+
+
+struct Object365_Spark {
+	s32 x; // 0x00
+	s32 y; // 0x04
+	s32 speed; // 0x08
+	u8 _0c[0x4];
+	u8 active; // 0x10
+	u8 visible; // 0x11
+	u8 _12; // 0x12
+	u8 kind; // 0x13
+	u8 _14; // 0x14
+	u8 _15; // 0x15
+	u8 _16[0x2];
+};
+
+struct Object365_View_ec0 {
+	u8 _000[0xec0];
+	Object365_Spark sparks[16]; // 0xec0
+};
+
+struct Object365_Slot {
+	u16 timer; // 0x00
+	u8 _02[0x1a];
+};
+
+struct Object365_View_eb6 {
+	u8 _000[0xeb6];
+	Object365_Slot slots[1]; // 0xeb6
+};
+
+struct Object365_Ghost {
+	s32 x; // 0x00
+	s32 y; // 0x04
+	u8 active; // 0x08
+	u8 _09; // 0x09
+	u8 _0a[0x6];
+	s32 _10; // 0x10
+	u16 _14; // 0x14
+	u16 _16; // 0x16
+};
+
+struct Object365_View_a1c {
+	u8 _000[0xa10];
+	Object365_Ghost ghosts[32]; // 0xa10
+};
+
+struct Object365_Point {
+	s32 x; // 0x00
+	u8 _04[0x1c];
+};
+
+struct Object365_View_710 {
+	u8 _000[0x710];
+	Object365_Point points[1]; // 0x710
+};
+
+
+extern "C" void func_ov129_020de44c(Object365 *);
+extern "C" void func_ov129_020bc9b0(void *);
+extern "C" void func_ov129_020c06dc(void *);
+extern "C" void func_ov129_020ddb80(Object365 *);
+extern "C" void func_ov129_020dc4ec(Object365 *);
+extern "C" void func_ov129_020dcc20(Object365 *);
+extern "C" void func_ov129_020dc76c(Object365 *);
+extern "C" void func_ov129_020dd110(Object365 *);
+extern "C" void func_ov129_020dd370(Object365 *);
+extern s32 data_ov129_02115720[];
+extern "C" void func_02023b80(s32, s32);
+
+void Object365::func_ov129_020dbcd4()
+{
+	Object365_Shake *self = (Object365_Shake *)this;
+	if (self->timer == 0) {
+		return;
+	}
+	self->timer--;
+	s32 timer = self->timer;
+	s32 offset;
+	if (timer == 0) {
+		offset = 0;
+	} else {
+		s32 shift;
+		if (timer >= 48) {
+			offset = 2;
+			shift = 3;
+		} else if (timer >= 32) {
+			offset = 1;
+			shift = 3;
+		} else {
+			offset = 1;
+			shift = 2;
+		}
+		if (((timer >> shift) & 1) == 0) {
+			offset = -offset;
+		}
+	}
+	func_02023b80(0, offset);
+}
+
+extern "C" void func_ov129_020dbeec(Object365_View_1060 *self, s32 index)
+{
+	self->offsets[index]._05 = 1;
+	self->offsets[index].x = data_0208b4c8[self->level].x;
+	self->offsets[index].y = data_0208b4c8[self->level].y;
+	self->offsets[index].y -= 24;
+}
+
+extern "C" void func_ov129_020dc6cc(u8 *self, s32 x, s32 y, u8 kind)
+{
+	for (s32 i = 0; i < 16; i++) {
+		if ((self + i * 24)[0xed0] == 0) {
+			u8 *spark = self + i * 24;
+			spark[0xed0] = 1;
+			spark[0xed1] = 1;
+			*(s32 *)(spark + 0xec0) = x;
+			*(s32 *)(spark + 0xec4) = y;
+			*(s32 *)(spark + 0xec8) = -0x1000;
+			spark[0xed3] = kind;
+			*(u16 *)(spark + 0xecc) = 16;
+			spark[0xed2] = 0;
+			spark[0xed4] = 2;
+			spark[0xed5] = 0;
+			return;
+		}
+	}
+}
+
+extern "C" void func_ov129_020dc9f4(Object365_View_eb6 *self, s32 index)
+{
+	if (self->slots[index].timer != 0) {
+		self->slots[index].timer--;
+		return;
+	}
+	u8 *base = (u8 *)self + index * 28;
+	base[0xebb] = 3;
+	*(s32 *)(base + 0xeb0) = 0;
+	base[0xebc] = 1;
+	base[0xebd] = 0;
+	func_ov129_020de44c((Object365 *)self);
+}
+
+extern "C" void func_ov129_020dd30c(u8 *self, s32 index)
+{
+	for (s32 i = 0; i < 32; i++) {
+		if ((self + i * 24)[0xa24] == 0) {
+			u8 *ghost = self + i * 24;
+			ghost[0xa24] = 1;
+			ghost[0xa25] = 1;
+			*(s32 *)(ghost + 0xa10) = *(s32 *)(self + index * 32 + 0x710);
+			*(s32 *)(ghost + 0xa14) = *(s32 *)(self + index * 32 + 0x714);
+			*(u16 *)(ghost + 0xa20) = 0;
+			*(u16 *)(ghost + 0xa22) = 0;
+			return;
+		}
+	}
+}
+
+extern "C" bool func_ov129_020deabc(Object365 *self)
+{
+	func_ov129_020bc9b0((u8 *)self + 0x1fc);
+	func_ov129_020c06dc((u8 *)self + 0x100);
+	self->func_ov129_020dd0c4();
+	func_ov129_020dc138((u8 *)self);
+	func_ov129_020ddb80(self);
+	func_ov129_020dc4ec(self);
+	func_ov129_020dcc20(self);
+	func_ov129_020dc76c(self);
+	self->func_ov129_020dd240();
+	func_ov129_020dd110(self);
+	self->func_ov129_020dbf54();
+	func_ov129_020dd370(self);
+	return true;
+}

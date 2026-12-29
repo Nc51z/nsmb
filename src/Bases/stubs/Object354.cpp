@@ -572,7 +572,7 @@ void Object354::func_ov128_020ea0f4()
 	}
 }
 
-void Object354::func_ov128_020eb940(u32, u32)
+void Object354::func_ov128_020eb940()
 {
 	for (s32 i = 0; i < 0x10; i++) {
 		if (this->_2520[i]._17 != 0) {
@@ -652,4 +652,198 @@ extern "C" void func_ov128_020ea444(u8 *self)
 			func_ov128_020ea3ac(self, i);
 		}
 	}
+}
+
+struct Object354_Entry {
+	u8 _00[0x8];
+	s32 _08; // 0x08
+	s32 _0c; // 0x0c
+	u8 _10[0x5];
+	u8 _15; // 0x15
+	u8 _16; // 0x16
+	u8 _17[0x5];
+};
+
+struct Object354_View_2a8c {
+	u8 _0000[0x2a8c];
+	Object354_Entry entries[1]; // 0x2a8c
+};
+
+struct Object354_View_2ad6 {
+	u8 _0000[0x2ad6];
+	u16 timer; // 0x2ad6
+};
+
+extern s32 data_ov128_0210245c[];
+extern s32 data_ov128_02101590[];
+extern s32 data_ov128_02103088[];
+extern s32 data_ov127_020b2e34;
+extern MGSprite *data_ov127_020b45e0[];
+extern "C" void func_ov127_02099e54(s32, s32, s32, s32);
+extern "C" void func_ov128_020ebc34(Object354 *);
+extern "C" void func_ov128_020ea958(Object354 *);
+extern "C" void func_ov128_020ea8e0(Object354 *);
+
+extern "C" void func_ov128_020e9348(Object354_View_2a8c *self, u32 index)
+{
+	self->entries[index]._08 = 0;
+	self->entries[index]._0c = 0;
+	self->entries[index]._16 = 0;
+	void *file = FS::loadExtFile(0xd909);
+	Nitro::func_02067258(file, (void *)0x6400000);
+	self->entries[index]._15 = 7;
+	FS::unloadFile(file);
+}
+
+extern "C" void func_ov128_020ec238(Object354 *self)
+{
+	self->func_ov128_020ea0f4();
+	self->func_ov128_020e9be4();
+	self->func_ov128_020eb940();
+}
+
+void Object354::func_ov128_020e9184()
+{
+	if (this->_2aa2 != 0) {
+		s32 x = this->_2a8c >> 12;
+		s32 y = this->_2a90 >> 12;
+		s32 index = this->_2aa3;
+		if (this->_2aa4 != 0) {
+			index += 4;
+		}
+		func_ov127_02099ea8(this->_2aa1 == 8 ? data_ov128_0210245c[index] : data_ov128_02101590[index], x, y, -1, -1);
+	}
+}
+
+void Object354::func_ov128_020e9c20()
+{
+	if (*((u8 *)this + 0x2a79) == 0) {
+		return;
+	}
+	func_ov130_02125c28(0, data_ov127_020b45e0[this->_2a60[0]._18], this->_2a60[0]._00 >> 12,
+	    this->_2a60[0]._04 >> 12, -1, 0, 0x1000, 0x1000, *(u16 *)((u8 *)this + 0x2a70), -1);
+}
+
+void Object354::func_ov128_020ea1ac()
+{
+	for (s32 i = 0; i < 16; i++) {
+		if (this->_2920[i]._11 != 0) {
+			s32 y = this->_2920[i]._04 >> 12;
+			s32 x = this->_2920[i]._00 >> 12;
+			if (y <= 8) {
+				y = 8;
+			}
+			if (y >= 184) {
+				y = 184;
+			}
+			func_ov127_02099e54(data_ov128_02103088[this->_2920[i]._12 + 1], x, y, 0);
+		}
+	}
+}
+
+void Object354::func_ov128_020ea594(u32 index)
+{
+	for (s32 i = 0; i < 16; i++) {
+		if (this->_2820[i]._0d == 0) {
+			this->_2820[i]._00 = this->_2520[index]._00;
+			this->_2820[i]._04 = this->_2520[index]._04;
+			this->_2820[i]._08 = 0;
+			this->_2820[i]._0c = 0;
+			this->_2820[i]._0d = 1;
+			this->_2820[i]._0e = 1;
+			return;
+		}
+	}
+}
+
+void Object354::func_ov128_020ea78c()
+{
+	for (s32 i = 0; i < 16; i++) {
+		if (this->_2760[i]._0a != 0) {
+			s32 y = this->_2760[i]._04 >> 12;
+			s32 x = this->_2760[i]._00 >> 12;
+			if (y <= 8) {
+				y = 8;
+			}
+			if (y >= 184) {
+				y = 184;
+			}
+			func_ov127_02099dc8(data_ov127_020b2e34, x, y, -1, -1);
+		}
+	}
+}
+
+extern "C" void func_ov128_020ea870(Object354 *self, u32 index)
+{
+	for (s32 i = 0; i < 16; i++) {
+		if (self->_2760[i]._09 == 0) {
+			self->_2760[i]._09 = 1;
+			self->_2760[i]._0a = 1;
+			self->_2760[i]._00 = self->_2520[index]._00;
+			self->_2760[i]._04 = self->_2520[index]._04 - 0x18000;
+			self->_2760[i]._08 = 96;
+			return;
+		}
+	}
+}
+
+extern "C" void func_ov128_020ea8e0(Object354 *self)
+{
+	if (self->_2ae0 != 0) {
+		return;
+	}
+	s32 count = 0;
+	for (s32 i = 0; i < 16; i++) {
+		if (self->_2520[i]._17 != 0) {
+			if (self->_2520[i]._18 <= 2) {
+				count++;
+				break;
+			}
+		}
+	}
+	if (count == 0) {
+		func_ov127_020996ac(13);
+		self->_2ae0++;
+	}
+}
+
+extern "C" void func_ov128_020eb82c(Object354 *self, u32 index)
+{
+	self->_2520[index]._1a = 1;
+	self->_2520[index]._0e = 0x60;
+	self->_2520[index]._19 = 0;
+	self->_2520[index]._18 = 1;
+	*(s32 *)((u8 *)self + 0x2528 + index * 0x24) = 0xc00;
+	u8 level = self->_2520[index]._1f;
+	if (level == 0) {
+		return;
+	}
+	if (level == 8) {
+		*(s32 *)((u8 *)self + 0x2528 + index * 0x24) -= 0x200;
+	} else {
+		*(s32 *)((u8 *)self + 0x2528 + index * 0x24) += (level - 1) << 9;
+	}
+}
+
+extern "C" void func_ov128_020ec1ac(Object354 *self)
+{
+	Object354_View_2ad6 *view = (Object354_View_2ad6 *)self;
+	if (view->timer != 0) {
+		view->timer--;
+		if (view->timer == 0) {
+			func_ov127_020996ac(14);
+			if (*((u8 *)self + 0xb3) == 0) {
+				*((u8 *)self + 0xb2) = 1;
+				*((u8 *)self + 0xb3) = 1;
+				*(u16 *)((u8 *)self + 0xb0) = 0;
+			}
+		}
+	}
+	self->func_ov128_020ea674();
+	func_ov128_020ebc34(self);
+	self->func_ov128_020eb940();
+	func_ov128_020ea8e0(self);
+	self->func_ov128_020ea718();
+	self->func_ov128_020e9a18();
+	func_ov128_020ea958(self);
 }

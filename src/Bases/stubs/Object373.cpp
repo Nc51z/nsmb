@@ -94,13 +94,13 @@ ObjectProfile Object373_Profile = { Object373::create, 373, 373 };
 
 // small wrappers
 extern "C" void func_ov129_020bcec4(s32, s32, s32);
-extern "C" void func_ov129_02102a48(s32, s32, s32);
+extern "C" void func_ov129_02102a48(Unk_ov129_02102aa0 *, const Vec2_32 *, s32);
 extern "C" void func_ov129_02102c3c(u8 *self);
 
 extern "C" void func_ov129_02102c3c(u8 *self)
 {
 	func_ov129_020bcec4((s32)self, (s32)(self + 0x68), 0x10);
-	func_ov129_02102a48((s32)self, (s32)(self + 0x74), 0x10);
+	func_ov129_02102a48((Unk_ov129_02102aa0 *)self, (const Vec2_32 *)(self + 0x74), 0x10);
 }
 
 Unk_ov129_02102f54::~Unk_ov129_02102f54()
@@ -215,4 +215,95 @@ extern "C" bool func_ov129_0210252c(u8 *self)
 	}
 	func_ov129_02102478(self);
 	return true;
+}
+
+struct Unk_ov129_02102e70 {
+	u8 _00[0x4];
+	Vec2_32 _04; // 0x04
+	u8 _10[0x34];
+	s32 _44; // 0x44
+	u8 _48[0x38];
+	Vec2_32 _80; // 0x80
+};
+
+struct Object373_View_57ac {
+	u8 _0000[0x57ac];
+	s32 matched[4][4]; // 0x57ac
+};
+
+extern Vec2_32 data_ov129_0211b370;
+extern "C" void func_ov129_020c13b4(void *);
+extern "C" void func_ov129_020c1400(void *);
+extern "C" void func_ov127_0209dc5c(void *);
+extern "C" void func_ov127_0209e8bc(void *);
+extern "C" void func_ov129_02102050(Object373 *);
+extern "C" void func_ov129_02102384(Object373 *);
+extern "C" void func_ov129_021021d4(Object373 *);
+
+extern "C" bool func_ov129_02100778(Object373_View_57ac *self, s32 index)
+{
+	if (func_ov129_021008dc((Unk_ov129_021008a8_View *)self, index) > 0) {
+		return false;
+	}
+	for (s32 i = 0; i < 4; i++) {
+		if (self->matched[index][i] != 0) {
+			return false;
+		}
+	}
+	return true;
+}
+
+extern "C" s32 func_ov129_021008a8(Object373_View_57ac *self, s32 index)
+{
+	s32 count = 0;
+	for (s32 i = 0; i < 4; i++) {
+		if (self->matched[index][i] != 0) {
+			count++;
+		}
+	}
+	return count;
+}
+
+extern "C" Vec2_32 func_ov129_02100a78(void *, s32 index)
+{
+	return Vec2_32((index * 48 + 56) << 12, 0x68000);
+}
+
+extern "C" void func_ov129_02100c34(Object373 *self)
+{
+	func_ov127_020996ac(0x18);
+	for (s32 i = 0; i < 4; i++) {
+		(&self->_5884)[i + 1] = 0;
+	}
+	self->_5920 = *(Object373::StateFunc *)&data_ov129_0211b370;
+	func_ov129_020c13b4((u8 *)self + 0x588c);
+}
+
+extern "C" bool func_ov129_02102428(Object373 *self)
+{
+	func_ov127_0209dc5c(&self->_0c0);
+	func_ov127_0209e8bc(&self->_97c);
+	func_ov129_020c1400((u8 *)self + 0x588c);
+	func_ov129_02102050(self);
+	func_ov129_02102384(self);
+	func_ov129_021021d4(self);
+	return true;
+}
+
+extern "C" void func_ov129_02102a48(Unk_ov129_02102aa0 *self, const Vec2_32 *target, s32 frames)
+{
+	self->_0a0 = target->x;
+	self->_0a4 = target->y;
+	self->_08c = frames;
+	s32 dy = (self->_0a4 - self->_088) / self->_08c;
+	self->_094 = (self->_0a0 - self->_084) / self->_08c;
+	self->_098 = dy;
+}
+
+extern "C" Vec2_32 func_ov129_02102e70(const Unk_ov129_02102e70 *self)
+{
+	if (self->_44 == data_020887f0) {
+		return self->_04;
+	}
+	return self->_80;
 }

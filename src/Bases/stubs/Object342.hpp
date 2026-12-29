@@ -199,10 +199,10 @@ public:
 	void func_ov128_020dcdc0();
 	void func_ov128_020dfd08(u32);
 	void func_ov128_020dec7c(u32);
-	bool func_ov128_020dec10(u32);
+	void func_ov128_020dec10(u32);
 	bool func_ov128_020deda4(u32);
 	void func_ov128_020dd1f8();
-	bool func_ov128_020dd18c();
+	void func_ov128_020dd18c();
 	void func_ov128_020ddd6c();
 
 	void func_ov128_020dcc94();
