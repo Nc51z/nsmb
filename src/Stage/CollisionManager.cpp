@@ -48,7 +48,6 @@ void func_020222ec(s32, s32, s32);
 }
 void func_02022b64(u32, Vec3_32 *);
 void func_02020300(u32, u32);
-void func_ov000_020af30c(u32, u32, u32, u32, u32);
 
 // Heights of the slopes, by kind of tile
 struct SlopeTile {
@@ -68,6 +67,11 @@ extern const s32 data_ov000_020c272c[][2];
 extern const s32 data_ov000_020c27c4[][2];
 extern const SlopeTile data_ov000_020c29d8[];
 extern const s32 data_ov000_020c2ba0[][6];
+extern u16 data_ov000_020c7010[][2]; // tiles of the pipes
+extern u16 data_ov000_020c7020[][2];
+extern u16 data_ov000_020c7030[][2];
+extern u16 data_ov000_020c7040[][2];
+extern s32 data_ov000_020c7050[];
 extern u16 data_ov000_020c7080[][2];
 extern u16 data_ov000_020c70e0[][2];
 extern u16 data_ov000_020c7100[][2];
@@ -88,6 +92,11 @@ static inline s32 fixedMul(s64 a, s32 b)
 	return (s32)((a * b + 0x800) >> 12);
 }
 
+static inline StageLayout *getLayout()
+{
+	return (StageLayout *)data_ov000_020cad40;
+}
+
 static inline CollisionManagerImpl *getImpl(CollisionManager *manager)
 {
 	return (CollisionManagerImpl *)manager;
@@ -101,6 +110,24 @@ static inline u16 toTile(s32 value)
 extern "C" void func_ov000_020a489c()
 {
 	data_ov000_020cab14 = data_02088bd8;
+}
+
+static inline void placeTile(s32 x, s32 y, s32 id)
+{
+	getLayout()->setTile(x, y, id, 0);
+}
+
+// Draws the two halves of a part of a wide pipe
+static inline void placeHorizontal(TilePipe *pipe, s32 y, s32 id)
+{
+	getLayout()->setTile(pipe->x, y, id, 0);
+	getLayout()->setTile(pipe->x, y + 16, id + 1, 0);
+}
+
+static inline void placeVertical(TilePipe *pipe, s32 x, s32 id)
+{
+	getLayout()->setTile(x, pipe->y, id, 0);
+	getLayout()->setTile(x + 16, pipe->y, id + 1, 0);
 }
 
 // Whether the tile is an unused block
@@ -180,7 +207,7 @@ extern "C" void func_ov000_020a4aa4(TilePipe *pipe)
 	} else {
 		id = data_ov000_020c70e0[index][1];
 	}
-	func_ov000_020af30c(data_ov000_020cad40, pipe->x, y, id, 0);
+	getLayout()->setTile(pipe->x, y, id, 0);
 }
 
 extern "C" BOOL func_ov000_020a4b50(TilePipe *pipe)
@@ -196,15 +223,78 @@ extern "C" BOOL func_ov000_020a4b50(TilePipe *pipe)
 		}
 	}
 	if (pipe->length == 0 && (pipe->shape == 46 || pipe->shape == 48)) {
-		func_ov000_020af30c(data_ov000_020cad40, pipe->x, pipe->y, 126, 0);
+		getLayout()->setTile(pipe->x, pipe->y, 126, 0);
 		return TRUE;
 	}
 	while (pipe->length > 1) {
-		func_ov000_020af30c(data_ov000_020cad40, pipe->x, pipe->y, 122, 0);
+		getLayout()->setTile(pipe->x, pipe->y, 122, 0);
 		pipe->x += 16;
 		pipe->length--;
 	}
 	return FALSE;
+}
+
+extern "C" BOOL func_ov000_020a4c54(TilePipe *pipe)
+{
+	u16 x = pipe->x;
+	u16 y = pipe->y;
+	u16 index = pipe->shape - 46;
+	u32 tile = func_ov000_020a9cf4(x, y);
+	if (tile != 0) {
+		if (!(tile & 0x1000000)) {
+			if ((pipe->shape == 46 || pipe->shape == 48) && pipe->length != 0) {
+				pipe->x += 16;
+				return FALSE;
+			}
+			return TRUE;
+		}
+		u32 kind = tile & 0x1f;
+		if (kind != 24 && kind != 26 && kind != 29) {
+			if (pipe->length == 0) {
+				return TRUE;
+			}
+			pipe->x += 16;
+			x = pipe->x;
+			func_ov000_020a9cf4(x, y);
+			u16 id;
+			if (pipe->length == 1) {
+				id = 126;
+			} else {
+				id = 122;
+			}
+			id = func_ov000_020a5af8(pipe, id);
+			getLayout()->setTile(x, y, id, 0);
+			pipe->x += 16;
+			pipe->length--;
+			return pipe->length <= 0 ? TRUE : FALSE;
+		}
+	}
+	u16 id;
+	if (pipe->length == 0) {
+		if (pipe->shape == 47 || pipe->shape == 49) {
+			if (tile & 0x20) {
+				id = 115;
+			} else {
+				id = 125;
+			}
+		} else {
+			if (tile & 0x20) {
+				id = 116;
+			} else {
+				id = 126;
+			}
+		}
+	} else {
+		if (tile & 0x20) {
+			id = data_ov000_020c7030[index][0];
+		} else {
+			id = data_ov000_020c7030[index][1];
+		}
+	}
+	getLayout()->setTile(x, y, id, 0);
+	pipe->x += 16;
+	pipe->length--;
+	return pipe->length < 0 ? TRUE : FALSE;
 }
 
 extern "C" void func_ov000_020a4e3c(TilePipe *pipe)
@@ -227,19 +317,82 @@ extern "C" void func_ov000_020a4e3c(TilePipe *pipe)
 	} else {
 		id = data_ov000_020c7134[index][1];
 	}
-	func_ov000_020af30c(data_ov000_020cad40, x, pipe->y, id, 0);
+	getLayout()->setTile(x, pipe->y, id, 0);
 }
 
 extern "C" BOOL func_ov000_020a4ee8(TilePipe *pipe)
 {
 	u16 x = pipe->x;
 	while (pipe->length > 1) {
-		u32 id = (func_ov000_020a9cf4(x, pipe->y) & 0x20) ? 117 : 121;
-		func_ov000_020af30c(data_ov000_020cad40, x, pipe->y, id, 0);
+		u16 id;
+		if (func_ov000_020a9cf4(x, pipe->y) & 0x20) {
+			id = 117;
+		} else {
+			id = 121;
+		}
+		getLayout()->setTile(x, pipe->y, id, 0);
 		pipe->y += 16;
 		pipe->length--;
 	}
 	return FALSE;
+}
+
+extern "C" BOOL func_ov000_020a4f7c(TilePipe *pipe)
+{
+	u16 x = pipe->x;
+	u16 y = pipe->y;
+	u16 index = pipe->shape - 38;
+	u32 tile = func_ov000_020a9cf4(x, y);
+	if (tile != 0) {
+		if (!(tile & 0x1000000)) {
+			return TRUE;
+		}
+		u32 kind = tile & 0x1f;
+		if (kind != 16 && kind != 24 && kind != 28) {
+			if (pipe->length == 0) {
+				return TRUE;
+			}
+			pipe->y += 16;
+			y = pipe->y;
+			func_ov000_020a9cf4(x, y);
+			u16 id;
+			if (pipe->length == 1) {
+				id = 124;
+			} else {
+				id = 121;
+			}
+			getLayout()->setTile(x, y, id, 0);
+			pipe->y += 16;
+			pipe->length--;
+			return pipe->length <= 0 ? TRUE : FALSE;
+		}
+	}
+	u16 id;
+	if (pipe->length == 0) {
+		if (pipe->shape == 39 || pipe->shape == 41) {
+			if (tile & 0x20) {
+				id = 114;
+			} else {
+				id = 124;
+			}
+		} else {
+			if (tile & 0x20) {
+				id = data_ov000_020c7040[index][0];
+			} else {
+				id = data_ov000_020c7040[index][1];
+			}
+		}
+	} else {
+		if (tile & 0x20) {
+			id = data_ov000_020c7040[index][0];
+		} else {
+			id = data_ov000_020c7040[index][1];
+		}
+	}
+	getLayout()->setTile(x, y, id, 0);
+	pipe->y += 16;
+	pipe->length--;
+	return pipe->length <= 0 ? TRUE : FALSE;
 }
 
 extern "C" void func_ov000_020a5130(TilePipe *pipe)
@@ -263,8 +416,104 @@ extern "C" void func_ov000_020a5130(TilePipe *pipe)
 		id = data_ov000_020c7080[index][1];
 	}
 	id = func_ov000_020a5af8(pipe, id);
-	func_ov000_020af30c(data_ov000_020cad40, pipe->x, y, id, 0);
-	func_ov000_020af30c(data_ov000_020cad40, pipe->x, (u16)(y + 16), (u16)(id + 1), 0);
+	getLayout()->setTile(pipe->x, y, id, 0);
+	getLayout()->setTile(pipe->x, y + 16, id + 1, 0);
+}
+
+extern "C" BOOL func_ov000_020a521c(TilePipe *pipe)
+{
+	u16 y = pipe->y;
+	u16 id;
+	u32 tile = func_ov000_020a9cf4(pipe->x, y);
+	if (tile != 0) {
+		if (!(tile & 0x1000000)) {
+			return TRUE;
+		}
+		u32 kind = tile & 0x1f;
+		if (kind != 8 && kind != 10 && kind != 12) {
+			return TRUE;
+		}
+	}
+	if (pipe->length == 0) {
+		id = func_ov000_020a5af8(pipe, 47);
+		if (pipe->shape == 21 || pipe->shape == 23) {
+			placeHorizontal(pipe, y, id);
+			return TRUE;
+		}
+	}
+	id = func_ov000_020a5af8(pipe, 45);
+	while (pipe->length > 1) {
+		placeHorizontal(pipe, y, id);
+		pipe->x += 16;
+		pipe->length--;
+	}
+	return FALSE;
+}
+
+extern "C" BOOL func_ov000_020a53b4(TilePipe *pipe)
+{
+	u16 x = pipe->x;
+	u16 y = pipe->y;
+	u16 index = pipe->shape - 21;
+	u32 tile = func_ov000_020a9cf4(x, y);
+	if (tile != 0) {
+		if (!(tile & 0x1000000)) {
+			if ((pipe->shape == 21 || pipe->shape == 23) && pipe->length != 0) {
+				pipe->x += 16;
+				return FALSE;
+			}
+			return TRUE;
+		}
+		u32 kind = tile & 0x1f;
+		if (kind != 8 && kind != 10 && kind != 12) {
+			if (pipe->length == 0) {
+				return TRUE;
+			}
+			pipe->x += 16;
+			x = pipe->x;
+			func_ov000_020a9cf4(x, y);
+			u16 id;
+			if (pipe->length == 1) {
+				id = 47;
+			} else {
+				id = 45;
+			}
+			id = func_ov000_020a5af8(pipe, id);
+			getLayout()->setTile(x, y, id, 0);
+			getLayout()->setTile(x, y + 16, id + 1, 0);
+			pipe->x += 16;
+			pipe->length--;
+			return pipe->length <= 0 ? TRUE : FALSE;
+		}
+	}
+	u16 id;
+	if (pipe->length == 0) {
+		if (pipe->shape == 22 || pipe->shape == 24) {
+			if (tile & 0x20) {
+				id = 25;
+			} else {
+				id = 43;
+			}
+		} else {
+			if (tile & 0x20) {
+				id = 27;
+			} else {
+				id = 47;
+			}
+		}
+	} else {
+		if (tile & 0x20) {
+			id = data_ov000_020c7010[index][0];
+		} else {
+			id = data_ov000_020c7010[index][1];
+		}
+	}
+	id = func_ov000_020a5af8(pipe, id);
+	getLayout()->setTile(x, y, id, 0);
+	getLayout()->setTile(x, y + 16, id + 1, 0);
+	pipe->x += 16;
+	pipe->length--;
+	return pipe->length < 0 ? TRUE : FALSE;
 }
 
 extern "C" void func_ov000_020a5610(TilePipe *pipe)
@@ -288,13 +537,8 @@ extern "C" void func_ov000_020a5610(TilePipe *pipe)
 		id = data_ov000_020c7100[index][1];
 	}
 	id = func_ov000_020a5af8(pipe, id);
-	func_ov000_020af30c(data_ov000_020cad40, x, pipe->y, id, 0);
-	func_ov000_020af30c(data_ov000_020cad40, (u16)(x + 16), pipe->y, (u16)(id + 1), 0);
-}
-
-static inline void placeTile(u32 x, u32 y, u32 id)
-{
-	func_ov000_020af30c(data_ov000_020cad40, (u16)x, (u16)y, (u16)id, 0);
+	getLayout()->setTile(x, pipe->y, id, 0);
+	getLayout()->setTile(x + 16, pipe->y, id + 1, 0);
 }
 
 extern "C" BOOL func_ov000_020a56f8(TilePipe *pipe)
@@ -307,12 +551,91 @@ extern "C" BOOL func_ov000_020a56f8(TilePipe *pipe)
 		} else {
 			id = func_ov000_020a5af8(pipe, 37);
 		}
-		placeTile(x, pipe->y, id);
-		placeTile(x + 16, pipe->y, id + 1);
+		placeVertical(pipe, x, id);
 		pipe->y += 16;
 		pipe->length--;
 	}
 	return FALSE;
+}
+
+extern "C" BOOL func_ov000_020a57dc(TilePipe *pipe)
+{
+	u16 x = pipe->x;
+	u16 y = pipe->y;
+	if (pipe->shape == 14 || pipe->shape == 16) {
+		if (pipe->length >= 1) {
+			pipe->y += 16;
+		}
+		if (pipe->length == 1) {
+			u16 id = func_ov000_020a5af8(pipe, 39);
+			getLayout()->setTile(x, y + 16, id, 0);
+			x += 16;
+			y += 16;
+			getLayout()->setTile(x, y, id + 1, 0);
+			return TRUE;
+		}
+	}
+	y = pipe->y;
+	u16 index = pipe->shape - 13;
+	u32 tile = func_ov000_020a9cf4(x, y);
+	if (tile != 0) {
+		if (!(tile & 0x1000000)) {
+			if ((pipe->shape == 14 || pipe->shape == 16) && pipe->length != 0) {
+				pipe->y += 16;
+				return FALSE;
+			}
+			return TRUE;
+		}
+		u32 kind = tile & 0x1f;
+		if (kind != 0 && kind != 2 && kind != 4) {
+			if (pipe->length == 0) {
+				return TRUE;
+			}
+			pipe->y += 16;
+			y = pipe->y;
+			func_ov000_020a9cf4(x, y);
+			u16 id;
+			if (pipe->length == 1) {
+				id = 39;
+			} else {
+				id = 37;
+			}
+			id = func_ov000_020a5af8(pipe, id);
+			getLayout()->setTile(x, y, id, 0);
+			getLayout()->setTile(x + 16, y, id + 1, 0);
+			pipe->y += 16;
+			pipe->length--;
+			return pipe->length <= 0 ? TRUE : FALSE;
+		}
+	}
+	u16 id;
+	if (pipe->length == 0) {
+		if (pipe->shape == 14 || pipe->shape == 16) {
+			if (tile & 0x20) {
+				id = 23;
+			} else {
+				id = 39;
+			}
+		} else {
+			if (tile & 0x20) {
+				id = data_ov000_020c7020[index][0];
+			} else {
+				id = data_ov000_020c7020[index][1];
+			}
+		}
+	} else {
+		if (tile & 0x20) {
+			id = data_ov000_020c7020[index][0];
+		} else {
+			id = data_ov000_020c7020[index][1];
+		}
+	}
+	id = func_ov000_020a5af8(pipe, id);
+	getLayout()->setTile(x, y, id, 0);
+	getLayout()->setTile(x + 16, y, id + 1, 0);
+	pipe->y += 16;
+	pipe->length--;
+	return pipe->length <= 0 ? TRUE : FALSE;
 }
 
 extern "C" u16 func_ov000_020a5af8(TilePipe *pipe, u16 id)
@@ -401,6 +724,87 @@ extern "C" s32 func_ov000_020a5b28(u32 tile, s32 x, s32 y, u8 direction, s8 play
 		return -1;
 	}
 	return data_ov000_020c7168[hit.result & 0x1f];
+}
+
+static inline bool isPipePart(u32 kind)
+{
+	return kind == 24 || kind == 26 || kind == 29;
+}
+
+// Breaks a horizontal pipe that comes out of a wall
+extern "C" void func_ov000_020a5cbc(TileHit *hit)
+{
+	u16 count;
+	u16 x;
+	u16 y;
+	u32 tile;
+	u16 end;
+	u32 kind;
+	u16 start;
+	u32 first;
+	if (hit->direction == 2 || hit->direction == 3) {
+		hit->result = 50;
+		return;
+	}
+	tile = hit->tile;
+	kind = tile & 0x1f;
+	if (kind == 24) {
+		hit->direction = 0;
+	}
+	if (kind == 26) {
+		hit->direction = 1;
+	}
+	kind = (u16)kind;
+	x = hit->x;
+	y = hit->y;
+	while ((tile & 0x1000000) && (kind == 24 || kind == 26 || kind == 29)) {
+		x -= 16;
+		tile = func_ov000_020a9cf4(x, y);
+		kind = tile & 0x1f;
+	}
+	x += 16;
+	tile = func_ov000_020a9cf4(x, y);
+	end = x;
+	first = tile & 0x1f;
+	count = 0;
+	do {
+		if (!(tile & 0x20)) {
+			if (count == 0) {
+				start = end;
+			}
+			count++;
+		}
+		end += 16;
+		tile = func_ov000_020a9cf4(end, y);
+		kind = tile & 0x1f;
+	} while ((tile & 0x1000000) && (kind == 24 || kind == 26 || kind == 29));
+	if (count == 0) {
+		hit->result = 50;
+		return;
+	}
+	if (first == 24 && kind == 26) {
+		if (hit->direction == 1) {
+			hit->result = 48;
+			x = start;
+		} else {
+			hit->result = 49;
+		}
+	} else {
+		if (hit->direction == 1) {
+			hit->result = 46;
+			x = start;
+		} else {
+			hit->result = 47;
+		}
+	}
+	if (StageEntity::spawnBrokenPipe(x << 12, -(y << 12), (u16)hit->result, (u8)count, count, hit->direction, hit->player)) {
+		s32 tileY = y;
+		while (count != 0) {
+			getLayout()->setTile(x, tileY, 0, 0);
+			x += 16;
+			count--;
+		}
+	}
 }
 
 // Plays the sound of a hit block
@@ -1092,7 +1496,7 @@ extern "C" void func_ov000_020aad00(Vec3_32 *position, u32 tile)
 }
 
 // Takes a coin of the tilemap
-extern "C" void func_ov000_020aad48(CollisionManagerImpl *self, u32 x, u32 y, u32 tile, Vec3_32 *position)
+extern "C" void func_ov000_020aad48(CollisionManagerImpl *self, u16 x, u16 y, u32 tile, Vec3_32 *position)
 {
 	if (data_02085a84 ? TRUE : FALSE) {
 		s32 player = self->playerId;
@@ -1101,7 +1505,7 @@ extern "C" void func_ov000_020aad48(CollisionManagerImpl *self, u32 x, u32 y, u3
 	func_02020354(self->playerId);
 	func_02020300(self->playerId, 100);
 	if (tile) {
-		func_ov000_020af30c(data_ov000_020cad40, x, y, 0, 0);
+		getLayout()->setTile(x, y, 0, 0);
 	}
 	func_ov000_020aad00(position, tile);
 	func_02012398(364, position);

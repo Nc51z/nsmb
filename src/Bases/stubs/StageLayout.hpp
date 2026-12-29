@@ -361,6 +361,7 @@ public:
 	void func_ov000_020ae454(u32 player);
 	void func_ov000_020ae534();
 	void func_ov000_020ae700();
+	void setTile(u16 x, u16 y, u16 tile, u32 arg3); // changes a tile
 	s32 func_ov000_020af8f0(u16 x, u16 y, u32 player);
 	void func_ov000_020afa30(u16 tile);
 	void func_ov000_020af96c();
