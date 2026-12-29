@@ -239,6 +239,53 @@ extern "C" void func_ov128_020f43c8(Drops377 *self)
 	}
 }
 
+extern "C" void func_ov129_020ed410(Drops377 *self)
+{
+	s32 y;
+	self->count++;
+	s32 n = self->count;
+	if (n <= 5) {
+		y = (152 - n * 9) << 12;
+	} else if (n <= 15) {
+		y = (152 - ((n - 5) / 2 + 5) * 9) << 12;
+	} else if (n <= 30) {
+		y = (152 - ((n - 15) / 3 + 10) * 9) << 12;
+	} else {
+		y = 0xfff79098;
+	}
+	n--;
+	for (s32 i = 0; i < 40; i++) {
+		if (self->active[i] != 1) {
+			if (i > 30 || i == n) {
+				self->pos[i].x = self->x;
+				self->pos[i].y = -0x20000;
+				self->target[i].x = self->x;
+				self->target[i].y = y;
+				self->vel[i].x = 0;
+				self->vel[i].y = 0;
+				self->active[i] = 1;
+				self->once[i] = 0;
+				self->index[i] = self->count;
+				if (self->count <= 5) {
+					return;
+				}
+				if (self->count <= 15) {
+					if ((self->count - 5) % 2) {
+						self->once[i] = 1;
+					}
+				} else if (self->count <= 30) {
+					if ((self->count - 15) % 3) {
+						self->once[i] = 1;
+					}
+				} else {
+					self->once[i] = 1;
+				}
+				return;
+			}
+		}
+	}
+}
+
 extern "C" void func_ov129_020ed594(Drops377 *self)
 {
 	func_ov129_020ecfd8(&self->particles);
@@ -376,7 +423,6 @@ extern "C" void func_ov129_020ed918(void *);
 extern "C" void func_ov129_020c0afc(void *);
 extern "C" void func_ov129_020ed318(void *);
 extern "C" void func_ov129_020ed368(void *);
-extern "C" void func_ov129_020ed410(void *);
 
 extern "C" void func_ov129_020ec3e4(Unk_ov129_020ec3e4_View *self)
 {
@@ -477,7 +523,7 @@ extern "C" void func_ov129_020ed2e4(Unk_ov129_020ee6cc *self, s32 index, s32 arg
 
 extern "C" void func_ov129_020ed300(Unk_ov129_020ee6cc *self, s32 index)
 {
-	func_ov129_020ed410(&self[index]);
+	func_ov129_020ed410((Drops377 *)&self[index]);
 }
 
 extern "C" void func_ov129_020ed318(void *ptr)
