@@ -170,3 +170,92 @@ extern "C" void func_ov129_0211024c(Unk_ov129_0211024c *self)
 		}
 	}
 }
+
+struct Object378_Pair {
+	s32 a, b;
+};
+
+extern Vec2_32 data_ov129_0211b7f8;
+extern Vec2_32 data_ov129_0211b800;
+extern "C" void func_ov130_02122d50();
+extern "C" void func_ov129_020c0160(void *, s32);
+extern "C" void func_ov129_020b8c9c(s32, s32, s32, s32, s32, s32, s32, s32);
+
+typedef void (Object378::*Object378_Func)();
+
+extern "C" void func_ov129_0210defc(u8 *self)
+{
+	(*(s32 *)(self + 0x1490))--;
+	if (*(s32 *)(self + 0x1490) <= 0) {
+		*(Object378_Func *)(self + 0x152c) = *(Object378_Func *)&data_ov129_0211b7f8;
+	}
+	for (s32 i = 0; i < data_02088804; i++) {
+		((Unk_ov129_0210ddec_View *)self)->items[i].func_ov129_0210fbf8();
+	}
+}
+
+extern "C" void func_ov129_0210df6c(u8 *self)
+{
+	func_ov130_02122d50();
+	*(Object378_Func *)(self + 0x152c) = *(Object378_Func *)&data_ov129_0211b800;
+	func_ov129_020c0160(self + 0xc0, 0x28000);
+	*(s32 *)(self + 0x1490) = 60;
+	self[0x1525] = 0;
+}
+
+extern "C" void func_ov129_0210ea48(u8 *self)
+{
+	s32 time = *(s32 *)(self + 0x147c);
+	if (time > 240) {
+		return;
+	}
+	if (time <= 60) {
+		return;
+	}
+	s32 index = time / 60;
+	func_ov129_020b8c9c(0x80, 0x60, index >= 4 ? 3 : index, -1, -1, 0x800, 0, 0);
+}
+
+struct Unk_ov129_021100f0 {
+	s32 _00; // 0x00
+	Vec2_32 _04; // 0x04
+	Vec2_32 _10; // 0x10
+	Vec2_32 _1c; // 0x1c
+	u8 _28[0x1c];
+	s32 _44; // 0x44
+	s32 _48; // 0x48
+	u8 _4c; // 0x4c
+	u8 _4d; // 0x4d
+	u8 _4e; // 0x4e
+	u8 _4f;
+	s32 _50; // 0x50
+	s32 _54; // 0x54
+	s32 _58; // 0x58
+	s32 _5c; // 0x5c
+	u8 _60[0x4];
+	s32 _64; // 0x64
+	s32 _68; // 0x68
+	s32 _6c; // 0x6c
+};
+
+extern "C" void func_ov129_021100f0(Unk_ov129_021100f0 *self, s32 value, const Vec2_32 *position)
+{
+	self->_00 = value;
+	self->_04 = *position;
+	const Vec2_32 &a = self->_04;
+	self->_10 = a;
+	const Vec2_32 &b = self->_10;
+	self->_1c = b;
+	self->_58 = 1;
+	self->_50 = 0;
+	self->_54 = 0;
+	self->_4c = 0;
+	self->_64 = 0;
+	self->_68 = 0;
+	self->_4d = 0;
+	self->_6c = 0;
+	self->_4e = 0;
+	self->_5c = 3;
+	self->_44 = 0;
+	self->_48 = 14;
+}
