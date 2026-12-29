@@ -86,8 +86,8 @@ public:
 	ScrollLayer _4ac[2];	 // 0x4ac
 	u16 _4c4;
 	u16 _4c6;		 // 0x4c6
-	u16 _4c8;		 // 0x4c8
-	u8 _pad_4ca[0x4];
+	u8 _4c8;		 // 0x4c8
+	u8 _pad_4c9[0x5];
 	u16 _4ce;		 // 0x4ce
 	u16 _4d0;		 // 0x4d0
 	u16 _4d2;		 // 0x4d2
@@ -118,7 +118,7 @@ public:
 	Unk_ov010_020f4724 _bbc; // 0xbbc
 
 	StageLayoutBase();
-	virtual ~StageLayoutBase();
+	virtual ~StageLayoutBase() {}
 };
 
 struct StageLayout_71f0 {
@@ -197,6 +197,23 @@ struct StageLayout_a8f4 {
 };
 NTR_SIZE_GUARD(StageLayout_a8f4, 0x14);
 
+struct StageLayout_a93c {
+	s32 _00; // 0x00
+	s32 _04; // 0x04
+	s32 _08; // 0x08
+	s32 _0c; // 0x0c
+	s32 _10; // 0x10
+
+	inline void set(s32 a, s32 b)
+	{
+		this->_04 = a;
+		this->_08 = b;
+		this->_0c = a;
+		this->_10 = b;
+	}
+};
+NTR_SIZE_GUARD(StageLayout_a93c, 0x14);
+
 // Tile being decoded: reads the map of the level
 struct TileReader {
 	u8 _pad_000[0xc00];
@@ -251,11 +268,7 @@ public:
 	u8 _pad_a924[0x8];
 	s32 _a92c[2]; // 0xa92c
 	u8 _pad_a934[0x8];
-	s32 _a93c; // 0xa93c
-	s32 _a940; // 0xa940
-	s32 _a944; // 0xa944
-	s32 _a948; // 0xa948
-	s32 _a94c; // 0xa94c
+	StageLayout_a93c _a93c; // 0xa93c
 	
 	static void *create();
 

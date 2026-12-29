@@ -300,7 +300,7 @@ void StageLayout::func_ov000_020b69d4()
 	}
 }
 
-StageLayoutBase::~StageLayoutBase()
+StageLayoutBase::StageLayoutBase()
 {
 }
 
@@ -317,11 +317,9 @@ bool StageLayout::func_ov000_020ad01c(u32 tileset)
 
 void StageLayout::func_ov000_020ad65c()
 {
-	this->_a93c = 0;
-	this->_a940 = 0x1800;
-	this->_a944 = 0x60;
-	this->_a948 = 0x1800;
-	this->_a94c = 0x60;
+	StageLayout_a93c *scroll = &this->_a93c;
+	scroll->_00 = 0;
+	scroll->set(0x1800, 0x60);
 }
 
 // Size of the visible area, from the zoom
@@ -391,9 +389,10 @@ void StageLayout::func_ov000_020ae700()
 
 void StageLayout::func_ov000_020aeef4()
 {
-	u32 tile = data_ov000_020c7eac[0] << 2;
+	u16 index = data_ov000_020c7eac[0] << 2;
 	MIi_CpuClear16(0x1ff, Nitro::func_020620ac(), 0x6000);
-	MIi_CpuClear16(data_ov000_020cad30[tile], Nitro::func_020621b8(), 0x2000);
+	u16 tile = data_ov000_020cad30[index];
+	MIi_CpuClear16(tile, Nitro::func_020621b8(), 0x2000);
 }
 
 void StageLayout::func_ov000_020af2dc()
@@ -410,7 +409,10 @@ s32 StageLayout::func_ov000_020af8f0(u16 x, u16 y, u32 player)
 		x += this->_a8e8;
 	}
 	u8 block = this->func_ov000_020b0308(x, y);
-	this->func_ov000_020afa30(data_ov000_020cafe0[block][((x & 0xf0) >> 4) + (y & 0xf0)]);
+	s32 column = (x & 0xf0) >> 4;
+	u16 *tiles = data_ov000_020cafe0[block];
+	tiles += column;
+	this->func_ov000_020afa30(tiles[y & 0xf0]);
 	return this->_530;
 }
 
@@ -474,8 +476,9 @@ void StageLayout::func_ov000_020b0678(u32 player)
 {
 	if (this->_494[player]._00 == 0xff00) {
 		if (data_ov000_020cac74 >= 1) {
-			this->_a864[player]._04 = this->_a8d0 >> 12;
-			this->_a864[player]._06 = this->_a8d4 >> 12;
+			StageLayout_a864 *origin = &this->_a864[player];
+			origin->_04 = this->_a8d0 >> 12;
+			origin->_06 = this->_a8d4 >> 12;
 		}
 		(this->*data_ov000_020caf58[data_ov000_020cac74])(player);
 	}
@@ -483,7 +486,10 @@ void StageLayout::func_ov000_020b0678(u32 player)
 
 void StageLayout::func_ov000_020b099c()
 {
-	Vec3_32 position(this->_a8d0, -this->_a8d4, 0);
+	Vec3_32 position;
+	position.x = this->_a8d0;
+	position.y = -this->_a8d4;
+	position.z = 0;
 	func_02012314(0x6d, &position);
 	u16 offset = this->_a8ea + 0x100;
 	if (offset & 0x8000) {
@@ -497,22 +503,24 @@ void StageLayout::func_ov000_020b099c()
 void StageLayout::func_ov000_020b0be4(u16 objectID)
 {
 	Base *object = ProcessManager::getNextObjectByObjectID(objectID, NULL);
-	while (object != NULL) {
+	if (object == NULL) {
+		return;
+	}
+	object->destroy();
+	while ((object = ProcessManager::getNextObjectByObjectID(objectID, object)) != NULL) {
 		object->destroy();
-		object = ProcessManager::getNextObjectByObjectID(objectID, object);
 	}
 }
 
 extern "C" void func_ov000_020b0f8c(StageLayout *self, LayoutArea *area, s32 x, u8 player, u8 direction, u8 index)
 {
-	LayoutAreaGroup *group = &self->_7824[player].groups[index];
-	if (group->area._00 == 0) {
-		group->_00 = x;
-		group->area._00 = area->_00;
-		group->area._04 = area->_04;
-		group->area._08 = area->_08;
-		group->area._0c = area->_0c;
-		group->_bc = direction;
+	if (self->_7824[player].groups[index].area._00 == 0) {
+		self->_7824[player].groups[index]._00 = x;
+		self->_7824[player].groups[index].area._00 = area->_00;
+		self->_7824[player].groups[index].area._04 = area->_04;
+		self->_7824[player].groups[index].area._08 = area->_08;
+		self->_7824[player].groups[index].area._0c = area->_0c;
+		self->_7824[player].groups[index]._bc = direction;
 		self->_7824[player].count++;
 		data_ov000_020cacb4[data_02085a7c] = 1;
 	}
@@ -520,14 +528,13 @@ extern "C" void func_ov000_020b0f8c(StageLayout *self, LayoutArea *area, s32 x, 
 
 extern "C" void func_ov000_020b1040(StageLayout *self, LayoutArea *area, u8 player, u8 index)
 {
-	LayoutAreaGroup *group = &self->_7824[player].groups[index];
-	LayoutAreaEntry *entry = &group->entries[group->count];
-	entry->area._00 = area->_00;
-	entry->area._04 = area->_04;
-	entry->area._08 = area->_08;
-	entry->area._0c = area->_0c;
-	entry->_10 = 0;
-	group->count++;
+	u8 count = self->_7824[player].groups[index].count;
+	self->_7824[player].groups[index].entries[count].area._00 = area->_00;
+	self->_7824[player].groups[index].entries[count].area._04 = area->_04;
+	self->_7824[player].groups[index].entries[count].area._08 = area->_08;
+	self->_7824[player].groups[index].entries[count].area._0c = area->_0c;
+	self->_7824[player].groups[index].entries[count]._10 = 0;
+	self->_7824[player].groups[index].count++;
 }
 
 void StageLayout::func_ov000_020b2f98(TileQuery *query)
@@ -537,9 +544,10 @@ void StageLayout::func_ov000_020b2f98(TileQuery *query)
 		query->block = 1;
 		return;
 	}
-	query->block = this->func_ov000_020b30e8(query->x, query->y);
+	u32 block = this->func_ov000_020b30e8(query->x, query->y);
+	query->block = block;
 	u16 index = ((query->x >> 4) & 0xf) + (query->y & 0xf0);
-	query->tile = data_ov000_020cb1e0[query->block][index];
+	query->tile = data_ov000_020cb1e0[block][index];
 }
 
 s32 StageLayout::func_ov000_020b303c(s32 value, s32 target, s32 step)
@@ -628,8 +636,9 @@ void StageLayout::func_ov000_020b3744()
 
 void StageLayout::func_ov000_020b5634(TileReader *reader, u32 offset)
 {
-	reader->tile = (u8)reader->data[offset];
-	reader->tile = reader->tile | (reader->data[offset + 1] & 0xff) << 8;
+	u32 next = offset + 1;
+	reader->tile = reader->data[offset] & 0xff;
+	reader->tile |= (u16)((reader->data[next] & 0xff) << 8);
 }
 
 // Replaces the tile if the item of this place was already taken
@@ -641,7 +650,8 @@ void StageLayout::func_ov000_020b566c(TileReader *reader, u32 item)
 	index += (u16)(y & 0xf);
 	index += (u16)(x & 0x1f0);
 	u16 bit = x & 0xf;
-	if (data_ov000_020cae50[reader->area][index] & data_ov000_020c77d8[bit]) {
+	u16 taken = data_ov000_020cae50[reader->area][index];
+	if (taken & data_ov000_020c77d8[bit]) {
 		reader->tile = data_ov000_020c7eac[data_ov000_020c77b8[item]];
 	}
 }
@@ -715,11 +725,10 @@ void StageLayout::func_ov000_020b617c(u32 player)
 
 void StageLayout::func_ov000_020b63d8(u32 player)
 {
-	StageLayout_5d0 *scroll = &this->_5d0[player];
-	s32 value = scroll->_04;
-	if (scroll->_0c == 0) {
-		value -= scroll->_14;
-		if (scroll->_14 > 0) {
+	s32 value = this->_5d0[player]._04;
+	if (this->_5d0[player]._0c == 0) {
+		value -= this->_5d0[player]._14;
+		if (this->_5d0[player]._14 > 0) {
 			if (value < 0) {
 				value = 0;
 			}
@@ -727,17 +736,19 @@ void StageLayout::func_ov000_020b63d8(u32 player)
 			value = 0;
 		}
 	} else {
-		value += scroll->_14;
-		if (scroll->_0c >= 0) {
-			if (value >= scroll->_0c) {
-				value = scroll->_0c;
+		value += this->_5d0[player]._14;
+		if (this->_5d0[player]._0c >= 0) {
+			if (value >= this->_5d0[player]._0c) {
+				value = this->_5d0[player]._0c;
 			}
-		} else if (value <= scroll->_0c) {
-			value = scroll->_0c;
+		} else if (value <= this->_5d0[player]._0c) {
+			value = this->_5d0[player]._0c;
 		}
 	}
-	scroll->_04 = value;
-	data_ov000_020caf40[player].value = this->func_ov000_020b9900(&this->_a864[player], data_ov000_020caf40[player].value + value, player);
+	this->_5d0[player]._04 = value;
+	s32 y = data_ov000_020caf40[player].value;
+	y += value;
+	data_ov000_020caf40[player].value = this->func_ov000_020b9900(&this->_a864[player], y, player);
 }
 
 // Animated tiles
@@ -826,11 +837,13 @@ void StageLayout::func_ov000_020b7fe4()
 // Loads the animated tiles of the level
 void StageLayout::func_ov000_020b84cc(u32 tileset)
 {
-	if (data_ov000_020cad38 == NULL && data_ov000_020c8354[tileset] != 0x7a5) {
-		if (data_ov000_020cad38 == NULL) {
-			data_ov000_020cad38 = new u8[0x3400];
+	u8 *tiles = data_ov000_020cad38;
+	if (tiles == NULL && data_ov000_020c8354[tileset] != 0x7a5) {
+		if (tiles == NULL) {
+			tiles = new u8[0x3400];
+			data_ov000_020cad38 = tiles;
 		}
-		FS::loadFileLZ77(data_ov000_020c8354[tileset], data_ov000_020cad38);
+		FS::loadFileLZ77(data_ov000_020c8354[tileset], tiles);
 	}
 }
 
@@ -865,7 +878,9 @@ s32 StageLayout::func_ov000_020b8bdc(u32 player)
 		s32 y = data_ov000_020caf40[player].value;
 		s32 zoom = data_ov000_020cadb4[player];
 		s32 center = y + 0x60000;
-		offset = _FixedMul(_FixedMul(y - center, zoom) + center - y, zoom);
+		offset = _FixedMul(y - center, zoom);
+		offset += center;
+		offset = _FixedMul(offset - y, zoom);
 	}
 	return offset;
 }
@@ -877,7 +892,8 @@ s32 StageLayout::func_ov000_020b8c54(u32 player)
 
 s32 StageLayout::func_ov000_020b8c74(u32 player)
 {
-	return -(data_ov000_020cae74[player].x + Game::cameraZoomY[player] + Game::cameraY[player]);
+	s32 y = data_ov000_020cae74[player].x + Game::cameraZoomY[player];
+	return -(y + Game::cameraY[player]);
 }
 
 void StageLayout::func_ov000_020b8ca8(s32 x, s32 y, Vec3_32 *out, StageLayout_a864 *origin)
@@ -888,49 +904,65 @@ void StageLayout::func_ov000_020b8ca8(s32 x, s32 y, Vec3_32 *out, StageLayout_a8
 
 void StageLayout::func_ov000_020b8f70(u32 player)
 {
-	s32 y = _FixedMul(this->func_ov000_020b8c54(player), data_ov000_020c7b48[this->_4ac[player].speedY & 0xf]) + this->_4ac[player].offsetY;
+	s32 y = this->func_ov000_020b8c54(player);
+	y = _FixedMul(y, data_ov000_020c7b48[this->_4ac[player].speedY & 0xf]);
+	y += this->_4ac[player].offsetY;
 	data_ov000_020caf44[player].value = y - this->func_ov000_020b8bdc(player);
 }
 
 void StageLayout::func_ov000_020b8fe8(u32 player)
 {
-	s32 y = 0x140000 - _FixedMul(this->func_ov000_020b8c74(player), data_ov000_020c7b48[this->_4ac[player].speedY & 0xf]) + this->_4ac[player].offsetY;
+	s32 y = this->func_ov000_020b8c74(player);
+	y = 0x140000 - _FixedMul(y, data_ov000_020c7b48[this->_4ac[player].speedY & 0xf]);
+	y += this->_4ac[player].offsetY;
 	data_ov000_020caf44[player].value = y - this->func_ov000_020b8bdc(player);
 }
 
 void StageLayout::func_ov000_020b9064(u32 player)
 {
-	s32 y = _FixedMul(this->func_ov000_020b8c54(player), data_ov000_020c7b48[this->_4ac[player].speedY & 0xf]) + this->_4ac[player].offsetY;
+	s32 y = this->func_ov000_020b8c54(player);
+	y = _FixedMul(y, data_ov000_020c7b48[this->_4ac[player].speedY & 0xf]);
+	y += this->_4ac[player].offsetY;
 	data_ov000_020caf44[player].value = y - this->func_ov000_020b8bdc(player);
 }
 
 void StageLayout::func_ov000_020b90dc(u32 player)
 {
-	s32 y = 0x140000 - _FixedMul(this->func_ov000_020b8c74(player), data_ov000_020c7b48[this->_4ac[player].speedY & 0xf]) + this->_4ac[player].offsetY;
+	s32 y = this->func_ov000_020b8c74(player);
+	y = 0x140000 - _FixedMul(y, data_ov000_020c7b48[this->_4ac[player].speedY & 0xf]);
+	y += this->_4ac[player].offsetY;
 	data_ov000_020caf44[player].value = y - this->func_ov000_020b8bdc(player);
 }
 
 void StageLayout::func_ov000_020ba604(u32 player)
 {
-	s32 y = _FixedMul(this->func_ov000_020b8c54(player), data_ov000_020c7b48[this->_47c[player].speedY & 0xf]) + this->_47c[player].offsetY;
+	s32 y = this->func_ov000_020b8c54(player);
+	y = _FixedMul(y, data_ov000_020c7b48[this->_47c[player].speedY & 0xf]);
+	y += this->_47c[player].offsetY;
 	data_ov000_020caf3c[player].value = y - this->func_ov000_020b8bdc(player);
 }
 
 void StageLayout::func_ov000_020ba67c(u32 player)
 {
-	s32 y = 0x140000 - _FixedMul(this->func_ov000_020b8c74(player), data_ov000_020c7b48[this->_47c[player].speedY & 0xf]) + this->_47c[player].offsetY;
+	s32 y = this->func_ov000_020b8c74(player);
+	y = 0x140000 - _FixedMul(y, data_ov000_020c7b48[this->_47c[player].speedY & 0xf]);
+	y += this->_47c[player].offsetY;
 	data_ov000_020caf3c[player].value = y - this->func_ov000_020b8bdc(player);
 }
 
 void StageLayout::func_ov000_020ba6f8(u32 player)
 {
-	s32 y = _FixedMul(this->func_ov000_020b8c54(player), data_ov000_020c7b48[this->_47c[player].speedY & 0xf]) + this->_47c[player].offsetY;
+	s32 y = this->func_ov000_020b8c54(player);
+	y = _FixedMul(y, data_ov000_020c7b48[this->_47c[player].speedY & 0xf]);
+	y += this->_47c[player].offsetY;
 	data_ov000_020caf3c[player].value = y - this->func_ov000_020b8bdc(player);
 }
 
 void StageLayout::func_ov000_020ba770(u32 player)
 {
-	s32 y = 0x140000 - _FixedMul(this->func_ov000_020b8c74(player), data_ov000_020c7b48[this->_47c[player].speedY & 0xf]) + this->_47c[player].offsetY;
+	s32 y = this->func_ov000_020b8c74(player);
+	y = 0x140000 - _FixedMul(y, data_ov000_020c7b48[this->_47c[player].speedY & 0xf]);
+	y += this->_47c[player].offsetY;
 	data_ov000_020caf3c[player].value = y - this->func_ov000_020b8bdc(player);
 }
 
@@ -964,7 +996,7 @@ void StageLayout::func_ov000_020ba7ec(u32 player)
 {
 	this->func_ov000_020ba89c(player);
 	data_ov000_020caf1c[player].value += this->_a92c[player];
-	if (Stage::actorFreezeFlag & 4) {
+	if ((u8)(Stage::actorFreezeFlag & 4)) {
 		return;
 	}
 	s32 speed = this->_a91c[player];
@@ -977,7 +1009,7 @@ void StageLayout::func_ov000_020ba7ec(u32 player)
 		speed = this->func_ov000_020ae50c(speed, 0x1000);
 	}
 	this->_a91c[player] = speed;
-	this->_a92c[player] = speed + this->_a92c[player];
+	this->_a92c[player] += speed;
 }
 
 void StageLayout::func_ov000_020ba89c(u32 player)
@@ -1002,10 +1034,35 @@ u8 func_ov000_020baa2c(u8 player)
 	return data_ov000_020c93b8[area];
 }
 
+// True if the coin or the block at this place was already taken
+bool func_ov000_020af790(u32, u16 x, u16 y)
+{
+	if (isVersus()) {
+		return false;
+	}
+	u16 index = ((y & 0xf00) >> 8) << 9;
+	index += (u16)((y & 0xf0) >> 4);
+	index += (u16)(((x & 0x1f00) >> 8) << 4);
+	u16 taken = data_ov000_020cae50[data_02085a3c][index];
+	return (taken & data_ov000_020c77d8[(x & 0xf0) >> 4]) != 0;
+}
+
+void func_ov000_020af844(s32, u16 x, u16 y)
+{
+	if (isVersus()) {
+		return;
+	}
+	u16 index = ((y & 0xf00) >> 8) << 9;
+	index += (u16)((y & 0xf0) >> 4);
+	index += (u16)(((x & 0x1f00) >> 8) << 4);
+	data_ov000_020cae50[data_02085a3c][index] |= data_ov000_020c77d8[(x & 0xf0) >> 4];
+}
+
 // Loads the column on the right of the screen when the camera moves
 void StageLayout::func_ov000_020bae04(s32 x)
 {
-	u16 target = (x + 0x170) & 0xfff0;
+	u16 target = x + 0x170;
+	target &= 0xfff0;
 	u16 loaded = this->loadedRight;
 	if (loaded == target) {
 		return;
@@ -1021,7 +1078,8 @@ void StageLayout::func_ov000_020bae04(s32 x)
 
 void StageLayout::func_ov000_020bae80(s32 x)
 {
-	u16 target = (x - 0x80) & 0xfff0;
+	u16 target = x - 0x80;
+	target &= 0xfff0;
 	u16 loaded = this->loadedLeft;
 	if (loaded == target) {
 		return;
