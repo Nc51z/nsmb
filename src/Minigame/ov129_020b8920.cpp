@@ -3941,11 +3941,12 @@ extern MGSprite *data_ov129_021201a8[];
 
 extern "C" void func_ov129_020b8ef4(s32 x, s32 y, s32 number, s32 palette, s32 priority, s32 align, s32 base)
 {
-	s32 digits = 0;
 	s32 offset;
+	s32 digits;
+	u32 value = number;
 
-	for (u32 value = number; value != 0; value /= 10) {
-		digits++;
+	for (digits = 0; value != 0; digits++) {
+		value /= 10;
 	}
 	offset = 0;
 	switch (align) {
@@ -4047,8 +4048,10 @@ extern "C" bool func_ov129_020bdd0c(Unk_ov129_Big118 *cursors, s32 count)
 		}
 		((Unk_ov129_020bde34 *)&data_ov129_021219ec[i])->func_ov129_020bf3ac();
 		func_ov129_020be0a4((u8 *)&data_ov129_021219ec[i]);
+
+		Unk_ov129_Big118 *cursor = &data_ov129_021219ec[i];
 		if (i < 4) {
-			data_ov127_020b8714[i] = &data_ov129_021219ec[i];
+			data_ov127_020b8714[i] = cursor;
 		}
 		data_ov127_020b8630++;
 	}
