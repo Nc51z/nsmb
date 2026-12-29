@@ -131,7 +131,7 @@ public:
 	void func_ov128_020e6c24();
 
 	void func_ov128_020e67dc();
-	void func_ov128_020e737c(u32, u32);
+	void func_ov128_020e737c();
 	void func_ov128_020e8510(u32, u32);
 	void func_ov128_020e8840();
 	void func_ov128_020e8980();

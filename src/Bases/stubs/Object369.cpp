@@ -495,3 +495,32 @@ ObjectProfile Object369_Profile = { Object369::create, 369, 369 };
 Unk_ov129_020f0ab8::Unk_ov129_020f0ab8() : _04(0), _08(0)
 {
 }
+
+class Unk_State369;
+typedef void (Unk_State369::*Unk_State369Func)();
+#define STATE(offset) (*(Unk_State369Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+typedef void (Unk_State369::*Unk_State369IndexFunc)(s32);
+extern Unk_State369IndexFunc data_ov129_0212222c[];
+extern "C" void func_ov129_020f2df0(void *, s32);
+
+struct Unk_Item369_e72 {
+	u8 _000[0xe72];
+	struct {
+		u8 active; // 0x0
+		u8 _1[0x1];
+		u8 state; // 0x2
+		u8 _3[0x29];
+	} items[10]; // 0xe72
+};
+
+extern "C" void func_ov129_020f3064(u8 *self)
+{
+	for (s32 i = 0; i < 10; i++) {
+		if (((Unk_Item369_e72 *)self)->items[i].active != 0) {
+			(((Unk_State369 *)self)->*data_ov129_0212222c[((Unk_Item369_e72 *)self)->items[i].state])(i);
+		}
+		func_ov129_020f2df0(self, i);
+	}
+}

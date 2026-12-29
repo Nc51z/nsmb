@@ -227,3 +227,35 @@ extern "C" bool func_ov129_020ec028(u8 *self)
 	func_ov127_0209eb84(self + 0x97c);
 	return true;
 }
+
+class Unk_State366;
+typedef void (Unk_State366::*Unk_State366Func)();
+#define STATE(offset) (*(Unk_State366Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+typedef void (Unk_State366::*Unk_State366IndexFunc)(s32);
+extern Unk_State366IndexFunc data_ov129_02122064[];
+
+struct Unk_ov129_020eb0f4_View {
+	u8 _000[0xe4f];
+	struct {
+		u8 active; // 0x00
+		u8 state; // 0x01
+		u8 _2[0x16];
+	} cards[20]; // 0x0e4f
+};
+
+void Object366::func_ov129_020eb0f4()
+{
+	u8 *self = (u8 *)this;
+	self[0x109c] = 0;
+	self[0x109b] = self[0x109c];
+	self[0x109a] = self[0x109b];
+	self[0x1099] = self[0x109a];
+	Unk_ov129_020eb0f4_View *view = (Unk_ov129_020eb0f4_View *)self;
+	for (s32 i = 0; i < 20; i++) {
+		if (view->cards[i].active != 0) {
+			(((Unk_State366 *)self)->*data_ov129_02122064[view->cards[i].state])(i);
+		}
+	}
+}
