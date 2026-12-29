@@ -4500,7 +4500,7 @@ extern "C" void func_ov129_020c2a88(Unk_ov129_020c28a4 *self)
 			amount = 2 - data_ov129_0211891c[0];
 		}
 		func_ov130_021232a8(0xf5);
-		((Unk_ov129_Virt *)self)->v4();
+		((Unk_ov129_020c2790 *)self)->v4();
 		*(s32 *)((u8 *)self + 0x88) = 0;
 
 		Vec2_32 target = func_ov129_020c18e4((s16 *)self);
@@ -4622,10 +4622,11 @@ extern "C" void func_ov129_020be684(Unk_ov129_Cursor *object)
 	bool tapped = data_0208b4c8[player].pressed && data_0208b4c8[player].triggered;
 
 	if (tapped) {
+		u8 ty = data_0208b4c8[player].y;
 		s32 x = *(s16 *)(self + 0x48);
 		s32 y = *(s16 *)(self + 0x4a) - 32;
 
-		if (func_ov129_abs(x - data_0208b4c8[player].x) < 24 && func_ov129_abs(y - data_0208b4c8[player].y) < 38) {
+		if (func_ov129_abs(x - data_0208b4c8[player].x) < 24 && func_ov129_abs(y - ty) < 38) {
 			func_0204354c((s16 *)(self + 0x44), 0, 16);
 		}
 	}
