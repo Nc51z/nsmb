@@ -148,9 +148,9 @@ extern "C" void func_ov000_020bc870()
 
 void StageLayout::func_ov000_020b0a38(u32 arg0)
 {
-	bool value3;
-	bool value2;
-	bool value;
+	s32 value3;
+	s32 value2;
+	s32 value;
 	value = this->func_ov000_020ae50c(this->_5ac[arg0], 0x1000);
 	this->_5ac[arg0] = value;
 	if (!value) {
@@ -164,6 +164,23 @@ void StageLayout::func_ov000_020b0a38(u32 arg0)
 			}
 		}
 	}
+}
+
+// Moves a value towards zero by the given step
+s32 StageLayout::func_ov000_020ae50c(s32 value, s32 step)
+{
+	if (value > 0) {
+		value -= step;
+		if (value < 0) {
+			value = 0;
+		}
+	} else {
+		value += step;
+		if (value > 0) {
+			value = 0;
+		}
+	}
+	return value;
 }
 
 void *StageLayout::create()

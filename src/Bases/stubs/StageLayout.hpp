@@ -79,7 +79,7 @@ public:
 	void func_ov000_020aef4c(u32);
 
 	void func_ov000_020b0a38(u32);
-	bool func_ov000_020ae50c(s32, u32);
+	s32 func_ov000_020ae50c(s32 value, s32 step);
 };
 
 extern ActorProfile StageLayout_Profile;
