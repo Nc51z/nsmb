@@ -3213,14 +3213,7 @@ void func_020611c8();
 
 extern "C" bool func_ov129_020c17e4(Unk_ov129_Thrown *self)
 {
-	bool result = false;
-
-	if (self->state != data_ov129_02118914) {
-		if (self->state != data_ov129_02118974) {
-			result = true;
-		}
-	}
-	return result;
+	return self->state != data_ov129_02118914 && self->state != data_ov129_02118974;
 }
 
 #define MG_POWCNT (*(vu16 *)0x4000304)

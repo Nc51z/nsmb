@@ -509,14 +509,7 @@ extern "C" void func_ov127_0209dea4(u8 *self)
 
 extern "C" bool func_ov127_0209e75c(u8 *self)
 {
-	bool result = false;
-
-	if (!(UNK_OV127_STATE(self, 0) != data_ov127_020b19ec)) {
-		if (*(Ns3dAnimationData **)(self + 0xc8) == Ns_3dGetAnimation((Ns3dFileHeader *)UNK_OV127_PTR(self, 0x300), 0)) {
-			result = true;
-		}
-	}
-	return result;
+	return UNK_OV127_STATE(self, 0) == data_ov127_020b19ec && *(Ns3dAnimationData **)(self + 0xc8) == Ns_3dGetAnimation((Ns3dFileHeader *)UNK_OV127_PTR(self, 0x300), 0);
 }
 
 extern "C" bool func_ov127_0209dfc4(void *self)
@@ -817,14 +810,7 @@ extern "C" void func_ov127_0209d81c(void *);
 
 extern "C" bool func_ov127_020a38cc(u8 *self)
 {
-	bool result = false;
-
-	if (UNK_OV127_STATE(self, 0x4c) != data_ov127_020b1c2c) {
-		if (UNK_OV127_STATE(self, 0x4c) != data_ov127_020b1c34) {
-			result = true;
-		}
-	}
-	return result;
+	return UNK_OV127_STATE(self, 0x4c) != data_ov127_020b1c2c && UNK_OV127_STATE(self, 0x4c) != data_ov127_020b1c34;
 }
 
 extern "C" void func_ov127_020a3ba4(u8 *self)
