@@ -142,7 +142,7 @@ extern "C" bool func_ov129_020b9690()
 	return true;
 }
 
-extern "C" bool func_ov129_020b999c()
+s32 Unk_ov129_02118440::getScreenMode()
 {
 	return true;
 }
