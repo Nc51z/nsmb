@@ -1268,3 +1268,104 @@ extern "C" void func_ov127_020a34c4(s32 level, s32 arg1)
 	func_ov127_020a4c58(data_ov127_020b8770 - data_ov127_020b876c, 0);
 	data_ov127_020b8784 = 0;
 }
+
+namespace Nitro
+{
+s32 Math_func_01ffc918(s32);
+}
+
+class Unk_ov127_020b6f50 {
+public:
+	virtual void v00();
+	virtual void v04();
+	virtual void v08();
+	virtual void v0c();
+	virtual void v10();
+	virtual void v14();
+	virtual void v18();
+	virtual void v1c();
+	virtual void v20();
+	virtual void v24();
+	virtual void v28();
+	virtual void v2c();
+	virtual void v30();
+	virtual void v34();
+	virtual void v38();
+	virtual void v3c();
+	virtual void v40();
+	virtual void v44();
+	virtual void v48();
+	virtual void v4c();
+	virtual void v50();
+	virtual void v54();
+};
+
+extern Unk_ov127_020b6f50 *data_ov127_020b6f50;
+extern s32 data_ov127_020b1c14;
+
+extern "C" void func_ov127_020a32c0(s32 value)
+{
+	if (value > 0x3000) {
+		value = 0x3000;
+	}
+	s32 scale = Nitro::Math_func_01ffc918(value);
+	data_ov127_020b1c18 = _FixedMul(scale, -0x2400);
+	data_ov127_020b1c1c = _FixedMul(value, 0xe0);
+	data_ov127_020b1c0c = _FixedMul(scale, 0x4c00);
+	data_ov127_020b1c20 = _FixedMul(scale, 0x200);
+	data_ov127_020b1c10 = _FixedMul(scale, 0x180);
+	data_ov127_020b1c14 = _FixedMul(scale, 0x5000);
+}
+
+extern "C" void func_ov127_020a2278(u8 *self)
+{
+	if (UNK_OV127_WORD(self, 0xec) < UNK_OV127_WORD(self, 0x24) && UNK_OV127_WORD(self, 0xfc) < 0) {
+		UNK_OV127_WORD(self, 0xfc) = -UNK_OV127_WORD(self, 0xfc);
+		*(u16 *)(self + 0x14c) = 0;
+	} else if (UNK_OV127_WORD(self, 0xec) > UNK_OV127_WORD(self, 0x24) + 0x60000) {
+		if (UNK_OV127_WORD(self, 0xfc) > 0) {
+			UNK_OV127_WORD(self, 0xfc) = -UNK_OV127_WORD(self, 0xfc);
+			*(u16 *)(self + 0x14c) = 0;
+		}
+	}
+	if (UNK_OV127_WORD(self, 0xe8) < UNK_OV127_WORD(self, 0x20) - 0x60000 && UNK_OV127_WORD(self, 0xf8) < 0) {
+		UNK_OV127_WORD(self, 0xf8) = -UNK_OV127_WORD(self, 0xf8);
+		*(u16 *)(self + 0x14c) = 0;
+	} else if (UNK_OV127_WORD(self, 0xe8) > UNK_OV127_WORD(self, 0x20) + 0x60000) {
+		if (UNK_OV127_WORD(self, 0xf8) > 0) {
+			UNK_OV127_WORD(self, 0xf8) = -UNK_OV127_WORD(self, 0xf8);
+			*(u16 *)(self + 0x14c) = 0;
+		}
+	}
+	Nitro::Math_AddVec3_32s((Vec3_32 *)(self + 0xe4), (const Vec3_32s *)(self + 0xf8), (Vec3_32 *)(self + 0xe4));
+	if (UNK_OV127_WORD(self, 0xf8) > 0) {
+		func_020433f8(self + 0x146, 0x3000, 0x200);
+	} else {
+		func_020433f8(self + 0x146, -0x3000, 0x200);
+	}
+	func_ov127_020a07ec(self);
+}
+
+extern "C" void func_ov127_0209e57c(u8 *self)
+{
+	if (UNK_OV127_WORD(self, 0x364) == 0) {
+		func_ov130_021232a8(0xfe);
+		UNK_OV127_WORD(self, 0x364) = 1;
+	}
+	if (*(Ns3dAnimationData **)(self + 0xc8) == Ns_3dGetAnimation((Ns3dFileHeader *)UNK_OV127_PTR(self, 0x308), 0)) {
+		if (((FrameCtrl *)(self + 0xb8))->finished()) {
+			UNK_OV127_BLEND(self, 0x28)->setAnimation(UNK_OV127_PTR(self, 0x310), 0, 0, 0, 0x800, 0);
+		}
+		return;
+	}
+	if (((FrameCtrl *)(self + 0xb8))->passing(0) && (*(s16 *)(self + 0x2dc))-- <= 0) {
+		func_ov127_0209e4cc(self, *(s16 *)(self + 0x2e2), UNK_OV127_WORD(self, 0x2d8));
+		return;
+	}
+	if (((FrameCtrl *)(self + 0xb8))->passing(4)) {
+		func_ov130_021232a8(0x105);
+		if (*(s16 *)(self + 0x2dc) == *(s16 *)(self + 0x2de) && data_ov127_020b6f50 != NULL) {
+			data_ov127_020b6f50->v54();
+		}
+	}
+}
