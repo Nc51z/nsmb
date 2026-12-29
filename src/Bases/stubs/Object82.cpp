@@ -226,6 +226,23 @@ bool Object82::func_ov111_02189e98()
 	return true;
 }
 
+s32 Object82::onRender()
+{
+	Vec3_32 pos;
+	Vec3_16 rot(this->rotation);
+	pos.x = this->position.x;
+	pos.y = this->position.y;
+	Actor::wrapPosition(&pos, &rot, 1);
+	drawSprite(data_ov011_0212f180[this->_4d6 + 0x13], pos.x, pos.y + 0x8000, 0x20, 0, 0, &this->_3f4, 0, 0, 0);
+	for (s32 offset = this->_4b8; offset > 0; offset -= 0x10000) {
+		pos.x = this->position.x;
+		pos.y = this->position.y + offset;
+		Actor::wrapPosition(&pos, &rot, 1);
+		drawSprite(data_ov011_0212f180[0x13], pos.x, pos.y + 0x8000, 0x20, 0, 0, (Vec2_32 *)NULL, 0, 0, 0);
+	}
+	return true;
+}
+
 void *Object82::create()
 {
 	return new Object82();

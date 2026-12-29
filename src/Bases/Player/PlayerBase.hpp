@@ -29,9 +29,12 @@ class PlayerBase : public StageActor
 	Vec3_32 _724;
 	Vec3_32 _734;
 	Vec3_32 _744;
-	u8 _pad9[0x4];
+	s32 _754; // 0x754
 	s32 _758;
-	u8 _pad98[0x18];
+	u8 _pad_75c[0xc];
+	s32 _768; // 0x768
+	s32 _76c; // 0x76c
+	u8 _pad_770[0x4];
 
 	u32 _774;
 	u32 _778;
@@ -40,7 +43,8 @@ class PlayerBase : public StageActor
 	u32 _784;
 	u32 _788;
 	u32 _78c;
-	u8 _pad2[0x8];
+	s32 _790; // 0x790
+	s32 _794; // 0x794
 	s32 _798;
 	s16 _79c;
 	u8 _pad91[0x2];

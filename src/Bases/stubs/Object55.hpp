@@ -74,6 +74,7 @@ public:
 	virtual void postUpdate(u32);
 	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
 	virtual s32 onCreate();
+	virtual void _30();
 };
 NTR_SIZE_GUARD(Object55, 0x6c8);
 

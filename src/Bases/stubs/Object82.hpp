@@ -62,6 +62,7 @@ public:
 	inline bool isState(bool (Object82::**state)()) { return this->_4b4 == state; }
 	virtual bool onUpdate_0();
 	virtual s32 onCreate();
+	virtual s32 onRender();
 };
 NTR_SIZE_GUARD(Object82, 0x4dc);
 

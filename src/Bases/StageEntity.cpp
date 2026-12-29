@@ -1,5 +1,6 @@
 #include "StageEntity.hpp"
 #include "Player/PlayerActor.hpp"
+#include "stubs/Object240.hpp"
 
 namespace Nitro
 {
@@ -7,6 +8,49 @@ void func_02062620(const u16 *);
 void func_020626c4(u32, u32, u32, u32);
 void func_02066edc(u32, void *, u32);
 } // namespace Nitro
+
+extern "C" {
+	extern u8 data_ov000_020ca28c;
+	extern u8 data_ov000_020ca284;
+	extern u32 data_ov000_020ca2c0;
+	extern u32 data_ov000_020ca2c4[2];
+	extern u32 data_ov000_020ca2bc;
+}
+extern s16 data_ov000_020c4ed0[2];
+extern s32 data_ov000_020c1f9c[];
+extern s16 data_0208b350[];
+extern const u32 data_ov000_020c20f0[];
+extern const u32 data_ov000_020c21e0[];
+
+static inline bool isVersusMode()
+{
+	return data_02085a84 != 0;
+}
+
+static inline bool isMega(const PlayerBase *player)
+{
+	return player->powerup == 3;
+}
+
+static inline bool isSpinDrilling(const PlayerBase *player)
+{
+	return (player->_778 & 0x80000000) != 0 && (player->st1 & 0x2000) != 0;
+}
+
+static inline u8 isScreenEvent(u8 event)
+{
+	return data_ov000_020ca284 & event;
+}
+
+static inline u8 isCollisionActive(const ActiveCollider *collider)
+{
+	return collider->_a5 & ActiveCollider::CF_Active;
+}
+
+static inline bool isInvincible(const PlayerBase *player)
+{
+	return data_0208b350[player->linked_player] != 0;
+}
 
 StageEntity::StageEntity()
 {
@@ -53,6 +97,114 @@ StageEntity::StageEntity()
 	this->_3de = 0;
 	this->_350 = 1;
 	this->_3f1 = 0;
+}
+
+// Dispatch what hit the entity since the last frame
+bool StageEntity::preUpdate()
+{
+	if (!StageActor::preUpdate() || ((data_ov000_020ca28c | this->_3ef) != 0 && this->_3e6 == 0)) {
+		return false;
+	}
+	u32 pound1;
+	u32 events;
+	u32 beaten;
+	u32 collision;
+	u32 pound0;
+	u32 ground;
+	collision = this->collisionType;
+	ground = this->collisionMgr._rawr & 0x1f40;
+	pound0 = collision & (CT_MGPGroundP0 | CT_MGPAirP0);
+	if (ground == 0) {
+		pound0 &= ~(CT_MGPGroundP0 | CT_MGPGroundP1);
+	}
+	pound1 = collision & (CT_MGPGroundP1 | CT_MGPAirP1);
+	beaten = collision & CT_StageBeaten;
+	events = data_ov000_020ca2c0;
+	if (((events & pound0) != 0 && ((1 << this->_2be) & data_ov000_020ca2c4[0]) != 0) || ((events & pound1) != 0 && ((1 << this->_2be) & data_ov000_020ca2c4[1]) != 0)) {
+		this->onMegaGroundPound();
+	} else if ((events & CT_StageBeaten) != 0 && this->_3e4 == 0) {
+		if ((events & beaten) != 0) {
+			this->collisionType &= ~CT_StageBeaten;
+			this->onStageComplete((PlayerActor *)Game::getPlayer(data_ov000_020ca298));
+		} else {
+			if (this->_3d4 != 0) {
+				this->_3d4--;
+			}
+			if (this->_2cc != 0) {
+				this->_2cc--;
+			}
+			if (this->_2cd != 0) {
+				this->_2cd--;
+			}
+			if (data_ov000_020ca290 != 0) {
+				data_ov000_020ca290--;
+			}
+			if (this->_3c6[0] != 0) {
+				this->_3c6[0]--;
+			}
+			if (this->_3c6[1] != 0) {
+				this->_3c6[1]--;
+			}
+			this->_3ef = 1;
+		}
+	} else if ((collision & CT_Entity) != 0) {
+		this->collisionType &= ~CT_Entity;
+		this->_22();
+	} else if ((collision & CT_Fireball) != 0) {
+		this->collisionType &= ~CT_Fireball;
+		this->_23();
+	} else if ((collision & CT_Block) != 0) {
+		this->collisionType &= ~CT_Block;
+		this->_21();
+	} else if ((collision & CT_Starman) != 0) {
+		this->collisionType &= ~CT_Starman;
+		this->_24();
+	} else if ((collision & CT_Sliding) != 0) {
+		this->collisionType &= ~CT_Sliding;
+		this->_25();
+	} else if ((collision & CT_Mega) != 0) {
+		this->collisionType &= ~CT_Mega;
+		this->_26();
+	} else if ((collision & CT_Stomp) != 0) {
+		this->collisionType &= ~CT_Stomp;
+		this->onStomped();
+	} else if ((collision & CT_GroundPound) != 0) {
+		this->collisionType &= ~CT_GroundPound;
+		this->_30();
+	} else if ((collision & CT_BlueShell) != 0) {
+		this->collisionType &= ~CT_BlueShell;
+		this->_31();
+	} else if ((collision & CT_SpinDrill) != 0) {
+		this->collisionType &= ~CT_SpinDrill;
+		this->stopVelocity();
+	} else if ((collision & CT_FenceSlam) != 0) {
+		this->collisionType &= ~CT_FenceSlam;
+		this->_32();
+	} else {
+		if (ground != 0 && (data_ov000_020ca2bc & (1 << this->_2be)) != 0) {
+			if (isScreenEvent(1)) {
+				this->_36();
+			} else if (isScreenEvent(2)) {
+				this->_37();
+			}
+		}
+		if (this->_3d4 != 0) {
+			this->_3d4--;
+		}
+		if (this->_2cc != 0) {
+			this->_2cc--;
+		}
+		if (this->_2cd != 0) {
+			this->_2cd--;
+		}
+		if (this->_3c6[0] != 0) {
+			this->_3c6[0]--;
+		}
+		if (this->_3c6[1] != 0) {
+			this->_3c6[1]--;
+		}
+	}
+	return !this->pending_destroy;
 }
 
 bool StageEntity::onUpdate_0()
@@ -435,22 +587,252 @@ bool StageEntity::onUpdate_4()
 {
 	return true;
 }
+// Carried by the player, then dropped or thrown
 bool StageEntity::onUpdate_5()
 {
+	if (this->linked_player == -1) {
+		return true;
+	}
+	PlayerBase *player = (PlayerBase *)Game::getPlayer(this->linked_player);
+	this->tryAttachToPlayerHands(0x4000, -0x2000, 0);
+	if ((this->_354 & 1) != 0) {
+		this->_16();
+		const Vec3_32 *velocity = &player->velocity;
+		if ((this->_354 & 2) != 0) {
+			this->direction = this->_3dc;
+			this->rotation.y = data_ov000_020c4ec8[this->direction];
+			s32 speed;
+			s32 playerSpeed = velocity->x >> 1;
+			if (this->object_id == 0x23 || this->object_id == 0xed) {
+				speed = (s16)data_ov000_020c1f44[this->direction];
+			} else {
+				speed = data_ov000_020c1f40[this->direction];
+			}
+			if (this->direction == (u8)((u32)(player->velocity.x & 0x80000000) >> 31)) {
+				speed += playerSpeed;
+			}
+			if (speed < this->minVelocity.x) {
+				speed = speed > this->minVelocity.x ? this->minVelocity.x : speed;
+			} else if (speed > this->minVelocity.x) {
+				speed = speed < this->minVelocity.x ? this->minVelocity.x : speed;
+			}
+			this->velocity.x = speed;
+			this->velocity.y = this->_330;
+			this->velocity.z = 0;
+			if (this->func_ov000_0209ff98()) {
+				this->activeCollider.unlink();
+				func_02012398(0x70, &this->position);
+				this->func_ov000_0209ab90(1, 0, 0x18000, player->linked_player);
+				this->_42(0, 0x3000, -0x300, 0);
+				this->_11();
+				return true;
+			}
+			if ((this->collisionMgr._rawr & (0x15 << this->direction)) == 0) {
+				this->position.x += data_ov000_020c4ec4[this->direction] * 0x6000;
+			}
+			this->accelV = -0x300;
+			this->_3c2 = 1;
+		} else {
+			this->direction = this->_3dc;
+			this->rotation.y = data_ov000_020c4ec8[this->direction];
+			if (this->object_id == 0x23) {
+				this->velocity.x = data_ov000_020c4ec4[this->direction] * 0x600;
+			} else {
+				this->velocity.x = data_ov000_020c4ec4[this->direction] * data_ov000_020c1f9c[this->_3c0];
+			}
+			this->velocity.y = 0;
+			this->velocity.z = 0;
+			if (this->func_ov000_0209ff98()) {
+				this->activeCollider.unlink();
+				func_02012398(0x70, &this->position);
+				this->func_ov000_0209ab90(1, 0, 0x18000, player->linked_player);
+				this->_42(0, 0x3000, -0x300, 0);
+				this->_11();
+				return true;
+			}
+			if ((this->collisionMgr._rawr & (0x15 << this->direction)) == 0) {
+				this->position.x += data_ov000_020c4ec4[this->direction] * 0x6000;
+			}
+			this->position.y += 0x2000;
+			this->accelV = -0x300;
+			this->_3c2 = 0;
+		}
+		if (this->checkSquished()) {
+			this->func_ov000_0209ab90(1, 0, 0x18000, player->linked_player);
+			this->_35();
+			return true;
+		}
+		this->minVelocity.x = data_ov000_020c4ec4[this->direction] * 0x6000;
+		this->minVelocity.y = -0x4000;
+		this->minVelocity.z = 0;
+		this->_354 &= ~2;
+		this->_354 &= ~1;
+		if (this->_3c0 == 0) {
+			this->_340 = 6;
+		} else if (this->_3c0 == 1) {
+			this->_340 = 7;
+		} else {
+			this->_340 = 8;
+		}
+		this->linked_player = player->linked_player;
+		this->_12();
+	}
+	this->func_ov000_0209c820(-0x300);
+	this->_11();
+	return true;
 }
 bool StageEntity::onUpdate_6()
 {
 	this->_11();
 	return true;
 }
+// Kicked shell, sliding until it stops
 bool StageEntity::onUpdate_7()
 {
+	if (isVersusMode()) {
+		Vec3_32 center = func_02045bdc(&this->position, (Vec3_32s *)&this->centerOffset.x);
+		if (CollisionManager::getSolidTileType(center.x, center.y) != 0) {
+			this->_35();
+			return true;
+		}
+	}
+	this->updateVerticalVelocity();
+	this->func_ov000_0209c85c();
+	this->updateBottomSensors();
+	this->collisionMgr.func_ov000_020aa990(this->collisionMgr._rawr);
+	this->updateSideSensors();
+	if (this->checkSquished()) {
+		this->func_ov000_0209ab90(1, 0, 0x18000, this->linked_player);
+		this->_35();
+		return true;
+	}
+	if ((this->collisionMgr._rawr & 0x1f40) != 0) {
+		if (this->_3c2 == 1 && (this->_2c6 & 0x8000) != 0) {
+			this->_340 = 9;
+			this->_11();
+			this->_13();
+			this->_18();
+			return true;
+		}
+		this->updateBounce(0x300, 0x800, 0x800);
+		if (this->velocity.y == 0) {
+			this->_340 = 0;
+			this->velocity.x = 0;
+			this->_13();
+			this->linked_player = -1;
+			this->_11();
+			return true;
+		}
+	} else if ((this->collisionMgr._rawr & 0xe000) != 0) {
+		this->velocity.y = -0xd00;
+	}
+	if ((this->collisionMgr._rawr & (0x15 << this->direction)) != 0) {
+		this->direction = this->direction ^ 1;
+		this->velocity.x = -this->velocity.x;
+		this->minVelocity.x = -this->minVelocity.x;
+		func_02012398(0x16f, &this->position);
+	}
+	this->func_ov000_0209c820(-0x300);
+	this->_11();
+	this->destroyInactive(((u32)(this->_2c6 & 2) << 0xf) >> 0x10);
+	return true;
 }
+// Thrown entity, bouncing until it stops
 bool StageEntity::onUpdate_8()
 {
+	this->updateVerticalVelocity();
+	this->func_ov000_0209c85c();
+	this->updateBottomSensors();
+	this->collisionMgr.func_ov000_020aa990(this->collisionMgr._rawr);
+	this->updateSideSensors();
+	if (this->checkSquished()) {
+		this->func_ov000_0209ab90(1, 0, 0x18000, this->linked_player);
+		this->_35();
+		return true;
+	}
+	if ((this->collisionMgr._rawr & 0x1f40) != 0) {
+		this->updateBounce(0x300, 0x800, 0x800);
+		if (this->velocity.y == 0) {
+			this->_340 = 0;
+			this->velocity.x = 0;
+			this->_13();
+			this->linked_player = -1;
+		}
+	} else if ((this->collisionMgr._rawr & 0xe000) != 0) {
+		this->velocity.y = -0xd00;
+	}
+	if ((this->collisionMgr._rawr & (0x15 << this->direction)) != 0) {
+		s32 speed = this->velocity.x < 0 ? -this->velocity.x : this->velocity.x;
+		speed >>= 1;
+		this->velocity.x = -this->velocity.x;
+		if (speed < 0x1000) {
+			speed = 0x1000;
+		}
+		if (this->velocity.x < 0) {
+			this->velocity.x = -speed;
+		} else {
+			this->velocity.x = speed;
+		}
+	}
+	this->func_ov000_0209c820(-0x300);
+	this->_11();
+	return true;
 }
+// Shell spinning along the ground
 bool StageEntity::onUpdate_9()
 {
+	PlayerBase *player = (PlayerBase *)Game::getPlayer(this->linked_player);
+	this->platformMgr._32 &= ~8;
+	if (isVersusMode()) {
+		Vec3_32 center = func_02045bdc(&this->position, (Vec3_32s *)&this->centerOffset.x);
+		if (CollisionManager::getSolidTileType(center.x, center.y) != 0) {
+			this->_35();
+			return true;
+		}
+	}
+	this->func_ov000_0209c85c();
+	this->updateSideSensors();
+	this->updateBottomSensors();
+	this->collisionMgr.func_ov000_020aa990(this->collisionMgr._rawr);
+	if (this->checkSquished()) {
+		this->func_ov000_0209ab90(1, 0, 0x18000, this->linked_player);
+		this->_35();
+		return true;
+	}
+	if (this->_3f1 != 0) {
+		this->_3b8 += this->velocity.x;
+		s32 distance = this->_3b8;
+		if (distance < 0) {
+			distance = -distance;
+		}
+		if (distance > 0xc000) {
+			this->_3f1 = 0;
+		} else if ((player->_788 & 1) != 0) {
+			this->_3f1 = 0;
+			this->_3c6[this->linked_player] = 5;
+		}
+	}
+	if ((this->collisionMgr._rawr & 0x1f40) != 0) {
+		this->velocity.y = -0xa00;
+	} else if ((this->collisionMgr._rawr & 0xe000) != 0) {
+		this->velocity.y = -0xa00;
+	}
+	if ((this->collisionMgr._rawr & (0x15 << this->direction)) != 0) {
+		this->direction ^= 1;
+		this->velocity.x = -this->velocity.x;
+		this->minVelocity.x = -this->minVelocity.x;
+		this->velocity.y -= 0xd00;
+		func_02012398(0x16f, &this->position);
+	}
+	this->func_ov000_0209c820(-0x300);
+	if ((this->collisionMgr._rawr & 0x1f40) != 0) {
+		this->updateHorizontalVelocity();
+	}
+	this->updateVerticalVelocity();
+	this->rotation.y += data_ov000_020c4ed0[this->direction];
+	this->_11();
+	this->destroyInactive(((u32)(this->_2c6 & 2) << 0xf) >> 0x10);
+	return true;
 }
 void StageEntity::_11()
 {
@@ -646,11 +1028,11 @@ s32 StageEntity::func_ov000_0209a23c(u32 mode, u32 flags, u32 idx)
 		} else {
 			hitY++;
 		}
-	}
-	s32 playerBottom = playerY - playerHalfH;
-	if (playerBottom > myBottom && playerBottom < myY + myHalfH && vel.y > 0) {
-		hitX++;
-		hitY = 0;
+		s32 playerBottom = playerY - playerHalfH;
+		if (playerBottom > myBottom && playerBottom < myY + myHalfH && vel.y > 0) {
+			hitX++;
+			hitY = 0;
+		}
 	}
 	if (hitY != 0 && dy != 0) {
 		if (dy > 0) {
@@ -932,6 +1314,102 @@ void StageEntity::_15()
 	this->activeCollider._2c = damageEntityCallback;
 }
 
+// Hit a block and spawn its extra
+bool StageEntity::func_ov000_0209e7d0(s32 x, s32 y, u32 tile, u32 mode, u8 side, u8 hidden, s8 playerID, u8 view)
+{
+	s32 blockX = x;
+	x &= data_02085aa4;
+	if (playerID == -1) {
+		if (mode - 1 <= 1) {
+			func_ov000_0209e660(x, y, tile, mode, side, playerID, view);
+		}
+		return false;
+	}
+	u32 tileId;
+	u32 direction;
+	u32 extra;
+	u32 special;
+	BOOL keepsItem;
+	u32 sideBits;
+	u32 viewBits;
+	u32 original;
+	PlayerBase *player;
+	const Vec3_32 *playerPos;
+	Vec3_32 pos;
+	keepsItem = special = extra = 0;
+	viewBits = (view << 24) & 0x3000000;
+	original = tile;
+	sideBits = side << 18;
+	player = (PlayerBase *)Game::getPlayer(playerID);
+	playerPos = &player->position;
+	direction = func_ov000_0209ec28(player, blockX + 0x8000, playerPos->x, side, view, 0);
+	if (mode == 1) {
+		u32 index = tile & 0x3f;
+		tileId = data_ov000_020c2010[index];
+		tile = data_ov000_020c20f0[index];
+		if ((tile == 0xf || tile == 0x1f) && hidden == 0) {
+			func_ov000_020af30c(data_ov000_020cad40, ((u32)x << 4) >> 0x10, (u16)-(y >> 0xc), 0, 0x39);
+			if (tile == 0xf) {
+				func_ov000_0209eefc(x, y, side, 0, view, playerID, 0);
+			} else {
+				func_ov000_0209ee64(x, y, side, 0, view, playerID, 0);
+			}
+			return false;
+		}
+		if (tile == 4) {
+			extra = func_ov000_0209ece4(x, y);
+			keepsItem = TRUE;
+			if (extra != 0) {
+				if ((extra & 0xff) >= 10) {
+					keepsItem = FALSE;
+					tile = 8;
+				}
+				extra = 0x8000;
+			}
+		}
+	} else if (mode == 2) {
+		func_ov000_020af30c(data_ov000_020cad40, ((u32)x << 4) >> 0x10, (u16)-(y >> 0xc), 0, 0);
+		func_ov000_0209eefc(x, y, side, 1, view, playerID, 0);
+		return false;
+	} else {
+		switch (tile & 0x3f) {
+		case 0x10:
+		case 0x11:
+			special = 0x100;
+			tile &= 0x3f;
+			tileId = data_ov000_020c2170[tile];
+			tile = data_ov000_020c21e0[tile];
+			direction = func_ov000_0209ec28(player, blockX + 0x8000, playerPos->x, side, view, 1);
+			break;
+		default:
+			u32 index = tile & 0x3f;
+			tile = data_ov000_020c21e0[index];
+			tileId = data_ov000_020c2170[index];
+			if (tile == 0x1b) {
+				tile = isInvincible(player) ? 1 : 2;
+			}
+			break;
+		}
+	}
+	if (player->powerup == 4 && !keepsItem) {
+		func_ov000_020af30c(data_ov000_020cad40, (u16)(x >> 0xc), (u16)-(y >> 0xc), 0x13, tileId);
+	} else {
+		func_ov000_020af30c(data_ov000_020cad40, ((u32)x << 4) >> 0x10, (u16)-(y >> 0xc), 0, 0);
+	}
+	pos.x = x;
+	pos.y = y;
+	pos.z = 0;
+	u32 settings = (original >= 0x30 ? 0x800000 : 0) | (sideBits | (viewBits | ((extra | (special | (((tile & 0x1f) | (direction << 31)) | ((mode & 7) << 5)))) | (playerID << 16))));
+	Unk_ov010_02124048 *spawned = (Unk_ov010_02124048 *)Actor::spawnActor(0xf0, settings, &pos, 0, 0, 0);
+	if (spawned != NULL) {
+		spawned->_41a = tileId;
+	}
+	if (tile == 3 || tile == 0xf) {
+		return false;
+	}
+	return true;
+}
+
 bool StageEntity::func_ov000_0209e660(s32 x, s32 y, u32 tile, u32 mode, u8 param_5, s8 player_id, u8 param_7)
 {
 	x &= data_02085aa4;
@@ -967,7 +1445,7 @@ bool StageEntity::func_ov000_0209e660(s32 x, s32 y, u32 tile, u32 mode, u8 param
 	return true;
 }
 
-void StageEntity::func_ov000_0209ee64(s32 x, s32 y, u32 param_3, u32 param_4, u8 param_5, s8 player_id, u16 param_7)
+void StageEntity::func_ov000_0209ee64(s32 x, s32 y, u8 param_3, u32 param_4, u8 param_5, s8 player_id, u16 param_7)
 {
 	Vec3_32 pos;
 	pos.x = x;
@@ -986,7 +1464,7 @@ void StageEntity::func_ov000_0209ee64(s32 x, s32 y, u32 param_3, u32 param_4, u8
 	func_02012398(0x177, &pos);
 }
 
-void StageEntity::func_ov000_0209eefc(s32 x, s32 y, u32 param_3, u32 param_4, u8 param_5, s8 player_id, u16 param_7)
+void StageEntity::func_ov000_0209eefc(s32 x, s32 y, u8 param_3, u32 param_4, u8 param_5, s8 player_id, u16 param_7)
 {
 	Vec3_32 pos;
 	pos.x = x;
@@ -1035,7 +1513,7 @@ u32 StageEntity::func_ov000_0209ece4(u32 a, u32 b)
 	return 0;
 }
 
-bool StageEntity::func_ov000_0209ec28(PlayerBase *player, s32 a, s32 b, u32 mode, u8 param_5, u8 param_6)
+bool StageEntity::func_ov000_0209ec28(PlayerBase *player, s32 a, s32 b, u8 mode, u8 param_5, u8 param_6)
 {
 	if (data_02085a98 == 1) {
 		b &= data_02085aa4;
@@ -1130,12 +1608,14 @@ void StageEntity::_30()
 
 void StageEntity::_35()
 {
-	Vec3_32 &offset = this->centerOffset;
+	s32 i;
+	PlayerBase *player;
 	Vec3_32 pos = this->position;
+	Vec3_32 &offset = this->centerOffset;
 	this->activeCollider.unlink();
 	this->_3e4 = 1;
-	for (s32 i = 0; i < func_020202a0(); i++) {
-		PlayerBase *player = (PlayerBase *)Game::getPlayer(i);
+	for (i = 0; i < func_020202a0(); i++) {
+		player = (PlayerBase *)Game::getPlayer(i);
 		if (player != NULL && player->linkedActor == this) {
 			player->func_ov011_0212bde0(this);
 		}
@@ -1838,9 +2318,13 @@ bool StageEntity::func_ov000_0209b320(u32 player, u32 param_2)
 bool StageEntity::func_ov000_0209b688(u32 id, u32 param_2)
 {
 	UnkSpawnCfg_020c529c *cfg;
-	u8 *flag = data_ov000_020ca3cc;
-	u16 *timer = data_ov000_020ca64c;
-	for (UnkEntry_0208b168 *entry = data_0208b168.entries; entry->id != 0xffff; entry++, flag++, timer++) {
+	UnkEntry_0208b168 *entry;
+	u8 *flag;
+	u16 *timer;
+	entry = data_0208b168.entries;
+	flag = data_ov000_020ca3cc;
+	timer = data_ov000_020ca64c;
+	for (; entry->id != 0xffff; entry++, flag++, timer++) {
 		if ((*flag & 1) == 0) {
 			cfg = &data_ov000_020c529c[entry->id];
 			UnkRect16 rect;
@@ -1986,11 +2470,12 @@ void StageEntity::func_ov000_0209e13c(PlayerBase *player, u32 param_2, u32 param
 	if (player->powerup == 4 || player->powerup == 0) {
 		pos.y -= 0x10000;
 	}
+	u32 direction = player->direction << 31;
 	u32 flag = 0;
 	if (param_2 != 0) {
 		flag = 0x10;
 	}
-	Actor::spawnActor(0x22, (count << 12) | (player_id << 8) | flag | 2 | (player->direction << 31), &pos, 0, 0, 0);
+	Actor::spawnActor(0x22, direction | 2 | flag | (player_id << 8) | (count << 12), &pos, 0, 0, 0);
 }
 
 u32 StageEntity::func_ov000_0209a80c(ActiveCollider *collider, s32 param_2, u32 param_3, u8 param_4)
@@ -2240,8 +2725,186 @@ void StageEntity::simpleCallback(ActiveCollider *collider, ActiveCollider *other
 	}
 }
 
-void StageEntity::damageEntityCallback(ActiveCollider *collider)
+// Collisions of a moving shell
+void StageEntity::shellCallback(ActiveCollider *collider, ActiveCollider *other)
 {
+	StageEntity *self = (StageEntity *)collider->owner;
+	StageEntity *target = (StageEntity *)other->owner;
+	bool behind = self->isBehindTarget(target);
+	const Vec2_32 *own = &collider->_30;
+	self->_390.x = own->x;
+	self->_390.y = own->y;
+	const Vec2_32 *hit = &other->_30;
+	self->_39c.x = hit->x;
+	self->_39c.y = hit->y;
+	if (target->actorType == 2) {
+		if ((other->_28 & 0x400) == 0) {
+			if ((u16)(collider->_a2 & 0xfffe) != 0) {
+				return;
+			}
+			if (!isCollisionActive(collider)) {
+				return;
+			}
+			if ((u16)(other->_2a & AcConfig::BypassDamage) != 0) {
+				return;
+			}
+			if (other->_25 != 0) {
+				return;
+			}
+			s32 speed = (&collider->_64)[self->linked_player];
+			s32 otherSpeed = (&collider->_3c)[self->linked_player];
+			if (speed < 0) {
+				speed = -speed;
+			}
+			if (otherSpeed < 0) {
+				otherSpeed = -otherSpeed;
+			}
+			if (speed <= otherSpeed) {
+				return;
+			}
+			self->direction = behind;
+			if ((behind ^ ((u32)(self->velocity.x & 0x80000000) >> 31)) == 0) {
+				return;
+			}
+			self->velocity.x = -self->velocity.x;
+			self->minVelocity.x = -self->minVelocity.x;
+			func_02012398(0x16f, &self->position);
+			return;
+		}
+		if (self->_3dd < target->_3dd) {
+			return;
+		}
+		if ((u16)(collider->_a2 & 0xfffe) != 0) {
+			self->_3ee = behind;
+			self->collisionType |= CT_Entity;
+		}
+		target->_3ee = behind ^ 1;
+		target->linkPlayer(self->linked_player);
+		target->collisionType |= CT_Entity;
+		collider->_1c6 |= 2;
+		if (target->_3de == 2) {
+			return;
+		}
+		u8 combo = self->_3dd;
+		if (combo < 8) {
+			combo++;
+		}
+		self->_3dd = combo;
+		if (target->_3de == 0) {
+			self->func_ov000_0209ab90(combo, 0, 0x18000, self->linked_player);
+		} else if (target->_3de == 1) {
+			self->func_ov000_0209aa04(combo, 0, 0x18000, self->linked_player);
+		}
+		if (combo < 8) {
+			func_02012398(combo + 0x70, &self->position);
+		} else {
+			func_02012398(0x77, &self->position);
+		}
+	} else if (target->actorType == 1) {
+		PlayerBase *player = (PlayerBase *)target;
+		if (isBelowPlayer(self->position.y, collider, player->linked_player)) {
+			return;
+		}
+		if (self->_3c6[player->linked_player] != 0) {
+			return;
+		}
+		if (self->_3f1 != 0) {
+			self->_3c6[player->linked_player] = 15;
+		} else {
+			self->_3c6[player->linked_player] = 5;
+		}
+		if (self->playerCollision(collider, other)) {
+			self->_358 = collider->_9c;
+			collider->_1c6 |= 2;
+			return;
+		}
+		if ((u16)(other->_1c0 & 2) != 0) {
+			return;
+		}
+		if ((player->_778 & 0x400000) != 0) {
+			if (self->func_ov000_0209ccd0(player)) {
+				return;
+			}
+			return;
+		}
+		u32 result = self->func_ov000_0209a80c(collider, 0x480, 1, self->_3f1 != 0);
+		if (result != 0) {
+			if (result == 1) {
+				self->_19();
+			}
+			return;
+		}
+		if (self->_3df == 0 && behind == self->direction) {
+			const Vec3_32 *playerVelocity = &player->velocity;
+			const Vec3_32 *velocity = &self->velocity;
+			s32 playerSpeed = playerVelocity->x < 0 ? -playerVelocity->x : playerVelocity->x;
+			s32 speed = velocity->x < 0 ? -velocity->x : velocity->x;
+			if (playerSpeed > speed) {
+				self->_3df = 1;
+				Vec3_32 *limit = &self->minVelocity;
+				s32 base = (s16)data_ov000_020c1f44[behind];
+				limit->x = base + (player->velocity.x >> 1);
+				self->velocity.x = limit->x;
+				self->func_ov000_0209ab90(0, 0, 0x18000, self->linked_player);
+				func_02012398(0x70, &self->position);
+				return;
+			}
+		}
+		player->virt_25(self, 0, 0x4000, 0);
+	}
+}
+
+void StageEntity::damageEntityCallback(ActiveCollider *collider, ActiveCollider *other)
+{
+	StageEntity *self;
+	bool behind;
+	StageEntity *target;
+	self = (StageEntity *)collider->owner;
+	target = (StageEntity *)other->owner;
+	behind = self->isBehindTarget(target);
+	if ((other->_28 & 0x400) == 0) {
+		return;
+	}
+	const Vec2_32 *own = &collider->_30;
+	const Vec2_32 *hit = &other->_30;
+	self->_390.x = own->x;
+	self->_390.y = own->y;
+	self->_39c.x = hit->x;
+	self->_39c.y = hit->y;
+	if (target->actorType == 2) {
+		if (target->object_id == 0xf1) {
+			return;
+		}
+		if (self->linked_player != -1) {
+			((PlayerBase *)Game::getPlayer(self->linked_player))->func_ov011_0212bde0(self);
+		}
+		if (self->_3de == 0) {
+			self->func_ov000_0209ab90(1, 0, 0x18000, self->linked_player);
+		} else if (self->_3de == 1) {
+			self->func_ov000_0209ab90(4, 0, 0x18000, self->linked_player);
+		}
+		func_02012398(0x70, &self->position);
+		self->_3ee = behind;
+		self->collisionType |= 0x40;
+		target->_3ee = behind ^ 1;
+		target->linkPlayer(self->linked_player);
+		target->collisionType |= 0x40;
+		collider->_1c6 |= 2;
+	} else if (target->actorType == 1) {
+		if (isBelowPlayer(self->position.y, collider, target->linked_player)) {
+			return;
+		}
+		if (self->_3c6[target->linked_player] != 0) {
+			return;
+		}
+		self->_3c6[target->linked_player] = 5;
+		if (self->playerCollision(collider, other)) {
+			self->_358 = collider->_9c;
+			collider->_1c6 |= 2;
+		} else if ((u16)(other->_1c0 & 2) != 0) {
+			return;
+		}
+	}
 }
 
 void StageEntity::updateBounce(s32 a, s32 b, s32 c)
@@ -2635,6 +3298,39 @@ void StageEntity::damagePlayerCallback(ActiveCollider *collider, ActiveCollider 
 
 bool StageEntity::playerCollision(ActiveCollider *collider, ActiveCollider *other)
 {
+	PlayerBase *player = (PlayerBase *)other->owner;
+	this->isBehindTarget(player);
+	if (player->actorType != 1) {
+		return false;
+	}
+	if (isMega(player) && this->func_ov000_0209d3d0((StageEntity *)player)) {
+		return true;
+	}
+	if (data_0208b350[player->linked_player] > 1 && this->func_ov000_0209d7e0((StageEntity *)player)) {
+		return true;
+	}
+	if ((player->_778 & 0x800000) != 0 && this->setGroundPoundCollision((PlayerActor *)player)) {
+		return true;
+	}
+	if (player->getShellStatus() == 2 && this->func_ov000_0209ccd0(player)) {
+		return true;
+	}
+	if ((player->st1 & 0x10) != 0 && (u16)(collider->_28 & 0x20) != 0 && this->func_ov000_0209d774((StageEntity *)player)) {
+		return true;
+	}
+	if (isSpinDrilling(player) && this->func_ov000_0209d0ec((StageEntity *)player)) {
+		return true;
+	}
+	if (other->_24 == 1) {
+		if (other->_25 == 9) {
+			if (this->func_ov000_0209d708((StageEntity *)player)) {
+				return true;
+			}
+		} else if (other->_25 != 5 && this->func_ov000_0209d7e0((StageEntity *)player)) {
+			return true;
+		}
+	}
+	return false;
 }
 
 void StageEntity::entityCollision()

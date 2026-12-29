@@ -1,6 +1,18 @@
 #include "Object54.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern bool (Object54::*data_ov068_021790f8)(s32);
+extern bool (Object54::*data_ov068_021790c0)(s32);
+extern bool (Object54::*data_ov068_02179148)(s32);
+extern bool (Object54::*data_ov068_021790d8)(s32);
+extern bool (Object54::*data_ov068_02179118)(s32);
+extern bool (Object54::*data_ov068_02179150)(s32);
+extern bool (Object54::*data_ov068_02179108)(s32);
+static inline bool isInState(Object54 *actor, bool (Object54::*state)(s32))
+{
+	return actor->_52c == state;
+}
+
 extern const AcConfig data_ov068_02178fb4;
 extern u32 data_ov000_020ca2c0;
 extern u32 data_ov000_020ca2c4[];
@@ -568,6 +580,37 @@ bool Object54::func_ov068_02176f04(s32 arg)
 		this->_3f4.update();
 	}
 	return true;
+}
+
+void Object54::damagePlayer(ActiveCollider *collider, PlayerBase *player)
+{
+	u8 side = ((u32)(this->activeCollider._3c & 0x80000000) >> 31) ^ 1;
+	if (isInState(this, data_ov068_021790f8) || isInState(this, data_ov068_021790c0) || isInState(this, data_ov068_02179148)) {
+		switch (this->func_ov000_0209a80c(collider, 0x480, 1, 0)) {
+		case 1:
+			this->velocity.y = 0;
+			this->func_ov068_021774b8(data_ov068_021790d8, 0);
+			break;
+		case 0:
+			if (player->getShellStatus() == 1) {
+				if ((side != 0 && player->velH > 0) || (side == 0 && player->velH < 0)) {
+					player->velH = 0;
+				}
+				if (this->direction == side && isInState(this, data_ov068_02179118)) {
+					this->func_ov068_021774b8(data_ov068_02179150, 0);
+				}
+			} else {
+				this->func_ov068_02175fc0(player);
+			}
+			break;
+		}
+		return;
+	}
+	if (isInState(this, data_ov068_02179108)) {
+		if (!this->func_ov000_020a0048(player)) {
+			StageEntity::_17(player);
+		}
+	}
 }
 
 void *Object54::create()

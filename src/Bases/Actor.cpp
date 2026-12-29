@@ -199,12 +199,33 @@ void Actor::applyVelocity()
 	this->applyVelocityToPosition(newVelocity);
 }
 
-void Actor::applyDirectionalVelocity()
+void Actor::applyDirectionalVelocity(u16 angle)
 {
+	s32 speed = this->velocity.x;
+	s32 cosine = _FixedCos(angle);
+	s32 sine = _FixedSin(angle);
+	if (speed < 0) {
+		speed = -speed;
+	}
+	Vec3_32 direction;
+	direction.x = _FixedMul(speed, cosine);
+	direction.y = this->velocity.y + _FixedMul(speed, sine);
+	direction.z = this->velocity.z;
+	Vec3_32 newVelocity = this->applyAcceleration(&direction);
+	this->applyVelocityToPosition(newVelocity);
 }
 
 void Actor::setDirectionalVelocity3D()
 {
+	s32 speed = this->velH;
+	u16 angle = this->lastRotation.y;
+	s32 velocityZ = _FixedMul(speed, _FixedCos(angle));
+	s32 velocityY = this->velocity.y + this->accelV;
+	s32 limit = this->minVelV;
+	if (velocityY >= limit) {
+		limit = velocityY;
+	}
+	this->velocity.set(_FixedMul(speed, _FixedSin(angle)), limit, velocityZ);
 }
 
 void Actor::updateHorizontalVelocity()
@@ -327,12 +348,75 @@ s32 (*data_ov000_020c6c14[3])(s32, s32, s32, s32) = {
     Actor::calcDistanceToPlayerWrap,
 };
 
-s32 Actor::calcDistanceToPlayerNoWrap(s32, s32, s32, s32)
+// Closest player to a point in tiles; the last two parameters are optional pointers to its distance
+s32 Actor::calcDistanceToPlayerNoWrap(s32 x, s32 y, s32 distanceX, s32 distanceY)
 {
+	s32 i;
+	s32 closestDistance;
+	Actor *closest;
+	closest = NULL;
+	closestDistance = 0x7fffffff;
+	for (i = 0; i < func_020202a0(); i++) {
+		Actor *player = (Actor *)Game::getPlayer(i);
+		if (player != NULL) {
+			s32 dx = ((player->position.x + player->centerOffset.x) >> 12) - x;
+			s32 dy = ((player->position.y + player->centerOffset.y) >> 12) - y;
+			s32 distance = dx * dx + dy * dy;
+			if (closestDistance > distance) {
+				closest = player;
+				if (distanceX != NULL) {
+					*(s32 *)distanceX = dx;
+				}
+				if (distanceY != NULL) {
+					*(s32 *)distanceY = dy;
+				}
+				closestDistance = distance;
+			}
+		}
+	}
+	return (s32)closest;
 }
 
-s32 Actor::calcDistanceToPlayerWrap(s32, s32, s32, s32)
+// Same as above, in a level that wraps horizontally
+s32 Actor::calcDistanceToPlayerWrap(s32 x, s32 y, s32 distanceX, s32 distanceY)
 {
+	s32 i;
+	s32 closestDistance;
+	Actor *closest;
+	closest = NULL;
+	closestDistance = 0x7fffffff;
+	x &= data_02085aa4 >> 12;
+	for (i = 0; i < func_020202a0(); i++) {
+		Actor *player = (Actor *)Game::getPlayer(i);
+		if (player != NULL) {
+			s32 dy;
+			s32 half;
+			s32 dx;
+			dx = (((player->position.x + player->centerOffset.x) & data_02085aa4) >> 12) - x;
+			half = ((data_02085aa4 + 1) / 2) >> 12;
+			dy = ((player->position.y + player->centerOffset.y) >> 12);
+			if (dx < 0) {
+				if (dx < -half) {
+					dx += half * 2;
+				}
+			} else if (dx > half) {
+				dx = -(half * 2 - dx);
+			}
+			dy -= y;
+			s32 distance = dx * dx + dy * dy;
+			if (closestDistance > distance) {
+				closest = player;
+				if (distanceX != NULL) {
+					*(s32 *)distanceX = dx;
+				}
+				if (distanceY != NULL) {
+					*(s32 *)distanceY = dy;
+				}
+				closestDistance = distance;
+			}
+		}
+	}
+	return (s32)closest;
 }
 
 s32 Actor::getDistanceToPlayer(s32 x, s32 y)

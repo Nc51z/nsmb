@@ -18,7 +18,8 @@ public:
 	CollisionManager* linkedCollisionMgr;
 	u8 _pad1[0xc];
 	s32 _28;
-	u8 _pad2[0x6];
+	s16 _2c; // slope angle
+	u8 _pad2[0x4];
 	u8 _32;
 	u8 _33;
 

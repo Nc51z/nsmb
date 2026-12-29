@@ -58,6 +58,7 @@ public:
 	inline bool isState(bool (Object91::**state)()) { return this->_4cc == state; }
 	virtual void entityCollision();
 	virtual s32 onCreate();
+	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
 };
 NTR_SIZE_GUARD(Object91, 0x4fc);
 
