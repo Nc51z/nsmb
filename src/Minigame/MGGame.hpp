@@ -8,7 +8,8 @@ class Unk_ov127_02099be0 : public MGScene {
 public:
 	s32 _064; // 0x064
 	s32 _068; // 0x068
-	u8 _pad_06c[0x8];
+	bool _06c; // 0x06c, lines are also drawn on the main screen
+	s32 _070; // 0x070, layer of the lines
 	u32 _074; // 0x074
 	u32 _078; // 0x078
 	s32 _07c; // 0x07c
