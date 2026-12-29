@@ -2242,8 +2242,8 @@ extern "C" void func_ov127_0209d5ec(void *object)
 		self->velocity.z = 0;
 	}
 	{
-		Vec3_32 next;
 		Vec3_32s *point = &self->path->points[self->index];
+		Vec3_32 next;
 
 		next.x = point->x;
 		next.y = point->y;
@@ -2288,8 +2288,8 @@ extern "C" void func_ov127_0209d3c4(void *object)
 				self->velocity.z = 0;
 			}
 			{
-				Vec3_32 next;
 				Vec3_32s *point = &self->path->points[self->index];
+				Vec3_32 next;
 
 				next.x = point->x;
 				next.y = point->y;
