@@ -392,3 +392,103 @@ void Object374::func_ov129_020cc39c()
 		view->items[0].func_ov129_020ccc60();
 	}
 }
+
+struct Unk_ov129_020ccb04_Item {
+	u8 _00[0x4];
+	s32 x; // 0x04
+	s32 y; // 0x08
+	u8 _0c[0x4];
+	s32 _10; // 0x10
+	s32 _14; // 0x14
+	s32 _18; // 0x18
+	u8 _1c; // 0x1c
+	u8 _1d[0x27];
+	s32 player; // 0x44
+	u8 _48[0x10];
+	s32 _58; // 0x58
+	s32 _5c; // 0x5c
+	s32 _60; // 0x60
+	u8 _64[0x4];
+	s32 _68; // 0x68
+	s32 _6c; // 0x6c
+	u8 _70[0x4];
+	s32 _74; // 0x74
+	s32 _78; // 0x78
+};
+
+extern "C" void func_ov129_020b9194(s32, s32, s32, s32);
+
+extern "C" void func_ov129_020cca04(Unk_ov129_020ccb04_Item *self, const Vec2_32 &target, s32 duration)
+{
+	self->_74 = target.x;
+	self->_78 = target.y;
+	self->_60 = duration;
+	s32 frames = self->_60;
+	s32 y = (self->_78 - self->_5c) / frames;
+	self->_68 = (self->_74 - self->_58) / frames;
+	self->_6c = y;
+}
+
+extern "C" Vec2_32 func_ov129_020ccb04(Unk_ov129_020ccb04_Item *self)
+{
+	Vec2_32 result;
+	if (self->player == data_020887f0) {
+		result.x = self->x;
+		result.y = self->y;
+	} else {
+		result.x = self->_58;
+		result.y = self->_5c;
+	}
+	return result;
+}
+
+extern "C" void func_ov129_020ccb58(Unk_ov129_020ccb04_Item *self, const Vec2_32 &from, const Vec2_32 &to, s32 duration)
+{
+	self->x = from.x;
+	self->y = from.y;
+	s32 y = (to.y - from.y) / duration;
+	self->_10 = (to.x - from.x) / duration;
+	self->_14 = y;
+	self->_18 = duration;
+	self->_1c = 1;
+}
+
+extern "C" void func_ov129_020ccbc8(void *ptr)
+{
+	Unk_ov129_020ccb04_Item *self = (Unk_ov129_020ccb04_Item *)ptr;
+	if (self->_1c == 0) {
+		return;
+	}
+	func_ov129_020b9194(self->x / 0x1000, self->y / 0x1000, -1, -1);
+}
+
+struct Unk_ov129_020cc1fc_View {
+	u8 _0000[0x71ac];
+	s32 cells[208]; // 0x71ac
+};
+
+extern "C" s32 func_ov129_020cc1fc(Unk_ov129_020cc1fc_View *self)
+{
+	s32 removed = self->cells[0];
+	for (s32 i = 0; i < 207; i++) {
+		s32 next = i + 1;
+		if (self->cells[next] != 0) {
+			self->cells[i] = self->cells[next];
+		} else {
+			self->cells[i] = 0;
+			break;
+		}
+	}
+	return removed;
+}
+
+extern "C" void func_ov129_020cc33c(void *, s32 *array, s32 count)
+{
+	for (s32 i = 0; i < count; i++) {
+		s32 a = ((Wifi::random() >> 16 & 0x7fff) * count) >> 15;
+		s32 b = ((Wifi::random() >> 16 & 0x7fff) * count) >> 15;
+		s32 temp = array[a];
+		array[a] = array[b];
+		array[b] = temp;
+	}
+}
