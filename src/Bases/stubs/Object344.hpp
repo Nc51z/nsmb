@@ -136,6 +136,7 @@ public:
 	void func_ov128_020c88e8();
 	void func_ov128_020c86c8();
 	void func_ov128_020c8c00();
+	void func_ov128_020cb574();
 	void func_ov128_020c9c78();
 	void func_ov128_020c8508();
 
