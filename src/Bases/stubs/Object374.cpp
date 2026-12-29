@@ -429,17 +429,21 @@ extern "C" void func_ov129_020cca04(Unk_ov129_020ccb04_Item *self, const Vec2_32
 	self->_6c = y;
 }
 
-extern "C" Vec2_32 func_ov129_020ccb04(Unk_ov129_020ccb04_Item *self)
+struct Unk_ov129_020ccb04_Card {
+	u8 _00[0x4];
+	Vec2_32 held; // 0x04
+	u8 _10[0x34];
+	s32 player; // 0x44
+	u8 _48[0xc];
+	Vec2_32 position; // 0x54
+};
+
+extern "C" Vec2_32 func_ov129_020ccb04(Unk_ov129_020ccb04_Card *self)
 {
-	Vec2_32 result;
 	if (self->player == data_020887f0) {
-		result.x = self->x;
-		result.y = self->y;
-	} else {
-		result.x = self->_58;
-		result.y = self->_5c;
+		return self->held;
 	}
-	return result;
+	return self->position;
 }
 
 extern "C" void func_ov129_020ccb58(Unk_ov129_020ccb04_Item *self, const Vec2_32 &from, const Vec2_32 &to, s32 duration)
