@@ -2882,15 +2882,15 @@ from:0x02136110 kind:arm_call to:0x01ffa6f0 module:itcm
 from:0x0213618c kind:arm_call to:0x021360dc module:overlay(130)
 from:0x02136194 kind:arm_call_thumb to:0x020238f0 module:main
 from:0x0213619c kind:arm_call to:0x0204c0b8 module:autoload(2)
-from:0x021361a8 kind:load to:0x021391a4 module:overlay(130)
+from:0x021361a8 kind:load to:0x0213919c add:0x8 module:overlay(130)
 from:0x021361c8 kind:arm_call to:0x021360dc module:overlay(130)
 from:0x021361d0 kind:arm_call_thumb to:0x020238f0 module:main
-from:0x021361dc kind:load to:0x021391a4 module:overlay(130)
+from:0x021361dc kind:load to:0x0213919c add:0x8 module:overlay(130)
 from:0x02136218 kind:arm_call to:0x021352a0 module:overlay(130)
 from:0x02136224 kind:load to:0x0203d054 module:main
 from:0x02136228 kind:load to:0x0203d024 module:main
 from:0x0213622c kind:load to:0x0203cff4 module:main
-from:0x02136230 kind:load to:0x021391a4 module:overlay(130)
+from:0x02136230 kind:load to:0x0213919c add:0x8 module:overlay(130)
 from:0x02136260 kind:arm_call to:0x0212469c module:overlay(130)
 from:0x021362b8 kind:arm_call to:0x021244e8 module:overlay(130)
 from:0x021362d0 kind:load to:0x020391e0 add:0x8 module:main

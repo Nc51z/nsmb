@@ -194,7 +194,7 @@ public:
 
 	void func_ov129_020bff80();
 	void func_ov129_020c0b54();
-	bool func_ov129_020bffd8();
+	void func_ov129_020bffd8();
 };
 
 struct Unk_ov129_020c047c_7c {
