@@ -3881,3 +3881,180 @@ extern "C" void func_ov129_020bbd88(Unk_ov129_020bbd88 *self, const Vec2_32 *tar
 	}
 	self->_38 = FixedDiv(func_02045e10(&direction), 0x20000);
 }
+
+struct Unk_ov129_020c8510 {
+	u8 _pad_000[0xc0];
+	Vec2_32 position[4]; // 0x0c0
+	u8 _f0[4];	     // 0x0f0
+	s32 _f4[4];	     // 0x0f4
+	s32 order[4];	     // 0x104
+	s32 _114[4];	     // 0x114
+	u8 _124[4];	     // 0x124
+	s32 mode;	     // 0x128
+	u8 _pad_12c[0x224];
+	s32 _350; // 0x350
+};
+
+static inline void func_ov129_swapOrder(s32 *order, s32 i, s32 j)
+{
+	s32 value = order[i];
+
+	order[i] = order[j];
+	order[j] = value;
+}
+
+extern "C" void func_ov129_020c8510(Unk_ov129_020c8510 *self)
+{
+	if (self->mode == 1) {
+		s32 j = (((Wifi::random() >> 16) & 0x7fff) * 4) >> 15;
+
+		func_ov129_swapOrder(self->order, 0, j);
+	} else {
+		s32 i;
+
+		for (i = 0; i < 4; i++) {
+			self->order[i] = i;
+		}
+		for (i = 0; i < 4; i++) {
+			s32 j = (((Wifi::random() >> 16) & 0x7fff) * 4) >> 15;
+
+			func_ov129_swapOrder(self->order, i, j);
+		}
+	}
+	for (s32 i = 0; i < 4; i++) {
+		self->_114[i] = 0;
+		self->position[i].x = self->order[i] * 64 + 32;
+		if (i % 2 == 0) {
+			self->position[i].y = -212;
+			self->_124[i] = 0;
+		} else {
+			self->position[i].y = 180;
+			self->_124[i] = 1;
+		}
+		self->_f4[i] = -1;
+		self->_f0[i] = 0;
+	}
+	self->_350 = 0;
+}
+
+extern MGSprite *data_ov129_021201a8[];
+
+extern "C" void func_ov129_020b8ef4(s32 x, s32 y, s32 number, s32 palette, s32 priority, s32 align, s32 base)
+{
+	s32 digits = 0;
+	s32 offset;
+
+	for (u32 value = number; value != 0; value /= 10) {
+		digits++;
+	}
+	offset = 0;
+	switch (align) {
+	case 2:
+		offset = digits * 16 - 16;
+		break;
+	case 0:
+		offset = digits * 8 - 8;
+		break;
+	case 1:
+		break;
+	}
+	if (number == 0) {
+		func_ov127_02099a64(data_ov129_021201a8[base], x, y, palette, priority);
+		return;
+	}
+	while (number > 0) {
+		func_ov127_02099a64(data_ov129_021201a8[number % 10 + base], x + offset, y, palette, priority);
+		number /= 10;
+		offset -= 16;
+	}
+}
+
+extern u16 data_ov127_020b6f48;
+extern u8 data_0208b584;
+extern void *data_ov129_021214c8;
+extern void *data_ov129_021214d4;
+extern u8 data_ov130_0213ace0;
+extern "C" bool func_ov127_0209d094(void *);
+
+struct Unk_ov129_Scene : Unk_ov129_Virt {
+	virtual void v21();
+	virtual void v22();
+	virtual void v23();
+	virtual void v24();
+	virtual void v25();
+	virtual void v26();
+	virtual void v27();
+	virtual bool v28();
+};
+
+extern "C" bool func_ov129_020b9ce0(void *object)
+{
+	if (!func_ov129_020b9680()) {
+		return false;
+	}
+	if (!((Unk_ov129_Scene *)object)->v28()) {
+		if (data_0208b584 == 0) {
+			return false;
+		}
+		if (data_ov127_020b6f48 == 0) {
+			data_ov127_020b6f48 = 1;
+			data_ov129_021214c8 = data_ov129_021214d4;
+		} else {
+			data_ov127_020b6f48 = 0;
+			data_ov129_021214c8 = data_ov129_021214c4;
+		}
+		func_ov127_0209d094(data_ov129_021214c8);
+		if (data_ov127_020b6f48 == 1) {
+			func_ov129_020ba358();
+		} else {
+			func_ov129_020ba3e8();
+		}
+		if (*(s32 *)((u8 *)object + 0xf00) == 0) {
+			*(s32 *)((u8 *)object + 0xf00) = 1;
+			data_0208b590 &= ~4;
+		}
+		if (data_ov130_0213ace0 == 0) {
+			*(volatile u32 *)0x04001000 &= ~0xe000;
+			data_ov130_0213ace0 = 1;
+		}
+	}
+	return true;
+}
+
+extern s32 data_ov129_02114f4c[];
+extern s32 data_ov129_02114f5c[];
+extern s32 *data_ov129_021219f8;
+extern void *data_ov127_020b8714[];
+extern s32 data_ov127_020b8630;
+extern s32 data_ov129_02121a1c;
+extern "C" bool func_ov129_020bf568(void *, s32);
+
+extern "C" bool func_ov129_020bdd0c(Unk_ov129_Big118 *cursors, s32 count)
+{
+	if (count == 2) {
+		data_ov129_021219f8 = data_ov129_02114f5c;
+		count = 4;
+	} else {
+		data_ov129_021219f8 = data_ov129_02114f4c;
+	}
+	data_ov129_021219ec = cursors;
+	data_ov129_021219e8 = count;
+	data_ov129_02121a20 = count;
+
+	for (s32 i = 0; i < data_ov129_021219e8; i++) {
+		if (!func_ov129_020bf568(&data_ov129_021219ec[i], data_ov129_021219f8[i])) {
+			return false;
+		}
+		((Unk_ov129_020bde34 *)&data_ov129_021219ec[i])->func_ov129_020bf3ac();
+		func_ov129_020be0a4((u8 *)&data_ov129_021219ec[i]);
+		if (i < 4) {
+			data_ov127_020b8714[i] = &data_ov129_021219ec[i];
+		}
+		data_ov127_020b8630++;
+	}
+	data_ov129_02118748 = -0x1e00;
+	data_ov129_02118760 = 0x100000;
+	data_ov129_02121a1c = 0;
+	data_ov129_021219fc = 0;
+	return true;
+}
