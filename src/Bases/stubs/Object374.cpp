@@ -507,29 +507,25 @@ extern "C" bool func_ov129_020c9da8(void *, s32);
 extern "C" void func_ov129_020bcdd4(void *);
 bool func_02043464(s32 *, s32, s32);
 
+static inline s32 Unk_ov129_020c9e38_column(s32 x, s32 offset)
+{
+	return (x + offset) << 12;
+}
+
 s32 Object374::func_ov129_020c9e38(s32 index)
 {
 	if (index == data_020887f0) {
 		return 0x90000;
 	}
 	if (index < data_020887f0) {
-		s32 x = -((data_02088804 - 1 - index) << 6);
-		x += 32;
-		return x << 12;
+		return Unk_ov129_020c9e38_column(-((data_02088804 - 1 - index) << 6), 32);
 	}
-	s32 x = -((data_02088804 - 1 - index) << 6);
-	x -= 32;
-	return x << 12;
-}
-
-static inline bool Unk_ov129_020c9c50_isTouching(s32 player)
-{
-	return data_0208b4c8[player].pressed != 0 && data_0208b4c8[player].triggered != 0;
+	return Unk_ov129_020c9e38_column(-((data_02088804 - 1 - index) << 6), -32);
 }
 
 extern "C" bool func_ov129_020c9c50(void *self, s32 player)
 {
-	if (!Unk_ov129_020c9c50_isTouching(player)) {
+	if (!isTouching(player)) {
 		return false;
 	}
 	if (!func_ov129_020c9da8(self, player)) {
@@ -545,7 +541,7 @@ extern "C" bool func_ov129_020c9c50(void *self, s32 player)
 
 extern "C" bool func_ov129_020c9cfc(void *self, s32 player)
 {
-	if (!Unk_ov129_020c9c50_isTouching(player)) {
+	if (!isTouching(player)) {
 		return false;
 	}
 	if (!func_ov129_020c9da8(self, player)) {
