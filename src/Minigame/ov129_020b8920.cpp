@@ -186,6 +186,64 @@ extern "C" void func_ov129_020ba4a8(s32 arg0)
 	data_ov129_02118558 = arg0;
 }
 
+extern s32 data_ov129_021219ac;
+
+Unk_ov129_020bb95c::Unk_ov129_020bb95c()
+{
+	this->_0a0 = -1;
+	this->_0a4 = 0;
+	this->_0a8 = 0;
+	this->_0ac = 0;
+}
+
+Unk_ov129_020b9754::~Unk_ov129_020b9754()
+{
+	data_ov129_021214c0 = NULL;
+}
+
+Unk_ov129_020b9754::Unk_ov129_020b9754()
+{
+	this->_0b4 = 0;
+	this->_0b8 = 0;
+	data_ov129_021214c0 = (s32 *)this;
+	this->_064 = 0;
+	this->_07c = 0;
+}
+
+Unk_ov129_020ba238::~Unk_ov129_020ba238()
+{
+}
+
+Unk_ov129_020ba238::Unk_ov129_020ba238()
+{
+}
+
+Unk_ov129_020bbbd4::~Unk_ov129_020bbbd4()
+{
+	data_ov129_021219ac = 0;
+}
+
+Unk_ov129_020bbbd4::Unk_ov129_020bbbd4()
+{
+	this->_10c = 0;
+	data_ov129_021219ac = (s32)this;
+}
+
+Unk_ov129_020bcb58::Unk_ov129_020bcb58()
+{
+	this->_00 = -1;
+}
+
+Unk_ov129_020c0bdc::~Unk_ov129_020c0bdc()
+{
+	data_ov129_02121ad8 = 0;
+}
+
+Unk_ov129_020c0bdc::Unk_ov129_020c0bdc()
+{
+	data_ov129_02121ad8 = (s32)this;
+}
+
 void Unk_ov129_020ba4b8::func_ov129_020ba4b8()
 {
 	if (data_ov129_021214c0 != 0 && this->_02c == 0) {

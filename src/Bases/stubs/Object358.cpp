@@ -77,7 +77,7 @@ void Unk_ov129_020e0be8::func_ov129_020e0f00(Vec2_32 *arg0, u32 arg1)
 
 void Object358::func_ov129_020e2efc()
 {
-	func_020433f8(&this->_08e[0], (s16)(this->_08a - 0x2000), 0x100);
+	func_020433f8(&this->_080._08e[0], (s16)(this->_080._08a - 0x2000), 0x100);
 }
 
 void Object358::func_ov129_020e371c()

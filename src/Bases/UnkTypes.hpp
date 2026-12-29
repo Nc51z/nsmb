@@ -13,6 +13,7 @@
 #include "../graphics/3d/model.hpp"
 #include "../graphics/3d/modelanm.hpp"
 #include "../graphics/3d/texture.hpp"
+#include "../system/SlotHandle.hpp"
 
 // Classes shared by several actors, known only from their constructors.
 // Named after their constructor or vtable; the size of the plain ones is an upper bound.
@@ -727,13 +728,31 @@ public:
 };
 NTR_SIZE_GUARD(Unk_ov130_02125b30, 0x38);
 
+// Part of Unk_ov129_020b9754 starting at offset 0x80
+class Unk_ov129_020bb95c {
+public:
+	u8 _pad_000[0xa];
+	s16 _08a; // 0x08a
+	u8 _pad_00c[0x2];
+	s16 _08e[1]; // 0x08e
+	u8 _pad_010[0x8];
+	SlotHandle _098; // 0x098
+	s32 _0a0; // 0x0a0
+	s32 _0a4; // 0x0a4
+	s32 _0a8; // 0x0a8
+	s32 _0ac; // 0x0ac
+
+	Unk_ov129_020bb95c();
+	inline ~Unk_ov129_020bb95c() {}
+};
+NTR_SIZE_GUARD(Unk_ov129_020bb95c, 0x30);
+
 class Unk_ov129_020b9754 : public Unk_ov127_02099be0 {
 public:
-	u8 _pad_080[0xa];
-	s16 _08a; // 0x08a
-	u8 _pad_08c[0x2];
-	s16 _08e[1]; // 0x08e
-	u8 _pad_090[0x2c];
+	Unk_ov129_020bb95c _080; // 0x080
+	u8 _pad_0b0[0x4];
+	s32 _0b4; // 0x0b4
+	s32 _0b8; // 0x0b8
 	u8 _0bc; // 0x0bc
 	u8 _pad_0bd[0x3];
 
@@ -779,18 +798,20 @@ NTR_SIZE_GUARD(Unk_ov129_020e4128, 0x30);
 
 class Unk_ov129_020c0bdc {
 public:
-	u32 _pad[0x3f];
+	Vec2_32 _04; // 0x04
+	u32 _pad_10[0x3b];
 
 	Unk_ov129_020c0bdc();
-	~Unk_ov129_020c0bdc();
+	virtual ~Unk_ov129_020c0bdc();
 };
 NTR_SIZE_GUARD(Unk_ov129_020c0bdc, 0xfc);
 
 class Unk_ov129_020ba238 : public Unk_ov129_020b9754 {
 public:
-	u8 _pad_0c0[0x198];
-	s32 _258; // 0x258
-	u8 _pad_25c[0xca8];
+	u8 _pad_0c0[0x8];
+	Unk_ov127_0209d2b8 _0c8[8]; // 0x0c8
+	Unk_02023180 _708; // 0x708
+	u8 _pad_efc[0x8];
 
 	Unk_ov129_020ba238();
 	~Unk_ov129_020ba238();
@@ -904,7 +925,8 @@ NTR_SIZE_GUARD(Unk_ov127_0209fbfc, 0x14f4);
 
 class Unk_ov129_020bcb58 {
 public:
-	u32 _pad[0x5];
+	s32 _00; // 0x00
+	u32 _pad_04[0x4];
 
 	Unk_ov129_020bcb58();
 };
@@ -921,7 +943,8 @@ NTR_SIZE_GUARD(Unk_ov129_020d914c, 0x40);
 
 class Unk_ov129_020bbbd4 {
 public:
-	u32 _pad[0x44];
+	u32 _pad[0x43];
+	s32 _10c; // 0x10c
 
 	Unk_ov129_020bbbd4();
 	~Unk_ov129_020bbbd4();
