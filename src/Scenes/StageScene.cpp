@@ -1,4 +1,5 @@
 #include "StageScene.hpp"
+#include "../Bases/Object18.hpp"
 #include "../unknown/Unk_02014820.hpp"
 #include "../Bases/Player/PlayerBase.hpp"
 #include "../system/app.hpp"
@@ -35,7 +36,7 @@ void func_ov010_020e69dc();
 void func_ov010_020fad9c();
 void func_ov010_020f9900();
 void func_ov010_020facfc(u32, u32, u8, u32);
-u32 func_ov010_020fb5dc(u32, u32, u32);
+
 u8 *func_02014a9c();
 void func_02016268(void *, u32);
 void func_020098cc(u32, u32);
@@ -92,7 +93,7 @@ extern u16 data_02088b4c;
 extern u32 data_02088b54;
 extern u32 data_02088bd4;
 extern u32 data_02088bd8;
-extern u16 data_02088c3c[];
+extern Save save;
 extern u8 data_02089506[];
 extern u8 data_02085a1c;
 extern u8 data_02085a20;
@@ -175,7 +176,7 @@ void func_ov000_020a183c(u32, u32);
 void func_ov000_020a189c(u32);
 u8 func_ov000_020baa2c(u8);
 s32 func_0202046c(s32);
-void func_02012314(u32, u32);
+extern "C" void func_02012314(u32, u32);
 bool func_02046c5c();
 void func_ov052_02152bf0();
 namespace GFX
@@ -406,7 +407,7 @@ void func_ov000_020a189c(u32 flags)
 			if ((flags & 8) != 0) {
 				settings |= 0x2000;
 				data_02085acc &= ~4;
-				if ((u16)(data_02088c3c[world] & 0x40) == 0) {
+				if ((u16)(((u16 *)((u8 *)&save + 0x60))[world] & 0x40) == 0) {
 					settings |= 0x1000;
 				}
 			}
@@ -476,14 +477,14 @@ void StageScene::func_ov000_020a1a1c()
 		data_ov000_020ca8c0 &= ~0x400;
 		Vec3_32 pos(0x80, data_ov000_020c6ddc[((PlayerBase *)func_020205ec())->func_ov011_0212b1d4()]._8[0], 0);
 		if ((data_ov000_020ca8c0 & (1 << data_02085a7c)) != 0) {
-			Actor::spawnActor(18, func_ov010_020fb5dc(1, func_02020260(data_02085a7c), 0), &pos, NULL, NULL, NULL);
+			Actor::spawnActor(18, Object18::func_ov010_020fb5dc(1, func_02020260(data_02085a7c), 0), &pos, NULL, NULL, NULL);
 		}
 	}
 	if ((data_ov000_020ca8c0 & 0x10000) != 0) {
 		data_ov000_020ca8c0 &= ~0x10000;
 		Vec3_32 pos(0x80, data_ov000_020c6ddc[((PlayerBase *)func_020205ec())->func_ov011_0212b1d4()]._8[1], 0);
 		if ((data_ov000_020ca8c0 & (1 << data_02085a7c)) == 0) {
-			Actor::spawnActor(18, func_ov010_020fb5dc(2, func_02020260(data_02085a7c), 0), &pos, NULL, NULL, NULL);
+			Actor::spawnActor(18, Object18::func_ov010_020fb5dc(2, func_02020260(data_02085a7c), 0), &pos, NULL, NULL, NULL);
 		}
 	}
 	if ((data_ov000_020ca8c0 & 0x10) != 0) {
