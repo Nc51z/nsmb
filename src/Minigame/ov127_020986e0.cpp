@@ -41,7 +41,6 @@ namespace Nitro
 	u8 *func_02061e84();
 	u8 *func_0206202c();
 	u8 *func_020620ac();
-	u8 *func_020621b8();
 }
 
 extern "C" void func_ov127_020986e0()
