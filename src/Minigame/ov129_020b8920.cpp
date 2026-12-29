@@ -3726,29 +3726,27 @@ extern "C" void func_ov129_020bcfc4(s32 address)
 	Unk_ov129_Touch *self = (Unk_ov129_Touch *)address;
 
 	for (s32 i = 0; i < 4; i++) {
-		Unk_ov129_Touch *touch = &self[i];
-
-		if (touch->active && (u8)(touch->state - 1) <= 1) {
-			if (touch->held) {
+		if (self[i].active && (u8)(self[i].state + 0xff) <= 1) {
+			if (self[i].held) {
 				if (data_0208b4c8[(u8)i].pressed == 0) {
-					touch->held = 0;
+					self[i].held = 0;
 				} else {
-					s32 dx = data_0208b4c8[i].x - touch->prevX;
-					s32 dy = data_0208b4c8[i].y - touch->prevY;
+					s32 dy = data_0208b4c8[i].y - self[i].prevY;
+					s32 dx = data_0208b4c8[i].x - self[i].prevX;
 
 					if (func_02046030((s64)dx * dx + (s64)dy * dy) >= 2) {
-						touch->x = data_0208b4c8[i].x;
-						touch->y = data_0208b4c8[i].y;
-						touch->prevX = touch->x;
-						touch->prevY = touch->y;
+						self[i].x = data_0208b4c8[i].x;
+						self[i].y = data_0208b4c8[i].y;
+						self[i].prevX = self[i].x;
+						self[i].prevY = self[i].y;
 					}
 				}
 			} else if (data_0208b4c8[i].pressed != 0) {
-				touch->held = 1;
-				touch->x = data_0208b4c8[i].x;
-				touch->y = data_0208b4c8[i].y;
-				touch->prevX = touch->x;
-				touch->prevY = touch->y;
+				self[i].held = 1;
+				self[i].x = data_0208b4c8[i].x;
+				self[i].y = data_0208b4c8[i].y;
+				self[i].prevX = self[i].x;
+				self[i].prevY = self[i].y;
 			}
 		}
 	}
@@ -3831,7 +3829,7 @@ extern "C" void func_ov129_020c2790(void *object)
 	self->_094 = data_ov129_0211892c;
 }
 
-extern "C" Vec2_32 func_02045fb8(Vec2_32 *, Vec2_32 *);
+extern "C" Vec2_32 func_02045fb8(Vec2_32 *, s32 *);
 extern "C" Vec2_32 func_02045e88(Vec2_32 *, s32);
 extern "C" s32 func_02045e10(Vec2_32 *);
 
@@ -3867,13 +3865,13 @@ extern "C" void func_ov129_020bbd88(Unk_ov129_020bbd88 *self, const Vec2_32 *tar
 
 	Vec2_32 direction;
 	if (to >= 0) {
-		Vec2_32 delta = func_02045fb8(&func_ov129_020bbef0((s16)self->_3c), (Vec2_32 *)&self->_04);
-		direction.x = delta.x;
-		direction.y = delta.y;
+		Vec2_32 a = func_ov129_020bbef0((s16)self->_3c);
+		Vec2_32 delta = func_02045fb8(&a, &self->_08);
+		direction = delta;
 	} else {
-		Vec2_32 delta = func_02045fb8(&func_ov129_020bbf50((s16)self->_3c), (Vec2_32 *)&self->_04);
-		direction.x = delta.x;
-		direction.y = delta.y;
+		Vec2_32 a = func_ov129_020bbf50((s16)self->_3c);
+		Vec2_32 delta = func_02045fb8(&a, &self->_08);
+		direction = delta;
 	}
 
 	{
