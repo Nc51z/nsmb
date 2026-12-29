@@ -73,7 +73,8 @@ class PlayerBase : public StageActor
 	s8 runtimePowerup;
 	s8 powerup;
 	s8 previousPowerup;
-	u8 _pad5[0x2];
+	u8 _pad5[0x1];
+	u8 _7af; // 0x7af
 	u8 _7b0;
 	s8 _7b1;
 	s8 _7b2;

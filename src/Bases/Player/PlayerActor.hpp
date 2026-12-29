@@ -289,6 +289,9 @@ class PlayerActor : public PlayerBase
 	bool func_ov010_02102aec(u32);
 	~PlayerActor();
 
+	inline u32 getTouchedWall(u8 side) const;
+	// Cancels the gravity while the timer runs
+	inline void updateHover();
 	inline BOOL isState(State s) { return this->state == s; }
 	inline BOOL isPreviousState(State s) { return this->previousState == s; }
 	inline BOOL isTransition(State s) { return this->transition == s; }
@@ -508,7 +511,7 @@ class PlayerActor : public PlayerBase
 	void func_ov010_0210e5c8();
 	void func_ov010_0210e5fc(u32);
 	void func_ov010_0210e70c(u32);
-	void func_ov010_0210f62c();
+	void stopSlide();
 	void func_ov010_0210f8c0(u32);
 	bool func_ov010_02111120();
 	void func_ov010_02111710();
@@ -573,14 +576,14 @@ class PlayerActor : public PlayerBase
 	bool func_ov010_0210125c();
 	bool func_ov010_02101658();
 	bool func_ov010_02101484();
-	bool func_ov010_02100fe0();
+	bool tryThrowFireball();
 	bool func_ov010_021011b8();
 	void func_ov010_0210200c();
 	bool func_ov010_02102534();
 	void func_ov010_0211f0f4();
 	void func_ov010_0211f1d0();
-	void func_ov010_02104ccc(u32);
-	void func_ov010_02108e10();
+	void dropCarried();
+	bool clampToScreen();
 	void func_ov010_0210b518();
 	void func_ov010_0210b568();
 	void func_ov010_0210b484();
@@ -656,7 +659,7 @@ class PlayerActor : public PlayerBase
 	bool virt_22(s32);
 	void applySwimGravity();
 	void func_ov010_0210beb0();
-	void func_ov010_021126a0();
+	void startGroundPoundDrop();
 	bool func_ov010_02115f10(u32);
 	bool func_ov010_021182a8();
 	void func_ov010_020fdc24();
@@ -704,7 +707,7 @@ class PlayerActor : public PlayerBase
 	void func_ov010_021069fc();
 	void updateSwimSpeed();
 	void func_ov010_02118484();
-	s32 func_ov010_0210f858();
+	s32 getSlideSpeed(u8);
 	bool func_ov010_0211753c(s32, s32);
 	bool func_ov010_021175a0(s32, s32);
 	void func_ov010_021042fc();
@@ -795,7 +798,7 @@ class PlayerActor : public PlayerBase
 	void func_ov010_021065b4();
 	void func_ov010_0210db78(s32, s32, s32);
 	bool tryGroundAction();
-	bool func_ov010_0210ec8c();
+	bool tryReleaseCarried();
 	void func_ov010_020fe118();
 	void updateIdle();
 	void func_ov010_02114150(void *);
@@ -821,8 +824,8 @@ class PlayerActor : public PlayerBase
 	void func_ov010_0210ee44(Actor *, void *);
 	s32 func_ov010_02120004();
 	bool func_ov010_021206a0();
-	bool func_ov010_02113814();
-	void func_ov010_02115720();
+	bool updateJumpLanding();
+	void updateTrampolineBalance();
 	void updateJump();
 	bool virt_25(void *, u32, u32, u32);
 	bool updateState(void *);
@@ -830,5 +833,8 @@ class PlayerActor : public PlayerBase
 	void updateGroundMovement();
 	void updateAcceleration();
 	void updateFallSpeedLimit();
+	void func_ov010_020fe790();
+	void func_ov010_021152d0();
+	void updateIdleAnimation(u32, s32);
 };
 NTR_SIZE_GUARD(PlayerActor, 0xbcc);
