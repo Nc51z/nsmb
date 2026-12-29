@@ -63,6 +63,12 @@ void func_02061204();
 void func_020611f0();
 void func_020611dc();
 void func_020611c8();
+u32 func_01ff83fc(u32);
+void func_01ff8420(u32, void *, u32, u32);
+void func_02063450();
+void func_020633d0(void *, u32, u32);
+void func_0206336c();
+void func_02065ce8(void *, u32);
 void func_02066e7c(const void *, void *, u32);
 void func_02066f28(void *, void *, u32);
 void *func_020621b8();
@@ -665,9 +671,13 @@ struct UnkRect16 {
 struct UnkStage_0208b168 {
 	u8 _0[2];
 	u16 _2;
-	u8 _4[0x8];
+	u8 _4[0x2];
+	u16 _6;
+	u8 _8[0x4];
 	u16 _c;
-	u8 _e[0xe];
+	u8 _e[0x4];
+	u16 _12;
+	u8 _14[0x8];
 	u16 _1c;
 	u16 _1e;
 };

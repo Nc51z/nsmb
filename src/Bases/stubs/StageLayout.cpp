@@ -83,6 +83,43 @@ extern Vec3_32 data_ov000_020caed8[2];
 extern Vec3_32 data_ov000_020caeb8[2];
 extern "C" u8 data_ov010_0212944c;
 
+extern PlayerOffset data_ov000_020cae64[];
+extern PlayerOffset data_ov000_020c7b08[];
+extern PlayerOffset data_ov000_020c7b0c[];
+extern Vec3_32 data_ov000_020caf18[2];
+extern Vec3_32 data_ov000_020caf38[2];
+extern u8 data_ov000_020cacd8[];
+extern u8 data_ov000_020cacb8[];
+extern u8 data_ov000_020cacc4[];
+extern u8 data_ov000_020cacc8[];
+extern u8 data_ov000_020cac7c;
+extern u8 data_ov000_020cac80;
+extern u16 data_ov000_020cad50[];
+extern u16 data_ov000_020c7e14[];
+extern u8 *data_ov000_020cad1c;
+extern u8 *data_ov000_020cad20;
+extern u16 *data_ov000_020cad3c;
+extern s32 data_ov000_020cad64[];
+extern s32 data_ov000_020cad74[];
+extern u16 data_ov000_020c7570[];
+extern u16 data_ov000_020c75c8[];
+extern u16 data_ov000_020c75d8[];
+extern u16 data_ov000_020c7958[];
+extern u32 data_ov000_020c770c[];
+extern u16 data_ov000_020c9118[];
+extern u16 data_ov000_020c910c[];
+extern u32 data_ov000_020c93a0[];
+extern u32 data_ov000_020c9454[];
+extern u32 data_ov000_020c9584[];
+extern u32 data_ov000_020c96b4[];
+
+extern "C" {
+u32 func_0201e094(u16);
+u32 func_0201e0ec(u16);
+u32 func_0201e134(u16);
+u32 func_0201e18c(u16);
+}
+
 extern "C" {
 void func_02008934(u32, void *);
 void func_02012314(u32, Vec3_32 *);
@@ -1144,6 +1181,481 @@ void StageLayout::func_ov000_020bcf40(u32 tileset)
 			FS::loadFileLZ77(data_ov000_020c9394[i], data_ov000_020cad4c);
 			return;
 		}
+	}
+}
+
+// Moves one side of the area that the camera can show
+void StageLayout::func_ov000_020acf50(s32 position, u32 side)
+{
+	s32 limit;
+	u32 player = data_02085a7c;
+	position <<= 12;
+	switch (side) {
+	case 0:
+		limit = data_ov000_020cae64[player].x;
+		if (position > limit) {
+			position = limit;
+		}
+		this->_a8f4[player]._0c = position;
+		break;
+	case 1:
+		limit = data_ov000_020cae60[player].x;
+		if (position < limit) {
+			position = limit;
+		}
+		this->_a8f4[player]._08 = position;
+		break;
+	case 2:
+		limit = data_ov000_020cae74[player].x;
+		if (position > limit) {
+			position = limit;
+		}
+		this->_a8f4[player]._04 = position;
+		break;
+	case 3:
+		limit = data_ov000_020cae70[player].x;
+		if (position < limit) {
+			position = limit;
+		}
+		this->_a8f4[player]._00 = position;
+		break;
+	}
+}
+
+// Camera shake: gives a random offset that fades
+void StageLayout::func_ov000_020ad594(Vec3_32 *offset)
+{
+	offset->x = 0;
+	offset->y = 0;
+	if (this->_a93c._04 == 0) {
+		return;
+	}
+	StageLayout_a93c *shake = &this->_a93c;
+	u32 index = (Wifi::random() & 0x7fff) * 8 >> 15;
+	if (Math::expLerp(&shake->_04, this->_a93c._00, shake->_08, shake->_0c, shake->_10) != 0 && shake->_00 == 0) {
+		offset->x = shake->_04 * data_ov000_020c7b08[index].x;
+		offset->y = shake->_04 * data_ov000_020c7b0c[index].x;
+	}
+}
+
+void StageLayout::func_ov000_020ae384()
+{
+	GX_SetGraphicsMode(1, 5, 1);
+	REG_DISPCNT = (REG_DISPCNT & ~0x38000000) | 0x8000000;
+	REG_DISPCNT = REG_DISPCNT & ~0x7000000;
+	REG_BG1CNT = (REG_BG1CNT & 0x43) | 0xf888;
+	REG_BG2CNT = (REG_BG2CNT & 0x43) | 0xb000;
+	REG_BG3CNT = (REG_BG3CNT & 0x43) | 0xb408;
+	REG_BG0CNT &= ~0x40;
+	REG_BG1CNT &= ~0x40;
+	REG_BG2CNT &= ~0x40;
+	REG_BG3CNT &= ~0x40;
+}
+
+// Removes a tile of the map and remembers what replaces it after a delay
+void StageLayout::func_ov000_020ae638(u32 type, u16 x, u16 y)
+{
+	u16 next = this->nextDelayedBreak + 1;
+	if (next >= 64) {
+		next = 0;
+	}
+	this->nextDelayedBreak = next;
+	this->delayedBreaks[next].x = x;
+	this->delayedBreaks[next].y = y;
+	if (type == 42) {
+		this->delayedBreaks[next].timer = 28;
+		this->delayedBreaks[next].tile = 16;
+	} else {
+		this->delayedBreaks[next].tile = 5;
+		if (type == 40) {
+			this->delayedBreaks[next].timer = 32;
+		} else {
+			this->delayedBreaks[next].timer = 56;
+		}
+	}
+	u8 block = this->func_ov000_020b0308(x, y);
+	s32 column = (x & 0xf0) >> 4;
+	u16 *tiles = data_ov000_020cafe0[block];
+	tiles += column;
+	tiles[y & 0xf0] = data_ov000_020c7eac[0];
+}
+
+void StageLayout::func_ov000_020b04c4()
+{
+	u16 area = data_02085a7c;
+	u16 bottom = ((func_0201e134(area) + 0xff) << 8 >> 16) + 1;
+	if (bottom > 16) {
+		bottom = 16;
+	}
+	u16 left = func_0201e0ec(area) >> 8;
+	u16 right = (func_0201e094(area) + 0xff) >> 8;
+	for (u16 y = func_0201e18c(area) >> 8; y < bottom; y++) {
+		u16 row = y * 32;
+		u16 from = left;
+		for (u16 to = right; to < 32; to++) {
+			this->blocks[row + to] = this->blocks[row + from];
+			from++;
+		}
+	}
+}
+
+// Moves the objects of type 2 with the background that carries them
+void StageLayout::func_ov000_020b0ea4(u32 player)
+{
+	Actor *actor = (Actor *)ProcessManager::getNextObjectByType(2, NULL);
+	if (actor == NULL) {
+		return;
+	}
+	actor->position.x = actor->position.x - data_ov000_020caf20[player].value + this->_a8d8;
+	actor->position.y = -(-actor->position.y - data_ov000_020caf40[player].value + this->_a8dc);
+	while ((actor = (Actor *)ProcessManager::getNextObjectByType(2, actor)) != NULL) {
+		actor->position.x = actor->position.x - data_ov000_020caf18[player].y + this->_a8d8;
+		actor->position.y = -(-actor->position.y - data_ov000_020caf38[player].y + this->_a8dc);
+	}
+}
+
+// Finds the area under the player
+void StageLayout::func_ov000_020b10b4(Vec3_32 *position, u32 player)
+{
+	u8 index = this->_478[player];
+	u8 count = this->_7824[index].count;
+	if (count == 0 || data_ov000_020cacd8[player] != 0) {
+		return;
+	}
+	s32 y = -position->y;
+	for (u8 i = 0; i < count; i++) {
+		LayoutArea *area = &this->_7824[index].groups[i].area;
+		if (area->_00 < y && area->_04 > y && area->_08 < position->x && area->_0c > position->x) {
+			data_ov000_020cacd8[player] = i + 1;
+			data_ov000_020cacb8[player] = 0;
+			data_ov000_020cacc4[player] = 0;
+			return;
+		}
+	}
+}
+
+void StageLayout::func_ov000_020b1d6c(u32 player, u16 type)
+{
+	data_ov000_020cad50[player] = 0;
+	if (type == 0xffff) {
+		return;
+	}
+	data_ov000_020cad50[player] = data_ov000_020c7e14[type & 0xff];
+	if (data_ov000_020cad50[player] == 0) {
+		return;
+	}
+	if (data_ov000_020cad1c == NULL) {
+		data_ov000_020cad1c = new u8[0x300];
+	}
+	if (data_ov000_020cad20 == NULL) {
+		data_ov000_020cad20 = new u8[0x300];
+	}
+	this->_658[player]._0a = 0;
+	for (u16 i = 0; i < 4; i++) {
+		this->_698[player][i] = 0;
+	}
+}
+
+// Block of the map changed by the level, created if it does not exist yet
+u8 StageLayout::func_ov000_020b3684(u16 x, u16 y)
+{
+	u8 block = 1;
+	if (isLooping()) {
+		x &= this->wrapMask;
+	}
+	u32 index = (x >> 8) + (y >> 8) * 32;
+	if (x < 0x2000 && y < 0x1000) {
+		block = this->_264[index];
+		if (block != 1 && block < 6) {
+			u16 next = this->_466;
+			block = next;
+			this->_264[index] = block;
+			if (data_ov000_020cb1e0[block] == NULL) {
+				data_ov000_020cb1e0[block] = (u16 *)new u8[0x200];
+			}
+			MIi_CpuClear16(0, data_ov000_020cb1e0[block], 0x200);
+			this->_466 = next + 1;
+		}
+	}
+	return block;
+}
+
+void StageLayout::func_ov000_020b5cc4(u32 arg0, u32 player)
+{
+	switch (this->_5d0[player]._2b) {
+	case 0:
+	default:
+		if (this->func_ov000_020b62c8(player) == true && this->func_ov000_020b61b8(player) == true) {
+			this->func_ov000_020b5e8c(arg0, player);
+		}
+		break;
+	case 1:
+		if (this->func_ov000_020b62c8(player) == true) {
+			this->func_ov000_020b5e8c(arg0, player);
+		}
+		break;
+	case 2:
+		if (this->func_ov000_020b61b8(player) == true) {
+			this->func_ov000_020b5e8c(arg0, player);
+		}
+		break;
+	}
+}
+
+// Animates the palettes: each one waits for a random time between two cycles
+void StageLayout::func_ov000_020b659c()
+{
+	for (u8 i = 0; i < 4; i++) {
+		u16 timer;
+		if (this->_4f2[i].timer != 0) {
+			timer = this->_4f2[i].timer - 1;
+		} else {
+			timer = 4;
+			this->_4f2[i].frame++;
+			u16 frame = this->_4f2[i].frame;
+			if (frame >= 6) {
+				frame = 0;
+				timer = Wifi::random() >> 8 & 0x7f;
+			}
+			this->_4f2[i].frame = frame;
+			u32 offset = (data_ov000_020c7570[frame] + i * 4) * 16;
+			Nitro::func_02065ce8(data_ov000_020cad3c + offset, 16);
+			Nitro::func_02063450();
+			Nitro::func_020633d0(data_ov000_020cad3c + offset, i * 32 + 0x4600, 16);
+			Nitro::func_0206336c();
+		}
+		this->_4f2[i].timer = timer;
+	}
+}
+
+// Tiles of the blocks that the red "!" switch controls
+void StageLayout::func_ov000_020b6a88()
+{
+	u8 *vram = (u8 *)Nitro::func_02061f2c();
+	if ((data_ov000_020cac8c & 2) || (data_ov000_020cac8c & 4)) {
+		if (this->_52c == 0) {
+			Nitro::func_02066e7c(data_ov000_020cad10 + 0x1400, vram + 0x1500, 0x80);
+			Nitro::func_02066e7c(data_ov000_020cad10 + 0x1480, vram + 0x1d00, 0x80);
+			this->_52c = 1;
+		}
+	} else if (this->_52c != 0) {
+		Nitro::func_02066e7c(data_ov000_020cad10 + 0x1200, vram + 0x1500, 0x80);
+		Nitro::func_02066e7c(data_ov000_020cad10 + 0x1280, vram + 0x1d00, 0x80);
+		this->_52c = 0;
+	}
+}
+
+void StageLayout::func_ov000_020b7194()
+{
+	this->_4d4++;
+	if (this->_4d4 >= 5) {
+		this->_4d4 = 0;
+		this->_4d2++;
+		if (this->_4d2 >= 8) {
+			this->_4d2 = 0;
+		}
+		u8 *vram = (u8 *)Nitro::func_02061e84();
+		u16 tile = data_ov000_020c75c8[this->_4d2];
+		Nitro::func_02066e7c(data_ov000_020cad38 + tile * 64, vram + 0x8800, 0x100);
+		u16 tile2 = tile + 16;
+		Nitro::func_02066e7c(data_ov000_020cad38 + tile2 * 64, vram + 0x8900, 0x100);
+		u16 tile3 = tile + 32;
+		Nitro::func_02066e7c(data_ov000_020cad38 + tile3 * 64, vram + 0x8a00, 0x100);
+	}
+}
+
+void StageLayout::func_ov000_020b73d4()
+{
+	this->_4d4++;
+	if (this->_4d4 >= 5) {
+		this->_4d4 = 0;
+		this->_4d2++;
+		if (this->_4d2 >= 8) {
+			this->_4d2 = 0;
+		}
+		u8 *vram = (u8 *)Nitro::func_02061fa4();
+		u16 tile = data_ov000_020c75c8[this->_4d2];
+		Nitro::func_02066e7c(data_ov000_020cad38 + tile * 64, vram + 0x8800, 0x100);
+		u16 tile2 = tile + 16;
+		Nitro::func_02066e7c(data_ov000_020cad38 + tile2 * 64, vram + 0x8900, 0x100);
+		u16 tile3 = tile + 32;
+		Nitro::func_02066e7c(data_ov000_020cad38 + tile3 * 64, vram + 0x8a00, 0x100);
+	}
+}
+
+void StageLayout::func_ov000_020b7764()
+{
+	this->_4d4++;
+	if (this->_4d4 >= 5) {
+		this->_4d4 = 0;
+		this->_4d2++;
+		if (this->_4d2 >= 8) {
+			this->_4d2 = 0;
+		}
+		u8 *vram = (u8 *)Nitro::func_02061fa4();
+		u16 tile = data_ov000_020c75c8[this->_4d2];
+		Nitro::func_02066e7c(data_ov000_020cad38 + tile * 64, vram + 0x4380, 0x100);
+		u16 tile2 = tile + 16;
+		Nitro::func_02066e7c(data_ov000_020cad38 + tile2 * 64, vram + 0x4b80, 0x100);
+		u16 tile3 = tile + 32;
+		Nitro::func_02066e7c(data_ov000_020cad38 + tile3 * 64, vram + 0x5380, 0x100);
+	}
+}
+
+void StageLayout::func_ov000_020b784c()
+{
+	this->_4d4++;
+	if (this->_4d4 >= 5) {
+		this->_4d4 = 0;
+		this->_4d2++;
+		if (this->_4d2 >= 8) {
+			this->_4d2 = 0;
+		}
+		u8 *vram = (u8 *)Nitro::func_02061fa4();
+		u16 tile = data_ov000_020c75d8[this->_4d2];
+		Nitro::func_02066e7c(data_ov000_020cad38 + tile * 64, vram + 0x8000, 0x100);
+		u16 tile2 = tile + 16;
+		Nitro::func_02066e7c(data_ov000_020cad38 + tile2 * 64, vram + 0x8800, 0x100);
+		u16 tile3 = tile + 32;
+		Nitro::func_02066e7c(data_ov000_020cad38 + tile3 * 64, vram + 0x8100, 0x100);
+		u16 tile4 = tile + 48;
+		Nitro::func_02066e7c(data_ov000_020cad38 + tile4 * 64, vram + 0x8900, 0x100);
+	}
+}
+
+// Adds an area where the scroll speed changes
+extern "C" void func_ov000_020b8530(StageLayout *self, ScrollArea *area, u8 view)
+{
+	UnkView_0201f184 *bounds = func_0201f184(view, NULL);
+	u16 count = self->_7818;
+	if (count >= 16) {
+		return;
+	}
+	self->_76d8[count].top = area->top;
+	if (area->bottom != area->top) {
+		self->_76d8[count].bottom = area->bottom;
+	} else {
+		self->_76d8[count].bottom = bounds->y + bounds->h;
+	}
+	self->_76d8[count].left = area->left;
+	if (area->right != area->left) {
+		self->_76d8[count].right = area->right;
+	} else {
+		self->_76d8[count].right = bounds->x + bounds->w;
+	}
+	self->_76d8[count]._08 = area->rise;
+	self->_76d8[count]._0c = area->slope;
+	self->_76d8[count]._10 = 0;
+	self->_7818 = count + 1;
+}
+
+s32 StageLayout::func_ov000_020b9820(s32 y, u32 player)
+{
+	u8 *actor = (u8 *)Game::getPlayer(player);
+	switch (this->_71f0[player]._11) {
+	case 1:
+		if (actor[0x7b0] != 0) {
+			return this->_71f0[player]._04;
+		}
+		this->_71f0[player]._11 = 2;
+		this->_71f0[player]._0c = (y - this->_71f0[player]._04 + 0xfff) & -0x1000;
+	case 2: {
+		s32 offset = this->_71f0[player]._0c;
+		y -= offset;
+		if (offset <= 0) {
+			offset += 0x1000;
+			if (offset >= 0) {
+				offset = 0;
+				this->_71f0[player]._11 = 0;
+			}
+		} else {
+			offset -= 0x1000;
+			if (offset <= 0) {
+				offset = 0;
+				this->_71f0[player]._11 = 0;
+			}
+		}
+		this->_71f0[player]._0c = offset;
+		break;
+	}
+	}
+	return y;
+}
+
+// Keeps the camera inside the level
+s32 StageLayout::func_ov000_020b9900(StageLayout_a864 *origin, s32 y, u32 player)
+{
+	data_ov000_020cacc8[player] = 0;
+	s32 center = origin->_06 << 12;
+	s32 top = _FixedMul(y - center, data_ov000_020cadb4[player]) + center;
+	s32 limit = data_ov000_020cad64[player];
+	s32 lowest = this->_57c[player] - Game::cameraZoomY[player];
+	if (limit != 0) {
+		lowest = limit - Game::cameraZoomY[player];
+	}
+	if (top >= lowest) {
+		y -= FixedDiv(top - lowest, data_ov000_020cadb4[player]);
+		if (data_ov000_020cadb4[player] == 0x1400) {
+			if (y >= data_ov000_020caf40[player].value) {
+				y = data_ov000_020caf40[player].value;
+			}
+		}
+	} else if (data_ov000_020cac80 != 1) {
+		s32 highest = data_ov000_020cad74[player];
+		if (top < highest) {
+			y += FixedDiv(highest - top, data_ov000_020cadb4[player]);
+		}
+	}
+	return y;
+}
+
+void StageLayout::func_ov000_020bce40(u32 tileset)
+{
+	if (tileset == 7 || tileset == 31) {
+		data_ov000_020cac7c = 1;
+	}
+	if (tileset == 17 || tileset == 3) {
+		data_ov000_020cac7c = 2;
+	}
+	for (u16 i = 0; data_ov000_020c9118[i] != 76; i++) {
+		if (tileset == data_ov000_020c9118[i]) {
+			data_ov000_020cad3c = new u16[data_ov000_020c910c[i]];
+			FS::loadFileLZ77(data_ov000_020c93a0[i], data_ov000_020cad3c);
+			for (u16 j = 0; j < 4; j++) {
+				this->_4f2[j].timer = 0;
+				this->_4f2[j].frame = 0;
+			}
+			return;
+		}
+	}
+}
+
+// Loads the tiles of the level and of its two backgrounds
+void StageLayout::func_ov000_020bcfc4()
+{
+	u8 *vram = (u8 *)Nitro::func_02061f2c();
+	u16 tileset = data_ov000_020cacbc;
+	if (tileset != 0xffff) {
+		if (data_ov000_020c9584[tileset] != 0x7a5) {
+			FS::loadFileLZ77(data_ov000_020c9584[tileset], vram + 0x3000);
+		}
+		this->func_ov000_020b84cc(tileset);
+	}
+	vram = (u8 *)Nitro::func_02061fa4();
+	tileset = data_0208b168._0->_6;
+	if (tileset != 0xffff) {
+		if (data_ov000_020c9454[tileset] != 0x7a5) {
+			FS::loadFileLZ77(data_ov000_020c9454[tileset], vram + 0x9000);
+		}
+		this->func_ov000_020b84cc(tileset);
+	}
+	vram = (u8 *)Nitro::func_02061e84();
+	tileset = data_0208b168._0->_12;
+	if (tileset != 0xffff) {
+		if (data_ov000_020c96b4[tileset] != 0x7a5) {
+			FS::loadFileLZ77(data_ov000_020c96b4[tileset], vram + 0x4000);
+		}
+		this->func_ov000_020b84cc(tileset);
 	}
 }
 

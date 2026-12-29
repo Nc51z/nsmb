@@ -68,6 +68,11 @@ public:
 };
 NTR_SIZE_GUARD(Unk_ov010_020f4724, 0xe1c);
 
+struct StageLayout_4f2 {
+	u16 frame; // 0x00
+	u16 timer; // 0x02
+};
+
 class StageLayoutBase : public Object {
 public:
 	u8 _pad_05c[0x8];
@@ -80,7 +85,9 @@ public:
 	u16 loadedLeft;		 // 0x46c
 	u16 loadedRight;	 // 0x46e
 	u16 wrapMask;		 // 0x470
-	u8 _pad_472[0xa];
+	u8 _pad_472[0x6];
+	u8 _478[2];		 // 0x478, index of the group of areas
+	u8 _pad_47a[0x2];
 	ScrollLayer _47c[2];	 // 0x47c
 	ScrollLayer _494[2];	 // 0x494
 	ScrollLayer _4ac[2];	 // 0x4ac
@@ -101,20 +108,26 @@ public:
 	u16 _4e4; // 0x4e4
 	u16 _4e6; // 0x4e6
 	u16 _4e8; // 0x4e8
-	u8 _pad_4ea[0x43];
+	u8 _pad_4ea[0x8];
+	StageLayout_4f2 _4f2[4]; // 0x4f2
+	u8 _pad_502[0x2a];
+	u8 _52c; // 0x52c
 	u8 _52d; // 0x52d
 	u8 _pad_52e[0x2];
 	s32 _530; // 0x530
 	u8 _pad_534[0x30];
 	s32 _564[6]; // 0x564
-	u8 _pad_57c[0x30];
+	s32 _57c[2]; // 0x57c, lowest position of the camera
+	u8 _pad_584[0x28];
 	s32 _5ac[9]; // 0x5ac
 	StageLayout_5d0 _5d0[1]; // 0x5d0
 	u8 _pad_60c[0x2c];
 	StageLayout_638 _638[2]; // 0x638
-	StageLayout_658 _658[6]; // 0x658
+	StageLayout_658 _658[4]; // 0x658
+	s32 _698[2][4]; // 0x698
 	DelayedBreak delayedBreaks[64]; // 0x6b8
-	u8 _pad_8b8[0x304];
+	u16 nextDelayedBreak; // 0x8b8
+	u8 _pad_8ba[0x302];
 	Unk_ov010_020f4724 _bbc; // 0xbbc
 
 	StageLayoutBase();
@@ -124,7 +137,8 @@ public:
 struct StageLayout_71f0 {
 	s32 _00; // 0x00
 	s32 _04; // 0x04
-	u8 _pad_08[0x8];
+	u8 _pad_08[0x4];
+	s32 _0c; // 0x0c
 	u8 _10; // 0x10
 	u8 _11; // 0x11
 	u8 _pad_12[0x2];
@@ -192,7 +206,10 @@ struct StageLayout_a864 {
 NTR_SIZE_GUARD(StageLayout_a864, 0x30);
 
 struct StageLayout_a8f4 {
-	u8 _pad_00[0x10];
+	s32 _00; // 0x00
+	s32 _04; // 0x04
+	s32 _08; // 0x08
+	s32 _0c; // 0x0c
 	s32 _10; // 0x10, camera speed
 };
 NTR_SIZE_GUARD(StageLayout_a8f4, 0x14);
@@ -213,6 +230,16 @@ struct StageLayout_a93c {
 	}
 };
 NTR_SIZE_GUARD(StageLayout_a93c, 0x14);
+
+// Area described by an object of the level, in pixels
+struct ScrollArea {
+	s16 top;
+	s16 bottom;
+	s16 left;
+	s16 right;
+	s32 rise;
+	s32 slope;
+};
 
 // Tile being decoded: reads the map of the level
 struct TileReader {
@@ -259,7 +286,9 @@ public:
 	u8 *_a8cc; // 0xa8cc
 	s32 _a8d0; // 0xa8d0
 	s32 _a8d4; // 0xa8d4
-	u8 _pad_a8d8[0x10];
+	s32 _a8d8; // 0xa8d8
+	s32 _a8dc; // 0xa8dc
+	u8 _pad_a8e0[0x8];
 	u16 _a8e8; // 0xa8e8
 	u16 _a8ea; // 0xa8ea
 	u8 _pad_a8ec[0x8];
@@ -284,7 +313,29 @@ public:
 	void func_ov000_020af0cc(u32);
 	void func_ov000_020aef4c(u32);
 
+	void func_ov000_020acf50(s32 position, u32 side);
+	void func_ov000_020ad594(Vec3_32 *offset);
 	void func_ov000_020ad65c();
+	void func_ov000_020ae384();
+	void func_ov000_020ae638(u32 type, u16 x, u16 y);
+	u16 func_ov000_020afb68(u16 tile, u16 type);
+	void func_ov000_020b04c4();
+	void func_ov000_020b0ea4(u32 player);
+	void func_ov000_020b10b4(Vec3_32 *position, u32 player);
+	void func_ov000_020b1d6c(u32 player, u16 type);
+	void func_ov000_020b5cc4(u32, u32 player);
+	void func_ov000_020b5e8c(u32, u32 player);
+	bool func_ov000_020b61b8(u32 player);
+	bool func_ov000_020b62c8(u32 player);
+	void func_ov000_020b659c();
+	void func_ov000_020b6a88();
+	void func_ov000_020b7194();
+	void func_ov000_020b73d4();
+	void func_ov000_020b7764();
+	void func_ov000_020b784c();
+	s32 func_ov000_020b9820(s32 y, u32 player);
+	void func_ov000_020bce40(u32 tileset);
+	void func_ov000_020bcfc4();
 	bool func_ov000_020ad01c(u32);
 	s32 func_ov000_020ae4e0(s32 value, s32 target, s32 step);
 	void func_ov000_020aeef4();
