@@ -246,3 +246,90 @@ extern "C" void func_ov128_020f77a8(Unk_ov128_020f77a8 *self)
 		}
 	}
 }
+
+struct Unk_ov128_020f7654 {
+	s32 _00; // 0x00
+	Vec2_32 _04; // 0x04
+	Vec2_32 _10; // 0x10
+	Vec2_32 _1c; // 0x1c
+	u8 _28[0x1c];
+	s32 _44; // 0x44
+	s32 _48; // 0x48
+	u8 _4c; // 0x4c
+	u8 _4d; // 0x4d
+	u8 _4e; // 0x4e
+	u8 _4f;
+	s32 _50; // 0x50
+	s32 _54; // 0x54
+	s32 _58; // 0x58
+	u8 _5c[0x4];
+	s32 _60; // 0x60
+	s32 _64; // 0x64
+	s32 _68; // 0x68
+};
+
+extern Unk_State357Func data_ov128_021009f4;
+extern s32 data_ov127_020b53bc;
+extern "C" void func_ov128_020b8cac(s32, s32, s32, s32, s32, s32, s32);
+extern "C" void func_ov127_0209a0c0(s32, s32, s32, s32, s32, s32, s32);
+extern "C" s32 FixedDiv(s32, s32);
+
+extern "C" void func_ov128_020f5e1c(u8 *self)
+{
+	(*(s32 *)(self + 0x36a0))--;
+	if (*(s32 *)(self + 0x36a0) <= 0) {
+		*(Unk_State357Func *)(self + 0x3734) = data_ov128_021009f4;
+	}
+	for (s32 i = 0; i < data_02088804; i++) {
+		((Unk_ov128_020f5dac_View *)self)->items[0].func_ov128_020f6f14();
+	}
+}
+
+extern "C" void func_ov128_020f65d0(u8 *self)
+{
+	s32 time = *(s32 *)(self + 0x368c);
+	if (time > 240) {
+		return;
+	}
+	if (time <= 60) {
+		return;
+	}
+	s32 index = time / 60;
+	func_ov128_020b8cac(0x80, 0x60, index >= 4 ? 3 : index, -1, -1, 0x800, 0);
+}
+
+extern "C" bool func_ov128_020f6b38(Vec2_32 *a, u8 *b)
+{
+	Vec2_32 delta = func_02045fb8(a, (s32 *)(b + 4));
+	return (s32)(((s64)delta.x * delta.x + 0x800) >> 12) + (s32)(((s64)delta.y * delta.y + 0x800) >> 12) <= 0x310000;
+}
+
+extern "C" void func_ov128_020f6bb0(u8 *self)
+{
+	if (self[0x24] == 0) {
+		return;
+	}
+	s32 scale = FixedDiv(0x1000, *(s32 *)(self + 0x1c));
+	func_ov127_0209a0c0(data_ov127_020b53bc, *(s32 *)(self + 4) / 4096, *(s32 *)(self + 8) / 4096, -1, 1, scale, *(u16 *)(self + 0x22));
+}
+
+extern "C" void func_ov128_020f7654(Unk_ov128_020f7654 *self, s32 value, const Vec2_32 *position)
+{
+	self->_00 = value;
+	self->_04 = *position;
+	const Vec2_32 &first = self->_04;
+	self->_10 = first;
+	const Vec2_32 &second = self->_10;
+	self->_1c = second;
+	self->_58 = 1;
+	self->_50 = 0;
+	self->_54 = 0;
+	self->_4c = 0;
+	self->_60 = 0;
+	self->_64 = 0;
+	self->_4d = 0;
+	self->_68 = 0;
+	self->_4e = 0;
+	self->_44 = 0;
+	self->_48 = 14;
+}

@@ -569,3 +569,187 @@ extern "C" void func_ov128_020ddfa8(s32 arg0, s32 x, s32 y, u32 color)
 		}
 	}
 }
+
+struct Object342_Sprite {
+	s32 x; // 0x00
+	s32 y; // 0x04
+	u8 _08[0x8];
+	u16 rotation; // 0x10
+	u8 _12[0x3];
+	u8 active; // 0x15
+	u8 _16[0x2];
+};
+
+struct Object342_View_2d18 {
+	u8 _0000[0x2d18];
+	Object342_Sprite sprites[3]; // 0x2d18
+};
+
+struct Object342_Piece {
+	s32 x; // 0x00
+	s32 y; // 0x04
+	u16 speed; // 0x08
+	u16 angle; // 0x0a
+	u8 active; // 0x0c
+	u8 type; // 0x0d
+	u8 visible; // 0x0e
+	u8 kind; // 0x0f
+	u8 size; // 0x10
+	u8 _11[0x3];
+};
+
+struct Object342_View_3818 {
+	u8 _0000[0x3818];
+	Object342_Piece pieces[30]; // 0x3818
+};
+
+struct Object342_Card {
+	s32 x; // 0x00
+	s32 y; // 0x04
+	u8 _08[0x24];
+	u8 visible; // 0x2c
+	u8 animated; // 0x2d
+	u8 _2e;
+	u8 state; // 0x2f
+	u8 _30[0x8];
+};
+
+struct Object342_View_2520 {
+	u8 _0000[0x2520];
+	Object342_Card cards[1]; // 0x2520
+};
+
+extern MGSprite *data_ov128_02104358;
+extern s32 data_ov127_020b3160[];
+extern s32 data_ov128_02101268[];
+extern "C" bool func_ov127_020996ac(s32);
+extern "C" void MIi_CpuClear16(u32, void *, u32);
+void func_ov130_02125c28(s32, MGSprite *sprites, s32 x, s32 y, s32 palette, s32 priority, s32 scaleX, s32 scaleY, s32 rotation, s32);
+
+void Object342::func_ov128_020dcc0c()
+{
+	Object342_View_2d18 *self = (Object342_View_2d18 *)this;
+	for (s32 i = 0; i < 3; i++) {
+		if (self->sprites[i].active != 0) {
+			func_ov130_02125c28(0, data_ov128_02104358, self->sprites[i].x >> 12, self->sprites[i].y >> 12, -1, -1, 0x1000, 0x1000,
+			    self->sprites[i].rotation, -1);
+		}
+	}
+}
+
+void Object342::func_ov128_020dd18c()
+{
+	u8 *self = (u8 *)this;
+	self[0x3ace] = 1;
+	*(s32 *)(self + 0x3abc) = 0x100000;
+	*(s32 *)(self + 0x3ac0) = 0x40000;
+	*(s32 *)(self + 0x3ac4) = 0;
+	*(s32 *)(self + 0x3ac8) = 0;
+	self[0x3acf] = 0;
+	*(u16 *)(self + 0x3acc) = 0;
+	s32 y = *(s32 *)(self + 0x3ac0) >> 12;
+	s32 x = *(s32 *)(self + 0x3abc) >> 12;
+	*(volatile u32 *)0x4000018 = (x & 0x1ff) | ((y << 16) & 0x1ff0000);
+}
+
+void Object342::func_ov128_020ddad4()
+{
+	Object342_View_3818 *self = (Object342_View_3818 *)this;
+	for (s32 i = 0; i < 30; i++) {
+		if (self->pieces[i].visible != 0) {
+			s32 x = self->pieces[i].x >> 12;
+			s32 y = self->pieces[i].y >> 12;
+			u8 type = self->pieces[i].type;
+			if (self->pieces[i].kind != 2) {
+				func_ov127_0209a024(data_ov128_02101268[type], x, y, -1, -1);
+			} else {
+				func_ov127_0209a024(data_ov127_020b3160[type], x, y, -1, -1);
+			}
+		}
+	}
+}
+
+void Object342::func_ov128_020ddc64(u32 x, u32 y, u32 kind, u32 angle, u32 size)
+{
+	Object342_View_3818 *self = (Object342_View_3818 *)this;
+	for (s32 i = 0; i < 30; i++) {
+		if (self->pieces[i].active == 0) {
+			self->pieces[i].x = x;
+			self->pieces[i].y = y;
+			self->pieces[i].active = 1;
+			self->pieces[i].visible = 1;
+			self->pieces[i].speed = 0;
+			self->pieces[i].type = 0;
+			self->pieces[i].kind = kind;
+			self->pieces[i].angle = angle;
+			self->pieces[i].size = size;
+			return;
+		}
+	}
+}
+
+extern "C" void func_ov128_020ddcdc(Object342 *self)
+{
+	u8 *base = (u8 *)self;
+	s32 count = 0;
+	for (s32 i = 0; i < 4; i++) {
+		if ((base + i * 12)[0x3a94] != 0) {
+			count++;
+			break;
+		}
+	}
+	if (count != 0) {
+		return;
+	}
+	*(s32 *)(base + 0x3ad0) = 2;
+	*(u16 *)(base + 0x3ad8) = 64;
+	MIi_CpuClear16(0, (void *)Nitro::func_02061ee4(), 0x6000);
+	base[0x3af0] = 0;
+	self->func_ov128_020e0384();
+	self->func_ov128_020de458(1);
+}
+
+void Object342::func_ov128_020dec10(u32 index)
+{
+	Object342_View_2520 *self = (Object342_View_2520 *)this;
+	if (self->cards[index].state == 5) {
+		return;
+	}
+	s32 x = self->cards[index].x >> 12;
+	s32 y = self->cards[index].y >> 12;
+	s32 count = 0;
+	if (y >= 208) {
+		count++;
+	}
+	if (x >= 288 || x <= -32) {
+		count++;
+	}
+	if (count != 0) {
+		self->cards[index].visible = 0;
+		self->cards[index].animated = 0;
+	}
+}
+
+struct Object342_View_64 {
+	u8 _00[0x64];
+	u32 score; // 0x64
+};
+
+extern "C" void func_ov128_020e0ec4(Object342 *self, s32 value)
+{
+	*(s32 *)((u8 *)self + 0x3ad0) = 0;
+	Object342_View_64 *view = (Object342_View_64 *)self;
+	if (value == 9) {
+		view->score++;
+		if (view->score > 9998) {
+			view->score = 9998;
+		}
+	} else {
+		view->score = 0;
+		if (view->score > 9998) {
+			view->score = 9998;
+		}
+	}
+	self->func_ov128_020dd1f8();
+	self->func_ov128_020dd18c();
+}
