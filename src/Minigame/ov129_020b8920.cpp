@@ -1,4 +1,5 @@
 #include "ov129_020b8920.hpp"
+#include "../Bases/stubs/Object362.hpp"
 
 extern s32 data_ov127_020b6ef0[];
 extern s32 data_ov129_021219b0;
@@ -5050,4 +5051,8 @@ extern "C" void func_ov129_020ba634(Unk_ov129_020ba4b8 *self)
 			}
 		}
 	}
+}
+
+Object362::~Object362()
+{
 }

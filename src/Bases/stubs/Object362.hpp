@@ -19,7 +19,7 @@ public:
 
 	static void *create();
 	inline Object362() {};
-	inline ~Object362() {};
+	~Object362();
 };
 NTR_SIZE_GUARD(Object362, 0x3ac);
 
