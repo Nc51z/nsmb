@@ -4061,3 +4061,205 @@ extern "C" bool func_ov129_020bdd0c(Unk_ov129_Big118 *cursors, s32 count)
 	data_ov129_021219fc = 0;
 	return true;
 }
+
+extern s32 data_ov129_02118758;
+extern s32 data_ov129_02118750;
+extern s32 data_ov129_02118764;
+extern s32 data_ov129_0211875c;
+
+static inline s32 func_ov129_scale(s32 value, s64 factor)
+{
+	return (s32)((value * factor + 0x800) >> 12);
+}
+
+extern "C" void func_ov129_020bd4d8(s32 ratio)
+{
+	if (ratio > 0x4000) {
+		ratio = 0x4000;
+	}
+
+	s32 root = Nitro::Math_func_01ffc918(ratio);
+
+	data_ov129_02118748 = func_ov129_scale(root, -0x2400);
+	data_ov129_02118758 = (s32)(((s64)data_ov129_0211874c * ratio + 0x800) >> 12);
+	data_ov129_02118750 = func_ov129_scale(root, 0x4c00);
+	data_ov129_02118764 = func_ov129_scale(root, 0x200);
+	data_ov129_0211875c = func_ov129_scale(root, 0x180);
+	data_ov129_02118744 = func_ov129_scale(root, 0x5000);
+}
+
+extern "C" bool func_ov129_020bfb78(s32 address, s32 player)
+{
+	u8 *self = (u8 *)address;
+
+	if (!(data_02088854[player] & 2)) {
+		return 3;
+	}
+
+	s32 rank[4];
+	s32 score[4];
+
+	for (s32 i = 0; i < 4; i++) {
+		if (data_02088854[i] & 2) {
+			rank[i] = -1;
+			score[i] = *(s16 *)(self + 0x70 + i * 0x18);
+		} else {
+			rank[i] = -2;
+		}
+	}
+
+	s32 best = 0;
+	s32 place = 0;
+
+	for (;;) {
+		s32 left = 0;
+
+		for (s32 i = 0; i < 4; i++) {
+			if (rank[i] == -1) {
+				left++;
+				best = score[i];
+				break;
+			}
+		}
+		if (left == 0) {
+			break;
+		}
+		for (s32 i = 0; i < 4; i++) {
+			if (score[i] > best && rank[i] == -1) {
+				best = score[i];
+			}
+		}
+
+		s32 ties = 0;
+
+		for (s32 i = 0; i < 4; i++) {
+			if (best == score[i] && rank[i] != -2) {
+				rank[i] = place;
+				ties++;
+			}
+		}
+		place += ties;
+	}
+	return rank[player];
+}
+
+struct Unk_ov129_020c6084 {
+	u8 _pad_000[0x128];
+	s32 mode; // 0x128
+	u8 _pad_12c[0xf4];
+	s32 grid[4][2]; // 0x220
+};
+
+static inline void func_ov129_swapCell(s32 *a, s32 *b)
+{
+	s32 value = *a;
+
+	*a = *b;
+	*b = value;
+}
+
+extern "C" void func_ov129_020c6084(Unk_ov129_020c6084 *self, s32 x, s32 y)
+{
+	if (self->mode == 2) {
+		s32 wanted = ((((Wifi::random() >> 16) & 0x7fff) * 2) >> 15) + 1;
+		s32 found = 0;
+		s32 count = 0;
+
+		for (s32 i = 0; i < 4; i++, found++) {
+			if (self->grid[i][x] != 0) {
+				count++;
+				if (count >= wanted) {
+					break;
+				}
+			}
+		}
+		func_ov129_swapCell(&self->grid[y][x], &self->grid[found][x]);
+	} else {
+		s32 old[4];
+		s32 i;
+
+		for (i = 0; i < 4; i++) {
+			old[i] = self->grid[i][x];
+		}
+		for (;;) {
+			for (i = 0; i < 4; i++) {
+				s32 j = (((Wifi::random() >> 16) & 0x7fff) * 4) >> 15;
+
+				func_ov129_swapCell(&self->grid[i][x], &self->grid[j][x]);
+			}
+			for (i = 0; i < 4; i++) {
+				if (old[i] != self->grid[i][x]) {
+					return;
+				}
+			}
+		}
+	}
+}
+
+extern s32 data_ov127_020b6f54;
+extern "C" void func_ov127_0209a3d8();
+extern "C" void func_ov127_0209a368();
+extern "C" void func_ov127_020998f8();
+
+extern "C" void func_ov129_020b9218()
+{
+	data_ov127_020b6f54 = 0;
+	*(volatile u32 *)0x04001000 |= 0x10000;
+	GX_SetGraphicsMode(1, 0, 0);
+	Nitro::func_02060d5c(0);
+	*(volatile u32 *)0x04001000 &= 0xffcfffef;
+	*(volatile u16 *)0x04000304 |= 0x8000;
+	func_ov127_0209a3d8();
+	func_ov127_0209a368();
+	*(volatile u32 *)0x04000000 &= ~0x7000000;
+	*(volatile u32 *)0x04000000 &= ~0x38000000;
+	Nitro::func_02061ac4(3);
+	GX_SetBankForOBJ(16);
+	data_0208b594 = 16;
+	GX_SetBankForSubBG(4);
+	Nitro::func_0206134c(8);
+
+	void *file = FS::loadExtFile(0xdb01);
+	Nitro::func_02067258(file, (void *)0x06404000);
+	Nitro::func_02067258(file, (void *)0x06604000);
+	FS::unloadFile(file);
+
+	file = FS::loadExtFile(0xdb00);
+	func_02007684(file, 0x100);
+	Nitro::func_02063a20(file, 0x100, 0x100);
+	Nitro::func_020639b8(file, 0x100, 0x100);
+	FS::unloadFile(file);
+
+	data_0208b590 = 16;
+	func_ov127_020998f8();
+	func_ov127_020996ac(47);
+	func_02006674(1);
+}
+
+extern "C" void func_02043d5c(void *, Vec2_32 *, s32);
+
+extern "C" void func_ov129_020bbc34(Unk_ov129_020bbd88 *self)
+{
+	if (func_0204354c((s16 *)&self->_10, 0, 1)) {
+		if (self->_3e > 0) {
+			func_ov129_020bc1c4(data_ov129_021219c8[(s16)self->_3c], 1);
+		} else {
+			func_ov129_020bc238((s32)data_ov129_021219c8[(s16)self->_3c], 1);
+		}
+		((Unk_ov129_020bbbec *)self)->func_ov129_020bfa8c();
+		self->_14 = 0;
+	}
+	if (self->_3e > 1 && (s16)self->_10 == 28) {
+		{
+			Vec2_32 position(self->_24, self->_28);
+			func_ov129_020bbb7c(data_ov129_021219ac, &position, (s16)self->_3c, self->_3e - 1);
+		}
+		*(s32 *)(data_ov129_021219ac + 0x10c) = 33;
+		func_ov130_021232a8(0x112);
+	}
+	if (self->_3e >= 0) {
+		func_02043d5c(&self->_04, &func_ov129_020bbef0((s16)self->_3c), self->_38);
+	} else {
+		func_02043d5c(&self->_04, &func_ov129_020bbf50((s16)self->_3c), self->_38);
+	}
+}
