@@ -788,10 +788,10 @@ extern "C" void func_ov127_020a23e0(u8 *self)
 {
 	s32 x = UNK_OV127_WORD(self, 0xec);
 
-	if (x < UNK_OV127_WORD(self, 0x24) + UNK_OV127_WORD(self, 0x18) && UNK_OV127_WORD(self, 0xfc) < 0) {
+	if (UNK_OV127_WORD(self, 0x24) + UNK_OV127_WORD(self, 0x18) > x && UNK_OV127_WORD(self, 0xfc) < 0) {
 		UNK_OV127_WORD(self, 0xfc) = -UNK_OV127_WORD(self, 0xfc);
 		*(u16 *)(self + 0x14c) = 0;
-	} else if (x > UNK_OV127_WORD(self, 0x24) + UNK_OV127_WORD(self, 0x1c)) {
+	} else if (UNK_OV127_WORD(self, 0x24) + UNK_OV127_WORD(self, 0x1c) < x) {
 		if (UNK_OV127_WORD(self, 0xfc) > 0) {
 			UNK_OV127_WORD(self, 0xfc) = -UNK_OV127_WORD(self, 0xfc);
 			*(u16 *)(self + 0x14c) = 0;
