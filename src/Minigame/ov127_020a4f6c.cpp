@@ -100,13 +100,12 @@ extern "C" s32 func_ov127_020a5254()
 		return 1;
 	}
 
-	s32 result = Nitro::func_0206c84c();
+	Nitro::func_0206c84c();
 	data_ov127_020b88a4._28 = 1;
 	data_ov127_020b88a4._34 = data_ov127_020b88a4._04;
-	return result;
 }
 
-extern "C" void func_ov127_020a5298(const Unk_ov127_020a5298_Info *info)
+extern "C" s32 func_ov127_020a5298(const Unk_ov127_020a5298_Info *info)
 {
 	data_ov127_020b88a4._2c = 1;
 	data_ov127_020b88a4._1e = 0;
@@ -119,9 +118,10 @@ extern "C" void func_ov127_020a5298(const Unk_ov127_020a5298_Info *info)
 	data_ov127_020b88a4._00 = info->_10;
 	data_ov127_020b88a4._04 = info->_00;
 	data_ov127_020b88a4._08 = info->_04;
-	data_ov127_020b88a4._0c = 0x01ff61fe / info->_14;
+	data_ov127_020b88a4._0c = 0x01ff61fe / (u32)info->_14;
 	data_ov127_020b88a4._10 = 1;
 	data_ov127_020b88a4._14 = 0;
+	return (s32)&data_ov127_020b88a4;
 }
 
 extern "C" void func_ov127_020a532c()
