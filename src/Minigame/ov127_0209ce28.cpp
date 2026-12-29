@@ -1394,23 +1394,18 @@ void func_02059fd0(Ns3dModelData *, u32);
 
 extern "C" void func_ov127_020a3cdc(u8 *self)
 {
+	bool touched = false;
 	u32 index = data_0208b4c4;
-	bool touched = data_0208b4c8[index].pressed && data_0208b4c8[index].triggered;
+
+	if (data_0208b4c8[index].pressed && data_0208b4c8[index].triggered) {
+		touched = true;
+	}
 
 	if (touched) {
 		s32 dx = *(s16 *)(self + 0x48) - data_0208b4c8[index].x;
-		s32 dy = *(s16 *)(self + 0x4a) - 32;
-		if (dx < 0) {
-			dx = -dx;
-		}
-		if (dx < 0x18) {
-			dy -= data_0208b4c8[index].y;
-			if (dy < 0) {
-				dy = -dy;
-			}
-			if (dy < 0x26) {
-				func_0204354c((s16 *)(self + 0x44), 0, 8);
-			}
+		s32 dy = *(s16 *)(self + 0x4a) - 32 - data_0208b4c8[index].y;
+		if ((dx < 0 ? -dx : dx) < 0x18 && (dy < 0 ? -dy : dy) < 0x26) {
+			func_0204354c((s16 *)(self + 0x44), 0, 8);
 		}
 	}
 
@@ -1472,6 +1467,19 @@ extern "C" bool func_ov127_020a4948(void *ptr)
 	return true;
 }
 
+inline void mg127Aim(u8 *self)
+{
+	{
+		Vec3_32 delta = ((Vec3_32 *)(self + 0x104))->sub((Vec3_32s *)(self + 0xe8));
+		UNK_OV127_WORD(self, 0xf8) = delta.x;
+		UNK_OV127_WORD(self, 0xfc) = delta.y;
+		UNK_OV127_WORD(self, 0x100) = delta.z;
+	}
+	func_02045908((Vec3_32 *)(self + 0xf4));
+	func_02045abc(self + 0xf4, UNK_OV127_WORD(self, 0x138));
+	*(u16 *)(self + 0x14c) = 0;
+}
+
 extern "C" void func_ov127_020a16c8(u8 *self)
 {
 	s32 speed = UNK_OV127_WORD(self, 0xf8);
@@ -1482,27 +1490,11 @@ extern "C" void func_ov127_020a16c8(u8 *self)
 	if (doneX && doneY && UNK_OV127_WORD(self, 0x10c) == UNK_OV127_WORD(self, 0x18)) {
 		UNK_OV127_WORD(self, 0x108) = UNK_OV127_WORD(self, 0x14);
 		UNK_OV127_WORD(self, 0x10c) = UNK_OV127_WORD(self, 0x1c);
-		{
-			Vec3_32 delta = ((Vec3_32 *)(self + 0x104))->sub((Vec3_32s *)(self + 0xe8));
-			UNK_OV127_WORD(self, 0xf8) = delta.x;
-			UNK_OV127_WORD(self, 0xfc) = delta.y;
-			UNK_OV127_WORD(self, 0x100) = delta.z;
-		}
-		func_02045908((Vec3_32 *)(self + 0xf4));
-		func_02045abc(self + 0xf4, UNK_OV127_WORD(self, 0x138));
-		*(u16 *)(self + 0x14c) = 0;
+		mg127Aim(self);
 	} else if (doneX && doneY && UNK_OV127_WORD(self, 0x10c) == UNK_OV127_WORD(self, 0x1c)) {
 		UNK_OV127_WORD(self, 0x108) = UNK_OV127_WORD(self, 0x10);
 		UNK_OV127_WORD(self, 0x10c) = UNK_OV127_WORD(self, 0x18);
-		{
-			Vec3_32 delta = ((Vec3_32 *)(self + 0x104))->sub((Vec3_32s *)(self + 0xe8));
-			UNK_OV127_WORD(self, 0xf8) = delta.x;
-			UNK_OV127_WORD(self, 0xfc) = delta.y;
-			UNK_OV127_WORD(self, 0x100) = delta.z;
-		}
-		func_02045908((Vec3_32 *)(self + 0xf4));
-		func_02045abc(self + 0xf4, UNK_OV127_WORD(self, 0x138));
-		*(u16 *)(self + 0x14c) = 0;
+		mg127Aim(self);
 	}
 	if (UNK_OV127_WORD(self, 0xf8) > 0) {
 		func_020433f8(self + 0x146, 0x3000, 0x200);
@@ -1522,27 +1514,11 @@ extern "C" void func_ov127_020a1a0c(u8 *self)
 	if (doneX && doneY && UNK_OV127_WORD(self, 0x10c) == UNK_OV127_WORD(self, 0x18)) {
 		UNK_OV127_WORD(self, 0x108) = UNK_OV127_WORD(self, 0x10);
 		UNK_OV127_WORD(self, 0x10c) = UNK_OV127_WORD(self, 0x1c);
-		{
-			Vec3_32 delta = ((Vec3_32 *)(self + 0x104))->sub((Vec3_32s *)(self + 0xe8));
-			UNK_OV127_WORD(self, 0xf8) = delta.x;
-			UNK_OV127_WORD(self, 0xfc) = delta.y;
-			UNK_OV127_WORD(self, 0x100) = delta.z;
-		}
-		func_02045908((Vec3_32 *)(self + 0xf4));
-		func_02045abc(self + 0xf4, UNK_OV127_WORD(self, 0x138));
-		*(u16 *)(self + 0x14c) = 0;
+		mg127Aim(self);
 	} else if (doneX && doneY && UNK_OV127_WORD(self, 0x10c) == UNK_OV127_WORD(self, 0x1c)) {
 		UNK_OV127_WORD(self, 0x108) = UNK_OV127_WORD(self, 0x14);
 		UNK_OV127_WORD(self, 0x10c) = UNK_OV127_WORD(self, 0x18);
-		{
-			Vec3_32 delta = ((Vec3_32 *)(self + 0x104))->sub((Vec3_32s *)(self + 0xe8));
-			UNK_OV127_WORD(self, 0xf8) = delta.x;
-			UNK_OV127_WORD(self, 0xfc) = delta.y;
-			UNK_OV127_WORD(self, 0x100) = delta.z;
-		}
-		func_02045908((Vec3_32 *)(self + 0xf4));
-		func_02045abc(self + 0xf4, UNK_OV127_WORD(self, 0x138));
-		*(u16 *)(self + 0x14c) = 0;
+		mg127Aim(self);
 	}
 	if (UNK_OV127_WORD(self, 0xf8) > 0) {
 		func_020433f8(self + 0x146, 0x3000, 0x200);
