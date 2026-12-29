@@ -3841,9 +3841,8 @@ struct Unk_ov129_020bbd88 {
 	u16 _10; // 0x10
 	u8 _pad_12[0x2];
 	s32 _14; // 0x14
-	u8 _pad_18[0xc];
-	s32 _24; // 0x24
-	s32 _28; // 0x28
+	u8 _pad_18[0x8];
+	u8 _20[0xc]; // 0x20, a Vec2_32
 	u8 _pad_2c[0x4];
 	s32 _30; // 0x30
 	s32 _34; // 0x34
@@ -3854,8 +3853,8 @@ struct Unk_ov129_020bbd88 {
 
 extern "C" void func_ov129_020bbd88(Unk_ov129_020bbd88 *self, const Vec2_32 *target, u16 from, s16 to)
 {
-	self->_24 = target->x;
-	self->_28 = target->y;
+	((Vec2_32 *)self->_20)->x = target->x;
+	((Vec2_32 *)self->_20)->y = target->y;
 	self->_08 = target->x;
 	self->_0c = target->y;
 	self->_3c = from;
@@ -4101,8 +4100,8 @@ extern "C" bool func_ov129_020bfb78(s32 address, s32 player)
 
 	for (s32 i = 0; i < 4; i++) {
 		if (data_02088854[i] & 2) {
-			rank[i] = -1;
 			score[i] = self->_068[i]._08;
+			rank[i] = -1;
 		} else {
 			rank[i] = -2;
 		}
@@ -4260,7 +4259,7 @@ extern "C" void func_ov129_020bbc34(Unk_ov129_020bbd88 *self)
 		self->_14 = 0;
 	}
 	if (self->_3e > 1 && (s16)self->_10 == 28) {
-		((void (*)(s32, Vec2_32, s32, s16))func_ov129_020bbb7c)(data_ov129_021219ac, Vec2_32(self->_24, self->_28), (s16)self->_3c, self->_3e - 1);
+		((void (*)(s32, Vec2_32, s32, s16))func_ov129_020bbb7c)(data_ov129_021219ac, *(Vec2_32 *)self->_20, (s16)self->_3c, self->_3e - 1);
 		*(s32 *)(data_ov129_021219ac + 0x10c) = 33;
 		func_ov130_021232a8(0x112);
 	}
