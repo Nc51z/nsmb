@@ -354,10 +354,9 @@ extern "C" void *func_ov130_02124a00(void *);
 
 extern "C" s32 func_ov129_02104f14(u8 *self)
 {
-	u8 *flags = data_02088854;
-	for (s32 i = 0; i < 4; i++, flags++) {
-		if (*flags & 2) {
-			if (FIELD(s32, 0x1004 + i * 4) > 0) {
+	for (s32 i = 0; i < 4; i++) {
+		if (data_02088854[i] & 2) {
+			if (((Object361 *)self)->_1004[i] > 0) {
 				return 0;
 			}
 		}
@@ -382,4 +381,86 @@ extern "C" void func_ov129_021077c4(u8 *self)
 {
 	void *file = func_ov130_02124a00(data_ov129_0212246c);
 	((Unk_ov130_02125664 *)(self + 0x88))->create(file, 0, 0);
+}
+
+struct Unk_ov129_021065fc_View {
+	u8 _00[0x14];
+	s32 _14; // 0x14
+	s32 _18; // 0x18
+	u8 _1c[0x2c];
+	Vec2_32 speed; // 0x48
+};
+
+struct Unk_ov129_02105b28_Object {
+	virtual ~Unk_ov129_02105b28_Object();
+};
+
+struct Object361_View_1014 {
+	u8 _0000[0x1014];
+	Unk_ov129_02105b28_Object *objects[4]; // 0x1014
+};
+
+extern s32 data_ov129_02115fb8[];
+extern "C" bool func_02045cd0(Vec2_32 *);
+extern "C" s32 func_02045e10(Vec2_32 *);
+extern "C" void func_02045f14(Vec2_32 *, s32);
+
+extern "C" bool func_ov129_02105b28(Object361_View_1014 *self)
+{
+	for (s32 i = 0; i < 4; i++) {
+		if (self->objects[i] != NULL) {
+			delete self->objects[i];
+			self->objects[i] = NULL;
+		}
+	}
+	return true;
+}
+
+extern "C" void func_ov129_021065fc(Unk_ov129_021065fc_View *self)
+{
+	if (self->speed.x == 0 && self->speed.y == 0) {
+		return;
+	}
+	s32 length = func_02045e10(&self->speed) + 0x100;
+	if (length >= 0x8000) {
+		length = 0x8000;
+	}
+	if (func_02045cd0(&self->speed)) {
+		func_02045f14(&self->speed, length);
+	}
+}
+
+extern "C" void func_ov129_02106660(Unk_ov129_021065fc_View *self)
+{
+	if (self->speed.x == 0 && self->speed.y == 0) {
+		return;
+	}
+	s32 length = func_02045e10(&self->speed);
+	if (self->_18 < 0xc0000) {
+		length -= 0x80;
+	}
+	if (length < 0) {
+		self->speed.x = 0;
+		self->speed.y = 0;
+		return;
+	}
+	if (func_02045cd0(&self->speed)) {
+		func_02045f14(&self->speed, length);
+	}
+}
+
+extern "C" void func_ov129_021084b4(Object361 *self, s32 index)
+{
+	u32 value = ((u32 (*)(void *))func_020442b0)(data_0208b5e8);
+	s32 type = 0;
+	if ((((0x7fff & (value >> 16)) << 3) >> 15) == 5) {
+		type = 1;
+	}
+	self->_be44[index]._1b = data_ov129_02115fb8[type];
+	self->_be44[index]._1c = 0;
+}
+
+void Object361::func_ov129_02103550()
+{
+	Nitro::func_02066e7c((u8 *)this + 0x9e44, Nitro::func_020621b8(), 0x1000);
 }
