@@ -3420,7 +3420,7 @@ extern "C" bool func_ov129_020b93b8(u8 *self)
 	}
 	func_ov127_0209c9ac();
 	if (*(s32 *)(self + 0x68) == 0) {
-		if (!(*(Unk_ov129_Ready **)data_0208b614)->isReady()) {
+		if (!((Unk_ov129_Ready *)data_0208b614)->isReady()) {
 			return false;
 		}
 	}
@@ -3488,4 +3488,82 @@ extern "C" void func_ov129_020c1ab4(void *ptr)
 	((Unk_ov130_021253f8 *)((u8 *)self + 0x9c))->setAnimation(data_ov129_02121ae4, 0, 0, 0x800, 0);
 	*(s32 *)((u8 *)self + 0x130) = 0;
 	self->state = data_ov129_02118944;
+}
+
+extern s32 *data_ov129_0211d12c[];
+extern "C" void func_ov127_0209a024(void *, s32, s32, s32, s32);
+
+class Unk_ov129_Slider {
+public:
+	virtual Vec2_32 getPosition();
+	virtual void v04();
+	virtual void v08();
+	virtual void v0c();
+	virtual void v10();
+
+	u8 _pad_004[0x4];
+	s32 _08; // 0x08
+	s32 _0c; // 0x0c
+	u8 _pad_010[0x4];
+	s32 _14; // 0x14
+	s32 _18; // 0x18
+	u8 _pad_01c[0x4];
+	s32 _20; // 0x20
+	s32 _24; // 0x24
+	u8 _28; // 0x28
+	u8 _29; // 0x29
+	u8 _2a[6]; // 0x2a
+	s32 _30[4]; // 0x30
+	s32 _40; // 0x40
+	u8 _pad_044[0x4];
+	u8 _48[4]; // 0x48
+	s32 _4c; // 0x4c
+	s32 _50; // 0x50
+};
+
+extern "C" void func_ov129_020bcdd4(Unk_ov129_Slider *self)
+{
+	for (s32 i = 0; i < 4; i++) {
+		if (data_02088854[i] & 2) {
+			if (self->_2a[i] != 0) {
+				func_02043464(&self->_30[i], 0x4000, self->_4c);
+			} else {
+				func_02043464(&self->_30[i], 0, self->_4c);
+			}
+		}
+	}
+	if (self->_40 > 0) {
+		if (--self->_40 == 0) {
+			self->_08 = self->_14;
+			self->_0c = self->_18;
+			self->_20 = 0;
+			self->_24 = 0;
+		} else {
+			self->_08 += self->_20;
+			self->_0c += self->_24;
+		}
+	}
+	self->v08();
+}
+
+extern "C" void func_ov129_020bccdc(Unk_ov129_Slider *self)
+{
+	self->v0c();
+	if (self->_48[data_020887f0] != 0) {
+		Vec2_32 position = self->getPosition();
+		s32 value = self->_30[data_020887f0];
+		s32 x = position.x >> 12;
+		s32 y = position.y >> 12;
+		s32 frame;
+
+		if (value < 0x3000) {
+			frame = value >> 12;
+		} else if (value < 0x4000) {
+			frame = (self->_28 * 13 + self->_29 - 1) * 2 + 4;
+		} else {
+			frame = (self->_28 * 13 + self->_29 - 1) * 2 + 3;
+		}
+		func_ov127_0209a024(data_ov129_0211d12c[frame], x, y, -1, self->_50);
+	}
+	self->v10();
 }
