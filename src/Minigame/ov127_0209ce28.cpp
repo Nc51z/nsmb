@@ -1754,6 +1754,14 @@ extern "C" void func_ov127_020a1878(u8 *self);
 extern "C" void func_ov127_020a1bbc(u8 *self);
 extern "C" void func_ov127_020a2064(u8 *self);
 
+inline void mg127Head(u8 *self)
+{
+	Vec3_32 delta = ((Vec3_32 *)(self + 0x104))->sub((Vec3_32s *)(self + 0xe8));
+	UNK_OV127_WORD(self, 0xf8) = delta.x;
+	UNK_OV127_WORD(self, 0xfc) = delta.y;
+	UNK_OV127_WORD(self, 0x100) = delta.z;
+}
+
 extern "C" void func_ov127_020a1878(u8 *self)
 {
 	UNK_OV127_WORD(self, 0xf8) = UNK_OV127_WORD(self, 0x4);
@@ -1774,12 +1782,7 @@ extern "C" void func_ov127_020a1878(u8 *self)
 		UNK_OV127_WORD(self, 0x10c) = b.y;
 		UNK_OV127_WORD(self, 0x110) = b.z;
 	}
-	{
-		Vec3_32 delta = ((Vec3_32 *)(self + 0x104))->sub((Vec3_32s *)(self + 0xe8));
-		UNK_OV127_WORD(self, 0xf8) = delta.x;
-		UNK_OV127_WORD(self, 0xfc) = delta.y;
-		UNK_OV127_WORD(self, 0x100) = delta.z;
-	}
+	mg127Head(self);
 	if (!func_020458b0(self + 0xf4)) {
 		UNK_OV127_WORD(self, 0xf8) = UNK_OV127_WORD(self, 0x4);
 		UNK_OV127_WORD(self, 0xfc) = UNK_OV127_WORD(self, 0x8);
@@ -1810,12 +1813,7 @@ extern "C" void func_ov127_020a1bbc(u8 *self)
 		UNK_OV127_WORD(self, 0x10c) = b.y;
 		UNK_OV127_WORD(self, 0x110) = b.z;
 	}
-	{
-		Vec3_32 delta = ((Vec3_32 *)(self + 0x104))->sub((Vec3_32s *)(self + 0xe8));
-		UNK_OV127_WORD(self, 0xf8) = delta.x;
-		UNK_OV127_WORD(self, 0xfc) = delta.y;
-		UNK_OV127_WORD(self, 0x100) = delta.z;
-	}
+	mg127Head(self);
 	if (!func_020458b0(self + 0xf4)) {
 		UNK_OV127_WORD(self, 0xf8) = UNK_OV127_WORD(self, 0x4);
 		UNK_OV127_WORD(self, 0xfc) = UNK_OV127_WORD(self, 0x8);
@@ -1852,12 +1850,7 @@ extern "C" void func_ov127_020a2064(u8 *self)
 		UNK_OV127_WORD(self, 0x10c) = a.y;
 		UNK_OV127_WORD(self, 0x110) = a.z;
 	}
-	{
-		Vec3_32 delta = ((Vec3_32 *)(self + 0x104))->sub((Vec3_32s *)(self + 0xe8));
-		UNK_OV127_WORD(self, 0xf8) = delta.x;
-		UNK_OV127_WORD(self, 0xfc) = delta.y;
-		UNK_OV127_WORD(self, 0x100) = delta.z;
-	}
+	mg127Head(self);
 	if (!func_020458b0(self + 0xf4)) {
 		UNK_OV127_WORD(self, 0xf8) = UNK_OV127_WORD(self, 0x4);
 		UNK_OV127_WORD(self, 0xfc) = UNK_OV127_WORD(self, 0x8);
