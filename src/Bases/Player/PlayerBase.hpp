@@ -21,6 +21,9 @@ struct UnkPlayer6bc {
 	s32 _28;
 	s32 _2c;
 	s32 wallJumpSpeed; // 0x30
+	s32 _34;
+	s32 _38;
+	s32 _3c;
 };
 
 #define ST1_CARRYING 0x1
@@ -161,13 +164,13 @@ class PlayerBase : public StageActor
 	virtual bool virt_34(Actor *);
 	virtual bool virt_35();
 	virtual bool virt_36(StageEntity *, Vec3_32 *, s16, s16);
-	virtual bool virt_37(StageEntity *, u16, s16, s16, u32, u32, u8);
+	virtual bool virt_37(StageEntity *, u16, s16, s16, u32, s32, s16);
 	virtual bool virt_38();
 	virtual bool virt_39();
 	virtual bool virt_40();
 	virtual bool virt_41();
 	virtual bool virt_42();
-	virtual bool virt_43();
+	virtual bool virt_43(Vec3_32 *, s16, u8);
 	virtual bool virt_44();
 	virtual bool virt_45(u32);
 	virtual bool virt_46();

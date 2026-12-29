@@ -37,7 +37,7 @@ class SpinJumpArgs
 	bool voice; // 0xa: the player shouts
 
 	SpinJumpArgs();
-	SpinJumpArgs(s32 speed, s16 rotationSpeed, bool voice);
+	SpinJumpArgs(s32 speed, s16 rotationSpeed, s32 voice);
 	virtual ~SpinJumpArgs();
 };
 
@@ -286,7 +286,7 @@ class PlayerActor : public PlayerBase
 	void func_ov010_02104474(Vec3_32 *);
 	bool func_ov010_02104a74(Actor *, u32, u32, u32);
 	bool func_ov010_02102108();
-	void func_ov010_02102aec(u32);
+	bool func_ov010_02102aec(u32);
 	~PlayerActor();
 
 	inline BOOL isState(State s) { return this->state == s; }
@@ -312,6 +312,25 @@ class PlayerActor : public PlayerBase
 		}
 	}
 	inline BOOL isAnimation(s32 animation) { return this->_76c == animation; }
+	// Never faster than the target speed when both have the same sign
+	inline void limitSpeedToTarget() {
+		s32 target = this->minVelH;
+		s32 speed = this->velH;
+		if (((speed ^ target) & 0x80000000) == 0) {
+			if (target < 0 && speed < target) {
+				this->velH = target;
+			} else if (target > 0 && speed > target) {
+				this->velH = target;
+			}
+		}
+	}
+	inline bool isStopped() {
+		bool slow = (this->velH < 0 ? -this->velH : this->velH) < 0x800;
+		if (slow) {
+			slow = (u8)(this->collisionMgr._ac & 1) != 0;
+		}
+		return slow;
+	}
 	inline BOOL hasPowerup(s8 p) { return this->powerup == p; }
 
 	bool func_ov010_021045ec(Vec2_32 *);
@@ -332,7 +351,7 @@ class PlayerActor : public PlayerBase
 	void func_ov010_02106a84();
 	void func_ov010_02106a90();
 	void func_ov010_02106b54();
-	void func_ov010_02106c04();
+	void updateWalkSpeed();
 	bool func_ov010_0210b090(void *);
 	bool func_ov010_0210b5ec(void *);
 	bool func_ov010_0210bef0(void *);
@@ -364,7 +383,7 @@ class PlayerActor : public PlayerBase
 	bool func_ov010_02110dc0(void *);
 	bool shellState(void *);
 	bool crouchState(void *);
-	bool func_ov010_02111f78(void *);
+	bool groundPoundState(void *);
 	bool spinJumpState(void *);
 	bool wallJumpState(void *);
 	bool func_ov010_021133cc(void *);
@@ -569,7 +588,7 @@ class PlayerActor : public PlayerBase
 	void func_ov010_0210c094();
 	bool func_ov010_0210c224();
 	void setJumpSpeed();
-	bool func_ov010_02114dd8(u32);
+	bool turnToDirection(u32);
 	bool func_ov010_02115fb0(u32);
 	bool func_ov010_02117854(u32);
 	bool func_ov010_02105e7c(u32, u32);
@@ -677,12 +696,12 @@ class PlayerActor : public PlayerBase
 	void func_ov010_021195e8(u32);
 	void func_ov010_02105f48();
 	s32 func_ov010_02114620();
-	bool func_ov010_02105028(s32, s32, s32, u8, s8);
+	bool bounceJump(s32, s32, s32, u8, s8);
 	bool func_ov010_02105338(s32, s32, s32, u8, s8);
 	void func_ov010_02105640(Vec3_32 *, s16, s16);
-	void func_ov010_0211f758(s8);
+	void applyPowerup(s8);
 	void func_ov010_021069fc();
-	void func_ov010_02106744();
+	void updateSwimSpeed();
 	void func_ov010_02118484();
 	s32 func_ov010_0210f858();
 	bool func_ov010_0211753c(s32, s32);
@@ -742,5 +761,37 @@ class PlayerActor : public PlayerBase
 	bool func_ov011_0212bfb0();
 	bool virt_41();
 	bool virt_29(Vec2_32 *, u32);
+	bool func_ov010_020fe5f0();
+	void startJump(void *);
+	bool func_ov010_021160a4(u32, u32);
+	void func_ov010_0211cdf4(void *);
+	void func_ov010_0211cb84();
+	void updateJumpCombo(bool, s8);
+	void func_ov010_021143ec(u32);
+	bool tryCrouch(void *);
+	void func_ov010_02113f14(void *);
+	void func_ov010_0211f274(u32);
+	void func_ov010_02107c18();
+	void func_ov010_021075b8();
+	void func_ov010_020fdc6c();
+	bool func_ov010_020ff75c();
+	void func_ov010_0210e630(u32);
+	void func_ov010_021127b0();
+	bool startGroundPoundFall();
+	bool func_ov010_02117d94();
+	bool func_ov010_0210dc3c(Vec3_32 *);
+	void func_ov010_020fd00c();
+	void func_ov010_021079e4();
+	bool func_ov010_0210f77c();
+	bool func_ov010_02113e2c();
+	void func_ov010_0211fb38(u32);
+	bool func_ov010_0211831c();
+	bool virt_43(Vec3_32 *, s16, u8);
+	void func_ov010_020fd95c();
+	bool virt_37(StageEntity *, u16, s16, s16, u32, s32, s16);
+	bool func_ov010_02104d28(StageEntity *, s32, s32);
+	bool func_ov010_0211375c();
+	void func_ov010_021065b4();
+	void func_ov010_0210db78(s32, s32, s32);
 };
 NTR_SIZE_GUARD(PlayerActor, 0xbcc);

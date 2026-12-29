@@ -25,7 +25,7 @@ class CollisionManager
 	s8 _25e;
 	u8 _pad4[0x1c];
 	u8 _ab;
-	u8 _pad4b;
+	u8 _ac;
 	u8 _ad;
 	u8 _ae;
 	u8 _af;
