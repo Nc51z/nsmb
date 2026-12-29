@@ -526,3 +526,30 @@ void Object365::func_ov129_020dc4a8()
 	}
 	self[0x109a] = 0;
 }
+
+struct Object365_Timer {
+	u16 time; // 0x00
+	u8 _02[0x3];
+	u8 _05; // 0x05
+	u8 _06[0x3];
+	u8 _09; // 0x09
+	u8 _0a[0x16];
+};
+
+struct Object365_View_220 {
+	u8 _000[0x220];
+	Object365_Timer timers[1]; // 0x220
+};
+
+extern "C" void func_ov129_020de1e4(Object365_View_220 *self, s32 index)
+{
+	if (self->timers[index].time != 0) {
+		self->timers[index].time--;
+		if ((s16)self->timers[index].time < 0) {
+			self->timers[index].time = 0;
+		}
+		return;
+	}
+	self->timers[index]._05 = 1;
+	self->timers[index]._09 = 1;
+}
