@@ -105,7 +105,7 @@ extern "C" void func_ov129_020bd2a8(s32);
 extern "C" void func_ov129_020bf98c(s32, void *);
 extern "C" void func_ov129_020bf9d0(s32, s32);
 extern "C" bool func_ov129_020bfb78(s32, s32);
-extern "C" void func_ov129_020bfcb8(s32, s32, s32);
+extern "C" void func_ov129_020bfcb8(s32, s32, u8);
 extern "C" void func_ov129_020bfd00(s32, s32);
 extern "C" s16 func_ov129_020c0150(s32, s32);
 extern "C" void func_ov129_020c0b14(void *);
@@ -577,7 +577,7 @@ void Unk_ov129_020bff80::func_ov129_020bff80()
 	this->_0ec = 0;
 }
 
-extern "C" void func_ov129_020c029c(s32 arg0, s32 arg1)
+extern "C" void func_ov129_020c029c(s32 arg0, u8 arg1)
 {
 	if (data_ov129_02121ad8 != 0) {
 		func_ov129_020bfcb8(data_ov129_02121ad8, arg0, arg1);
@@ -1134,8 +1134,9 @@ extern "C" void func_ov129_020b9ea4(MGScene *self, u32 arg)
 	s32 line = *(volatile u16 *)0x4000006;
 
 	if (line > 185 && line <= 192) {
-		while (*(volatile u16 *)0x4000006 < 192) {
-		}
+		do {
+			line = *(volatile u16 *)0x4000006;
+		} while (line < 192);
 	}
 	self->MGScene::postRender(arg);
 }
@@ -1423,20 +1424,18 @@ extern "C" void func_ov129_020bbbec(s32 *self)
 	func_ov129_020b9194(v.x >> 12, v.y >> 12, -1, -1);
 }
 
-extern "C" void func_ov129_020bfcb8(s32 arg0, s32 index, s32 value)
+extern "C" void func_ov129_020bfcb8(s32 arg0, s32 index, u8 value)
 {
-	u8 *self = (u8 *)arg0;
-	u8 *entry = self + index * 0x14;
-	u8 *other = self + index * 0x18;
+	Unk_ov129_020bff80 *self = (Unk_ov129_020bff80 *)arg0;
 
-	entry[0x27] = 1;
-	entry[0x28] = 1;
-	entry[0x29] = value;
-	*(s16 *)(entry + 0x20) = 0;
-	other[0x77] = 1;
-	other[0x78] = 1;
-	other[0x79] = value;
-	*(s16 *)(other + 0x72) = 0;
+	self->_018[index]._0f = 1;
+	self->_018[index]._10 = 1;
+	self->_018[index]._11 = value;
+	self->_018[index]._08 = 0;
+	self->_068[index]._0f = 1;
+	self->_068[index]._10 = 1;
+	self->_068[index]._11 = value;
+	self->_068[index]._0a = 0;
 }
 
 extern "C" void func_ov129_020c0108(u8 *self)
@@ -1683,12 +1682,14 @@ extern "C" void func_ov129_020bcec4(s32 *self, const Vec2_32 *target, s32 frames
 
 extern "C" s32 func_ov129_020c0680(u8 *self, s32 index)
 {
-	if (self[0xf9] == 0) {
-		return *(s32 *)(self + 0xc) + *(s32 *)(self + index * 0x18 + 0x6c);
+	Unk_ov129_020bff80 *object = (Unk_ov129_020bff80 *)self;
+
+	if (object->_0f9 == 0) {
+		return *(s32 *)(self + 0xc) + object->_068[index]._04;
 	}
 
 	s32 offset = func_ov127_02099ae0();
-	return *(s32 *)(self + 0xc) + *(s32 *)(self + index * 0x18 + 0x6c) + 0xc0000 + (offset << 12);
+	return *(s32 *)(self + 0xc) + object->_068[index]._04 + 0xc0000 + (offset << 12);
 }
 
 extern "C" Vec2_32 func_ov129_020bbef0(s32 index)

@@ -141,22 +141,29 @@ public:
 struct Unk_ov129_020bff80_18 {
 	s32 _00; // 0x00
 	s32 _04; // 0x04
-	u8 _pad_08[0x4];
+	s16 _08; // 0x08
+	u8 _pad_0a[0x2];
 	u8 _0c; // 0x0c
 	u8 _0d; // 0x0d
 	u8 _0e; // 0x0e
-	u8 _pad_0f[0x5];
+	u8 _0f; // 0x0f
+	u8 _10; // 0x10
+	u8 _11; // 0x11
+	u8 _pad_12[0x2];
 };
 NTR_SIZE_GUARD(Unk_ov129_020bff80_18, 0x14);
 
 struct Unk_ov129_020bff80_68 {
 	s32 _00; // 0x00
 	s32 _04; // 0x04
-	u8 _pad_08[0x4];
+	u8 _pad_08[0x2];
+	s16 _0a; // 0x0a
 	u8 _0c; // 0x0c
 	u8 _0d; // 0x0d
 	u8 _0e; // 0x0e
-	u8 _pad_0f[0x3];
+	u8 _0f; // 0x0f
+	u8 _10; // 0x10
+	u8 _11; // 0x11
 	u8 _12; // 0x12
 	u8 _13; // 0x13
 	u8 _14; // 0x14
