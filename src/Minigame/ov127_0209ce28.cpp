@@ -1712,9 +1712,9 @@ extern "C" void func_ov127_020a2738(void *ptr)
 extern "C" void func_ov127_020a0c10(void *ptr)
 {
 	u8 *self = (u8 *)ptr;
-	u8 *first = (u8 *)_Z13func_02022b64mP7Vec3_32(9, &Vec3_32(*(Vec3_32 *)(self + 0xe4)));
-	void *second = _Z13func_02022b64mP7Vec3_32(10, &Vec3_32(*(Vec3_32 *)(self + 0xe4)));
-	s16 angle = (UNK_OV127_WORD(self, 0x134) << 28) >> 16;
+	u8 *first = (u8 *)_Z13func_02022b64mP7Vec3_32(9, &Vec3_32(((Vec3_32 *)(self + 0xe4))->x, ((Vec3_32 *)(self + 0xe4))->y, ((Vec3_32 *)(self + 0xe4))->z));
+	void *second = _Z13func_02022b64mP7Vec3_32(10, &Vec3_32(((Vec3_32 *)(self + 0xe4))->x, ((Vec3_32 *)(self + 0xe4))->y, ((Vec3_32 *)(self + 0xe4))->z));
+	s32 angle = (UNK_OV127_WORD(self, 0x134) << 28) >> 16;
 
 	if (first != NULL) {
 		*(s32 *)(first + 0x70) = angle;
@@ -1729,10 +1729,10 @@ extern "C" void func_ov127_020a0c10(void *ptr)
 		s32 y;
 		u16 id = *(u16 *)((u8 *)data_0208b61c + 0xc);
 		if (UNK_OV127_WORD(self, 0xec) > 0) {
-			func_ov127_0209cf5c((u16)(id - 0x167) <= 1 ? data_ov129_021214d4 : data_ov128_0210439c, self + 0xe8, &x, &y);
+			func_ov127_0209cf5c((u16)(id + 0xfe99) <= 1 ? data_ov129_021214d4 : data_ov128_0210439c, self + 0xe8, &x, &y);
 			y -= func_ov127_02099ae0() + 0xc0;
 		} else {
-			func_ov127_0209cf5c((u16)(id - 0x167) <= 1 ? data_ov129_021214c4 : data_ov128_0210438c, self + 0xe8, &x, &y);
+			func_ov127_0209cf5c((u16)(id + 0xfe99) <= 1 ? data_ov129_021214c4 : data_ov128_0210438c, self + 0xe8, &x, &y);
 		}
 		y -= 0x20;
 		if (func_0202334c(id)) {
