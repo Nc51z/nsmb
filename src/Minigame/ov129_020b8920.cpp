@@ -78,7 +78,7 @@ extern "C" bool func_ov129_020bf9d0(s32, s32);
 extern "C" bool func_ov129_020bfb78(s32, s32);
 extern "C" bool func_ov129_020bfcb8(s32, s32, s32);
 extern "C" bool func_ov129_020bfd00(s32, s32);
-extern "C" bool func_ov129_020c0150(s32, s32);
+extern "C" s16 func_ov129_020c0150(s32, s32);
 extern "C" void func_ov129_020c0b14(void *);
 extern "C" void func_ov129_020c8b20(s32);
 extern "C" bool func_ov130_021231c8(s32, s32, s32, s32, s32);
@@ -505,10 +505,10 @@ extern "C" bool func_ov129_020c033c(s32 arg0)
 	return func_ov129_020bfb78(data_ov129_02121ad8, arg0);
 }
 
-extern "C" bool func_ov129_020c0370(s32 arg0)
+extern "C" s16 func_ov129_020c0370(s32 arg0)
 {
 	if (data_ov129_02121ad8 == 0) {
-		return false;
+		return 0;
 	}
 	return func_ov129_020c0150(data_ov129_02121ad8, arg0);
 }
@@ -753,4 +753,161 @@ extern "C" void func_ov129_020bc21c(s32 arg0, s32 arg1)
 extern "C" void func_ov129_020bc238(s32 arg0, s32 arg1)
 {
 	func_02043464((s32 *)(arg0 + 0x58), 0x270f, arg1);
+}
+
+// small accessors and tail calls
+extern s32 data_ov129_021183a0[];
+extern s32 data_ov129_021219ac;
+extern s32 data_ov129_021188b4[];
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_02118780;
+extern s32 data_ov129_021188ec[];
+extern "C" void data_ov010_02123200(s32);
+extern "C" void data_ov010_02123270(s32, s32);
+extern "C" void func_ov129_020c2cb8(void *);
+extern "C" bool func_ov129_020b9678();
+
+extern "C" s32 func_ov129_020bc254(s32 *self)
+{
+	return self[0x5c / 4];
+}
+
+extern "C" void func_ov129_020b93ac(MGScene *self, u32 arg0)
+{
+	self->MGScene::postUpdate(arg0);
+}
+
+extern "C" void func_ov129_020c13a8(u8 *self, s32 index, s32 value)
+{
+	*(s32 *)(self + index * 0x20 + 8) = value;
+}
+
+extern "C" s32 func_ov129_020b9200(s32 index)
+{
+	return data_ov129_021183a0[index];
+}
+
+extern "C" s16 func_ov129_020c0150(s32 self, s32 index)
+{
+	return *(s16 *)(self + index * 0x18 + 0x70);
+}
+
+extern "C" bool func_ov129_020b9cc0()
+{
+	if (func_ov129_020b9678()) {
+		return true;
+	}
+	return false;
+}
+
+extern "C" bool func_ov129_020c6068(u32 *self)
+{
+	if ((u8)self[2] == 1) {
+		return true;
+	}
+	return false;
+}
+
+extern "C" void func_ov129_020bed5c(u8 *self)
+{
+	*(Unk_ov129_020ba4b8::StateFunc *)(self + 0x4c) = data_ov129_02118780;
+}
+
+extern "C" void func_ov129_020c0210(u8 *self, u8 value)
+{
+	for (s32 i = 0; i < 4; i++) {
+		self[i * 0x18 + 0x7b] = value;
+	}
+}
+
+extern "C" Vec2_32 func_ov129_020bbfb0(s32 *self)
+{
+	Vec2_32 v;
+	v.x = self[0x2c / 4];
+	v.y = self[0x30 / 4];
+	return v;
+}
+
+extern "C" Vec2_32 func_ov129_020bbfd0(s32 *self)
+{
+	Vec2_32 v;
+	v.x = self[0x14 / 4];
+	v.y = self[0x18 / 4];
+	return v;
+}
+
+extern "C" Vec2_32 func_ov129_020bc020(s32 *self)
+{
+	Vec2_32 v;
+	v.x = self[0x20 / 4];
+	v.y = self[0x24 / 4];
+	return v;
+}
+
+extern "C" Vec2_32 func_ov129_020bcb64(s32 *self)
+{
+	Vec2_32 v;
+	v.x = self[0x8 / 4];
+	v.y = self[0xc / 4];
+	return v;
+}
+
+extern "C" Vec2_32 func_ov129_020be07c(s16 *self)
+{
+	return Vec2_32(self[0x48 / 2] << 12, self[0x4a / 2] << 12);
+}
+
+extern "C" Vec2_32 func_ov129_020c18e4(s16 *self)
+{
+	return Vec2_32(self[0x7c / 2] << 12, self[0x7e / 2] << 12);
+}
+
+extern "C" void func_ov129_020bcbb4(u8 *self)
+{
+	for (s32 i = 0; i < 4; i++) {
+		self[0x48 + i] = 0;
+	}
+}
+
+extern "C" void func_ov129_020bd288(u8 *self, u32 value)
+{
+	for (s32 i = 0; i < 4; i++) {
+		self[i * 0x10 + 0xb] = (u8)value;
+	}
+}
+
+extern "C" void func_ov129_020c031c(u8 *self, s32 index)
+{
+	u8 *entry = self + index * 0x14;
+
+	entry[0x27] = 1;
+	entry[0x28] = 1;
+	*(s16 *)(entry + 0x20) = 0;
+}
+
+extern "C" void func_ov129_020c8450()
+{
+	u32 dst = Nitro::func_02061ff8() + 0xc000;
+
+	Nitro::func_02066e7c((const void *)Nitro::func_02061ff8(), (void *)dst, 0x6000);
+}
+
+extern "C" void func_ov129_020c8388()
+{
+	u32 dst = Nitro::func_02061ff8();
+
+	Nitro::func_02066e7c((const void *)(Nitro::func_02061ff8() + 0xc000), (void *)dst, 0x6000);
+}
+
+extern "C" void func_ov129_020c8470()
+{
+	u8 *dst = (u8 *)G2S_GetBG1ScrPtr() + 0x6000;
+
+	Nitro::func_02066e7c(G2S_GetBG1ScrPtr(), dst, 0x6000);
+}
+
+extern "C" void func_ov129_020c83ac()
+{
+	void *dst = G2S_GetBG1ScrPtr();
+
+	Nitro::func_02066e7c((u8 *)G2S_GetBG1ScrPtr() + 0x6000, dst, 0x6000);
 }
