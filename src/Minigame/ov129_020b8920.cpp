@@ -74,6 +74,8 @@ struct Unk_ov129_Line {
 extern "C" s32 func_ov129_020b9c18(u8 *self);
 extern "C" void func_ov129_020c19d4(void *);
 extern "C" void func_ov129_020c190c(u8 *);
+extern "C" void func_ov129_020c2fcc(u8 *, s16);
+extern "C" void func_ov129_020c30a4(void *);
 extern Unk_ov129_020c3ab0::StateFunc data_ov129_021189c4;
 extern Unk_ov129_020c3ab0::StateFunc data_ov129_021189cc;
 extern Unk_ov129_020c3ab0::StateFunc data_ov129_021189d4;
@@ -2638,3 +2640,93 @@ struct Unk_ov129_Spring {
 	s32 _04c;      // 0x04c
 	s32 _050;      // 0x050
 };
+
+struct Unk_ov129_Grab {
+	u8 _pad_000[0x8];
+	s32 _008; // 0x008
+	s32 _00c; // 0x00c
+	u8 _pad_010[0x30];
+	s32 _040; // 0x040
+	s32 _044; // 0x044
+};
+
+extern "C" bool func_ov129_020bcc28(Unk_ov129_Grab *self)
+{
+	s32 index = self->_044;
+
+	if (index == -1) {
+		return false;
+	}
+	if (self->_040 > 0) {
+		return false;
+	}
+	if (data_0208b4c8[index].pressed == 0) {
+		return false;
+	}
+
+	s32 x = data_0208b4c8[index].x - (self->_008 >> 12);
+	s32 y = data_0208b4c8[index].y - (self->_00c >> 12);
+	if (x >= -16 && x <= 16 && y >= -16 && y <= 16) {
+		return true;
+	}
+	return false;
+}
+
+extern s32 data_ov129_02121b08;
+extern s32 data_ov129_02121b10;
+
+extern "C" void func_ov129_020c3878()
+{
+	for (s32 i = 0; i < 2; i++) {
+		data_ov129_0211891c[i] = 3;
+	}
+	data_ov129_02121b08 = 0;
+	data_ov129_02121b0c = 0;
+	data_ov129_02121b10 = 0;
+
+	for (s32 i = 0; i < data_ov129_02121b00; i++) {
+		func_ov129_020c30a4(&data_ov129_02121af4[i]);
+		func_ov129_020c190c((u8 *)&data_ov129_02121af4[i]);
+		((Unk_ov129_020c17e4 *)&data_ov129_02121af4[i])->func_ov129_020c393c(0x1000);
+	}
+}
+
+extern "C" void func_ov129_020c35fc()
+{
+	s32 count = data_ov129_02121b04;
+
+	if (count > 3) {
+		count = 3;
+	}
+	for (s32 i = 0; i < count; i++) {
+		func_ov129_020c2fcc((u8 *)&data_ov129_02121af4[i], i * 20);
+		*(s32 *)((u8 *)&data_ov129_02121af4[i] + 0x24) = -0x20000 + i * 0x10000;
+		*(s32 *)((u8 *)&data_ov129_02121af4[i] + 0x44) =
+			_FixedMul(*(s32 *)((u8 *)&data_ov129_02121af4[i] + 0x60), -0x1000 + i * 0x800);
+		func_ov129_020c190c((u8 *)&data_ov129_02121af4[i]);
+	}
+}
+
+extern "C" void func_ov129_020be4b0(Unk_ov129_Cursor *self)
+{
+	(*(s16 *)&self->_044)--;
+	if (*(s16 *)&self->_044 == 0) {
+		if (data_ov129_021219d8 == 0) {
+			func_02043464(&data_ov129_02121a20, 0, 1);
+			func_ov130_021232a8(0xf5);
+			if (data_ov129_021219fc != NULL) {
+				data_ov129_021219fc(self);
+			}
+		}
+		func_ov129_020bf4d4(self);
+		return;
+	}
+
+	s64 scale = 0xc00;
+	self->_02c = (s32)((self->_02c * scale + 0x800) >> 12);
+	if (self->_01c < -0x6c000) {
+		self->_01c = -0x6c000;
+	} else if (self->_01c > 0x6c000) {
+		self->_01c = 0x6c000;
+	}
+}
