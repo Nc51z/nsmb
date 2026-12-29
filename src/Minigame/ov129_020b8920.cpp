@@ -1436,7 +1436,11 @@ struct Unk_ov129_Item {
 };
 
 struct Unk_ov129_Big118 {
-	u8 _pad_000[0x118];
+	u8 _pad_000[0x1c];
+	s32 _01c; // 0x01c
+	u8 _pad_020[0xc];
+	s32 _02c; // 0x02c
+	u8 _pad_030[0xe8];
 };
 
 struct Unk_ov129_Big148 {
@@ -2609,8 +2613,8 @@ extern "C" void func_ov129_020bdc6c()
 	}
 	for (s32 i = 0; i < data_ov129_021219e8; i++) {
 		func_ov129_020bf380((u8 *)&data_ov129_021219ec[i], i);
-		*(s32 *)((u8 *)&data_ov129_021219ec[i] + 0x1c) = table[i];
-		*(s32 *)((u8 *)&data_ov129_021219ec[i] + 0x2c) = 0;
+		data_ov129_021219ec[i]._01c = table[i];
+		data_ov129_021219ec[i]._02c = 0;
 		func_ov129_020be0a4((u8 *)&data_ov129_021219ec[i]);
 	}
 }
