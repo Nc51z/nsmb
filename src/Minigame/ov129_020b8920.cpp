@@ -77,7 +77,7 @@ extern "C" bool func_ov129_020bf98c(s32, void *);
 extern "C" bool func_ov129_020bf9d0(s32, s32);
 extern "C" bool func_ov129_020bfb78(s32, s32);
 extern "C" void func_ov129_020bfcb8(s32, s32, s32);
-extern "C" bool func_ov129_020bfd00(s32, s32);
+extern "C" void func_ov129_020bfd00(s32, s32);
 extern "C" s16 func_ov129_020c0150(s32, s32);
 extern "C" void func_ov129_020c0b14(void *);
 extern "C" void func_ov129_020c8b20(s32);
@@ -1681,4 +1681,217 @@ extern "C" void func_ov129_020c2f70(u8 *self)
 	*(s32 *)(self + 0x3c) = *(s32 *)(self + 0x2c);
 	*(s16 *)(self + 0x92) = 1;
 	func_ov129_020c2790(self);
+}
+
+// per player setters and state checks
+extern s32 *data_ov129_02121a34;
+extern s32 data_ov129_02121a08;
+extern s32 data_ov129_02121b0c;
+extern s32 data_ov129_02121b00;
+extern Unk_ov129_Big148 *data_ov129_02121bdc[];
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_02118818;
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_0211894c;
+extern "C" void func_ov129_020c1ab4(void *);
+extern "C" bool func_ov129_020c3130(void *);
+extern "C" void func_ov129_020bbb7c(s32, Vec2_32 *, u8, s16);
+
+#define UNK_OV129_SET_PAIR(name, stride, valueOffset, byteOffset, ownOffset)    \
+	extern "C" void name(u8 *self, s32 value, u32 kind, s32 player)         \
+	{                                                                       \
+		if (player == -1) {                                             \
+			for (s32 i = 0; i < 4; i++) {                           \
+				*(s32 *)(self + i * stride + valueOffset) = value; \
+				self[i * stride + byteOffset] = (u8)kind;       \
+				if (i == data_020887f0) {                       \
+					*(s32 *)(self + ownOffset) = value;     \
+				}                                               \
+			}                                                       \
+		} else {                                                        \
+			*(s32 *)(self + player * stride + valueOffset) = value; \
+			self[player * stride + byteOffset] = kind;              \
+			if (player == data_020887f0) {                          \
+				*(s32 *)(self + ownOffset) = value;             \
+			}                                                       \
+		}                                                               \
+	}
+
+UNK_OV129_SET_PAIR(func_ov129_020c04c0, 0x18, 0x6c, 0x75, 0xe0)
+UNK_OV129_SET_PAIR(func_ov129_020c0530, 0x14, 0x1c, 0x25, 0xd8)
+UNK_OV129_SET_PAIR(func_ov129_020c05a0, 0x18, 0x68, 0x75, 0xdc)
+UNK_OV129_SET_PAIR(func_ov129_020c0610, 0x14, 0x18, 0x25, 0xd4)
+
+extern "C" void func_ov129_020c022c(u8 *self, s32 value, s32 player)
+{
+	if (player == -1) {
+		for (s32 i = 0; i < 4; i++) {
+			self[i * 0x18 + 0x7a] = value;
+			if (i == data_020887f0) {
+				*(s32 *)(self + 0xe4) = value;
+			}
+		}
+	} else {
+		self[player * 0x18 + 0x7a] = value;
+		if (player == data_020887f0) {
+			*(s32 *)(self + 0xe4) = value;
+		}
+	}
+}
+
+extern "C" void func_ov129_020bfd00(s32 arg0, s32 player)
+{
+	u8 *self = (u8 *)arg0;
+	if (player == -1) {
+		for (s32 i = 0; i < 4; i++) {
+			self[i * 0x18 + 0x74] = 0;
+			if (i == data_020887f0) {
+				self[0xec] = 0;
+			}
+		}
+	} else {
+		self[player * 0x18 + 0x74] = 0;
+		if (player == data_020887f0) {
+			self[0xec] = 0;
+		}
+	}
+}
+
+extern "C" void func_ov129_020bd1cc(Unk_ov129_Entry10 *entries, s32 player)
+{
+	if (player != -1) {
+		if (data_02088854[player] & 2) {
+			entries[player]._08 = 1;
+			entries[player]._09 = 1;
+		}
+		return;
+	}
+	for (s32 i = 0; i < 4; i++) {
+		if (data_02088854[i] & 2) {
+			if (i != data_020887f0) {
+				entries[i]._08 = 1;
+				entries[i]._09 = 1;
+			}
+		}
+	}
+}
+
+extern "C" void func_ov129_020c3488()
+{
+	data_ov129_02121b0c = 1;
+	for (s32 i = 0; i < data_ov129_02121b04; i++) {
+		func_ov129_020c1ab4(&data_ov129_02121af4[i]);
+		func_ov129_020c190c((u8 *)&data_ov129_02121af4[i]);
+	}
+}
+
+extern "C" void func_ov129_020c83d0(u8 *self)
+{
+	if (self[*(s32 *)(self + 0x2a0) + 0x34c] == 1) {
+		if (self[data_020887f0 + 0x34c] == 1) {
+			func_ov129_020c83ac();
+		} else {
+			func_ov129_020c8388();
+		}
+	} else {
+		if (self[data_020887f0 + 0x34c] == 1) {
+			func_ov129_020c8388();
+		} else {
+			func_ov129_020c83ac();
+		}
+	}
+}
+
+extern "C" void func_ov129_020c8490(u8 *self)
+{
+	if (self[*(s32 *)(self + 0x2a0) + 0x34c] == 1) {
+		if (self[data_020887f0 + 0x34c] == 1) {
+			func_ov129_020c8470();
+		} else {
+			func_ov129_020c8450();
+		}
+	} else {
+		if (self[data_020887f0 + 0x34c] == 1) {
+			func_ov129_020c8450();
+		} else {
+			func_ov129_020c8470();
+		}
+	}
+}
+
+extern "C" bool func_ov129_020bdb28()
+{
+	for (s32 i = 0; i < data_ov129_021219e8; i++) {
+		if (*(Unk_ov129_020ba4b8::StateFunc *)((u8 *)&data_ov129_021219ec[i] + 0x4c) != data_ov129_02118818) {
+			return false;
+		}
+	}
+	return true;
+}
+
+extern "C" bool func_ov129_020c3400()
+{
+	for (s32 i = 0; i < data_ov129_02121b04; i++) {
+		if (*(Unk_ov129_020ba4b8::StateFunc *)((u8 *)&data_ov129_02121af4[i] + 0x94) != data_ov129_0211894c) {
+			return false;
+		}
+	}
+	return true;
+}
+
+extern "C" bool func_ov129_020c3a2c(Unk_ov129_Big148 *objects, s32 count)
+{
+	data_ov129_02121b04 = count;
+	data_ov129_02121b00 = count;
+	data_ov129_02121af4 = objects;
+	for (s32 i = 0; i < data_ov129_02121b04; i++) {
+		if (!func_ov129_020c3130(&data_ov129_02121af4[i])) {
+			return false;
+		}
+		if (i < 5) {
+			data_ov129_02121bdc[i] = &data_ov129_02121af4[i];
+		}
+	}
+	return true;
+}
+
+extern "C" void func_ov129_020bbae8(Vec2_32 *pos, u8 player, s16 amount, s32 mode)
+{
+	if (mode == 1) {
+		pos->y -= (func_ov127_02099ae0() + 0xc0) << 12;
+	}
+
+	Vec2_32 v;
+	v.x = pos->x;
+	v.y = pos->y;
+	func_ov129_020bbb7c(data_ov129_021219ac, &v, player, amount);
+	*(s32 *)(data_ov129_021219ac + 0x10c) = amount + 0x20;
+	data_ov010_021232a8(0x112);
+}
+
+extern "C" void func_ov129_020bba58(Vec2_32 *pos, u8 player, s16 amount, s32 mode)
+{
+	if (mode == 1) {
+		pos->y -= (func_ov127_02099ae0() + 0xc0) << 12;
+	}
+
+	Vec2_32 v;
+	v.x = pos->x;
+	v.y = pos->y;
+	func_ov129_020bbb7c(data_ov129_021219ac, &v, player, -amount);
+	*(s32 *)(data_ov129_021219ac + 0x10c) = 0x21;
+}
+
+extern "C" void func_ov129_020bee8c(u8 *self)
+{
+	if (*(Ns3dAnimationData **)(self + 0x104) == Ns_3dGetAnimation((Ns3dFileHeader *)data_ov129_02121a34[1], 0)) {
+		FrameCtrl *frame = (FrameCtrl *)(self + 0xf4);
+
+		if (frame->passing(12) || frame->passing(24)) {
+			func_ov129_020b9ca8(0x144, *(s32 *)(self + 0x1c));
+		}
+	}
+	if (*(s32 *)(self + 0x20) > 0x180000) {
+		*(s32 *)(self + 0x30) = 0;
+		data_ov129_02121a08++;
+		((Unk_ov129_020bde34 *)self)->func_ov129_020bf3ac();
+	}
 }
