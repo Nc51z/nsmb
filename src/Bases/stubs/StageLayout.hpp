@@ -10,7 +10,9 @@ struct StageLayout_5d0 {
 	s32 _0c; // 0x0c
 	s32 _10; // 0x10
 	s32 _14; // 0x14
-	u8 _pad_18[0xe];
+	u8 _pad_18[0x8];
+	s32 _20; // 0x20
+	u8 _pad_24[0x2];
 	u16 _26; // 0x26
 	u8 _pad_28[0x3];
 	u8 _2b; // 0x2b
@@ -94,7 +96,9 @@ public:
 	u16 _4c4;
 	u16 _4c6;		 // 0x4c6
 	u8 _4c8;		 // 0x4c8
-	u8 _pad_4c9[0x5];
+	u8 _pad_4c9[0x1];
+	u16 _4ca;		 // 0x4ca, last frame of the animated tiles
+	u8 _pad_4cc[0x2];
 	u16 _4ce;		 // 0x4ce
 	u16 _4d0;		 // 0x4d0
 	u16 _4d2;		 // 0x4d2
@@ -381,6 +385,9 @@ public:
 	void func_ov000_020b793c();
 	void func_ov000_020b7f28();
 	void func_ov000_020b7fe4();
+	void func_ov000_020b6494(u32 player);
+	void func_ov000_020b807c();
+	s32 func_ov000_020ba1b4(StageLayout_a864 *area, s32 position, u32 player);
 	void func_ov000_020b8780(s32 x, s32 y, u32 player);
 	u16 func_ov000_020b8838(s32 x, s32 y);
 	s32 func_ov000_020b8bdc(u32 player);

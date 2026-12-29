@@ -12,6 +12,9 @@ extern u8 data_ov000_020cac90;
 extern u8 data_ov000_020cac94;
 extern s32 data_ov000_020cad0c;
 extern s32 data_ov000_020cad84[];
+extern s32 data_ov000_020cad6c[];
+extern s32 data_ov000_020cadec[];
+extern u8 data_ov010_0212943c;
 extern "C" bool func_02010f68(s32, s32);
 extern "C" bool func_02010fd4(s32, s32);
 
@@ -1681,6 +1684,66 @@ void StageLayout::func_ov000_020bcfc4()
 		}
 		this->func_ov000_020b84cc(tileset);
 	}
+}
+
+void StageLayout::func_ov000_020b6494(u32 player)
+{
+	s32 position = this->_5d0[player]._00;
+
+	if (this->_5d0[player]._08 == 0) {
+		position -= this->_5d0[player]._10;
+		if (this->_5d0[player]._10 > 0) {
+			if (position < 0) {
+				position = 0;
+			}
+		} else if (position > 0) {
+			position = 0;
+		}
+	} else {
+		position += this->_5d0[player]._10;
+		if (this->_5d0[player]._08 > 0) {
+			if (position >= this->_5d0[player]._08) {
+				position = this->_5d0[player]._08;
+			}
+		} else if (position <= this->_5d0[player]._08) {
+			position = this->_5d0[player]._08;
+		}
+	}
+	this->_5d0[player]._00 = position;
+
+	s32 result = this->func_ov000_020ba1b4(&this->_a864[player], position + data_ov000_020caf20[player].value + this->_5d0[player]._20, player);
+	data_ov000_020caf20[player].value = result;
+	data_ov000_020cad6c[player] = result;
+	data_ov000_020cadec[player] = result + 0x100000;
+	this->_5d0[player]._20 = this->func_ov000_020ae50c(this->_5d0[player]._20, 0x100);
+}
+
+void StageLayout::func_ov000_020b807c()
+{
+	u32 frame = data_ov010_0212943c;
+	u8 *vram = (u8 *)Nitro::func_02061f2c();
+
+	if (data_ov000_020cac8c & 1) {
+		if (!(this->_4c8 & 2)) {
+			this->_4c8 |= 2;
+		}
+		return;
+	}
+	if (this->_4c8 & 2) {
+		this->_4c8 ^= 2;
+		this->_4ca = 0xffff;
+	}
+	if (frame == this->_4ca) {
+		return;
+	}
+	u32 doubled = frame * 2;
+	u16 first = doubled;
+	this->_4ca = frame;
+	Nitro::func_02066e7c(data_ov000_020cad10 + (first + 16) * 64, vram + 0x180, 0x80);
+	Nitro::func_02066e7c(data_ov000_020cad10 + (first + 16) * 64, vram + 0x880, 0x80);
+	u16 second = (u16)doubled + 8;
+	Nitro::func_02066e7c(data_ov000_020cad10 + (second + 16) * 64, vram + 0x200, 0x80);
+	Nitro::func_02066e7c(data_ov000_020cad10 + (second + 16) * 64, vram + 0x900, 0x80);
 }
 
 void *StageLayout::create()
