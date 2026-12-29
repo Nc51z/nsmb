@@ -121,3 +121,156 @@ extern "C" void func_ov129_020f022c(u8 *self)
 	func_ov130_02122d50();
 	STATE(0x97c) = data_ov129_0211a73c;
 }
+
+extern "C" void func_02043464(void *, s32, s32);
+extern "C" void func_ov127_0209eb84(void *);
+extern "C" void func_ov129_020eea50(Unk_ov129_020ee93c *);
+extern "C" void func_ov129_020ef698(Unk_ov129_020eed4c *);
+extern "C" bool func_ov129_020ef810(Unk_ov129_020eed4c *, Unk_ov129_020eed4c *);
+extern "C" void func_ov129_020ef8b4(Unk_ov129_020eed4c *, Unk_ov129_020ee93c *, s32);
+void func_ov130_021232bc(u32);
+
+extern "C" bool func_ov129_020ee93c(Unk_ov129_020ee93c *self)
+{
+	Unk_ov129_020eed4c *node = self->_28;
+	if (node == NULL) {
+		return true;
+	}
+	func_ov129_020ef698(node);
+	func_02043464(&self->_58, 0, 1);
+	func_ov129_020ef8b4(node, self, 0x10);
+	func_ov130_021232bc(0x106);
+	return false;
+}
+
+void Unk_ov129_020ee93c::func_ov129_020ee99c()
+{
+	for (Unk_ov129_020eed4c *node = this->_34; node != NULL; node = node->_04) {
+		node->func_00();
+	}
+}
+
+void Unk_ov129_020ee93c::func_ov129_020ee9cc()
+{
+	Unk_ov129_020eed4c *node = this->_28;
+	for (s32 i = 0; i < 20; i++) {
+		if (node == NULL) {
+			break;
+		}
+		if (node->_30 > 0) {
+			node->func_00();
+		}
+		node = node->_04;
+	}
+	node = this->_28;
+	for (s32 j = 0; j < 20; j++) {
+		if (node == NULL) {
+			break;
+		}
+		if (node->_30 == 0) {
+			node->func_00();
+		}
+		node = node->_04;
+	}
+}
+
+extern "C" void func_ov129_020ef648(Unk_ov129_020eed4c *a, Unk_ov129_020eed4c *b)
+{
+	a->_08 = b;
+	b->_04 = a;
+	if (a->_0c->_28 == a) {
+		a->_0c->_28 = b;
+	}
+	if (a->_0c->_34 == a) {
+		a->_0c->_34 = b;
+	}
+	while (b->_08 != NULL) {
+		b = b->_08;
+	}
+	b->_08 = NULL;
+}
+
+extern "C" void func_ov129_020eed4c(Unk_ov129_020ee93c *self, Unk_ov129_020eed4c *node)
+{
+	node->_0c = self;
+	if (self->_30 == 0) {
+		self->_30 = (s32)node;
+		self->_34 = node;
+		return;
+	}
+	func_ov129_020ef648(self->_34, node);
+}
+
+extern "C" bool func_ov129_020ef148(Unk_ov129_020ee93c *self)
+{
+	for (Unk_ov129_020eed4c *a = self->_24; a != NULL && a->_3a < 20; a = a->_08) {
+		for (Unk_ov129_020eed4c *b = a->_08; b != NULL && b->_3a < 20; b = b->_08) {
+			if (func_ov129_020ef810(a, b)) {
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+extern "C" bool func_ov129_020ef1b8(Unk_ov129_020ee93c *self)
+{
+	s32 value = self->_58;
+	s32 position = self->_60;
+	s16 count = value;
+	s16 tile = position >> 12;
+	if (count > 20) {
+		count = 20;
+	}
+	bool result = false;
+	if (tile == count && self->_54 == 0 && (self->_38 == 0 || self->_3c == 0)) {
+		result = true;
+	}
+	return result;
+}
+
+extern "C" bool func_ov129_020ef214(Unk_ov129_020ee93c *self)
+{
+	s32 value = self->_58;
+	s32 position = self->_60;
+	s16 count = value;
+	s16 tile = position >> 12;
+	if (count > 20) {
+		count = 20;
+	}
+	bool result = true;
+	if (tile == count && self->_54 == 0 && (self->_38 == 0 || self->_3c == 0)) {
+		result = false;
+	}
+	return result;
+}
+
+extern "C" bool func_ov129_020efed8(Object383 *self)
+{
+	typedef void (Object383::*Func)();
+	(self->**(Func *)((u8 *)self + 0x97c))();
+	func_ov127_0209eb84(&self->_984);
+	for (s32 i = 0; i < 2; i++) {
+		func_ov129_020eea50(&self->_34f4[i]);
+	}
+	return true;
+}
+
+extern "C" void func_ov129_020f01a4(u8 *self);
+
+extern "C" void func_ov129_020f01cc(Object383 *self)
+{
+	if (self->_34f4[0]._30 != 0) {
+		return;
+	}
+	if (func_ov129_020ef214(&self->_34f4[1])) {
+		return;
+	}
+	if (self->_34f4[1]._30 != 0) {
+		return;
+	}
+	if (func_ov129_020ef214(&self->_34f4[1])) {
+		return;
+	}
+	func_ov129_020f01a4((u8 *)self);
+}

@@ -4,9 +4,36 @@
 #include "../UnkTypes.hpp"
 
 // MainProfileTable slot 383  |  ov129  |  profile @ 0x0211a78c
+class Unk_ov129_020ee93c;
+
+class Unk_ov129_020eed4c {
+public:
+	virtual void func_00();
+	Unk_ov129_020eed4c *_04; // 0x04
+	Unk_ov129_020eed4c *_08; // 0x08
+	Unk_ov129_020ee93c *_0c; // 0x0c
+	u8 _pad_010[0x20];
+	s32 _30; // 0x30
+	u8 _pad_034[0x6];
+	s16 _3a; // 0x3a
+};
+
 class Unk_ov129_020ee93c {
 public:
-	u8 _pad_000[0x6c];
+	u8 _pad_000[0x24];
+	Unk_ov129_020eed4c *_24; // 0x24
+	Unk_ov129_020eed4c *_28; // 0x28
+	u8 _pad_02c[0x4];
+	s32 _30; // 0x30
+	Unk_ov129_020eed4c *_34; // 0x34
+	s32 _38; // 0x38
+	s32 _3c; // 0x3c
+	u8 _pad_040[0x14];
+	s32 _54; // 0x54
+	s32 _58; // 0x58
+	u8 _pad_05c[0x4];
+	s32 _60; // 0x60
+	u8 _pad_064[0x8];
 
 	void func_ov129_020ee99c();
 	void func_ov129_020ee9cc();
