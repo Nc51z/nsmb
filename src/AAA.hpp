@@ -700,7 +700,7 @@ class CollisionManager;
 void func_ov000_020aba48(CollisionManager *);
 extern u32 data_ov000_020cad40;
 void func_ov000_020af30c(u32, u32, u32, u32, u32);
-void func_ov010_020e657c(s8, Vec3_32 *, s8);
+bool func_ov010_020e657c(s8, Vec3_32 *, s8);
 extern s8 data_ov000_020c1f50[2];
 extern u8 data_ov000_020c1f38[2];
 extern s32 data_ov000_020c1f58[2];

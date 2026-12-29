@@ -1,92 +1,73 @@
 #pragma once
-#include "../Bases/StageEntity.hpp"
-#include "../AAA.hpp"
+#include "MGButton.hpp"
+#include "MGFile.hpp"
+#include "MGModel.hpp"
+#include "MGScene.hpp"
 #include "../Bases/UnkTypes.hpp"
-#include "MGSprite.hpp"
 
-// Shared minigame code
-class Unk_ov130_02122c84 {
-public:
-	u8 _pad_000[0xc];
-};
-
+// Playing sound effect
 class Unk_ov130_02122cc8 {
 public:
-	u8 _pad_000[0x14];
+	u32 id; // 0x00
+	s16 fadeFrames; // 0x04
+	u8 active; // 0x06
+	u32 handle; // 0x08
+	Unk_ov130_02122cc8 *previous; // 0x0c
+	Unk_ov130_02122cc8 *next; // 0x10
+
+	inline Unk_ov130_02122cc8() { this->id = 0; }
+
+	void func_ov130_02122cc8();
+	void func_ov130_02122ce8(u32 id, s32 arg1, s32 arg2, s16 arg3);
 };
 NTR_SIZE_GUARD(Unk_ov130_02122cc8, 0x14);
 
-class Unk_ov130_02123944 {
+// Pool of sound effects, indexed by the low bits of their ID
+class Unk_ov130_02122c84 {
 public:
-	u8 _pad_000[0x50];
+	u32 lastID; // 0x000
+	u8 index; // 0x004
+	Unk_ov130_02122cc8 entries[0x40]; // 0x008
+	Unk_ov130_02122cc8 *lists[0x10]; // 0x508
+
+	Unk_ov130_02122c84();
+
+	void func_ov130_02122a3c(Unk_ov130_02122cc8 *entry);
+	void func_ov130_02122a7c(Unk_ov130_02122cc8 *entry);
+	u32 func_ov130_02122aa8(s32 arg0, s32 arg1, s16 arg2);
+	Unk_ov130_02122cc8 *func_ov130_02122b68(u32 id);
+	void func_ov130_02122ba8();
+	void func_ov130_02122bf8();
+	void func_ov130_02122c54();
+};
+NTR_SIZE_GUARD(Unk_ov130_02122c84, 0x548);
+
+struct SoundPlayerVolume {
+	s32 player;
+	s32 volume;
 };
 
-class Unk_ov130_021241bc {
-public:
-	u8 _pad_000[0x44];
+struct MGGameInfo {
+	s32 _00[4];
+	s32 _10[5]; // 0x10
+	s32 _24;
+	s32 _28;
 };
 
-class Unk_ov130_02124450 {
-public:
-	u8 _pad_000[0x50];
+struct MGSceneProfile : public ObjectProfile {
+	u32 _08; // 0x08
+	s32 _0c; // 0x0c
+	void *_10; // 0x10
 };
 
-class Unk_ov130_021240c8 {
-public:
-	u8 _pad_000[0xc];
-	s32 _00c; // 0x00c
-	u8 _010; // 0x010
-	u8 _pad_011[0x4f];
-
-	void func_ov130_021248ec();
+// Frame of a sprite animation
+struct MGSpriteFrame {
+	MGSprite *sprites; // 0x0
+	s32 duration; // 0x4
+	s32 _8; // 0x8
 };
 
-class Unk_ov130_02124bf8 {
-public:
-	u8 _pad_000[0xc];
+struct MGSpriteAnimation {
+	MGSpriteFrame *frames;
+	s32 count;
 };
-
-class Unk_ov130_02124ca8 {
-public:
-	u8 _pad_000[0xcc];
-
-	void func_ov130_02125504();
-	bool func_ov130_02125590();
-};
-
-class Unk_ov130_02125750 {
-public:
-	u8 _pad_000[0x1c];
-	s32 _01c; // 0x01c
-	s32 _020; // 0x020
-	s32 _024; // 0x024
-	u8 _pad_028[0x8];
-	u8 _030; // 0x030
-	u8 _031; // 0x031
-	u8 _pad_032[0x6];
-
-	void func_ov130_02125750();
-	void func_ov130_021259e8();
-	bool func_ov130_02125760(s32);
-};
-
-class Unk_ov130_02125ae8 {
-public:
-	u8 _pad_000[0x10];
-};
-
-class Unk_ov130_02124088 {
-public:
-	u8 _pad_000[0x50];
-};
-
-class Unk_ov130_02124248 {
-public:
-	u8 _pad_000[0x5c];
-};
-
-class Unk_ov130_021247e4 {
-public:
-	u8 _pad_000[0x14];
-};
-

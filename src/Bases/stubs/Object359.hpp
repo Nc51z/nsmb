@@ -19,6 +19,7 @@ public:
 
 class Object359 : public Unk_ov129_020ba238 {
 public:
+	u32 _f04[2]; // 0xf04
 	Unk_ov129_020bf818 _f0c[4]; // 0xf0c
 	Unk_ov129_020e55e0 _136c[8]; // 0x136c
 	u8 _pad0[0x19c];

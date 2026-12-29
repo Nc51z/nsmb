@@ -11,6 +11,7 @@ public:
 
 class Object376 : public Unk_ov129_020ba238 {
 public:
+	u32 _f04[2]; // 0xf04
 	Unk_ov129_020c33b8 _f0c[3]; // 0xf0c
 	Unk_ov129_02114efc _12e4[6]; // 0x12e4
 	Unk_ov129_02114ec0 _2694[8]; // 0x2694

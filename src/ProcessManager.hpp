@@ -82,5 +82,5 @@ extern UnkListEntry idLookupProcesses[8];
 u32 getIDIndex(ProcessLink *);
 Base *getObjectByID(u32 class_id);
 Base *getNextObjectByObjectID(u16 class_id, Base *prev);
-Base *getNextObjectByType(u32 type, Base *prev);
+Base *getNextObjectByType(u16 type, Base *prev);
 } // namespace ProcessManager

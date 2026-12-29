@@ -54,7 +54,7 @@ class Object361 : public Unk_ov129_020ba238 {
 public:
 	typedef void (Object361::*StateFunc1)(u32);
 	typedef bool (Object361::*StateTest1)(u32);
-	u8 _pad0[0x30];
+	u8 _pad0[0x38];
 	Vec2_32 _f3c[4]; // 0xf3c
 	u8 _pad_f6c[0x98];
 	s32 _1004[4]; // 0x1004

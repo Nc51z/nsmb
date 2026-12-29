@@ -518,7 +518,9 @@ public:
 	s32 _ac; // 0xac
 	s32 _b0; // 0xb0
 	s32 _b4; // 0xb4
-	u8 _pad_0b8[0xc];
+	s32 _b8; // 0xb8
+	s32 _bc; // 0xbc
+	s32 _c0; // 0xc0
 	u16 _c4; // 0xc4
 
 	Unk_ov127_0209d2b8();
@@ -694,12 +696,34 @@ public:
 };
 NTR_SIZE_GUARD(Unk_ov128_020f7940, 0x28);
 
+// Animated sprite
 class Unk_ov130_02125b30 {
 public:
-	u32 _pad[0xe];
+	struct MGSpriteFrame *_04; // 0x04, frames
+	struct MGSprite *_08; // 0x08, sprites of the current frame
+	Vec2_32 _0c; // 0x0c, scale
+	s32 _18; // 0x18, frame count
+	s32 _1c; // 0x1c, current frame
+	s32 _20; // 0x20, duration of the frame
+	s32 _24; // 0x24, timer
+	s32 _28; // 0x28
+	u16 _2c; // 0x2c, rotation
+	s8 _2e; // 0x2e, palette
+	s8 _2f; // 0x2f, priority
+	u8 _30; // 0x30, loops
+	u8 _31; // 0x31, playing
+	u8 _32; // 0x32, visible
+	u8 _33; // 0x33
+	s32 _34; // 0x34, screen
 
 	Unk_ov130_02125b30();
-	~Unk_ov130_02125b30();
+	virtual ~Unk_ov130_02125b30();
+
+	void func_ov130_02125750();
+	bool func_ov130_02125760(s32 frame);
+	void func_ov130_021257a8(s32 x, s32 y);
+	void func_ov130_021259e8();
+	void func_ov130_02125a7c(struct MGSpriteAnimation *animation, s32 screen, u8 loops, u8 playing, u8 visible);
 };
 NTR_SIZE_GUARD(Unk_ov130_02125b30, 0x38);
 
@@ -766,7 +790,7 @@ class Unk_ov129_020ba238 : public Unk_ov129_020b9754 {
 public:
 	u8 _pad_0c0[0x198];
 	s32 _258; // 0x258
-	u8 _pad_25c[0xcb0];
+	u8 _pad_25c[0xca8];
 
 	Unk_ov129_020ba238();
 	~Unk_ov129_020ba238();
@@ -774,7 +798,7 @@ public:
 	virtual bool isRunning();
 	virtual s32 getScreenMode();
 };
-NTR_SIZE_GUARD(Unk_ov129_020ba238, 0xf0c);
+NTR_SIZE_GUARD(Unk_ov129_020ba238, 0xf04);
 
 class Unk_ov129_020bf818 {
 public:
@@ -838,15 +862,6 @@ public:
 	~Unk_ov129_020e717c();
 };
 NTR_SIZE_GUARD(Unk_ov129_020e717c, 0x48);
-
-class Unk_ov130_02125664 {
-public:
-	u32 _pad[0x29];
-
-	Unk_ov130_02125664();
-	~Unk_ov130_02125664();
-};
-NTR_SIZE_GUARD(Unk_ov130_02125664, 0xa4);
 
 class Unk_ov010_02125b30 {
 public:
@@ -1066,51 +1081,6 @@ public:
 	~Unk_ov129_02100490();
 };
 NTR_SIZE_GUARD(Unk_ov129_02100490, 0x64);
-
-class Unk_ov129_0210c09c {
-public:
-	u32 _pad[0xaa];
-
-	Unk_ov129_0210c09c();
-	~Unk_ov129_0210c09c();
-};
-NTR_SIZE_GUARD(Unk_ov129_0210c09c, 0x2a8);
-
-class Unk_ov129_0210a89c {
-public:
-	u32 _pad[0x14];
-
-	Unk_ov129_0210a89c();
-	~Unk_ov129_0210a89c();
-};
-NTR_SIZE_GUARD(Unk_ov129_0210a89c, 0x50);
-
-class Unk_ov129_02109f50 {
-public:
-	u32 _pad[0x2b];
-
-	Unk_ov129_02109f50();
-	~Unk_ov129_02109f50();
-};
-NTR_SIZE_GUARD(Unk_ov129_02109f50, 0xac);
-
-class Unk_ov129_0210904c {
-public:
-	u32 _pad[0x7];
-
-	Unk_ov129_0210904c();
-	~Unk_ov129_0210904c();
-};
-NTR_SIZE_GUARD(Unk_ov129_0210904c, 0x1c);
-
-class Unk_ov129_0210d594 {
-public:
-	u32 _pad[0xd];
-
-	Unk_ov129_0210d594();
-	~Unk_ov129_0210d594();
-};
-NTR_SIZE_GUARD(Unk_ov129_0210d594, 0x34);
 
 class Unk_ov129_020f0ab8 {
 public:
