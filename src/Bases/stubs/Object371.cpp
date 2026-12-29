@@ -491,3 +491,167 @@ Unk_ov129_021103ec::Unk_ov129_021103ec()
 Unk_ov129_02110400::Unk_ov129_02110400()
 {
 }
+
+struct Unk_ov129_021104a8_Player {
+	s32 x; // 0x00
+	s32 y; // 0x04
+	s32 _08; // 0x08
+	s32 _0c; // 0x0c
+	u8 _10; // 0x10
+	u8 _11; // 0x11
+	u8 _12; // 0x12
+	u8 _13;
+};
+
+struct Unk_ov129_021104a8_View {
+	u8 _000[0x2a0];
+	Object371_2a0 _2a0[24]; // 0x2a0
+	Object371_600 _600[24]; // 0x600
+	Object371_720 _720[16]; // 0x720
+	u8 _820[0x26c];
+	Unk_ov129_021104a8_Player players[4]; // 0xa8c
+	u8 _adc[0x4];
+};
+
+struct Unk_ov129_021112a8_Slot {
+	s32 _00; // 0x00
+	u8 _04[0x8];
+	u16 _0c; // 0x0c
+	u8 _0e[0x4];
+	u8 _12; // 0x12
+	u8 _13[0xd];
+};
+
+struct Unk_ov129_021112a8_View {
+	u8 _000[0xa68];
+	Unk_ov129_021112a8_Slot slots[4]; // 0xa68
+};
+
+typedef void (Object371::*Unk_ov129_02113370_State)();
+
+extern MGSprite *data_ov129_02120bf0[];
+extern Unk_ov129_02113370_State data_ov129_02122640[];
+
+extern "C" void func_ov129_02111568(void *, s32);
+extern "C" void func_ov129_02112d08(void *);
+extern "C" void func_ov129_0211291c(void *);
+extern "C" void func_ov129_0211137c(void *);
+extern "C" void func_ov129_02111778(void *);
+extern "C" void func_ov129_02111a90(void *);
+extern "C" void func_ov129_02110dd4(void *);
+extern "C" void func_ov129_020c06dc(void *);
+extern "C" void func_ov129_020c0afc(void *);
+extern "C" void func_ov129_020bd2a8(void *);
+extern "C" void func_ov129_020bd48c(void *);
+extern "C" void func_ov129_020c16fc(void *);
+
+extern "C" void func_ov129_021104a8(Unk_ov129_021104a8_View *self)
+{
+	if (self->players[1]._11 == 0) {
+		return;
+	}
+	func_ov127_02099ea8((s32)data_ov129_02120bf0[self->players[1]._12], self->players[1].x >> 12, self->players[1].y >> 12, -1, -1);
+}
+
+extern "C" void func_ov129_021105d8(Object371 *self)
+{
+	((Unk_ov129_021104a8_View *)self)->players[0]._12 = 0;
+	((Unk_ov129_021104a8_View *)self)->players[0]._10 = 0;
+	self->func_ov129_021105bc();
+	REG_DISPCNT &= ~0xe000;
+}
+
+extern "C" void func_ov129_02110608(Unk_ov129_021104a8_View *self, s32 index)
+{
+	self->players[index]._12 = 0;
+	self->players[index]._10 = 0;
+	REG_DISPCNT &= ~0xe000;
+}
+
+extern "C" void func_ov129_021107e0(Unk_ov129_021104a8_View *self, s32 index)
+{
+	self->players[index]._12 = 1;
+	self->players[index]._11 = 1;
+}
+
+extern "C" void func_ov129_021112a8(Unk_ov129_021112a8_View *self, s32 index)
+{
+	self->slots[index]._12 = 1;
+	self->slots[index]._0c = 64;
+	self->slots[index]._00 = -0xb00;
+}
+
+extern "C" void func_ov129_021115fc(Unk_ov129_021104a8_View *self)
+{
+	for (s32 i = 0; i < 24; i++) {
+		if (self->_2a0[i]._17 != 0 && self->_2a0[i]._18 == 5) {
+			func_ov129_02111568(self, i);
+		}
+	}
+}
+
+extern "C" void func_ov129_02111848(Unk_ov129_021104a8_View *self, s32 index)
+{
+	for (s32 i = 0; i < 24; i++) {
+		if (self->_600[i]._09 == 0) {
+			self->_600[i]._09 = 1;
+			self->_600[i]._0a = 1;
+			self->_600[i]._00 = self->_2a0[index]._00;
+			self->_600[i]._04 = self->_2a0[index]._04 - 0x18000;
+			self->_600[i]._08 = 96;
+			return;
+		}
+	}
+}
+
+extern "C" void func_ov129_021132bc(Object371 *self)
+{
+	func_ov129_02112d08(self);
+	self->func_ov129_02111324();
+	self->func_ov129_02110da4();
+	func_ov129_0211291c(self);
+	MI_CpuFill16(G2S_GetBG1ScrPtr(), 0x1111, 0x6000);
+	*(s32 *)((u8 *)self + 0xab0) = 0;
+	func_ov127_020996ac(47);
+}
+
+extern "C" bool func_ov129_0211330c(Object371 *self)
+{
+	self->func_ov129_021107f8();
+	func_ov129_0211137c(self);
+	self->func_ov129_02110b48();
+	func_ov129_020c06dc((u8 *)self + 0xc0);
+	func_ov129_020bd2a8((u8 *)self + 0x1bc);
+	func_ov129_021104a8((Unk_ov129_021104a8_View *)self);
+	func_ov129_02111778(self);
+	self->func_ov129_02111644();
+	func_ov129_02111a90(self);
+	func_ov129_02110dd4(self);
+	self->func_ov129_02110d58();
+	return true;
+}
+
+extern "C" bool func_ov129_02113370(Object371 *self)
+{
+	(self->*data_ov129_02122640[*(s32 *)((u8 *)self + 0xab0)])();
+	func_ov129_020c0afc((u8 *)self + 0xc0);
+	func_ov129_020bd48c((u8 *)self + 0x1bc);
+	func_ov129_020c16fc((u8 *)self + 0x1fc);
+	self->func_ov129_021117f0();
+	return true;
+}
+
+void Object371::func_ov129_0211171c(u32 index)
+{
+	for (s32 i = 0; i < 16; i++) {
+		if (this->_720[i]._0d == 0) {
+			this->_720[i]._00 = this->_2a0[index]._00;
+			this->_720[i]._04 = this->_2a0[index]._04;
+			this->_720[i]._08 = 0;
+			this->_720[i]._0c = 0;
+			this->_720[i]._0d = 1;
+			this->_720[i]._0e = 1;
+			return;
+		}
+	}
+}

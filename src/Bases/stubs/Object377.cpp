@@ -270,8 +270,10 @@ extern "C" s32 func_ov129_020ed864(Unk_ov129_020ed83c *self, s32 arg1)
 
 extern "C" void func_ov129_020ee398(Unk_ov129_020ed83c *self, s32 state)
 {
-	if (state != 0 && self->state != 0) {
-		return;
+	if (state != 0) {
+		if (self->state != 0) {
+			return;
+		}
 	}
 	self->_88 = 0;
 	if (state == 2) {

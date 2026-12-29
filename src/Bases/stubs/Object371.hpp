@@ -9,6 +9,7 @@ public:
 	u8 _pad_000[0x4];
 
 	Unk_02010d38();
+	~Unk_02010d38();
 };
 NTR_SIZE_GUARD(Unk_02010d38, 0x4);
 
