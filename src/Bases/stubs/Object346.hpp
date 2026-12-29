@@ -1,16 +1,9 @@
 #pragma once
 #include "../StageEntity.hpp"
 #include "../UnkTypes.hpp"
+#include "../UnkEffects.hpp"
 #include "../../AAA.hpp"
 
-class Unk_ov128_020d59f8 {
-public:
-	u8 _pad_000[0x30];
-
-	Unk_ov128_020d59f8();
-	~Unk_ov128_020d59f8();
-};
-NTR_SIZE_GUARD(Unk_ov128_020d59f8, 0x30);
 
 // MainProfileTable slot 346  |  ov128  |  profile @ 0x020ff3a8
 class Unk_ov128_020d4bb4 {

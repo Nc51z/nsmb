@@ -1,4 +1,5 @@
 #include "Object361.hpp"
+#include "../../Minigame/MGModel.hpp"
 
 extern Object361::StateTest1 data_ov129_02122480[];
 extern Object361::StateFunc1 data_ov129_02122498[];
@@ -322,3 +323,55 @@ void *Object361::create()
 
 // 0x0211b510
 ObjectProfile Object361_Profile = { Object361::create, 361, 361 };
+
+Unk_ov129_02102f54::Unk_ov129_02102f54()
+{
+}
+
+class Unk_State361;
+typedef void (Unk_State361::*Unk_State361Func)();
+#define STATE(offset) (*(Unk_State361Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+struct Unk_ov129_021076a0_Model {
+	virtual void virt_00();
+	virtual void virt_04();
+	virtual void virt_08();
+	virtual void setScale(s32 *scale);
+};
+
+extern u8 *data_02088854;
+extern u8 data_ov129_0212246c[];
+extern "C" void *func_ov130_02124a00(void *);
+
+extern "C" s32 func_ov129_02104f14(u8 *self)
+{
+	u8 *flags = data_02088854;
+	for (s32 i = 0; i < 4; i++, flags++) {
+		if (*flags & 2) {
+			if (FIELD(s32, 0x1004 + i * 4) > 0) {
+				return 0;
+			}
+		}
+	}
+	return 1;
+}
+
+extern "C" void func_ov129_021076a0(u8 *self)
+{
+	s32 size = FIELD(s32, 0x78);
+	s32 value = size / 2 + size * 4;
+	s32 scale[3];
+	scale[0] = value;
+	scale[1] = value;
+	scale[2] = value;
+	if (FIELD(s32, 0x78) > 0) {
+		((Unk_ov129_021076a0_Model *)(self + 0x88))->setScale(scale);
+	}
+}
+
+extern "C" void func_ov129_021077c4(u8 *self)
+{
+	void *file = func_ov130_02124a00(data_ov129_0212246c);
+	((Unk_ov130_02125664 *)(self + 0x88))->create(file, 0, 0);
+}

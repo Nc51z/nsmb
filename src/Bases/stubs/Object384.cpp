@@ -1,4 +1,5 @@
 #include "Object384.hpp"
+#include "../../Minigame/ov129_020b8920.hpp"
 
 extern Object384::StateTest1 data_ov129_02121f4c[];
 extern Object384::StateFunc1 data_ov129_02121f74[];
@@ -456,7 +457,7 @@ void Object384::func_ov129_020e8214(u32 arg0)
 	(this->*data_ov129_02121f4c[this->_2fc[arg0]._17])(arg0);
 }
 
-void Object384::func_ov129_020e922c(u32, u32)
+void Object384::func_ov129_020e922c()
 {
 	for (s32 i = 0; i < 0x78; i++) {
 		if (this->_121d[i] != 0) {
@@ -472,3 +473,203 @@ void *Object384::create()
 
 // 0x0211a2ac
 ObjectProfile Object384_Profile = { Object384::create, 384, 384 };
+
+Unk_ov129_020e717c::Unk_ov129_020e717c()
+{
+}
+
+Unk_ov129_020e71b8::Unk_ov129_020e71b8()
+{
+}
+
+Unk_ov129_020e71f0::Unk_ov129_020e71f0()
+{
+}
+
+Unk_ov129_020e7228::Unk_ov129_020e7228()
+{
+}
+
+Unk_ov129_020ead58::~Unk_ov129_020ead58()
+{
+}
+
+Unk_ov129_020ead20::~Unk_ov129_020ead20()
+{
+}
+
+class Unk_State384;
+typedef void (Unk_State384::*Unk_State384Func)();
+#define STATE(offset) (*(Unk_State384Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern s32 data_ov130_0213acf4;
+extern s32 data_ov130_0213acf8;
+extern u8 data_ov130_0213ad34[][0x300];
+extern s32 data_ov130_02139600;
+extern u8 *data_ov129_0211a250[];
+extern "C" void func_ov129_020e84c4(void *);
+extern "C" void func_ov129_020e933c(void *);
+extern "C" void func_ov129_020e9bf0(void *);
+extern "C" bool func_ov129_020e83a0(void *self);
+
+extern "C" void func_ov129_020e78a0()
+{
+	data_ov130_0213acf4 = data_ov130_0213acf8;
+	Nitro::func_02066eac(data_ov130_0213ad34[data_ov130_0213acf4], (void *)0x4000040, 4);
+}
+
+struct Unk_ov129_020e7afc_View {
+	u8 _000[0x340];
+	struct {
+		u8 _00[0xc];
+		s32 _0c;
+		u8 _10[0x4];
+	} items[1]; // 0x340
+};
+
+extern "C" void func_ov129_020e7afc(u8 *self, s32 index)
+{
+	((Unk_ov129_020e7afc_View *)self)->items[index]._0c = 0x1000;
+}
+
+extern "C" void func_ov129_020e91e4(u8 *self, s32 index)
+{
+	u16 step = FIELD(u16, 0x10a2);
+	self[index + 0x130d] = 1;
+	self[index + 0x11a5] = 0;
+	self[index + 0x112d] = data_ov129_0211a250[data_ov130_02139600][step] + 1;
+}
+
+extern "C" void func_ov129_020ea6f0(u8 *self)
+{
+	func_ov129_020e84c4(self);
+	if (FIELD(u16, 0x10a0) != 0) {
+		((Object384 *)self)->func_ov129_020e922c();
+		func_ov129_020e933c(self);
+		((Object384 *)self)->func_ov129_020e8618();
+		((Object384 *)self)->func_ov129_020e7710();
+	}
+}
+
+extern "C" void func_ov129_020ea730(u8 *self)
+{
+	func_ov129_020e9bf0(self);
+	if (func_ov129_020e83a0(self)) {
+		if (FIELD(u8, 0x1385) != 0) {
+			FIELD(s32, 0xeac) = 2;
+			FIELD(u8, 0x1387) = 0;
+		}
+	}
+}
+
+class Unk_State384;
+typedef void (Unk_State384::*Unk_State384Func)();
+#define STATE(offset) (*(Unk_State384Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern "C" void func_02043f10(Vec2_32 *, Vec2_32 *, s32, s32);
+extern "C" void func_ov129_020c03d4(s32, s32);
+extern "C" void func_ov129_020c0428(s32, s32);
+extern "C" void func_ov129_020c029c(s32, s32);
+extern "C" void func_ov129_020e78e4(void *, s32);
+
+extern "C" void func_ov129_020e74b8(u8 *self)
+{
+	if (func_0204354c(&FIELD(s16, 0x10), 0, 1)) {
+		func_ov129_020c03d4(FIELD(s16, 0x20), 1);
+		((Unk_ov129_020bbbec *)self)->func_ov129_020bfa8c();
+		FIELD(s32, 0x14) = 0;
+	}
+	func_02043f10((Vec2_32 *)(self + 4), (Vec2_32 *)(self + 0x24), 0x800, 0x1000);
+}
+
+extern "C" void func_ov129_020e7668(u8 *self)
+{
+	if (func_0204354c(&FIELD(s16, 0x10), 0, 1)) {
+		func_ov129_020c0428(FIELD(s16, 0x20), 1);
+		func_ov129_020c029c(FIELD(s16, 0x20), 3);
+		((Unk_ov129_020bbbec *)self)->func_ov129_020bfa8c();
+		FIELD(s32, 0x14) = 0;
+	}
+	func_02043f10((Vec2_32 *)(self + 4), (Vec2_32 *)(self + 0x24), 0x800, 0x1000);
+}
+
+struct Unk_ov129_020e7a98_View {
+	u8 _000[0x348];
+	struct {
+		s32 y; // 0x00
+		u8 _04[0x5];
+		u8 step; // 0x09
+		u8 _0a[0xa];
+	} items[1]; // 0x348
+};
+
+extern "C" void func_ov129_020e7a98(Unk_ov129_020e7a98_View *self, s32 index)
+{
+	self->items[index].y += 0x2000;
+	func_ov129_020e78e4(self, index);
+	if ((self->items[index].y >> 12) >= 160) {
+		self->items[index].step++;
+		data_0208b594 &= ~4;
+	}
+}
+
+extern "C" void func_ov129_020bf8f0(void *);
+extern "C" void func_ov129_020e7dcc(void *);
+extern "C" void func_ov129_020c06dc(void *);
+
+extern "C" bool func_ov129_020ea834(u8 *self)
+{
+	((Object384 *)self)->func_ov129_020e770c();
+	func_ov129_020bf8f0(self + 0x504);
+	func_ov129_020bf8f0(self + 0x610);
+	func_ov129_020e7dcc(self);
+	func_ov129_020c06dc(self + 0xc0);
+	((Object384 *)self)->func_ov129_020e86f0();
+	((Object384 *)self)->func_ov129_020e8454();
+	((Object384 *)self)->func_ov129_020e8598();
+	return true;
+}
+
+class Unk_State384;
+typedef void (Unk_State384::*Unk_State384Func)();
+#define STATE(offset) (*(Unk_State384Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+typedef void (Unk_State384::*Unk_State384IndexFunc)(s32);
+extern Unk_State384IndexFunc data_ov129_02121f5c[];
+extern Unk_State384Func data_ov129_02121f8c[];
+extern "C" void func_ov129_020c0afc(void *);
+extern "C" void func_ov129_020bf920(void *);
+
+struct Unk_ov129_020e83a0_View {
+	u8 _000[0x310];
+	struct {
+		u8 active; // 0x00
+		u8 _01;
+		u8 state; // 0x02
+		u8 _03[0x15];
+	} items[2]; // 0x310
+};
+
+extern "C" bool func_ov129_020e83a0(void *self)
+{
+	s32 count = 0;
+	for (s32 i = 0; i < 2; i++) {
+		if (((Unk_ov129_020e83a0_View *)self)->items[i].active != 0) {
+			(((Unk_State384 *)self)->*data_ov129_02121f5c[((Unk_ov129_020e83a0_View *)self)->items[i].state])(i);
+			count++;
+		}
+	}
+	return count == 0;
+}
+
+extern "C" bool func_ov129_020ea888(u8 *self)
+{
+	(((Unk_State384 *)self)->*data_ov129_02121f8c[FIELD(s32, 0xeac)])();
+	func_ov129_020c0afc(self + 0xc0);
+	func_ov129_020bf920(self + 0x504);
+	func_ov129_020bf920(self + 0x610);
+	return true;
+}

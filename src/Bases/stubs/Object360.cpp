@@ -1,4 +1,5 @@
 #include "Object360.hpp"
+#include "../../Minigame/ov129_020b8920.hpp"
 
 extern "C" bool func_ov129_020c03d4(s32, s32);
 extern "C" bool func_ov129_020c0428(s32, s32);
@@ -83,4 +84,136 @@ extern "C" void func_ov129_020e6984(u8 *self)
 	*(s32 *)(self + 0x2a20) = 0;
 	*(s32 *)(self + 0x2a24) = -0x800;
 	*(Unk_Leaf::Func *)(self + 0xf04) = data_ov129_02119ff4;
+}
+
+Unk_ov129_020e55e0::Unk_ov129_020e55e0()
+{
+}
+
+Unk_ov129_020e7228::~Unk_ov129_020e7228()
+{
+}
+
+Unk_ov129_020e71f0::~Unk_ov129_020e71f0()
+{
+}
+
+Unk_ov129_020e71b8::~Unk_ov129_020e71b8()
+{
+}
+
+Unk_ov129_020e717c::~Unk_ov129_020e717c()
+{
+}
+
+extern "C" void func_02043f10(Vec2_32 *, Vec2_32 *, s32, s32);
+bool func_0204354c(s16 *, s16, s16);
+
+extern "C" void func_ov129_020e5e88(Unk_ov129_02119958 *self)
+{
+	if (func_0204354c(&self->timer, 0, 1)) {
+		((Unk_ov129_020bbbec *)self)->func_ov129_020bfa8c();
+		self->active = 0;
+	}
+	func_02043f10(&self->position, (Vec2_32 *)((u8 *)self + 0x24), 0x800, 0x1000);
+}
+
+extern "C" void func_ov129_020e5ff8(Unk_ov129_02119958 *self)
+{
+	if (func_0204354c(&self->timer, 0, 1)) {
+		((Unk_ov129_020bbbec *)self)->func_ov129_020bfa8c();
+		self->active = 0;
+	}
+	func_02043f10(&self->position, (Vec2_32 *)((u8 *)self + 0x24), 0x800, 0x1000);
+}
+
+extern "C" void func_ov129_020e6178(Unk_ov129_02119958 *self)
+{
+	if (func_0204354c(&self->timer, 0, 1)) {
+		((Unk_ov129_020bbbec *)self)->func_ov129_020bfa8c();
+		self->active = 0;
+	}
+	if (self->timer >= 0x40) {
+		return;
+	}
+	func_02043f10(&self->position, (Vec2_32 *)((u8 *)self + 0x24), 0x800, 0x1000);
+}
+
+class Unk_State360;
+typedef void (Unk_State360::*Unk_State360Func)();
+#define STATE(offset) (*(Unk_State360Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern Unk_State360Func data_ov129_02119fe4;
+extern Unk_State360Func data_ov129_02119fec;
+extern "C" void func_ov130_02122d50();
+extern "C" void func_ov129_020bd18c(void *, s32);
+extern "C" void func_ov129_020bd1cc(void *, s32);
+extern "C" void func_ov129_020bdc6c();
+extern "C" void func_ov129_020e6908(u8 *self);
+extern "C" void func_ov127_020a0050();
+
+extern "C" void func_ov129_020e66bc(u8 *self)
+{
+	FIELD(u16, 0x2a2c) = 32;
+	func_ov130_02122d50();
+	func_ov129_020bd18c(self + 0x2950, -1);
+	STATE(0xf04) = data_ov129_02119fe4;
+}
+
+extern "C" void func_ov129_020e6908(u8 *self)
+{
+	FIELD(u16, 0x2a2c) = 240;
+	func_ov129_020bd1cc(self + 0x2950, -1);
+	STATE(0xf04) = data_ov129_02119fec;
+}
+
+extern "C" void func_ov129_020e694c(u8 *self)
+{
+	FIELD(s16, 0x2a2c)--;
+	if (FIELD(s16, 0x2a2c) == 0) {
+		func_ov129_020bdc6c();
+		func_ov129_020e6908(self);
+		func_ov127_020a0050();
+	}
+}
+
+struct Unk_ov129_Virt360 {
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	virtual void v3(Vec2_32 pos, s16 a, s16 b);
+};
+
+struct Unk_ov129_Draw360 {
+	Vec2_32 pos;
+	s16 a;
+	s16 b;
+};
+
+struct Unk_ov129_020e5910_Args {
+	Vec2_32 position; // 0x0
+	s16 player; // 0xc
+	s16 amount; // 0xe
+
+	inline Unk_ov129_020e5910_Args(const Vec2_32 &position, s16 player, s16 amount)
+	{
+		this->position.x = position.x;
+		this->position.y = position.y;
+		this->player = player;
+		this->amount = amount;
+	}
+};
+
+extern "C" void func_ov129_020bf9e4(void *, Unk_ov129_020e5910_Args *);
+
+extern "C" void func_ov129_020e5910(void *self, const Vec2_32 &position, s16 player, s16 amount)
+{
+	Unk_ov129_020e5910_Args args(position, player, amount);
+	func_ov129_020bf9e4(self, &args);
+}
+
+extern "C" void func_ov129_020e5954(Unk_ov129_Virt360 *self, const Unk_ov129_Draw360 *draw)
+{
+	self->v3(draw->pos, draw->a, draw->b);
 }

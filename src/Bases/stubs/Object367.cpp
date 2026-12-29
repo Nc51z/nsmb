@@ -244,14 +244,14 @@ void Object367::func_ov129_020d10a4(u32 arg0, u32 arg1)
 	this->_1750[arg0]._0f = arg1;
 }
 
-void Object367::func_ov129_020d0ea4(u32, u32)
+void Object367::func_ov129_020d0ea4()
 {
 	for (s32 i = 0; i < 8; i++) {
 		(this->*data_ov129_02121c90[this->_1790[i]._0c])(i);
 	}
 }
 
-void Object367::func_ov129_020d13e4(u32, u32)
+void Object367::func_ov129_020d13e4()
 {
 	for (s32 i = 0; i < 4; i++) {
 		if (this->_1710[i]._0d != 0) {
@@ -265,7 +265,7 @@ void Object367::func_ov129_020d2004(u32 arg0)
 	(this->*data_ov129_02121cc0[this->_0c0[arg0]._3b])(arg0);
 }
 
-void Object367::func_ov129_020d2974(u32, u32)
+void Object367::func_ov129_020d2974()
 {
 	for (s32 i = 0; i < 0x54; i++) {
 		if (this->_0c0[i]._38 != 0) {
@@ -283,3 +283,34 @@ void *Object367::create()
 
 // 0x021193ac
 ObjectProfile Object367_Profile = { Object367::create, 367, 367 };
+
+class Unk_State367;
+typedef void (Unk_State367::*Unk_State367Func)();
+#define STATE(offset) (*(Unk_State367Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern Unk_State367Func data_ov129_02121ca8[];
+extern "C" void func_ov129_020d29f4(void *);
+extern "C" void func_ov129_020d2608(void *);
+
+extern "C" void func_ov129_020d2c70(u8 *self)
+{
+	((Object367 *)self)->func_ov129_020d2974();
+	((Object367 *)self)->func_ov129_020d13e4();
+}
+
+extern "C" void func_ov129_020d2c88(u8 *self)
+{
+	func_ov129_020d29f4(self);
+	((Object367 *)self)->func_ov129_020d2974();
+	((Object367 *)self)->func_ov129_020d13e4();
+	func_ov129_020d2608(self);
+}
+
+extern "C" bool func_ov129_020d2da4(u8 *self)
+{
+	(((Unk_State367 *)self)->*data_ov129_02121ca8[FIELD(s32, 0x1810)])();
+	((Object367 *)self)->func_ov129_020d1028();
+	((Object367 *)self)->func_ov129_020d0ea4();
+	return true;
+}

@@ -464,3 +464,52 @@ void *Object355::create()
 
 // 0x02100c00
 ObjectProfile Object355_Profile = { Object355::create, 355, 355 };
+
+Unk_ov128_020f7940::Unk_ov128_020f7940()
+{
+}
+
+Unk_ov128_020f7954::Unk_ov128_020f7954()
+{
+}
+
+class Unk_State355;
+typedef void (Unk_State355::*Unk_State355Func)();
+#define STATE(offset) (*(Unk_State355Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+struct Unk_ov128_020f9390_Item {
+	s32 _00; // 0x00
+	s32 _04; // 0x04
+	u8 _08[0x8];
+	s32 _10[3]; // 0x10
+	s32 _1c[3]; // 0x1c
+	s32 _28[3]; // 0x28
+	s32 _34[3]; // 0x34
+	u8 _40[0x72];
+	u8 _b2[3]; // 0xb2
+	u8 _b5[0xb];
+};
+
+struct Unk_ov128_020f9390_View {
+	u8 _0000[0x2520];
+	Unk_ov128_020f9390_Item items[3]; // 0x2520
+};
+
+extern "C" void func_ov128_020f9390(u8 *self, s32 index, s32 slot)
+{
+	Unk_ov128_020f9390_View *view = (Unk_ov128_020f9390_View *)self;
+	view->items[index]._b2[slot] = 1;
+	view->items[index]._10[slot] = view->items[index]._00 + view->items[index]._28[slot];
+	view->items[index]._1c[slot] = view->items[index]._04 + view->items[index]._34[slot];
+}
+
+extern "C" void func_ov128_020fa0d0(u8 *self, s32 index)
+{
+	if (FIELD(s32, 0x2b20) == 1) {
+		return;
+	}
+	self += index * 192;
+	FIELD(u8, 0x25d8) = 1;
+	FIELD(u8, 0x25dd) = 0;
+}

@@ -184,7 +184,7 @@ void Object368::func_ov129_020d4744(u32 arg0)
 	}
 }
 
-void Object368::func_ov129_020d3b68(u32, u32)
+void Object368::func_ov129_020d3b68()
 {
 	for (s32 i = 0; i < 2; i++) {
 		if (this->_4c0[i]._28 != 0) {
@@ -232,3 +232,57 @@ void *Object368::create()
 
 // 0x02119598
 ObjectProfile Object368_Profile = { Object368::create, 368, 368 };
+
+extern "C" void func_ov129_020d4a68(void *);
+extern "C" void func_ov129_020d3c88(void *);
+extern "C" void func_ov129_020d49dc(void *);
+extern "C" void func_ov129_020d491c(void *);
+extern "C" void func_ov129_020d4064(void *);
+
+extern "C" void func_ov129_020d4d34(u8 *self)
+{
+	func_ov129_020d4a68(self);
+	func_ov129_020d3c88(self);
+	func_ov129_020d49dc(self);
+	((Object368 *)self)->func_ov129_020d3b68();
+	((Object368 *)self)->func_ov129_020d3518();
+	func_ov129_020d491c(self);
+	func_ov129_020d3c88(self);
+}
+
+class Unk_State368;
+typedef void (Unk_State368::*Unk_State368Func)();
+#define STATE(offset) (*(Unk_State368Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+typedef void (Unk_State368::*Unk_State368IndexFunc)(s32);
+extern Unk_State368IndexFunc data_ov129_02121d70[];
+extern "C" void func_ov129_020d4204(void *, s32);
+
+struct Unk_ov129_020d49dc_View {
+	u8 _000[0xef];
+	struct {
+		u8 state;
+		u8 _01[0x3f];
+	} cards[8]; // 0x0ef
+	u8 _2ef[0x640 - 0x2ef];
+	s32 order[8]; // 0x640
+	s32 count; // 0x660
+};
+
+extern "C" void func_ov129_020d49dc(void *ptr)
+{
+	u8 *self = (u8 *)ptr;
+	Unk_ov129_020d49dc_View *view = (Unk_ov129_020d49dc_View *)self;
+	s32 n = 0;
+	do {
+		for (s32 i = 0; i < 8; i++) {
+			if (n == view->order[i]) {
+				(((Unk_State368 *)self)->*data_ov129_02121d70[view->cards[i].state])(i);
+				func_ov129_020d4204(self, i);
+				n++;
+				break;
+			}
+		}
+	} while (n < view->count);
+}

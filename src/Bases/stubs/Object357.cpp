@@ -131,3 +131,87 @@ extern "C" void func_ov128_020f626c(u8 *self)
 {
 	*(Unk_Leaf::Func *)(self + 0x3734) = data_ov128_02100a0c;
 }
+
+Unk_ov128_020f7954::~Unk_ov128_020f7954()
+{
+}
+
+Unk_ov128_020f7940::~Unk_ov128_020f7940()
+{
+}
+
+Unk_ov128_020f553c::Unk_ov128_020f553c()
+{
+}
+
+class Unk_State357;
+typedef void (Unk_State357::*Unk_State357Func)();
+#define STATE(offset) (*(Unk_State357Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern Unk_State357Func data_ov128_02100a04;
+extern Unk_State357Func data_ov128_02100a1c;
+extern "C" void func_ov129_020ba26c(s32);
+
+struct Unk_ov128_020f5dac_View {
+	u8 _0000[0x2520];
+	Unk_ov128_020f6ef4 items[1]; // 0x2520
+};
+
+extern "C" void func_ov128_020f5dac(Unk_ov128_020f5dac_View *self)
+{
+	for (s32 i = 0; i < data_02088804; i++) {
+		self->items[0].func_ov128_020f6f14();
+	}
+}
+
+extern "C" void func_ov128_020f5df0(u8 *self)
+{
+	STATE(0x3734) = data_ov128_02100a04;
+	func_ov129_020ba26c(18);
+}
+
+extern "C" void func_ov128_020f634c(u8 *self)
+{
+	if (self[0xb3] == 0) {
+		self[0xb2] = 1;
+		self[0xb3] = 1;
+		FIELD(u16, 0xb0) = 0;
+	}
+	STATE(0x3734) = data_ov128_02100a1c;
+	FIELD(s32, 0x368c) = 241;
+}
+
+class Unk_State357;
+typedef void (Unk_State357::*Unk_State357Func)();
+#define STATE(offset) (*(Unk_State357Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern "C" void func_ov129_020f5a08(void *);
+extern "C" void func_ov129_020f589c(void *);
+extern "C" void func_ov129_020f5734(void *);
+
+struct Unk_ov128_020f6770_View {
+	u8 _0000[0x2c8c];
+	Unk_ov128_020f6bb0 balls[64]; // 0x2c8c
+	u8 _368c[0x36c4 - 0x368c];
+	Unk_ov130_02125b30 first; // 0x36c4
+	Unk_ov130_02125b30 second; // 0x36fc
+	Unk_State357Func state; // 0x3734
+};
+
+extern "C" bool func_ov128_020f6770(Unk_ov128_020f6770_View *self)
+{
+	self->first.func_ov130_021259e8();
+	self->second.func_ov130_021259e8();
+	func_ov129_020f5a08(self);
+	func_ov129_020f589c(self);
+	func_ov129_020f5734(self);
+	for (s32 i = 0; i < 64; i++) {
+		self->balls[i].func_ov128_020f6c28();
+	}
+	if (self->state != NULL) {
+		(((Unk_State357 *)self)->*self->state)();
+	}
+	return true;
+}

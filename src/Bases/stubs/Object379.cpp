@@ -125,3 +125,114 @@ extern "C" void func_ov129_020dacb0(u8 *self)
 {
 	*(Unk_Leaf::Func *)(self + 0x97c) = data_ov129_021199b4;
 }
+
+Unk_ov129_020d9124::Unk_ov129_020d9124()
+{
+}
+
+Unk_ov129_020dbc48::~Unk_ov129_020dbc48()
+{
+}
+
+Unk_ov129_020d914c::Unk_ov129_020d914c()
+{
+}
+
+Unk_ov129_020d977c::~Unk_ov129_020d977c()
+{
+}
+
+Unk_ov129_020d977c::Unk_ov129_020d977c()
+{
+}
+
+class Unk_State379;
+typedef void (Unk_State379::*Unk_State379Func)();
+#define STATE(offset) (*(Unk_State379Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern Unk_State379Func data_ov129_021199a4;
+bool func_0204354c(s16 *, s16, s16);
+extern "C" bool func_ov129_020d937c(void *);
+extern "C" void func_ov129_020da54c(void *);
+
+extern "C" Vec2_32 func_ov129_020d9688(u8 *self)
+{
+	Vec2_32 result;
+	result.x = FIELD(s32, 0x8);
+	result.y = FIELD(s32, 0xc);
+	result.y += FIELD(s32, 0x34);
+	return result;
+}
+
+extern "C" void func_ov129_020d97b8(u8 *self)
+{
+	FIELD(s32, 0x2c) = -0x28000;
+	FIELD(s32, 0x30) = FIELD(s32, 0xc);
+	FIELD(s16, 0x48) = (0x80000 - FIELD(s32, 0x8)) / 0x10000;
+	FIELD(s32, 0x20) = 0x10000;
+	FIELD(s32, 0x24) = 0;
+	FIELD(u8, 0x4e) = 7;
+}
+
+extern "C" void func_ov129_020da6fc(u8 *self)
+{
+	if (func_ov129_020d937c(self + 0x17c4)) {
+		func_ov129_020da54c(self);
+	}
+}
+
+extern "C" void func_ov129_020dab74(u8 *self)
+{
+	if (func_0204354c(&FIELD(s16, 0x1a1a), 0, 1)) {
+		func_ov129_020dab4c(self);
+	}
+}
+
+class Unk_State379;
+typedef void (Unk_State379::*Unk_State379Func)();
+#define STATE(offset) (*(Unk_State379Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern "C" void func_ov129_020bc9f4(void *);
+extern "C" void func_ov127_0209eb84(void *);
+extern "C" void func_ov129_020bba38(void *);
+extern "C" void func_ov129_020bc63c(void *);
+
+struct Unk_ov129_020db350_Player {
+	virtual void v0();
+	virtual void v1();
+	u8 _4[0x50];
+};
+
+struct Unk_ov129_020db350_View {
+	u8 _0000[0x97c];
+	Unk_State379Func state; // 0x097c
+	u8 _0984[0x1620 - 0x984];
+	Unk_ov129_020db350_Player players[4]; // 0x1620
+	u8 _1770[0x17c4 - 0x1770];
+	struct {
+		u8 _0[0x90];
+	} pieces[4]; // 0x17c4
+};
+
+extern u8 *data_02088854;
+
+extern "C" bool func_ov129_020db350(u8 *self)
+{
+	func_ov129_020bc9f4(self + 0x129c);
+	FIELD(s16, 0x1a2c)++;
+	func_ov127_0209eb84(self + 0x12b0);
+	func_ov129_020bba38(self + 0x118c);
+	Unk_ov129_020db350_View *view = (Unk_ov129_020db350_View *)self;
+	for (s32 i = 0; i < 4; i++) {
+		if (data_02088854[i] & 2) {
+			view->players[i].v1();
+		}
+	}
+	(((Unk_State379 *)self)->*view->state)();
+	for (s32 i = 0; i < 4; i++) {
+		func_ov129_020bc63c(&view->pieces[i]);
+	}
+	return true;
+}

@@ -377,7 +377,7 @@ void Object365::func_ov129_020dd01c()
 	}
 }
 
-void Object365::func_ov129_020dd904(u32, u32)
+void Object365::func_ov129_020dd904()
 {
 	for (s32 i = 0; i < 0x18; i++) {
 		(this->*data_ov129_02121e2c[this->_710[i]._14])(i);
@@ -461,3 +461,68 @@ void *Object365::create()
 
 // 0x02119ba0
 ObjectProfile Object365_Profile = { Object365::create, 365, 365 };
+
+Unk_ov129_020dbc48::Unk_ov129_020dbc48()
+{
+}
+
+class Unk_State365;
+typedef void (Unk_State365::*Unk_State365Func)();
+#define STATE(offset) (*(Unk_State365Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern u8 data_020887f0;
+extern u8 data_0208b590;
+extern "C" void func_ov129_020de288(void *);
+
+struct Unk_ov129_020dc138_View {
+	u8 _0000[0x1044];
+	struct {
+		u8 active;
+		u8 _1[0x7];
+	} slots[4]; // 0x1044
+};
+
+struct Unk_ov129_020dcd94_View {
+	u8 _000[0xe8c];
+	struct {
+		u8 _00[0x13];
+		u8 _13;
+	} items[1]; // 0xe8c
+};
+
+extern "C" void func_ov129_020dc138(u8 *self)
+{
+	u8 player = data_020887f0;
+	Unk_ov129_020dc138_View *view = (Unk_ov129_020dc138_View *)self;
+	if (view->slots[player].active == 0) {
+		return;
+	}
+	if (player != FIELD(u8, 0x1097)) {
+		data_0208b590 &= ~1;
+	} else {
+		data_0208b590 |= 1;
+	}
+}
+
+extern "C" void func_ov129_020dcd94(u8 *self, s32 index)
+{
+	((Unk_ov129_020dcd94_View *)self)->items[index]._13 = 0;
+}
+
+extern "C" void func_ov129_020dea5c(u8 *self)
+{
+	func_ov129_020de288(self);
+	((Object365 *)self)->func_ov129_020dd904();
+}
+
+void Object365::func_ov129_020dc4a8()
+{
+	u8 *self = (u8 *)this;
+	for (s32 i = 0; i < 4; i++) {
+		self[0x1044 + i * 8] = 0;
+		self[0x1045 + i * 8] = 0;
+		data_0208b590 &= ~1;
+	}
+	self[0x109a] = 0;
+}

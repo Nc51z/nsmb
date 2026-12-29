@@ -330,3 +330,130 @@ void *Object343::create()
 
 // 0x020ffda8
 ObjectProfile Object343_Profile = { Object343::create, 343, 343 };
+
+class Unk_State343;
+typedef void (Unk_State343::*Unk_State343Func)();
+#define STATE(offset) (*(Unk_State343Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+struct Unk_ov128_020e2724_Item {
+	u8 _00[0x14];
+	u8 active; // 0x14
+	u8 _15;
+	u8 _16; // 0x16
+	u8 _17[0x3b];
+	u8 _pad[0x0];
+};
+
+extern "C" void func_ov128_020e2554(u8 *self, u8 arg1)
+{
+	FIELD(s32, 0x3520) = 3;
+	FIELD(u16, 0x352e) = 64;
+	MI_CpuFill16(G2S_GetBG1ScrPtr(), 0, 0x6000);
+	FIELD(u8, 0x3537) = arg1;
+	((Object343 *)self)->func_ov128_020e4c74();
+}
+
+extern "C" void func_ov128_020e2724(u8 *self)
+{
+	for (s32 i = 0; i < 3; i++) {
+		if (FIELD(u8, 0x3154 + i * 64) != 0) {
+			FIELD(u8, 0x3156 + i * 64) = 14;
+		}
+		if (FIELD(u8, 0x3154 + i * 64) != 0) {
+			FIELD(u16, 0x3152 + i * 64) = 136;
+		}
+	}
+}
+
+bool Object343::func_ov128_020e2134()
+{
+	u8 *self = (u8 *)this;
+	for (s32 i = 0; i < 2; i++) {
+		self[0x34f4 + i * 32] = 0;
+		self[0x34f9 + i * 32] = 0;
+		self[0x34fb + i * 32] = 0;
+	}
+}
+
+class Unk_State343;
+typedef void (Unk_State343::*Unk_State343Func)();
+#define STATE(offset) (*(Unk_State343Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+typedef void (Unk_State343::*Unk_State343IndexFunc)(s32);
+extern Unk_State343IndexFunc data_ov128_02106214[];
+
+struct Unk_Item343_34e0 {
+	u8 _000[0x34e0];
+	struct {
+		u8 _0[0x14];
+		u8 active; // 0x14
+		u8 state; // 0x15
+		u8 _16[0xa];
+	} items[2]; // 0x34e0
+};
+
+extern "C" void func_ov128_020e2068(u8 *self)
+{
+	for (s32 i = 0; i < 2; i++) {
+		if (((Unk_Item343_34e0 *)self)->items[i].active != 0) {
+			(((Unk_State343 *)self)->*data_ov128_02106214[((Unk_Item343_34e0 *)self)->items[i].state])(i);
+		}
+	}
+}
+
+class Unk_State343;
+typedef void (Unk_State343::*Unk_State343Func)();
+#define STATE(offset) (*(Unk_State343Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern Unk_State343IndexFunc data_ov128_0210627c[];
+extern "C" void func_ov128_020e2798(void *, s32);
+
+struct Unk_Item343_3140 {
+	u8 _000[0x3140];
+	struct {
+		u8 _0[0x14];
+		u8 active; // 0x14
+		u8 _15[0x1];
+		u8 state; // 0x16
+		u8 _17[0x29];
+	} items[3]; // 0x3140
+};
+
+extern "C" void func_ov128_020e43e8(u8 *self)
+{
+	for (s32 i = 0; i < 3; i++) {
+		if (((Unk_Item343_3140 *)self)->items[i].active != 0) {
+			(((Unk_State343 *)self)->*data_ov128_0210627c[((Unk_Item343_3140 *)self)->items[i].state])(i);
+		}
+		func_ov128_020e2798(self, i);
+	}
+}
+
+class Unk_State343;
+typedef void (Unk_State343::*Unk_State343Func)();
+#define STATE(offset) (*(Unk_State343Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern Unk_State343IndexFunc data_ov128_0210623c[];
+
+struct Unk_Item343_2540 {
+	u8 _000[0x2540];
+	struct {
+		u8 _0[0x18];
+		u8 active; // 0x18
+		u8 state; // 0x19
+		u8 _1a[0x26];
+	} items[48]; // 0x2540
+};
+
+extern "C" void func_ov128_020e4d40(u8 *self)
+{
+	for (s32 i = 0; i < 48; i++) {
+		if (((Unk_Item343_2540 *)self)->items[i].active != 0) {
+			(((Unk_State343 *)self)->*data_ov128_0210623c[((Unk_Item343_2540 *)self)->items[i].state])(i);
+		}
+	}
+}

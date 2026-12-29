@@ -165,21 +165,6 @@ struct ScoreEffectArgs {
 	}
 };
 
-class Unk_ov129_02119958 {
-public:
-	Vec2_32 position; // 0x04
-	s16 timer; // 0x10
-	s32 active; // 0x14
-	s32 _18; // 0x18
-	s32 _1c; // 0x1c
-
-	inline ~Unk_ov129_02119958() {}
-
-	virtual void start(ScoreEffectArgs *args) = 0;
-	virtual void update() = 0;
-	virtual void render() = 0;
-};
-
 class Unk_ov129_0211b71c : public Unk_ov129_02119958 {
 public:
 	inline ~Unk_ov129_0211b71c() {}

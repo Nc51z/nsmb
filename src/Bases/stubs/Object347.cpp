@@ -304,3 +304,48 @@ void *Object347::create()
 
 // 0x02100828
 ObjectProfile Object347_Profile = { Object347::create, 347, 347 };
+
+Unk_ov128_020ee598::Unk_ov128_020ee598()
+{
+}
+
+class Unk_State347;
+typedef void (Unk_State347::*Unk_State347Func)();
+#define STATE(offset) (*(Unk_State347Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+class Unk_0204430c {
+public:
+	void func_0204430c();
+};
+
+extern "C" void func_ov128_020ee95c(u8 *self)
+{
+	for (s32 i = 0; i < 32; i++, self += 44) {
+		FIELD(s32, 0x6f34) = 0;
+		FIELD(s32, 0x6f38) = 0;
+		FIELD(s32, 0x6f3c) = 0;
+		FIELD(s32, 0x6f44) = 0;
+		FIELD(s32, 0x6f48) = 0;
+		FIELD(s32, 0x6f4c) = 0;
+		FIELD(s32, 0x6f50) = 0;
+		FIELD(u8, 0x6f58) = 0;
+		FIELD(s32, 0x6f54) = 0;
+	}
+}
+
+extern "C" bool func_ov128_020f1e98(u8 *self)
+{
+	if (FIELD(s32, 0x5d0c) != 0) {
+		((Unk_0204430c *)(self + 0x5c74))->func_0204430c();
+	}
+	return true;
+}
+
+Unk_ov128_020ee7d0::~Unk_ov128_020ee7d0()
+{
+}
+
+Unk_ov128_020f2388::Unk_ov128_020f2388()
+{
+}

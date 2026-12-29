@@ -249,7 +249,7 @@ s32 Object369::func_ov129_020f288c(u32 arg0)
 	this->_e50[arg0]._23 = 0;
 	this->_10e8[this->_e50[arg0]._29]._0c = 0;
 	this->_10e8[this->_e50[arg0]._29]._0f = 0;
-	return this->func_ov129_020f1dec(arg0, this->_e50[arg0]._28);
+	this->func_ov129_020f1dec(arg0, this->_e50[arg0]._28);
 }
 
 void Object369::func_ov129_020f2c50(u32 arg0)
@@ -346,6 +346,144 @@ void Object369::func_ov129_020f4bc0()
 	this->_2082 = 0;
 }
 
+extern Object369::Func data_ov129_021221fc[];
+extern Object369::Func data_ov129_0212224c[];
+extern Object369::Func data_ov129_0212226c[];
+extern u8 data_020887f0;
+
+void Object369::func_ov129_020f1700(u32 arg0)
+{
+	this->func_ov129_020f13f4(arg0);
+	u32 index = this->_10e8[arg0]._0e;
+	this->_10e8[arg0]._00 = this->_e50[index]._00;
+	if (data_020887f0 != 0) {
+		this->_10e8[arg0]._04 = this->_e50[index]._04 - 0x18000;
+	} else {
+		this->_10e8[arg0]._04 = this->_e50[index]._04 + 0x18000;
+	}
+	this->func_ov129_020f14a4(arg0);
+}
+
+void Object369::func_ov129_020f1770(u32 arg0)
+{
+	this->func_ov129_020f13f4(arg0);
+	u32 index = this->_10e8[arg0]._0e;
+	this->_10e8[arg0]._00 = this->_e50[index]._00;
+	if (data_020887f0 != 0) {
+		this->_10e8[arg0]._04 = this->_e50[index]._04 - 0x18000;
+	} else {
+		this->_10e8[arg0]._04 = this->_e50[index]._04 + 0x18000;
+	}
+	this->func_ov129_020f14a4(arg0);
+}
+
+void Object369::func_ov129_020f19dc()
+{
+	this->_1bb0 += this->_1bb4;
+	s32 x = this->_1bb0 >> 12;
+	G2_SetBG0Offset(x, 0);
+	G2S_SetBG0Offset(x, 0);
+}
+
+void Object369::func_ov129_020f1dec(u32 arg0, u32 index)
+{
+	if (index == 0xff) {
+		return;
+	}
+	if (this->_1008[index]._18 != 0) {
+		if (arg0 == this->_1008[index]._1b) {
+			this->_1008[index]._18 = 0;
+			this->_1008[index]._19 = 0;
+		}
+	}
+}
+
+void Object369::func_ov129_020f1eb8()
+{
+	for (s32 i = 0; i < 8; i++) {
+		if (this->_1008[i]._18 != 0) {
+			(this->*data_ov129_021221fc[this->_1008[i]._1a])(i);
+		}
+	}
+}
+
+u8 Object369::func_ov129_020f1f28(u8 type)
+{
+	for (s32 i = 0; i < 8; i++) {
+		if (this->_1008[i]._18 == 0) {
+			this->_1008[i]._18 = 1;
+			this->_1008[i]._19 = 0;
+			this->_1008[i]._1a = 0;
+			this->_1008[i]._1b = type;
+			return i;
+		}
+	}
+	return 0xff;
+}
+
+void Object369::func_ov129_020f2994(u32 index)
+{
+	if (this->_e50[index]._1c != 0) {
+		this->_e50[index]._1c--;
+		if ((s16)this->_e50[index]._1c < 0) {
+			this->_e50[index]._1c = 0;
+		}
+	} else {
+		this->_e50[index]._25 = 1;
+		this->_e50[index]._27--;
+	}
+}
+
+void Object369::func_ov129_020f2d38(u32 index)
+{
+	(this->*data_ov129_0212224c[this->_e50[index]._25])(index);
+}
+
+void Object369::func_ov129_020f2d80(u32 index)
+{
+	s32 value = (((Wifi::random() >> 16) & 0x7fff) * 3 >> 15) + 1;
+	if (this->_e50[index]._28 != 0xff && value == 1) {
+		value = (((Wifi::random() >> 16) & 0x7fff) * 2 >> 15) + 2;
+	}
+	this->_e50[index]._24 = value;
+}
+
+void Object369::func_ov129_020f336c(s32 x, s32 y, u8 arg2, s32 arg3)
+{
+	for (s32 i = 0; i < 10; i++) {
+		if (this->_d88[i]._0c == 0) {
+			this->_d88[i]._00 = x;
+			this->_d88[i]._04 = y;
+			this->_d88[i]._0c = 1;
+			this->_d88[i]._0e = 1;
+			this->_d88[i]._08 = 0;
+			this->_d88[i]._0d = 0;
+			this->_d88[i]._0f = arg2;
+			this->_d88[i]._0a = arg3;
+			return;
+		}
+	}
+}
+
+void Object369::func_ov129_020f3fd8()
+{
+	for (s32 i = 0; i < 48; i++) {
+		if (this->_188[i]._38 != 0) {
+			(this->*data_ov129_0212226c[this->_188[i]._39])(i);
+		}
+	}
+}
+
+void Object369::func_ov129_020f4d54()
+{
+	this->_2074 = 0;
+	u32 *score = (u32 *)((u8 *)this + 0x64);
+	*score = 0;
+	if (*score > 0x270e) {
+		*score = 0x270e;
+	}
+}
+
 void *Object369::create()
 {
 	return new Object369();
@@ -353,3 +491,68 @@ void *Object369::create()
 
 // 0x0211a948
 ObjectProfile Object369_Profile = { Object369::create, 369, 369 };
+
+Unk_ov129_020f0ab8::Unk_ov129_020f0ab8() : _04(0), _08(0)
+{
+}
+
+class Unk_State369;
+typedef void (Unk_State369::*Unk_State369Func)();
+#define STATE(offset) (*(Unk_State369Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+typedef void (Unk_State369::*Unk_State369IndexFunc)(s32);
+extern Unk_State369IndexFunc data_ov129_0212222c[];
+extern "C" void func_ov129_020f2df0(void *, s32);
+
+struct Unk_Item369_e72 {
+	u8 _000[0xe72];
+	struct {
+		u8 active; // 0x0
+		u8 _1[0x1];
+		u8 state; // 0x2
+		u8 _3[0x29];
+	} items[10]; // 0xe72
+};
+
+extern "C" void func_ov129_020f3064(u8 *self)
+{
+	for (s32 i = 0; i < 10; i++) {
+		if (((Unk_Item369_e72 *)self)->items[i].active != 0) {
+			(((Unk_State369 *)self)->*data_ov129_0212222c[((Unk_Item369_e72 *)self)->items[i].state])(i);
+		}
+		func_ov129_020f2df0(self, i);
+	}
+}
+
+class Unk_State369;
+typedef void (Unk_State369::*Unk_State369Func)();
+#define STATE(offset) (*(Unk_State369Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+typedef void (Unk_State369::*Unk_State369VoidFunc)();
+extern Unk_State369IndexFunc data_ov129_021221d4[];
+
+struct Unk_ov129_020f18c0_View {
+	u8 _000[0x10f4];
+	struct {
+		u8 active; // 0x00
+		u8 state; // 0x01
+		u8 _2;
+		u8 drawn; // 0x03
+		u8 _4[0x10];
+	} items[10]; // 0x10f4
+};
+
+extern "C" void func_ov129_020f18c0(u8 *self)
+{
+	Unk_ov129_020f18c0_View *view = (Unk_ov129_020f18c0_View *)self;
+	for (s32 i = 0; i < 10; i++) {
+		if (view->items[i].active != 0) {
+			(((Unk_State369 *)self)->*data_ov129_021221d4[view->items[i].state])(i);
+			if (view->items[i].drawn == 0) {
+				view->items[i].drawn = 1;
+			}
+		}
+	}
+}

@@ -69,3 +69,115 @@ extern "C" void func_ov128_020f43c0(u8 *self, s32 a1)
 {
 	*(s32 *)(self + 0x6b8) = a1;
 }
+
+Unk_ov128_020f553c::~Unk_ov128_020f553c()
+{
+}
+
+class Unk_State356;
+typedef void (Unk_State356::*Unk_State356Func)();
+#define STATE(offset) (*(Unk_State356Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern Unk_State356Func data_ov128_0210090c;
+extern Unk_State356Func data_ov128_02100924;
+extern "C" void func_ov128_020f4f64(void *);
+extern "C" void func_ov129_020b949c(s32);
+extern "C" void func_ov129_020ba26c(s32);
+extern "C" s32 func_ov128_020f4858(void *, s32);
+
+struct Unk_ov128_020f33dc_Item {
+	u8 _00[0x8c];
+};
+
+struct Unk_ov128_020f33dc_View {
+	u8 _0000[0x2520];
+	Unk_ov128_020f33dc_Item items[20]; // 0x2520
+	u8 _3010[0x3c58 - 0x3010];
+	s32 _3c58; // 0x3c58
+	s32 _3c5c; // 0x3c5c
+	Unk_State356Func state; // 0x3c60
+};
+
+struct Unk_ov128_020f4398 {
+	u8 _000[0x3c0];
+	s32 _3c0[40]; // 0x3c0
+	u8 _460[0xa0];
+	u8 _500[40]; // 0x500
+};
+
+extern "C" void func_ov128_020f33dc(u8 *self)
+{
+	Unk_ov128_020f33dc_View *view = (Unk_ov128_020f33dc_View *)self;
+	for (s32 i = 0; i < 20; i++) {
+		func_ov128_020f4f64(&view->items[i]);
+	}
+}
+
+extern "C" void func_ov128_020f3414(u8 *self)
+{
+	Unk_ov128_020f33dc_View *view = (Unk_ov128_020f33dc_View *)self;
+	view->state = data_ov128_02100924;
+	func_ov129_020b949c(view->_3c58);
+	if (view->_3c58 >= view->_3c5c) {
+		view->_3c5c = view->_3c58;
+	}
+	func_ov129_020ba26c(16);
+}
+
+extern "C" void func_ov128_020f3aa4(u8 *self)
+{
+	if (self[0xb3] == 0) {
+		self[0xb2] = 1;
+		self[0xb3] = 1;
+		FIELD(u16, 0xb0) = 0;
+	}
+	STATE(0x3c60) = data_ov128_0210090c;
+	FIELD(s32, 0x3c48) = 241;
+}
+
+extern "C" void func_ov128_020f4398(Unk_ov128_020f4398 *self)
+{
+	for (s32 i = 0; i < 40; i++) {
+		self->_500[i] = 0;
+		self->_3c0[i] = 0;
+	}
+}
+
+extern "C" s32 func_ov128_020f4808(u8 *self, s32 arg1)
+{
+	if (FIELD(s32, 0x1c) != 4) {
+		return 0;
+	}
+	return func_ov128_020f4858(self, arg1);
+}
+
+extern "C" s32 func_ov128_020f4830(u8 *self, s32 arg1)
+{
+	if (FIELD(s32, 0x1c) != 1) {
+		return 0;
+	}
+	return func_ov128_020f4858(self, arg1);
+}
+
+class Unk_State356;
+typedef void (Unk_State356::*Unk_State356Func)();
+#define STATE(offset) (*(Unk_State356Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern "C" void func_ov128_020f45fc(void *);
+
+struct Unk_State356_View_3c60 {
+	u8 _0[0x3c60];
+	Unk_State356Func state; // 0x3c60
+};
+
+extern "C" bool func_ov128_020f3dd8(u8 *self)
+{
+	Unk_State356_View_3c60 *view = (Unk_State356_View_3c60 *)self;
+	if (view->state != NULL) {
+		(((Unk_State356 *)self)->*view->state)();
+	}
+	func_ov128_020f45fc(self + 0x3010);
+	return true;
+}

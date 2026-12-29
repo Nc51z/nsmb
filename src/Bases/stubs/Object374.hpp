@@ -115,7 +115,7 @@ public:
 	void func_ov129_020ca5a8();
 	void func_ov129_020cad04();
 	void func_ov129_020cc64c();
-	bool func_ov129_020c9e38(s32);
+	s32 func_ov129_020c9e38(s32);
 	void func_ov129_020cc39c();
 	bool func_ov129_020cc3d0();
 };

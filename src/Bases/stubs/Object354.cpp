@@ -642,3 +642,14 @@ extern "C" void func_ov128_020ea14c(u8 *self)
 	*(u8 *)(self + 0x2a7d) = 0;
 	*(u8 *)(self + 0x2a7e) = 0;
 }
+
+extern "C" void func_ov128_020ea3ac(void *, s32);
+
+extern "C" void func_ov128_020ea444(u8 *self)
+{
+	for (s32 i = 0; i < 16; i++) {
+		if (self[0x2537 + i * 36] != 0 && self[0x2538 + i * 36] == 5) {
+			func_ov128_020ea3ac(self, i);
+		}
+	}
+}

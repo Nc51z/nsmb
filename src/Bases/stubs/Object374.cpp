@@ -313,3 +313,320 @@ void *Object374::create()
 
 // 0x02118fd0
 ObjectProfile Object374_Profile = { Object374::create, 374, 374 };
+
+Unk_ov129_020ccd58::~Unk_ov129_020ccd58()
+{
+}
+
+class Unk_State374;
+typedef void (Unk_State374::*Unk_State374Func)();
+#define STATE(offset) (*(Unk_State374Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern u8 data_0208b594;
+extern Unk_State374Func data_ov129_02118ee4;
+extern Unk_State374Func data_ov129_02118fa4;
+extern "C" void func_ov129_020cb658(void *);
+extern "C" void func_ov129_020cb484(void *);
+extern "C" void func_ov129_020ccbc8(void *);
+
+struct Unk_ov129_020cca04_Item {
+	u8 _00[0x38];
+};
+
+extern "C" void func_ov129_020ca01c(u8 *self)
+{
+	data_0208b594 |= 1;
+	data_0208b594 &= ~8;
+	FIELD(s32, 0x82fc) = 64;
+	STATE(0x8348) = data_ov129_02118ee4;
+}
+
+extern "C" void func_ov129_020cb420(u8 *self)
+{
+	bool done = FIELD(s32, 0x820c) < 0;
+	if (done) {
+		STATE(0x8348) = data_ov129_02118fa4;
+	}
+}
+
+void Object374::func_ov129_020cbc68()
+{
+	u8 *self = (u8 *)this;
+	if (*(s32 *)(self + 0x82c8) <= 0) {
+		return;
+	}
+	if (self[0x8341] == 1) {
+		func_ov129_020cb5f4();
+	} else {
+		func_ov129_020cb658(self);
+	}
+	func_ov129_020cb484(self);
+}
+
+struct Unk_ov129_020cca04_View {
+	u8 _0000[0x81ec];
+	Unk_ov129_020cca04 items[1]; // 0x81ec
+};
+
+void Object374::func_ov129_020cbca4()
+{
+	Unk_ov129_020cca04_View *view = (Unk_ov129_020cca04_View *)this;
+	for (s32 i = 0; i < 4; i++) {
+		func_ov129_020ccbc8(&view->items[0]);
+	}
+}
+
+extern "C" void func_ov129_020cc0c0(u8 *self)
+{
+	Unk_ov129_020cca04_View *view = (Unk_ov129_020cca04_View *)self;
+	for (s32 i = 0; i < 4; i++) {
+		view->items[0].func_ov129_020ccc14();
+	}
+}
+
+void Object374::func_ov129_020cc39c()
+{
+	Unk_ov129_020cca04_View *view = (Unk_ov129_020cca04_View *)this;
+	for (s32 i = 0; i < 4; i++) {
+		view->items[0].func_ov129_020ccc60();
+	}
+}
+
+struct Unk_ov129_020ccb04_Item {
+	u8 _00[0x4];
+	s32 x; // 0x04
+	s32 y; // 0x08
+	u8 _0c[0x4];
+	s32 _10; // 0x10
+	s32 _14; // 0x14
+	s32 _18; // 0x18
+	u8 _1c; // 0x1c
+	u8 _1d[0x27];
+	s32 player; // 0x44
+	u8 _48[0x10];
+	s32 _58; // 0x58
+	s32 _5c; // 0x5c
+	s32 _60; // 0x60
+	u8 _64[0x4];
+	s32 _68; // 0x68
+	s32 _6c; // 0x6c
+	u8 _70[0x4];
+	s32 _74; // 0x74
+	s32 _78; // 0x78
+};
+
+extern "C" void func_ov129_020b9194(s32, s32, s32, s32);
+
+extern "C" void func_ov129_020cca04(Unk_ov129_020ccb04_Item *self, const Vec2_32 &target, s32 duration)
+{
+	self->_74 = target.x;
+	self->_78 = target.y;
+	self->_60 = duration;
+	s32 frames = self->_60;
+	s32 y = (self->_78 - self->_5c) / frames;
+	self->_68 = (self->_74 - self->_58) / frames;
+	self->_6c = y;
+}
+
+struct Unk_ov129_020ccb04_Card {
+	u8 _00[0x4];
+	Vec2_32 held; // 0x04
+	u8 _10[0x34];
+	s32 player; // 0x44
+	u8 _48[0xc];
+	Vec2_32 position; // 0x54
+};
+
+extern "C" Vec2_32 func_ov129_020ccb04(Unk_ov129_020ccb04_Card *self)
+{
+	if (self->player == data_020887f0) {
+		return self->held;
+	}
+	return self->position;
+}
+
+extern "C" void func_ov129_020ccb58(Unk_ov129_020ccb04_Item *self, const Vec2_32 &from, const Vec2_32 &to, s32 duration)
+{
+	self->x = from.x;
+	self->y = from.y;
+	s32 y = (to.y - from.y) / duration;
+	self->_10 = (to.x - from.x) / duration;
+	self->_14 = y;
+	self->_18 = duration;
+	self->_1c = 1;
+}
+
+extern "C" void func_ov129_020ccbc8(void *ptr)
+{
+	Unk_ov129_020ccb04_Item *self = (Unk_ov129_020ccb04_Item *)ptr;
+	if (self->_1c == 0) {
+		return;
+	}
+	func_ov129_020b9194(self->x / 0x1000, self->y / 0x1000, -1, -1);
+}
+
+struct Unk_ov129_020cc1fc_View {
+	u8 _0000[0x71ac];
+	s32 cells[208]; // 0x71ac
+};
+
+extern "C" s32 func_ov129_020cc1fc(Unk_ov129_020cc1fc_View *self)
+{
+	s32 removed = self->cells[0];
+	for (s32 i = 0; i < 207; i++) {
+		s32 next = i + 1;
+		if (self->cells[next] != 0) {
+			self->cells[i] = self->cells[next];
+		} else {
+			self->cells[i] = 0;
+			break;
+		}
+	}
+	return removed;
+}
+
+extern "C" void func_ov129_020cc33c(void *, s32 *array, s32 count)
+{
+	for (s32 i = 0; i < count; i++) {
+		s32 a = ((Wifi::random() >> 16 & 0x7fff) * count) >> 15;
+		s32 b = ((Wifi::random() >> 16 & 0x7fff) * count) >> 15;
+		s32 temp = array[a];
+		array[a] = array[b];
+		array[b] = temp;
+	}
+}
+
+class Unk_State374;
+typedef void (Unk_State374::*Unk_State374Func)();
+#define STATE(offset) (*(Unk_State374Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern s32 data_ov130_02139600;
+extern "C" bool func_ov129_020c9da8(void *, s32);
+extern "C" void func_ov129_020bcdd4(void *);
+bool func_02043464(s32 *, s32, s32);
+
+static inline s32 Unk_ov129_020c9e38_column(s32 x, s32 offset)
+{
+	return (x + offset) << 12;
+}
+
+s32 Object374::func_ov129_020c9e38(s32 index)
+{
+	if (index == data_020887f0) {
+		return 0x90000;
+	}
+	if (index < data_020887f0) {
+		return Unk_ov129_020c9e38_column(-((data_02088804 - 1 - index) << 6), 32);
+	}
+	return Unk_ov129_020c9e38_column(-((data_02088804 - 1 - index) << 6), -32);
+}
+
+extern "C" bool func_ov129_020c9c50(void *self, s32 player)
+{
+	if (!isTouching(player)) {
+		return false;
+	}
+	if (!func_ov129_020c9da8(self, player)) {
+		return false;
+	}
+	s32 x = data_0208b4c8[player].x - 128;
+	s32 y = data_0208b4c8[player].y - 72;
+	if (x >= -64 && x <= 64 && y >= -16 && y <= 16) {
+		return true;
+	}
+	return false;
+}
+
+extern "C" bool func_ov129_020c9cfc(void *self, s32 player)
+{
+	if (!isTouching(player)) {
+		return false;
+	}
+	if (!func_ov129_020c9da8(self, player)) {
+		return false;
+	}
+	s32 x = data_0208b4c8[player].x - 128;
+	s32 y = data_0208b4c8[player].y - 32;
+	if (x >= -64 && x <= 64 && y >= -16 && y <= 16) {
+		return true;
+	}
+	return false;
+}
+
+struct Unk_ov129_020cc5c8_View {
+	u8 _0000[0x8250];
+	s32 remaining[4]; // 0x8250
+};
+
+extern "C" bool func_ov129_020cc5c8(u8 *self)
+{
+	for (s32 i = 0; i < 4; i++) {
+		if (data_02088854[i] & 2) {
+			if (((Unk_ov129_020cc5c8_View *)self)->remaining[i] <= 0) {
+				return false;
+			}
+		}
+	}
+	u32 limit = 3;
+	switch (data_ov130_02139600) {
+	case 1:
+		limit = 5;
+		break;
+	case 2:
+		limit = 7;
+		break;
+	}
+	return FIELD(s16, 0x8300) < limit;
+}
+
+struct Unk_ov129_020cc0f4_Item {
+	u8 _00[0x7c];
+};
+
+struct Unk_ov129_020cc0f4_View {
+	u8 _0000[0xcec];
+	Unk_ov129_020cc0f4_Item items[208]; // 0x0cec
+	u8 _71ac[0x8304 - 0x71ac];
+	s32 shown[4]; // 0x8304
+	s32 score[4]; // 0x8314
+};
+
+extern "C" void func_ov129_020cc0f4(Unk_ov129_020cc0f4_View *self)
+{
+	for (s32 i = 0; i < 208; i++) {
+		func_ov129_020bcdd4(&self->items[i]);
+	}
+	for (s32 i = 0; i < 4; i++) {
+		if (data_02088854[i] & 2) {
+			func_02043464(&self->shown[i], self->score[i], 0x4000);
+		}
+	}
+}
+
+class Unk_State374;
+typedef void (Unk_State374::*Unk_State374Func)();
+#define STATE(offset) (*(Unk_State374Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern "C" void func_ov129_020bc9f4(void *);
+extern "C" void func_ov127_0209eb84(void *);
+
+struct Unk_State374_View_8348 {
+	u8 _0[0x8348];
+	Unk_State374Func state; // 0x8348
+};
+
+extern "C" bool func_ov129_020cc17c(u8 *self)
+{
+	func_ov129_020bc9f4(self + 0x820c);
+	func_ov127_0209eb84(self + 0x97c);
+	Unk_State374_View_8348 *view = (Unk_State374_View_8348 *)self;
+	if (view->state != NULL) {
+		(((Unk_State374 *)self)->*view->state)();
+	}
+	func_ov129_020cc0f4((Unk_ov129_020cc0f4_View *)self);
+	func_ov129_020cc0c0(self);
+	return true;
+}

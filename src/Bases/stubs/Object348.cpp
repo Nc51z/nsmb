@@ -380,3 +380,45 @@ void *Object348::create()
 
 // 0x020ff0e0
 ObjectProfile Object348_Profile = { Object348::create, 348, 348 };
+
+Unk_ov128_020ce2b4::Unk_ov128_020ce2b4()
+{
+}
+
+Unk_ov128_020ce280::Unk_ov128_020ce280()
+{
+}
+
+class Unk_State348;
+typedef void (Unk_State348::*Unk_State348Func)();
+#define STATE(offset) (*(Unk_State348Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern MGSprite *data_ov127_020b44c8[];
+extern "C" void func_ov128_020d0284(void *);
+
+extern "C" void func_ov128_020ceb3c(u8 *self, s32 index)
+{
+	self += index * 20;
+	FIELD(u8, 0x3123) = 0;
+}
+
+extern "C" void func_ov128_020d0a74(u8 *self)
+{
+	if (self[0xb3] == 0) {
+		FIELD(u8, 0xb2) = 1;
+		FIELD(u8, 0xb3) = 1;
+		FIELD(u16, 0xb0) = 0;
+	}
+	func_ov128_020d0284(self);
+	((Object348 *)self)->func_ov128_020cf848(0, 0);
+}
+
+void Object348::func_ov128_020cea08()
+{
+	u8 *self = (u8 *)this;
+	if (FIELD(u8, 0x3122) == 0) {
+		return;
+	}
+	func_ov127_02099ea8((s32)data_ov127_020b44c8[FIELD(u8, 0x3123)], FIELD(s32, 0x3114) >> 12, FIELD(s32, 0x3118) >> 12, -1, -1);
+}

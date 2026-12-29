@@ -72,3 +72,55 @@ extern "C" void func_ov128_020d54e4(u8 *self)
 	*(u16 *)(self + 0x3cec) = 0xf0;
 	*(Unk_Leaf::Func *)(self + 0x2eac) = data_ov128_020ff388;
 }
+
+Unk_ov128_020d59f8::~Unk_ov128_020d59f8()
+{
+}
+
+Unk_ov128_020d4a18::Unk_ov128_020d4a18()
+{
+}
+
+struct Unk_ov128_020d4d78_Node {
+	Unk_ov128_020d4d78_Node *next; // 0x0
+};
+
+extern Unk_ov128_020d4d78_Node *data_ov128_02105ed4;
+extern s32 data_ov128_02105ed8;
+extern s32 data_ov128_02105edc;
+extern s32 data_ov128_02105ee0;
+class Unk_State346;
+typedef void (Unk_State346::*Unk_State346Func)();
+extern Unk_State346Func data_ov128_020ff380;
+extern "C" void func_ov129_020c35fc(void *);
+extern "C" void func_ov127_020a35fc();
+
+extern "C" void func_ov128_020d4d2c(Unk_ov128_020d4d78_Node *node)
+{
+	Unk_ov128_020d4d78_Node **head = &data_ov128_02105ed4;
+	Unk_ov128_020d4d78_Node *current = *head;
+	if (current == node) {
+		*head = node->next;
+		return;
+	}
+	while (current->next != NULL) {
+		if (current->next == node) {
+			current->next = node->next;
+			return;
+		}
+		current = current->next;
+	}
+}
+
+extern "C" void func_ov128_020d4d78(Unk_ov128_020d4d78_Node *node)
+{
+	node->next = data_ov128_02105ed4;
+	data_ov128_02105ed4 = node;
+}
+
+extern "C" void func_ov128_020d4eec(s32 a, s32 b)
+{
+	data_ov128_02105ed8 = a;
+	data_ov128_02105ee0 = b;
+	data_ov128_02105edc = 0;
+}

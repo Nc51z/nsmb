@@ -20,3 +20,18 @@ void *Object351::create()
 
 // 0x020ff9a0
 ObjectProfile Object351_Profile = { Object351::create, 351, 351 };
+
+Unk_ov128_020dcb94::~Unk_ov128_020dcb94()
+{
+}
+
+class Unk_State351;
+typedef void (Unk_State351::*Unk_State351Func)();
+#define STATE(offset) (*(Unk_State351Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern "C" void func_ov128_020dc004(u8 *self, s32 value)
+{
+	FIELD(u16, 0x34) = (4 - value / 5 % 5) * 2;
+	self[0x39] = 5;
+}
