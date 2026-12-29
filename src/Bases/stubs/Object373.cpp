@@ -175,16 +175,18 @@ struct Unk_ov129_02101fe0_View {
 	s32 cells[4][104]; // 0x512c
 };
 
-extern "C" void func_ov129_02101fe0(Unk_ov129_02101fe0_View *self, s32 index)
+extern "C" s32 func_ov129_02101fe0(Unk_ov129_02101fe0_View *self, s32 index)
 {
 	s32 removed = self->cells[index][0];
 	s32 i = 0;
 	for (; i < 103; i++) {
-		if (self->cells[index][i + 1] != 0) {
-			self->cells[index][i] = self->cells[index][i + 1];
+		s32 next = i + 1;
+		if (self->cells[index][next] != 0) {
+			self->cells[index][i] = self->cells[index][next];
 		} else {
 			self->cells[index][i] = 0;
 			break;
 		}
 	}
+	return removed;
 }
