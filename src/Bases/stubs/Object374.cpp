@@ -613,12 +613,18 @@ typedef void (Unk_State374::*Unk_State374Func)();
 extern "C" void func_ov129_020bc9f4(void *);
 extern "C" void func_ov127_0209eb84(void *);
 
+struct Unk_State374_View_8348 {
+	u8 _0[0x8348];
+	Unk_State374Func state; // 0x8348
+};
+
 extern "C" bool func_ov129_020cc17c(u8 *self)
 {
 	func_ov129_020bc9f4(self + 0x820c);
 	func_ov127_0209eb84(self + 0x97c);
-	if (FIELD(s32, 0x8348) != 0) {
-		(((Unk_State374 *)self)->*STATE(0x8348))();
+	Unk_State374_View_8348 *view = (Unk_State374_View_8348 *)self;
+	if (view->state != NULL) {
+		(((Unk_State374 *)self)->*view->state)();
 	}
 	func_ov129_020cc0f4((Unk_ov129_020cc0f4_View *)self);
 	func_ov129_020cc0c0(self);

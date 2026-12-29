@@ -167,10 +167,16 @@ typedef void (Unk_State356::*Unk_State356Func)();
 
 extern "C" void func_ov128_020f45fc(void *);
 
+struct Unk_State356_View_3c60 {
+	u8 _0[0x3c60];
+	Unk_State356Func state; // 0x3c60
+};
+
 extern "C" bool func_ov128_020f3dd8(u8 *self)
 {
-	if (FIELD(s32, 0x3c60) != 0) {
-		(((Unk_State356 *)self)->*STATE(0x3c60))();
+	Unk_State356_View_3c60 *view = (Unk_State356_View_3c60 *)self;
+	if (view->state != NULL) {
+		(((Unk_State356 *)self)->*view->state)();
 	}
 	func_ov128_020f45fc(self + 0x3010);
 	return true;

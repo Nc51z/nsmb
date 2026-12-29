@@ -200,12 +200,18 @@ extern "C" void func_ov129_020c16fc(void *);
 extern "C" void func_ov127_0209eb84(void *);
 extern "C" void func_ov129_02102478(void *);
 
+struct Unk_State373_View_5920 {
+	u8 _0[0x5920];
+	Unk_State373Func state; // 0x5920
+};
+
 extern "C" bool func_ov129_0210252c(u8 *self)
 {
 	func_ov129_020c16fc(self + 0x588c);
 	func_ov127_0209eb84(self + 0x97c);
-	if (FIELD(s32, 0x5920) != 0) {
-		(((Unk_State373 *)self)->*STATE(0x5920))();
+	Unk_State373_View_5920 *view = (Unk_State373_View_5920 *)self;
+	if (view->state != NULL) {
+		(((Unk_State373 *)self)->*view->state)();
 	}
 	func_ov129_02102478(self);
 	return true;
