@@ -3,6 +3,11 @@
 extern "C" void func_02044a50(s32);
 extern "C" void func_ov127_020a521c();
 extern "C" void func_ov127_020a6be0();
+struct Unk_Cell355 {
+	u8 flags[2];
+	u8 _rest[190];
+};
+
 extern "C" s32 func_ov127_020a6c18();
 
 extern Object355::StateFunc1 data_ov128_021065ac[];
@@ -67,7 +72,7 @@ void Object355::func_ov128_020f8958()
 	}
 }
 
-bool Object355::func_ov128_020fa758(u32, u32)
+bool Object355::func_ov128_020fa758()
 {
 	if (this->_2b2a != 0) {
 		this->_2b2a--;
@@ -352,7 +357,7 @@ void Object355::func_ov128_020fa69c()
 
 void Object355::func_ov128_020fa800(u32 arg0, u32 arg1)
 {
-	this->func_ov128_020f8490(arg0, arg1);
+	this->func_ov128_020f8490();
 	this->func_ov128_020fa20c();
 	this->func_ov128_020fa310();
 	if (this->_2b28 != 0) {
@@ -433,7 +438,7 @@ void Object355::func_ov128_020f7ba4()
 	}
 }
 
-void Object355::func_ov128_020f8490(u32, u32)
+void Object355::func_ov128_020f8490()
 {
 	for (s32 i = 0; i < 0x18; i++) {
 		if (this->_2618[i]._28 != 0) {
@@ -537,4 +542,121 @@ extern "C" void func_ov128_020fa0d0(u8 *self, s32 index)
 	self += index * 192;
 	FIELD(u8, 0x25d8) = 1;
 	FIELD(u8, 0x25dd) = 0;
+}
+
+extern s32 *data_ov128_02100bf0[];
+extern s32 *data_ov128_02100be0[];
+
+extern "C" s32 func_ov128_020f96a8(u8 *self, s32 i, s32 index)
+{
+	u8 *item = self + i * 192;
+	s32 count = 0;
+	u8 *p = item;
+	for (s32 k = 0; k < 2; k++, p++) {
+		if (p[0x25c0] != 0) {
+			count++;
+		}
+	}
+	s32 found = 0;
+	for (s32 k = 0; k < count; k++, item++) {
+		if (k == index) {
+			break;
+		}
+		if (item[0x25c0] != 0) {
+			found++;
+		}
+	}
+	return data_ov128_02100bf0[count][found];
+}
+
+extern "C" s32 func_ov128_020f9734(u8 *self, s32 i, s32 index)
+{
+	u8 *item = self + i * 192;
+	s32 count = 0;
+	u8 *p = item;
+	for (s32 k = 0; k < 2; k++, p++) {
+		if (p[0x25c0] != 0) {
+			count++;
+		}
+	}
+	s32 found = 0;
+	for (s32 k = 0; k < count; k++, item++) {
+		if (k == index) {
+			break;
+		}
+		if (item[0x25c0] != 0) {
+			found++;
+		}
+	}
+	return data_ov128_02100be0[count][found];
+}
+
+extern "C" void func_ov128_020f97c0(u8 *self, s32 i)
+{
+	Unk_Cell355 *item = (Unk_Cell355 *)(self + 0x25c0) + i;
+	s32 count = 0;
+	for (s32 k = 0; k < 2; k++) {
+		if (item->flags[k] != 0) {
+			count++;
+		}
+	}
+	if (count != 1) {
+		func_ov130_021232a8(184);
+		return;
+	}
+	func_ov130_021232a8(185);
+	u8 *raw = self + i * 192;
+	raw[0x25d8] = 4;
+	raw[0x25db] = 3;
+	*(s32 *)(raw + 0x2528) = -0x1000;
+	((Object355 *)self)->_2b38 = 1;
+	((Object355 *)self)->_2b2a = 96;
+}
+
+extern "C" void func_ov128_020f9da8(u8 *self, s32 i)
+{
+	u16 *timer = (u16 *)(self + 0x25b0 + i * 192);
+	if (*timer == 0) {
+		return;
+	}
+	(*timer)--;
+	if (*timer == 0) {
+		u8 *item = self + i * 192;
+		item[0x25db] = 6;
+		*(u16 *)(item + 0x25ac) = 0;
+		item[0x25dc] = 0;
+	}
+}
+
+extern "C" void func_ov128_020f7e20(Object355 *self);
+
+extern "C" void func_ov128_020fa890(Object355 *self)
+{
+	if (self->func_ov128_020fa758()) {
+		self->_2b20 = 3;
+		self->_2b28 = 48;
+		return;
+	}
+	func_ov128_020f7e20(self);
+	self->func_ov128_020f7968();
+	self->func_ov128_020f8490();
+	self->func_ov128_020fa20c();
+	self->func_ov128_020fa310();
+}
+
+extern "C" void func_ov128_020fa8ec(Object355 *self)
+{
+	self->func_ov128_020f8958();
+	self->func_ov128_020f8490();
+	self->func_ov128_020fa20c();
+	if (self->_2608 == 0) {
+		self->_2b28++;
+		if (self->_2b28 >= 32) {
+			func_ov127_020996ac(13);
+			self->_2b20 = 2;
+			self->func_ov128_020f95e8();
+			self->func_ov128_020f7fa4();
+			self->func_ov128_020f7a80();
+		}
+	}
 }
