@@ -2927,3 +2927,114 @@ void Unk_ov129_020bde34::func_ov129_020befc0()
 	func_ov130_02123270(0x144, self->_048 << 12);
 	self->state = data_ov129_02118800;
 }
+
+extern u32 data_ov129_02121bd0;
+extern s32 data_ov129_02121bd4;
+extern u32 data_ov129_021189dc[];
+extern u32 data_ov129_021189fc[];
+extern "C" u32 func_ov127_020988f0(u32, bool);
+extern "C" void func_ov127_02098994(u32 *, u32);
+
+namespace Nitro
+{
+void func_02063b4c();
+void func_02063ba4(void *, u32, u32);
+void func_02063c18();
+void func_02063c60();
+void func_02063cd0(void *, u32, u32);
+void func_02063e34();
+}
+
+extern "C" void func_ov129_020c598c(u8 *objects, s32 count)
+{
+	for (s32 i = 0; i < count; i++) {
+		data_ov129_02121bf0[i] = (Unk_ov129_Item *)(objects + i * 0x348);
+	}
+	data_ov129_02121bc8 = count;
+	func_ov127_02098994(&data_ov129_02121bd0, 0x400);
+	data_ov129_02121bd4 = func_ov127_020988f0(32, false);
+	Nitro::func_02063e34();
+	Nitro::func_02063cd0(data_ov129_021189fc, data_ov129_02121bd0, 0x400);
+	Nitro::func_02063c60();
+	Nitro::func_02063c18();
+	Nitro::func_02063ba4(data_ov129_021189dc, data_ov129_02121bd4, 32);
+	Nitro::func_02063b4c();
+}
+
+extern s32 data_ov129_02118550;
+extern s32 data_ov129_02118560;
+extern s32 data_ov129_0211856c;
+extern s32 data_ov127_020b1764;
+
+extern "C" void func_ov129_020bb98c()
+{
+	data_ov129_0211854c = 0x58;
+	data_ov129_02118550 = 0x2f;
+	data_ov129_02118568 = 0x80;
+	data_ov129_02118554 = 0x60;
+	data_ov129_0211855c = 0x80;
+	data_ov129_02118564 = 0x60;
+	data_ov129_02118548 = 0x80;
+	data_ov129_02118560 = 0x80;
+	data_ov129_0211856c = 0x60;
+	data_ov129_02118558 = -1;
+	data_ov127_020b1764 = 1;
+}
+
+extern "C" void func_ov129_020c19d4(void *ptr)
+{
+	u8 *self = (u8 *)ptr;
+	s32 x = *(s32 *)(self + 0x28);
+	s32 *speed = (s32 *)(self + 0x48);
+
+	if ((x < 0 || (x < 0x30000 && *speed < 0)) && (x <= -0x30000 || *speed <= 0)) {
+		func_02043464(speed, *(s32 *)(self + 0x50), *(s32 *)(self + 0x68));
+	} else {
+		func_02043464((s32 *)(self + 0x48), -*(s32 *)(self + 0x50), *(s32 *)(self + 0x68));
+	}
+	*(s16 *)(self + 0x78) = *(s32 *)(self + 0x28) < 0 ? 0 : -0x8000;
+	Nitro::Math_AddVec3_32s((Vec3_32 *)(self + 0x20), (const Vec3_32s *)(self + 0x44), (Vec3_32 *)(self + 0x20));
+}
+
+
+extern "C" void func_ov129_020c6334(u8 *self)
+{
+	if (self[*(s32 *)(self + 0x2a0) + 0x34c] == 1) {
+		for (s32 i = 0; i < 256; i++) {
+			for (s32 j = 0; j < 168; j++) {
+				if ((*(u8 (**)[336])(self + 0x218))[i][j] != 0) {
+					(*(u8 (**)[336])(self + 0x218))[i][j] = 0;
+				}
+			}
+		}
+	} else {
+		for (s32 i = 0; i < 256; i++) {
+			for (s32 j = 168; j < 336; j++) {
+				if ((*(u8 (**)[336])(self + 0x218))[i][j] != 0) {
+					(*(u8 (**)[336])(self + 0x218))[i][j] = 0;
+				}
+			}
+		}
+	}
+	func_ov129_020c83d0((Unk_ov129_Screen *)self);
+	(self + *(s32 *)(self + 0x2a0))[0x208] = 0;
+}
+
+void Unk_ov129_020c0b74::func_ov129_020c173c()
+{
+	for (s32 i = 0; i < 4; i++) {
+		this->_008[i]._14 = 0;
+		this->_008[i]._15 = 0;
+		this->_008[i]._00 = 0;
+		this->_008[i]._04 = 0;
+		this->_008[i]._08 = 0;
+		this->_008[i]._17 = 0;
+		this->_008[i]._1c = 0;
+		this->_008[i]._0c = 0;
+	}
+	this->_000 = NULL;
+	this->_08f = 0;
+	this->_090 = 0;
+	this->_091 = 0;
+	this->_08a = 0;
+}
