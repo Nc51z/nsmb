@@ -738,3 +738,65 @@ extern "C" void func_ov127_0209f188(void *ptr)
 	ConcatMat4x3(&rotation, &Game_modelMatrix, &Game_modelMatrix);
 	*(Mat4x3 *)(self + 0xb4) = Game_modelMatrix;
 }
+
+extern Unk_ov127_State::Func data_ov127_020b1a04;
+extern Unk_ov127_State::Func data_ov127_020b1a14;
+extern void *data_ov128_0210438c;
+extern "C" void func_02043464(s32 *, s32, s32);
+extern "C" void func_ov127_0209ce28(void *, void *, void *);
+
+extern "C" void func_ov127_0209df2c(u8 *self)
+{
+	if (*(s16 *)(self + 0x24) == 1) {
+		UNK_OV127_BLEND(self, 0x28)->setAnimation(UNK_OV127_PTR(self, 0x328), 0, 0, 0x40000000, 0x800, 0);
+	} else {
+		func_ov130_021232a8(0x101);
+		UNK_OV127_BLEND(self, 0x28)->setAnimation(UNK_OV127_PTR(self, 0x358), 0, 0, 0x40000000, 0x800, 0);
+	}
+	UNK_OV127_STATE(self, 0) = data_ov127_020b1a04;
+}
+
+extern "C" void func_ov127_0209e81c(void *ptr)
+{
+	u8 *self = (u8 *)ptr;
+
+	if (*(s16 *)(self + 0x24) == 1) {
+		UNK_OV127_BLEND(self, 0x28)->setAnimation(UNK_OV127_PTR(self, 0x338), 0, 0, 0, 0x800, 0);
+		if (*(s32 *)(self + 0x368) == 0) {
+			func_ov130_021232a8(0xff);
+			*(s32 *)(self + 0x368) = 1;
+		}
+	} else {
+		UNK_OV127_BLEND(self, 0x28)->setAnimation(UNK_OV127_PTR(self, 0x300), 0, 0, 0, 0x800, 0);
+	}
+	UNK_OV127_STATE(self, 0) = data_ov127_020b1a14;
+}
+
+extern "C" void func_ov127_020a3b14(void *ptr)
+{
+	u8 *self = (u8 *)ptr;
+
+	func_02043464((s32 *)(self + 0x30), data_ov127_020b1c18, data_ov127_020b1c1c);
+	Nitro::Math_AddVec3_32s((Vec3_32 *)(self + 0x18), (const Vec3_32s *)(self + 0x2c), (Vec3_32 *)(self + 0x18));
+	(((Unk_ov127_State *)self)->*UNK_OV127_STATE(self, 0x4c))();
+	func_ov127_0209ce28(data_ov128_0210438c, self + 0x1c, self + 0x48);
+	func_ov127_020a397c(self);
+	((FrameCtrl *)(self + 0xec))->update();
+}
+
+extern "C" void func_ov127_020a23e0(u8 *self)
+{
+	s32 x = UNK_OV127_WORD(self, 0xec);
+
+	if (x < UNK_OV127_WORD(self, 0x24) + UNK_OV127_WORD(self, 0x18) && UNK_OV127_WORD(self, 0xfc) < 0) {
+		UNK_OV127_WORD(self, 0xfc) = -UNK_OV127_WORD(self, 0xfc);
+		*(u16 *)(self + 0x14c) = 0;
+	} else if (x > UNK_OV127_WORD(self, 0x24) + UNK_OV127_WORD(self, 0x1c)) {
+		if (UNK_OV127_WORD(self, 0xfc) > 0) {
+			UNK_OV127_WORD(self, 0xfc) = -UNK_OV127_WORD(self, 0xfc);
+			*(u16 *)(self + 0x14c) = 0;
+		}
+	}
+	Nitro::Math_AddVec3_32s((Vec3_32 *)(self + 0xe4), (const Vec3_32s *)(self + 0xf8), (Vec3_32 *)(self + 0xe4));
+	func_ov127_020a07ec(self);
+}
