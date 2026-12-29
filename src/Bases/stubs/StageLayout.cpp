@@ -10,6 +10,11 @@ extern const u16 data_ov000_020c75e8[];
 extern "C" u32 func_ov000_020aff70(StageLayout *, u16, u16, u16);
 extern u8 data_ov000_020c726c[];
 extern u16 data_ov000_020c7eac[];
+extern u32 data_ov000_020ca8c0;
+extern u32 data_ov000_020cad08;
+typedef void (StageLayout::*LayoutTileFunc)(TileReader *);
+extern LayoutTileFunc data_ov000_020cb640[];
+extern u16 data_ov000_020c7818[];
 extern u8 data_ov000_020cac74;
 extern u8 data_ov000_020cac84;
 extern u8 data_ov000_020cac8c;
@@ -1986,6 +1991,106 @@ void StageLayout::func_ov000_020b0acc(u32 player)
 	this->func_ov000_020b0be4(243);
 	this->func_ov000_020b0be4(245);
 	this->func_ov000_020b0be4(247);
+}
+
+void StageLayout::func_ov000_020b8364(u32 frame)
+{
+	u8 *vram = (u8 *)Nitro::func_02061f2c();
+
+	if (this->_4c8 & 1) {
+		u32 doubled = frame * 2;
+		Nitro::func_02066e7c(data_ov000_020cad10 + (u16)doubled * 64, vram + 0x380, 0x80);
+		Nitro::func_02066e7c(data_ov000_020cad10 + ((u16)doubled + 8) * 64, vram + 0x400, 0x80);
+	}
+	if (this->_4c8 & 2) {
+		u32 doubled = frame * 2;
+		Nitro::func_02066e7c(data_ov000_020cad10 + (u16)doubled * 64, vram + 0x180, 0x80);
+		Nitro::func_02066e7c(data_ov000_020cad10 + ((u16)doubled + 8) * 64, vram + 0x200, 0x80);
+	}
+	if (!(this->_4c8 & 4)) {
+		u32 doubled = frame * 2;
+		Nitro::func_02066e7c(data_ov000_020cad10 + (u16)doubled * 64, vram + 0x1380, 0x80);
+		Nitro::func_02066e7c(data_ov000_020cad10 + ((u16)doubled + 8) * 64, vram + 0x1b80, 0x80);
+	}
+	if (this->_4c8 & 8) {
+		u32 doubled = frame * 2;
+		Nitro::func_02066e7c(data_ov000_020cad10 + (u16)doubled * 64, vram + 0x1480, 0x80);
+		Nitro::func_02066e7c(data_ov000_020cad10 + ((u16)doubled + 8) * 64, vram + 0x1c80, 0x80);
+	}
+}
+
+void StageLayout::func_ov000_020b9e10(s32 position, s32 *area, u32 player)
+{
+	s32 speed = this->_5ac[player];
+
+	if (data_ov000_020ca8c0 & (4 << player)) {
+		if (speed < 0x28000) {
+			speed = this->func_ov000_020ae4e0(speed, 0x28000, 0x1000);
+		}
+	} else {
+		if (Stage::actorFreezeFlag & 4) {
+			return;
+		}
+		if (position != this->_5ac[2 + player]) {
+			if (this->_7242[player] != 0 || (data_ov000_020cad08 & 1)) {
+				if (speed != 0) {
+					speed = this->func_ov000_020ae50c(speed, 0x800);
+				}
+			} else {
+				s32 slope = (area[1] & -0x200) >> 1;
+				if (slope < 0) {
+					if (speed > -0x20000) {
+						if (speed > 0) {
+							speed += slope >> 1;
+						}
+						speed += slope;
+						if (speed < -0x20000) {
+							speed = -0x20000;
+						}
+					}
+				} else if (slope > 0) {
+					if (speed < 0x20000) {
+						if (speed < 0) {
+							speed += slope >> 1;
+						}
+						speed += slope;
+						if (speed > 0x20000) {
+							speed = 0x20000;
+						}
+					}
+				}
+			}
+		}
+	}
+	(this->_5ac + 2)[player] = position;
+	this->_5ac[player] = speed;
+	((s16 *)&this->_5ac[4])[player] = speed >> 12;
+}
+
+void StageLayout::func_ov000_020b54f4(TileReader *reader)
+{
+	if (reader->tile >= 1 && reader->tile <= 6) {
+		return;
+	}
+	if (data_ov000_020cacbc != 0xffff && data_ov000_020cb640[data_ov000_020cacbc]) {
+		(this->*data_ov000_020cb640[data_ov000_020cacbc])(reader);
+	}
+
+	bool noMap = data_02085a84 != 0;
+	if (!noMap) {
+		u16 index = 0;
+		u16 found = 0;
+		while (data_ov000_020c7818[index] != 0xffff) {
+			index++;
+			if (reader->tile == data_ov000_020c7818[index]) {
+				found++;
+			}
+		}
+		if (found) {
+			this->func_ov000_020b566c(reader, index);
+			data_ov000_020cafe0[reader->block][reader->offset] = reader->tile;
+		}
+	}
 }
 
 void *StageLayout::create()

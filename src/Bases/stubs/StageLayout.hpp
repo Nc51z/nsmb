@@ -295,7 +295,8 @@ public:
 	s32 _71d8[2]; // 0x71d8
 	u8 _pad_71e0[0x10];
 	StageLayout_71f0 _71f0[2]; // 0x71f0
-	u8 _pad_7218[0x2c];
+	u8 _pad_7218[0x2a];
+	u8 _7242[2]; // 0x7242
 	StageLayout_7244 _7244[2]; // 0x7244
 	LayoutSlots slots[16]; // 0x7294
 	u8 _pad_76d4[0x4];
@@ -406,6 +407,9 @@ public:
 	void func_ov000_020b793c();
 	void func_ov000_020b7f28();
 	void func_ov000_020b7fe4();
+	void func_ov000_020b8364(u32 frame);
+	void func_ov000_020b9e10(s32 position, s32 *area, u32 player);
+	void func_ov000_020b54f4(TileReader *reader);
 	void func_ov000_020b2300(TileCell *cell, u8 i, u8 j);
 	void func_ov000_020afe68(u16 x, u16 y, u16 mapX);
 	void func_ov000_020b668c();
