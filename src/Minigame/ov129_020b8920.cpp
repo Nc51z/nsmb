@@ -65,20 +65,20 @@ extern "C" void func_ov127_02098d3c(s32);
 extern "C" bool func_ov127_0209987c(s32, s32, s32, s32, s32, s32);
 extern "C" bool func_ov127_02099fd0(s32, s32, s32, s32);
 extern "C" void func_ov129_020b8ef4(s32, s32, s32, s32, s32, s32, s32);
-extern "C" bool func_ov129_020b910c(void *, s32, s32);
+extern "C" void func_ov129_020b910c(void *, s32, s32);
 extern "C" bool func_ov129_020b936c(s32);
-extern "C" bool func_ov129_020b9504(s32, s32);
+extern "C" void func_ov129_020b9504(s32, s32);
 extern "C" bool func_ov129_020b9c60(s32, s32, s32);
 extern "C" bool func_ov129_020b9ca8(s32, s32);
 extern "C" bool func_ov129_020bcfc4(s32);
-extern "C" bool func_ov129_020bd0d0(s32);
+extern "C" void func_ov129_020bd0d0(s32);
 extern "C" void func_ov129_020bd2a8(s32);
 extern "C" bool func_ov129_020bf98c(s32, void *);
 extern "C" bool func_ov129_020bf9d0(s32, s32);
 extern "C" bool func_ov129_020bfb78(s32, s32);
-extern "C" bool func_ov129_020bfcb8(s32, s32, s32);
-extern "C" bool func_ov129_020bfd00(s32, s32);
-extern "C" bool func_ov129_020c0150(s32, s32);
+extern "C" void func_ov129_020bfcb8(s32, s32, s32);
+extern "C" void func_ov129_020bfd00(s32, s32);
+extern "C" s16 func_ov129_020c0150(s32, s32);
 extern "C" void func_ov129_020c0b14(void *);
 extern "C" void func_ov129_020c8b20(s32);
 extern "C" bool func_ov130_021231c8(s32, s32, s32, s32, s32);
@@ -505,10 +505,10 @@ extern "C" bool func_ov129_020c033c(s32 arg0)
 	return func_ov129_020bfb78(data_ov129_02121ad8, arg0);
 }
 
-extern "C" bool func_ov129_020c0370(s32 arg0)
+extern "C" s16 func_ov129_020c0370(s32 arg0)
 {
 	if (data_ov129_02121ad8 == 0) {
-		return false;
+		return 0;
 	}
 	return func_ov129_020c0150(data_ov129_02121ad8, arg0);
 }
@@ -753,4 +753,1203 @@ extern "C" void func_ov129_020bc21c(s32 arg0, s32 arg1)
 extern "C" void func_ov129_020bc238(s32 arg0, s32 arg1)
 {
 	func_02043464((s32 *)(arg0 + 0x58), 0x270f, arg1);
+}
+
+// small accessors and tail calls
+extern s32 data_ov129_021183a0[];
+extern s32 data_ov129_021219ac;
+extern s32 data_ov129_021188b4[];
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_02118780;
+extern s32 data_ov129_021188ec[];
+extern "C" void data_ov010_02123200(s32);
+extern "C" void data_ov010_02123270(s32, s32);
+extern "C" void func_ov129_020c2cb8(void *);
+extern "C" bool func_ov129_020b9678();
+
+extern "C" s32 func_ov129_020bc254(s32 *self)
+{
+	return self[0x5c / 4];
+}
+
+extern "C" void func_ov129_020b93ac(MGScene *self, u32 arg0)
+{
+	self->MGScene::postUpdate(arg0);
+}
+
+extern "C" void func_ov129_020c13a8(u8 *self, s32 index, s32 value)
+{
+	*(s32 *)(self + index * 0x20 + 8) = value;
+}
+
+extern "C" s32 func_ov129_020b9200(s32 index)
+{
+	return data_ov129_021183a0[index];
+}
+
+extern "C" s16 func_ov129_020c0150(s32 self, s32 index)
+{
+	return *(s16 *)(self + index * 0x18 + 0x70);
+}
+
+extern "C" bool func_ov129_020b9cc0()
+{
+	if (func_ov129_020b9678()) {
+		return true;
+	}
+	return false;
+}
+
+extern "C" bool func_ov129_020c6068(u32 *self)
+{
+	if ((u8)self[2] == 1) {
+		return true;
+	}
+	return false;
+}
+
+extern "C" void func_ov129_020bed5c(u8 *self)
+{
+	*(Unk_ov129_020ba4b8::StateFunc *)(self + 0x4c) = data_ov129_02118780;
+}
+
+extern "C" void func_ov129_020c0210(u8 *self, u8 value)
+{
+	for (s32 i = 0; i < 4; i++) {
+		self[i * 0x18 + 0x7b] = value;
+	}
+}
+
+extern "C" Vec2_32 func_ov129_020bbfb0(s32 *self)
+{
+	Vec2_32 v;
+	v.x = self[0x2c / 4];
+	v.y = self[0x30 / 4];
+	return v;
+}
+
+extern "C" Vec2_32 func_ov129_020bbfd0(s32 *self)
+{
+	Vec2_32 v;
+	v.x = self[0x14 / 4];
+	v.y = self[0x18 / 4];
+	return v;
+}
+
+extern "C" Vec2_32 func_ov129_020bc020(s32 *self)
+{
+	Vec2_32 v;
+	v.x = self[0x20 / 4];
+	v.y = self[0x24 / 4];
+	return v;
+}
+
+extern "C" Vec2_32 func_ov129_020bcb64(s32 *self)
+{
+	Vec2_32 v;
+	v.x = self[0x8 / 4];
+	v.y = self[0xc / 4];
+	return v;
+}
+
+extern "C" Vec2_32 func_ov129_020be07c(s16 *self)
+{
+	return Vec2_32(self[0x48 / 2] << 12, self[0x4a / 2] << 12);
+}
+
+extern "C" Vec2_32 func_ov129_020c18e4(s16 *self)
+{
+	return Vec2_32(self[0x7c / 2] << 12, self[0x7e / 2] << 12);
+}
+
+extern "C" void func_ov129_020bcbb4(u8 *self)
+{
+	for (s32 i = 0; i < 4; i++) {
+		self[0x48 + i] = 0;
+	}
+}
+
+extern "C" void func_ov129_020bd288(u8 *self, u32 value)
+{
+	for (s32 i = 0; i < 4; i++) {
+		self[i * 0x10 + 0xb] = (u8)value;
+	}
+}
+
+extern "C" void func_ov129_020c031c(u8 *self, s32 index)
+{
+	u8 *entry = self + index * 0x14;
+
+	entry[0x27] = 1;
+	entry[0x28] = 1;
+	*(s16 *)(entry + 0x20) = 0;
+}
+
+extern "C" void func_ov129_020c8450()
+{
+	u32 dst = Nitro::func_02061ff8() + 0xc000;
+
+	Nitro::func_02066e7c((const void *)Nitro::func_02061ff8(), (void *)dst, 0x6000);
+}
+
+extern "C" void func_ov129_020c8388()
+{
+	u32 dst = Nitro::func_02061ff8();
+
+	Nitro::func_02066e7c((const void *)(Nitro::func_02061ff8() + 0xc000), (void *)dst, 0x6000);
+}
+
+extern "C" void func_ov129_020c8470()
+{
+	u8 *dst = (u8 *)G2S_GetBG1ScrPtr() + 0x6000;
+
+	Nitro::func_02066e7c(G2S_GetBG1ScrPtr(), dst, 0x6000);
+}
+
+extern "C" void func_ov129_020c83ac()
+{
+	void *dst = G2S_GetBG1ScrPtr();
+
+	Nitro::func_02066e7c((u8 *)G2S_GetBG1ScrPtr() + 0x6000, dst, 0x6000);
+}
+
+// minigame helpers
+struct Unk_ov129_Obj {
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	u8 _pad_004[0x18];
+	Unk_ov129_Obj *next; // 0x01c
+};
+
+struct Unk_ov129_Entry10 {
+	s16 x;
+	s16 y;
+	u8 _pad_04[0x4];
+	u8 _08;
+	u8 _09;
+	u8 _0a;
+	u8 _0b;
+	u8 _0c;
+	u8 _pad_0d[0x3];
+};
+
+struct Unk_ov129_Node {
+	u8 _pad_00[0x14];
+	s32 _14;
+};
+
+struct Unk_ov129_List {
+	s32 count;
+	s32 values[0x41];
+	s32 head; // 0x108
+};
+
+struct Unk_ov129_Draw {
+	Vec2_32 pos;
+	u16 frame;
+};
+
+class Unk_ov129_State {
+public:
+	void (Unk_ov129_State::*state)();
+};
+
+
+
+extern s32 *data_ov129_021219c8[];
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_0211896c;
+extern "C" void func_ov127_02098df8();
+extern "C" void func_ov127_020996ac(s32);
+extern "C" void func_ov127_02099dc8(s32, s32, s32, s32, s32);
+extern "C" void func_ov127_0209a3e4();
+extern "C" void func_ov127_0209c96c();
+extern "C" void func_02022c3c(void *);
+extern "C" void func_ov129_020bb650(void *, s32);
+extern "C" void func_ov129_020bb59c(void *);
+extern "C" bool func_ov129_020b93b8(u8 *);
+extern "C" void func_ov129_020bf9e4(void *, Unk_ov129_Draw *);
+extern "C" void func_ov129_020c30a4(void *);
+extern "C" void func_ov129_020c8630(void *);
+
+extern "C" void func_ov129_020b9504(s32 self, s32 reason)
+{
+	if (reason == 2) {
+		func_ov127_02098df8();
+	}
+	((Unk_ov127_02099be0 *)self)->Unk_ov127_02099be0::postCreate(reason);
+}
+
+extern "C" Vec2_32 func_ov129_020bbff0(s32 *self)
+{
+	Vec2_32 v;
+	v.x = self[0x8 / 4];
+	v.y = self[0xc / 4];
+	v.y += self[0x34 / 4];
+	return v;
+}
+
+extern "C" void func_ov129_020bd0d0(s32 arg0)
+{
+	Unk_ov129_Entry10 *entries = (Unk_ov129_Entry10 *)arg0;
+
+	for (s32 i = 0; i < 4; i++) {
+		entries[i].x = 0;
+		entries[i].y = 0;
+		entries[i]._08 = 0;
+		entries[i]._09 = 0;
+	}
+}
+
+extern "C" void func_ov129_020bd258(Unk_ov129_Entry10 *entries, s32 index, s32 x, s32 y)
+{
+	entries[index].x = x;
+	entries[index].y = y;
+	if (index != data_020887f0) {
+		entries[index]._08 = 1;
+		entries[index]._09 = 1;
+	}
+}
+
+extern "C" void func_ov129_020bf8f0(u8 *self)
+{
+	for (Unk_ov129_Obj *obj = *(Unk_ov129_Obj **)(self + 0x108); obj != 0; obj = obj->next) {
+		obj->v2();
+	}
+}
+
+extern "C" void func_ov129_020bf920(s32 self)
+{
+	for (Unk_ov129_Obj *obj = *(Unk_ov129_Obj **)((u8 *)self + 0x108); obj != 0; obj = obj->next) {
+		obj->v1();
+	}
+}
+
+extern "C" void func_ov129_020c1338(u8 *, u32, s32);
+extern "C" void func_ov129_020c1370(u8 *, u32, s32);
+
+extern "C" void func_ov129_020c13d0(u8 *self)
+{
+	self[0x8d] = 1;
+	func_ov129_020c1338(self, 0xa, -1);
+	func_ov129_020c1370(self, 1, -1);
+}
+
+extern "C" void func_ov129_020c2fcc(u8 *self, s16 value)
+{
+	*(s16 *)(self + 0x90) = value;
+	((Unk_ov129_020c17e4 *)self)->func_ov129_020c393c(0x1000);
+	*(Unk_ov129_020ba4b8::StateFunc *)(self + 0x94) = data_ov129_0211896c;
+}
+
+extern "C" void func_ov129_020b91cc(s32 arg0)
+{
+	if (data_ov129_021214c0 != 0) {
+		func_ov129_020bb650((u8 *)data_ov129_021214c0 + 0x80, arg0);
+	}
+}
+
+extern "C" void func_ov129_020b9ea4(MGScene *self, u32 arg)
+{
+	s32 line = *(volatile u16 *)0x4000006;
+
+	if (line > 185 && line <= 192) {
+		while (*(volatile u16 *)0x4000006 < 192) {
+		}
+	}
+	self->MGScene::postRender(arg);
+}
+
+extern "C" void func_ov129_020bc97c(u8 *self, s32 value, s32 index)
+{
+	data_ov129_021219c8[index] = (s32 *)self;
+	self[0x70] = index;
+	*(s32 *)(self + 0x58) = value;
+	*(s32 *)(self + 0x5c) = 0;
+	*(s32 *)(self + 0x48) = 0;
+	*(s32 *)(self + 0x4c) = 0;
+	*(s32 *)(self + 0x38) = 0;
+	*(s32 *)(self + 0x50) = 1;
+}
+
+extern "C" void func_ov129_020bd4a4(Unk_ov129_Entry10 *entries)
+{
+	func_ov129_020bd498((s32)entries);
+	for (s32 i = 0; i < 4; i++) {
+		entries[i]._0c = 0;
+		entries[i]._0a = 0;
+		entries[i]._0b = 0;
+	}
+}
+
+extern "C" void func_ov129_020c41e4(Unk_ov129_State *self)
+{
+	(self->*self->state)();
+}
+
+extern "C" void func_ov129_020c16fc(Unk_ov129_State *self)
+{
+	if (self->state == 0) {
+		return;
+	}
+	(self->*self->state)();
+}
+
+extern "C" void func_ov129_020b910c(void *self, s32 x, s32 y)
+{
+	s32 id = *(s32 *)((u8 *)self + 0x7c) < 0x14 ? 20 : 21;
+
+	func_ov127_02099dc8(data_ov129_0211bc44[id], x, y, -1, -1);
+}
+
+extern "C" void func_ov129_020c1338(u8 *self, u32 value, s32 index)
+{
+	if (index == -1) {
+		for (s32 i = 0; i < 4; i++) {
+			self[i * 0x20 + 0x21] = (u8)value;
+		}
+	} else {
+		self[index * 0x20 + 0x21] = value;
+	}
+}
+
+extern "C" void func_ov129_020c1370(u8 *self, u32 value, s32 index)
+{
+	if (index == -1) {
+		for (s32 i = 0; i < 4; i++) {
+			self[i * 0x20 + 0x23] = (u8)value;
+		}
+	} else {
+		self[index * 0x20 + 0x23] = value;
+	}
+}
+
+extern "C" void func_ov129_020bd14c(Unk_ov129_Entry10 *entries, s32 index)
+{
+	if (index != -1) {
+		entries[index]._0b = 1;
+		entries[index]._0c = 1;
+		return;
+	}
+	for (s32 i = 0; i < 4; i++) {
+		entries[i]._0b = 1;
+		entries[i]._0c = 1;
+	}
+}
+
+extern "C" void func_ov129_020bd18c(Unk_ov129_Entry10 *entries, s32 index)
+{
+	if (index != -1) {
+		entries[index]._08 = 0;
+		entries[index]._09 = 0;
+		return;
+	}
+	for (s32 i = 0; i < 4; i++) {
+		entries[i]._08 = 0;
+		entries[i]._09 = 0;
+	}
+}
+
+extern "C" void func_ov129_020bf950(Unk_ov129_List *self)
+{
+	for (s32 i = 0; i < self->count; i++) {
+		((Unk_ov129_Node *)self->values[i])->_14 = 0;
+	}
+	self->head = 0;
+}
+
+extern "C" void func_ov129_020bfa50(Unk_ov129_List *self, s32 base, s32 stride, s32 count)
+{
+	for (s32 i = 0; i < count; i++) {
+		self->values[i] = base;
+		base += stride;
+	}
+	self->count = count;
+	func_ov129_020bf950(self);
+}
+
+extern "C" void func_ov129_020bf864(void *self, const Vec2_32 *pos, u16 frame)
+{
+	Unk_ov129_Draw draw;
+
+	draw.pos.x = pos->x;
+	draw.pos.y = pos->y;
+	draw.frame = frame;
+	func_ov129_020bf9e4(self, &draw);
+}
+
+extern "C" void func_ov129_020c0b14(void *ptr)
+{
+	u8 *self = (u8 *)ptr;
+
+	for (s32 i = 0; i < 4; i++) {
+		self[i * 0x14 + 0x27] = 0;
+		self[i * 0x14 + 0x28] = 0;
+		*(s16 *)(self + i * 0x14 + 0x20) = 0;
+		*(s16 *)(self + i * 0x18 + 0x70) = 0;
+	}
+	*(s32 *)(self + 0x8) = 0;
+	*(s32 *)(self + 0xc) = 0;
+}
+
+extern "C" void func_ov129_020c1a78(u8 *self)
+{
+	s32 x = *(s32 *)(self + 0x28);
+
+	if (x < -0x150000 || x > 0x150000) {
+		*(s32 *)(self + 0x48) = 0;
+		func_ov129_020c30a4(self);
+	}
+}
+
+extern "C" void func_ov129_020c90f8(u8 *self)
+{
+	*(s32 *)(self + 0x358) = 0;
+	*(u32 *)(self + 0x64) = 0;
+	if (*(u32 *)(self + 0x64) > 9998) {
+		*(u32 *)(self + 0x64) = 9998;
+	}
+	func_ov129_020bd498((s32)(self + 0x36c));
+	func_ov129_020c8630(self);
+}
+
+extern "C" bool func_ov129_020b936c(s32 self)
+{
+	if (!((MGScene *)self)->MGScene::preRender()) {
+		return false;
+	}
+	func_ov127_0209a3e4();
+	if (*(s32 *)((u8 *)self + 0xa8) == 0) {
+		func_ov129_020bb59c((u8 *)self + 0x80);
+		func_ov127_0209a3e4();
+	}
+	func_ov127_0209c96c();
+	return true;
+}
+
+extern "C" bool func_ov129_020b9a24(u8 *self)
+{
+	if (!func_ov129_020b93b8(self)) {
+		return false;
+	}
+	if (FrameCounter & 1) {
+		func_02022c3c(self + 0x188);
+	}
+	return true;
+}
+
+extern "C" bool func_ov129_020b9f04(u8 *self)
+{
+	if (!func_ov129_020b93b8(self)) {
+		return false;
+	}
+	if (FrameCounter & 1) {
+		func_02022c3c(self + 0x708);
+	}
+	return true;
+}
+
+
+// more minigame helpers
+struct Ns3dModelData;
+
+namespace Nitro {
+void func_020580c4(u32, s16, s16, s16);
+void func_0205a010(Ns3dModelData *, u32);
+void func_02059fd0(Ns3dModelData *, u32);
+} // namespace Nitro
+
+struct Unk_ov129_Virt {
+	virtual void v0();
+	virtual void v1();
+	virtual Vec2_32 v2();
+	virtual void v3(Vec2_32 pos, s16 a, s16 b);
+	virtual Vec2_32 v4();
+	virtual void v5();
+	virtual void v6();
+	virtual void v7();
+	virtual void v8();
+	virtual void v9();
+	virtual void v10();
+	virtual void v11();
+	virtual void v12();
+	virtual void v13();
+	virtual void v14();
+	virtual void v15();
+	virtual void v16();
+	virtual void v17();
+	virtual void v18();
+	virtual void v19();
+	virtual bool v20(s32);
+};
+
+struct Unk_ov129_Draw2 {
+	Vec2_32 pos;
+	s16 a;
+	s16 b;
+};
+
+class Unk_ov129_State8 {
+public:
+	u8 _pad_000[0x8];
+	void (Unk_ov129_State8::*state)();
+};
+
+class Unk_ov129_State10 {
+public:
+	u8 _pad_000[0x10];
+	void (Unk_ov129_State10::*state)();
+	u8 _pad_018[0x8];
+	s32 _020;
+};
+
+struct Unk_ov129_Item {
+	u8 _pad_000[0x344];
+	u8 _344;
+};
+
+struct Unk_ov129_Big118 {
+	u8 _pad_000[0x118];
+};
+
+struct Unk_ov129_Big148 {
+	u8 _pad_000[0x148];
+};
+
+extern s32 data_ov129_02121bc8;
+extern Unk_ov129_Item *data_ov129_02121bf0[];
+extern s32 data_ov129_02121bcc;
+extern s32 data_ov129_02121bd8;
+extern s32 data_ov129_021219e8;
+extern Unk_ov129_Big118 *data_ov129_021219ec;
+extern s32 data_ov129_02121b04;
+extern Unk_ov129_Big148 *data_ov129_02121af4;
+extern s32 data_ov129_021219a8;
+extern s32 data_ov129_02118750;
+extern s32 data_ov129_02114fdc;
+extern "C" void data_ov010_021232a8(s32);
+extern "C" void func_ov129_020bbae8(Vec2_32 *, u8, s16, s32);
+extern "C" void func_ov129_020be0f4(void *);
+extern "C" void func_ov129_020c1968(void *);
+extern "C" void func_ov129_020c2790(void *);
+
+extern "C" void func_ov129_020bbbec(s32 *self)
+{
+	Vec2_32 v;
+
+	v.x = self[0x8 / 4];
+	v.y = self[0xc / 4];
+	func_ov129_020b9194(v.x >> 12, v.y >> 12, -1, -1);
+}
+
+extern "C" void func_ov129_020bfcb8(s32 arg0, s32 index, s32 value)
+{
+	u8 *self = (u8 *)arg0;
+	u8 *entry = self + index * 0x14;
+	u8 *other = self + index * 0x18;
+
+	entry[0x27] = 1;
+	entry[0x28] = 1;
+	entry[0x29] = value;
+	*(s16 *)(entry + 0x20) = 0;
+	other[0x77] = 1;
+	other[0x78] = 1;
+	other[0x79] = value;
+	*(s16 *)(other + 0x72) = 0;
+}
+
+extern "C" void func_ov129_020c0108(u8 *self)
+{
+	for (s32 i = 0; i < 4; i++) {
+		if (data_02088854[i] & 2) {
+			*(s32 *)(self + i * 0x14 + 0x1c) = 0xa4000;
+			*(s32 *)(self + i * 0x18 + 0x6c) = 0xb4000;
+		}
+	}
+}
+
+extern "C" void func_ov129_020c02d4(u8 *self, s32 index)
+{
+	if (index == -1) {
+		for (s32 i = 0; i < 4; i++) {
+			self[i * 0x14 + 0x27] = 0;
+			self[i * 0x14 + 0x28] = 0;
+		}
+	} else {
+		self[index * 0x14 + 0x27] = 0;
+		self[index * 0x14 + 0x28] = 0;
+	}
+}
+
+extern "C" void func_ov129_020bd100(Unk_ov129_Entry10 *entries, s32 index)
+{
+	if (index != -1) {
+		entries[index]._0b = 1;
+		entries[index]._0c = 2;
+		return;
+	}
+	for (s32 i = 0; i < 4; i++) {
+		entries[i]._0b = 1;
+		entries[i]._0c = 2;
+	}
+}
+
+extern "C" void func_ov129_020bf8a4(Unk_ov129_Virt *self, const Unk_ov129_Draw2 *draw)
+{
+	self->v3(draw->pos, draw->a, 0);
+}
+
+extern "C" void func_ov129_020bbea0(Unk_ov129_Virt *self, const Unk_ov129_Draw2 *draw)
+{
+	self->v3(draw->pos, draw->a, draw->b);
+}
+
+extern "C" void func_ov129_020c58e4()
+{
+	for (s32 i = 0; i < data_ov129_02121bc8; i++) {
+		if (data_ov129_02121bf0[i]->_344 != 0) {
+			func_ov129_020c41e4((Unk_ov129_State *)data_ov129_02121bf0[i]);
+		}
+	}
+}
+
+extern "C" void func_ov129_020c5930()
+{
+	for (s32 i = 0; i < data_ov129_02121bc8; i++) {
+		data_ov129_02121bf0[i]->_344 = 0;
+	}
+	data_ov129_02121bcc = 0;
+	data_ov129_02121bd8 = 0;
+}
+
+extern "C" void func_ov129_020bd60c()
+{
+	for (s32 i = 0; i < data_ov129_021219e8; i++) {
+		func_ov129_020be0f4(&data_ov129_021219ec[i]);
+	}
+}
+
+extern "C" void func_ov129_020c3820()
+{
+	for (s32 i = 0; i < data_ov129_02121b04; i++) {
+		func_ov129_020c1968(&data_ov129_02121af4[i]);
+	}
+}
+
+extern "C" void func_ov129_020be0a4(u8 *self)
+{
+	MTX::setTranslation(Game_modelMatrix, *(s32 *)(self + 0x1c), *(s32 *)(self + 0x20), *(s32 *)(self + 0x24));
+	MTX::rotateY(Game_modelMatrix, *(s16 *)(self + 0x3e));
+	*(Mat4x3 *)(self + 0xc4) = Game_modelMatrix;
+}
+
+extern "C" void func_ov129_020c190c(u8 *self)
+{
+	MTX::setTranslation(Game_modelMatrix, *(s32 *)(self + 0x24), *(s32 *)(self + 0x28), *(s32 *)(self + 0x2c));
+	MTX::rotateY(Game_modelMatrix, *(s16 *)(self + 0x76));
+	MTX::rotateZ(Game_modelMatrix, *(s16 *)(self + 0x78));
+	*(Mat4x3 *)(self + 0xfc) = Game_modelMatrix;
+}
+
+extern "C" void func_ov129_020c1894(u8 *self)
+{
+	if (*(s16 *)(self + 0x92) == 0) {
+		return;
+	}
+	Nitro::func_0205a010(*(Ns3dModelData **)(self + 0xf4), 0x7fff);
+	Nitro::func_02059fd0(*(Ns3dModelData **)(self + 0xf4), 0x43ff);
+	((Unk_ov129_Virt *)(self + 0x9c))->v3(*(Vec2_32 *)&data_ov129_02114fdc, 0, 0);
+}
+
+extern "C" void func_ov129_020c3048(u8 *self)
+{
+	s32 speed = *(s32 *)(self + 0x24);
+	s32 id;
+
+	if ((speed > 0 && data_020887f0 == 0) || (speed <= 0 && data_020887f0 == 1)) {
+		id = 0xdb;
+	} else {
+		id = 0xda;
+	}
+	data_ov010_021232a8(id);
+}
+
+extern "C" void func_ov129_020b99a4(s32 self, u32 reason)
+{
+	if (reason == 2) {
+		Nitro::func_020580c4(0, 0, -0xb50, -0xb50);
+		Nitro::func_020580b0(0, 0x7fff);
+	}
+	((Unk_ov129_020b94d0 *)self)->func_ov129_020b94d0(reason);
+}
+
+extern "C" bool func_ov129_020bfab8(u8 *self)
+{
+	s16 value = *(s16 *)(self + 0x70);
+
+	for (s32 i = 1; i < 4; i++) {
+		if (data_02088854[i] & 2) {
+			if (value != *(s16 *)(self + i * 0x18 + 0x70)) {
+				return false;
+			}
+		}
+	}
+	return true;
+}
+
+extern "C" void func_ov129_020bfd78(s32 self, s32 index, s32 amount)
+{
+	s16 *value = (s16 *)(self + 0x70 + index * 0x18);
+
+	*value -= amount;
+	if (*(u8 *)(self + 0xfa) == 0) {
+		if (*value < 0) {
+			*value = 0;
+		}
+	} else if (*value < -99) {
+		*value = -99;
+	}
+}
+
+extern "C" void func_ov129_020bfdd8(s32 self, s32 index, s32 amount)
+{
+	s16 *value = (s16 *)(self + 0x70 + index * 0x18);
+	s32 limit;
+
+	*value += amount;
+	switch (*(u8 *)(self + index * 0x18 + 0x7b)) {
+	case 1:
+		limit = 99999;
+		break;
+	case 2:
+		limit = 99999;
+		break;
+	default:
+		limit = 9999;
+		break;
+	}
+	if (*value >= limit) {
+		*value = limit;
+	}
+}
+
+extern "C" void func_ov129_020c03d4(s32 player, s32 amount)
+{
+	if (data_ov129_02121ad8 != 0 && (data_02088854[player] & 2)) {
+		func_ov129_020bfd78(data_ov129_02121ad8, player, amount);
+	}
+}
+
+extern "C" void func_ov129_020c0428(s32 player, s32 amount)
+{
+	if (data_ov129_02121ad8 != 0 && (data_02088854[player] & 2)) {
+		func_ov129_020bfdd8(data_ov129_02121ad8, player, amount);
+	}
+}
+
+extern "C" void func_ov129_020bb59c(void *ptr)
+{
+	Unk_ov129_State10 *self = (Unk_ov129_State10 *)ptr;
+
+	if (self->_020 != -1 && self->state != 0) {
+		(self->*self->state)();
+	}
+}
+
+extern "C" void func_ov129_020bb5f4(Unk_ov129_State8 *self)
+{
+	if (*(s32 *)((u8 *)self + 0x20) == -1) {
+		return;
+	}
+	func_02043464((s32 *)((u8 *)self + 0x24), 0, 1);
+	if (self->state != 0) {
+		(self->*self->state)();
+	}
+}
+
+extern "C" bool func_ov129_020ba500(u8 *self)
+{
+	if (*(s32 *)(self + 0x30) == 0) {
+		if (data_ov129_021214c0 != 0 && ((Unk_ov129_Virt *)data_ov129_021214c0)->v20(*(s32 *)(self + 0x20))) {
+			*(s32 *)(self + 0x30) = 1;
+			return true;
+		}
+		return false;
+	}
+	return true;
+}
+
+extern "C" void func_ov129_020bc1c4(s32 *self, s32 step)
+{
+	func_02043464(self + 0x5c / 4, 9999, step);
+	func_02043464(&data_ov129_021219b0, 9999, step);
+	if (self[0x5c / 4] > data_ov129_021219a8) {
+		data_ov129_021219a8 = self[0x5c / 4];
+	}
+}
+
+extern "C" void func_ov129_020bcec4(s32 *self, const Vec2_32 *target, s32 frames)
+{
+	self[0x14 / 4] = target->x;
+	self[0x18 / 4] = target->y;
+	self[0x40 / 4] = frames;
+
+	s32 count = self[0x40 / 4];
+	s32 y = (self[0x18 / 4] - self[0xc / 4]) / count;
+	self[0x20 / 4] = (self[0x14 / 4] - self[0x8 / 4]) / count;
+	self[0x24 / 4] = y;
+}
+
+extern "C" s32 func_ov129_020c0680(u8 *self, s32 index)
+{
+	if (self[0xf9] == 0) {
+		return *(s32 *)(self + 0xc) + *(s32 *)(self + index * 0x18 + 0x6c);
+	}
+
+	s32 offset = func_ov127_02099ae0();
+	return *(s32 *)(self + 0xc) + *(s32 *)(self + index * 0x18 + 0x6c) + 0xc0000 + (offset << 12);
+}
+
+extern "C" Vec2_32 func_ov129_020bbef0(s32 index)
+{
+	Vec2_32 v = ((Unk_ov129_Virt *)data_ov129_021219c8[index])->v4();
+
+	if (((s32 *)data_ov129_021219c8[index])[0x68 / 4] == 1) {
+		v.y -= (func_ov127_02099ae0() << 12) + 0xc0000;
+	}
+	return v;
+}
+
+extern "C" Vec2_32 func_ov129_020bbf50(s32 index)
+{
+	Vec2_32 v = ((Unk_ov129_Virt *)data_ov129_021219c8[index])->v2();
+
+	if (((s32 *)data_ov129_021219c8[index])[0x68 / 4] == 1) {
+		v.y -= (func_ov127_02099ae0() << 12) + 0xc0000;
+	}
+	return v;
+}
+
+extern "C" void func_ov129_020bc0ac(u8 *self, s32 amount)
+{
+	if (amount > *(s32 *)(self + 0x58)) {
+		amount = *(s32 *)(self + 0x58);
+	}
+
+	{
+		Vec2_32 pos = ((Unk_ov129_Virt *)self)->v2();
+		func_ov129_020bbae8(&pos, self[0x70], amount, *(s32 *)(self + 0x68));
+	}
+	*(s32 *)(self + 0x58) -= amount;
+}
+
+extern "C" s32 func_ov129_020c61c8(void *self, s32 y)
+{
+	switch (y) {
+	case 32:
+		return 0;
+	case 96:
+		return 1;
+	case 160:
+		return 2;
+	case 224:
+		return 3;
+	}
+	return -1;
+}
+
+extern "C" void func_ov129_020bf31c(u8 *self)
+{
+	if (!func_0204354c((s16 *)(self + 0x44), 0, 1)) {
+		*(s32 *)(self + 0x20) = 0;
+		return;
+	}
+	self[0x47] = 1;
+	*(s32 *)(self + 0x20) = 0;
+	*(s32 *)(self + 0x2c) <<= 1;
+	*(s32 *)(self + 0x30) = data_ov129_02118750;
+	*(s16 *)(self + 0x14) = 0;
+	((Unk_ov129_020bde34 *)self)->func_ov129_020befc0();
+}
+
+extern "C" void func_ov129_020c2f70(u8 *self)
+{
+	if (!func_0204354c((s16 *)(self + 0x90), 0, 1)) {
+		*(s32 *)(self + 0x28) = 0;
+		return;
+	}
+	*(s32 *)(self + 0x28) = 0;
+	*(s32 *)(self + 0x34) = *(s32 *)(self + 0x24);
+	*(s32 *)(self + 0x38) = *(s32 *)(self + 0x28);
+	*(s32 *)(self + 0x3c) = *(s32 *)(self + 0x2c);
+	*(s16 *)(self + 0x92) = 1;
+	func_ov129_020c2790(self);
+}
+
+// per player setters and state checks
+extern s32 *data_ov129_02121a34;
+extern s32 data_ov129_02121a08;
+extern s32 data_ov129_02121b0c;
+extern s32 data_ov129_02121b00;
+extern Unk_ov129_Big148 *data_ov129_02121bdc[];
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_02118818;
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_0211894c;
+extern "C" void func_ov129_020c1ab4(void *);
+extern "C" bool func_ov129_020c3130(void *);
+extern "C" void func_ov129_020bbb7c(s32, Vec2_32 *, u8, s16);
+
+#define UNK_OV129_SET_PAIR(name, stride, valueOffset, byteOffset, ownOffset)    \
+	extern "C" void name(u8 *self, s32 value, u32 kind, s32 player)         \
+	{                                                                       \
+		if (player == -1) {                                             \
+			for (s32 i = 0; i < 4; i++) {                           \
+				*(s32 *)(self + i * stride + valueOffset) = value; \
+				self[i * stride + byteOffset] = (u8)kind;       \
+				if (i == data_020887f0) {                       \
+					*(s32 *)(self + ownOffset) = value;     \
+				}                                               \
+			}                                                       \
+		} else {                                                        \
+			*(s32 *)(self + player * stride + valueOffset) = value; \
+			self[player * stride + byteOffset] = kind;              \
+			if (player == data_020887f0) {                          \
+				*(s32 *)(self + ownOffset) = value;             \
+			}                                                       \
+		}                                                               \
+	}
+
+UNK_OV129_SET_PAIR(func_ov129_020c04c0, 0x18, 0x6c, 0x75, 0xe0)
+UNK_OV129_SET_PAIR(func_ov129_020c0530, 0x14, 0x1c, 0x25, 0xd8)
+UNK_OV129_SET_PAIR(func_ov129_020c05a0, 0x18, 0x68, 0x75, 0xdc)
+UNK_OV129_SET_PAIR(func_ov129_020c0610, 0x14, 0x18, 0x25, 0xd4)
+
+extern "C" void func_ov129_020c022c(u8 *self, s32 value, s32 player)
+{
+	if (player == -1) {
+		for (s32 i = 0; i < 4; i++) {
+			self[i * 0x18 + 0x7a] = value;
+			if (i == data_020887f0) {
+				*(s32 *)(self + 0xe4) = value;
+			}
+		}
+	} else {
+		self[player * 0x18 + 0x7a] = value;
+		if (player == data_020887f0) {
+			*(s32 *)(self + 0xe4) = value;
+		}
+	}
+}
+
+extern "C" void func_ov129_020bfd00(s32 arg0, s32 player)
+{
+	u8 *self = (u8 *)arg0;
+	if (player == -1) {
+		for (s32 i = 0; i < 4; i++) {
+			self[i * 0x18 + 0x74] = 0;
+			if (i == data_020887f0) {
+				self[0xec] = 0;
+			}
+		}
+	} else {
+		self[player * 0x18 + 0x74] = 0;
+		if (player == data_020887f0) {
+			self[0xec] = 0;
+		}
+	}
+}
+
+extern "C" void func_ov129_020bd1cc(Unk_ov129_Entry10 *entries, s32 player)
+{
+	if (player != -1) {
+		if (data_02088854[player] & 2) {
+			entries[player]._08 = 1;
+			entries[player]._09 = 1;
+		}
+		return;
+	}
+	for (s32 i = 0; i < 4; i++) {
+		if (data_02088854[i] & 2) {
+			if (i != data_020887f0) {
+				entries[i]._08 = 1;
+				entries[i]._09 = 1;
+			}
+		}
+	}
+}
+
+extern "C" void func_ov129_020c3488()
+{
+	data_ov129_02121b0c = 1;
+	for (s32 i = 0; i < data_ov129_02121b04; i++) {
+		func_ov129_020c1ab4(&data_ov129_02121af4[i]);
+		func_ov129_020c190c((u8 *)&data_ov129_02121af4[i]);
+	}
+}
+
+struct Unk_ov129_Screen {
+	u8 _pad_000[0x2a0];
+	s32 _2a0;
+	u8 _pad_2a4[0xa8];
+	u8 _34c[4];
+};
+
+extern "C" void func_ov129_020c83d0(Unk_ov129_Screen *self)
+{
+	if (self->_34c[self->_2a0] == 1) {
+		if (self->_34c[data_020887f0] == 1) {
+			func_ov129_020c83ac();
+		} else {
+			func_ov129_020c8388();
+		}
+	} else {
+		if (self->_34c[data_020887f0] == 1) {
+			func_ov129_020c8388();
+		} else {
+			func_ov129_020c83ac();
+		}
+	}
+}
+
+extern "C" void func_ov129_020c8490(Unk_ov129_Screen *self)
+{
+	if (self->_34c[self->_2a0] == 1) {
+		if (self->_34c[data_020887f0] == 1) {
+			func_ov129_020c8470();
+		} else {
+			func_ov129_020c8450();
+		}
+	} else {
+		if (self->_34c[data_020887f0] == 1) {
+			func_ov129_020c8450();
+		} else {
+			func_ov129_020c8470();
+		}
+	}
+}
+
+extern "C" bool func_ov129_020bdb28()
+{
+	for (s32 i = 0; i < data_ov129_021219e8; i++) {
+		if (*(Unk_ov129_020ba4b8::StateFunc *)((u8 *)&data_ov129_021219ec[i] + 0x4c) != data_ov129_02118818) {
+			return false;
+		}
+	}
+	return true;
+}
+
+extern "C" bool func_ov129_020c3400()
+{
+	for (s32 i = 0; i < data_ov129_02121b04; i++) {
+		if (*(Unk_ov129_020ba4b8::StateFunc *)((u8 *)&data_ov129_02121af4[i] + 0x94) != data_ov129_0211894c) {
+			return false;
+		}
+	}
+	return true;
+}
+
+extern "C" bool func_ov129_020c3a2c(Unk_ov129_Big148 *objects, s32 count)
+{
+	data_ov129_02121b04 = count;
+	data_ov129_02121b00 = count;
+	data_ov129_02121af4 = objects;
+	for (s32 i = 0; i < data_ov129_02121b04; i++) {
+		if (!func_ov129_020c3130(&data_ov129_02121af4[i])) {
+			return false;
+		}
+		if (i < 5) {
+			data_ov129_02121bdc[i] = &data_ov129_02121af4[i];
+		}
+	}
+	return true;
+}
+
+extern "C" void func_ov129_020bbae8(Vec2_32 *pos, u8 player, s16 amount, s32 mode)
+{
+	if (mode == 1) {
+		pos->y -= (func_ov127_02099ae0() + 0xc0) << 12;
+	}
+
+	Vec2_32 v;
+	v.x = pos->x;
+	v.y = pos->y;
+	func_ov129_020bbb7c(data_ov129_021219ac, &v, player, amount);
+	*(s32 *)(data_ov129_021219ac + 0x10c) = amount + 0x20;
+	data_ov010_021232a8(0x112);
+}
+
+extern "C" void func_ov129_020bba58(Vec2_32 *pos, u8 player, s16 amount, s32 mode)
+{
+	if (mode == 1) {
+		pos->y -= (func_ov127_02099ae0() + 0xc0) << 12;
+	}
+
+	Vec2_32 v;
+	v.x = pos->x;
+	v.y = pos->y;
+	func_ov129_020bbb7c(data_ov129_021219ac, &v, player, -amount);
+	*(s32 *)(data_ov129_021219ac + 0x10c) = 0x21;
+}
+
+extern "C" void func_ov129_020bee8c(u8 *self)
+{
+	if (*(Ns3dAnimationData **)(self + 0x104) == Ns_3dGetAnimation((Ns3dFileHeader *)data_ov129_02121a34[1], 0)) {
+		FrameCtrl *frame = (FrameCtrl *)(self + 0xf4);
+
+		if (frame->passing(12) || frame->passing(24)) {
+			func_ov129_020b9ca8(0x144, *(s32 *)(self + 0x1c));
+		}
+	}
+	if (*(s32 *)(self + 0x20) > 0x180000) {
+		*(s32 *)(self + 0x30) = 0;
+		data_ov129_02121a08++;
+		((Unk_ov129_020bde34 *)self)->func_ov129_020bf3ac();
+	}
+}
+
+// small leaf helpers
+class Unk_Leaf {
+public:
+	typedef void (Unk_Leaf::*Func)();
+};
+
+extern Unk_Leaf::Func data_ov129_021187e8;
+extern Unk_Leaf::Func data_ov129_021187d8;
+extern Unk_Leaf::Func data_ov129_021188e4;
+
+extern "C" void func_ov129_020bf300(u8 *self)
+{
+	*(Unk_Leaf::Func *)(self + 0x4c) = data_ov129_021187e8;
+}
+
+extern "C" void func_ov129_020bf380(u8 *self, s32 a1)
+{
+	*(u16 *)(self + 0x44) = a1;
+	*(Unk_Leaf::Func *)(self + 0x4c) = data_ov129_021187d8;
+}
+
+extern "C" void func_ov129_020c13b4(u8 *self)
+{
+	*(Unk_Leaf::Func *)self = data_ov129_021188e4;
+}
+
+// small wrappers
+extern "C" void func_0200e7b8(s32, s32);
+extern "C" void func_ov129_020b9c18(u8 *self);
+extern "C" void func_ov129_020bb550(u8 *self);
+
+extern "C" void func_ov129_020b9c18(u8 *self)
+{
+	data_ov010_02123200((s32)(self + 0x80000));
+}
+
+extern "C" bool func_ov129_020b9ca8(s32 p0, s32 p1)
+{
+	u8 *self = (u8 *)p0;
+	s32 a1 = (s32)p1;
+	data_ov010_02123270((s32)self, (s32)a1 + 0x80000);
+}
+
+extern "C" void func_ov129_020bb550(u8 *self)
+{
+	*(s32 *)(self + 0x2c) = 0;
+	func_0200e7b8(0, 0);
 }

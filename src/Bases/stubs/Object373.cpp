@@ -91,3 +91,14 @@ void *Object373::create()
 
 // 0x0211b3cc
 ObjectProfile Object373_Profile = { Object373::create, 373, 373 };
+
+// small wrappers
+extern "C" void func_ov129_020bcec4(s32, s32, s32);
+extern "C" void func_ov129_02102a48(s32, s32, s32);
+extern "C" void func_ov129_02102c3c(u8 *self);
+
+extern "C" void func_ov129_02102c3c(u8 *self)
+{
+	func_ov129_020bcec4((s32)self, (s32)(self + 0x68), 0x10);
+	func_ov129_02102a48((s32)self, (s32)(self + 0x74), 0x10);
+}

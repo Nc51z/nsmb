@@ -517,3 +517,20 @@ void Object350::func_ov128_020e7220()
 		this->_2d84 = 0x20;
 	}
 }
+
+// small wrappers
+extern "C" void data_ov010_021232a8(s32, s32, s32);
+extern "C" void func_ov128_020e65a4(u8 *self);
+
+extern "C" void func_ov128_020e65a4(u8 *self)
+{
+	*(u8 *)(self + 0x2564) = 1;
+	*(s32 *)(self + 0x2554) = 0;
+	*(s32 *)(self + 0x2558) = 0;
+	*(s32 *)(self + 0x255c) = 0;
+	*(s32 *)(self + 0x2560) = 0;
+	*(u8 *)(self + 0x2566) = 0;
+	*(u8 *)(self + 0x2567) = 0;
+	*(u8 *)(self + 0x2565) = 0;
+	data_ov010_021232a8(0x180, (s32)(self + 0x2000), 0);
+}

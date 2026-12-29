@@ -507,3 +507,16 @@ void *Object370::create()
 
 // 0x0211ab44
 ObjectProfile Object370_Profile = { Object370::create, 370, 370 };
+
+// small wrappers
+extern "C" void data_ov010_021232bc(s32, s32, s32, s32);
+extern "C" void func_ov129_020f55a0(u8 *self);
+
+extern "C" void func_ov129_020f55a0(u8 *self)
+{
+	*(u8 *)(self + 0x14c0) = 1;
+	*(u8 *)(self + 0x14c1) = 1;
+	*(u16 *)(self + 0x14be) = 3;
+	*(u16 *)(self + 0x14bc) = 0;
+	data_ov010_021232bc(0x16, 0, (s32)(self + 0x1400), 1);
+}

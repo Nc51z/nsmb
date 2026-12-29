@@ -44,3 +44,50 @@ void *Object383::create()
 
 // 0x0211a78c
 ObjectProfile Object383_Profile = { Object383::create, 383, 383 };
+
+// small leaf helpers
+class Unk_Leaf {
+public:
+	typedef void (Unk_Leaf::*Func)();
+};
+
+extern Unk_Leaf::Func data_ov129_0211a744;
+extern Unk_Leaf::Func data_ov129_0211a74c;
+extern Unk_Leaf::Func data_ov129_0211a754;
+extern Unk_Leaf::Func data_ov129_0211a75c;
+extern Unk_Leaf::Func data_ov129_0211a764;
+
+extern "C" void func_ov129_020eff58(u8 *self)
+{
+	*(Unk_Leaf::Func *)(self + 0x97c) = data_ov129_0211a744;
+}
+
+extern "C" void func_ov129_020f00a4(u8 *self)
+{
+	*(u16 *)(self + 0x35ea) = 0x3c;
+	*(Unk_Leaf::Func *)(self + 0x97c) = data_ov129_0211a74c;
+}
+
+extern "C" void func_ov129_020f01a4(u8 *self)
+{
+	*(u16 *)(self + 0x35ea) = 4;
+	*(Unk_Leaf::Func *)(self + 0x97c) = data_ov129_0211a754;
+}
+
+extern "C" void func_ov129_020f0544(u8 *self)
+{
+	*(u16 *)(self + 0x35ee) = 0;
+	*(Unk_Leaf::Func *)(self + 0x97c) = data_ov129_0211a75c;
+}
+
+extern "C" void func_ov129_020f077c(u8 *self)
+{
+	*(s32 *)(self + 0x35d8) = 0x3c;
+	*(s32 *)(self + 0x35e0) = 6;
+	*(s32 *)(self + 0x35e4) = 0x14;
+	*(s32 *)(self + 0x35dc) = 4;
+	*(u16 *)(self + 0x35ea) = 0x1e;
+	*(s32 *)(self + 0x35d0) = 0x70000;
+	*(s32 *)(self + 0x35d4) = -0x30000;
+	*(Unk_Leaf::Func *)(self + 0x97c) = data_ov129_0211a764;
+}

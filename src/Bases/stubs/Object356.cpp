@@ -35,3 +35,37 @@ void *Object356::create()
 
 // 0x02100938
 ObjectProfile Object356_Profile = { Object356::create, 356, 356 };
+
+// small leaf helpers
+class Unk_Leaf {
+public:
+	typedef void (Unk_Leaf::*Func)();
+};
+
+extern Unk_Leaf::Func data_ov128_0210091c;
+extern Unk_Leaf::Func data_ov128_021008ec;
+extern Unk_Leaf::Func data_ov128_02100904;
+
+extern "C" void func_ov128_020f34c4(u8 *self)
+{
+	*(s32 *)(self + 0x3c54) = 0x2c;
+	*(Unk_Leaf::Func *)(self + 0x3c60) = data_ov128_0210091c;
+}
+
+extern "C" void func_ov128_020f3560(u8 *self)
+{
+	*(u8 *)(self + 0xb2) = 0;
+	*(Unk_Leaf::Func *)(self + 0x3c60) = data_ov128_021008ec;
+	*(s32 *)(self + 0x3c50) = 0x3c;
+}
+
+extern "C" void func_ov128_020f39bc(u8 *self)
+{
+	*(s32 *)(self + 0x3c4c) = 0x708;
+	*(Unk_Leaf::Func *)(self + 0x3c60) = data_ov128_02100904;
+}
+
+extern "C" void func_ov128_020f43c0(u8 *self, s32 a1)
+{
+	*(s32 *)(self + 0x6b8) = a1;
+}

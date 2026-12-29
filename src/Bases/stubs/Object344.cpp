@@ -504,3 +504,20 @@ void *Object344::create()
 
 // 0x020fed84
 ObjectProfile Object344_Profile = { Object344::create, 344, 344 };
+
+// small wrappers
+extern "C" void data_ov010_021232a8(s32, s32, s32);
+extern "C" void func_ov128_020c8688(u8 *self);
+extern "C" void func_ov128_020c86a8(u8 *self);
+
+extern "C" void func_ov128_020c8688(u8 *self)
+{
+	*(u8 *)(self + 0x416c) = 3;
+	data_ov010_021232a8(0x166, (s32)(self + 0x4000), 3);
+}
+
+extern "C" void func_ov128_020c86a8(u8 *self)
+{
+	*(u8 *)(self + 0x416c) = 1;
+	data_ov010_021232a8(0x165, (s32)(self + 0x4000), 1);
+}

@@ -51,3 +51,24 @@ void *Object346::create()
 
 // 0x020ff3a8
 ObjectProfile Object346_Profile = { Object346::create, 346, 346 };
+
+// small leaf helpers
+class Unk_Leaf {
+public:
+	typedef void (Unk_Leaf::*Func)();
+};
+
+extern Unk_Leaf::Func data_ov128_020ff390;
+extern Unk_Leaf::Func data_ov128_020ff388;
+
+extern "C" void func_ov128_020d530c(u8 *self)
+{
+	*(u16 *)(self + 0x3cec) = 0x20;
+	*(Unk_Leaf::Func *)(self + 0x2eac) = data_ov128_020ff390;
+}
+
+extern "C" void func_ov128_020d54e4(u8 *self)
+{
+	*(u16 *)(self + 0x3cec) = 0xf0;
+	*(Unk_Leaf::Func *)(self + 0x2eac) = data_ov128_020ff388;
+}
