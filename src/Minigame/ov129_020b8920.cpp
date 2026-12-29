@@ -3384,3 +3384,108 @@ Unk_ov129_020c33b8::~Unk_ov129_020c33b8()
 	*(s32 *)&data_ov129_02121ae4 = 0;
 	*(s32 *)&data_ov129_02121adc = 0;
 }
+
+extern Unk_ov129_Thrown::StateFunc data_ov129_021188f4;
+extern Unk_ov129_Thrown::StateFunc data_ov129_02118904;
+extern Unk_ov129_Thrown::StateFunc data_ov129_02118944;
+extern u8 data_02088804;
+extern "C" bool _ZN7MGScene9preUpdateEv(void *);
+extern "C" bool func_ov130_02122d78();
+extern "C" void func_ov130_02122d28();
+extern "C" void func_ov127_0209a468();
+extern "C" void func_ov127_0209c9ac();
+
+class Unk_ov129_Ready {
+public:
+	virtual void v00();
+	virtual void v04();
+	virtual void v08();
+	virtual void v0c();
+	virtual void v10();
+	virtual bool isReady();
+};
+
+extern "C" bool func_ov129_020b93b8(u8 *self)
+{
+	if (!_ZN7MGScene9preUpdateEv(self)) {
+		return false;
+	}
+	if (data_ov129_021218d8 != 0 && !func_ov130_02122d78()) {
+		func_ov130_02122d28();
+		data_ov129_021218d8 = 0;
+	}
+	if (*(s32 *)(self + 0xa8) == 0) {
+		func_ov127_0209a468();
+		func_ov129_020bb5f4((Unk_ov129_State8 *)(self + 0x80));
+	}
+	func_ov127_0209c9ac();
+	if (*(s32 *)(self + 0x68) == 0) {
+		if (!(*(Unk_ov129_Ready **)data_0208b614)->isReady()) {
+			return false;
+		}
+	}
+	if (++*(s32 *)(self + 0x7c) >= 40) {
+		*(s32 *)(self + 0x7c) = 0;
+	}
+	for (s32 i = 0; i < 4; i++) {
+		if (data_02088854[i] & 2) {
+			if (func_02043464(&data_ov129_021183a0[i], data_02088804, 1)) {
+				data_ov129_021183a0[i] = 0;
+			}
+		}
+	}
+	return true;
+}
+
+extern "C" void func_ov129_020ba558(u8 *self)
+{
+	s32 *game = data_ov129_021214c0;
+
+	if (func_ov129_020bb58c(self)) {
+		func_ov127_020996ac(0x2f);
+		func_ov127_02098c8c(game, *(s32 *)(self + 0x20));
+		*(s32 *)(self + 0x24) = 0;
+		*(s32 *)(self + 0x20) = -1;
+		*(s32 *)(self + 0x28) = 0;
+		((Unk_ov129_020ba4b8 *)self)->func_ov129_020bb4d8();
+		func_ov129_020bb550(self);
+		return;
+	}
+	if (*(s32 *)(self + 0x24) != 0) {
+		return;
+	}
+	if (!func_ov129_020ba500(self)) {
+		return;
+	}
+	if (!func_ov129_020bb568((Unk_ov129_020ba4b8 *)self)) {
+		return;
+	}
+	func_ov127_020996ac(0x2f);
+	func_ov127_02098c8c(game, *(s32 *)(self + 0x20));
+	*(s32 *)(self + 0x24) = 0;
+	*(s32 *)(self + 0x20) = -1;
+	*(s32 *)(self + 0x28) = 0;
+	((Unk_ov129_020ba4b8 *)self)->func_ov129_020bb4d8();
+	func_ov129_020bb550(self);
+}
+
+extern "C" void func_ov129_020c1ab4(void *ptr)
+{
+	Unk_ov129_Thrown *self = (Unk_ov129_Thrown *)ptr;
+
+	if (!(self->state != data_ov129_021188f4)) {
+		return;
+	}
+	if (!(self->state != data_ov129_02118904)) {
+		func_ov129_020c30a4(self);
+		return;
+	}
+	*(s32 *)((u8 *)self + 0x50) = -0x4800;
+	*(s32 *)((u8 *)self + 0x68) = 0x100;
+	*(s32 *)((u8 *)self + 0x44) = 0;
+	*(s32 *)((u8 *)self + 0x48) = 0x2000;
+	((Unk_ov129_020c17e4 *)self)->func_ov129_020c3020(0x155, *(u32 *)((u8 *)self + 0x24));
+	((Unk_ov130_021253f8 *)((u8 *)self + 0x9c))->setAnimation(data_ov129_02121ae4, 0, 0, 0x800, 0);
+	*(s32 *)((u8 *)self + 0x130) = 0;
+	self->state = data_ov129_02118944;
+}
