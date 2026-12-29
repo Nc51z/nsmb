@@ -2181,11 +2181,11 @@ Unk_ov129_020c33b8::Unk_ov129_020c33b8()
 {
 }
 
-extern "C" void func_ov129_020bb568(Unk_ov129_020ba4b8 *self)
+extern "C" bool func_ov129_020bb568(Unk_ov129_020ba4b8 *self)
 {
 	self->_02c = 1;
 	func_0200e7c4(0, 1);
-	func_ov129_020bb58c(self);
+	return func_ov129_020bb58c(self);
 }
 
 extern "C" void func_ov129_020b9f48(s32 self, s32 reason)
@@ -3058,6 +3058,8 @@ extern Unk_ov129_Cursor::StateFunc data_ov129_02118788;
 extern Unk_ov129_Cursor::StateFunc data_ov129_021187b8;
 extern Unk_ov129_Cursor::StateFunc data_ov129_021187c0;
 extern Unk_ov129_Thrown::StateFunc data_ov129_0211893c;
+extern Unk_ov129_Thrown::StateFunc data_ov129_02118914;
+extern Unk_ov129_Thrown::StateFunc data_ov129_02118974;
 extern s32 data_ov129_02115038[];
 
 extern "C" void func_ov129_020be2c4(Unk_ov129_Cursor *self)
@@ -3198,4 +3200,112 @@ extern "C" void func_ov129_020c622c(Unk_ov129_Shuffle *self, s32 count)
 			round++;
 		}
 	} while (round < 2);
+}
+
+
+namespace Nitro
+{
+void func_020611b4();
+void func_02061474(u32);
+void func_0206134c(u32);
+void func_020611c8();
+}
+
+extern "C" bool func_ov129_020c17e4(Unk_ov129_Thrown *self)
+{
+	bool result = false;
+
+	if (self->state != data_ov129_02118914) {
+		if (self->state != data_ov129_02118974) {
+			result = true;
+		}
+	}
+	return result;
+}
+
+#define MG_POWCNT (*(vu16 *)0x4000304)
+#define MG_DISPCAPCNT (*(vu32 *)0x4000064)
+#define MG_DB_DISPCNT (*(vu32 *)0x4001000)
+#define MG_DB_BG2CNT (*(vu16 *)0x400100c)
+
+extern "C" void func_ov129_020ba3e8()
+{
+	MG_POWCNT |= 0x8000;
+	Nitro::func_020611b4();
+	GX_SetBankForSubBG(4);
+	Nitro::func_02061474(8);
+	MG_DISPCAPCNT = 0x80330010;
+	data_0208b590 &= ~0x10;
+	data_0208b590 |= 4;
+	MG_DB_DISPCNT = (MG_DB_DISPCNT & ~0x1f00) | (data_0208b590 << 8);
+	MG_DB_BG2CNT = (MG_DB_BG2CNT & 0x43) | 0x4284;
+	MG_DB_BG2CNT &= ~3;
+	MG_DB_BG2CNT &= ~0x40;
+}
+
+extern "C" void func_ov129_020ba358()
+{
+	MG_POWCNT &= ~0x8000;
+	Nitro::func_020611c8();
+	Nitro::func_0206134c(8);
+	Nitro::func_02061474(4);
+	MG_DISPCAPCNT = 0x80360010;
+	Nitro::func_02060d5c(5);
+	data_0208b590 |= 0x10;
+	data_0208b590 &= ~4;
+	MG_DB_DISPCNT = (MG_DB_DISPCNT & ~0x1f00) | (data_0208b590 << 8);
+}
+
+extern s32 data_ov130_02139600;
+extern MGSprite *data_ov129_0211d2d8[3];
+extern "C" void func_ov129_020b8924(s32, s32, s32, s32, s32, s32, s32);
+
+extern "C" void func_ov129_020b9018(s32 arg0, s32 x, s32 y, s32 arg3, s32 arg4)
+{
+	s32 kind = data_ov130_02139600 == 1 ? 5 : data_ov130_02139600 == 2 ? 7 : 3;
+	MGSprite *sprite;
+
+	switch (kind) {
+	case 3:
+		sprite = data_ov129_0211d2d8[0];
+		break;
+	case 5:
+		sprite = data_ov129_0211d2d8[1];
+		break;
+	case 7:
+	default:
+		sprite = data_ov129_0211d2d8[2];
+		break;
+	}
+	func_ov129_020b8924(x - 12, y + 7, arg0 + 1, arg3, arg4, 0, 50);
+	func_ov127_02099a00(sprite, x, y, arg3, arg4);
+}
+
+extern "C" void func_ov127_02098c8c(void *, s32);
+extern "C" void func_ov127_020996ac(s32);
+
+extern "C" void func_ov129_020bb218(u8 *self)
+{
+	s32 *game = data_ov129_021214c0;
+
+	if (func_ov129_020bb58c(self)) {
+		func_ov127_020996ac(0x2f);
+		func_ov127_02098c8c(game, *(s32 *)(self + 0x20));
+	} else {
+		if (*(s32 *)(self + 0x24) != 0) {
+			return;
+		}
+		if (!func_ov129_020ba500(self)) {
+			return;
+		}
+		if (!func_ov129_020bb568((Unk_ov129_020ba4b8 *)self)) {
+			return;
+		}
+		func_ov127_020996ac(0x2f);
+		func_ov127_02098c8c(game, *(s32 *)(self + 0x20));
+	}
+	*(s32 *)(self + 0x24) = 0;
+	*(s32 *)(self + 0x20) = -1;
+	*(s32 *)(self + 0x28) = 0;
+	func_ov129_020bb550(self);
 }
