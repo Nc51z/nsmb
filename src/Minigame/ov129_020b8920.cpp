@@ -14,6 +14,13 @@ extern "C" void func_ov129_020c4520(void *);
 extern "C" void func_ov129_020c4764(void *);
 extern "C" void func_ov129_020c94f0(void *, u32);
 
+struct Unk_ov129_Draw {
+	Vec2_32 pos;
+	u16 frame;
+	s16 _0e;
+};
+
+extern "C" void func_ov129_020bf9e4(void *, Unk_ov129_Draw *);
 extern Unk_ov129_020c3ab0::StateFunc data_ov129_021189c4;
 extern Unk_ov129_020c3ab0::StateFunc data_ov129_021189cc;
 extern Unk_ov129_020c3ab0::StateFunc data_ov129_021189d4;
@@ -1002,11 +1009,6 @@ struct Unk_ov129_List {
 	s32 head; // 0x108
 };
 
-struct Unk_ov129_Draw {
-	Vec2_32 pos;
-	u16 frame;
-};
-
 class Unk_ov129_State {
 public:
 	void (Unk_ov129_State::*state)();
@@ -1025,7 +1027,6 @@ extern "C" void func_02022c3c(void *);
 extern "C" void func_ov129_020bb650(void *, s32);
 extern "C" void func_ov129_020bb59c(void *);
 extern "C" bool func_ov129_020b93b8(u8 *);
-extern "C" void func_ov129_020bf9e4(void *, Unk_ov129_Draw *);
 extern "C" void func_ov129_020c30a4(void *);
 extern "C" void func_ov129_020c8630(void *);
 
@@ -1384,6 +1385,7 @@ extern Unk_ov129_Big148 *data_ov129_02121af4;
 extern s32 data_ov129_021219a8;
 extern s32 data_ov129_02118750;
 extern s32 data_ov129_02114fdc;
+extern "C" void func_ov130_021232a8(s32);
 extern "C" void data_ov010_021232a8(s32);
 extern "C" void func_ov129_020bbae8(Vec2_32 *, u8, s16, s32);
 extern "C" void func_ov129_020be0f4(void *);
@@ -1753,7 +1755,16 @@ extern Unk_ov129_020ba4b8::StateFunc data_ov129_02118818;
 extern Unk_ov129_020ba4b8::StateFunc data_ov129_0211894c;
 extern "C" void func_ov129_020c1ab4(void *);
 extern "C" bool func_ov129_020c3130(void *);
-extern "C" void func_ov129_020bbb7c(s32, Vec2_32 *, u8, s16);
+extern "C" void func_ov129_020bbb7c(s32 self, Vec2_32 *pos, u8 player, s16 amount)
+{
+	Unk_ov129_Draw draw;
+
+	draw.pos.x = pos->x;
+	draw.pos.y = pos->y;
+	draw.frame = player;
+	draw._0e = amount;
+	func_ov129_020bf9e4((void *)self, &draw);
+}
 
 #define UNK_OV129_SET_PAIR(name, stride, valueOffset, byteOffset, ownOffset)    \
 	extern "C" void name(u8 *self, s32 value, u32 kind, s32 player)         \
@@ -1926,12 +1937,14 @@ extern "C" void func_ov129_020bbae8(Vec2_32 *pos, u8 player, s16 amount, s32 mod
 		pos->y -= (func_ov127_02099ae0() + 0xc0) << 12;
 	}
 
-	Vec2_32 v;
-	v.x = pos->x;
-	v.y = pos->y;
-	func_ov129_020bbb7c(data_ov129_021219ac, &v, player, amount);
+	{
+		Vec2_32 v;
+		v.x = pos->x;
+		v.y = pos->y;
+		func_ov129_020bbb7c(data_ov129_021219ac, &v, player, amount);
+	}
 	*(s32 *)(data_ov129_021219ac + 0x10c) = amount + 0x20;
-	data_ov010_021232a8(0x112);
+	func_ov130_021232a8(0x112);
 }
 
 extern "C" void func_ov129_020bba58(Vec2_32 *pos, u8 player, s16 amount, s32 mode)
@@ -1940,10 +1953,12 @@ extern "C" void func_ov129_020bba58(Vec2_32 *pos, u8 player, s16 amount, s32 mod
 		pos->y -= (func_ov127_02099ae0() + 0xc0) << 12;
 	}
 
-	Vec2_32 v;
-	v.x = pos->x;
-	v.y = pos->y;
-	func_ov129_020bbb7c(data_ov129_021219ac, &v, player, -amount);
+	{
+		Vec2_32 v;
+		v.x = pos->x;
+		v.y = pos->y;
+		func_ov129_020bbb7c(data_ov129_021219ac, &v, player, -amount);
+	}
 	*(s32 *)(data_ov129_021219ac + 0x10c) = 0x21;
 }
 
