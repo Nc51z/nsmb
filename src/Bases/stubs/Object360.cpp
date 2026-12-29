@@ -1,4 +1,5 @@
 #include "Object360.hpp"
+#include "../../Minigame/ov129_020b8920.hpp"
 
 extern "C" bool func_ov129_020c03d4(s32, s32);
 extern "C" bool func_ov129_020c0428(s32, s32);
@@ -103,4 +104,37 @@ Unk_ov129_020e71b8::~Unk_ov129_020e71b8()
 
 Unk_ov129_020e717c::~Unk_ov129_020e717c()
 {
+}
+
+extern "C" void func_02043f10(Vec2_32 *, Vec2_32 *, s32, s32);
+bool func_0204354c(s16 *, s16, s16);
+
+extern "C" void func_ov129_020e5e88(Unk_ov129_02119958 *self)
+{
+	if (func_0204354c(&self->timer, 0, 1)) {
+		((Unk_ov129_020bbbec *)self)->func_ov129_020bfa8c();
+		self->active = 0;
+	}
+	func_02043f10(&self->position, (Vec2_32 *)((u8 *)self + 0x24), 0x800, 0x1000);
+}
+
+extern "C" void func_ov129_020e5ff8(Unk_ov129_02119958 *self)
+{
+	if (func_0204354c(&self->timer, 0, 1)) {
+		((Unk_ov129_020bbbec *)self)->func_ov129_020bfa8c();
+		self->active = 0;
+	}
+	func_02043f10(&self->position, (Vec2_32 *)((u8 *)self + 0x24), 0x800, 0x1000);
+}
+
+extern "C" void func_ov129_020e6178(Unk_ov129_02119958 *self)
+{
+	if (func_0204354c(&self->timer, 0, 1)) {
+		((Unk_ov129_020bbbec *)self)->func_ov129_020bfa8c();
+		self->active = 0;
+	}
+	if (self->timer >= 0x40) {
+		return;
+	}
+	func_02043f10(&self->position, (Vec2_32 *)((u8 *)self + 0x24), 0x800, 0x1000);
 }

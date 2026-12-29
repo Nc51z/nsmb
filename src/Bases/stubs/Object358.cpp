@@ -1,4 +1,5 @@
 #include "Object358.hpp"
+#include "../../Minigame/ov129_020b8920.hpp"
 
 extern u8 *data_02088854;
 extern "C" bool func_020433f8(s16 *, s32, s32);
@@ -156,4 +157,150 @@ Unk_ov129_020e4128::~Unk_ov129_020e4128()
 
 Unk_ov129_020e4198::~Unk_ov129_020e4198()
 {
+}
+
+extern "C" s32 func_02045ddc(const void *, const void *);
+
+struct Unk_ov129_e_020d23d4_Pos {
+	s32 x;
+	s32 y;
+};
+
+struct Unk_ov129_e_020d23d4 {
+	Unk_ov129_e_020d23d4_Pos position; // 0x00
+	Unk_ov129_e_020d23d4_Pos target; // 0x08
+	u8 _10[0x97];
+	u8 _a7; // 0xa7
+};
+
+struct Unk_ov129_e_020d27f4 {
+	u8 _00[0x88];
+	u16 _88_0 : 2; // 0x88
+	u16 _88_2 : 2;
+	u16 _88_4 : 2;
+	u16 _88_6 : 2;
+	u8 _8a[0x1f];
+	u8 _a9; // 0xa9
+};
+
+struct Unk_ov129_e_020d2a54 {
+	u8 _00[0x28];
+	s32 x; // 0x28
+	s32 y; // 0x2c
+};
+
+struct Unk_ov129_e_020d306c {
+	u8 _00[0x14];
+	Vec2_32 points[5]; // 0x14
+	u8 _50[0x3a];
+	s16 _8a; // 0x8a
+};
+
+extern "C" bool func_ov129_020e1ca4(Vec2_32 *points, u8 *other)
+{
+	for (s32 i = 0; i < 5; i++) {
+		if (func_02045ddc((Vec2_32 *)((u8 *)points + 0x18) + i, other + 4) < 0x14000) {
+			return true;
+		}
+	}
+	return false;
+}
+
+extern "C" bool func_ov129_020e1ce4(Unk_ov129_e_020d23d4 *self)
+{
+	if (self->_a7 == 0) {
+		Unk_ov129_e_020d23d4_Pos *target = &self->target;
+		if (self->position.x == target->x) {
+			if (self->position.y == target->y || self->position.x == 0) {
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+extern "C" s32 func_ov129_020e1fbc(Unk_ov129_e_020d27f4 *self, u32 index)
+{
+	switch (index) {
+	case 0:
+		return self->_a9;
+	case 1:
+		return self->_88_0 + 7;
+	case 2:
+		return self->_88_2 + 7;
+	case 3:
+		return self->_88_4 + 7;
+	default:
+		return self->_88_6 + 7;
+	}
+}
+
+extern "C" u8 func_ov129_020e221c(Unk_ov129_e_020d2a54 *self)
+{
+	u8 flags = 0;
+	if (self->x >= 0xe8000) {
+		flags |= 1;
+		self->x = 0xe8000;
+	} else if (self->x <= 0x18000) {
+		flags |= 2;
+		self->x = 0x18000;
+	}
+	if (self->y >= 0xa8000) {
+		flags |= 8;
+		self->y = 0xa8000;
+	} else if (self->y <= 0x18000) {
+		flags |= 4;
+		self->y = 0x18000;
+	}
+	return flags;
+}
+
+extern "C" void func_ov129_020e2834(Unk_ov129_e_020d306c *self)
+{
+	if (self->_8a < 0 && self->points[0].y < -0x60000) {
+		for (s32 i = 0; i < 5; i++) {
+			self->points[i].y += 0x170000;
+		}
+	} else if (self->_8a > 0 && self->points[0].y > 0x160000) {
+		for (s32 i = 0; i < 5; i++) {
+			self->points[i].y -= 0x170000;
+		}
+	}
+}
+
+extern "C" void func_ov129_020e2cc8(Unk_ov129_e_020d306c *self)
+{
+	if (self->_8a < 0 && self->points[0].y < -0x60000) {
+		for (s32 i = 0; i < 5; i++) {
+			self->points[i].y += 0x170000;
+		}
+	} else if (self->_8a > 0 && self->points[0].y > 0x160000) {
+		for (s32 i = 0; i < 5; i++) {
+			self->points[i].y -= 0x170000;
+		}
+	}
+}
+
+extern "C" void func_02043f10(Vec2_32 *, Vec2_32 *, s32, s32);
+bool func_0204354c(s16 *, s16, s16);
+
+extern "C" void func_ov129_020e0cf4(Unk_ov129_02119958 *self)
+{
+	if (func_0204354c(&self->timer, 0, 1)) {
+		((Unk_ov129_020bbbec *)self)->func_ov129_020bfa8c();
+		self->active = 0;
+	}
+	func_02043f10(&self->position, (Vec2_32 *)((u8 *)self + 0x24), 0x800, 0x1000);
+}
+
+extern "C" void func_ov129_020e0ea0(Unk_ov129_02119958 *self)
+{
+	if (func_0204354c(&self->timer, 0, 1)) {
+		((Unk_ov129_020bbbec *)self)->func_ov129_020bfa8c();
+		self->active = 0;
+	}
+	if (self->timer >= 0x40) {
+		return;
+	}
+	func_02043f10(&self->position, (Vec2_32 *)((u8 *)self + 0x24), 0x800, 0x1000);
 }
