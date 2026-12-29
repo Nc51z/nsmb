@@ -957,3 +957,215 @@ extern "C" void func_02024564()
 	FS::loadFileLZ77(0xc808, (void *)Nitro::func_0206202c());
 	FS::loadFileLZ77(0xc805, (void *)Nitro::func_02062138());
 }
+
+extern u8 data_0208b528;
+extern "C" s32 func_02023370();
+
+#pragma thumb on
+extern "C" s32 func_02023370()
+{
+	return (s32)data_0208b528;
+}
+#pragma thumb off
+
+extern u8 data_0208b578;
+extern "C" s32 func_02023630();
+extern "C" void func_ov130_02123768();
+
+#pragma thumb on
+extern "C" s32 func_02023630()
+{
+	if (data_0208b578 != 0) {
+		func_ov130_02123768();
+	}
+	return 0;
+}
+#pragma thumb off
+
+extern u8 data_ov130_02139638;
+extern "C" s32 func_0202364c();
+extern "C" void func_ov130_02122e5c();
+
+#pragma thumb on
+extern "C" s32 func_0202364c()
+{
+	data_ov130_02139638 = 0;
+	func_ov130_02122e5c();
+	return 0;
+}
+#pragma thumb off
+
+extern "C" void func_02023664();
+extern "C" void func_0202367c(s32, s32);
+
+#pragma thumb on
+extern "C" void func_02023664()
+{
+	func_0202367c(0xd, 0x78);
+}
+#pragma thumb off
+
+extern "C" void func_02023670();
+extern "C" void func_0202367c(s32, s32);
+
+#pragma thumb on
+extern "C" void func_02023670()
+{
+	func_0202367c(0xc, 0x3c);
+}
+#pragma thumb off
+
+extern u8 data_ov130_02139638;
+extern "C" s32 func_020236a4();
+extern "C" void func_ov130_02122ef4();
+
+#pragma thumb on
+extern "C" s32 func_020236a4()
+{
+	data_ov130_02139638 = 1;
+	func_ov130_02122ef4();
+	return 0;
+}
+#pragma thumb off
+
+struct Unk_0202395c {
+	u8 _pad_000[0x4];
+	s32 _004; // 0x004
+};
+
+extern "C" void func_0202395c(void *);
+
+#pragma thumb on
+extern "C" void func_0202395c(void *a0)
+{
+	Unk_0202395c *p = (Unk_0202395c *)a0;
+	p->_004 = 0x1000;
+}
+#pragma thumb off
+
+struct Unk_0202398c {
+	u8 _pad_000[0x4];
+	s32 _004; // 0x004
+};
+
+extern "C" s32 func_0202398c(void *);
+
+#pragma thumb on
+extern "C" s32 func_0202398c(void *a0)
+{
+	Unk_0202398c *p = (Unk_0202398c *)a0;
+	if (p->_004 == 0x1000) {
+		return 1;
+	}
+	return 0;
+}
+#pragma thumb off
+
+struct Unk_020239a0 {
+	u8 _pad_000[0x4];
+	s32 _004; // 0x004
+};
+
+extern "C" s32 func_020239a0(void *);
+
+#pragma thumb on
+extern "C" s32 func_020239a0(void *a0)
+{
+	Unk_020239a0 *p = (Unk_020239a0 *)a0;
+	if (p->_004 == 0) {
+		return 1;
+	}
+	return 0;
+}
+#pragma thumb off
+
+extern u16 data_0208b5b0;
+extern u16 data_0208b5c8;
+extern "C" void func_02023b30(s32, s32);
+
+#pragma thumb on
+extern "C" void func_02023b30(s32 a0, s32 a1)
+{
+	data_0208b5b0 = a0;
+	data_0208b5c8 = a1;
+}
+#pragma thumb off
+
+extern u16 data_0208b5a4;
+extern u16 data_0208b5ac;
+extern "C" void func_02023b44(s32, s32);
+
+#pragma thumb on
+extern "C" void func_02023b44(s32 a0, s32 a1)
+{
+	data_0208b5a4 = a0;
+	data_0208b5ac = a1;
+}
+#pragma thumb off
+
+extern u16 data_0208b598;
+extern u16 data_0208b5b4;
+extern "C" void func_02023b6c(s32, s32);
+
+#pragma thumb on
+extern "C" void func_02023b6c(s32 a0, s32 a1)
+{
+	data_0208b5b4 = a0;
+	data_0208b598 = a1;
+}
+#pragma thumb off
+
+extern u16 data_0208b5b8;
+extern u16 data_0208b5bc;
+extern "C" void func_02023b80(s32, s32);
+
+#pragma thumb on
+extern "C" void func_02023b80(s32 a0, s32 a1)
+{
+	data_0208b5b8 = a0;
+	data_0208b5bc = a1;
+}
+#pragma thumb off
+
+extern u16 data_0208b5c0;
+extern u16 data_0208b5c4;
+extern "C" void func_02023b94(s32, s32);
+
+#pragma thumb on
+extern "C" void func_02023b94(s32 a0, s32 a1)
+{
+	data_0208b5c4 = a0;
+	data_0208b5c0 = a1;
+}
+#pragma thumb off
+
+extern u16 data_0208b5d0;
+extern u16 data_0208b5d4;
+extern "C" void func_02023bbc(s32, s32);
+
+#pragma thumb on
+extern "C" void func_02023bbc(s32 a0, s32 a1)
+{
+	data_0208b5d4 = a0;
+	data_0208b5d0 = a1;
+}
+#pragma thumb off
+
+namespace Nitro {
+void func_01ff9010();
+}
+
+extern u8 data_0203d07c;
+extern u8 data_0208b584;
+extern "C" void func_02023c28();
+
+#pragma thumb on
+extern "C" void func_02023c28()
+{
+	if (data_0203d07c != 0) {
+		Nitro::func_01ff9010();
+		*(volatile u32 *)0x4000540 = 3;
+		data_0208b584 = 1;
+	}
+}
+#pragma thumb off

@@ -906,3 +906,74 @@ extern "C" void func_020180c0(void *a0, s32 a1)
 	p->_004 = FS::loadExtFile(func_02017190(a1));
 	func_0201803c(a0);
 }
+
+extern u8 data_0208ae10;
+extern u8 data_0208ae14;
+extern s32 data_0208ae38;
+extern s32 data_0208ae3c;
+extern "C" void func_020189a8(s32, s32, s32, s32);
+
+#pragma thumb on
+extern "C" void func_020189a8(s32 a0, s32 a1, s32 a2, s32 a3)
+{
+	data_0208ae38 = a0;
+	data_0208ae3c = a0 + (a1 << 1);
+	data_0208ae10 = a2;
+	data_0208ae14 = a3;
+}
+#pragma thumb off
+
+namespace Nitro {
+void func_02066e98(u32, void *, u32);
+}
+
+extern u16 data_0208ae1c;
+extern u16 data_0208ae20;
+extern u16 data_0208ae28;
+extern s32 data_0208ae44;
+extern "C" void func_020189d8(s32, s32);
+
+#pragma thumb on
+extern "C" void func_020189d8(s32 a0, s32 a1)
+{
+	data_0208ae44 = a0 + 0;
+	data_0208ae20 = a1;
+	data_0208ae1c = a1 + 1;
+	Nitro::func_02066e98(0, (void *)(data_0208ae44 + (a1 << 5)), 0x20);
+	data_0208ae28 = 0;
+}
+#pragma thumb off
+
+namespace FS {
+void unloadFile(void *);
+}
+
+extern s32 data_0208ae4c;
+extern "C" void func_02018a88(s32);
+
+#pragma thumb on
+extern "C" void func_02018a88(s32 a0)
+{
+	if (data_0208ae4c != 0) {
+		FS::unloadFile((void *)data_0208ae4c);
+	}
+	data_0208ae4c = a0 + 0;
+}
+#pragma thumb off
+
+namespace FS {
+void unloadFile(void *);
+}
+
+extern s32 data_0208ae48;
+extern "C" void func_02018aa4(s32);
+
+#pragma thumb on
+extern "C" void func_02018aa4(s32 a0)
+{
+	if (data_0208ae48 != 0) {
+		FS::unloadFile((void *)data_0208ae48);
+	}
+	data_0208ae48 = a0 + 0;
+}
+#pragma thumb off

@@ -17,7 +17,6 @@ void func_020014ec();
 void func_0200163c();
 }
 
-
 extern u8 data_0203ab6c;
 extern u8 data_02088814;
 extern u16 data_0208883c;
@@ -73,3 +72,23 @@ extern "C" void func_020017bc(s32 a0, s32 a1)
 	*(volatile u32 *)0x4001000 = *(volatile s32 *)0x4001000 | 0x10000;
 	((MGScene *)a0)->postDestroy(a1);
 }
+
+extern "C" void func_020017a4();
+extern "C" void func_0202367c(s32, s32);
+
+#pragma thumb on
+extern "C" void func_020017a4()
+{
+	func_0202367c(0xb, 0x78);
+}
+#pragma thumb off
+
+extern "C" void func_020017b0();
+extern "C" void func_0202367c(s32, s32);
+
+#pragma thumb on
+extern "C" void func_020017b0()
+{
+	func_0202367c(0xa, 0x3c);
+}
+#pragma thumb off
