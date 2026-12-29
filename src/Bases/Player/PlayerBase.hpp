@@ -49,7 +49,7 @@ class PlayerBase : public StageActor
 	u8 _pad_75c[0xc];
 	s32 _768; // 0x768
 	s32 _76c; // 0x76c
-	u8 _pad_770[0x4];
+	u32 _770; // 0x770
 
 	u32 _774;
 	u32 _778;

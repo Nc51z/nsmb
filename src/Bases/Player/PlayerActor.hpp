@@ -403,7 +403,7 @@ class PlayerActor : public PlayerBase
 	bool func_ov010_021196b0(void *);
 	bool func_ov010_021197fc(void *);
 	bool func_ov010_0211997c(void *);
-	bool func_ov010_02119b24(void *);
+	bool dieTransition(void *);
 	bool func_ov010_02119d74(void *);
 	bool func_ov010_02119e30(void *);
 	bool func_ov010_02119e7c(void *);
@@ -449,7 +449,7 @@ class PlayerActor : public PlayerBase
 	bool func_ov010_0211e44c(void *);
 	bool func_ov010_0211e670(void *);
 	bool func_ov010_0211ef3c(void *);
-	bool func_ov010_0211efb0(void *);
+	bool func_ov010_0211efb0();
 	bool func_ov010_0211f3c0(void *);
 	bool func_ov010_0211f3dc(void *);
 	bool func_ov010_0211f3f8(void *);
@@ -564,7 +564,7 @@ class PlayerActor : public PlayerBase
 	void func_ov010_0211f020();
 	bool func_ov010_02120498();
 	void func_ov010_021205d4();
-	void func_ov010_021207d8(u32);
+	void func_ov010_021207d8();
 	void func_ov010_021207fc();
 	void func_ov010_02120844(u32, u32);
 	void func_ov010_020fe028();
@@ -844,5 +844,11 @@ class PlayerActor : public PlayerBase
 	void func_ov010_02118f0c(u32);
 	void func_ov010_021191f0(u32);
 	void updateMovement();
+	bool func_ov010_02117684(u32);
+	void func_ov010_0211ebe4();
+	bool func_ov010_0211f83c();
+	void func_ov010_0211743c();
+	bool func_ov010_0211727c(u16 *);
+	void func_ov010_02119468(u32);
 };
 NTR_SIZE_GUARD(PlayerActor, 0xbcc);
