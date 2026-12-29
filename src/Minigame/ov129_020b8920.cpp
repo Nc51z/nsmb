@@ -3314,3 +3314,73 @@ extern "C" void func_ov129_020bb218(u8 *self)
 	*(s32 *)(self + 0x28) = 0;
 	func_ov129_020bb550(self);
 }
+
+class Unk_0204430c {
+public:
+	void func_0204430c();
+};
+
+extern s32 data_ov129_02121a24;
+extern s32 data_ov129_02121a44;
+extern s32 data_ov129_02121a3c;
+extern s32 data_ov129_02121a4c;
+extern s32 data_ov129_02121a5c;
+extern s32 data_ov129_02121a64;
+extern s32 data_ov129_02121a00;
+extern s32 data_ov129_02121a0c;
+extern s32 data_ov129_02121b54;
+extern s32 data_ov129_02121b3c;
+extern s32 data_ov129_02121b34;
+extern s32 data_ov129_02121b14;
+extern s32 data_ov129_02121b24;
+extern s32 data_ov129_02121b1c;
+extern s32 data_ov129_02121b4c;
+extern s32 data_ov129_02121b44;
+extern s32 data_ov129_02121b2c;
+extern s32 data_ov129_02121ae8;
+extern s32 data_ov129_02121afc;
+extern s32 data_ov129_02121aec;
+extern s32 data_ov129_02121af0;
+extern s32 data_ov129_02121adc;
+
+Unk_ov129_020bf818::~Unk_ov129_020bf818()
+{
+	if (this->_054 != 0) {
+		((Unk_0204430c *)this->_054)->func_0204430c();
+		this->_054 = 0;
+		((Unk_0204430c *)&data_ov129_02121a24)->func_0204430c();
+		((Unk_0204430c *)&data_ov129_02121a44)->func_0204430c();
+		((Unk_0204430c *)&data_ov129_02121a34)->func_0204430c();
+		((Unk_0204430c *)&data_ov129_02121a3c)->func_0204430c();
+		((Unk_0204430c *)&data_ov129_02121a4c)->func_0204430c();
+		((Unk_0204430c *)&data_ov129_02121a5c)->func_0204430c();
+		((Unk_0204430c *)&data_ov129_02121a64)->func_0204430c();
+		*(s32 *)&data_ov129_02121a00 = 0;
+		*(s32 *)&data_ov129_02121a0c = 0;
+		*(s32 *)&data_ov129_02121a10 = 0;
+		*(s32 *)&data_ov129_02121a14 = 0;
+		*(s32 *)&data_ov129_021219f0 = 0;
+		*(s32 *)&data_ov129_02121a18 = 0;
+	}
+}
+
+Unk_ov129_020c33b8::~Unk_ov129_020c33b8()
+{
+	((Unk_0204430c *)&data_ov129_02121b54)->func_0204430c();
+	((Unk_0204430c *)&data_ov129_02121b3c)->func_0204430c();
+	((Unk_0204430c *)&data_ov129_02121b34)->func_0204430c();
+	((Unk_0204430c *)&data_ov129_02121b14)->func_0204430c();
+	((Unk_0204430c *)&data_ov129_02121b24)->func_0204430c();
+	((Unk_0204430c *)&data_ov129_02121b1c)->func_0204430c();
+	((Unk_0204430c *)&data_ov129_02121b4c)->func_0204430c();
+	((Unk_0204430c *)&data_ov129_02121b44)->func_0204430c();
+	((Unk_0204430c *)&data_ov129_02121b2c)->func_0204430c();
+	*(s32 *)&data_ov129_02121af8 = 0;
+	*(s32 *)&data_ov129_02121ae8 = 0;
+	*(s32 *)&data_ov129_02121ae0 = 0;
+	*(s32 *)&data_ov129_02121afc = 0;
+	*(s32 *)&data_ov129_02121aec = 0;
+	*(s32 *)&data_ov129_02121af0 = 0;
+	*(s32 *)&data_ov129_02121ae4 = 0;
+	*(s32 *)&data_ov129_02121adc = 0;
+}
