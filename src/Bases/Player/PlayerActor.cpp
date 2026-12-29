@@ -99,6 +99,12 @@ extern s32 data_ov000_020ca8b4;
 extern u8 data_ov000_020cace0[];
 extern Vec3_32 data_ov010_0212afa8;
 extern "C" s32 func_02020570(s32);
+extern s32 data_ov010_02122e8c[][7];
+extern s32 data_ov010_02122f50[][7];
+extern s16 data_0208b334[];
+extern u8 data_02089508[];
+extern "C" u32 func_02020260(s32);
+extern "C" u8 func_02013b98(u32);
 extern u8 data_ov000_020ca898;
 extern u8 data_ov000_020caca0[];
 extern s16 data_0208b344[];
@@ -12288,4 +12294,131 @@ void PlayerActor::func_ov010_02119c8c()
 		StageEntity::func_ov000_0209e13c(this, 1, 0);
 	}
 	this->powerup = 0;
+}
+
+s32 PlayerActor::func_ov010_02120004()
+{
+	s32 idx;
+	if (this->_ba7 < 6) {
+		idx = 6;
+	} else if (this->_ba7 < 12) {
+		idx = 5;
+	} else if (this->_ba7 < 18) {
+		idx = 4;
+	} else if (this->_ba7 < 24) {
+		idx = 3;
+	} else if (this->_ba7 < 30) {
+		idx = 2;
+	} else if (this->_ba7 < 36) {
+		idx = 1;
+	} else {
+		idx = 0;
+	}
+	s32 width;
+	if (this->powerup == 0 || this->powerup == 4) {
+		width = 0x1000;
+	} else {
+		width = 0x2000;
+	}
+	this->_758 = 0x1000;
+	s32 height = data_ov010_02122e8c[this->_ba9][idx];
+	s32 scaleX = _FixedMul(width, 0xe66);
+	s32 scaleY = _FixedMul(height, 0xe66);
+	this->scale.x = scaleX;
+	this->scale.y = scaleY;
+	this->scale.z = scaleX;
+	if (this->st1 & 0x400000) {
+		this->_b0c = data_ov010_02122f50[this->_ba9][idx];
+	} else {
+		this->_b0c = 0;
+	}
+	return idx;
+}
+
+Vec3_32 PlayerActor::func_ov011_0212bff0()
+{
+	s32 *right = this->model.nodeTransforms.s.rightWrist.v[3];
+	s32 *left = this->model.nodeTransforms.s.leftWrist.v[3];
+	Vec3_32 a(right[0], right[1], right[2]);
+	Vec3_32 b(left[0], left[1], left[2]);
+	if (this->linkedActor != NULL) {
+		switch (this->_76c) {
+		case 1:
+		case 2:
+		case 3:
+		case 4:
+		case 5:
+		case 6:
+		case 7:
+		case 17:
+		case 29:
+		case 30:
+		case 56:
+		case 57:
+		case 58:
+			return Vec3_32(a.x + ((b.x - a.x) >> 1), a.y + ((b.y - a.y) >> 1), a.z + ((b.z - a.z) >> 1));
+		}
+	}
+	return a;
+}
+
+void PlayerActor::func_ov010_0211ebe4()
+{
+	data_0208b334[this->linked_player] = 0;
+	this->_6f4.set(data_ov000_020caa30);
+	this->_70c.set(data_ov000_020caa2c);
+	PlayerBase::applyPowerup(1);
+	this->updatePowerupChange();
+}
+
+bool PlayerActor::func_ov010_0211b4fc(void *arg)
+{
+	if (this->_bad == -1) {
+	} else if (this->_bad == 0) {
+		this->_bad++;
+		this->func_ov011_0212b908();
+	} else {
+		s8 player = this->linked_player;
+		if (this->_bad == 1) {
+			if ((u8)(data_02089506[player] & 0x48)) {
+				this->_bad++;
+			}
+		} else if (this->_bad == 2) {
+			if ((BOOL)((data_02089506[player] & 8) == 0) != FALSE) {
+				this->_bad++;
+				data_02089508[player] = func_02013b98(func_02020260(player));
+				data_02089506[player] |= 5;
+			}
+		}
+	}
+	return true;
+}
+
+void PlayerActor::func_ov010_0211c918()
+{
+	this->st1 |= 8;
+	this->_780 |= 1;
+	if (this->_7c4 != NULL) {
+		Vec3_32 pos(this->position.x, this->position.y, 0);
+		Actor *target = (Actor *)this->_7c4;
+		target->velH = pos.x;
+		target->minVelH = pos.y;
+		target->accelV = pos.z;
+		func_ov054_02166bf0(this->_7c4);
+	}
+	this->rotation.y = 0;
+	this->_ae4 = 0x1000;
+	this->_6f4.r = 0;
+	this->_6f4.g = 0;
+	this->_6f4.b = 0;
+	this->_6f4._a = -1;
+	this->_6f4._c = -1;
+	this->_6f4._e = -1;
+	this->_70c.r = 0;
+	this->_70c.g = 0;
+	this->_70c.b = 0;
+	this->_70c._a = -1;
+	this->_70c._c = -1;
+	this->_70c._e = -1;
+	this->_79c = 0x23;
 }

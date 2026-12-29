@@ -312,6 +312,7 @@ class PlayerActor : public PlayerBase
 	inline void updateHover();
 	inline BOOL isState(State s) { return this->state == s; }
 	inline BOOL isPreviousState(State s) { return this->previousState == s; }
+	virtual Vec3_32 func_ov011_0212bff0();
 	inline BOOL isSmall();
 	inline BOOL isTransition(State s) { return this->transition == s; }
 	inline BOOL isMoveControl(Action s) { return this->moveControl == s; }
@@ -616,7 +617,7 @@ class PlayerActor : public PlayerBase
 	void func_ov010_02117854(u32);
 	bool func_ov010_02105e7c(u32, u32);
 	void func_ov010_0210618c();
-	bool func_ov010_0211c918();
+	void func_ov010_0211c918();
 	void loadPowerupParameters();
 	void func_ov010_02107e44(u32);
 	void func_ov010_02103074(u32);
