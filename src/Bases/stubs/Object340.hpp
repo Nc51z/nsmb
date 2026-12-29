@@ -110,7 +110,7 @@ public:
 
 	void func_ov128_020d96d8(u32);
 	void func_ov128_020da330();
-	bool func_ov128_020d9744();
+	void func_ov128_020d9744();
 
 	void func_ov128_020daf3c();
 	bool func_ov128_020db1e4(u32, u32);
