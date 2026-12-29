@@ -2101,3 +2101,86 @@ extern "C" void func_ov127_0209cf5c(void *object, void *pos, s32 *x, s32 *y)
 
 	*x = (func_ov127_mul(FixedDiv(view.x, width), 0x7f800) + 0x7f800) >> 12;
 }
+
+extern "C" void func_02043604(s16 *, s32, s32, s32);
+extern "C" s32 func_02043d30(Vec3_32 *, Vec3_32 *);
+extern Vec3_32s data_ov127_020a6d0c;
+
+struct Unk_ov127_0209d81c {
+	typedef void (Unk_ov127_0209d81c::*StateFunc)();
+	u8 _pad_000[0xfc];
+	StateFunc state; // 0x0fc
+};
+
+extern Unk_ov127_0209d81c::StateFunc data_ov127_020b19fc;
+
+extern "C" void func_ov127_0209d81c(void *object)
+{
+	Unk_ov127_0209d81c *self = (Unk_ov127_0209d81c *)object;
+	u8 *bytes = (u8 *)object;
+
+	(self->*self->state)();
+	((Unk_ov130_0212514c *)(bytes + 0x20))->update();
+	if (*(s32 *)(bytes + 0x150) != 0) {
+		s32 angle;
+
+		{
+			Vec3_32 target;
+
+			target.x = data_ov127_020a6d0c.x;
+			target.y = data_ov127_020a6d0c.y;
+			target.z = data_ov127_020a6d0c.z;
+			angle = func_02043d30((Vec3_32 *)(bytes + 0x114), &target);
+		}
+
+		s16 turn = angle - *(s16 *)(bytes + 0x142);
+
+		if (turn < -0x3000) {
+			turn = -0x3000;
+		} else if (turn > 0x3000) {
+			turn = 0x3000;
+		}
+		func_02043604((s16 *)(bytes + 0x14a), turn, 8, 0x200);
+		if (self->state == data_ov127_020b19fc) {
+			return;
+		}
+		func_02043604((s16 *)(bytes + 0x142), (s16)(angle - turn), 8, 0x200);
+	} else {
+		func_02043604((s16 *)(bytes + 0x14a), 0, 8, 0x200);
+	}
+}
+
+static inline void func_ov127_playLandSound(u8 *self)
+{
+	if (*(s32 *)(self + 0x368) == 0) {
+		func_ov130_021232a8(0xff);
+		*(s32 *)(self + 0x368) = 1;
+	}
+}
+
+extern "C" void func_ov127_0209e050(void *object)
+{
+	u8 *self = (u8 *)object;
+
+	if (*(Ns3dAnimationData **)(self + 0xc8) == Ns_3dGetAnimation((Ns3dFileHeader *)UNK_OV127_PTR(self, 0x320), 0)) {
+		if (((FrameCtrl *)(self + 0xb8))->passing(0) && (*(s16 *)(self + 0x2e2))-- <= 0) {
+			*(s16 **)(self + 0x2d8) = 0;
+			if (*(s16 *)(self + 0x24) == 0) {
+				((Unk_ov130_0212514c *)(self + 0x28))->setAnimation(*(void **)(self + 0x328), 0, 0, 0x40000000, 0x800, 0);
+				func_ov127_playLandSound(self);
+			} else if (*(s16 *)(self + 0x24) == 2) {
+				((Unk_ov130_0212514c *)(self + 0x28))->setAnimation(*(void **)(self + 0x330), 0, 0, 0x40000000, 0x800, 0);
+				func_ov127_playLandSound(self);
+			} else {
+				func_ov127_0209e81c(self);
+			}
+		} else if (*(s16 **)(self + 0x2d8) != 0 && ((FrameCtrl *)(self + 0xb8))->passing(5)) {
+			func_ov130_021232a8(0x106);
+			(**(s16 **)(self + 0x2d8))++;
+		}
+	} else if ((*(Ns3dAnimationData **)(self + 0xc8) == Ns_3dGetAnimation((Ns3dFileHeader *)UNK_OV127_PTR(self, 0x328), 0) ||
+		    *(Ns3dAnimationData **)(self + 0xc8) == Ns_3dGetAnimation((Ns3dFileHeader *)UNK_OV127_PTR(self, 0x330), 0)) &&
+		   ((FrameCtrl *)(self + 0xb8))->finished()) {
+		func_ov127_0209e81c(self);
+	}
+}
