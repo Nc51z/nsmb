@@ -262,8 +262,9 @@ class Fader
 	void func_02007df0(u32);
 	bool func_02007cb0();
 	void func_02007b90();
+	void func_02007bb4();
 	void func_02007bd8();
-	void func_02007bfc();
+	bool func_02007bfc();
 	void func_02007c44();
 	void step();
 };

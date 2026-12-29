@@ -2025,7 +2025,7 @@ void MainMenuScene::onRender_1()
 		this->label.func_02018060();
 		s32 i = 0;
 		do {
-			s32 v = this->func_ov009_020ce944(i);
+			u8 v = this->func_ov009_020ce944(i);
 			this->func_ov009_020ceaec(i, v);
 			i += 1;
 		} while (i <= 2);

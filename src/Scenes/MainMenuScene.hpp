@@ -84,6 +84,7 @@ class TitleScreenCutscene
 	void func_ov009_020cd3dc();
 	void func_ov009_020cd2d0();
 	void func_ov009_020cd334();
+	void func_ov009_020cdd50();
 	void func_ov009_020cd464();
 	void func_ov009_020cd54c();
 	void func_ov009_020cd580();
@@ -118,7 +119,7 @@ class Logo
 	s32 _10;
 	s32 _14;
 	s32 _18;
-	s16 _1c;
+	u16 _1c;
 	s16 _1e;
 	s16 _20;
 	s16 _22;
@@ -236,8 +237,8 @@ class MainMenuScene : public Scene
 	}
 
 	u8 func_ov009_020ce8d8();
-	s32 func_ov009_020ce944(s32);
-	void func_ov009_020ceaec(s32, s32);
+	u8 func_ov009_020ce944(s32);
+	void func_ov009_020ceaec(s32, u8);
 	u8 func_ov009_020ce86c();
 	void func_ov009_020cea8c();
 	void func_ov009_020cea44(s32);
@@ -245,7 +246,7 @@ class MainMenuScene : public Scene
 	bool func_ov009_020ce6f0();
 	void func_ov009_020ce744();
 	void func_ov009_020ce7a4();
-	void func_ov009_020ce7b4(u32, u32, u32, u32, s32);
+	void func_ov009_020ce7b4(u8, u8, u8, u8, s8);
 	u8 func_ov009_020ce824(s32);
 
 	void onRender_0();

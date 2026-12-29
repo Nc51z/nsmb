@@ -25,11 +25,6 @@ public:
 	void func_ov009_020cd1c0();
 };
 
-class Unk_ov009_020ce6c4 {
-public:
-	u8 _pad_000[0x168];
-};
-
 class Unk_ov009_020cea8c {
 public:
 	u8 _pad_000[0x71];

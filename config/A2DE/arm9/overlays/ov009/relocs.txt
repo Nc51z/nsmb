@@ -62,7 +62,7 @@ from:0x020ccfc0 kind:load to:0x020d9684 module:overlay(9)
 from:0x020ccfc4 kind:load to:0x020dbbb0 module:overlay(9)
 from:0x020cd000 kind:arm_call to:0x020cc87c module:overlay(9)
 from:0x020cd00c kind:load to:0x020d966c module:overlay(9)
-from:0x020cd010 kind:load to:0x020d9670 module:overlay(9)
+from:0x020cd010 kind:load to:0x020d966c add:0x4 module:overlay(9)
 from:0x020cd070 kind:arm_call to:0x0200421c module:main
 from:0x020cd0b4 kind:arm_call to:0x0200421c module:main
 from:0x020cd0fc kind:arm_call to:0x0200421c module:main
