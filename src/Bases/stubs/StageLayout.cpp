@@ -5,6 +5,8 @@
 
 extern u8 *data_ov000_020cad10;
 
+extern const u16 data_ov000_020c75f8[];
+extern const u16 data_ov000_020c75e8[];
 extern u8 data_ov000_020cac74;
 extern u8 data_ov000_020cac84;
 extern u8 data_ov000_020cac8c;
@@ -1744,6 +1746,100 @@ void StageLayout::func_ov000_020b807c()
 	u16 second = (u16)doubled + 8;
 	Nitro::func_02066e7c(data_ov000_020cad10 + (second + 16) * 64, vram + 0x200, 0x80);
 	Nitro::func_02066e7c(data_ov000_020cad10 + (second + 16) * 64, vram + 0x900, 0x80);
+}
+
+void StageLayout::func_ov000_020b74a4()
+{
+	if (++this->_4d4 < 5) {
+		return;
+	}
+	this->_4d4 = 0;
+	this->_4d2++;
+	if (this->_4d2 >= 8) {
+		this->_4d2 = 0;
+	}
+
+	u8 *vram = (u8 *)Nitro::func_02061e84();
+	u16 tile = data_ov000_020c75f8[this->_4d2];
+	Nitro::func_02066e7c(data_ov000_020cad38 + tile * 64, vram + 0x8000, 0x100);
+	Nitro::func_02066e7c(data_ov000_020cad38 + (u16)(tile + 16) * 64, vram + 0x8800, 0x100);
+	Nitro::func_02066e7c(data_ov000_020cad38 + (u16)(tile + 32) * 64, vram + 0x8100, 0x100);
+	Nitro::func_02066e7c(data_ov000_020cad38 + (u16)(tile + 48) * 64, vram + 0x8900, 0x100);
+	Nitro::func_02066e7c(data_ov000_020cad38 + (u16)(tile + 64) * 64, vram + 0x8200, 0x100);
+}
+
+void StageLayout::func_ov000_020b1f6c()
+{
+	for (u8 i = 0; i < 4; i++) {
+		for (u8 j = 0; j < 16; j++) {
+			for (u8 k = 0; k < 16; k++) {
+				this->cells[j][i][k]._00[0] = 0;
+				this->cells[j][i][k]._00[1] = 0;
+				this->cells[j][i][k]._00[2] = 0;
+				this->cells[j][i][k]._00[3] = 0;
+				this->cells[j][i][k]._00[4] = 0;
+				this->cells[j][i][k]._00[5] = 0;
+				this->cells[j][i][k]._00[6] = 0;
+				this->cells[j][i][k]._00[7] = 0;
+				this->cells[j][i][k]._00[8] = 0;
+				this->cells[j][i][k]._00[9] = 0;
+				this->cells[j][i][k]._00[10] = 0;
+			}
+		}
+	}
+	for (u8 i = 0; i < 16; i++) {
+		for (u8 j = 0; j < 4; j++) {
+			this->slots[i].position[j][0] = 0x2000000;
+			this->slots[i].position[j][1] = 0x2000000;
+			this->slots[i].speed[j][0] = 0;
+			this->slots[i].speed[j][1] = 0;
+		}
+		this->slots[i].flags[0] = 0;
+		this->slots[i].flags[1] = 0;
+		this->slots[i].flags[2] = 0;
+		this->slots[i].flags[3] = 0;
+	}
+}
+
+void StageLayout::func_ov000_020b75b4()
+{
+	if (++this->_4d4 < 5) {
+		return;
+	}
+	this->_4d4 = 0;
+	this->_4d2++;
+	if (this->_4d2 >= 8) {
+		this->_4d2 = 0;
+	}
+
+	u8 *vram = (u8 *)Nitro::func_02061fa4();
+	u16 tile = data_ov000_020c75f8[this->_4d2];
+	Nitro::func_02066e7c(data_ov000_020cad38 + tile * 64, vram + 0x9000, 0x100);
+	Nitro::func_02066e7c(data_ov000_020cad38 + (u16)(tile + 16) * 64, vram + 0x9800, 0x100);
+	Nitro::func_02066e7c(data_ov000_020cad38 + (u16)(tile + 32) * 64, vram + 0xa000, 0x100);
+	Nitro::func_02066e7c(data_ov000_020cad38 + (u16)(tile + 48) * 64, vram + 0xa800, 0x100);
+	Nitro::func_02066e7c(data_ov000_020cad38 + (u16)(tile + 64) * 64, vram + 0xb000, 0x100);
+}
+
+void StageLayout::func_ov000_020b72a4()
+{
+	if (++this->_4d4 < 5) {
+		return;
+	}
+	this->_4d4 = 0;
+	this->_4d2++;
+	if (this->_4d2 >= 8) {
+		this->_4d2 = 0;
+	}
+
+	u8 *vram = (u8 *)Nitro::func_02061fa4();
+	u16 tile = data_ov000_020c75e8[this->_4d2];
+	Nitro::func_02066e7c(data_ov000_020cad38 + tile * 64, vram + 0xd500, 0x100);
+	Nitro::func_02066e7c(data_ov000_020cad38 + (u16)(tile + 16) * 64, vram + 0xdd00, 0x100);
+	Nitro::func_02066e7c(data_ov000_020cad38 + (u16)(tile + 32) * 64, vram + 0xd600, 0x100);
+	Nitro::func_02066e7c(data_ov000_020cad38 + (u16)(tile + 48) * 64, vram + 0xde00, 0x100);
+	Nitro::func_02066e7c(data_ov000_020cad38 + (u16)(tile + 64) * 64, vram + 0xd700, 0x100);
+	Nitro::func_02066e7c(data_ov000_020cad38 + (u16)(tile + 80) * 64, vram + 0xdf00, 0x100);
 }
 
 void *StageLayout::create()

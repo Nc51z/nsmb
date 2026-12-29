@@ -101,7 +101,7 @@ public:
 	u8 _pad_4cc[0x2];
 	u16 _4ce;		 // 0x4ce
 	u16 _4d0;		 // 0x4d0
-	u16 _4d2;		 // 0x4d2
+	u16 _4d2;		 // 0x4d2, step of the animated tiles
 	u16 _4d4;		 // 0x4d4
 	u16 _4d6;		 // 0x4d6
 	u16 _4d8;		 // 0x4d8
@@ -271,15 +271,28 @@ struct TileQuery {
 	u16 block; // 0x1c
 };
 
+struct TileCell {
+	u16 _00[11];
+};
+NTR_SIZE_GUARD(TileCell, 0x16);
+
+struct LayoutSlots {
+	s32 position[4][2]; // 0x00
+	s32 speed[4][2];    // 0x20
+	u8 flags[4];        // 0x40
+};
+NTR_SIZE_GUARD(LayoutSlots, 0x44);
+
 class StageLayout : public StageLayoutBase {
 public:
-	u8 _pad_19d8[0x5800];
+	TileCell cells[16][4][16]; // 0x19d8
 	s32 _71d8[2]; // 0x71d8
 	u8 _pad_71e0[0x10];
 	StageLayout_71f0 _71f0[2]; // 0x71f0
 	u8 _pad_7218[0x2c];
 	StageLayout_7244 _7244[2]; // 0x7244
-	u8 _pad_7294[0x444];
+	LayoutSlots slots[16]; // 0x7294
+	u8 _pad_76d4[0x4];
 	StageLayout_76d8 _76d8[16]; // 0x76d8
 	u16 _7818; // 0x7818, number of areas
 	u8 _pad_781a[0x2];
@@ -385,6 +398,10 @@ public:
 	void func_ov000_020b793c();
 	void func_ov000_020b7f28();
 	void func_ov000_020b7fe4();
+	void func_ov000_020b75b4();
+	void func_ov000_020b72a4();
+	void func_ov000_020b74a4();
+	void func_ov000_020b1f6c();
 	void func_ov000_020b6494(u32 player);
 	void func_ov000_020b807c();
 	s32 func_ov000_020ba1b4(StageLayout_a864 *area, s32 position, u32 player);
