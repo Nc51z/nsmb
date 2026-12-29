@@ -1676,7 +1676,7 @@ UnknownVtable::0203ae98 kind:data(any) addr:0x0203ae98
 UnknownVtable::0203aea8 kind:data(any) addr:0x0203aea8
 data_0203aeb0 kind:data(any) addr:0x0203aeb0
 data_0203aeb4 kind:data(any) addr:0x0203aeb4
-@ kind:data(any) addr:0x0203bcc8 local
+data_0203bcc8 kind:data(any) addr:0x0203bcc8
 data_0203bcd4 kind:data(any) addr:0x0203bcd4
 _ZTV6Object kind:data(any) addr:0x0203bcd8
 data_0203bd28 kind:data(byte) addr:0x0203bd28
