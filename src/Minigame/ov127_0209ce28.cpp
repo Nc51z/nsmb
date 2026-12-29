@@ -1741,3 +1741,255 @@ extern "C" void func_ov127_020a0c10(void *ptr)
 	}
 	func_ov127_020a0bf4(self);
 }
+
+namespace Nitro
+{
+s32 Math_func_01ffcc70(const Vec3_32s *);
+}
+
+extern Unk_ov127_State::Func data_ov127_020b1b54;
+extern Unk_ov127_State::Func data_ov127_020b1bb4;
+extern "C" void func_ov127_020a0560(u8 *self);
+extern "C" void func_ov127_020a1878(u8 *self);
+extern "C" void func_ov127_020a1bbc(u8 *self);
+extern "C" void func_ov127_020a2064(u8 *self);
+
+extern "C" void func_ov127_020a1878(u8 *self)
+{
+	UNK_OV127_WORD(self, 0xf8) = UNK_OV127_WORD(self, 0x4);
+	UNK_OV127_WORD(self, 0xfc) = UNK_OV127_WORD(self, 0x8);
+	UNK_OV127_WORD(self, 0x100) = UNK_OV127_WORD(self, 0xc);
+	UNK_OV127_WORD(self, 0x138) = Nitro::Math_func_01ffcc70((const Vec3_32s *)(Vec3_32 *)(self + 0xf4));
+	*(u16 *)(self + 0x146) = 0;
+	Vec3_32 a(UNK_OV127_WORD(self, 0x14), UNK_OV127_WORD(self, 0x1c), 0);
+	Vec3_32 b(UNK_OV127_WORD(self, 0x10), UNK_OV127_WORD(self, 0x18), 0);
+	s32 lengthA = Nitro::Math_func_01ffcc70((const Vec3_32s *)&a.sub((Vec3_32s *)(self + 0xe8)));
+	s32 lengthB = Nitro::Math_func_01ffcc70((const Vec3_32s *)&b.sub((Vec3_32s *)(self + 0xe8)));
+	if (lengthB < lengthA) {
+		UNK_OV127_WORD(self, 0x108) = a.x;
+		UNK_OV127_WORD(self, 0x10c) = a.y;
+		UNK_OV127_WORD(self, 0x110) = a.z;
+	} else {
+		UNK_OV127_WORD(self, 0x108) = b.x;
+		UNK_OV127_WORD(self, 0x10c) = b.y;
+		UNK_OV127_WORD(self, 0x110) = b.z;
+	}
+	{
+		Vec3_32 delta = ((Vec3_32 *)(self + 0x104))->sub((Vec3_32s *)(self + 0xe8));
+		UNK_OV127_WORD(self, 0xf8) = delta.x;
+		UNK_OV127_WORD(self, 0xfc) = delta.y;
+		UNK_OV127_WORD(self, 0x100) = delta.z;
+	}
+	if (!func_020458b0(self + 0xf4)) {
+		UNK_OV127_WORD(self, 0xf8) = UNK_OV127_WORD(self, 0x4);
+		UNK_OV127_WORD(self, 0xfc) = UNK_OV127_WORD(self, 0x8);
+		UNK_OV127_WORD(self, 0x100) = UNK_OV127_WORD(self, 0xc);
+	} else {
+		func_02045abc(self + 0xf4, UNK_OV127_WORD(self, 0x138));
+	}
+	UNK_OV127_STATE(self, 0x30) = data_ov127_020b1b54;
+}
+
+extern "C" void func_ov127_020a1bbc(u8 *self)
+{
+	UNK_OV127_WORD(self, 0xf8) = UNK_OV127_WORD(self, 0x4);
+	UNK_OV127_WORD(self, 0xfc) = UNK_OV127_WORD(self, 0x8);
+	UNK_OV127_WORD(self, 0x100) = UNK_OV127_WORD(self, 0xc);
+	UNK_OV127_WORD(self, 0x138) = Nitro::Math_func_01ffcc70((const Vec3_32s *)(Vec3_32 *)(self + 0xf4));
+	*(u16 *)(self + 0x146) = 0;
+	Vec3_32 a(UNK_OV127_WORD(self, 0x10), UNK_OV127_WORD(self, 0x1c), 0);
+	Vec3_32 b(UNK_OV127_WORD(self, 0x14), UNK_OV127_WORD(self, 0x18), 0);
+	s32 lengthA = Nitro::Math_func_01ffcc70((const Vec3_32s *)&a.sub((Vec3_32s *)(self + 0xe8)));
+	s32 lengthB = Nitro::Math_func_01ffcc70((const Vec3_32s *)&b.sub((Vec3_32s *)(self + 0xe8)));
+	if (lengthB < lengthA) {
+		UNK_OV127_WORD(self, 0x108) = a.x;
+		UNK_OV127_WORD(self, 0x10c) = a.y;
+		UNK_OV127_WORD(self, 0x110) = a.z;
+	} else {
+		UNK_OV127_WORD(self, 0x108) = b.x;
+		UNK_OV127_WORD(self, 0x10c) = b.y;
+		UNK_OV127_WORD(self, 0x110) = b.z;
+	}
+	{
+		Vec3_32 delta = ((Vec3_32 *)(self + 0x104))->sub((Vec3_32s *)(self + 0xe8));
+		UNK_OV127_WORD(self, 0xf8) = delta.x;
+		UNK_OV127_WORD(self, 0xfc) = delta.y;
+		UNK_OV127_WORD(self, 0x100) = delta.z;
+	}
+	if (!func_020458b0(self + 0xf4)) {
+		UNK_OV127_WORD(self, 0xf8) = UNK_OV127_WORD(self, 0x4);
+		UNK_OV127_WORD(self, 0xfc) = UNK_OV127_WORD(self, 0x8);
+		UNK_OV127_WORD(self, 0x100) = UNK_OV127_WORD(self, 0xc);
+	} else {
+		func_02045abc(self + 0xf4, UNK_OV127_WORD(self, 0x138));
+	}
+	UNK_OV127_STATE(self, 0x30) = data_ov127_020b1b54;
+}
+
+extern "C" void func_ov127_020a2064(u8 *self)
+{
+	*(u16 *)(self + 0x146) = 0;
+	UNK_OV127_WORD(self, 0xf8) = UNK_OV127_WORD(self, 0x4);
+	UNK_OV127_WORD(self, 0xfc) = UNK_OV127_WORD(self, 0x8);
+	UNK_OV127_WORD(self, 0x100) = UNK_OV127_WORD(self, 0xc);
+	UNK_OV127_WORD(self, 0x138) = Nitro::Math_func_01ffcc70((const Vec3_32s *)(Vec3_32 *)(self + 0xf4));
+	Vec3_32 a(UNK_OV127_WORD(self, 0x10), UNK_OV127_WORD(self, 0x1c), 0);
+	Vec3_32 b(UNK_OV127_WORD(self, 0x14), UNK_OV127_WORD(self, 0x1c), 0);
+	Vec3_32 c((UNK_OV127_WORD(self, 0x10) + UNK_OV127_WORD(self, 0x14)) >> 1, UNK_OV127_WORD(self, 0x18), 0);
+	s32 lengthA = Nitro::Math_func_01ffcc70((const Vec3_32s *)&a.sub((Vec3_32s *)(self + 0xe8)));
+	s32 lengthB = Nitro::Math_func_01ffcc70((const Vec3_32s *)&b.sub((Vec3_32s *)(self + 0xe8)));
+	s32 lengthC = Nitro::Math_func_01ffcc70((const Vec3_32s *)&c.sub((Vec3_32s *)(self + 0xe8)));
+	if (lengthC < lengthB && lengthC < lengthA) {
+		UNK_OV127_WORD(self, 0x108) = c.x;
+		UNK_OV127_WORD(self, 0x10c) = c.y;
+		UNK_OV127_WORD(self, 0x110) = c.z;
+	} else if (lengthB < lengthA) {
+		UNK_OV127_WORD(self, 0x108) = b.x;
+		UNK_OV127_WORD(self, 0x10c) = b.y;
+		UNK_OV127_WORD(self, 0x110) = b.z;
+	} else {
+		UNK_OV127_WORD(self, 0x108) = a.x;
+		UNK_OV127_WORD(self, 0x10c) = a.y;
+		UNK_OV127_WORD(self, 0x110) = a.z;
+	}
+	{
+		Vec3_32 delta = ((Vec3_32 *)(self + 0x104))->sub((Vec3_32s *)(self + 0xe8));
+		UNK_OV127_WORD(self, 0xf8) = delta.x;
+		UNK_OV127_WORD(self, 0xfc) = delta.y;
+		UNK_OV127_WORD(self, 0x100) = delta.z;
+	}
+	if (!func_020458b0(self + 0xf4)) {
+		UNK_OV127_WORD(self, 0xf8) = UNK_OV127_WORD(self, 0x4);
+		UNK_OV127_WORD(self, 0xfc) = UNK_OV127_WORD(self, 0x8);
+		UNK_OV127_WORD(self, 0x100) = UNK_OV127_WORD(self, 0xc);
+	} else {
+		func_02045abc(self + 0xf4, UNK_OV127_WORD(self, 0x138));
+	}
+	UNK_OV127_STATE(self, 0x30) = data_ov127_020b1bb4;
+}
+
+extern "C" void func_ov127_020a2d48(u8 *self)
+{
+	*(s16 *)(self + 0x14c) += 0x200;
+	UNK_OV127_WORD(self, 0xf8) = _FixedMul(UNK_OV127_WORD(self, 0x20) - UNK_OV127_WORD(self, 0xe8), 0x100);
+	UNK_OV127_WORD(self, 0xfc) = _FixedMul(UNK_OV127_WORD(self, 0x24) - UNK_OV127_WORD(self, 0xec), 0x100);
+	UNK_OV127_WORD(self, 0x100) = _FixedMul(UNK_OV127_WORD(self, 0x28) - UNK_OV127_WORD(self, 0xf0), 0x100);
+	Nitro::Math_AddVec3_32s((Vec3_32 *)(self + 0xe4), (const Vec3_32s *)(self + 0xf8), (Vec3_32 *)(self + 0xe4));
+	s32 x = UNK_OV127_WORD(self, 0xf8);
+	if ((x < 0 ? -x : x) < 0x10) {
+		s32 y = UNK_OV127_WORD(self, 0xfc);
+		if ((y < 0 ? -y : y) < 0x10) {
+			UNK_OV127_WORD(self, 0xe8) = UNK_OV127_WORD(self, 0x20);
+			UNK_OV127_WORD(self, 0xec) = UNK_OV127_WORD(self, 0x24);
+			UNK_OV127_WORD(self, 0xf0) = UNK_OV127_WORD(self, 0x28);
+			switch (UNK_OV127_WORD(self, 0x2c)) {
+			case 0:
+				func_ov127_020a2614(self);
+				break;
+			case 1:
+				func_ov127_020a2588(self);
+				break;
+			case 2:
+				func_ov127_020a2474(self);
+				break;
+			case 3:
+				func_ov127_020a23a0(self);
+				break;
+			case 4:
+				func_ov127_020a2064(self);
+				break;
+			case 5:
+				func_ov127_020a1e5c(self);
+				break;
+			case 6:
+				func_ov127_020a1bbc(self);
+				break;
+			case 7:
+				func_ov127_020a1878(self);
+				break;
+			case 8:
+				func_ov127_020a1688(self);
+				break;
+			case 9:
+				func_ov127_020a154c(self);
+				break;
+			case 10:
+				func_ov127_020a13c4(self);
+				break;
+			default:
+				func_ov127_020a2614(self);
+				break;
+			}
+		}
+	}
+	func_0204354c((s16 *)(self + 0x14e), 0, 1);
+	if (*(s16 *)(self + 0x14e) == 1) {
+		func_ov130_02123270(0x151, UNK_OV127_WORD(self, 0xe8) + 0x80000);
+	}
+}
+
+extern "C" void func_ov127_020a2930(u8 *self)
+{
+	*(s16 *)(self + 0x14c) += 0x200;
+	UNK_OV127_WORD(self, 0xf8) = _FixedMul(UNK_OV127_WORD(self, 0x20) - UNK_OV127_WORD(self, 0xe8), 0x100);
+	UNK_OV127_WORD(self, 0xfc) = _FixedMul(UNK_OV127_WORD(self, 0x24) - UNK_OV127_WORD(self, 0xec), 0x100);
+	UNK_OV127_WORD(self, 0x100) = _FixedMul(UNK_OV127_WORD(self, 0x28) - UNK_OV127_WORD(self, 0xf0), 0x100);
+	Nitro::Math_AddVec3_32s((Vec3_32 *)(self + 0xe4), (const Vec3_32s *)(self + 0xf8), (Vec3_32 *)(self + 0xe4));
+	s32 x = UNK_OV127_WORD(self, 0xf8);
+	if ((x < 0 ? -x : x) < 0x18) {
+		s32 y = UNK_OV127_WORD(self, 0xfc);
+		if ((y < 0 ? -y : y) < 0x18) {
+			UNK_OV127_WORD(self, 0xe8) = UNK_OV127_WORD(self, 0x20);
+			UNK_OV127_WORD(self, 0xec) = UNK_OV127_WORD(self, 0x24);
+			UNK_OV127_WORD(self, 0xf0) = UNK_OV127_WORD(self, 0x28);
+			switch (UNK_OV127_WORD(self, 0x2c)) {
+			case 0:
+				func_ov127_020a2614(self);
+				break;
+			case 1:
+				func_ov127_020a2588(self);
+				break;
+			case 2:
+				func_ov127_020a2474(self);
+				break;
+			case 3:
+				func_ov127_020a23a0(self);
+				break;
+			case 4:
+				func_ov127_020a2064(self);
+				break;
+			case 5:
+				func_ov127_020a1e5c(self);
+				break;
+			case 6:
+				func_ov127_020a1bbc(self);
+				break;
+			case 7:
+				func_ov127_020a1878(self);
+				break;
+			case 8:
+				func_ov127_020a1688(self);
+				break;
+			case 9:
+				func_ov127_020a154c(self);
+				break;
+			case 10:
+				func_ov127_020a13c4(self);
+				break;
+			default:
+				func_ov127_020a2614(self);
+				break;
+			}
+			func_ov130_02123270(0x151, UNK_OV127_WORD(self, 0xe8) + 0x80000);
+		}
+	}
+	func_0204354c((s16 *)(self + 0x14e), 0, 1);
+	if (*(s16 *)(self + 0x14e) == 1) {
+		func_ov130_02123270(0x151, UNK_OV127_WORD(self, 0xe8) + 0x80000);
+	}
+	if (Nitro::Math_func_01ffcc70((const Vec3_32s *)(Vec3_32 *)(self + 0xf4)) < 0x1000) {
+		func_ov127_020a07ec(self);
+	} else {
+		func_ov127_020a0560(self);
+	}
+}
