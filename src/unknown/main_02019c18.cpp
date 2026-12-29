@@ -227,6 +227,7 @@ extern s32 data_02085a84;
 extern s32 data_02085a94;
 extern s32 data_0208ae60;
 extern s32 data_0208ae64;
+extern u8 data_0208b094[];
 extern s32 data_0208b09c;
 extern s32 data_0208b0a0[];
 extern Data_0208b130 data_0208b130;
@@ -268,7 +269,10 @@ extern "C" s32 func_0201e094(s32);
 extern "C" s32 func_0201e0ec(s32);
 extern "C" s32 func_0201e134(s32);
 extern "C" s32 func_0201e18c(s32);
+extern "C" void func_0201e35c(u32, u32);
+extern "C" s32 func_0201e39c(s32);
 extern "C" s32 func_0201e3f0();
+extern "C" s32 func_0201e400(s32);
 extern "C" s32 func_0201e450();
 extern "C" void func_0201e808(u32);
 
@@ -532,9 +536,25 @@ extern "C" s32 func_0201e18c(s32 a0)
 	return value == 0 ? 0xffff : ((Unk_0201e18c_2 *)value)->_002;
 }
 
+extern "C" void func_0201e35c(u32 a0, u32 a1)
+{
+	data_0208b094[a1] = a0;
+	s32 value = func_0201e450();
+	data_0208b0a0[a1] = (func_0201e39c((u8)a0) * 0x14) + value;
+}
+
 extern "C" s32 func_0201e3f0()
 {
 	return data_0208b130._014;
+}
+
+extern "C" s32 func_0201e400(s32 a0)
+{
+	if ((s8)a0 < 0) {
+		return data_0208b0a0[(-1 - (s8)a0)];
+	}
+	s32 value = func_0201e450();
+	return (0x14 * func_0201e39c(a0)) + value;
 }
 
 extern "C" s32 func_0201e450()

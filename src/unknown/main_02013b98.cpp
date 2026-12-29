@@ -56,11 +56,22 @@ struct Unk_020144a8 {
 	u8 _076; // 0x076
 };
 
+struct Unk_020144bc {
+	u8 _pad_000[0x75];
+	u8 _075; // 0x075
+	u8 _076; // 0x076
+};
+
 struct Unk_020145f8 {
 	u8 _pad_000[0x74];
 	u8 _074; // 0x074
 	u8 _075; // 0x075
 	u8 _076; // 0x076
+};
+
+struct Unk_02014acc {
+	u8 _pad_000[0x15e8];
+	s32 _15e8; // 0x15e8
 };
 
 struct Unk_02015438 {
@@ -247,7 +258,9 @@ extern u8 data_02089530[];
 extern u8 data_0208953c[];
 extern u8 data_02089594[];
 extern u8 data_0208adcc[];
+extern u8 data_ov011_0212e700[];
 extern u8 data_ov011_0212e9e8[];
+extern u8 data_ov011_0212ea00[];
 extern u8 data_ov011_0212f54c[];
 extern "C" s32 func_02009190(s32, s32);
 extern "C" void func_0200c600(const void *, s32, s32, u32, u32, u32, const Vec2_32 *, u32, const s16 *, u32);
@@ -265,6 +278,7 @@ extern "C" s32 func_0201424c();
 extern "C" void func_02014254(void *);
 extern "C" void func_02014268(void *);
 extern "C" void func_020144a8(void *);
+extern "C" void func_020144bc(void *, s32, s32, s32);
 extern "C" void func_020145f8(void *, s32, s32);
 extern "C" void func_020146d0(s32, s32, s32);
 extern "C" void func_020146e4(void *, s32, s32, s32);
@@ -276,6 +290,7 @@ extern "C" s32 func_02014a9c();
 extern "C" s32 func_02014aa8();
 extern "C" s32 func_02014ab4();
 extern "C" s32 func_02014ac0();
+extern "C" void func_02014acc(void *, s32);
 extern "C" void func_02014d24(void *);
 extern "C" void func_0201518c(void *, void *);
 extern "C" void func_020153e0(s32, s32);
@@ -307,6 +322,7 @@ extern "C" void func_020169c0();
 extern "C" void func_020169c4();
 extern "C" void func_020169c8();
 extern "C" void func_02016a78(void *);
+extern "C" s32 func_02016a90(s32);
 extern "C" void func_02016aac(void *, void *);
 extern "C" void func_02016ac8(void *, s32);
 extern "C" s32 func_02016b6c(void *, s32);
@@ -339,6 +355,7 @@ extern "C" void func_02017ff8(s32, s32);
 extern "C" void func_020180a4(void *);
 extern "C" s32 func_02018160(s32);
 extern "C" s32 func_02018168();
+extern "C" s32 func_02018974();
 extern "C" void func_02018b1c();
 extern "C" void func_02018b40();
 extern "C" void func_02044a50(s32);
@@ -424,6 +441,22 @@ extern "C" void func_020144a8(void *a0)
 	p->_076 = 2;
 }
 
+extern "C" void func_020144bc(void *a0, s32 a1, s32 a2, s32 a3)
+{
+	Unk_020144bc *p = (Unk_020144bc *)a0;
+	if (p->_076 != 2) {
+		if (p->_075 == 1) {
+			s32 value = a3 + func_0201424c();
+			func_0200d87c(data_ov011_0212ea00, a2 + func_02014240((s32)a0, a1), value, 0, 0, 0, NULL, 0, NULL, 0);
+			func_0200d87c(data_ov011_0212e700, a2 + func_02014234((s32)a0, a1), value, 0, 0, 0, NULL, 0, NULL, 0);
+		} else {
+			s32 value = a3 + func_02014220(a0, a1);
+			func_0200d87c(data_ov011_0212ea00, a2 + func_02014214((s32)a0, a1), value, 0, 0, 0, NULL, 0, NULL, 0);
+			func_0200d87c(data_ov011_0212e700, a2 + func_02014208((s32)a0, a1), value, 0, 0, 0, NULL, 0, NULL, 0);
+		}
+	}
+}
+
 extern "C" void func_020145f8(void *a0, s32 a1, s32 a2)
 {
 	Unk_020145f8 *p = (Unk_020145f8 *)a0;
@@ -490,6 +523,12 @@ extern "C" s32 func_02014ab4()
 extern "C" s32 func_02014ac0()
 {
 	return (s32)data_02089524;
+}
+
+extern "C" void func_02014acc(void *a0, s32 a1)
+{
+	Unk_02014acc *p = (Unk_02014acc *)a0;
+	p->_15e8 = func_02016a90(a1);
 }
 
 extern "C" void func_020153e0(s32 a0, s32 a1)
@@ -822,6 +861,13 @@ extern "C" s32 func_02018168()
 {
 	return 4;
 }
+
+#pragma thumb on
+extern "C" s32 func_02018974()
+{
+	return 0xeb;
+}
+#pragma thumb off
 
 extern "C" void func_02018b1c()
 {

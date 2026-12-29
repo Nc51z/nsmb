@@ -125,6 +125,11 @@ struct Unk_02022d68 {
 	s32 _000; // 0x000
 };
 
+struct Unk_02023954 {
+	u8 _pad_000[0x4];
+	s32 _004; // 0x004
+};
+
 void func_02011e7c(u32, u32);
 void func_02020128(u32, u32);
 void func_02020150(u32, u32);
@@ -140,7 +145,7 @@ void func_020221b4(Vec3_32 *);
 void func_020221d8(Vec3_32 *);
 void func_020221fc(Vec3_32 *);
 void func_02022220(Vec3_32 *);
-void func_02022b64(u32, Vec3_32 *);
+s32 func_02022b64(u32, Vec3_32 *);
 s32 func_02023328(u16);
 void func_0204e87c(u32, u32);
 class Actor {
@@ -189,6 +194,7 @@ extern "C" void TouchPad_init();
 extern s32 data_02085a7c;
 extern s32 data_02085a84;
 extern s32 data_02085a94;
+extern s32 data_02088858;
 extern s8 data_0208b324[];
 extern u8 data_0208b328[];
 extern u8 data_0208b330[];
@@ -222,6 +228,7 @@ extern s32 data_0208b524;
 extern u8 data_0208b578;
 extern s32 data_0208b57c;
 extern s32 data_ov000_020ca8b4;
+extern "C" void func_0200f6b0();
 extern "C" void func_020103bc(s32, s32, s32);
 extern "C" void func_0202000c(u32);
 extern "C" void func_0202002c(u32);
@@ -297,11 +304,18 @@ extern "C" void func_020236bc();
 extern "C" void func_020236c0();
 extern "C" void func_020236c4();
 extern "C" void func_02023868(s32);
+extern "C" void func_02023954(void *);
+extern "C" s32 func_02023acc();
+extern "C" s32 func_02023ad0();
+extern "C" s32 func_02023ad4();
+extern "C" s32 func_02023ad8();
 extern "C" void func_02023f04(s32);
 extern "C" void func_0202411c();
 extern "C" void func_02024620();
 extern "C" void func_02024650(s32, s32);
+extern "C" void func_020246d0();
 extern "C" void func_020246f4();
+extern "C" s32 func_02024760();
 extern "C" void func_020445e0();
 extern "C" void func_0204e52c(u32);
 extern "C" void func_ov130_02123768();
@@ -837,6 +851,42 @@ extern "C" void func_02023868(s32 a0)
 	}
 }
 
+#pragma thumb on
+extern "C" void func_02023954(void *a0)
+{
+	Unk_02023954 *p = (Unk_02023954 *)a0;
+	p->_004 = 0;
+}
+#pragma thumb off
+
+#pragma thumb on
+extern "C" s32 func_02023acc()
+{
+	return 1;
+}
+#pragma thumb off
+
+#pragma thumb on
+extern "C" s32 func_02023ad0()
+{
+	return 1;
+}
+#pragma thumb off
+
+#pragma thumb on
+extern "C" s32 func_02023ad4()
+{
+	return 1;
+}
+#pragma thumb off
+
+#pragma thumb on
+extern "C" s32 func_02023ad8()
+{
+	return 1;
+}
+#pragma thumb off
+
 extern "C" void func_02023f04(s32 a0)
 {
 	save._344 = a0;
@@ -859,6 +909,12 @@ extern "C" void func_02024620()
 	if (data_0208b578 != 0) {
 		func_ov130_02123768();
 	}
+}
+
+extern "C" void func_020246d0()
+{
+	data_02088858 = func_02024760();
+	func_0200f6b0();
 }
 
 extern "C" void func_020246f4()
