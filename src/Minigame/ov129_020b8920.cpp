@@ -4090,19 +4090,19 @@ extern "C" void func_ov129_020bd4d8(s32 ratio)
 
 extern "C" bool func_ov129_020bfb78(s32 address, s32 player)
 {
-	u8 *self = (u8 *)address;
+	Unk_ov129_020bff80 *self = (Unk_ov129_020bff80 *)address;
 
 	if (!(data_02088854[player] & 2)) {
 		return 3;
 	}
 
-	s32 rank[4];
 	s32 score[4];
+	s32 rank[4];
 
 	for (s32 i = 0; i < 4; i++) {
 		if (data_02088854[i] & 2) {
 			rank[i] = -1;
-			score[i] = *(s16 *)(self + 0x70 + i * 0x18);
+			score[i] = self->_068[i]._08;
 		} else {
 			rank[i] = -2;
 		}
@@ -4196,6 +4196,16 @@ extern "C" void func_ov129_020c6084(Unk_ov129_020c6084 *self, s32 x, s32 y)
 	}
 }
 
+static inline u8 *func_ov129_getMainObj()
+{
+	return (u8 *)0x06400000;
+}
+
+static inline u8 *func_ov129_getSubObj()
+{
+	return (u8 *)0x06600000;
+}
+
 extern s32 data_ov127_020b6f54;
 extern "C" void func_ov127_0209a3d8();
 extern "C" void func_ov127_0209a368();
@@ -4220,8 +4230,8 @@ extern "C" void func_ov129_020b9218()
 	Nitro::func_0206134c(8);
 
 	void *file = FS::loadExtFile(0xdb01);
-	Nitro::func_02067258(file, (void *)0x06404000);
-	Nitro::func_02067258(file, (void *)0x06604000);
+	Nitro::func_02067258(file, func_ov129_getMainObj() + 0x4000);
+	Nitro::func_02067258(file, func_ov129_getSubObj() + 0x4000);
 	FS::unloadFile(file);
 
 	file = FS::loadExtFile(0xdb00);
@@ -4250,10 +4260,7 @@ extern "C" void func_ov129_020bbc34(Unk_ov129_020bbd88 *self)
 		self->_14 = 0;
 	}
 	if (self->_3e > 1 && (s16)self->_10 == 28) {
-		{
-			Vec2_32 position(self->_24, self->_28);
-			func_ov129_020bbb7c(data_ov129_021219ac, &position, (s16)self->_3c, self->_3e - 1);
-		}
+		((void (*)(s32, Vec2_32, s32, s16))func_ov129_020bbb7c)(data_ov129_021219ac, Vec2_32(self->_24, self->_28), (s16)self->_3c, self->_3e - 1);
 		*(s32 *)(data_ov129_021219ac + 0x10c) = 33;
 		func_ov130_021232a8(0x112);
 	}
