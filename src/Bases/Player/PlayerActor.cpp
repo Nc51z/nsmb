@@ -149,6 +149,13 @@ extern s32 data_ov000_020cad6c[];
 extern s32 data_ov000_020cadec[];
 extern u8 data_ov000_020cacd4[];
 extern s32 data_ov000_020cae64[][2];
+extern s32 data_ov010_021227ac[];
+extern s32 data_ov010_0212278c[];
+extern u8 data_ov010_02122680[];
+extern u8 data_ov010_02122684[];
+extern s32 data_ov010_0212279c[][2];
+extern s32 data_ov010_021226c0[];
+extern "C" bool func_ov000_020a764c(s32, s32, u32);
 void func_020121e4(u32);
 void func_ov000_020a189c(u32);
 void func_02020150(u32, u32);
@@ -157,6 +164,13 @@ inline u32 PlayerActor::getTouchedWall(u8 side) const
 {
 	u32 wall = data_ov011_0212e250[side];
 	return wall & (this->_788 & 0xc00);
+}
+
+// The direction key towards which the player looks, when it is held
+inline u32 PlayerActor::getForwardKey() const
+{
+	u32 key = data_ov011_0212e238[this->direction];
+	return key & this->_7a0;
 }
 
 inline void PlayerActor::updateHover()
@@ -987,15 +1001,15 @@ bool PlayerActor::func_ov010_0210125c()
 	}
 	if (!this->isCarrying() && (this->_780 & 2) != 0 && this->velocity.y <= 0 && this->func_ov011_0212c8ec() != 0 && (this->_788 & 0xc0) != 0) {
 		if ((this->collisionMgr._ab == 0 ? this->_790 & 0xc00 : 1) != 0) {
-			this->setState(&PlayerActor::func_ov010_0210d554, NULL);
+			this->setState(&PlayerActor::climbFenceState, NULL);
 			return true;
 		}
 	}
-	if (this->isState(&PlayerActor::func_ov010_0210b090)) {
+	if (this->isState(&PlayerActor::climbPoleState)) {
 		return true;
 	}
 	if (this->_bbd == 0 && !this->isCarrying() && (this->_788 & 0x10000000) != 0 && this->velocity.y <= 0) {
-		this->setState(&PlayerActor::func_ov010_0210b090, NULL);
+		this->setState(&PlayerActor::climbPoleState, NULL);
 		return true;
 	}
 	return false;
@@ -1141,7 +1155,7 @@ bool PlayerActor::func_ov011_0212bfb0()
 		func_02020150(this->linked_player, 0);
 		data_0208b350[this->linked_player] = 0;
 		this->func_ov010_02104c9c();
-		this->setState(&PlayerActor::func_ov010_0210fda4, NULL);
+		this->setState(&PlayerActor::shrinkMiniState, NULL);
 		return true;
 	}
 	return false;
@@ -1479,18 +1493,18 @@ void PlayerActor::func_ov010_02104474(Vec3_32 *arg0)
 
 bool PlayerActor::virt_30(void *arg)
 {
-	if (this->isState(&PlayerActor::func_ov010_021106d8)) {
+	if (this->isState(&PlayerActor::groundKnockbackState)) {
 		return false;
 	}
 	this->func_ov010_02104c9c();
 	this->func_ov011_0212b838(0x150, &this->position);
-	this->setState(&PlayerActor::func_ov010_021106d8, arg);
+	this->setState(&PlayerActor::groundKnockbackState, arg);
 	return true;
 }
 
 bool PlayerActor::virt_29(Vec2_32 *knockback, u32 arg1)
 {
-	if (this->isState(&PlayerActor::func_ov010_021103b8)) {
+	if (this->isState(&PlayerActor::knockbackState)) {
 		return false;
 	}
 	this->func_ov010_02104c9c();
@@ -1501,7 +1515,7 @@ bool PlayerActor::virt_29(Vec2_32 *knockback, u32 arg1)
 	} args;
 	args.knockback = knockback;
 	args._4 = arg1;
-	this->setState(&PlayerActor::func_ov010_021103b8, &args);
+	this->setState(&PlayerActor::knockbackState, &args);
 	return true;
 }
 
@@ -1522,7 +1536,7 @@ bool PlayerActor::virt_27(Vec2_32 *knockback)
 	if ((this->_788 & 1) != 0) {
 		this->func_ov010_02104c9c();
 		this->func_ov011_0212b838(0x150, &this->position);
-		this->setState(&PlayerActor::func_ov010_021106d8, knockback);
+		this->setState(&PlayerActor::groundKnockbackState, knockback);
 	} else {
 		s32 speed = knockback->x < 0 ? -0x2800 : 0x2800;
 		this->velH = speed;
@@ -2485,7 +2499,7 @@ void PlayerActor::updateAcceleration()
 		return;
 	}
 	if ((this->_788 & 1) != 0) {
-		if (this->isState(&PlayerActor::func_ov010_021106d8)) {
+		if (this->isState(&PlayerActor::groundKnockbackState)) {
 			this->accelH = data_ov011_0212e3b8[16];
 			return;
 		}
@@ -3046,6 +3060,92 @@ extern "C" void func_ov010_0210b06c(Vec3_32 *pos)
 	func_02022b64(0x5d, pos);
 }
 
+bool PlayerActor::climbPoleState(void *)
+{
+	switch (this->_b9e) {
+	case 0:
+		this->rotation.y = this->func_ov011_0212c27c(this->direction);
+		this->direction ^= 1;
+		this->_b14 = (this->position.x & ~0xffff) + 0x8000;
+		this->velocity.x = 0;
+		this->velocity.y = 0;
+		this->velocity.z = 0;
+		this->velH = 0;
+		this->minVelH = 0;
+		this->func_ov010_0210b5a8();
+		this->st1 |= 0x1060000;
+		this->_7a9 = 2;
+		this->setMoveControl(NULL);
+		break;
+	case -1:
+		this->st1 &= ~0x20000;
+		this->st1 &= ~0x40000;
+		this->st1 &= ~0x1000000;
+		this->_bbd = 5;
+		break;
+	default:
+		if ((this->_788 & 1) != 0) {
+			this->rotation.y = this->func_ov011_0212c27c(this->direction);
+			this->setState(&PlayerActor::groundState, NULL);
+			return true;
+		}
+		if ((this->_788 & 0x10000000) == 0) {
+			this->rotation.y = this->func_ov011_0212c27c(this->direction);
+			this->setState(&PlayerActor::jumpState, NULL);
+			return true;
+		}
+		if (this->func_ov011_0212c63c() != 0) {
+			JumpArgs args;
+			this->rotation.y = this->func_ov011_0212c27c(this->direction);
+			args.speed = 0;
+			args._a = false;
+			args.voice = true;
+			args._9 = true;
+			this->setState(&PlayerActor::jumpState, &args);
+			this->velH = this->_6bc->walkSpeed * data_ov011_0212e230[this->direction];
+			return true;
+		}
+		this->position.x = this->_b14;
+		if (this->velocity.y < 0) {
+			this->func_ov011_0212b864(0x15f, (u32)&this->position);
+		}
+		if (this->_b9e != 1) {
+			this->func_ov010_0210b3b8();
+			if (this->velocity.y < 0) {
+				this->setAnimation(0x2c, 1, 0, 0x800, 0);
+			} else if (this->velocity.y > 0) {
+				this->setAnimation(0x2b, 0, 0, 0x1000, 0);
+				if (this->func_ov011_0212c768() != 0) {
+					this->setAnimationSpeed(0x1e00);
+				} else {
+					this->setAnimationSpeed(0x1800);
+				}
+			} else {
+				this->setAnimation(0x2a, 1, 0, 0x800, 0);
+			}
+		}
+		switch (this->_b9e) {
+		case 0:
+			break;
+		case 1:
+			this->func_ov010_0210b588();
+			break;
+		case 2:
+			this->func_ov010_0210b52c();
+			break;
+		case 3:
+			this->func_ov010_0210b49c();
+			break;
+		case 4:
+			this->func_ov010_0210b44c();
+			break;
+		}
+		this->updateAnimation();
+		break;
+	}
+	return true;
+}
+
 bool PlayerActor::func_ov010_0210b3b8()
 {
 	s16 old = this->rotation.y;
@@ -3391,6 +3491,50 @@ void PlayerActor::func_ov010_0210c31c()
 	this->func_ov011_0212b838(2, &this->position);
 }
 
+bool PlayerActor::func_ov010_0210c380(void *)
+{
+	switch (this->_b9e) {
+	case 0:
+		this->_b9e++;
+		this->setAnimation(0, 0, 0, 0, 0);
+		this->st1 |= 2;
+		this->st1 |= 0x400;
+		this->st1 |= 0x20000;
+		this->st1 |= 0x200000;
+		this->st1 |= 0x40000;
+		this->_b9f = 0;
+		this->_7a9 = 7;
+		this->_7b2 = 2;
+		this->velH = 0;
+		this->minVelH = 0;
+		this->velocity.y = 0;
+		this->accelV = 0;
+		this->position.z = this->_92c.z;
+		this->func_ov011_0212b838(0x16a, &this->position);
+		this->setMoveControl(NULL);
+		break;
+	case -1:
+		this->st1 &= ~2;
+		this->st1 &= ~0x400;
+		this->st1 &= ~0x20000;
+		this->st1 &= ~0x80000;
+		this->st1 &= ~0x200000;
+		this->st1 &= ~0x40000;
+		this->_b9f = 1;
+		this->_7a9 = 0;
+		this->_7b2 = 6;
+		break;
+	default:
+		if (this->func_ov010_0211753c(0x800, 0)) {
+			this->func_ov010_02113f14(NULL);
+			return true;
+		}
+		this->updateAnimation();
+		break;
+	}
+	return true;
+}
+
 bool PlayerActor::func_ov010_0210c504(void *)
 {
 	switch (this->_b9e) {
@@ -3506,6 +3650,125 @@ bool PlayerActor::func_ov010_0210ce70(void *)
 	return true;
 }
 
+bool PlayerActor::pushWallState(void *)
+{
+	s32 landed;
+	switch (this->_b9e) {
+	case 0:
+		this->_b9e++;
+		this->setAnimation(0x2e, 1, 0, 0x800, 0);
+		this->rotation.y = this->func_ov011_0212c27c(this->direction);
+		this->_7a9 = 1;
+		break;
+	case -1:
+		this->_7a9 = 0;
+		break;
+	default:
+		if (this->tryJump()) {
+			this->_b70 = 0;
+			return true;
+		}
+		if (this->_b70 == 0 || this->getForwardKey() == 0) {
+			landed = 1;
+			this->setState(&PlayerActor::groundState, &landed);
+			return true;
+		}
+		s32 speed = _FixedMul(this->velH < 0 ? -this->velH : this->velH, 0x1000);
+		if (speed < 0x800) {
+			speed = 0x800;
+		}
+		this->setAnimation(0x2e, 0, 1, speed, 0);
+		this->updateAnimation();
+		break;
+	}
+	return true;
+}
+
+bool PlayerActor::punchFenceState(void *)
+{
+	switch (this->_b9e) {
+	case 0:
+		this->_b9e++;
+		this->_b50 = 0;
+		this->_778 |= 0x10000;
+		this->setAnimation(0x74, 0, 0, 0x1000, 0);
+		this->accelV = 0;
+		this->velH = 0;
+		this->minVelH = 0;
+		this->velocity.x = 0;
+		this->velocity.y = 0;
+		this->velocity.z = 0;
+		this->position.z = 0;
+		this->_aec = this->position.x - this->_93c.x;
+		this->_af0 = this->position.z - this->_93c.z;
+		this->st1 |= 0x60000;
+		this->func_ov010_0210d9e4();
+		data_ov000_020caccc[this->linked_player] = 1;
+		break;
+	case -1:
+		this->accelV = this->gravityTable[0];
+		this->_778 &= ~0x10000;
+		this->st1 &= ~0x60000;
+		this->_780 &= ~0x8000;
+		data_ov000_020caccc[this->linked_player] = 0;
+		break;
+	default:
+		this->func_ov010_0210d9e4();
+		u32 frame = this->getCurrentAnimationFrame();
+		s32 x = _FixedMul(data_ov010_021227ac[0], this->_758);
+		s32 y = _FixedMul(data_ov010_021227ac[1], this->_758);
+		if (this->func_ov011_0212c75c() != 0) {
+			this->_b50 = 1;
+		}
+		if (this->animationPassing(3)) {
+			Vec3_32 pos;
+			s32 *hand = this->model.nodeTransforms.s.rightWrist.v[3];
+			pos.x = hand[0];
+			pos.y = hand[1];
+			pos.z = hand[2];
+			if (func_ov000_020a764c(pos.x, pos.y, 0x4000000)) {
+				this->func_ov010_020fe004(&pos);
+				this->func_ov011_0212b838(0xf3, &this->position);
+			}
+		}
+		if (frame >= 0xb) {
+			if ((this->_780 & 0x4000) != 0) {
+				this->setState(&PlayerActor::func_ov010_0210d3bc, (void *)1);
+				return true;
+			}
+			if (this->func_ov011_0212c90c() != 0) {
+				this->setState(&PlayerActor::climbFenceState, NULL);
+				return true;
+			}
+		}
+		if (this->animationFinished()) {
+			if ((this->_780 & 0x4000) != 0) {
+				this->setState(&PlayerActor::func_ov010_0210d3bc, NULL);
+			} else {
+				this->setState(&PlayerActor::climbFenceState, NULL);
+			}
+			return true;
+		}
+		if (frame < 0x18) {
+			this->_814.rect.x = x;
+			this->_814.rect.y = y;
+			s32 scale = this->_758;
+			this->_814.rect.halfWidth = _FixedMul(data_ov010_021227ac[2], scale);
+			this->_814.rect.halfHeight = _FixedMul(data_ov010_021227ac[3], scale);
+			this->_814._25 = 9;
+			this->_7bc = 0;
+			this->func_ov010_020ff638();
+		}
+		if ((this->_780 & 0x4000) == 0 && frame >= 0x17 && this->_b50 != 0) {
+			this->setCurrentAnimationFrame(0);
+			this->_b50 = 0;
+		}
+		this->updateAnimation();
+		break;
+	}
+	return true;
+}
+
 bool PlayerActor::func_ov010_0210d3bc(void *arg)
 {
 	switch (this->_b9e) {
@@ -3555,6 +3818,122 @@ void PlayerActor::func_ov010_0210d4f8()
 	}
 }
 
+bool PlayerActor::climbFenceState(void *arg)
+{
+	s32 landed;
+	u32 keys = this->func_ov011_0212c90c();
+	u32 idleAnimation = this->collisionMgr._ab == 1 ? 0x71 : 0x92;
+	switch (this->_b9e) {
+	case 0:
+		this->_b9e++;
+		this->_778 |= 0x10000;
+		this->accelV = 0;
+		this->velH = 0;
+		this->minVelH = 0;
+		this->velocity.x = 0;
+		this->velocity.y = 0;
+		this->velocity.z = 0;
+		this->rotation.y = this->_9b0;
+		this->position.z = 0;
+		if (this->collisionMgr._ab == 1) {
+			this->_b50 = 1;
+			this->setAnimation(idleAnimation, 0, 0, 0x800, 0);
+			this->_b9e++;
+		} else {
+			this->_b50 = 0;
+			if (arg == NULL) {
+				this->setAnimation(0x91, 0, 0, 0x1000, 0);
+				this->startFenceClimb();
+			} else {
+				this->setAnimation(idleAnimation, 0, 0, 0x800, 0);
+				this->_b9e++;
+			}
+		}
+		this->st1 |= 0x60000;
+		this->func_ov010_0210d9e4();
+		data_ov000_020caccc[this->linked_player] = 1;
+		break;
+	case -1:
+		this->accelV = this->gravityTable[0];
+		this->_778 &= ~0x10000;
+		this->st1 &= ~0x60000;
+		this->_780 &= ~0x8000;
+		data_ov000_020caccc[this->linked_player] = 0;
+		break;
+	default:
+		this->func_ov010_0210d9e4();
+		BOOL leave;
+		if (this->_b50 != 0) {
+			leave = (this->_788 & 0x3c0) == 0;
+		} else {
+			leave = (this->_790 & 0xc00) == 0;
+		}
+		if (leave || ((this->_788 & 1) != 0 && this->func_ov011_0212c8ec() == 0)) {
+			this->rotation.y = this->func_ov011_0212c27c(this->direction);
+			landed = 0;
+			this->setState(&PlayerActor::groundState, &landed);
+			return true;
+		}
+		if (this->collisionMgr._ab == 1 && this->func_ov011_0212c75c() != 0) {
+			this->setState(&PlayerActor::punchFenceState, NULL);
+			return true;
+		}
+		s32 speed = this->func_ov011_0212c768() != 0 ? 0x1800 : 0x1000;
+		this->velocity.y = 0;
+		if ((keys & 0x40) != 0) {
+			this->velocity.y = speed;
+		} else if ((keys & 0x80) != 0) {
+			this->velocity.y = -speed;
+		}
+		this->velH = 0;
+		if (this->collisionMgr._ab == 1) {
+			speed = this->func_ov011_0212c768() != 0 ? 0x1400 : 0xe00;
+			if ((this->_788 & 0x400) == 0 && (keys & 0x20) != 0) {
+				this->velH = -speed;
+			} else if ((this->_788 & 0x800) == 0 && (keys & 0x10) != 0) {
+				this->velH = speed;
+			}
+		} else {
+			speed = this->func_ov011_0212c768() != 0 ? 0xb00 : 0x800;
+			if ((keys & 0xc0) == 0) {
+				if ((this->_788 & 0x400) == 0 && (keys & 0x20) != 0) {
+					this->velH = -speed;
+				} else if ((this->_788 & 0x800) == 0 && (keys & 0x10) != 0) {
+					this->velH = speed;
+				}
+			}
+		}
+		if (this->_b9e == 1) {
+			if (this->animationFinished()) {
+				this->_b9e++;
+				this->setAnimation(idleAnimation, 0, 0, 0x800, 0);
+			}
+		} else if (this->velocity.x != 0 || this->velocity.y != 0) {
+			s32 animSpeed;
+			if (this->func_ov011_0212c768() != 0) {
+				animSpeed = this->velocity.y < 0 ? 0x1e00 : -0x1e00;
+			} else {
+				animSpeed = this->velocity.y < 0 ? 0x1800 : -0x1800;
+			}
+			if (this->_724.x != 0 || this->_724.y != 0) {
+				this->func_ov010_0210da18(this->_b50);
+			}
+			u32 id;
+			if (this->collisionMgr._ab == 1) {
+				id = this->velocity.y != 0 ? 0x70 : 0x75;
+			} else {
+				id = 0x90;
+			}
+			this->setAnimation(id, 0, 0, animSpeed, 0);
+		} else {
+			this->setAnimation(idleAnimation, 0, 0, 0x800, 0);
+		}
+		this->updateAnimation();
+		break;
+	}
+	return true;
+}
+
 void PlayerActor::func_ov010_0210d9e4()
 {
 	if (this->hasPowerup(POWERUP_MINI)) {
@@ -3564,7 +3943,7 @@ void PlayerActor::func_ov010_0210d9e4()
 	}
 }
 
-void PlayerActor::func_ov010_0210da78()
+void PlayerActor::startFenceClimb()
 {
 	if (this->collisionMgr._ab == 1) {
 		this->func_ov011_0212b838(0xf2, &this->position);
@@ -3581,7 +3960,7 @@ extern "C" void func_ov010_0210dab4(PlayerActor *player, s16 angle)
 	player->_ae4 = 0x1000;
 	player->_b0c = 0;
 	player->updateLayer();
-	player->setState(&PlayerActor::func_ov010_0210d554, &arg);
+	player->setState(&PlayerActor::climbFenceState, &arg);
 }
 
 extern "C" void func_ov010_0210db4c(PlayerActor *player, s16 angle, s32 speed, Vec3_32 *pos)
@@ -3887,6 +4266,69 @@ void PlayerActor::func_ov010_0210e70c(u32 arg0)
 	this->setAnimation(0x24, arg0, 0, 0x1000, 0);
 }
 
+bool PlayerActor::throwState(void *)
+{
+	switch (this->_b9e) {
+	case 0:
+		this->_b9e++;
+		if ((this->_788 & 0x20) != 0 && (this->_788 & 1) == 0) {
+			this->setAnimation(0x3a, 0, 0, 0x1000, 0);
+			this->_b50 = 0xc;
+		} else {
+			this->setAnimation(0x1f, 0, 0, 0x1000, 0);
+			this->_b50 = 5;
+		}
+		this->_b52 = this->direction;
+		this->rotation.y = this->func_ov011_0212c27c(this->direction);
+		this->func_ov011_0212b838(data_ov010_0212279c[this->_7aa][randomBelow(2)], &this->position);
+		this->_780 |= 0x80;
+		break;
+	case -1:
+		this->dropCarried();
+		this->_778 &= ~0x100;
+		this->_778 &= ~0x200;
+		this->_778 &= ~0x80;
+		this->_780 &= ~0x80;
+		break;
+	default:
+		if (this->animationFinished()) {
+			this->st1 &= ~1;
+			if ((this->_788 & 1) != 0) {
+				this->func_ov010_0210ef80();
+			} else if (this->velocity.y < 0) {
+				this->setState(&PlayerActor::jumpState, NULL);
+			} else {
+				JumpArgs args;
+				args.speed = this->velocity.y;
+				args.voice = false;
+				args._9 = true;
+				args._a = false;
+				this->setState(&PlayerActor::jumpState, &args);
+			}
+			return true;
+		}
+		if (this->func_ov011_0212c63c() != 0 && (this->_788 & 1) != 0) {
+			this->setJumpSpeed();
+			this->func_ov010_020fd0f0();
+			this->_788 &= ~1;
+		}
+		if ((s32)this->getCurrentAnimationFrame() >= this->_b50 && this->isCarrying()) {
+			StageEntity *entity = (StageEntity *)this->linkedActor;
+			if ((BOOL)(entity->actorType == 2) != FALSE) {
+				entity->_354 |= 3;
+				entity->_32c = 0x3900;
+				entity->_330 = 0;
+				entity->_3dc = this->_b52;
+			}
+			this->func_ov011_0212bde0(this->linkedActor);
+			this->_778 &= ~0x100;
+		}
+		this->updateAnimation();
+		break;
+	}
+	return true;
+}
+
 bool PlayerActor::func_ov010_0210eb10(void *)
 {
 	switch (this->_b9e) {
@@ -3966,7 +4408,7 @@ bool PlayerActor::tryReleaseCarried()
 				if ((id == 0x23 || id == 0xed) && (this->velH < 0 ? -this->velH : this->velH) < 0x1000 && this->isState(&PlayerActor::groundState)) {
 					this->dropCarried();
 				} else {
-					this->setState(&PlayerActor::func_ov010_0210e85c, NULL);
+					this->setState(&PlayerActor::throwState, NULL);
 					return true;
 				}
 			}
@@ -4097,6 +4539,76 @@ bool PlayerActor::func_ov010_0210f8f8(void *)
 	return true;
 }
 
+bool PlayerActor::func_ov010_0210f9f8(void *)
+{
+	s32 landed;
+	switch (this->_b9e) {
+	case 0:
+		this->_b9e++;
+		this->func_ov011_0212b838(data_ov010_021226c0[this->_7aa], &this->position);
+		this->setAnimation(0x7e, 0, 0, 0x1000, 0);
+		this->st1 |= 0x1020402;
+		this->_780 |= 0x10000;
+		this->velH = 0;
+		this->minVelH = 0;
+		this->minVelV = -0x4000;
+		this->accelV = -0x580;
+		if (this->velocity.y > 0) {
+			this->velocity.y = 0;
+		}
+		break;
+	case -1:
+		this->st1 &= 0xfefdfbfd;
+		this->_780 &= ~0x10000;
+		break;
+	default:
+		switch (this->_b9e) {
+		case 1:
+			if (this->animationFinished()) {
+				this->_b9e++;
+				this->setAnimation(0x7c, 1, 0, 0x1000, 0);
+				this->_b50 = 0xb4;
+			}
+			break;
+		case 2:
+			if (this->func_ov011_0212c52c() != 0) {
+				this->_b50 -= 7;
+			} else {
+				this->_b50--;
+			}
+			if (this->_b50 < 0) {
+				this->_b50 = 0;
+			}
+			if (this->_b50 == 0 && (this->_788 & 1) != 0) {
+				this->_b9e++;
+				this->setAnimation(0x7d, 1, 0, 0x1000, 0);
+				this->_780 &= ~0x10000;
+			}
+			break;
+		default:
+			if (this->animationFinished()) {
+				landed = 1;
+				this->setState(&PlayerActor::groundState, &landed);
+				return true;
+			}
+			if (this->getCurrentAnimationFrame() > 0xf) {
+				if (this->func_ov011_0212c61c() != 0) {
+					landed = 1;
+					this->setState(&PlayerActor::groundState, &landed);
+					return true;
+				}
+				if (this->tryGroundAction()) {
+					return true;
+				}
+			}
+			break;
+		}
+		this->updateAnimation();
+		break;
+	}
+	return true;
+}
+
 bool PlayerActor::func_ov010_0210fc7c(void *)
 {
 	s32 arg;
@@ -4126,6 +4638,48 @@ bool PlayerActor::func_ov010_0210fc7c(void *)
 			this->rotation.y = this->func_ov011_0212c27c(this->direction);
 			arg = 1;
 			this->setState(&PlayerActor::groundState, &arg);
+			return true;
+		}
+		this->updateAnimation();
+		break;
+	}
+	return true;
+}
+
+bool PlayerActor::shrinkMiniState(void *)
+{
+	s32 landed;
+	switch (this->_b9e) {
+	case 0:
+		this->_b9e++;
+		this->velH = 0;
+		this->minVelH = 0;
+		this->velocity.y = 0;
+		this->rotation.y = 0;
+		this->setAnimation(0x3e, 0, 0, 0x800, 0);
+		this->_7a9 = 4;
+		this->st1 |= 2;
+		this->st1 |= 0x20000;
+		this->st1 |= 0x8000000;
+		break;
+	case -1:
+		this->_7a9 = 0;
+		this->st1 &= ~2;
+		this->st1 &= ~0x20000;
+		this->st1 &= ~0x8000000;
+		break;
+	default:
+		this->velH = 0;
+		this->accelV = 0;
+		this->minVelV = 0;
+		this->func_ov010_020fe790();
+		if ((this->st1 & 0x8000000) == 0) {
+			this->rotation.y = this->func_ov011_0212c27c(this->direction);
+			landed = 1;
+			this->setState(&PlayerActor::groundState, &landed);
+			this->_79c = 0x7f;
+			PlayerBase::applyPowerup(POWERUP_MINI);
+			data_0208b344[this->linked_player] = 0x168;
 			return true;
 		}
 		this->updateAnimation();
@@ -4235,6 +4789,324 @@ bool PlayerActor::func_ov010_02110194(void *)
 			this->rotation.y = this->spin.angle;
 		} else {
 			this->setState(this->previousState, NULL);
+		}
+		break;
+	}
+	return true;
+}
+
+bool PlayerActor::func_ov010_02110264(void *)
+{
+	switch (this->_b9e) {
+	case 0:
+		this->_b9e++;
+		this->velH = 0;
+		this->minVelH = 0;
+		this->velocity.y = 0;
+		this->accelV = 0;
+		this->st1 |= 2;
+		this->st1 |= 0x20000;
+		this->_780 |= 0x80000000;
+		this->_7b2 = 1;
+		this->_7a9 = 6;
+		break;
+	case -1:
+		this->st1 &= ~2;
+		this->st1 &= ~0x20000;
+		this->_780 &= ~0x80000000;
+		this->spin.active = 0;
+		this->_7b2 = 6;
+		this->_7a9 = 0;
+		break;
+	default:
+		if (this->spin._21 == 0) {
+			SpinJumpArgs args(0x5800, 0x1000, 0);
+			this->setState(&PlayerActor::spinJumpState, &args);
+			this->_bbe = 0x1e;
+			this->func_ov011_0212b838(0x66, &this->position);
+			s32 limit = this->_6bc->_8;
+			s32 speed = this->spin._14;
+			if (speed < -limit) {
+				speed = -limit;
+			} else if (speed > limit) {
+				speed = limit;
+			}
+			this->velH = speed;
+		} else {
+			this->rotation.y = this->spin.angle;
+		}
+		break;
+	}
+	return true;
+}
+
+bool PlayerActor::knockbackState(void *arg)
+{
+	struct Args {
+		Vec2_32 *knockback;
+		u32 _4;
+	} *args = (Args *)arg;
+	s32 landed;
+	switch (this->_b9e) {
+	case 0: {
+		this->_b9e++;
+		this->func_ov010_02104c9c();
+		this->_788 &= ~1;
+		this->st1 |= 2;
+		this->st1 |= 0x4000000;
+		this->_780 |= 0x400;
+		this->accelV = this->gravityTable[0];
+		this->rotation.y = this->func_ov011_0212c27c(this->direction);
+		u32 kind;
+		if (args != NULL) {
+			this->velH = args->knockback->x;
+			this->velocity.y = args->knockback->y;
+			kind = args->_4;
+		} else {
+			this->velH = data_ov011_0212e230[this->direction] << 12;
+			this->velocity.y = 0x2000;
+			kind = 0;
+		}
+		StageEntity::func_ov000_0209e13c(this, 0, kind);
+		if (isVsMode() && !this->hasPowerup(POWERUP_MEGA)) {
+			this->_7c1 = 2;
+		}
+		this->minVelH = this->velH;
+		s32 sign = data_ov011_0212e230[this->direction];
+		if (sign * this->velH >= 0) {
+			this->_b50 = 1;
+		} else {
+			this->_b50 = 0;
+		}
+		this->setAnimation(data_ov010_02122680[this->_b50], 0, 0, 0x800, 0);
+		if (!this->hasPowerup(POWERUP_MEGA)) {
+			this->func_ov010_020fe96c();
+		}
+		break;
+	}
+	case -1:
+		this->_bc2 = 0x3c;
+		this->activeCollider._28 &= ~2;
+		this->st1 &= ~2;
+		this->st1 &= ~0x4000000;
+		this->_780 &= ~0x400;
+		this->_7a9 = 0;
+		if (isVsMode() && !this->hasPowerup(POWERUP_MEGA)) {
+			this->_79c = 0x3c;
+		}
+		break;
+	default:
+		if ((this->_788 & 1) != 0) {
+			this->minVelH = 0;
+		}
+		switch (this->_b9e) {
+		case 1:
+			this->updateAnimation();
+			if (this->getCurrentAnimationFrame() >= data_ov010_02122684[this->_b50]) {
+				this->_b9e++;
+			}
+			break;
+		case 2:
+			if ((this->_788 & 1) != 0 && (this->velH < 0 ? -this->velH : this->velH) < 0x800) {
+				this->_b9e++;
+			}
+			break;
+		case 3:
+			if (this->animationFinished()) {
+				landed = 1;
+				this->velH = 0;
+				this->setState(&PlayerActor::groundState, &landed);
+				return true;
+			}
+			this->updateAnimation();
+			break;
+		}
+		break;
+	}
+	return true;
+}
+
+bool PlayerActor::groundKnockbackState(void *arg)
+{
+	Vec2_32 *knockback = (Vec2_32 *)arg;
+	s32 landed;
+	switch (this->_b9e) {
+	case 0: {
+		this->_b9e++;
+		StageEntity::func_ov000_0209e13c(this, 0, 0);
+		this->func_ov010_02104c9c();
+		this->st1 |= 2;
+		this->_780 |= 0x400;
+		this->accelV = this->gravityTable[0];
+		this->rotation.y = this->func_ov011_0212c27c(this->direction);
+		BOOL grounded = (this->_788 & 1) != 0 && this->velocity.y <= 0;
+		if (knockback != NULL) {
+			this->velH = knockback->x;
+			this->velocity.y = knockback->y;
+		} else {
+			this->velH = data_ov011_0212e230[this->direction] << 12;
+			this->velocity.y = 0x2000;
+		}
+		this->minVelH = this->velH;
+		s32 sign = data_ov011_0212e230[this->direction];
+		s32 speed = sign * this->velH;
+		if (grounded) {
+			if (speed >= 0) {
+				this->_b50 = 3;
+			} else {
+				this->_b50 = 2;
+			}
+			this->_b9e = 3;
+		} else {
+			if (speed >= 0) {
+				this->_b50 = 1;
+			} else {
+				this->_b50 = 0;
+			}
+			this->_788 &= ~1;
+		}
+		this->setAnimation(data_ov010_02122680[this->_b50], 0, 0, 0x800, 0);
+		if (!this->hasPowerup(POWERUP_MEGA)) {
+			this->func_ov010_020fe96c();
+		}
+		break;
+	}
+	case -1:
+		this->st1 &= ~2;
+		this->_780 &= ~0x400;
+		this->_7a9 = 0;
+		if (isVsMode() && !this->hasPowerup(POWERUP_MEGA)) {
+			this->_79c = 0x3c;
+		}
+		break;
+	default:
+		if ((this->_788 & 1) != 0) {
+			this->minVelH = 0;
+		}
+		switch (this->_b9e) {
+		case 1:
+			this->updateAnimation();
+			if (this->getCurrentAnimationFrame() >= data_ov010_02122684[this->_b50]) {
+				this->_b9e++;
+			}
+			break;
+		case 2:
+			if ((this->_788 & 1) != 0 && (this->velH < 0 ? -this->velH : this->velH) < 0x800) {
+				this->_b9e++;
+			}
+			break;
+		case 3:
+			if (this->animationFinished()) {
+				landed = 1;
+				this->velH = 0;
+				this->setState(&PlayerActor::groundState, &landed);
+				return true;
+			}
+			this->updateAnimation();
+			break;
+		}
+		break;
+	}
+	return true;
+}
+
+bool PlayerActor::func_ov010_021109d0(void *)
+{
+	s32 landed;
+	switch (this->_b9e) {
+	case 0:
+		this->_b9e++;
+		this->st1 |= 2;
+		this->setAnimation(0x37, 0, 0, 0x1000, 0);
+		this->setAnimationSpeed(0x1000);
+		this->velH = 0;
+		this->minVelH = 0;
+		this->_b50 = 0x10;
+		this->func_ov010_020fe96c();
+		break;
+	case -1:
+		this->st1 &= ~2;
+		break;
+	default:
+		this->turnToDirection(0);
+		if (this->_b9e == 1) {
+			if (this->animationFinished()) {
+				this->_b9e++;
+				this->setAnimation(0x11, 0, 0, 0x1000, 0);
+			}
+		} else if (func_020433b0(&this->_b50) == 0) {
+			this->setAnimation(0x37, 0, 0, 0x1000, 0);
+			this->setCurrentAnimationFrame(this->model.getAnimationFrameCount() - 1);
+			this->setAnimationSpeed(-0x1000);
+			landed = 1;
+			this->setState(&PlayerActor::groundState, &landed);
+			return true;
+		}
+		this->updateAnimation();
+		break;
+	}
+	return true;
+}
+
+bool PlayerActor::func_ov010_02110b60(void *arg)
+{
+	struct Args : public Vec2_32 {
+		s16 behind;
+	} *args = (Args *)arg;
+	s32 landed;
+	switch (this->_b9e) {
+	case 0:
+		this->_b9e++;
+		this->st1 |= 2;
+		if (args != NULL) {
+			this->_b50 = args->behind;
+			this->velH = data_ov011_0212e230[this->direction] * (args->x * data_ov010_0212278c[this->_b50]);
+			this->velocity.y = args->y;
+		} else {
+			this->_b50 = 0;
+			this->velH = data_ov011_0212e230[this->direction] * (data_ov010_0212278c[this->_b50] * 0x3000);
+			this->velocity.y = 0x4000;
+		}
+		this->setAnimation(data_ov010_02122680[this->_b50], 0, 0, 0x800, 0);
+		this->minVelH = this->velH;
+		this->accelV = this->gravityTable[0];
+		this->_778 |= 0x10000000;
+		this->_7a9 = 4;
+		this->st1 |= 0x20000;
+		this->_780 |= 0x80;
+		break;
+	case -1:
+		this->st1 &= ~2;
+		this->_778 &= ~0x10000000;
+		this->st1 &= ~0x20000;
+		this->_780 &= ~0x80;
+		this->_7a9 = 0;
+		this->_79c = 0x3c;
+		break;
+	default:
+		if ((this->_788 & 1) != 0) {
+			this->minVelH = 0;
+		}
+		switch (this->_b9e) {
+		case 1:
+			this->updateAnimation();
+			if (this->getCurrentAnimationFrame() >= data_ov010_02122684[this->_b50]) {
+				this->_b9e++;
+			}
+			break;
+		case 2:
+			if ((this->_788 & 1) != 0 && (this->velH < 0 ? -this->velH : this->velH) < 0x800) {
+				this->_b9e++;
+			}
+			break;
+		default:
+			if (this->animationFinished()) {
+				landed = 1;
+				this->setState(&PlayerActor::groundState, &landed);
+				return true;
+			}
+			this->updateAnimation();
+			break;
 		}
 		break;
 	}
@@ -7342,7 +8214,7 @@ void PlayerActor::func_ov010_0211ee7c()
 	this->position.z = 0;
 	this->setState(NULL, NULL);
 	this->setTransition(&PlayerActor::func_ov010_0211e670, NULL);
-	this->setState(&PlayerActor::func_ov010_0210d554, (void *)1);
+	this->setState(&PlayerActor::climbFenceState, (void *)1);
 }
 
 bool PlayerActor::func_ov010_0211ef3c(void *)
@@ -7856,7 +8728,7 @@ bool PlayerActor::func_ov010_02101658()
 			return false;
 		}
 		this->_b70 = 0x3c;
-		this->setState(&PlayerActor::func_ov010_0210ceec, NULL);
+		this->setState(&PlayerActor::pushWallState, NULL);
 		return true;
 	}
 	this->_b70 = 0;
@@ -7942,7 +8814,7 @@ void PlayerActor::func_ov011_0212bfec()
 
 bool PlayerActor::virt_40()
 {
-	if (!this->isState(&PlayerActor::func_ov010_0210d554) && !this->isState(&PlayerActor::func_ov010_0210d3bc) && !this->isState(&PlayerActor::func_ov010_0210d044) && (BOOL)(this->_b9f == 1) != FALSE) {
+	if (!this->isState(&PlayerActor::climbFenceState) && !this->isState(&PlayerActor::func_ov010_0210d3bc) && !this->isState(&PlayerActor::punchFenceState) && (BOOL)(this->_b9f == 1) != FALSE) {
 		return true;
 	}
 	return false;
@@ -7954,7 +8826,7 @@ bool PlayerActor::func_ov010_021045ec(Vec2_32 *arg0)
 	this->func_ov011_0212b838(0x150, &this->position);
 	this->_788 |= 1;
 	this->velocity.y = 0;
-	this->setState(&PlayerActor::func_ov010_021106d8, arg0);
+	this->setState(&PlayerActor::groundKnockbackState, arg0);
 	return false;
 }
 

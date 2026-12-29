@@ -290,6 +290,7 @@ class PlayerActor : public PlayerBase
 	~PlayerActor();
 
 	inline u32 getTouchedWall(u8 side) const;
+	inline u32 getForwardKey() const;
 	// Cancels the gravity while the timer runs
 	inline void updateHover();
 	inline BOOL isState(State s) { return this->state == s; }
@@ -356,7 +357,7 @@ class PlayerActor : public PlayerBase
 	void func_ov010_02106a90();
 	void func_ov010_02106b54();
 	void updateWalkSpeed();
-	bool func_ov010_0210b090(void *);
+	bool climbPoleState(void *);
 	bool func_ov010_0210b5ec(void *);
 	bool func_ov010_0210bef0(void *);
 	bool func_ov010_0210c380(void *);
@@ -365,23 +366,23 @@ class PlayerActor : public PlayerBase
 	bool func_ov010_0210cc6c(void *);
 	bool func_ov010_0210cdac(void *);
 	bool func_ov010_0210ce70(void *);
-	bool func_ov010_0210ceec(void *);
-	bool func_ov010_0210d044(void *);
-	bool func_ov010_0210d554(void *);
+	bool pushWallState(void *);
+	bool punchFenceState(void *);
+	bool climbFenceState(void *);
 	bool swimState(void *);
-	bool func_ov010_0210e85c(void *);
+	bool throwState(void *);
 	bool func_ov010_0210eb10(void *);
 	bool func_ov010_0210ebcc(void *);
 	bool slideState(void *);
 	bool func_ov010_0210f8f8(void *);
 	bool func_ov010_0210f9f8(void *);
 	bool func_ov010_0210fc7c(void *);
-	bool func_ov010_0210fda4(void *);
+	bool shrinkMiniState(void *);
 	bool func_ov010_0210ff04(void *);
 	bool func_ov010_02110194(void *);
 	bool func_ov010_02110264(void *);
-	bool func_ov010_021103b8(void *);
-	bool func_ov010_021106d8(void *);
+	bool knockbackState(void *);
+	bool groundKnockbackState(void *);
 	bool func_ov010_021109d0(void *);
 	bool func_ov010_02110b60(void *);
 	bool fireballState(void *);
@@ -653,7 +654,7 @@ class PlayerActor : public PlayerBase
 	Vec3_32 func_ov011_0212bf28();
 	void func_ov010_0211287c();
 	void func_ov010_02106250();
-	void func_ov010_0210da78();
+	void startFenceClimb();
 	void func_ov010_02117f60();
 	bool spinJump(void *);
 	bool virt_22(s32);
