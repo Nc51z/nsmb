@@ -171,3 +171,30 @@ extern "C" bool func_ov128_020ed5c8(u8 *self)
 	}
 	return true;
 }
+
+
+extern "C" void func_ov128_020ecbfc(void *);
+
+extern "C" void func_ov128_020ecd40()
+{
+	Unk_ov128_020eccb4_Node *node = data_ov128_021064e8;
+	while (node != NULL) {
+		((Unk_ov128_020ecbb0 *)node)->func_ov128_020ecbb0();
+		node = node->next;
+	}
+}
+
+extern "C" void func_ov128_020ecd70(void *)
+{
+	for (s32 i = 0; i < data_ov128_021064ec; i++) {
+		func_ov128_020ecbfc((u8 *)data_ov128_021064f0 + i * 0x30);
+	}
+}
+
+extern "C" void func_ov128_020ecdc8()
+{
+	for (s32 i = 0; i < data_ov128_021064ec; i++) {
+		*(u16 *)((u8 *)data_ov128_021064f0 + i * 0x30 + 0x2c) = 0;
+	}
+	data_ov128_021064e8 = NULL;
+}
