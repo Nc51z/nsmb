@@ -3041,3 +3041,161 @@ void Unk_ov129_020c0b74::func_ov129_020c173c()
 	this->_091 = 0;
 	this->_08a = 0;
 }
+
+extern "C" bool func_020458b0(void *);
+extern "C" void func_ov127_0209ce28(void *, void *, void *);
+extern "C" s32 FixedDiv(s32, s32);
+
+namespace Nitro
+{
+s32 Math_func_01ffce30(const Vec3_32s *, const Vec3_32s *);
+void Math_func_01ffce74(const Vec3_32s *, const Vec3_32s *, Vec3_32s *);
+s32 Math_func_01ffcc70(const Vec3_32s *);
+}
+
+extern void *data_ov129_021214c4;
+extern Unk_ov129_Cursor::StateFunc data_ov129_02118788;
+extern Unk_ov129_Cursor::StateFunc data_ov129_021187b8;
+extern Unk_ov129_Cursor::StateFunc data_ov129_021187c0;
+extern Unk_ov129_Thrown::StateFunc data_ov129_0211893c;
+extern s32 data_ov129_02115038[];
+
+extern "C" void func_ov129_020be2c4(Unk_ov129_Cursor *self)
+{
+	if (!(self->state == data_ov129_021187b8) && !(self->state == data_ov129_021187c0)) {
+		func_02043464(&self->_030, data_ov129_02118748, data_ov129_02118758);
+	}
+	Vec3_32 *position = (Vec3_32 *)((u8 *)self + 0x18);
+	Nitro::Math_AddVec3_32s(position, (const Vec3_32s *)((u8 *)self + 0x2c), position);
+	(self->*self->state)();
+	func_ov127_0209ce28(data_ov129_021214c4, &self->_01c, &self->_048);
+	func_ov129_020be0a4((u8 *)self);
+	((FrameCtrl *)((u8 *)self + 0xf4))->update();
+}
+
+extern "C" void func_ov129_020be80c(Unk_ov129_Cursor *self)
+{
+	Vec3_32 delta = ((Vec3_32 *)((u8 *)self + 0x18))->sub((Vec3_32s *)((u8 *)self + 0x8));
+
+	if (func_020458b0(&delta)) {
+		self->_02c = delta.x;
+		self->_030 = delta.y;
+		*(s32 *)((u8 *)self + 0x34) = delta.z;
+	} else {
+		self->_02c = -self->_02c;
+		self->_030 = -self->_030;
+	}
+	self->getModel()->setAnimation(data_ov129_02121a14, 0, 0x40000000, 0x800, 0);
+	self->_0f8 = 0;
+	func_ov129_020b9ca8(self->_058 + 0xa0, self->_01c);
+	self->_044 = 32;
+	self->state = data_ov129_02118788;
+}
+
+extern "C" void func_ov129_020c3ab0(u8 *self, Vec3_32 *start, Vec3_32 *end)
+{
+	s64 distance = -Nitro::Math_func_01ffce30(end, (const Vec3_32s *)(self + 0x1c));
+	const Vec3_32s *source = (const Vec3_32s *)(self + 0x134);
+	const s32 *table = data_ov129_02115038;
+	s32 *result = (s32 *)(self + 0x2b4);
+
+	for (s32 i = 0; i < 4; i++) {
+		for (s32 j = 0; j < 4; j++) {
+			Vec3_32s delta;
+			Nitro::Math_func_01ffce74(source, start, &delta);
+			s32 value = *(s32 *)(self + 0x70);
+			value = FixedDiv(value + Nitro::Math_func_01ffcc70(&delta), value);
+			*result = _FixedMul(fixedMul64(distance, *table), value);
+			source++;
+			table++;
+			result++;
+		}
+	}
+}
+
+extern "C" void func_ov129_020bfe7c(void *ptr)
+{
+	Unk_ov129_020bff80 *self = (Unk_ov129_020bff80 *)ptr;
+
+	for (s32 i = 0; i < 4; i++) {
+		if (self->_018[i]._0f != 0) {
+			if (++self->_018[i]._08 >= 16) {
+				self->_018[i]._08 = 0;
+				self->_018[i]._10 ^= 1;
+				if (self->_018[i]._10 == 0 && self->_018[i]._11 != 0) {
+					if (--self->_018[i]._11 == 0) {
+						self->_018[i]._11 = 0;
+						self->_018[i]._0f = 0;
+						self->_018[i]._10 = 0;
+					}
+				}
+			}
+		}
+		if (self->_068[i]._0f != 0) {
+			if (++self->_068[i]._0a >= 16) {
+				self->_068[i]._0a = 0;
+				self->_068[i]._10 ^= 1;
+				if (self->_068[i]._10 == 0 && self->_068[i]._11 != 0) {
+					if (--self->_068[i]._11 == 0) {
+						self->_068[i]._11 = 0;
+						self->_068[i]._0f = 0;
+						self->_068[i]._10 = 0;
+					}
+				}
+			}
+		}
+	}
+}
+
+extern "C" void func_ov129_020c34fc()
+{
+	func_02043464(&data_ov129_02121b04, data_ov129_02121b00, 1);
+	for (s32 i = 0; i < data_ov129_02121b04; i++) {
+		if (((Unk_ov129_Thrown *)&data_ov129_02121af4[i])->state == data_ov129_0211893c) {
+			func_ov129_020c2fcc((u8 *)&data_ov129_02121af4[i], i * 20);
+			*(s32 *)((u8 *)&data_ov129_02121af4[i] + 0x24) = 0;
+			*(s32 *)((u8 *)&data_ov129_02121af4[i] + 0x44) =
+				_FixedMul(*(s32 *)((u8 *)&data_ov129_02121af4[i] + 0x60), -0x1000 + i * 0x800);
+			func_ov129_020c190c((u8 *)&data_ov129_02121af4[i]);
+			return;
+		}
+	}
+}
+
+struct Unk_ov129_Shuffle {
+	u8 _pad_000[0x220];
+	s32 values[4][2]; // 0x220
+};
+
+extern "C" void func_ov129_020c622c(Unk_ov129_Shuffle *self, s32 count)
+{
+	s32 round = 0;
+
+	do {
+		if (count > 4) {
+			count = 4;
+		}
+		for (s32 i = 0; i < count; i++) {
+			self->values[i][round] = 1;
+		}
+		for (s32 i = count; i < 4; i++) {
+			self->values[i][round] = 0;
+		}
+		for (s32 i = 0; i < 4; i++) {
+			u32 other = ((Wifi::random() >> 16) & 0x7fff) * 4 >> 15;
+			s32 value = self->values[i][round];
+			self->values[i][round] = self->values[other][round];
+			self->values[other][round] = value;
+		}
+		if (round != 0) {
+			for (s32 i = 0; i < 4; i++) {
+				if (self->values[i][0] != self->values[i][1]) {
+					round++;
+					break;
+				}
+			}
+		} else {
+			round++;
+		}
+	} while (round < 2);
+}
