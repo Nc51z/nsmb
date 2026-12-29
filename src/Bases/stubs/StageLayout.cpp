@@ -7,6 +7,9 @@ extern u8 *data_ov000_020cad10;
 
 extern const u16 data_ov000_020c75f8[];
 extern const u16 data_ov000_020c75e8[];
+extern "C" u32 func_ov000_020aff70(StageLayout *, u16, u16, u16);
+extern u8 data_ov000_020c726c[];
+extern u16 data_ov000_020c7eac[];
 extern u8 data_ov000_020cac74;
 extern u8 data_ov000_020cac84;
 extern u8 data_ov000_020cac8c;
@@ -1840,6 +1843,149 @@ void StageLayout::func_ov000_020b72a4()
 	Nitro::func_02066e7c(data_ov000_020cad38 + (u16)(tile + 48) * 64, vram + 0xde00, 0x100);
 	Nitro::func_02066e7c(data_ov000_020cad38 + (u16)(tile + 64) * 64, vram + 0xd700, 0x100);
 	Nitro::func_02066e7c(data_ov000_020cad38 + (u16)(tile + 80) * 64, vram + 0xdf00, 0x100);
+}
+
+void StageLayout::func_ov000_020b2300(TileCell *cell, u8 i, u8 j)
+{
+	u8 slot;
+	for (slot = 0; slot < 16; slot++) {
+		if (this->cells[j][i][slot]._00[5] >= cell->_00[5]) {
+			break;
+		}
+	}
+	if (slot >= 16) {
+		slot = 0;
+	}
+
+	for (u8 k = 15; k != slot; k--) {
+		this->cells[j][i][k]._00[0] = this->cells[j][i][k - 1]._00[0];
+		this->cells[j][i][k]._00[1] = this->cells[j][i][k - 1]._00[1];
+		this->cells[j][i][k]._00[2] = this->cells[j][i][k - 1]._00[2];
+		this->cells[j][i][k]._00[3] = this->cells[j][i][k - 1]._00[3];
+		this->cells[j][i][k]._00[4] = this->cells[j][i][k - 1]._00[4];
+		this->cells[j][i][k]._00[5] = this->cells[j][i][k - 1]._00[5];
+		this->cells[j][i][k]._00[6] = this->cells[j][i][k - 1]._00[6];
+		this->cells[j][i][k]._00[7] = this->cells[j][i][k - 1]._00[7];
+		this->cells[j][i][k]._00[8] = this->cells[j][i][k - 1]._00[8];
+		this->cells[j][i][k]._00[9] = this->cells[j][i][k - 1]._00[9];
+		this->cells[j][i][k]._14 = this->cells[j][i][k - 1]._14;
+	}
+	this->cells[j][i][slot]._00[0] = 0;
+	this->cells[j][i][slot]._00[1] = 0;
+	this->cells[j][i][slot]._00[2] = 0;
+	this->cells[j][i][slot]._00[3] = 0;
+	this->cells[j][i][slot]._00[4] = 0;
+	this->cells[j][i][slot]._00[5] = 0;
+	this->cells[j][i][slot]._14 = 0;
+}
+
+void StageLayout::func_ov000_020afe68(u16 x, u16 y, u16 mapX)
+{
+	u16 *screen = data_ov000_020cad30;
+	if (mapX == 0) {
+		mapX = x;
+	}
+	s32 column = ((mapX & 0xf0) >> 4) << 1;
+
+	for (u16 i = 0; i < 32; i++) {
+		if (y < 0x1000) {
+			u8 block = this->func_ov000_020b0308(mapX, y);
+			u16 *row = (u16 *)((u8 *)data_ov000_020cafe0[block] + column);
+			u16 tile = row[y & 0xf0];
+			u16 offset = func_ov000_020aff70(this, tile, mapX, y) << 2;
+			Nitro::func_02066e7c(screen + offset, this->func_ov000_020b02bc(x, y), 4);
+			u8 *below = this->func_ov000_020b02bc(x, (u16)(y + 8));
+			Nitro::func_02066e7c(screen + (u16)(offset + 2), below, 4);
+		}
+		y += 16;
+	}
+}
+
+void StageLayout::func_ov000_020b668c()
+{
+	if (++this->_4ec >= 16) {
+		this->_4ec = 0;
+		this->_4ea++;
+		if (this->_4ea >= 8) {
+			this->_4ea = 0;
+		}
+		Nitro::func_02065ce8(data_ov000_020cad4c + this->_4ea * 16, 16);
+		Nitro::func_02063450();
+		Nitro::func_020633d0(data_ov000_020cad4c + this->_4ea * 16, 0x74a0, 16);
+		Nitro::func_0206336c();
+	}
+	if (++this->_4f0 >= 8) {
+		this->_4f0 = 0;
+		this->_4ee++;
+		if (this->_4ee >= 8) {
+			this->_4ee = 0;
+		}
+		Nitro::func_02065ce8(data_ov000_020cad04 + this->_4ee * 16, 16);
+		Nitro::func_02063450();
+		Nitro::func_020633d0(data_ov000_020cad04 + this->_4ee * 16, 0x70a0, 16);
+		Nitro::func_0206336c();
+	}
+}
+
+void StageLayout::func_ov000_020b597c(TileReader *reader)
+{
+	if (reader->x >= 0x200 || reader->y >= 0x100) {
+		reader->block = 0xffff;
+		return;
+	}
+	u16 row = (reader->y >> 4) << 5;
+	u16 column = reader->x >> 4;
+	u16 index = row + column;
+	u8 *block = &this->blocks[index];
+
+	if (this->blocks[index] == 0) {
+		u16 count = this->blockCount;
+		u8 next = count;
+		this->blocks[index] = next;
+		if (this->_264[index] == 0) {
+			this->_264[index] = next;
+		}
+		if (data_ov000_020cafe0[count] == NULL) {
+			u16 *tiles = new u16[256];
+			MIi_CpuClear16(data_ov000_020c7eac[14], tiles, 0x200);
+			data_ov000_020cafe0[count] = tiles;
+		}
+		this->blockCount = count + 1;
+	}
+
+	u16 area = reader->tile;
+	if (area >= 1 && area <= 6) {
+		this->_264[index] = data_ov000_020c726c[area - 1];
+	}
+	reader->block = *block;
+	reader->offset = reader->x & 0xf;
+	reader->offset = reader->offset | (u16)((u16)(reader->y & 0xf) << 4);
+}
+
+void StageLayout::func_ov000_020b0acc(u32 player)
+{
+	u8 step = (u32)(data_0208af3c >> 35) & 31;
+	if (step == this->_a8ec) {
+		return;
+	}
+	this->_a8ec = step;
+
+	s32 left = data_ov000_020cae60[player].x;
+	s32 width = data_ov000_020cae70[player].x - left;
+	data_ov000_020ca8d0 |= 0x100;
+	data_ov000_020cac74 = 1;
+	this->_a8d0 = left + (width >> 1);
+	s32 bottom = data_ov000_020cae74[player].x;
+	s32 height = bottom - data_ov000_020cae64[player].x;
+	this->_a8d4 = (height >> 1) - bottom;
+	this->_a8e0 = data_ov000_020caf20[player].value;
+	this->_a8e4 = data_ov000_020caf40[player].value;
+	this->func_ov000_020b0be4(244);
+	this->func_ov000_020b0be4(246);
+	this->func_ov000_020b0be4(242);
+	this->func_ov000_020b0be4(243);
+	this->func_ov000_020b0be4(245);
+	this->func_ov000_020b0be4(247);
 }
 
 void *StageLayout::create()

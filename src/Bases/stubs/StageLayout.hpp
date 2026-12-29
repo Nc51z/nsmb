@@ -112,7 +112,10 @@ public:
 	u16 _4e4; // 0x4e4
 	u16 _4e6; // 0x4e6
 	u16 _4e8; // 0x4e8
-	u8 _pad_4ea[0x8];
+	u16 _4ea; // 0x4ea
+	u16 _4ec; // 0x4ec
+	u16 _4ee; // 0x4ee
+	u16 _4f0; // 0x4f0
 	StageLayout_4f2 _4f2[4]; // 0x4f2
 	u8 _pad_502[0x2a];
 	u8 _52c; // 0x52c
@@ -249,12 +252,14 @@ struct ScrollArea {
 struct TileReader {
 	u8 _pad_000[0xc00];
 	u8 *data; // 0xc00
-	u8 _pad_c04[0x8];
-	u16 x; // 0xc0c
+	u8 _pad_c04[0x6];
+	u16 block; // 0xc0a
+	u16 x;     // 0xc0c
 	u16 y; // 0xc0e
 	u16 tile; // 0xc10
-	u8 _pad_c12[0xe];
-	u16 area; // 0xc20
+	u8 _pad_c12[0xc];
+	u16 offset; // 0xc1e, position inside the block
+	u16 area;   // 0xc20
 };
 
 // Search of the tile under a point
@@ -272,7 +277,8 @@ struct TileQuery {
 };
 
 struct TileCell {
-	u16 _00[11];
+	s16 _00[10];
+	u16 _14;
 };
 NTR_SIZE_GUARD(TileCell, 0x16);
 
@@ -305,10 +311,12 @@ public:
 	s32 _a8d4; // 0xa8d4
 	s32 _a8d8; // 0xa8d8
 	s32 _a8dc; // 0xa8dc
-	u8 _pad_a8e0[0x8];
+	s32 _a8e0; // 0xa8e0
+	s32 _a8e4; // 0xa8e4
 	u16 _a8e8; // 0xa8e8
 	u16 _a8ea; // 0xa8ea
-	u8 _pad_a8ec[0x8];
+	u8 _a8ec; // 0xa8ec
+	u8 _pad_a8ed[0x7];
 	StageLayout_a8f4 _a8f4[2]; // 0xa8f4
 	s32 _a91c[2]; // 0xa91c
 	u8 _pad_a924[0x8];
@@ -398,6 +406,11 @@ public:
 	void func_ov000_020b793c();
 	void func_ov000_020b7f28();
 	void func_ov000_020b7fe4();
+	void func_ov000_020b2300(TileCell *cell, u8 i, u8 j);
+	void func_ov000_020afe68(u16 x, u16 y, u16 mapX);
+	void func_ov000_020b668c();
+	void func_ov000_020b597c(TileReader *reader);
+	void func_ov000_020b0acc(u32 player);
 	void func_ov000_020b75b4();
 	void func_ov000_020b72a4();
 	void func_ov000_020b74a4();
