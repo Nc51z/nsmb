@@ -481,7 +481,7 @@ class PlayerActor : public PlayerBase
 	void func_ov010_020febfc();
 	void func_ov010_020fec84();
 	void func_ov010_020ff838();
-	void func_ov010_021002a0(u32, u32);
+	void func_ov010_021002a0();
 	bool func_ov010_021017a4();
 	void func_ov010_02101a94(u32, u32);
 	void func_ov010_02104018();
@@ -572,7 +572,7 @@ class PlayerActor : public PlayerBase
 	void func_ov010_020fec28();
 	void func_ov010_020fecb0();
 	void updateWaterLevel();
-	void func_ov010_02100260(u32, u32);
+	void func_ov010_02100260();
 	bool func_ov010_02101968(u32, u32);
 	bool func_ov010_0210125c();
 	bool func_ov010_02101658();
@@ -595,7 +595,7 @@ class PlayerActor : public PlayerBase
 	void setJumpSpeed();
 	bool turnToDirection(u32);
 	void func_ov010_02115fb0(u32);
-	bool func_ov010_02117854(u32);
+	void func_ov010_02117854(u32);
 	bool func_ov010_02105e7c(u32, u32);
 	void func_ov010_0210618c();
 	bool func_ov010_0211c918();
@@ -766,7 +766,7 @@ class PlayerActor : public PlayerBase
 	bool func_ov011_0212bfb0();
 	bool virt_41();
 	bool virt_29(Vec2_32 *, u32);
-	bool func_ov010_020fe5f0();
+	bool isFootstep();
 	void startJump(void *);
 	bool func_ov010_021160a4(u32, u32);
 	void func_ov010_0211cdf4(void *);
@@ -837,5 +837,12 @@ class PlayerActor : public PlayerBase
 	void func_ov010_020fe790();
 	void func_ov010_021152d0();
 	void updateIdleAnimation(u32, s32);
+	void func_ov010_02109180();
+	void updateWaterSplash();
+	void reset();
+	bool updateTimers();
+	void func_ov010_02118f0c(u32);
+	void func_ov010_021191f0(u32);
+	void updateMovement();
 };
 NTR_SIZE_GUARD(PlayerActor, 0xbcc);
