@@ -3065,8 +3065,7 @@ extern "C" void func_ov129_020be2c4(Unk_ov129_Cursor *self)
 	if (!(self->state == data_ov129_021187b8) && !(self->state == data_ov129_021187c0)) {
 		func_02043464(&self->_030, data_ov129_02118748, data_ov129_02118758);
 	}
-	Vec3_32 *position = (Vec3_32 *)((u8 *)self + 0x18);
-	Nitro::Math_AddVec3_32s(position, (const Vec3_32s *)((u8 *)self + 0x2c), position);
+	Nitro::Math_AddVec3_32s((Vec3_32 *)((u8 *)self + 0x18), (const Vec3_32s *)((u8 *)self + 0x2c), (Vec3_32 *)((u8 *)self + 0x18));
 	(self->*self->state)();
 	func_ov127_0209ce28(data_ov129_021214c4, &self->_01c, &self->_048);
 	func_ov129_020be0a4((u8 *)self);
@@ -3094,17 +3093,18 @@ extern "C" void func_ov129_020be80c(Unk_ov129_Cursor *self)
 
 extern "C" void func_ov129_020c3ab0(u8 *self, Vec3_32 *start, Vec3_32 *end)
 {
+	s32 i;
 	s64 distance = -Nitro::Math_func_01ffce30(end, (const Vec3_32s *)(self + 0x1c));
 	const Vec3_32s *source = (const Vec3_32s *)(self + 0x134);
 	const s32 *table = data_ov129_02115038;
 	s32 *result = (s32 *)(self + 0x2b4);
 
-	for (s32 i = 0; i < 4; i++) {
+	for (i = 0; i < 4; i++) {
 		for (s32 j = 0; j < 4; j++) {
 			Vec3_32s delta;
 			Nitro::Math_func_01ffce74(source, start, &delta);
 			s32 value = *(s32 *)(self + 0x70);
-			value = FixedDiv(value + Nitro::Math_func_01ffcc70(&delta), value);
+			value = FixedDiv(value, value + Nitro::Math_func_01ffcc70(&delta));
 			*result = _FixedMul(fixedMul64(distance, *table), value);
 			source++;
 			table++;
