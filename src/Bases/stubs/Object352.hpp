@@ -17,7 +17,8 @@ public:
 
 class Unk_ov128_020ecbb0 {
 public:
-	u8 _pad_000[0x8];
+	Unk_ov128_020ecbb0 *_000; // 0x000
+	u8 _pad_004[0x4];
 	s32 _008; // 0x008
 	s32 _00c; // 0x00c
 	u8 _pad_010[0x4];
@@ -33,7 +34,7 @@ public:
 
 	void func_ov128_020ecbb0();
 	void func_ov128_020ecc68(u32, u32);
-	bool func_ov128_020ecd00();
+	void func_ov128_020ecd00();
 };
 
 class Object352 : public Unk_ov128_020fde88 {
