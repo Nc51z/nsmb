@@ -38,6 +38,14 @@ public:
 
 	MGButtonBase();
 	virtual ~MGButtonBase();
+
+	virtual void update();
+	virtual void render();
+
+	void func_ov130_02124794();
+	void func_ov130_021247b8();
+	bool func_ov130_021247e4(s32 player);
+	void func_ov130_02124934(s32 type, s16 x, s16 y, s16 halfWidth, s16 halfHeight);
 };
 NTR_SIZE_GUARD(MGButtonBase, 0x20);
 
@@ -67,9 +75,6 @@ public:
 	void func_ov130_021244e8(Vec2_32 target, s32 speed);
 	bool func_ov130_021245d0(s32 player);
 	void func_ov130_0212469c(s32 type, s16 x, s16 y, s16 halfWidth, s16 halfHeight);
-	void func_ov130_02124794();
-	void func_ov130_021247b8();
-	bool func_ov130_021247e4(s32 player);
 };
 NTR_SIZE_GUARD(MGButton, 0x40);
 
@@ -130,15 +135,67 @@ public:
 };
 NTR_SIZE_GUARD(Unk_ov130_02123df8, 0x48);
 
+// Answer of a yes/no question
+class Unk_ov130_021363ec : public MGButton {
+public:
+	s32 sprite; // 0x40
+
+	Unk_ov130_021363ec();
+	~Unk_ov130_021363ec();
+
+	virtual void render();
+
+	void func_ov130_02136234();
+	void func_ov130_0213626c(u32 side);
+	bool func_ov130_021362d4(s32 player);
+	void func_ov130_02136334(s32 index, s32 player);
+};
+NTR_SIZE_GUARD(Unk_ov130_021363ec, 0x44);
+
+// Sound setting
+class Unk_ov130_02136540 : public MGButtonBase {
+public:
+	s32 sprite; // 0x20
+
+	Unk_ov130_02136540();
+	~Unk_ov130_02136540();
+
+	virtual void render();
+
+	void func_ov130_0213640c(u32 index);
+	bool func_ov130_02136424();
+	void func_ov130_021364a0(u32 index, s16 x, s16 y);
+};
+NTR_SIZE_GUARD(Unk_ov130_02136540, 0x24);
+
+// Entry of the pause menu
+class Unk_ov130_021366f8 : public MGButton {
+public:
+	s32 sprite; // 0x40
+	s32 action; // 0x44, state of the menu opened by the entry
+
+	Unk_ov130_021366f8();
+	~Unk_ov130_021366f8();
+
+	virtual void render();
+
+	void func_ov130_02136560(u32 side);
+	bool func_ov130_021365c8(s32 player);
+	void func_ov130_02136630(s32 row, s32 index, s32 action, s32 player);
+};
+NTR_SIZE_GUARD(Unk_ov130_021366f8, 0x48);
+
 // Menu made of several buttons
 class MGMenu {
 public:
 	s32 _04; // 0x04
-	u8 _pad_008[0x1f0];
-	MGButton *buttons[4]; // 0x1f8
-	u8 _pad_208[0x2];
-	u8 _20a; // 0x20a
-	u8 _20b; // 0x20b
+	Unk_ov130_021366f8 entries[3]; // 0x08
+	Unk_ov130_02136540 options[4]; // 0xe0
+	Unk_ov130_021363ec answers[2]; // 0x170
+	MGButtonBase *buttons[4]; // 0x1f8
+	u16 delay; // 0x208
+	u8 _20a; // 0x20a, state
+	u8 _20b; // 0x20b, next state
 	u8 _20c; // 0x20c
 	u8 buttonCount; // 0x20d
 	u8 player; // 0x20e
@@ -153,8 +210,19 @@ public:
 	virtual void virt_07();
 	virtual void virt_08(s32 arg0);
 
+	void func_ov130_0213672c(s32 state);
+	void func_ov130_021368a4(s32 state);
+	void func_ov130_02136a00(s32 state, s32 delay);
+	void func_ov130_02136a20();
 	void func_ov130_02136a5c(s32 arg0);
 	u8 func_ov130_02136ab8();
+	void func_ov130_02136b3c();
+	void func_ov130_02136bb0();
+	void func_ov130_02136c18();
+	void func_ov130_02136cb8();
+	void func_ov130_02136cf8();
+	void func_ov130_02136d68();
+	void func_ov130_02136e40();
 	bool func_ov130_02136ec4();
 	void func_ov130_021370c4(s32 player);
 };
