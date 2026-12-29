@@ -1568,14 +1568,14 @@ extern "C" void func_ov129_020bb5f4(Unk_ov129_State8 *self)
 
 extern "C" bool func_ov129_020ba500(u8 *self)
 {
-	if (*(s32 *)(self + 0x30) != 0) {
-		return true;
+	if (*(s32 *)(self + 0x30) == 0) {
+		if (data_ov129_021214c0 != 0 && ((Unk_ov129_Virt *)data_ov129_021214c0)->v20(*(s32 *)(self + 0x20))) {
+			*(s32 *)(self + 0x30) = 1;
+			return true;
+		}
+		return false;
 	}
-	if (data_ov129_021214c0 != 0 && ((Unk_ov129_Virt *)data_ov129_021214c0)->v20(*(s32 *)(self + 0x20))) {
-		*(s32 *)(self + 0x30) = 1;
-		return true;
-	}
-	return false;
+	return true;
 }
 
 extern "C" void func_ov129_020bc1c4(s32 *self, s32 step)
@@ -1635,8 +1635,10 @@ extern "C" void func_ov129_020bc0ac(u8 *self, s32 amount)
 		amount = *(s32 *)(self + 0x58);
 	}
 
-	Vec2_32 pos = ((Unk_ov129_Virt *)self)->v2();
-	func_ov129_020bbae8(&pos, self[0x70], amount, *(s32 *)(self + 0x68));
+	{
+		Vec2_32 pos = ((Unk_ov129_Virt *)self)->v2();
+		func_ov129_020bbae8(&pos, self[0x70], amount, *(s32 *)(self + 0x68));
+	}
 	*(s32 *)(self + 0x58) -= amount;
 }
 
@@ -1783,16 +1785,23 @@ extern "C" void func_ov129_020c3488()
 	}
 }
 
-extern "C" void func_ov129_020c83d0(u8 *self)
+struct Unk_ov129_Screen {
+	u8 _pad_000[0x2a0];
+	s32 _2a0;
+	u8 _pad_2a4[0xa8];
+	u8 _34c[4];
+};
+
+extern "C" void func_ov129_020c83d0(Unk_ov129_Screen *self)
 {
-	if (self[*(s32 *)(self + 0x2a0) + 0x34c] == 1) {
-		if (self[data_020887f0 + 0x34c] == 1) {
+	if (self->_34c[self->_2a0] == 1) {
+		if (self->_34c[data_020887f0] == 1) {
 			func_ov129_020c83ac();
 		} else {
 			func_ov129_020c8388();
 		}
 	} else {
-		if (self[data_020887f0 + 0x34c] == 1) {
+		if (self->_34c[data_020887f0] == 1) {
 			func_ov129_020c8388();
 		} else {
 			func_ov129_020c83ac();
@@ -1800,16 +1809,16 @@ extern "C" void func_ov129_020c83d0(u8 *self)
 	}
 }
 
-extern "C" void func_ov129_020c8490(u8 *self)
+extern "C" void func_ov129_020c8490(Unk_ov129_Screen *self)
 {
-	if (self[*(s32 *)(self + 0x2a0) + 0x34c] == 1) {
-		if (self[data_020887f0 + 0x34c] == 1) {
+	if (self->_34c[self->_2a0] == 1) {
+		if (self->_34c[data_020887f0] == 1) {
 			func_ov129_020c8470();
 		} else {
 			func_ov129_020c8450();
 		}
 	} else {
-		if (self[data_020887f0 + 0x34c] == 1) {
+		if (self->_34c[data_020887f0] == 1) {
 			func_ov129_020c8450();
 		} else {
 			func_ov129_020c8470();
