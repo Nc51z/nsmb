@@ -524,3 +524,35 @@ extern "C" void func_ov129_020f3064(u8 *self)
 		func_ov129_020f2df0(self, i);
 	}
 }
+
+class Unk_State369;
+typedef void (Unk_State369::*Unk_State369Func)();
+#define STATE(offset) (*(Unk_State369Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+typedef void (Unk_State369::*Unk_State369VoidFunc)();
+extern Unk_State369VoidFunc data_ov129_021221d4[];
+
+struct Unk_ov129_020f18c0_View {
+	u8 _000[0x10f4];
+	struct {
+		u8 active; // 0x00
+		u8 state; // 0x01
+		u8 _2;
+		u8 drawn; // 0x03
+		u8 _4[0x10];
+	} items[10]; // 0x10f4
+};
+
+extern "C" void func_ov129_020f18c0(u8 *self)
+{
+	Unk_ov129_020f18c0_View *view = (Unk_ov129_020f18c0_View *)self;
+	for (s32 i = 0; i < 10; i++) {
+		if (view->items[i].active != 0) {
+			(((Unk_State369 *)self)->*data_ov129_021221d4[view->items[i].state])();
+			if (view->items[i].drawn == 0) {
+				view->items[i].drawn = 1;
+			}
+		}
+	}
+}

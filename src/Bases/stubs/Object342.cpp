@@ -541,3 +541,20 @@ void Object342::func_ov128_020dd308()
 	}
 	func_ov127_0209a024((s32)data_ov127_020b3f60[self[0x3a89]], *(s32 *)(self + 0x3a70) >> 12, *(s32 *)(self + 0x3a74) >> 12, -1, -1);
 }
+
+class Unk_State342;
+typedef void (Unk_State342::*Unk_State342Func)();
+#define STATE(offset) (*(Unk_State342Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+typedef void (Unk_State342::*Unk_State342IndexFunc)(s32);
+extern Unk_State342IndexFunc data_ov128_0210616c[];
+
+extern "C" void func_ov128_020dd134(u8 *self)
+{
+	if (FIELD(u8, 0x3ace) == 0) {
+		return;
+	}
+	(((Unk_State342 *)self)->*data_ov128_0210616c[FIELD(u8, 0x3acf)])(0);
+	((Object342 *)self)->func_ov128_020dcc94();
+}

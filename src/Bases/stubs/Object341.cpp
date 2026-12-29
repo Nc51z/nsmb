@@ -408,3 +408,33 @@ ObjectProfile Object341_Profile = { Object341::create, 341, 341 };
 Unk_ov128_020d59f8::Unk_ov128_020d59f8()
 {
 }
+
+class Unk_State341;
+typedef void (Unk_State341::*Unk_State341Func)();
+#define STATE(offset) (*(Unk_State341Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+typedef void (Unk_State341::*Unk_State341IndexFunc)(s32);
+extern Unk_State341IndexFunc data_ov128_02105efc[];
+
+struct Unk_ov128_020d6aa8_View {
+	u8 _0000[0x2674];
+	struct {
+		u8 active; // 0x00
+		u8 _01;
+		u8 state; // 0x02
+		u8 _03[0x15];
+	} items[2]; // 0x2674
+};
+
+extern "C" bool func_ov128_020d6aa8(void *self)
+{
+	s32 count = 0;
+	for (s32 i = 0; i < 2; i++) {
+		if (((Unk_ov128_020d6aa8_View *)self)->items[i].active != 0) {
+			(((Unk_State341 *)self)->*data_ov128_02105efc[((Unk_ov128_020d6aa8_View *)self)->items[i].state])(i);
+			count++;
+		}
+	}
+	return count == 0;
+}
