@@ -159,7 +159,7 @@ src/Bases/Player/PlayerActor.cpp:
 
 src/Bases/stubs/Player.cpp:
     .text       start:0x02120e14 end:0x02120e40
-    .data       start:0x02128458 end:0x0212846c
+    .data       start:0x02128458 end:0x02128464
 
 src/Bases/stubs/Object267.cpp:
     .text       start:0x02120e40 end:0x02121408

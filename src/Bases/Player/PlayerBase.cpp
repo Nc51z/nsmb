@@ -355,7 +355,7 @@ bool PlayerBase::virt_20(s32, s32, s32, u8, s8)
 {
 	return false;
 }
-bool PlayerBase::virt_21()
+bool PlayerBase::virt_21(s32, s32, u8, u8, u8, s8)
 {
 	return false;
 }
@@ -383,7 +383,7 @@ bool PlayerBase::virt_27(Vec2_32 *)
 {
 	return false;
 }
-bool PlayerBase::virt_28()
+bool PlayerBase::virt_28(Vec2_32 *)
 {
 	return false;
 }
@@ -391,7 +391,7 @@ bool PlayerBase::virt_29(Vec2_32 *, u32)
 {
 	return false;
 }
-bool PlayerBase::virt_30()
+bool PlayerBase::virt_30(void *)
 {
 	return false;
 }
@@ -399,7 +399,7 @@ bool PlayerBase::virt_31(StageEntity *)
 {
 	return false;
 }
-bool PlayerBase::virt_32()
+bool PlayerBase::virt_32(Actor *)
 {
 	return false;
 }
@@ -407,7 +407,7 @@ bool PlayerBase::virt_33()
 {
 	return false;
 }
-bool PlayerBase::virt_34()
+bool PlayerBase::virt_34(Actor *)
 {
 	return false;
 }
@@ -460,7 +460,7 @@ bool PlayerBase::virt_46()
 bool PlayerBase::virt_47(s32, Vec3_16 *, Vec3_32 *)
 {
 }
-u32 PlayerBase::virt_48()
+u32 PlayerBase::virt_48(s32)
 {
 	return ~0;
 }
@@ -468,10 +468,10 @@ u32 PlayerBase::virt_49()
 {
 	return ~0;
 }
-bool PlayerBase::virt_50()
+bool PlayerBase::virt_50(bool)
 {
 }
-bool PlayerBase::virt_51()
+bool PlayerBase::virt_51(s32, s32, s32)
 {
 }
 
@@ -494,7 +494,7 @@ void PlayerBase::func_ov011_0212bfe8(Vec3_32 *)
 {
 }
 
-void PlayerBase::func_ov011_0212bfe4()
+void PlayerBase::func_ov011_0212bfe4(s32, s16)
 {
 }
 
@@ -522,11 +522,11 @@ void PlayerBase::func_ov011_0212bfc0(Vec3_32 *)
 {
 }
 
-void PlayerBase::func_ov011_0212bfbc()
+void PlayerBase::func_ov011_0212bfbc(Vec3_32 *)
 {
 }
 
-void PlayerBase::func_ov011_0212bfb8(Vec3_32 *)
+bool PlayerBase::func_ov011_0212bfb8(Vec3_32 *)
 {
 }
 
@@ -564,7 +564,7 @@ bool PlayerBase::func_ov011_0212bf64()
 	return false;
 }
 
-void PlayerBase::func_ov011_0212bf60()
+void PlayerBase::func_ov011_0212bf60(u8)
 {
 }
 
@@ -573,7 +573,7 @@ bool PlayerBase::func_ov011_0212bf58()
 	return false;
 }
 
-bool PlayerBase::func_ov011_0212bf50()
+bool PlayerBase::func_ov011_0212bf50(s8)
 {
 	return false;
 }

@@ -23,10 +23,13 @@ class CollisionManager
 	u8 _pad3[0xc];
 	s16 _8c;
 	s8 _25e;
-	u8 _pad4[30];
+	u8 _pad4[0x1c];
+	u8 _ab;
+	u8 _pad4b;
 	u8 _ad;
 	u8 _ae;
-	u8 _pad5[8];
+	u8 _af;
+	u8 _pad5[7];
 	u8 _b7;
 
 	CollisionManager();

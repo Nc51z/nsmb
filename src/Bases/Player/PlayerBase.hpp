@@ -6,9 +6,21 @@
 
 class StageEntity;
 
+// Walk and jump speeds of a power-up
 struct UnkPlayer6bc {
-	u8 _0[0x20];
-	s32 _20;
+	s32 scale;
+	s32 walkSpeed; // 0x4
+	s32 _8;
+	s32 runSpeed; // 0xc
+	s32 starRunSpeed; // 0x10
+	s32 waterWalkSpeed; // 0x14
+	s32 waterRunSpeed; // 0x18
+	s32 _1c;
+	s32 _20; // jump
+	s32 _24;
+	s32 _28;
+	s32 _2c;
+	s32 wallJumpSpeed; // 0x30
 };
 
 #define ST1_CARRYING 0x1
@@ -19,8 +31,7 @@ class PlayerBase : public StageActor
 	Actor *linkedActor;
 	Mat4x3 _68c;
 	struct UnkPlayer6bc *_6bc;
-	u8 _pad10[0xc];
-	s32 _6cc;
+	FxRect _6c0;
 	SpinClass spin;
 	BlendColor _6f4;
 	u8 _pad12[0x17];
@@ -57,7 +68,8 @@ class PlayerBase : public StageActor
 	u8 _7aa;
 	s8 runtimePowerup;
 	s8 powerup;
-	u8 _pad5[0x3];
+	s8 previousPowerup;
+	u8 _pad5[0x2];
 	u8 _7b0;
 	s8 _7b1;
 	s8 _7b2;
@@ -135,20 +147,20 @@ class PlayerBase : public StageActor
 	bool func_ov011_0212beb8(s32, s32, s32, u8, s8);
 	void func_ov011_0212bf00();
 	virtual bool virt_20(s32, s32, s32, u8, s8);
-	virtual bool virt_21();
+	virtual bool virt_21(s32, s32, u8, u8, u8, s8);
 	virtual bool virt_22();
 	virtual bool virt_23();
 	virtual bool virt_24();
 	virtual bool virt_25(void *, u32, u32, u32);
 	virtual bool virt_26();
 	virtual bool virt_27(Vec2_32 *);
-	virtual bool virt_28();
+	virtual bool virt_28(Vec2_32 *);
 	virtual bool virt_29(Vec2_32 *, u32);
-	virtual bool virt_30();
+	virtual bool virt_30(void *);
 	virtual bool virt_31(StageEntity *);
-	virtual bool virt_32();
+	virtual bool virt_32(Actor *);
 	virtual bool virt_33();
-	virtual bool virt_34();
+	virtual bool virt_34(Actor *);
 	virtual bool virt_35();
 	virtual bool virt_36(StageEntity *, Vec3_32 *, s16, s16);
 	virtual bool virt_37(StageEntity *, u16, s16, s16, u32, u32, u8);
@@ -162,27 +174,27 @@ class PlayerBase : public StageActor
 	virtual bool virt_45(u32);
 	virtual bool virt_46();
 	virtual bool virt_47(s32, Vec3_16 *, Vec3_32 *);
-	virtual u32 virt_48();
+	virtual u32 virt_48(s32);
 	virtual u32 virt_49();
-	virtual bool virt_50();
-	virtual bool virt_51();
+	virtual bool virt_50(bool);
+	virtual bool virt_51(s32, s32, s32);
 	virtual Vec3_32 func_ov011_0212bff0();
 	virtual void func_ov011_0212bfec();
 	virtual void func_ov011_0212bfe8(Vec3_32 *);
-	virtual void func_ov011_0212bfe4();
+	virtual void func_ov011_0212bfe4(s32, s16);
 	virtual bool func_ov011_0212bfdc();
 	virtual bool func_ov011_0212bfd4();
 	virtual bool func_ov011_0212bfcc();
 	virtual bool func_ov011_0212bfc4();
 	virtual void func_ov011_0212bfc0(Vec3_32 *);
-	virtual void func_ov011_0212bfbc();
-	virtual void func_ov011_0212bfb8(Vec3_32 *);
+	virtual void func_ov011_0212bfbc(Vec3_32 *);
+	virtual bool func_ov011_0212bfb8(Vec3_32 *);
 	virtual bool func_ov011_0212bfb0();
 	virtual bool func_ov011_0212bf6c();
 	virtual bool func_ov011_0212bf64();
-	virtual void func_ov011_0212bf60();
+	virtual void func_ov011_0212bf60(u8);
 	virtual bool func_ov011_0212bf58();
-	virtual bool func_ov011_0212bf50();
+	virtual bool func_ov011_0212bf50(s8);
 	virtual Vec3_32 func_ov011_0212bf28();
 	virtual void func_ov011_0212bf24();
 	void func_ov011_0212c110();
