@@ -2267,8 +2267,10 @@ extern "C" void func_ov127_0209d3c4(void *object)
 
 	func_02043604((s16 *)((u8 *)self + 0x142), self->angle, 8, 0x100);
 
-	bool arrivedX = func_02043464(&self->position.x, self->path->points[self->index].x, func_ov127_mul(func_ov127_abs(self->velocity.x), 0x1a9));
-	bool arrivedZ = func_02043464(&self->position.z, self->path->points[self->index].z, func_ov127_mul(func_ov127_abs(self->velocity.z), 0x1a9));
+	s32 stepX = func_ov127_mul(func_ov127_abs(self->velocity.x), 0x1a9);
+	s32 stepZ = func_ov127_abs(self->velocity.z);
+	bool arrivedX = func_02043464(&self->position.x, self->path->points[self->index].x, stepX);
+	bool arrivedZ = func_02043464(&self->position.z, self->path->points[self->index].z, func_ov127_mul(stepZ, 0x1a9));
 
 	if (arrivedX && arrivedZ) {
 		if (self->index < self->path->count - 1) {
