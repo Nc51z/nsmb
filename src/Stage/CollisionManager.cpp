@@ -7,7 +7,7 @@ u16 func_ov000_020a5af8(TilePipe *, u16);
 u32 func_ov000_020a9cf4(u16, u16); // behavior of a tile
 BOOL func_ov000_020a6c68(void *);
 u32 func_ov000_020a764c(s32, s32, u32);
-s32 func_ov000_020a7ff8(s16);
+extern "C" s32 func_ov000_020a7ff8(s16);
 s32 func_ov000_020a805c(CollisionManagerImpl *);
 s32 func_ov000_020a7fd4(CollisionManagerImpl *);
 u32 func_ov000_020a8078(CollisionManagerImpl *);
@@ -1572,9 +1572,42 @@ extern "C" s32 func_ov000_020a7e88(CollisionManagerImpl *self, u32 index)
 	return data_ov000_020c272c[func_ov000_020a8078(self)][index];
 }
 
+u32 CollisionManager::func_ov000_020a6c9c()
+{
+	return getImpl(this)->result & 0x1c40;
+}
+
+s16 CollisionManager::func_ov000_020a7ecc(u32 flip)
+{
+	CollisionManagerImpl *self = getImpl(this);
+	s16 angle = data_ov000_020c2614[self->bottomSlope][flip];
+
+	if ((self->result & 0x400) && self->platform != NULL) {
+		if (func_0201d940(self->platform) != NULL && (u16)(func_0201d940(self->platform)->flags & 0x4000)) {
+			angle = 0;
+		} else {
+			angle = self->platform->angle;
+			if (flip != 0) {
+				angle = -angle;
+			}
+		}
+	}
+	return angle;
+}
+
+s32 func_ov000_020a7fd4(CollisionManagerImpl *self)
+{
+	return ((CollisionManager *)self)->func_ov000_020a7ecc(0) > 0;
+}
+
+s32 func_ov000_020a805c(CollisionManagerImpl *self)
+{
+	return func_ov000_020a7ff8(((CollisionManager *)self)->func_ov000_020a7ecc(0));
+}
+
 u32 CollisionManager::func_ov000_020a7ea8(u8 arg0)
 {
-	bool value = this->func_ov000_020a7ecc(0);
+	s16 value = this->func_ov000_020a7ecc(0);
 	return arg0 != 0 ? (s16)(value + 0x8000) : value;
 }
 

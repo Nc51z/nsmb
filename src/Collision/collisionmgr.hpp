@@ -42,7 +42,7 @@ class CollisionManager
 	void func_ov000_020ab010(Base *, void *, void *, void *, u32);
 	bool func_ov000_020aa990(u32);
 	u32 func_ov000_020a917c();
-	bool func_ov000_020a6c9c();
+	u32 func_ov000_020a6c9c();
 	u32 func_ov000_020a7ea8(u8);
 	u32 func_ov000_020a8140();
 	u32 func_ov000_020a915c(s32 *, u32);
@@ -54,6 +54,6 @@ class CollisionManager
 	s32 func_ov000_020a6c28();
 	s32 func_ov000_020a6ca8();
 
-	bool func_ov000_020a7ecc(u32);
+	s16 func_ov000_020a7ecc(u32);
 };
 NTR_SIZE_GUARD(CollisionManager, 0xb8);
