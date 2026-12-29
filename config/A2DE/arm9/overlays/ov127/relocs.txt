@@ -972,7 +972,7 @@ from:0x020a0ee8 kind:arm_call to:0x02123270 module:overlay(130)
 from:0x020a0f24 kind:arm_call to:0x0209cf5c module:overlay(127)
 from:0x020a0f58 kind:arm_call to:0x020e5ab4 module:overlay(129)
 from:0x020a0f80 kind:load to:0x0208b61c module:autoload(3)
-from:0x020a0f88 kind:load to:0x021214c4 module:overlays(10,129)
+from:0x020a0f88 kind:load to:0x021214c4 module:overlay(129)
 from:0x020a0f8c kind:load to:0x020391e0 add:0x8 module:main
 from:0x020a0f90 kind:load to:0x020b1b5c module:overlay(127)
 from:0x020a0fb8 kind:arm_call to:0x02043464 module:autoload(2)

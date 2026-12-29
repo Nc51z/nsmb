@@ -893,3 +893,107 @@ extern "C" void func_ov127_020a481c(u8 *self)
 	UNK_OV127_MODEL(self, 0x5c)->setAnimation((void *)data_ov127_020b8764, 0, 0x40000000, 0x800, 0);
 	func_ov127_020a4310(self);
 }
+
+extern Unk_ov127_State::Func data_ov127_020b19cc;
+extern Unk_ov127_State::Func data_ov127_020b19e4;
+extern Unk_ov127_State::Func data_ov127_020b1ba4;
+extern Unk_ov127_State::Func data_ov127_020b1bac;
+extern Unk_ov127_State::Func data_ov127_020b1b5c;
+extern Unk_ov127_State::Func data_ov127_020b1c5c;
+extern MGScene *data_0208b61c;
+extern void *data_ov129_021214c4;
+extern void *data_ov127_020b8780;
+extern Unk_ov127_Big110 *data_ov127_020b8714[];
+extern "C" void func_ov127_0209cf5c(void *, void *, s32 *, s32 *);
+extern "C" void func_ov129_020e5ab4(Vec2_32 *, s32, s32);
+extern "C" bool func_ov127_020a4948(void *);
+extern "C" bool func_020458b0(void *);
+
+extern "C" void func_ov127_0209e4cc(u8 *self, s32 arg1, s32 arg2)
+{
+	*(s16 *)(self + 0x2e2) = arg1;
+	*(s32 *)(self + 0x2d8) = arg2;
+	if (func_ov127_0209e7d0(self) && *(Ns3dAnimationData **)(self + 0xc8) != Ns_3dGetAnimation((Ns3dFileHeader *)UNK_OV127_PTR(self, 0x338), 0)) {
+		UNK_OV127_BLEND(self, 0x28)->setAnimation(UNK_OV127_PTR(self, 0x308), 0, 0, 0x40000000, 0x800, 0);
+	} else {
+		UNK_OV127_BLEND(self, 0x28)->setAnimation(UNK_OV127_PTR(self, 0x318), 0, 0, 0x40000000, 0x800, 0);
+	}
+	UNK_OV127_STATE(self, 0) = data_ov127_020b19cc;
+}
+
+extern "C" void func_ov127_0209e6a8(u8 *self, s32 arg1, s32 arg2, s32 arg3)
+{
+	if (*(s16 *)(self + 0x2e0) == 0) {
+		*(s16 *)(self + 0x2dc) = 4;
+		*(s16 *)(self + 0x2de) = 3;
+	} else {
+		*(s16 *)(self + 0x2dc) = 1;
+		*(s16 *)(self + 0x2de) = 1;
+	}
+	if (func_0204354c((s16 *)(self + 0x2e0), 5, 1)) {
+		*(s16 *)(self + 0x2e0) = 0;
+	}
+	UNK_OV127_WORD(self, 0x368) = 0;
+	*(s16 *)(self + 0x2e2) = arg2;
+	UNK_OV127_WORD(self, 0x2d8) = arg3;
+	UNK_OV127_BLEND(self, 0x28)->setAnimation(UNK_OV127_PTR(self, 0x308), 0, 0, 0x40000000, 0x800, 0);
+	UNK_OV127_STATE(self, 0) = data_ov127_020b19e4;
+}
+
+extern "C" bool func_ov127_020a04a4(u8 *self)
+{
+	return UNK_OV127_STATE(self, 0x30) != data_ov127_020b1ba4 && (UNK_OV127_STATE(self, 0x30) != data_ov127_020b1bac || *(s16 *)(self + 0x146) == 0);
+}
+
+extern "C" void func_ov127_020a0ec4(u8 *self)
+{
+	*(u16 *)(self + 0x14c) = 0;
+	func_ov130_02123270(0x154, UNK_OV127_WORD(self, 0xe8) + 0x80000);
+	if (*(u16 *)((u8 *)data_0208b61c + 0xc) == 0x167 || *(u16 *)((u8 *)data_0208b61c + 0xc) == 0x168) {
+		s32 x;
+		s32 y;
+		func_ov127_0209cf5c(data_ov129_021214c4, self + 0xe8, &x, &y);
+		Vec2_32 position(x << 12, y << 12);
+		func_ov129_020e5ab4(&position, *(s16 *)(self + 0x150), 1);
+	}
+	UNK_OV127_STATE(self, 0x30) = data_ov127_020b1b5c;
+}
+
+extern "C" bool func_ov127_020a37fc(Unk_ov127_Big110 *objects, s32 count)
+{
+	data_ov127_020b8778 = objects;
+	data_ov127_020b8770 = count;
+	data_ov127_020b876c = count;
+	for (s32 i = 0; i < data_ov127_020b8770; i++) {
+		if (!func_ov127_020a4948(&data_ov127_020b8778[i])) {
+			return false;
+		}
+		((Unk_ov127_020a38cc *)&data_ov127_020b8778[i])->func_ov127_020a47f4();
+		func_ov127_020a397c((u8 *)&data_ov127_020b8778[i]);
+		if (i < 4) {
+			data_ov127_020b8714[i] = &data_ov127_020b8778[i];
+		}
+		data_ov127_020b8630++;
+	}
+	data_ov127_020b1c18 = -0x1e00;
+	return true;
+}
+
+extern "C" void func_ov127_020a3e3c(u8 *self)
+{
+	Vec3_32 delta = ((Vec3_32 *)(self + 0x18))->sub((Vec3_32s *)(self + 0x8));
+
+	if (func_020458b0(&delta)) {
+		UNK_OV127_WORD(self, 0x2c) = delta.x;
+		UNK_OV127_WORD(self, 0x30) = delta.y;
+		UNK_OV127_WORD(self, 0x34) = delta.z;
+	} else {
+		UNK_OV127_WORD(self, 0x2c) = -UNK_OV127_WORD(self, 0x2c);
+		UNK_OV127_WORD(self, 0x30) = -UNK_OV127_WORD(self, 0x30);
+	}
+	UNK_OV127_MODEL(self, 0x5c)->setAnimation(data_ov127_020b8780, 0, 0x40000000, 0x800, 0);
+	UNK_OV127_WORD(self, 0xf0) = 0;
+	func_ov128_020bb608((s32)data_ov127_020b8780, 6, UNK_OV127_WORD(self, 0x1c));
+	*(s16 *)(self + 0x44) = 32;
+	UNK_OV127_STATE(self, 0x4c) = data_ov127_020b1c5c;
+}
