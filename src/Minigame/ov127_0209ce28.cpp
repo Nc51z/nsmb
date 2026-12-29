@@ -643,3 +643,54 @@ Unk_ov127_0209fd28::Unk_ov127_0209fd28()
 {
 	this->_14 = 0;
 }
+
+class Unk_0204430c {
+public:
+	void func_0204430c();
+};
+
+extern u8 data_ov127_020b8668;
+extern u8 data_ov127_020b8670;
+
+Unk_ov127_0209dba8::Unk_ov127_0209dba8()
+	: _000(0xd200), _008(0xcb00), _010(0xd201), _018(0xd202), _138(0)
+{
+	this->_14a = 0;
+	this->_150 = 0;
+}
+
+Unk_ov127_0209dba8::~Unk_ov127_0209dba8()
+{
+	((Unk_0204430c *)&this->_000)->func_0204430c();
+	((Unk_0204430c *)&this->_008)->func_0204430c();
+	((Unk_0204430c *)&this->_018)->func_0204430c();
+	((Unk_0204430c *)&this->_010)->func_0204430c();
+}
+
+Unk_ov127_0209f188::Unk_ov127_0209f188()
+{
+}
+
+Unk_ov127_0209f188::~Unk_ov127_0209f188()
+{
+}
+
+void Unk_ov127_0209f188::func_ov127_0209f518(void *bmd)
+{
+	this->_54.create(bmd, 0, 0);
+	this->_50 = 0;
+}
+
+Unk_ov127_020a3280::Unk_ov127_020a3280()
+{
+}
+
+Unk_ov127_020a3280::~Unk_ov127_020a3280()
+{
+	((Unk_0204430c *)&data_ov127_020b8670)->func_0204430c();
+	((Unk_0204430c *)&data_ov127_020b8668)->func_0204430c();
+}
+
+Unk_ov127_020a4bb0::Unk_ov127_020a4bb0()
+{
+}

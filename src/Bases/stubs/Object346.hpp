@@ -3,15 +3,6 @@
 #include "../UnkTypes.hpp"
 #include "../../AAA.hpp"
 
-class Unk_ov127_020a4bb0 {
-public:
-	u8 _pad_000[0x110];
-
-	Unk_ov127_020a4bb0();
-	~Unk_ov127_020a4bb0();
-};
-NTR_SIZE_GUARD(Unk_ov127_020a4bb0, 0x110);
-
 class Unk_ov128_020d59f8 {
 public:
 	u8 _pad_000[0x30];

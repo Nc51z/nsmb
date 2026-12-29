@@ -3,6 +3,41 @@
 #include "../AAA.hpp"
 #include "../Bases/UnkTypes.hpp"
 #include "MGSprite.hpp"
+#include "MGFile.hpp"
+#include "MGModel.hpp"
+
+// Shadow volume with a few more fields
+class Unk_ov127_020b1b0c : public Unk_ov130_02124c98 {
+public:
+	s32 _0c; // 0x0c
+	s32 _10; // 0x10
+	s32 _14; // 0x14
+};
+NTR_SIZE_GUARD(Unk_ov127_020b1b0c, 0x18);
+
+class Unk_ov127_0209dba8 {
+public:
+	MGFileB _000; // 0x000
+	MGFileB _008; // 0x008
+	MGFileA _010; // 0x010
+	MGFileA _018; // 0x018
+	Unk_ov130_0212514c _020; // 0x020
+	Unk_ov127_020b1b0c _0ec; // 0x0ec
+	Vec3_32 _104; // 0x104
+	Vec3_32 _114; // 0x114
+	Vec3_32 _124; // 0x124
+	u8 _pad_134[0x4];
+	s32 _138; // 0x138
+	Vec3_16 _13c; // 0x13c
+	u8 _pad_148[0x2];
+	u16 _14a; // 0x14a
+	u8 _pad_14c[0x4];
+	s32 _150; // 0x150
+
+	Unk_ov127_0209dba8();
+	~Unk_ov127_0209dba8();
+};
+NTR_SIZE_GUARD(Unk_ov127_0209dba8, 0x154);
 
 // Shared minigame code
 class Unk_ov127_0209d2d0 {
@@ -17,7 +52,18 @@ public:
 
 class Unk_ov127_0209f188 {
 public:
-	u8 _pad_000[0xe8];
+	Vec3_32 _00; // 0x00
+	Vec3_32 _10; // 0x10
+	Vec3_32 _20; // 0x20
+	Vec3_32 _30; // 0x30
+	u8 _pad_40[0x10];
+	s32 _50; // 0x50
+	Unk_ov130_02125664 _54; // 0x54
+	u8 _pad_e4[0x4];
+
+	Unk_ov127_0209f188();
+	~Unk_ov127_0209f188();
+	void func_ov127_0209f518(void *bmd);
 };
 NTR_SIZE_GUARD(Unk_ov127_0209f188, 0xe8);
 
