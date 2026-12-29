@@ -64,6 +64,11 @@ struct Unk_ov129_Line {
 	u8 _213; // 0x213
 	u8 _pad_214[0x140];
 	s32 _354; // 0x354
+
+	inline void setPoint(s32 x, s32 y) {
+		this->_1f8 = x;
+		this->_1fc = y;
+	}
 };
 
 extern Unk_ov129_020c3ab0::StateFunc data_ov129_021189c4;
@@ -2198,8 +2203,7 @@ extern "C" u8 func_ov129_020c7574(Unk_ov129_Line *self, const Vec2_32 *start, co
 {
 	self->_213 = 0;
 	self->_212 = 1;
-	self->_1f8 = start->x;
-	self->_1fc = start->y;
+	self->setPoint(start->x, start->y);
 	func_ov127_02099044(self, start->x, start->y, end->x, end->y, self->_354, 1);
 	self->_212 = 0;
 	return self->_213;
