@@ -1545,7 +1545,7 @@ extern "C" void func_ov127_020a2b74(void *ptr, void *source)
 	static Vec3_32 right(0x100000, 0, 0);
 
 	*(Unk_ov127_Setup *)self = *setup;
-	if (UNK_OV127_WORD(self, 0x20) > 0) {
+	if (*(volatile s32 *)(self + 0x20) > 0) {
 		UNK_OV127_WORD(self, 0xe8) = UNK_OV127_WORD(self, 0x20);
 		UNK_OV127_WORD(self, 0xec) = UNK_OV127_WORD(self, 0x24);
 		UNK_OV127_WORD(self, 0xf0) = UNK_OV127_WORD(self, 0x28);
