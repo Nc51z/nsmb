@@ -3515,7 +3515,7 @@ public:
 	u8 _2a[6]; // 0x2a
 	s32 _30[4]; // 0x30
 	s32 _40; // 0x40
-	u8 _pad_044[0x4];
+	s32 _44; // 0x44
 	u8 _48[4]; // 0x48
 	s32 _4c; // 0x4c
 	s32 _50; // 0x50
@@ -3566,4 +3566,114 @@ extern "C" void func_ov129_020bccdc(Unk_ov129_Slider *self)
 		func_ov127_0209a024(data_ov129_0211d12c[frame], x, y, -1, self->_50);
 	}
 	self->v10();
+}
+
+extern "C" void func_ov129_020bc114(u8 *self, s32 amount)
+{
+	if (*(s32 *)(self + 0x58) == 0) {
+		func_ov130_021232bc(9);
+		return;
+	}
+	if (amount > *(s32 *)(self + 0x58)) {
+		amount = *(s32 *)(self + 0x58);
+	}
+
+	{
+		Vec2_32 pos = ((Unk_ov129_Virt *)self)->v2();
+		func_ov129_020bbae8(&pos, self[0x70], amount, *(s32 *)(self + 0x68));
+	}
+	*(s32 *)(self + 0x58) -= amount;
+}
+
+extern "C" void func_ov129_020bcf1c(Unk_ov129_Slider *self, const Vec2_32 *pos, u8 a, u8 b, u8 c)
+{
+	Vec2_32 *position = (Vec2_32 *)&self->_pad_004;
+
+	self->_44 = -1;
+	self->_28 = a;
+	self->_29 = b;
+	self->_08 = pos->x;
+	self->_0c = pos->y;
+	self->_14 = position->x;
+	self->_18 = position->y;
+	self->_20 = 0;
+	self->_24 = 0;
+	self->_40 = 0;
+	self->_4c = 0x200;
+	self->_50 = -1;
+	for (s32 i = 0; i < 4; i++) {
+		self->_2a[i] = c;
+		if (c == 1) {
+			self->_30[i] = 0x4000;
+		} else {
+			self->_30[i] = 0;
+		}
+		self->_48[i] = 1;
+	}
+	self->v04();
+}
+
+extern "C" void func_ov129_020bc9f4(Unk_ov129_020bbff0 *self)
+{
+	if (self->_000 <= 0) {
+		return;
+	}
+	if (func_02043464(&self->_000, 0, 1)) {
+		func_ov127_020996ac(25);
+		self->_000 = -1;
+		return;
+	}
+	if (self->_004 <= 0) {
+		return;
+	}
+	if (!func_02043464(&self->_004, 0, 1)) {
+		return;
+	}
+	self->_012++;
+	if (self->_012 == data_02088804) {
+		self->_012 = 0;
+	}
+	if (self->_000 > 150) {
+		self->_004 = 5;
+	} else if (self->_000 > 90) {
+		self->_004 = 12;
+	} else if (self->_012 != self->_013) {
+		self->_004 = 20;
+	}
+	if (self->_000 <= 90 && self->_012 == self->_013) {
+		func_ov130_021232bc(0x83);
+		self->_000 = 90;
+	} else {
+		func_ov130_021232bc(0x82);
+	}
+}
+
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_02118598;
+extern s32 data_ov127_020b6f64;
+extern s32 data_ov129_02118560;
+extern s32 data_ov129_0211856c;
+
+extern "C" void func_ov129_020ba834(Unk_ov129_020ba4b8 *self)
+{
+	if (!self->func_ov129_020bb500()) {
+		return;
+	}
+
+	u32 players = 0;
+	for (s32 i = 0; i < 4; i++) {
+		if (data_02088854[i] & 2) {
+			if (func_02010f68(i, self->_01c) == 0x40) {
+				players |= 1 << i;
+			}
+		}
+	}
+	self->_024 = 6;
+	data_ov127_020b6f64 = players;
+	func_ov127_0209987c(0x2e, data_ov129_02118560, data_ov129_0211856c, data_ov129_02118558, -1, 0);
+	if (func_02010f68(data_020887f0, self->_01c) == 0x40) {
+		func_ov130_021232a8(0xfb);
+	} else {
+		func_ov130_021232a8(0xfc);
+	}
+	self->_008 = data_ov129_02118598;
 }
