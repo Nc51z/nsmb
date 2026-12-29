@@ -1986,3 +1986,63 @@ extern "C" void func_ov127_020a2930(u8 *self)
 		func_ov127_020a0560(self);
 	}
 }
+
+Unk_ov127_0209f010::Unk_ov127_0209f010() :
+	_024(0), _2e0(0), _2ea(0), _2ec(0xd203), _2f4(0xce00), _2fc(0xd20c), _304(0xd20b), _30c(0xd20a), _314(0xd207), _31c(0xd204),
+	_324(0xd205), _32c(0xd206), _334(0xd208), _33c(0xd20f), _344(0xd20d), _34c(0xd20e), _354(0xd209)
+{
+	this->_35c = 0;
+	this->_360 = 0;
+	this->_364 = 0;
+	this->_368 = 0;
+	this->_36c = -1;
+}
+
+Unk_ov127_0209f010::~Unk_ov127_0209f010()
+{
+	((Unk_0204430c *)&this->_2ec)->func_0204430c();
+	((Unk_0204430c *)&this->_2f4)->func_0204430c();
+	((Unk_0204430c *)&this->_2fc)->func_0204430c();
+	((Unk_0204430c *)&this->_304)->func_0204430c();
+	((Unk_0204430c *)&this->_30c)->func_0204430c();
+	((Unk_0204430c *)&this->_314)->func_0204430c();
+	((Unk_0204430c *)&this->_31c)->func_0204430c();
+	((Unk_0204430c *)&this->_324)->func_0204430c();
+	((Unk_0204430c *)&this->_32c)->func_0204430c();
+	((Unk_0204430c *)&this->_334)->func_0204430c();
+	((Unk_0204430c *)&this->_33c)->func_0204430c();
+	((Unk_0204430c *)&this->_344)->func_0204430c();
+	((Unk_0204430c *)&this->_34c)->func_0204430c();
+	((Unk_0204430c *)&this->_354)->func_0204430c();
+}
+
+Unk_ov127_0209fbfc::Unk_ov127_0209fbfc() :
+	_14a4(0xcf03), _14ac(0xcf00), _14b4(0xcf05), _14bc(0xcf04), _14c4(0xcf02), _14cc(0xcf01)
+{
+}
+
+Unk_ov127_0209fbfc::~Unk_ov127_0209fbfc()
+{
+	((Unk_0204430c *)&this->_14a4)->func_0204430c();
+	((Unk_0204430c *)&this->_14ac)->func_0204430c();
+	((Unk_0204430c *)&this->_14b4)->func_0204430c();
+	((Unk_0204430c *)&this->_14bc)->func_0204430c();
+	((Unk_0204430c *)&this->_14c4)->func_0204430c();
+	((Unk_0204430c *)&this->_14cc)->func_0204430c();
+}
+
+Unk_ov127_020a4bb0::~Unk_ov127_020a4bb0()
+{
+	((Unk_0204430c *)&data_ov127_020b87ac)->func_0204430c();
+	((Unk_0204430c *)&data_ov127_020b87b4)->func_0204430c();
+	((Unk_0204430c *)&data_ov127_020b87bc)->func_0204430c();
+	((Unk_0204430c *)&data_ov127_020b8794)->func_0204430c();
+	((Unk_0204430c *)&data_ov127_020b878c)->func_0204430c();
+	((Unk_0204430c *)&data_ov127_020b879c)->func_0204430c();
+	((Unk_0204430c *)&data_ov127_020b87a4)->func_0204430c();
+	data_ov127_020b8774 = 0;
+	data_ov127_020b8760 = 0;
+	data_ov127_020b8764 = NULL;
+	data_ov127_020b8780 = NULL;
+	data_ov127_020b877c = NULL;
+}

@@ -4,6 +4,8 @@
 #include "../Minigame/MGScene.hpp"
 #include "../Minigame/MGButton.hpp"
 #include "../Minigame/MGActor.hpp"
+#include "../Minigame/MGFile.hpp"
+#include "../Minigame/MGModel.hpp"
 #include "../Collision/Collider.hpp"
 #include "../Collision/activecollider.hpp"
 #include "../Collision/collisionmgr.hpp"
@@ -626,9 +628,76 @@ public:
 };
 NTR_SIZE_GUARD(Unk_ov128_020fde88, 0x2eac);
 
+// Shadow volume with a few more fields
+class Unk_ov127_020b1b0c : public Unk_ov130_02124c98 {
+public:
+	s32 _0c; // 0x0c
+	s32 _10; // 0x10
+	s32 _14; // 0x14
+};
+NTR_SIZE_GUARD(Unk_ov127_020b1b0c, 0x18);
+
+class Unk_ov127_0209dba8 {
+public:
+	MGFileB _000; // 0x000
+	MGFileB _008; // 0x008
+	MGFileA _010; // 0x010
+	MGFileA _018; // 0x018
+	Unk_ov130_0212514c _020; // 0x020
+	Unk_ov127_020b1b0c _0ec; // 0x0ec
+	Vec3_32 _104; // 0x104
+	Vec3_32 _114; // 0x114
+	Vec3_32 _124; // 0x124
+	u8 _pad_134[0x4];
+	s32 _138; // 0x138
+	Vec3_16 _13c; // 0x13c
+	u8 _pad_148[0x2];
+	u16 _14a; // 0x14a
+	u8 _pad_14c[0x4];
+	s32 _150; // 0x150
+
+	Unk_ov127_0209dba8();
+	~Unk_ov127_0209dba8();
+};
+NTR_SIZE_GUARD(Unk_ov127_0209dba8, 0x154);
+
 class Unk_ov127_0209f010 {
 public:
-	u32 _pad[0xdc];
+	u8 _000[0x8];
+	Vec3_32 _008; // 0x008
+	Vec3_16 _018; // 0x018
+	u16 _024; // 0x024
+	Unk_ov130_0212514c _028; // 0x028
+	Unk_ov130_02125664 _0f4; // 0x0f4
+	Unk_ov127_0209dba8 _184; // 0x184
+	s32 _2d8; // 0x2d8
+	s16 _2dc; // 0x2dc
+	s16 _2de; // 0x2de
+	s16 _2e0; // 0x2e0
+	s16 _2e2; // 0x2e2
+	s16 _2e4; // 0x2e4
+	s16 _2e6; // 0x2e6
+	s16 _2e8; // 0x2e8
+	s16 _2ea; // 0x2ea
+	MGFileB _2ec; // 0x2ec
+	MGFileB _2f4; // 0x2f4
+	MGFileA _2fc; // 0x2fc
+	MGFileA _304; // 0x304
+	MGFileA _30c; // 0x30c
+	MGFileA _314; // 0x314
+	MGFileA _31c; // 0x31c
+	MGFileA _324; // 0x324
+	MGFileA _32c; // 0x32c
+	MGFileA _334; // 0x334
+	MGFileA _33c; // 0x33c
+	MGFileA _344; // 0x344
+	MGFileA _34c; // 0x34c
+	MGFileA _354; // 0x354
+	s32 _35c; // 0x35c
+	s32 _360; // 0x360
+	s32 _364; // 0x364
+	s32 _368; // 0x368
+	s32 _36c; // 0x36c
 
 	Unk_ov127_0209f010();
 	~Unk_ov127_0209f010();
@@ -957,9 +1026,37 @@ public:
 };
 NTR_SIZE_GUARD(Unk_ov129_020e0a18, 0x30);
 
+class Unk_ov127_0209f188 {
+public:
+	Vec3_32 _00; // 0x00
+	Vec3_32 _10; // 0x10
+	Vec3_32 _20; // 0x20
+	Vec3_32 _30; // 0x30
+	u8 _pad_40[0x10];
+	s32 _50; // 0x50
+	Unk_ov130_02125664 _54; // 0x54
+	u8 _pad_e4[0x4];
+
+	Unk_ov127_0209f188();
+	~Unk_ov127_0209f188();
+	void func_ov127_0209f518(void *bmd);
+};
+NTR_SIZE_GUARD(Unk_ov127_0209f188, 0xe8);
+
 class Unk_ov127_0209fbfc {
 public:
-	u32 _pad[0x53d];
+	u8 _0000[0x8];
+	Unk_ov127_0209f188 _0008[22]; // 0x0008
+	Unk_ov130_021253f8 _13f8; // 0x13f8
+	MGFileB _14a4; // 0x14a4
+	MGFileB _14ac; // 0x14ac
+	MGFileA _14b4; // 0x14b4
+	MGFileA _14bc; // 0x14bc
+	MGFileA _14c4; // 0x14c4
+	MGFileA _14cc; // 0x14cc
+	Vec3_32 _14d4; // 0x14d4
+	Vec3_16 _14e4; // 0x14e4
+	u8 _14f0[0x4];
 
 	Unk_ov127_0209fbfc();
 	~Unk_ov127_0209fbfc();
