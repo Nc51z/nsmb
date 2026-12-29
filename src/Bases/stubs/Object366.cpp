@@ -125,3 +125,77 @@ Unk_ov129_020ead20::Unk_ov129_020ead20()
 Unk_ov129_020ead58::Unk_ov129_020ead58()
 {
 }
+
+extern s32 data_ov129_02115864[];
+extern s32 data_ov129_02115870[];
+extern s32 data_ov129_02115888[];
+extern s32 data_ov129_02115894[];
+
+struct Unk_ov129_020eb88c_View {
+	u8 _000[0xe40];
+	struct {
+		u8 _00[0xf];
+		u8 active; // 0x0f
+		u8 _10[0x8];
+	} cards[1]; // 0x0e40
+	u8 _e58[0x106c - 0xe58];
+	s32 state; // 0x106c
+	u8 _1070[0xa];
+	s16 count; // 0x107a
+	s16 next; // 0x107c
+	u16 pairs; // 0x107e
+	u8 _1080[0x20];
+	u8 level; // 0x10a0
+};
+
+#define DEAL_CARD(self)                                                                 \
+	self->cards[(self->pairs * 2 - 1) - self->next].active = 1; \
+	self->next++;
+
+extern "C" void func_ov129_020eb88c(Unk_ov129_020eb88c_View *self)
+{
+	if (self->count < 4) {
+		return;
+	}
+	DEAL_CARD(self)
+	if (self->next >= data_ov129_02115870[self->level]) {
+		self->state = 5;
+	}
+}
+
+extern "C" void func_ov129_020eb8f0(Unk_ov129_020eb88c_View *self)
+{
+	if (self->count < 3) {
+		return;
+	}
+	DEAL_CARD(self)
+	if (self->next >= data_ov129_02115864[self->level]) {
+		if (self->level == 1) {
+			self->state = 5;
+		} else {
+			self->state = 4;
+		}
+	}
+}
+
+extern "C" void func_ov129_020eb964(Unk_ov129_020eb88c_View *self)
+{
+	if (self->count < 2) {
+		return;
+	}
+	DEAL_CARD(self)
+	if (self->next >= data_ov129_02115894[self->level]) {
+		self->state = 3;
+	}
+}
+
+extern "C" void func_ov129_020eb9c8(Unk_ov129_020eb88c_View *self)
+{
+	if (self->count < 1) {
+		return;
+	}
+	DEAL_CARD(self)
+	if (self->next >= data_ov129_02115888[self->level]) {
+		self->state = 2;
+	}
+}
