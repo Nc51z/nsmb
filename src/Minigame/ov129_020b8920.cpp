@@ -145,7 +145,7 @@ extern "C" s16 func_ov129_020c0150(s32, s32);
 extern "C" void func_ov129_020c0b14(void *);
 extern "C" void func_ov129_020c8b20(s32);
 extern "C" bool func_ov130_021231c8(s32, s32, s32, s32, s32);
-extern "C" bool func_ov130_02123200(s32);
+extern "C" s32 func_ov130_02123200(s32);
 
 
 extern "C" void func_ov129_020b8920()
@@ -4849,4 +4849,202 @@ extern "C" void func_ov129_020b9e04(Unk_ov129_020b94d0 *self, u32 reason)
 	}
 	data_ov130_0213ace0 = 0;
 	self->func_ov129_020b94d0(reason);
+}
+
+extern "C" void func_ov127_020986e4();
+namespace Nitro {
+void func_020626c4(u32, u32, u32, u32);
+}
+
+extern "C" void func_ov129_020b9a98()
+{
+	*(volatile u32 *)0x04001000 |= 0x10000;
+	data_ov127_020b6f54 = 0;
+	func_ov127_0209a368();
+	func_ov127_0209a3d8();
+	data_0208b594 = 16;
+	data_0208b590 = 16;
+	*(volatile u32 *)0x04000000 &= ~0x7000000;
+	*(volatile u32 *)0x04000000 &= ~0x38000000;
+	Nitro::func_02061ac4(2);
+	GX_SetBankForOBJ(16);
+	GX_SetBankForTex(1);
+	GX_SetBankForTexPltt(32);
+	GX_SetGraphicsMode(1, 0, 1);
+	*(volatile u32 *)0x04000000 &= 0xffcfffef;
+	GX_SetBankForSubBG(4);
+	Nitro::func_0206134c(8);
+
+	void *file = FS::loadExtFile(0xdb01);
+	Nitro::func_02067258(file, func_ov129_getMainObj() + 0x4000);
+	Nitro::func_02067258(file, func_ov129_getSubObj() + 0x4000);
+	FS::unloadFile(file);
+
+	file = FS::loadExtFile(0xdb00);
+	func_02007684(file, 0x100);
+	Nitro::func_02063a20(file, 0x100, 0x100);
+	Nitro::func_020639b8(file, 0x100, 0x100);
+	FS::unloadFile(file);
+
+	func_ov127_020998f8();
+	func_02006674(1);
+	Nitro::func_020626c4(0, 0, 2, 0x1000);
+	func_ov127_020986e4();
+	func_ov127_020996ac(47);
+	func_ov129_setLightColor(0x7fff);
+	func_ov129_setLightColor(0x40007fff);
+}
+
+static inline void func_ov129_lightDirection(u32 light, s16 x, s16 y, s16 z)
+{
+	*(volatile u32 *)0x040004c8 =
+		((x >> 3) & 0x3ff) | (((y >> 3) & 0x3ff) << 10) | (((z >> 3) & 0x3ff) << 20) | (light << 30);
+}
+
+extern u8 data_02085b20[];
+extern "C" void func_02045808(Vec3_32 *, s32);
+extern "C" void func_ov129_020c3d84(Unk_ov129_Item *);
+
+extern "C" void func_ov129_020c5748()
+{
+	Nitro::func_01ff9010();
+	*(volatile u32 *)0x04000440 = 2;
+	Nitro::func_02062418(data_02085b20);
+
+	Vec3_32 direction(0, 0, -0xff8);
+
+	func_02045808(&direction, -0x2000);
+	func_ov129_lightDirection(1, direction.x, direction.y, direction.z);
+	func_ov129_setLightColor(0x40007fff);
+	for (s32 i = 0; i < data_ov129_02121bc8; i++) {
+		u8 *item = (u8 *)data_ov129_02121bf0[i];
+
+		if (item[0x344] != 0 && *(s32 *)(item + 0x334) == 0) {
+			func_ov129_020c3d84(data_ov129_02121bf0[i]);
+		}
+	}
+	func_ov129_lightDirection(1, direction.x, -direction.y, direction.z);
+	for (s32 i = 0; i < data_ov129_02121bc8; i++) {
+		u8 *item = (u8 *)data_ov129_02121bf0[i];
+
+		if (item[0x344] != 0 && *(s32 *)(item + 0x334) != 0) {
+			func_ov129_020c3d84(data_ov129_02121bf0[i]);
+		}
+	}
+}
+
+struct Unk_ov129_020c75e0 {
+	u8 _pad_000[0xc0];
+	Vec2_32 position[4]; // 0x0c0
+	u8 kind[4];	     // 0x0f0
+	s32 direction[4];    // 0x0f4
+	u8 _pad_104[0xfc];
+	s32 _200; // 0x200
+	u8 _pad_204[0x18];
+	u8 (*grid)[336]; // 0x21c
+};
+
+
+extern "C" bool func_ov129_020c75e0(Unk_ov129_020c75e0 *self, s32 index, s32 dir)
+{
+	s32 x = self->position[index].x;
+	s32 y = self->position[index].y + 0xb8;
+
+	switch (dir) {
+	case 0:
+		x--;
+		y--;
+		break;
+	case 1:
+		y--;
+		break;
+	case 2:
+		x++;
+		y--;
+		break;
+	case 3:
+		x--;
+		break;
+	case 4:
+		x++;
+		break;
+	case 5:
+		x--;
+		y++;
+		break;
+	case 6:
+		y++;
+		break;
+	case 7:
+		x++;
+		y++;
+		break;
+	default:
+		return false;
+	}
+
+	if (self->kind[index] >= 2) {
+		if (self->grid[x][y] != self->kind[index]) {
+			return false;
+		}
+		self->direction[index] = dir;
+		self->position[index].x = x;
+		self->position[index].y = y - 0xb8;
+		return true;
+	}
+	if (self->grid[x][y] < 2) {
+		return false;
+	}
+	self->direction[index] = dir;
+	self->kind[index] = self->grid[x][y];
+	self->position[index].x = x;
+	self->position[index].y = y - 0xb8;
+
+	s32 height = (self->position[index].y + 212) * 500 / (self->_200 + 212);
+
+	func_ov130_021231c8(0x14d, 6, 0, height, func_ov130_02123200(self->position[index].x << 12));
+	return true;
+}
+
+bool func_02021514(u32 player);
+extern "C" void func_ov130_021346cc(s32, s32);
+extern "C" void func_ov130_02123588(s32);
+
+static inline void func_ov129_endStage(Unk_ov129_020ba4b8 *self, Unk_ov129_Scene *scene)
+{
+	for (s32 i = 0; i < 4; i++) {
+		if (data_02088854[i] & 2) {
+			func_ov130_021346cc((u8)i, (u8)(func_02010f68(i, self->_01c) & ~0x40));
+		}
+	}
+	scene->v29();
+	func_ov130_02123588(60);
+	self->_024 = 0;
+	self->_020 = -1;
+	*(s32 *)&self->_pad_028[0] = 0;
+	self->func_ov129_020bb4d8();
+	func_ov129_020bb550((u8 *)self);
+}
+
+extern Unk_ov129_020ba4b8::StateFunc data_ov129_021185a0;
+
+extern "C" void func_ov129_020ba634(Unk_ov129_020ba4b8 *self)
+{
+	Unk_ov129_Scene *scene = (Unk_ov129_Scene *)data_ov129_021214c0;
+
+	if (func_ov129_020bb58c(self)) {
+		func_ov129_endStage(self, scene);
+	} else if (self->_024 == 0 && scene != 0 && func_ov129_020ba500((u8 *)self)) {
+		if (*(s32 *)self->_pad_010 == 0) {
+			*(Unk_ov129_020ba4b8::StateFunc *)self->_pad_010 = data_ov129_021185a0;
+		}
+		if (func_02021514(0) && func_ov129_020ba500((u8 *)self)) {
+			if (self->_02c == 0) {
+				func_ov130_021232bc(30);
+			}
+			if (func_ov129_020bb568(self)) {
+				func_ov129_endStage(self, scene);
+			}
+		}
+	}
 }
