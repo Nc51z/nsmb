@@ -1139,3 +1139,132 @@ extern "C" void func_ov127_0209ff10()
 		}
 	}
 }
+
+extern Vec3_32 data_0208b748;
+extern Vec3_16 data_0208b77c;
+extern u32 data_ov127_020b8768;
+extern s32 data_ov127_020b8784;
+extern "C" void func_ov127_0209d5ec(void *);
+extern "C" void func_ov127_020a32c0(s32);
+extern "C" void func_ov127_020a4c58(s32, s32);
+
+extern "C" void func_ov127_020a1440(u8 *self)
+{
+	if (UNK_OV127_WORD(self, 0xf8) < 0 && UNK_OV127_WORD(self, 0xe8) < -0x68000) {
+		UNK_OV127_WORD(self, 0xfc) = UNK_OV127_WORD(self, 0xf8);
+		UNK_OV127_WORD(self, 0xf8) = 0;
+	} else if (UNK_OV127_WORD(self, 0xf8) > 0 && UNK_OV127_WORD(self, 0xe8) > 0x68000) {
+		UNK_OV127_WORD(self, 0xfc) = UNK_OV127_WORD(self, 0xf8);
+		UNK_OV127_WORD(self, 0xf8) = 0;
+	}
+	if (UNK_OV127_WORD(self, 0xfc) < 0 && UNK_OV127_WORD(self, 0xec) < -0xc8000) {
+		UNK_OV127_WORD(self, 0xf8) = -UNK_OV127_WORD(self, 0xfc);
+		UNK_OV127_WORD(self, 0xfc) = 0;
+	} else if (UNK_OV127_WORD(self, 0xfc) > 0 && UNK_OV127_WORD(self, 0xec) > -0x20000) {
+		UNK_OV127_WORD(self, 0xf8) = -UNK_OV127_WORD(self, 0xfc);
+		UNK_OV127_WORD(self, 0xfc) = 0;
+	}
+	Nitro::Math_AddVec3_32s((Vec3_32 *)(self + 0xe4), (const Vec3_32s *)(self + 0xf8), (Vec3_32 *)(self + 0xe4));
+	if (UNK_OV127_WORD(self, 0xf8) > 0) {
+		func_020433f8(self + 0x146, 0x3000, 0x200);
+	} else {
+		func_020433f8(self + 0x146, -0x3000, 0x200);
+	}
+	func_ov127_020a07ec(self);
+}
+
+extern "C" void func_ov127_020a1d50(u8 *self)
+{
+	if (UNK_OV127_WORD(self, 0xf8) < 0 && UNK_OV127_WORD(self, 0xe8) < UNK_OV127_WORD(self, 0x20) + UNK_OV127_WORD(self, 0x10)) {
+		UNK_OV127_WORD(self, 0xf8) = -UNK_OV127_WORD(self, 0xf8);
+	} else if (UNK_OV127_WORD(self, 0xf8) > 0 && UNK_OV127_WORD(self, 0xe8) > UNK_OV127_WORD(self, 0x20) + UNK_OV127_WORD(self, 0x14)) {
+		UNK_OV127_WORD(self, 0xf8) = -UNK_OV127_WORD(self, 0xf8);
+	}
+	if (UNK_OV127_WORD(self, 0xfc) < 0 && UNK_OV127_WORD(self, 0xec) < UNK_OV127_WORD(self, 0x24) + UNK_OV127_WORD(self, 0x18)) {
+		UNK_OV127_WORD(self, 0xfc) = -UNK_OV127_WORD(self, 0xfc);
+	} else if (UNK_OV127_WORD(self, 0xfc) > 0 && UNK_OV127_WORD(self, 0xec) > UNK_OV127_WORD(self, 0x24) + UNK_OV127_WORD(self, 0x1c)) {
+		UNK_OV127_WORD(self, 0xfc) = -UNK_OV127_WORD(self, 0xfc);
+	}
+	Nitro::Math_AddVec3_32s((Vec3_32 *)(self + 0xe4), (const Vec3_32s *)(self + 0xf8), (Vec3_32 *)(self + 0xe4));
+	if (UNK_OV127_WORD(self, 0xf8) > 0) {
+		func_020433f8(self + 0x146, 0x3000, 0x200);
+	} else {
+		func_020433f8(self + 0x146, -0x3000, 0x200);
+	}
+	func_ov127_020a07ec(self);
+}
+
+extern "C" void func_ov127_020a263c(u8 *self)
+{
+	*(s16 *)(self + 0x14c) += 0x200;
+	{
+		Vec3_32 delta = ((Vec3_32 *)(self + 0x104))->sub((Vec3_32s *)(self + 0xe8));
+		Vec3_32 step = func_02045b24(&delta, 0x100);
+		UNK_OV127_WORD(self, 0xf8) = step.x;
+		UNK_OV127_WORD(self, 0xfc) = step.y;
+		UNK_OV127_WORD(self, 0x100) = step.z;
+	}
+	Nitro::Math_AddVec3_32s((Vec3_32 *)(self + 0xe4), (const Vec3_32s *)(self + 0xf8), (Vec3_32 *)(self + 0xe4));
+	if (UNK_OV127_WORD(self, 0xf8) > 0) {
+		func_020433f8(self + 0x146, 0x3000, 0x200);
+	} else {
+		func_020433f8(self + 0x146, -0x3000, 0x200);
+	}
+	s32 x = UNK_OV127_WORD(self, 0xf8);
+	if ((x < 0 ? -x : x) < 0x20) {
+		s32 y = UNK_OV127_WORD(self, 0xfc);
+		if ((y < 0 ? -y : y) < 0x20) {
+			func_ov127_020a0bf4(self);
+		}
+	}
+}
+
+extern "C" void func_ov127_0209dd24(u8 *self)
+{
+	if (*(Ns3dAnimationData **)(self + 0xc8) == Ns_3dGetAnimation((Ns3dFileHeader *)UNK_OV127_PTR(self, 0x340), 0) && ((FrameCtrl *)(self + 0xb8))->finished()) {
+		UNK_OV127_BLEND(self, 0x28)->setAnimation(UNK_OV127_PTR(self, 0x348), 0, 0, 0, 0x800, 0);
+	} else if (*(Ns3dAnimationData **)(self + 0xc8) == Ns_3dGetAnimation((Ns3dFileHeader *)UNK_OV127_PTR(self, 0x348), 0) && ((FrameCtrl *)(self + 0xb8))->passing(0) && --*(s16 *)(self + 0x2dc) == 0) {
+		UNK_OV127_BLEND(self, 0x28)->setAnimation(UNK_OV127_PTR(self, 0x350), 0, 0, 0x40000000, 0x800, 0);
+	} else if (*(Ns3dAnimationData **)(self + 0xc8) == Ns_3dGetAnimation((Ns3dFileHeader *)UNK_OV127_PTR(self, 0x350), 0) && ((FrameCtrl *)(self + 0xb8))->finished()) {
+		func_ov127_0209e81c(self);
+	}
+}
+
+extern "C" void func_ov127_0209d978(Unk_ov127_0209dba8 *self)
+{
+	void *bmd = func_ov130_02124a00(&self->_000);
+	void *btx = func_ov130_02124a00(&self->_008);
+	void *animation = func_ov130_021249cc(&self->_010);
+	func_ov130_021249cc(&self->_018);
+	self->_020.create(bmd, animation, 0, 0, 0);
+	self->_020.setAnimation(*(void **)((u8 *)self + 0x14), 0, 0, 0, 0x800, 0);
+	*(void **)((u8 *)self + 0x50) = self;
+	self->_020.setCommandCallback((Ns3dCmdFunc)func_ov127_0209db08, NULL, 6, 2);
+	Ns_3dModelSetAllPolygonID(*(Ns3dModelData **)((u8 *)self + 0x78), 1);
+	self->_0ec.func_ov130_02124bf8(btx, 0, NULL);
+	self->_104.x = 0x1000;
+	self->_104.y = 0x1000;
+	self->_104.z = 0x1000;
+	self->_114.x = data_0208b748.x;
+	self->_114.y = data_0208b748.y;
+	self->_114.z = data_0208b748.z;
+	self->_13c.x = data_0208b77c.x;
+	self->_13c.y = data_0208b77c.y;
+	self->_13c.z = data_0208b77c.z;
+	func_ov127_0209d5ec(self);
+}
+
+extern "C" void func_ov127_020a34c4(s32 level, s32 arg1)
+{
+	data_ov127_020b875c = arg1;
+	data_ov127_020b8768 = level;
+	func_ov127_020a32c0((u32)level < 5 ? level * 0x140 + 0x1000 : (level % 5 + level / 5) * 0x280 + 0x1000);
+	if (data_ov127_020b8768 % 5 == 0) {
+		data_ov127_020b876c = data_ov127_020b8770;
+	}
+	for (s32 i = 0; i < data_ov127_020b8770; i++) {
+		((Unk_ov127_020a38cc *)&data_ov127_020b8778[i])->func_ov127_020a47f4();
+	}
+	func_ov127_020a4c58(data_ov127_020b8770 - data_ov127_020b876c, 0);
+	data_ov127_020b8784 = 0;
+}
