@@ -453,7 +453,7 @@ extern "C" void func_ov127_020a48e0(u8 *self)
 	*(u16 *)(self + 0x44) = 60;
 	UNK_OV127_WORD(self, 0x20) = 0x100000;
 	UNK_OV127_WORD(self, 0x30) = 0;
-	UNK_OV127_MODEL(self, 0x5c)->setAnimation(*data_ov127_020b8764, 0, 0x40000000, 0x800, 0);
+	UNK_OV127_MODEL(self, 0x5c)->setAnimation((void *)data_ov127_020b8764, 0, 0x40000000, 0x800, 0);
 	UNK_OV127_STATE(self, 0x4c) = data_ov127_020b1c64;
 }
 
@@ -511,7 +511,7 @@ extern "C" bool func_ov127_0209e75c(u8 *self)
 {
 	bool result = false;
 
-	if (UNK_OV127_STATE(self, 0) == data_ov127_020b19ec) {
+	if (!(UNK_OV127_STATE(self, 0) != data_ov127_020b19ec)) {
 		if (*(Ns3dAnimationData **)(self + 0xc8) == Ns_3dGetAnimation((Ns3dFileHeader *)UNK_OV127_PTR(self, 0x300), 0)) {
 			result = true;
 		}
@@ -628,13 +628,19 @@ extern "C" void func_ov127_020a4764(u8 *self)
 	func_ov127_020a4424(self);
 }
 
+struct Unk_ov127_0209f984 {
+	u8 _pad_00[0x8];
+	Unk_ov127_0209f188 entries[22]; // 0x08
+};
+
 extern "C" void func_ov127_0209f984(u8 *self)
 {
 	(((Unk_ov127_State *)self)->*UNK_OV127_STATE(self, 0))();
 	((FrameCtrl *)(self + 0x1488))->update();
+	Unk_ov127_0209f984 *object = (Unk_ov127_0209f984 *)self;
 	for (s32 i = 0; i < 22; i++) {
-		if (UNK_OV127_WORD(self, i * 0xe8 + 0x58) != 0) {
-			func_ov127_0209f240(self + 8 + i * 0xe8);
+		if (object->entries[i]._50 != 0) {
+			func_ov127_0209f240((u8 *)&object->entries[i]);
 		}
 	}
 }
