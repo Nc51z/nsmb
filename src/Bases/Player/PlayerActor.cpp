@@ -12463,7 +12463,7 @@ void PlayerActor::func_ov010_0210e740()
 void PlayerActor::func_ov010_02113f14(void *arg)
 {
 	if (this->velH != 0 && this->minVelH != 0 && ((this->velH ^ this->minVelH) & 0x80000000)) {
-		this->rotation.y = this->func_ov011_0212c27c(this->velH < 0);
+		this->rotation.y = this->func_ov011_0212c27c((u8)(this->velH < 0 ? 1 : 0));
 		this->setState(&PlayerActor::skidState, NULL);
 		return;
 	}
