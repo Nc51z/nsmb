@@ -2353,3 +2353,174 @@ extern "C" void func_ov129_020c1968(void *ptr)
 	func_ov129_020c190c(self);
 	((FrameCtrl *)(self + 0x12c))->update();
 }
+
+// Animated object of the line minigame
+struct Unk_ov129_Cursor {
+	typedef void (Unk_ov129_Cursor::*StateFunc)();
+	u8 _pad_000[0x14];
+	u16 _014; // 0x014
+	u8 _pad_016[0x6];
+	s32 _01c; // 0x01c
+	s32 _020; // 0x020
+	u8 _pad_024[0x8];
+	s32 _02c; // 0x02c
+	s32 _030; // 0x030
+	u8 _pad_034[0xa];
+	u16 _03e; // 0x03e
+	u8 _pad_040[0x4];
+	u16 _044; // 0x044
+	u8 _pad_046;
+	u8 _047; // 0x047
+	u8 _pad_048[0x2];
+	s16 _04a; // 0x04a
+	StateFunc state; // 0x04c
+	u8 _pad_054[0x4];
+	s32 _058; // 0x058
+	u8 _pad_05c[0x8];
+	u8 _064[0x94];    // 0x064, model
+	s32 _0f8; // 0x0f8
+
+	inline Unk_ov130_021253f8 *getModel() { return (Unk_ov130_021253f8 *)this->_064; }
+};
+
+extern void *data_ov129_021219f0;
+extern void *data_ov129_02121a10;
+extern void *data_ov129_02121a14;
+extern void *data_ov129_02121a18;
+extern u8 data_ov129_021219d8;
+extern void (*data_ov129_021219fc)(void *);
+extern s32 data_ov129_02121a20;
+extern s32 data_ov129_02118760;
+extern Unk_ov129_Cursor::StateFunc data_ov129_02118798;
+extern Unk_ov129_Cursor::StateFunc data_ov129_021187a0;
+extern Unk_ov129_Cursor::StateFunc data_ov129_021187b0;
+extern Unk_ov129_Cursor::StateFunc data_ov129_02118820;
+
+extern "C" void func_ov129_020be580(Unk_ov129_Cursor *self)
+{
+	func_ov130_021232a8(self->_058 + 0xa4);
+	self->getModel()->setAnimation(data_ov129_021219f0, 0, 0, 0x800, 0);
+	self->_044 = 40;
+	self->state = data_ov129_021187a0;
+}
+
+extern "C" void func_ov129_020be43c(Unk_ov129_Cursor *self)
+{
+	func_ov130_021232a8(self->_058 + 0xa4);
+	self->getModel()->setAnimation(data_ov129_02121a18, 0, 0, 0x800, 0);
+	self->_02c = 0;
+	self->_030 = 0x3000;
+	self->_03e = 0;
+	self->state = data_ov129_021187b0;
+}
+
+extern "C" void func_ov129_020be5e8(Unk_ov129_Cursor *self)
+{
+	self->_014 = 0;
+	self->getModel()->setAnimation(data_ov129_02121a14, 0, 0x40000000, 0x800, 0);
+	self->_0f8 = 0;
+	func_ov129_020b9ca8(self->_058 + 0xa0, self->_01c);
+	self->_044 = 32;
+	self->state = data_ov129_02118798;
+}
+
+extern "C" void func_ov129_020bf4d4(Unk_ov129_Cursor *self)
+{
+	if (data_ov129_021219d8 != 0) {
+		((Unk_ov129_020bde34 *)self)->func_ov129_020bf3ac();
+		return;
+	}
+	self->_044 = 60;
+	self->_047 = 0;
+	self->_020 = data_ov129_02118760;
+	self->_030 = 0;
+	self->getModel()->setAnimation(data_ov129_02121a10, 0, 0x40000000, 0x800, 0);
+	self->state = data_ov129_02118820;
+}
+
+extern "C" void func_ov129_020be3bc(Unk_ov129_Cursor *self)
+{
+	if (self->_04a > 0xe0) {
+		if (data_ov129_021219d8 == 0) {
+			func_02043464(&data_ov129_02121a20, 0, 1);
+			func_ov130_021232a8(0xf5);
+			if (data_ov129_021219fc != NULL) {
+				data_ov129_021219fc(self);
+			}
+		}
+		func_ov129_020bf4d4(self);
+	}
+	func_02043464(&self->_030, -0x4000, 0x200);
+}
+
+// Object thrown by the player
+struct Unk_ov129_Thrown {
+	typedef void (Unk_ov129_Thrown::*StateFunc)();
+	u8 _pad_000[0x24];
+	Vec3_32s position; // 0x024
+	u8 _pad_030[0x4];
+	Vec3_32s prevPosition; // 0x034
+	u8 _pad_040[0x4];
+	Vec3_32s velocity; // 0x044
+	u8 _pad_050[0x18];
+	s32 _068; // 0x068
+	u8 _pad_06c[0x1c];
+	s32 _088; // 0x088
+	u8 _pad_08c[0x4];
+	u16 _090; // 0x090
+	u16 _092; // 0x092
+	StateFunc state; // 0x094
+	u8 _09c[0x4]; // 0x09c, model
+
+	inline Unk_ov130_021253f8 *getModel() { return (Unk_ov130_021253f8 *)this->_09c; }
+};
+
+extern void *data_ov129_02121ae0;
+extern void *data_ov129_02121af8;
+extern Unk_ov129_Thrown::StateFunc data_ov129_02118924;
+extern Unk_ov129_Thrown::StateFunc data_ov129_02118954;
+extern Vec3_32 data_0208b748;
+
+extern "C" void func_ov129_020c2a0c(Unk_ov129_Thrown *self)
+{
+	self->_090 = 60;
+	self->position.y = 0;
+	self->prevPosition.x = self->position.x;
+	self->prevPosition.y = self->position.y;
+	self->prevPosition.z = self->position.z;
+	self->velocity.y = 0;
+	self->getModel()->setAnimation(data_ov129_02121ae0, 0, 0x40000000, 0x800, 0);
+	self->state = data_ov129_02118924;
+}
+
+extern "C" void func_ov129_020c30a4(void *ptr)
+{
+	Unk_ov129_Thrown *self = (Unk_ov129_Thrown *)ptr;
+
+	self->_092 = 0;
+	self->position.y = 0;
+	self->position.x = 0;
+	self->position.z = 0;
+	self->velocity.x = data_0208b748.x;
+	self->velocity.y = data_0208b748.y;
+	self->velocity.z = data_0208b748.z;
+	self->_068 = 0;
+	self->_088 = 0;
+	self->getModel()->setAnimation(data_ov129_02121af8, 0, 0, 0x800, 0);
+	self->state = data_ov129_02118954;
+}
+
+extern "C" void func_ov129_020bc040(s32 *self, s32 height)
+{
+	if (self[0x5c / 4] < height) {
+		s32 offset = height - self[0x5c / 4];
+		self[0x5c / 4] += offset;
+		data_ov129_021219b0 += offset;
+		self[0x58 / 4] -= offset;
+	}
+	if (self[0x5c / 4] > data_ov129_021219a8) {
+		data_ov129_021219a8 = self[0x5c / 4];
+	}
+	self[0x40 / 4] = 1;
+	func_ov130_021232a8(0x10f);
+}
