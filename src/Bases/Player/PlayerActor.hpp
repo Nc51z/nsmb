@@ -56,6 +56,22 @@ class JumpArgs
 	virtual ~JumpArgs();
 };
 
+// One entry of the power-up table
+struct PowerupInfo {
+	s32 *parameters; // the first value is the scale
+	u32 _4[2];
+	s8 modelState; // 0xc
+	s8 wearsCap; // 0xd
+};
+
+// Argument of the state that throws the player toward the camera
+struct KnockAwayArgs {
+	s32 speed;
+	s32 _4;
+	s16 angleV; // 0x8
+	s16 angleH; // 0xa
+};
+
 class PlayerActor : public PlayerBase
 {
       public:
@@ -291,6 +307,7 @@ class PlayerActor : public PlayerBase
 
 	inline u32 getTouchedWall(u8 side) const;
 	inline u32 getForwardKey() const;
+	inline s8 isChangingPowerup() const { return this->_ba6 != 0; }
 	// Cancels the gravity while the timer runs
 	inline void updateHover();
 	inline BOOL isState(State s) { return this->state == s; }
@@ -447,7 +464,7 @@ class PlayerActor : public PlayerBase
 	void func_ov010_0211e234();
 	bool func_ov010_0211e268(void *);
 	bool func_ov010_0211e44c(void *);
-	bool func_ov010_0211e670(void *);
+	bool checkTransitions(void *);
 	bool func_ov010_0211ef3c(void *);
 	bool func_ov010_0211efb0();
 	bool func_ov010_0211f3c0(void *);
@@ -629,7 +646,7 @@ class PlayerActor : public PlayerBase
 	void func_ov010_0210ef80();
 	bool func_ov010_02111dec();
 	void func_ov010_02111e80();
-	bool func_ov010_0211ecb0(u32, u32);
+	bool func_ov010_0211ecb0();
 	bool func_ov010_0211ecec();
 	void func_ov010_0211eedc();
 	bool func_ov010_0211f090();
@@ -800,7 +817,7 @@ class PlayerActor : public PlayerBase
 	void func_ov010_0210db78(s32, s32, s32);
 	bool tryGroundAction();
 	bool tryReleaseCarried();
-	void func_ov010_020fe118();
+	void updateFootEffects();
 	void updateIdle();
 	void func_ov010_02114150(void *);
 	void updateAirAcceleration();
@@ -818,8 +835,8 @@ class PlayerActor : public PlayerBase
 	void startFall();
 	void func_ov010_02119c8c();
 	void func_ov010_02120a34(u32);
-	void func_ov010_02120344();
-	void func_ov010_0211fdc8();
+	void startMegaGrowth();
+	void startPowerupBlink();
 	void func_ov010_020ff0a0();
 	void func_ov010_020fef6c();
 	void func_ov010_0210ee44(Actor *, void *);
@@ -846,9 +863,20 @@ class PlayerActor : public PlayerBase
 	void updateMovement();
 	bool func_ov010_02117684(u32);
 	void func_ov010_0211ebe4();
-	bool func_ov010_0211f83c();
+	bool updatePowerupChange();
 	void func_ov010_0211743c();
-	bool func_ov010_0211727c(u16 *);
+	bool followPipePath(u16 *);
 	void func_ov010_02119468(u32);
+	bool updateMegaGrowth();
+	bool updatePowerupBlink();
+	bool updateMegaShrink();
+	void updateHeadTilt();
+	bool func_ov010_02120130();
+	bool func_ov010_0211fc24();
+	bool func_ov010_0211f9b4();
+	void func_ov010_0211fdc8();
+	void func_ov010_02120344();
+	void func_ov010_020fd6b8();
+	void func_ov010_020fe118();
 };
 NTR_SIZE_GUARD(PlayerActor, 0xbcc);

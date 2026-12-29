@@ -1,4 +1,5 @@
 #include "PlayerActor.hpp"
+#include "../../Scenes/StageScene.hpp"
 #include "../StageEntity.hpp"
 #include "../Object18.hpp"
 
@@ -91,7 +92,7 @@ extern u8 *data_0208b0a0[];
 extern u32 data_ov000_020ca8d0;
 extern "C" bool func_ov000_020a6bd0(void *);
 extern "C" void func_ov010_0210dab4(PlayerActor *player, s16 angle);
-extern "C" bool func_ov000_020a7c34(void *, u32);
+extern "C" s32 func_ov000_020a7c34(void *, Vec3_32 *);
 extern u8 data_ov000_020caccc[];
 extern "C" s32 func_ov000_020a7e20(void *, u32);
 extern s32 data_ov010_02122874[][3];
@@ -186,6 +187,27 @@ extern s32 data_0208b3b0[];
 extern s32 data_ov010_021226a0[];
 extern s32 data_ov010_02122700[];
 extern u8 data_ov000_020cacc0[];
+extern "C" void func_020200c4(s8, u32);
+extern "C" u32 func_020200b4(s8);
+extern "C" s32 func_0201e020();
+extern "C" void func_02011f04();
+extern "C" s32 func_ov000_020a7a4c(CollisionManager *, Vec3_32 *);
+extern "C" s32 func_ov000_020a7818(CollisionManager *, Vec3_32 *, u8);
+extern "C" s32 func_ov000_020a76ec(CollisionManager *, Vec3_32 *);
+extern "C" void func_ov000_020bffdc(s32, u8);
+extern "C" void func_ov000_020a92c0(CollisionManager *, PlayerActor *);
+extern u32 data_ov000_020cab18;
+extern u8 data_0208b090[];
+extern u8 data_0208b088[];
+extern "C" u16 *func_ov010_020fa77c(u8);
+extern "C" s32 func_02045e10(Vec2_32 *);
+extern "C" s32 func_02043b6c(s32, s32);
+extern "C" bool func_0202003c();
+extern "C" void func_0202002c(u32);
+extern "C" u32 func_ov000_020a7e68(void *, u32);
+extern "C" u32 func_ov000_020a7e88(void *, u32);
+extern "C" s32 func_ov000_020a7f5c(void *);
+void func_02020128(u32, u32);
 void func_020121e4(u32);
 void func_ov000_020a189c(u32);
 void func_02020150(u32, u32);
@@ -237,6 +259,15 @@ static inline u8 isNegative(s32 value)
 static inline u32 randomBelow(u32 count)
 {
 	return (Wifi::random() & 0x7fff) * count >> 15;
+}
+
+// True when blocks push the player from above, or from the left and the right
+static inline BOOL touchesBothWalls(u32 contacts)
+{
+	if ((contacts & 0x2a) != 0 && (contacts & 0x15) != 0) {
+		return TRUE;
+	}
+	return FALSE;
 }
 
 SpinJumpArgs::~SpinJumpArgs()
@@ -361,6 +392,59 @@ bool PlayerActor::func_ov010_020fd138()
 		this->model.endPartialAnimation();
 	}
 	return true;
+}
+
+void PlayerActor::updateHeadTilt()
+{
+	s32 tilt;
+	if (func_0202003c()) {
+		switch (this->_76c) {
+		case 0:
+		case 2:
+		case 3:
+		case 4:
+		case 0x8e:
+		case 0x8f: {
+			s32 *head = this->model.nodeTransforms.m[4].v[3];
+			Vec3_32 pos;
+			pos.x = head[0];
+			pos.y = head[1];
+			pos.z = head[2];
+			this->_bcb = 1;
+			if ((this->direction == 1 && pos.x <= data_0208b3b0[0]) || (this->direction == 0 && pos.x >= data_0208b3b0[0])) {
+				tilt = 0;
+			} else {
+				s32 distance = data_0208b3b0[0] - pos.x;
+				if (distance < 0) {
+					distance = -distance;
+				}
+				tilt = func_02043b6c(-(data_0208b3b0[1] - pos.y), distance);
+				if (tilt < -0x2000) {
+					tilt = -0x2000;
+				} else if (tilt > 0x1000) {
+					tilt = 0x1000;
+				}
+			}
+			break;
+		}
+		default:
+			tilt = 0;
+			break;
+		}
+		if ((this->_784 & 8) == 0 || tilt != 0) {
+			if (func_02043674(&this->_b98, tilt, 4, 0x2000, 0x800) == 0 && this->_b98 == 0) {
+				this->_bcb = 0;
+			}
+		}
+		func_0202002c(0);
+	} else {
+		if (this->_bcb == 0 || (this->_784 & 8) != 0) {
+			return;
+		}
+		if (func_02043674(&this->_b98, 0, 4, 0x2000, 0x800) == 0 && this->_b98 == 0) {
+			this->_bcb = 0;
+		}
+	}
 }
 
 void PlayerActor::func_ov010_020fd8b0()
@@ -557,6 +641,91 @@ void PlayerActor::func_ov010_020fe0e0()
 		this->func_ov010_020fe028();
 	} else if (this->velH > 0) {
 		this->func_ov010_020fe084();
+	}
+}
+
+void PlayerActor::updateFootEffects()
+{
+	if (this->_76c == 0x41) {
+		if ((this->_788 & 0x400000) != 0) {
+			s32 depth = this->_768 - this->position.y;
+			Vec3_32 pos(this->position.x, this->position.y + this->_7f0, this->position.z);
+			if (depth > 0x30000) {
+				if (this->animationPassing(0)) {
+					if (this->direction == 1) {
+						func_02022b64(0x8d, &pos);
+						func_02022b64(0x8e, &pos);
+					} else {
+						func_02022b64(0x89, &pos);
+						func_02022b64(0x8a, &pos);
+					}
+				} else if (this->animationPassing(0x13)) {
+					if (this->direction == 1) {
+						func_02022b64(0x8f, &pos);
+						func_02022b64(0x90, &pos);
+					} else {
+						func_02022b64(0x8b, &pos);
+						func_02022b64(0x8c, &pos);
+					}
+				}
+			} else if (depth < 0x10000) {
+				if (this->animationPassing(0) || this->animationPassing(0x13)) {
+					s32 scale = 0x1800;
+					pos.set(this->position.x + (this->direction == 1 ? -0x10000 : 0x10000), this->_768, this->position.z + 0x20000);
+					func_02022b64(0x10e, &pos);
+					func_02022b64(0x10f, &pos);
+					func_02022b64(0x113, &pos);
+					Actor::spawnActor(0x12e, 0, &pos, NULL, &scale, NULL);
+					if (data_ov000_020cace0[this->linked_player] == 1) {
+						func_ov054_021646e0(this->position.x, 2);
+					}
+				}
+			}
+			return;
+		}
+		if ((this->_788 & 0x30000) != 0) {
+			return;
+		}
+		if (this->animationPassing(0)) {
+			if (this->direction == 1) {
+				func_02022b64(0x3b, &this->position);
+			} else {
+				func_02022b64(0x39, &this->position);
+			}
+		} else if (this->animationPassing(0x13)) {
+			if (this->direction == 1) {
+				func_02022b64(0x3c, &this->position);
+			} else {
+				func_02022b64(0x3a, &this->position);
+			}
+		}
+	} else if ((this->_788 & 0x4000) != 0) {
+		if ((this->_780 & 0x10000000) != 0) {
+			return;
+		}
+		if (this->velH < 0) {
+			this->_a50 = func_02022890(this->_a50, 0xbd, &this->position, 0, 0, 0, 0);
+			this->_a54 = func_02022890(this->_a54, 0xbf, &this->position, 0, 0, 0, 0);
+		} else if (this->velH > 0) {
+			this->_a48 = func_02022890(this->_a48, 0xbe, &this->position, 0, 0, 0, 0);
+			this->_a4c = func_02022890(this->_a4c, 0xc0, &this->position, 0, 0, 0, 0);
+		}
+	} else if ((this->_790 & 0x20) != 0) {
+		if (this->velH < 0) {
+			this->_a2c = func_02022890(this->_a2c, 0xf0, &this->position, 0, 0, 0, 0);
+		} else if (this->velH > 0) {
+			this->_a28 = func_02022890(this->_a28, 0xf1, &this->position, 0, 0, 0, 0);
+		}
+	} else if ((this->_790 & 0x40) != 0 || (this->_78c & 0x10000) != 0) {
+		if (this->velH < 0) {
+			this->_a34 = func_02022890(this->_a34, 0xec, &this->position, 0, 0, 0, 0);
+		} else if (this->velH > 0) {
+			this->_a30 = func_02022890(this->_a30, 0xed, &this->position, 0, 0, 0, 0);
+		}
+	} else if (this->hasPowerup(POWERUP_MINI) && (this->_788 & 0x400000) != 0 && (this->_780 & 0x400000) != 0) {
+		this->func_ov010_020fe0e0();
+	} else if ((this->_788 & 0x400000) != 0 && (this->_788 & 0x20) == 0) {
+		this->func_ov010_020fe0e0();
 	}
 }
 
@@ -1333,7 +1502,7 @@ bool PlayerActor::tryCrouch(void *arg)
 				}
 			}
 		} else if ((this->_788 & 0x830000) == 0) {
-			if (this->_bc7 == 0 || !func_ov000_020a7c34(&this->collisionMgr, 0)) {
+			if (this->_bc7 == 0 || !func_ov000_020a7c34(&this->collisionMgr, NULL)) {
 				if ((this->st1 & 0x100000) == 0 && this->func_ov011_0212c610() != 0) {
 					switch (this->powerup) {
 					case POWERUP_SHELL:
@@ -7581,7 +7750,7 @@ bool PlayerActor::updateWalk()
 	this->func_ov010_021041b4();
 	this->turnToDirection(0);
 	this->func_ov010_021160a4(1, 0);
-	this->func_ov010_020fe118();
+	this->updateFootEffects();
 	switch (this->powerup) {
 	case POWERUP_MEGA:
 		if ((this->_788 & 1) != 0 && (this->animationPassing(5) || this->animationPassing(0x19))) {
@@ -7957,6 +8126,46 @@ void PlayerActor::func_ov010_02117204()
 	this->velocity.y = 0;
 	this->velocity.z = 0;
 	this->accelV = 0;
+}
+
+bool PlayerActor::followPipePath(u16 *angle)
+{
+	u8 path = data_0208b090[this->linked_player];
+	u8 way = data_0208b088[this->linked_player];
+	u16 *entry = func_ov010_020fa77c(path);
+	Vec2_32 delta;
+	UnkPathNode_0208b168 *node = &data_0208b168.nodes[entry[1] + this->_b60];
+	*angle = node->_e;
+	this->_b62--;
+	if (this->_b62 < 0) {
+		this->position.x = node->x << 12;
+		this->position.y = -node->y << 12;
+		if (way == 1) {
+			this->_b60--;
+			if (this->_b60 < 0) {
+				return true;
+			}
+		} else {
+			this->_b60++;
+			if (this->_b60 >= entry[2]) {
+				return true;
+			}
+		}
+		node = &data_0208b168.nodes[entry[1] + this->_b60];
+		*angle = node->_e;
+		delta.x = (node->x << 12) - this->position.x;
+		delta.y = (-node->y << 12) - this->position.y;
+		s32 distance = func_02045e10(&delta) & ~0xfff;
+		this->_b62 = distance >> 13;
+		s32 y = FixedDiv(delta.y, distance) << 1;
+		s32 x = FixedDiv(delta.x, distance) << 1;
+		this->_974.x = x;
+		this->_974.y = y;
+	} else {
+		this->position.x += this->_974.x;
+		this->position.y += this->_974.y;
+	}
+	return false;
 }
 
 bool PlayerActor::func_ov010_0211753c(s32 speed, s32 offset)
@@ -8670,7 +8879,7 @@ bool PlayerActor::func_ov010_021197fc(void *)
 		this->func_ov010_0211ecec();
 		switch (this->_bad) {
 		case 1:
-			if (!this->func_ov010_0211f83c()) {
+			if (!this->updatePowerupChange()) {
 				this->_bad++;
 				this->func_ov010_02117204();
 				this->func_ov011_0212b838(0x152, &this->position);
@@ -8720,7 +8929,7 @@ bool PlayerActor::func_ov010_0211997c(void *)
 		this->func_ov010_0211ecec();
 		switch (this->_bad) {
 		case 1:
-			if (!this->func_ov010_0211f83c()) {
+			if (!this->updatePowerupChange()) {
 				this->_bad++;
 				this->func_ov010_02117204();
 				this->func_ov011_0212b838(0x152, &this->position);
@@ -8865,6 +9074,97 @@ bool PlayerActor::func_ov010_02119e7c(void *)
 	return true;
 }
 
+bool PlayerActor::func_ov010_02119ed4(void *arg)
+{
+	KnockAwayArgs *args = (KnockAwayArgs *)arg;
+	switch (this->_bad) {
+	case 0:
+		this->_bad++;
+		this->setAnimation(0x3d, 0, 0, 0x800, 0);
+		if (args != NULL) {
+			this->lastRotation.x = args->angleV;
+			this->lastRotation.y = args->angleH;
+			this->velocity.y = _FixedMul(args->speed, _FixedSin((u16)this->lastRotation.x));
+			this->velH = _FixedMul(args->speed, _FixedCos((u16)this->lastRotation.x));
+			this->velocity.x = _FixedMul(this->velH, _FixedSin((u16)this->lastRotation.y));
+			this->velocity.z = _FixedMul(this->velH, _FixedCos((u16)this->lastRotation.y));
+		}
+		this->rotation.x = this->lastRotation.x;
+		this->rotation.y = this->lastRotation.y;
+		this->_b68 = 0x3c;
+		this->_b6a = 0x4f;
+		this->_b04 = 0;
+		this->accelV = 0;
+		this->minVelV = -0x4000;
+		this->func_ov011_0212b908();
+		this->_7b2 = 6;
+		data_ov000_020caccc[this->linked_player] = 1;
+		break;
+	case -1:
+		this->st1 &= ~8;
+		break;
+	default:
+		switch (this->_bad) {
+		case 1:
+		case 2:
+			this->lastRotation.x = func_02043b6c(this->velocity.y, this->velH);
+			this->rotation.x = this->lastRotation.x;
+			this->applyVelocity();
+			if (func_020433b0(&this->_b68) == 0) {
+				if (this->velocity.y < 0x1000) {
+					this->accelV = -0x100;
+				} else {
+					this->accelV = -0x200;
+				}
+			}
+			this->_b04 += this->velocity.z;
+			this->velocity.y += this->accelV;
+			this->_ae4 = (this->_b04 >> 8) + 0x1000;
+			if (func_020433b0(&this->_b6a) != 0) {
+				s16 scale = (this->_b04 >> 8) + 0x2000;
+				this->_a90 = func_02022890(this->_a90, 0x7f, &this->position, 0, 0, (s32)&scale, 0);
+			}
+			if (this->_ae4 < 0) {
+				this->_ae4 = 0;
+			}
+			switch (this->_bad) {
+			case 1:
+				if (this->velocity.y < -0x2400) {
+					this->_bad++;
+					this->st1 |= 8;
+					this->_b60 = 2;
+				}
+				break;
+			case 2:
+				if (this->func_ov010_02117ee4()) {
+					this->_bad++;
+					this->_b60 = 0x1e;
+				}
+				break;
+			}
+			break;
+		case 3:
+			if (this->func_ov010_02117ee4()) {
+				Vec3_32 pos(this->position.x + 0x3000, this->position.y, this->position.z);
+				this->_bad++;
+				this->_b60 = 0x5a;
+				func_02022b64(0x7e, &this->position);
+				this->func_ov011_0212b838(0x1a1, &this->position);
+			}
+			break;
+		case 4:
+			if (this->func_ov010_02117ee4()) {
+				this->_bad++;
+				func_ov000_020a189c(9);
+			}
+			break;
+		}
+		this->updateAnimation();
+		break;
+	}
+	return true;
+}
+
 bool PlayerActor::func_ov010_0211a2b0(void *arg)
 {
 	switch (this->_bad) {
@@ -8894,6 +9194,198 @@ bool PlayerActor::func_ov010_0211a2b0(void *arg)
 		this->st1 &= ~8;
 		break;
 	default:
+		this->updateAnimation();
+		break;
+	}
+	return true;
+}
+
+bool PlayerActor::func_ov010_0211a370(void *)
+{
+	switch (this->_bad) {
+	case 0: {
+		this->_bad++;
+		this->func_ov011_0212b908();
+		this->setAnimation(0, 0, 0, 0x1000, 0);
+		this->velocity.x = 0;
+		this->velocity.y = 0;
+		this->velocity.z = 0;
+		this->rotation.x = 0;
+		this->_b60 = 0;
+		this->_6f4.set(data_ov000_020caa30);
+		this->_70c.set(data_ov000_020caa2c);
+		switch (this->powerup) {
+		case POWERUP_MEGA:
+			this->_bc1 = 1;
+			this->func_ov010_0211ebe4();
+			break;
+		case POWERUP_MINI:
+			if ((this->_784 & 1) != 0) {
+				this->_bc1 = 1;
+				this->applyPowerup(1);
+			}
+			break;
+		}
+		break;
+	}
+	case -1:
+		break;
+	default:
+		switch (this->_bad) {
+		case 1:
+			this->func_ov010_021182a8();
+			bool ready = this->func_ov010_02116cb4();
+			if (!this->updatePowerupChange() && ready) {
+				this->_bad++;
+			}
+			this->func_ov010_02107e44(0);
+			break;
+		case 2:
+			if (this->func_ov010_021182a8()) {
+				this->_bad++;
+				this->func_ov010_02117b2c();
+				if ((this->_784 & 1) != 0) {
+					func_020210dc(0x13);
+					this->setAnimationSpeed(0);
+					this->_b60 = 0xc8;
+				} else {
+					func_020210dc(0x16);
+					this->_b60 = 0;
+				}
+				data_ov000_020ca8c0 |= 0x20000;
+			}
+			break;
+		case 3:
+			if (this->func_ov010_02117ee4()) {
+				this->setAnimationSpeed(0x1000);
+				if (this->animationFinished()) {
+					this->_bad++;
+				}
+			}
+			break;
+		case 4:
+			if ((data_ov000_020ca8c0 & 0x20000) == 0) {
+				if ((this->_784 & 1) != 0) {
+					this->_bad = 0xe;
+				} else {
+					this->_bad++;
+				}
+				data_ov000_020ca8c0 |= 0x80000;
+			}
+			break;
+		case 5:
+			if ((data_ov000_020ca8c0 & 0x4000000) != 0) {
+				if (this->_76c != 0) {
+					this->setAnimation(0, 1, 0, 0x800, 0);
+				}
+				if (!this->func_ov010_02105e7c(this->func_ov011_0212c27c(0), 4)) {
+					this->_bad++;
+				}
+			}
+			break;
+		case 6:
+			if ((data_ov000_020ca8c0 & 0x40000) != 0) {
+				this->_bad++;
+				this->func_ov010_02117800(0);
+				this->velH = 0x2000;
+				this->minVelH = 0x2000;
+			}
+			break;
+		case 7:
+			this->func_ov010_02117684(0);
+			if ((data_ov000_020ca8c0 & 0x40000) == 0) {
+				this->_bad++;
+				this->func_ov010_0211807c();
+			}
+			break;
+		case 8:
+			if ((data_ov000_020ca8c0 & 0x200000) != 0) {
+				this->_bad++;
+				this->func_ov010_02117018();
+			} else if ((data_ov000_020ca8c0 & 0x40000) != 0) {
+				this->_bad = 0xc;
+				this->direction = 0;
+				this->velocity.x = 0;
+				this->velocity.y = 0;
+				this->velocity.z = 0;
+				this->velH = 0x2000;
+				this->minVelH = 0x2000;
+				this->accelH = 0xe0;
+				this->accelV = -0x580;
+				this->minVelV = -0x4000;
+			}
+			break;
+		case 9:
+			if (this->animationFinished()) {
+				this->_bad++;
+				this->func_ov010_02116fc4();
+			}
+			break;
+		case 10:
+			if ((data_ov000_020ca8c0 & 0x200000) == 0) {
+				this->_bad++;
+				this->func_ov010_02116f70();
+			}
+			break;
+		case 11:
+			if ((data_ov000_020ca8c0 & 0x40000) != 0 || this->animationFinished()) {
+				this->_bad++;
+				this->func_ov010_02116e4c();
+			}
+			break;
+		case 12:
+			this->func_ov010_02116d48();
+			if ((data_ov000_020ca8c0 & 0x400000) != 0) {
+				this->_bad++;
+				this->func_ov010_02118128(0x5000);
+			}
+			break;
+		case 13:
+			this->func_ov010_021180c0(1);
+			break;
+		case 14:
+			if ((data_ov000_020ca8c0 & 0x1000000) != 0) {
+				this->_bad++;
+				this->func_ov010_02117ab8();
+			}
+			break;
+		case 15:
+			this->func_ov010_02105e7c(this->func_ov011_0212c27c(1), 4);
+			if ((data_ov000_020ca8c0 & 0x1000000) == 0) {
+				this->_bad++;
+				this->func_ov010_02117a8c();
+			}
+			break;
+		case 16:
+			this->func_ov010_02105e7c(0, 4);
+			this->func_ov010_02117a58();
+			if (this->animationPassing(0x77)) {
+				this->_bad++;
+				this->setAnimationSpeed(0);
+			}
+			break;
+		case 17:
+			this->func_ov010_02105e7c(0, 4);
+			this->func_ov010_02117a58();
+			if ((data_ov000_020ca8c0 & 0x8000000) != 0) {
+				this->setAnimationSpeed(0x1000);
+				if (this->animationFinished()) {
+					this->_bad++;
+					this->func_ov010_02117a2c();
+				}
+			}
+			break;
+		case 18:
+			this->func_ov010_02117a20();
+			if ((data_ov000_020ca8c0 & 0x2000000) != 0) {
+				this->_bad++;
+				this->func_ov010_021179f4();
+			}
+			break;
+		case 19:
+			this->func_ov010_021179e8();
+			break;
+		}
 		this->updateAnimation();
 		break;
 	}
@@ -9033,6 +9525,112 @@ bool PlayerActor::func_ov010_0211ad44(void *)
 				this->setTransition(&PlayerActor::func_ov010_0211a370, NULL);
 				return true;
 			}
+		}
+		this->updateAnimation();
+		break;
+	}
+	return true;
+}
+
+bool PlayerActor::func_ov010_0211aec8(void *)
+{
+	switch (this->_bad) {
+	case 0: {
+		this->_bad++;
+		this->func_ov011_0212b908();
+		this->setAnimation(0, 0, 0, 0x1000, 0);
+		this->velocity.x = 0;
+		this->velocity.y = 0;
+		this->velocity.z = 0;
+		this->rotation.x = 0;
+		this->_b60 = 0;
+		this->_6f4.set(data_ov000_020caa30);
+		this->_70c.set(data_ov000_020caa2c);
+		break;
+	}
+	case -1:
+		break;
+	default:
+		switch (this->_bad) {
+		case 1:
+			if (this->func_ov010_021182a8()) {
+				this->_bad++;
+				this->func_ov010_02117ae4();
+				func_020210dc(0x16);
+			}
+			break;
+		case 2:
+			if (this->animationFinished()) {
+				this->_bad++;
+				this->setAnimationSpeed(0x1000);
+				data_ov000_020ca8c0 |= 0x20000;
+			}
+			break;
+		case 3:
+			this->_bad++;
+			if (this->hasPowerup(POWERUP_MEGA)) {
+				this->_bc1 = 1;
+				this->func_ov010_0211ebe4();
+			}
+			break;
+		case 4:
+			if (!this->updatePowerupChange()) {
+				this->_bad++;
+			}
+			break;
+		case 5:
+			if ((data_ov000_020ca8c0 & 0x20000) == 0) {
+				this->_bad++;
+				this->setAnimation(0x8e, 1, 0, 0x1000, 0);
+				this->_b60 = 0x1e;
+			}
+			break;
+		case 6:
+			if (this->func_ov010_02117ee4()) {
+				this->_bad++;
+				data_ov000_020ca8c0 |= 0x80000;
+				this->_b60 = 0x3c;
+			}
+			break;
+		case 7:
+			if (this->func_ov010_02117ee4()) {
+				this->_bad++;
+				this->setAnimation(0x8f, 1, 0, 0x1000, 0);
+				this->_784 |= 8;
+				this->direction = this->position.x > data_0208b3b0[0];
+			}
+			break;
+		case 8:
+			this->turnToDirection(0);
+			if (this->animationFinished()) {
+				this->_bad++;
+				this->setAnimation(0x8e, 1, 0, 0x1000, 0);
+			}
+			break;
+		case 9: {
+			u8 side = this->position.x > data_0208b3b0[0];
+			if (this->direction != side && side == 0) {
+				this->_bad++;
+				this->direction = side;
+				this->setAnimation(0x8f, 1, 2, 0x1000, 0xa);
+			}
+			break;
+		}
+		default:
+			if (this->_76c == 0x8f && this->animationFinished()) {
+				this->setAnimation(0x8e, 1, 0, 0x1000, 0);
+			}
+			if (this->rotation.y != 0x5000) {
+				if (this->rotation.y > 0x5000) {
+					this->rotation.y -= 0x800;
+					if (this->rotation.y < 0x5000) {
+						this->rotation.y = 0x5000;
+					}
+				} else {
+					this->rotation.y -= 0x800;
+				}
+			}
+			break;
 		}
 		this->updateAnimation();
 		break;
@@ -9190,6 +9788,52 @@ bool PlayerActor::func_ov010_0211c3d0(void *)
 	return true;
 }
 
+bool PlayerActor::func_ov010_0211c434(void *)
+{
+	s8 player = this->linked_player;
+	Vec3_32 pos;
+	switch (this->_bad) {
+	case 0:
+		this->_bad++;
+		this->_92c.set(this->position.x, this->position.y + 0x30000, this->position.z);
+		this->func_ov010_0211c5d4();
+		this->func_ov011_0212b908();
+		pos.set(this->position.x, this->position.y, 0);
+		Actor::spawnActor(0x10b, 0, &pos, NULL, NULL, &player);
+		this->position.y += 0x8000;
+		func_020200c4(player, 1);
+		break;
+	case -1:
+		this->st1 &= ~8;
+		break;
+	default:
+		if ((this->_784 & 4) != 0) {
+			return true;
+		}
+		switch (this->_bad) {
+		case 1:
+			if (func_020200b4(this->linked_player) == 2) {
+				this->st1 &= ~8;
+				this->func_ov011_0212b838(0x16a, &this->position);
+				this->_bad++;
+			}
+			break;
+		case 2:
+			if (this->func_ov010_0211753c(0xc00, 0)) {
+				this->func_ov010_0211efb0();
+				func_020200c4(player, 3);
+				if (player == data_02085a7c) {
+					func_0201e020();
+					func_02011f04();
+				}
+			}
+			break;
+		}
+		break;
+	}
+	return true;
+}
+
 void PlayerActor::func_ov010_0211c5d4()
 {
 	this->st1 |= 8;
@@ -9201,6 +9845,97 @@ void PlayerActor::func_ov010_0211c5d4()
 	this->velocity.z = 0;
 	this->velH = 0;
 	this->position.z = -0x80000;
+}
+
+bool PlayerActor::func_ov010_0211c61c(void *arg)
+{
+	switch (this->_bad) {
+	case 0:
+		this->_bad++;
+		this->setAnimation(0x62, 0, 0, 0x1000, 0);
+		switch ((u32)arg) {
+		case 1:
+			this->func_ov010_0211c8dc();
+			break;
+		case 2:
+			this->func_ov010_0211c8b8();
+			break;
+		default:
+			this->func_ov010_0211c8f4();
+			break;
+		}
+		this->func_ov011_0212b908();
+		break;
+	case -1:
+		this->_780 &= ~0x2000000;
+		func_ov000_020ae454(data_ov000_020cad40, this->linked_player);
+		this->_784 |= 2;
+		this->func_ov010_0211f020();
+		if ((this->_788 & 0x20) != 0) {
+			this->_780 &= ~0x80000;
+		}
+		break;
+	default:
+		this->updateAnimation();
+		switch (this->_bad) {
+		case 1:
+			switch (this->_b68) {
+			case 1:
+				this->_bad++;
+				this->st1 &= ~8;
+				break;
+			case 2:
+			default:
+				if (this->_7c4 != NULL) {
+					if (func_ov054_02166bf0(this->_7c4)) {
+						this->_bad++;
+						this->st1 &= ~8;
+					}
+				} else {
+					this->_bad++;
+					this->st1 &= ~8;
+				}
+				break;
+			}
+			break;
+		case 2: {
+			u32 doneA = func_ov010_020e9018(&this->_6f4, data_ov000_020caa30, 0x10);
+			u32 doneB = func_ov010_020e9018(&this->_70c, data_ov000_020caa2c, 0x10);
+			if (doneA == 1 && doneB == 1) {
+				this->_bad++;
+			}
+			break;
+		}
+		case 3:
+			switch (this->_b68) {
+			case 1:
+				this->_bad++;
+				break;
+			case 2:
+			default:
+				if (this->_7c4 != NULL) {
+					if (func_ov054_02166b2c(this->_7c4)) {
+						this->_bad++;
+						this->_780 &= ~0x2000000;
+					}
+				} else {
+					this->_bad++;
+				}
+				break;
+			}
+			break;
+		default: {
+			s32 angle = this->func_ov011_0212c27c(this->direction);
+			if (!this->func_ov010_02105e7c(angle, 0xa)) {
+				this->rotation.y = angle;
+				this->func_ov010_0211efb0();
+			}
+			break;
+		}
+		}
+		break;
+	}
+	return true;
 }
 
 void PlayerActor::func_ov010_0211c8b8()
@@ -9399,6 +10134,68 @@ void PlayerActor::func_ov010_0211cdf4(void *arg)
 	data_ov000_020cacc0[this->linked_player] = 1;
 }
 
+bool PlayerActor::func_ov010_0211cf44(void *arg)
+{
+	switch (this->_bad) {
+	case 0:
+		this->_bad++;
+		if (this->hasPowerup(POWERUP_SHELL)) {
+			this->setAnimation(0x6e, 0, 0, 0x1000, 0);
+			this->_b0c = 0x1000;
+		} else {
+			this->setAnimation(0x5d, 0, 0, 0x1000, 0);
+		}
+		switch ((u32)arg) {
+		case 3:
+			this->_92c.set(this->position.x + 0xc000, this->position.y, this->position.z);
+			this->_b68 = 0;
+			this->_79c = 0x23;
+			break;
+		case 2:
+			this->_92c.set(this->position.x + 0xc000, this->position.y, this->position.z);
+			this->_b68 = 0;
+			this->_79c = 0x23;
+			break;
+		case 1:
+			this->_92c.set(this->position.x + 0x18000, this->position.y, this->position.z);
+			this->_b68 = 0;
+			this->_79c = 0;
+			break;
+		default:
+			this->_92c.set(this->position.x + 0x18000, this->position.y, this->position.z);
+			this->_b68 = 0;
+			this->_79c = 0x23;
+			break;
+		}
+		this->func_ov010_0211d1ac();
+		this->func_ov011_0212b908();
+		break;
+	case -1:
+		func_ov000_020ae454(data_ov000_020cad40, this->linked_player);
+		this->_780 &= ~0x400000;
+		this->_784 |= 2;
+		this->func_ov010_0211f020();
+		if ((this->_788 & 0x20) != 0) {
+			this->_780 &= ~0x80000;
+		}
+		this->_b0c = 0;
+		break;
+	default:
+		if (this->_bad == 1) {
+			this->func_ov011_0212b838(0x16a, &this->position);
+			this->_bad++;
+		}
+		if (func_020433b0(&this->_b68) == 0) {
+			this->updateAnimation();
+			if (this->func_ov010_0211761c(0xc00)) {
+				this->func_ov010_0211efb0();
+			}
+		}
+		break;
+	}
+	return true;
+}
+
 void PlayerActor::func_ov010_0211d1ac()
 {
 	this->st1 &= ~8;
@@ -9450,7 +10247,7 @@ bool PlayerActor::func_ov010_0211d1f0(void *)
 			}
 			break;
 		case 2:
-			if (this->func_ov010_0211727c(&angle)) {
+			if (this->followPipePath(&angle)) {
 				this->st1 &= ~8;
 				this->func_ov010_0211e5a8(angle);
 				return true;
@@ -9495,6 +10292,68 @@ bool PlayerActor::func_ov010_0211d3c8(void *)
 			this->updateAnimation();
 			if (this->func_ov010_0211761c(0xc00)) {
 				this->func_ov010_021195e8(6);
+			}
+		}
+		break;
+	}
+	return true;
+}
+
+bool PlayerActor::func_ov010_0211d53c(void *arg)
+{
+	switch (this->_bad) {
+	case 0:
+		this->_bad++;
+		if (this->hasPowerup(POWERUP_SHELL)) {
+			this->setAnimation(0x6e, 0, 0, 0x1000, 0);
+			this->_b0c = 0x1000;
+		} else {
+			this->setAnimation(0x5d, 0, 0, 0x1000, 0);
+		}
+		switch ((u32)arg) {
+		case 3:
+			this->_92c.set(this->position.x - 0xc000, this->position.y, this->position.z);
+			this->_b68 = 0;
+			this->_79c = 0x23;
+			break;
+		case 2:
+			this->_92c.set(this->position.x - 0xc000, this->position.y, this->position.z);
+			this->_b68 = 0;
+			this->_79c = 0x23;
+			break;
+		case 1:
+			this->_92c.set(this->position.x - 0x18000, this->position.y, this->position.z);
+			this->_b68 = 0;
+			this->_79c = 0;
+			break;
+		default:
+			this->_92c.set(this->position.x - 0x18000, this->position.y, this->position.z);
+			this->_b68 = 0;
+			this->_79c = 0x23;
+			break;
+		}
+		this->func_ov010_0211d7a4();
+		this->func_ov011_0212b908();
+		break;
+	case -1:
+		func_ov000_020ae454(data_ov000_020cad40, this->linked_player);
+		this->_780 &= ~0x400000;
+		this->_784 |= 2;
+		this->func_ov010_0211f020();
+		if ((this->_788 & 0x20) != 0) {
+			this->_780 &= ~0x80000;
+		}
+		this->_b0c = 0;
+		break;
+	default:
+		if (this->_bad == 1) {
+			this->func_ov011_0212b838(0x16a, &this->position);
+			this->_bad++;
+		}
+		if (func_020433b0(&this->_b68) == 0) {
+			this->updateAnimation();
+			if (this->func_ov010_0211761c(0xc00)) {
+				this->func_ov010_0211efb0();
 			}
 		}
 		break;
@@ -9553,7 +10412,7 @@ bool PlayerActor::func_ov010_0211d7e8(void *)
 			}
 			break;
 		case 2:
-			if (this->func_ov010_0211727c(&angle)) {
+			if (this->followPipePath(&angle)) {
 				this->st1 &= ~8;
 				this->func_ov010_0211e5a8(angle);
 				return true;
@@ -9711,7 +10570,7 @@ bool PlayerActor::func_ov010_0211dd10(void *arg)
 			}
 			break;
 		case 3:
-			if (this->func_ov010_0211727c(&angle)) {
+			if (this->followPipePath(&angle)) {
 				this->st1 &= ~8;
 				this->func_ov010_0211e5a8(angle);
 				return true;
@@ -9881,7 +10740,7 @@ bool PlayerActor::func_ov010_0211e268(void *arg)
 			}
 			break;
 		case 3:
-			if (this->func_ov010_0211727c(&angle)) {
+			if (this->followPipePath(&angle)) {
 				this->st1 &= ~8;
 				this->func_ov010_0211e5a8(angle);
 				return true;
@@ -9956,10 +10815,153 @@ void PlayerActor::func_ov010_0211e5a8(u32 kind)
 	}
 }
 
+bool PlayerActor::checkTransitions(void *)
+{
+	switch (this->_bad) {
+	case 0:
+		this->_bad++;
+		this->_bb8 = 8;
+		this->_bc7 = 0xf;
+		this->func_ov011_0212b8bc();
+		this->func_ov011_0212c110();
+		this->st1 &= ~8;
+		StageScene::func_ov000_020a140c();
+		break;
+	case -1:
+		this->_754 = 0;
+		this->_780 &= ~0x100000;
+		break;
+	default:
+		func_020433c8(&this->_bc7);
+		if ((this->_788 & 1) != 0) {
+			if (this->func_ov011_0212c5a4()) {
+				this->_bc6++;
+				if (this->_bc6 > 10) {
+					this->_bc6 = 10;
+				}
+			} else {
+				this->_bc6 = 0;
+			}
+			if (this->func_ov011_0212c598()) {
+				this->_bc5++;
+				if (this->_bc5 > 10) {
+					this->_bc5 = 10;
+				}
+			} else {
+				this->_bc5 = 0;
+			}
+		}
+		if (this->_bb8 != 0) {
+			this->_bb8--;
+			break;
+		}
+		if (this->_7b0 != 0) {
+			return false;
+		}
+		if (this->func_ov010_020ff75c()) {
+			return true;
+		}
+		if (isVsMode()) {
+			if (this->func_ov010_0211ecec()) {
+				return true;
+			}
+			if (this->func_ov010_0211ecb0()) {
+				return true;
+			}
+		}
+		if (this->isChangingPowerup() || (BOOL)(this->_7a9 == 4) != FALSE || (BOOL)(this->_7a9 == 6) != FALSE) {
+			return false;
+		}
+		if ((this->_778 & 0x2000) != 0) {
+			this->func_ov010_02104c9c();
+			this->setTransition(&PlayerActor::func_ov010_0211b5c8, NULL);
+			return true;
+		}
+		if ((this->_778 & 0x1000000) != 0) {
+			if ((this->_788 & 1) != 0 && (this->_788 & 0x30000) == 0 && this->_bb2 == 0) {
+				this->setTransition(&PlayerActor::func_ov010_0211aec8, NULL);
+				return true;
+			}
+			return false;
+		}
+		if ((this->_780 & 0x800000) != 0) {
+			this->st1 |= 0x80;
+			this->velH = 0;
+			this->minVelH = 0;
+			if (this->velocity.y > 0) {
+				this->velocity.y = 0;
+			}
+			if ((this->_788 & 1) == 0) {
+				return false;
+			}
+			this->setTransition(&PlayerActor::func_ov010_0211a370, NULL);
+			return true;
+		}
+		if (this->func_ov010_02102534()) {
+			if (this->func_ov011_0212c5bc()) {
+				this->_9bc = func_ov000_020a7c34(&this->collisionMgr, &this->_92c);
+				switch (this->_9bc & 0xf) {
+				case 1:
+					this->setTransition(&PlayerActor::func_ov010_0211e44c, NULL);
+					return true;
+				case 2:
+					this->setTransition(&PlayerActor::func_ov010_0211e268, NULL);
+					return true;
+				}
+			}
+			if (this->func_ov011_0212c5b0()) {
+				this->_9bc = func_ov000_020a7a4c(&this->collisionMgr, &this->_92c);
+				switch (this->_9bc & 0xf) {
+				case 1:
+					this->setTransition(&PlayerActor::func_ov010_0211decc, NULL);
+					return true;
+				case 2:
+					this->setTransition(&PlayerActor::func_ov010_0211dd10, NULL);
+					return true;
+				}
+			}
+			if ((this->_788 & 1) != 0) {
+				if (this->_bc6 >= 10 && this->direction == 0) {
+					this->_9bc = func_ov000_020a7818(&this->collisionMgr, &this->_92c, this->direction);
+					switch (this->_9bc & 0xf) {
+					case 1:
+						this->setTransition(&PlayerActor::func_ov010_0211d9c0, NULL);
+						return true;
+					case 2:
+						this->setTransition(&PlayerActor::func_ov010_0211d7e8, NULL);
+						return true;
+					}
+				}
+				if (this->_bc5 >= 10 && this->direction == 1) {
+					this->_9bc = func_ov000_020a7818(&this->collisionMgr, &this->_92c, this->direction);
+					switch (this->_9bc & 0xf) {
+					case 1:
+						this->setTransition(&PlayerActor::func_ov010_0211d3c8, NULL);
+						return true;
+					case 2:
+						this->setTransition(&PlayerActor::func_ov010_0211d1f0, NULL);
+						return true;
+					}
+				}
+				if (this->func_ov011_0212c56c() && (this->_78c & 1) != 0 && (this->position.y & 0xf000) == 0) {
+					s32 door = func_ov000_020a76ec(&this->collisionMgr, &this->_92c);
+					this->_92c.y &= ~0xfff;
+					if ((this->_780 & 0x20000000) == 0 && door != 0) {
+						this->setTransition(&PlayerActor::func_ov010_0211c9f0, (void *)(door - 1));
+						return true;
+					}
+				}
+			}
+		}
+		break;
+	}
+	return false;
+}
+
 void PlayerActor::func_ov010_0211ed40(void *arg)
 {
 	if (this->transition == NULL) {
-		this->setTransition(&PlayerActor::func_ov010_0211e670, NULL);
+		this->setTransition(&PlayerActor::checkTransitions, NULL);
 	}
 	(this->*transition)(arg);
 }
@@ -9984,7 +10986,7 @@ void PlayerActor::func_ov010_0211ee7c()
 	this->func_ov010_02103074(0);
 	this->position.z = 0;
 	this->setState(NULL, NULL);
-	this->setTransition(&PlayerActor::func_ov010_0211e670, NULL);
+	this->setTransition(&PlayerActor::checkTransitions, NULL);
 	this->setState(&PlayerActor::climbFenceState, (void *)1);
 }
 
@@ -9993,7 +10995,7 @@ bool PlayerActor::func_ov010_0211ef3c(void *)
 	this->func_ov010_02103074(0);
 	this->position.z = 0;
 	this->setState(NULL, NULL);
-	this->setTransition(&PlayerActor::func_ov010_0211e670, NULL);
+	this->setTransition(&PlayerActor::checkTransitions, NULL);
 	this->virt_20(0, 0, 1, 1, 0);
 }
 
@@ -10003,7 +11005,7 @@ bool PlayerActor::func_ov010_0211efb0()
 	this->setState(NULL, NULL);
 	s32 arg = 0;
 	this->setState(&PlayerActor::groundState, &arg);
-	this->setTransition(&PlayerActor::func_ov010_0211e670, NULL);
+	this->setTransition(&PlayerActor::checkTransitions, NULL);
 	this->func_ov010_02103074(0);
 }
 
@@ -10054,7 +11056,7 @@ extern "C" void func_ov010_0211f2ec(PlayerActor *player)
 	s32 arg = 1;
 	player->setState(NULL, NULL);
 	player->setState(&PlayerActor::groundState, &arg);
-	player->setTransition(&PlayerActor::func_ov010_0211e670, NULL);
+	player->setTransition(&PlayerActor::checkTransitions, NULL);
 }
 
 extern "C" void func_ov010_0211f34c(PlayerActor *player, u32 arg1)
@@ -10129,6 +11131,97 @@ void PlayerActor::applyPowerup(s8 powerup)
 	this->playPowerupSound();
 }
 
+bool PlayerActor::updatePowerupChange()
+{
+	if (this->_ba6 == 0) {
+		if ((BOOL)(this->_7a9 == 5) != FALSE) {
+			this->runtimePowerup = this->powerup;
+		}
+		if (this->powerup != this->runtimePowerup) {
+			this->_ba6++;
+			this->func_ov011_0212c130();
+		}
+	}
+	switch (this->_ba6) {
+	case 0:
+		break;
+	case 1:
+		if (this->func_ov010_021206a0()) {
+			return true;
+		}
+		break;
+	case 2:
+		if (this->func_ov010_021204cc()) {
+			this->func_ov010_021207d8();
+			if ((data_02085abc & 0x10) != 0) {
+				return true;
+			}
+		}
+		break;
+	case 3:
+		if (this->func_ov010_02120498()) {
+			if ((data_02085abc & 0x10) != 0) {
+				return true;
+			}
+		}
+		break;
+	case 4:
+		if (this->func_ov010_02120130()) {
+			return true;
+		}
+		break;
+	case 5:
+		if (this->func_ov010_0211fc24()) {
+			this->func_ov010_021207d8();
+			if ((data_02085abc & 0x10) != 0) {
+				return true;
+			}
+		}
+		break;
+	case 6:
+		if (this->func_ov010_0211f9b4()) {
+			return true;
+		}
+		break;
+	default:
+		this->func_ov010_021207fc();
+		break;
+	}
+	return false;
+}
+
+bool PlayerActor::updateMegaShrink()
+{
+	this->_758 -= this->_adc;
+	if (this->_758 < this->_ae0) {
+		this->_758 = this->_ae0;
+	}
+	s32 size = _FixedMul(this->_758, 0xe66);
+	this->scale.x = size;
+	this->scale.y = size;
+	this->scale.z = size;
+	if (this->animationFinished() && this->_758 == this->_ae0) {
+		this->func_ov010_021207fc();
+		func_ov000_020bffdc(this->linked_player, 5);
+		this->loadPowerupParameters();
+		this->func_ov010_02108bec();
+		this->func_ov010_02107e44(2);
+		this->func_ov010_02103074(1);
+		this->_baf = this->powerup == POWERUP_SHELL;
+		func_02020150(this->linked_player, 0);
+		if ((this->st1 & 0x400000) != 0) {
+			this->setAnimation(this->_9c0, 0, 0, this->_b3c, this->_b9a);
+		} else {
+			this->setAnimation(0, 0, 0, 0x1000, 0);
+			s32 arg = 1;
+			this->setState(&PlayerActor::groundState, &arg);
+		}
+	} else {
+		this->updateAnimation();
+	}
+	return true;
+}
+
 void PlayerActor::func_ov010_0211fb38(u32 frame)
 {
 	this->_ba6 = 6;
@@ -10147,6 +11240,208 @@ void PlayerActor::func_ov010_0211fb38(u32 frame)
 	this->powerup = this->previousPowerup;
 	this->runtimePowerup = this->powerup;
 	func_020121e4(data_ov010_02122688[this->_7aa]);
+}
+
+bool PlayerActor::updatePowerupBlink()
+{
+	if (this->_ba7 == 0) {
+		this->_baf = this->powerup == POWERUP_SHELL;
+		s8 powerup = this->powerup;
+		PowerupInfo *table = (PowerupInfo *)data_ov010_02122c94;
+		this->func_ov010_02120844(this->_b9d, table[powerup].modelState);
+		this->_b9d = table[powerup].modelState;
+		this->model.modelState = this->_b9d;
+		this->_bb6 = table[powerup].wearsCap;
+		this->_758 = table[powerup].parameters[0];
+		this->_b0c = 0;
+		this->_ba6 = 3;
+		s32 size = _FixedMul(this->_758, 0xe66);
+		this->scale.x = size;
+		this->scale.y = size;
+		this->scale.z = size;
+	} else {
+		this->_ba7--;
+		s32 phase = this->func_ov010_02120004();
+		switch (this->powerup) {
+		case 2:
+			if (this->previousPowerup == POWERUP_SHELL) {
+				this->_baf = (phase & 1) != 0;
+			}
+			this->_bb6 = (phase & 1) != 0 ? 0 : 1;
+			break;
+		case POWERUP_SHELL:
+			if (this->previousPowerup == 2) {
+				this->_bb6 = (phase & 1) != 0;
+			}
+			this->_baf = (phase & 1) == 0;
+			break;
+		default:
+			switch (this->previousPowerup) {
+			case 2:
+				this->_bb6 = (phase & 1) != 0;
+				break;
+			case POWERUP_SHELL:
+				this->_baf = (phase & 1) != 0;
+				break;
+			}
+			break;
+		}
+	}
+	return true;
+}
+
+void PlayerActor::startPowerupBlink()
+{
+	this->_ba6 = 5;
+	this->func_ov010_021207d8();
+	this->_ba7 = 0x28;
+	this->func_ov010_02120868();
+	this->loadPowerupParameters();
+	this->func_ov011_0212bac8();
+	if ((this->st1 & 0x400000) != 0) {
+		switch (this->powerup) {
+		case POWERUP_MINI:
+			switch (this->previousPowerup) {
+			case 1:
+			case 2:
+			case 5:
+				this->position.y += 0x15000;
+				break;
+			case 0:
+				this->position.y += 0xa000;
+				break;
+			}
+			break;
+		case POWERUP_SMALL:
+			switch (this->previousPowerup) {
+			case 1:
+			case 2:
+			case 5:
+				this->position.y += 0xb000;
+				break;
+			case 4:
+				this->position.y -= 0xa000;
+				break;
+			}
+			break;
+		case 1:
+		case 2:
+		case 5:
+			switch (this->previousPowerup) {
+			case 4:
+				this->position.y -= 0x15000;
+				break;
+			case 0:
+				this->position.y -= 0xb000;
+				break;
+			}
+			break;
+		}
+	}
+	if (this->powerup == POWERUP_SMALL || this->powerup == POWERUP_MINI) {
+		this->func_ov010_02120844(this->_b9d, 1);
+		this->_b9d = 1;
+	} else {
+		this->func_ov010_02120844(this->_b9d, 0);
+		this->_b9d = 0;
+	}
+	this->model.modelState = this->_b9d;
+	this->_afc = 0x1000;
+	this->_af8 = this->_afc;
+	switch (this->powerup) {
+	case 0:
+		this->_ba9 = this->previousPowerup == 4 ? 2 : 1;
+		break;
+	case 4:
+		this->_ba9 = this->previousPowerup == 0 ? 3 : 5;
+		break;
+	case 1:
+	case 2:
+	case 5:
+		switch (this->previousPowerup) {
+		case 4:
+			this->_ba9 = 4;
+			break;
+		case 0:
+			this->_ba9 = 0;
+			break;
+		default:
+			this->_ba9 = 6;
+			break;
+		}
+		break;
+	}
+	this->func_ov010_02120004();
+	this->_7b2 = 4;
+}
+
+bool PlayerActor::updateMegaGrowth()
+{
+	if ((this->collisionMgr._rawr & 0xe000) != 0 || touchesBothWalls(this->collisionMgr._rawr) != FALSE) {
+		this->func_ov010_0211fb38(this->model.getFullAnimationFrame());
+		return true;
+	}
+	this->_758 += this->_adc;
+	if (this->_758 > this->_ae0) {
+		this->_758 = this->_ae0;
+	}
+	s32 size = _FixedMul(this->_758, 0xe66);
+	this->scale.x = size;
+	this->scale.y = size;
+	this->scale.z = size;
+	if (this->animationFinished()) {
+		this->func_ov010_02107e44(2);
+		data_ov000_020cab18 = 1;
+		func_ov000_020a92c0(&this->collisionMgr, this);
+		data_ov000_020cab18 = 0;
+		if ((this->collisionMgr._rawr & 0xe000) != 0 || touchesBothWalls(this->collisionMgr._rawr) != FALSE) {
+			this->func_ov010_0211fb38(this->model.getFullAnimationFrame());
+			return true;
+		}
+		StageEntity::func_ov000_0209ab04(4, this->linked_player);
+		func_02020150(this->linked_player, 0x348);
+		this->func_ov011_0212b740(3);
+		this->func_ov010_021207fc();
+		s32 arg = 1;
+		this->setState(NULL, NULL);
+		this->setState(&PlayerActor::groundState, &arg);
+		this->_814.rect.halfWidth = 0x12000;
+		this->_814.rect.halfHeight = 0x34800;
+		this->_814.rect.x = 0;
+		this->_814.rect.y = 0x34800;
+		func_ov000_020a70a0(&this->_814, 0x6502800, this->direction, this->linked_player, this->actorType);
+	} else {
+		this->updateAnimation();
+	}
+	return true;
+}
+
+void PlayerActor::startMegaGrowth()
+{
+	this->_9c0 = this->_76c;
+	this->_b3c = this->getAnimationSpeed();
+	this->_b9a = this->getCurrentAnimationFrame();
+	if ((this->collisionMgr._rawr & 0xe000) != 0 || touchesBothWalls(this->collisionMgr._rawr) != FALSE) {
+		this->func_ov010_0211fb38(0);
+		return;
+	}
+	this->_ba6 = 4;
+	this->_baf = 0;
+	this->dropCarried();
+	this->loadPowerupParameters();
+	this->setAnimation(0x20, 0, 0, 0x1000, 0);
+	this->func_ov010_02100260();
+	this->velH = 0;
+	this->minVelH = 0;
+	this->rotation.x = 0;
+	this->velocity.y = 0;
+	this->_ba7 = 0;
+	this->_ae0 = *data_ov010_02122c94[this->runtimePowerup][0];
+	this->_adc = (this->_ae0 - this->_758) / 68;
+	this->func_ov010_020fdc6c();
+	func_02020128(this->linked_player, 0);
+	data_0208b350[this->linked_player] = 0;
+	this->func_ov011_0212b984();
 }
 
 bool PlayerActor::func_ov010_02120498()
@@ -10205,7 +11500,7 @@ bool PlayerActor::func_ov010_021206a0()
 	}
 	this->playPowerupSound();
 	if (this->runtimePowerup == POWERUP_MEGA) {
-		this->func_ov010_02120344();
+		this->startMegaGrowth();
 		return true;
 	}
 	if (this->runtimePowerup == 7) {
@@ -10219,9 +11514,9 @@ bool PlayerActor::func_ov010_021206a0()
 		if ((this->_778 & 0x400000) != 0) {
 			this->setState(&PlayerActor::groundState, NULL);
 		}
-		this->func_ov010_0211fdc8();
+		this->startPowerupBlink();
 	} else {
-		this->func_ov010_0211fdc8();
+		this->startPowerupBlink();
 	}
 	if (this->runtimePowerup == POWERUP_MINI) {
 		s32 limit = this->getJumpSpeed();
@@ -10714,7 +12009,7 @@ void PlayerActor::func_ov010_02111e80()
 	this->setState(&PlayerActor::groundState, (void*)&arg);
 }
 
-bool PlayerActor::func_ov010_0211ecb0(u32, u32)
+bool PlayerActor::func_ov010_0211ecb0()
 {
 	if ((this->_784 & 4) == 0) {
 		return false;
@@ -10739,7 +12034,7 @@ void PlayerActor::func_ov010_0211eedc()
 	this->func_ov010_02103074(0);
 	this->position.z = 0;
 	this->setState(NULL, NULL);
-	this->setTransition(&PlayerActor::func_ov010_0211e670, NULL);
+	this->setTransition(&PlayerActor::checkTransitions, NULL);
 	this->setState(&PlayerActor::jumpState, NULL);
 }
 

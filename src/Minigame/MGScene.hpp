@@ -1,3 +1,4 @@
+#pragma once
 #include "../Bases/Object.hpp"
 #include "MGFader.hpp"
 

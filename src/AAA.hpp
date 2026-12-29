@@ -670,7 +670,8 @@ struct UnkStage_0208b168 {
 struct UnkPathNode_0208b168 {
 	s16 x;
 	s16 y;
-	u8 _4[0xc];
+	u8 _4[0xa];
+	u16 _e;
 };
 struct Unk_0208b168 {
 	UnkStage_0208b168 *_0;
