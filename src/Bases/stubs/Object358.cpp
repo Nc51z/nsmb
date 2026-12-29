@@ -404,3 +404,254 @@ extern "C" bool func_ov129_020e34ac(u8 *self)
 	func_ov129_020bf920(self + 0xe50);
 	return true;
 }
+
+extern "C" s32 func_0200e6a4();
+
+class Card358 {
+public:
+	typedef void (Card358::*State)();
+	State state;     // 0x00
+	State prevState; // 0x08
+	State nextState; // 0x10
+	Vec2_32 pos[5];  // 0x18
+	s32 _54;         // 0x54
+	s32 _58;         // 0x58
+	u8 _5c[0x4];
+	s32 _60[5]; // 0x60
+	s32 _74;    // 0x74
+	s32 _78;    // 0x78
+	s32 _7c;    // 0x7c
+	s32 _80;    // 0x80
+	s32 _84;    // 0x84
+	u16 _88;    // 0x88
+	s16 _8a;    // 0x8a
+	s16 _8c;    // 0x8c
+	s16 _8e[5]; // 0x8e
+	u16 _98;    // 0x98
+	u16 _9a;    // 0x9a
+	s32 _9c;    // 0x9c
+	u16 _a0;    // 0xa0
+	s16 _a2;    // 0xa2
+	s16 _a4;    // 0xa4
+	u8 _a6;     // 0xa6
+	u8 _a7;     // 0xa7
+	u8 _a8;     // 0xa8
+	u8 _a9;     // 0xa9
+};
+
+extern "C" void func_ov129_020e266c(Card358 *self);
+extern "C" void func_ov129_020e28b0(Card358 *self, s32 index);
+extern "C" void func_ov129_020e2bfc(Card358 *self, s32 index);
+extern "C" void func_ov129_020e2d44(Card358 *self, s32 index);
+extern "C" void func_ov129_020e2f20(Card358 *self, s32 index);
+extern "C" bool func_0204354c(s16 *value, s16 target, s16 step);
+extern Card358::State data_ov129_02119d8c;
+extern Card358::State data_ov129_02119d84;
+extern Card358::State data_ov129_02119d94;
+extern Card358::State data_ov129_02119d6c;
+extern Card358::State data_ov129_02119e04;
+extern Card358::State data_ov129_02119e14;
+extern Card358::State data_ov129_02119d64;
+extern Card358::State data_ov129_02119d5c;
+extern Card358::State data_ov129_02119d54;
+extern Card358::State data_ov129_02119d4c;
+extern s16 data_ov129_02121ee4;
+extern u16 data_ov129_02121eec[];
+extern u16 data_ov129_02121ee0;
+extern u16 data_ov129_02121ef4[];
+extern s16 data_ov129_02121ee8;
+
+static inline void Grow358(Card358 *self)
+{
+	self->_74++;
+	for (s32 i = 0; i < 5; i++) {
+		if (self->_74 > (5 - i) * 3) {
+			func_020437a4(&self->_60[i], 0x9800, 0x400, 0x200 + i * 0x140);
+		}
+	}
+	func_ov129_020e24c4(self);
+}
+
+extern "C" void func_ov129_020e1798(Card358 *self)
+{
+	if (func_0204354c(&self->_a4, 0, 1)) {
+		self->_a8 = 0;
+		self->_a7 = 1;
+		self->_a2 = 33;
+		self->_58 = 0x1000;
+		self->_9a = 0x900;
+		self->_a9 = 6;
+	} else {
+		(self->*self->nextState)();
+		if (self->_a4 == 48) {
+			if (self->_a9 != 4) {
+				self->_a9 = 3;
+			}
+		}
+	}
+	if (self->_a9 == 6) {
+		Grow358(self);
+	}
+}
+
+extern "C" void func_ov129_020e1d2c(Card358 *self)
+{
+	if (self->state == data_ov129_02119d94) {
+		self->_a7 = 0;
+		self->_8c = 0x60;
+		if (self->_84 == 0) {
+			func_ov130_021232a8(364);
+		}
+		self->state = data_ov129_02119d6c;
+	} else {
+		if (self->state != data_ov129_02119e04) {
+			self->_a4 = 49;
+			self->nextState = self->prevState;
+			func_ov130_021232a8(368);
+		}
+		self->_74 = 0;
+		self->state = data_ov129_02119e14;
+	}
+}
+
+extern "C" void func_ov129_020e1e14(Card358 *self)
+{
+	if (self->state == data_ov129_02119d64) {
+		self->_a7 = 0;
+		self->_8c = 0x60;
+		if (self->_84 == 0) {
+			func_ov130_021232a8(364);
+		}
+		self->state = data_ov129_02119d5c;
+	} else {
+		self->_a9 = 5;
+		self->_74 = 0;
+		self->nextState = self->prevState;
+		self->state = data_ov129_02119d54;
+	}
+}
+
+extern "C" s32 func_ov129_020e1ef4(Card358 *self)
+{
+	s32 result = 0;
+	if (self->_a7 != 0) {
+		if (self->_a2 > 32) {
+			result = 1;
+		} else if (self->_a2 > 16) {
+			self->_a9 = 3;
+			result = 5;
+		} else if (self->_a2 > 0) {
+			result = 4;
+		}
+	} else if (self->state == data_ov129_02119d8c || self->state == data_ov129_02119d84) {
+		if (self->_a4 < 16) {
+			result = 5;
+		} else if (self->_a4 < 32) {
+			result = 4;
+		} else {
+			result = 0;
+		}
+	} else {
+		result = 0;
+	}
+	return result;
+}
+
+extern "C" u32 func_ov129_020e2030(s32 index, s32 mask)
+{
+	bool found = false;
+	for (s32 i = 0; i < data_ov129_02121ee4; i++) {
+		if (index == data_ov129_02121eec[i]) {
+			found = true;
+			break;
+		}
+	}
+	u32 value = (u16)(Wifi::random() & mask);
+	if (found) {
+				value = data_ov129_02121ee0 | (u16)(value & 0xf0);
+	}
+	for (s32 i = 0; i < index; i++) {
+		if (value == data_ov129_02121ef4[i]) {
+			value = (u16)(Wifi::random() & mask);
+			if (found) {
+								value = data_ov129_02121ee0 | (u16)(value & 0xf0);
+			}
+			i = -1;
+		}
+	}
+	data_ov129_02121ef4[index] = value;
+	return value;
+}
+
+extern "C" void func_ov129_020e2124(s32 count)
+{
+	data_ov129_02121ee0 = Wifi::random() & 15;
+	data_ov129_02121ee4 = count;
+	for (s32 i = 0; i < count; i++) {
+		s32 range = data_ov129_02119d38;
+		data_ov129_02121eec[i] = (range * func_0200e6a4()) >> 12;
+		for (s32 j = 0; j < i;) {
+			if (data_ov129_02121eec[j] != data_ov129_02121eec[i]) {
+				j++;
+			} else {
+				s32 max = data_ov129_02119d38;
+				data_ov129_02121eec[i] = (max * func_0200e6a4()) >> 12;
+				j = 0;
+			}
+		}
+	}
+}
+
+extern "C" void func_ov129_020e2bfc(Card358 *self, s32 index)
+{
+	self->_54 = 0xa00;
+	self->_58 = 0xa00;
+	for (s32 i = 0; i < 5; i++) {
+		self->pos[i].x = func_0200e6a4() << 8;
+		self->pos[i].y = func_0200e6a4() * 192;
+		self->_8e[i] = Wifi::random() >> 16;
+	}
+	self->_8a = (self->_8e[0] + self->_8e[1]) >> 1;
+	func_ov129_020e221c((Unk_ov129_e_020d2a54 *)self);
+	func_ov129_020e266c(self);
+	self->_8c = 30;
+	self->_7c = 0;
+	self->_80 = 0x16f;
+	self->state = data_ov129_02119d4c;
+	self->prevState = self->state;
+}
+
+extern "C" void func_ov129_020e3164(Card358 *self, s32 index, s32 arg2)
+{
+	self->_7c = 0;
+	self->_80 = 0;
+	self->_84 = 1;
+	self->_78 = index;
+	self->_a0 = 0;
+	self->_98 = Wifi::random() & 0xfff0;
+	self->_9a = 0x600;
+	self->_a7 = 0;
+	self->_a8 = 0;
+	self->_a9 = 2;
+	self->_9c = arg2;
+	self->_a6 = 1;
+	for (s32 i = 0; i < 5; i++) {
+		self->_60[i] = 0x10000;
+	}
+	self->_88 = func_ov129_020e2030(index, 0xff);
+	switch (data_ov129_02121ee8) {
+	case 0:
+		func_ov129_020e2f20(self, index);
+		break;
+	case 1:
+		func_ov129_020e2d44(self, index);
+		break;
+	case 2:
+		func_ov129_020e2bfc(self, index);
+		break;
+	case 3:
+	default:
+		func_ov129_020e28b0(self, index);
+		break;
+	}
+}
