@@ -522,3 +522,40 @@ Unk_ov129_020d5968::~Unk_ov129_020d5968()
 Unk_ov129_020d5968::Unk_ov129_020d5968() : _78(0, 0)
 {
 }
+
+class Unk_State372;
+typedef void (Unk_State372::*Unk_State372Func)();
+#define STATE(offset) (*(Unk_State372Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern "C" void func_ov129_020bc9f4(void *);
+extern "C" void func_ov127_0209eb84(void *);
+extern "C" void func_ov129_020bba38(void *);
+extern "C" void func_ov129_020bc63c(void *);
+
+struct Unk_ov129_020d88d0_View {
+	u8 _0000[0x97c];
+	Unk_State372Func state; // 0x097c
+	u8 _0984[0x1bc0 - 0x984];
+	struct {
+		u8 _0[0x40];
+	} lists[4]; // 0x1bc0
+	struct {
+		u8 _0[0x94];
+	} pieces[4]; // 0x1cc0
+};
+
+extern "C" bool func_ov129_020d88d0(u8 *self)
+{
+	FIELD(s16, 0x1f34)++;
+	func_ov129_020bc9f4(self + 0x160c);
+	func_ov127_0209eb84(self + 0x129c);
+	func_ov129_020bba38(self + 0x118c);
+	Unk_ov129_020d88d0_View *view = (Unk_ov129_020d88d0_View *)self;
+	(((Unk_State372 *)self)->*view->state)();
+	for (s32 i = 0; i < 4; i++) {
+		func_ov129_020d5de0((Unk_ov129_PieceList *)&view->lists[i]);
+		func_ov129_020bc63c(&view->pieces[i]);
+	}
+	return true;
+}

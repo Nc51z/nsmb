@@ -141,3 +141,33 @@ extern "C" void func_ov128_020ecea4(s32 a, s32 b)
 	data_ov128_021064f0 = a;
 	data_ov128_021064ec = b;
 }
+
+class Unk_State352;
+typedef void (Unk_State352::*Unk_State352Func)();
+#define STATE(offset) (*(Unk_State352Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern s32 data_ov128_02104ca0;
+extern Unk_State352Func data_unused352;
+extern "C" void func_ov128_020ecd70(void *);
+extern "C" void func_ov128_020ed648(void *);
+extern "C" void func_ov128_020ecb00(void *);
+extern "C" void func_ov128_020b949c();
+
+struct Unk_ov128_020ed5c8_View {
+	u8 _0000[0x2eac];
+	Unk_State352Func state; // 0x2eac
+};
+
+extern "C" bool func_ov128_020ed5c8(u8 *self)
+{
+	s32 previous = data_ov128_02104ca0;
+	func_ov128_020ecd70(self);
+	(((Unk_State352 *)self)->*((Unk_ov128_020ed5c8_View *)self)->state)();
+	func_ov128_020ed648(self);
+	func_ov128_020ecb00(self + 0x3e30);
+	if (previous != data_ov128_02104ca0) {
+		func_ov128_020b949c();
+	}
+	return true;
+}
