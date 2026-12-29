@@ -456,7 +456,7 @@ void Object384::func_ov129_020e8214(u32 arg0)
 	(this->*data_ov129_02121f4c[this->_2fc[arg0]._17])(arg0);
 }
 
-void Object384::func_ov129_020e922c(u32, u32)
+void Object384::func_ov129_020e922c()
 {
 	for (s32 i = 0; i < 0x78; i++) {
 		if (this->_121d[i] != 0) {
@@ -495,4 +495,69 @@ Unk_ov129_020ead58::~Unk_ov129_020ead58()
 
 Unk_ov129_020ead20::~Unk_ov129_020ead20()
 {
+}
+
+class Unk_State384;
+typedef void (Unk_State384::*Unk_State384Func)();
+#define STATE(offset) (*(Unk_State384Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern s32 data_ov130_0213acf4;
+extern s32 data_ov130_0213acf8;
+extern u8 data_ov130_0213ad34[][0x300];
+extern s32 data_ov130_02139600;
+extern u8 *data_ov129_0211a250[];
+extern "C" void func_ov129_020e84c4(void *);
+extern "C" void func_ov129_020e933c(void *);
+extern "C" void func_ov129_020e9bf0(void *);
+extern "C" bool func_ov129_020e83a0(void *);
+
+extern "C" void func_ov129_020e78a0()
+{
+	data_ov130_0213acf4 = data_ov130_0213acf8;
+	Nitro::func_02066eac(data_ov130_0213ad34[data_ov130_0213acf4], (void *)0x4000040, 4);
+}
+
+struct Unk_ov129_020e7afc_View {
+	u8 _000[0x340];
+	struct {
+		u8 _00[0xc];
+		s32 _0c;
+		u8 _10[0x4];
+	} items[1]; // 0x340
+};
+
+extern "C" void func_ov129_020e7afc(u8 *self, s32 index)
+{
+	((Unk_ov129_020e7afc_View *)self)->items[index]._0c = 0x1000;
+}
+
+extern "C" void func_ov129_020e91e4(u8 *self, s32 index)
+{
+	u16 step = FIELD(u16, 0x10a2);
+	self[index + 0x130d] = 1;
+	self[index + 0x11a5] = 0;
+	self[index + 0x112d] = data_ov129_0211a250[data_ov130_02139600][step] + 1;
+}
+
+extern "C" void func_ov129_020ea6f0(u8 *self)
+{
+	func_ov129_020e84c4(self);
+	if (FIELD(u16, 0x10a0) != 0) {
+		((Object384 *)self)->func_ov129_020e922c();
+		func_ov129_020e933c(self);
+		((Object384 *)self)->func_ov129_020e8618();
+		((Object384 *)self)->func_ov129_020e7710();
+	}
+}
+
+extern "C" void func_ov129_020ea730(u8 *self)
+{
+	func_ov129_020e9bf0(self);
+	if (func_ov129_020e83a0(self)) {
+		if (FIELD(u8, 0x1385) != 0) {
+			FIELD(s32, 0xeac) = 2;
+			FIELD(u8, 0x1387) = 0;
+		}
+	}
 }

@@ -110,3 +110,35 @@ Unk_ov129_02102f54::~Unk_ov129_02102f54()
 Unk_ov129_02100490::Unk_ov129_02100490()
 {
 }
+
+class Unk_State373;
+typedef void (Unk_State373::*Unk_State373Func)();
+#define STATE(offset) (*(Unk_State373Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern Unk_State373Func data_ov129_0211b358;
+extern "C" void func_ov127_020996ac(s32);
+
+struct Unk_ov129_021008a8_View {
+	u8 _0000[0x512c];
+	s32 cells[4][104]; // 0x512c
+};
+
+extern "C" s32 func_ov129_021008dc(Unk_ov129_021008a8_View *self, s32 index)
+{
+	s32 count = 0;
+	for (s32 i = 0; i < 104; i++) {
+		if (self->cells[index][i] == 0) {
+			break;
+		}
+		count++;
+	}
+	return count;
+}
+
+extern "C" void func_ov129_02100cc8(u8 *self)
+{
+	FIELD(s32, 0x5878) = 120;
+	func_ov127_020996ac(23);
+	STATE(0x5920) = data_ov129_0211b358;
+}

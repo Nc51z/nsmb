@@ -317,3 +317,78 @@ ObjectProfile Object374_Profile = { Object374::create, 374, 374 };
 Unk_ov129_020ccd58::~Unk_ov129_020ccd58()
 {
 }
+
+class Unk_State374;
+typedef void (Unk_State374::*Unk_State374Func)();
+#define STATE(offset) (*(Unk_State374Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern u8 data_0208b594;
+extern Unk_State374Func data_ov129_02118ee4;
+extern Unk_State374Func data_ov129_02118fa4;
+extern "C" void func_ov129_020cb658(void *);
+extern "C" void func_ov129_020cb484(void *);
+extern "C" void func_ov129_020ccbc8(void *);
+
+struct Unk_ov129_020cca04_Item {
+	u8 _00[0x38];
+};
+
+extern "C" void func_ov129_020ca01c(u8 *self)
+{
+	data_0208b594 |= 1;
+	data_0208b594 &= ~8;
+	FIELD(s32, 0x82fc) = 64;
+	STATE(0x8348) = data_ov129_02118ee4;
+}
+
+extern "C" void func_ov129_020cb420(u8 *self)
+{
+	bool done = FIELD(s32, 0x820c) < 0;
+	if (done) {
+		STATE(0x8348) = data_ov129_02118fa4;
+	}
+}
+
+void Object374::func_ov129_020cbc68()
+{
+	u8 *self = (u8 *)this;
+	if (*(s32 *)(self + 0x82c8) <= 0) {
+		return;
+	}
+	if (self[0x8341] == 1) {
+		func_ov129_020cb5f4();
+	} else {
+		func_ov129_020cb658(self);
+	}
+	func_ov129_020cb484(self);
+}
+
+struct Unk_ov129_020cca04_View {
+	u8 _0000[0x81ec];
+	Unk_ov129_020cca04 items[1]; // 0x81ec
+};
+
+void Object374::func_ov129_020cbca4()
+{
+	Unk_ov129_020cca04_View *view = (Unk_ov129_020cca04_View *)this;
+	for (s32 i = 0; i < 4; i++) {
+		func_ov129_020ccbc8(&view->items[0]);
+	}
+}
+
+extern "C" void func_ov129_020cc0c0(u8 *self)
+{
+	Unk_ov129_020cca04_View *view = (Unk_ov129_020cca04_View *)self;
+	for (s32 i = 0; i < 4; i++) {
+		view->items[0].func_ov129_020ccc14();
+	}
+}
+
+void Object374::func_ov129_020cc39c()
+{
+	Unk_ov129_020cca04_View *view = (Unk_ov129_020cca04_View *)this;
+	for (s32 i = 0; i < 4; i++) {
+		view->items[0].func_ov129_020ccc60();
+	}
+}

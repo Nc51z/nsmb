@@ -103,3 +103,21 @@ Unk_ov129_020ee778::Unk_ov129_020ee778()
 Unk_ov129_020ee6cc::Unk_ov129_020ee6cc()
 {
 }
+
+class Unk_State383;
+typedef void (Unk_State383::*Unk_State383Func)();
+#define STATE(offset) (*(Unk_State383Func *)((u8 *)self + (offset)))
+#define FIELD(type, offset) (*(type *)((u8 *)self + (offset)))
+
+extern Unk_State383Func data_ov129_0211a73c;
+extern "C" void func_ov130_02122d50();
+
+extern "C" void func_ov129_020f022c(u8 *self)
+{
+	FIELD(s32, 0x353c) = 0;
+	FIELD(s32, 0x35a8) = 0;
+	FIELD(s32, 0x3544) = 1;
+	FIELD(s32, 0x35b0) = 1;
+	func_ov130_02122d50();
+	STATE(0x97c) = data_ov129_0211a73c;
+}
