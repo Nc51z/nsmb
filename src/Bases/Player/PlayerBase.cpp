@@ -439,7 +439,7 @@ bool PlayerBase::virt_41()
 {
 	return false;
 }
-bool PlayerBase::virt_42()
+bool PlayerBase::virt_42(u32)
 {
 }
 bool PlayerBase::virt_43(Vec3_32 *, s16, u8)

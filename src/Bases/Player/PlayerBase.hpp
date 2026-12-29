@@ -30,6 +30,8 @@ struct UnkPlayer6bc {
 class PlayerBase : public StageActor
 {
       public:
+	inline Vec3_32 &getPosition() { return this->position; }
+	inline Vec3_16 &getRotation() { return this->rotation; }
 	PlayerModel model;
 	Actor *linkedActor;
 	Mat4x3 _68c;
@@ -41,6 +43,7 @@ class PlayerBase : public StageActor
 	Vec3_32 _724;
 	Vec3_32 _734;
 	Vec3_32 _744;
+	inline Vec3_32 &get744() { return this->_744; }
 	s32 _754; // 0x754
 	s32 _758;
 	u8 _pad_75c[0xc];
@@ -169,7 +172,7 @@ class PlayerBase : public StageActor
 	virtual bool virt_39();
 	virtual bool virt_40();
 	virtual bool virt_41();
-	virtual bool virt_42();
+	virtual bool virt_42(u32);
 	virtual bool virt_43(Vec3_32 *, s16, u8);
 	virtual bool virt_44();
 	virtual bool virt_45(u32);

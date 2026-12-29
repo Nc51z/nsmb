@@ -331,6 +331,7 @@ class PlayerActor : public PlayerBase
 		}
 		return slow;
 	}
+	inline bool isInvincible() { return this->_79c != 0 || this->_7c1 != 0; }
 	inline BOOL hasPowerup(s8 p) { return this->powerup == p; }
 
 	bool func_ov010_021045ec(Vec2_32 *);
@@ -347,7 +348,7 @@ class PlayerActor : public PlayerBase
 	bool setAnimationSpeed(s32);
 	u16 getCurrentAnimationFrame();
 	void setCurrentAnimationFrame(u16);
-	bool func_ov010_020fddac(void *);
+	void func_ov010_020fddac(void *);
 	void func_ov010_02106a84();
 	void func_ov010_02106a90();
 	void func_ov010_02106b54();
@@ -388,11 +389,11 @@ class PlayerActor : public PlayerBase
 	bool wallJumpState(void *);
 	bool func_ov010_021133cc(void *);
 	bool jumpState(void *);
-	bool func_ov010_02114978(void *);
+	bool skidState(void *);
 	bool func_ov010_02114e9c(void *);
 	bool func_ov010_0211552c(void *);
 	bool func_ov010_02115948(void *);
-	bool func_ov010_02115aac(void *);
+	bool groundState(void *);
 	bool func_ov010_02118554(void *);
 	bool func_ov010_0211870c(void *);
 	bool func_ov010_021196b0(void *);
@@ -566,7 +567,7 @@ class PlayerActor : public PlayerBase
 	void func_ov010_020fe084();
 	void func_ov010_020fec28();
 	void func_ov010_020fecb0();
-	void func_ov010_0210407c();
+	void updateWaterLevel();
 	void func_ov010_02100260(u32, u32);
 	bool func_ov010_02101968(u32, u32);
 	bool func_ov010_0210125c();
@@ -589,14 +590,14 @@ class PlayerActor : public PlayerBase
 	bool func_ov010_0210c224();
 	void setJumpSpeed();
 	bool turnToDirection(u32);
-	bool func_ov010_02115fb0(u32);
+	void func_ov010_02115fb0(u32);
 	bool func_ov010_02117854(u32);
 	bool func_ov010_02105e7c(u32, u32);
 	void func_ov010_0210618c();
 	bool func_ov010_0211c918();
-	void func_ov010_02108c94();
+	void loadPowerupParameters();
 	void func_ov010_02107e44(u32);
-	bool func_ov010_02103074(u32);
+	void func_ov010_02103074(u32);
 
 	bool func_ov010_02101cbc();
 	bool func_ov010_02101d74();
@@ -694,8 +695,8 @@ class PlayerActor : public PlayerBase
 	bool tryJump();
 	void func_ov010_02116ec8();
 	void func_ov010_021195e8(u32);
-	void func_ov010_02105f48();
-	s32 func_ov010_02114620();
+	void updateAirGravity();
+	s32 getJumpSpeed();
 	bool bounceJump(s32, s32, s32, u8, s8);
 	bool func_ov010_02105338(s32, s32, s32, u8, s8);
 	void func_ov010_02105640(Vec3_32 *, s16, s16);
@@ -719,7 +720,7 @@ class PlayerActor : public PlayerBase
 	bool func_ov010_02111d78();
 	void func_ov010_02116c44(s32);
 	void func_ov010_02104284();
-	void func_ov010_02106118();
+	void updateJumpGravity();
 	void func_ov010_020fdb44();
 	bool func_ov010_02100f60();
 	bool virt_32(Actor *);
@@ -767,11 +768,11 @@ class PlayerActor : public PlayerBase
 	void func_ov010_0211cdf4(void *);
 	void func_ov010_0211cb84();
 	void updateJumpCombo(bool, s8);
-	void func_ov010_021143ec(u32);
+	void startJumpAnimation(u32);
 	bool tryCrouch(void *);
 	void func_ov010_02113f14(void *);
 	void func_ov010_0211f274(u32);
-	void func_ov010_02107c18();
+	void updateGroundAcceleration();
 	void func_ov010_021075b8();
 	void func_ov010_020fdc6c();
 	bool func_ov010_020ff75c();
@@ -793,5 +794,32 @@ class PlayerActor : public PlayerBase
 	bool func_ov010_0211375c();
 	void func_ov010_021065b4();
 	void func_ov010_0210db78(s32, s32, s32);
+	bool tryGroundAction();
+	bool func_ov010_0210ec8c();
+	void func_ov010_020fe118();
+	void updateIdle();
+	void func_ov010_02114150(void *);
+	void updateAirAcceleration();
+	void applyHorizontalSpeed();
+	bool virt_45(u32);
+	bool func_ov010_021204cc();
+	bool func_ov010_02116d48();
+	void func_ov010_020ff1c8();
+	void func_ov010_0210e740();
+	void func_ov010_0210e404();
+	void func_ov010_0210f688(void *);
+	bool tryLandingJump();
+	void func_ov010_021170ec(u32);
+	bool updateWalk();
+	void startFall();
+	void func_ov010_02119c8c();
+	void func_ov010_02120a34(u32);
+	void func_ov010_02120344();
+	void func_ov010_0211fdc8();
+	void func_ov010_020ff0a0();
+	void func_ov010_020fef6c();
+	void func_ov010_0210ee44(Actor *, void *);
+	s32 func_ov010_02120004();
+	bool func_ov010_021206a0();
 };
 NTR_SIZE_GUARD(PlayerActor, 0xbcc);
