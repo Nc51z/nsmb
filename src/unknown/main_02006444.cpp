@@ -155,7 +155,7 @@ public:
 
 	Fader();
 	void step();
-	bool isComplete();
+	s32 isComplete();
 	void func_02007b90();
 	void func_02007bb4();
 	void func_02007bfc();
@@ -1129,8 +1129,9 @@ void Fader::func_02007c44()
 
 extern "C" void func_02006918()
 {
+	s32 i;
 	u8 *p = data_02085adc;
-	for (s32 i = 0; i < 8; i++) {
+	for (i = 0; i < 8; i++) {
 		*p++ = 0;
 	}
 }
@@ -1223,10 +1224,12 @@ extern "C" void func_0200a358(Unk_0200a358 *a0)
 
 void FS::Overlays::init()
 {
-	for (u32 i = 0; i < 16; i++) {
-		LoadedOverlays[i].id = -1;
-		LoadedOverlays[i]._004 = 0;
-		LoadedOverlays[i]._008 = 0;
+	u32 i;
+	LoadedOverlay *p = LoadedOverlays;
+	for (i = 0; i < 16; i++, p++) {
+		p->id = -1;
+		p->_004 = 0;
+		p->_008 = 0;
 	}
 }
 
@@ -1309,9 +1312,9 @@ void GFX::func_02007238(void *a0)
 	Nitro::Math_func_01ffbf80(&data_02085b20, (s32)&data_02085b50);
 }
 
-bool Fader::isComplete()
+s32 Fader::isComplete()
 {
-	bool result = 0;
+	s32 result = 0;
 	for (s32 i = 0; i < 2; i++) {
 		result |= (this->fadingState[i] & 1) ? 0 : 1;
 	}
