@@ -20,7 +20,10 @@ extern "C" s32 func_0201e020(u32);
 extern "C" void func_02011f04(s32);
 extern "C" s32 func_02020178(s8);
 extern "C" s32 func_0202013c(s8);
-extern "C" void func_ov000_020ae454(u32, u32);
+class StageLayout {
+public:
+	void func_ov000_020ae454(u32);
+};
 extern u32 data_02088b78;
 extern u8 data_ov000_020ca898;
 extern u8 data_ov000_020ca880;
@@ -300,7 +303,7 @@ void Object18::func_ov010_020fc2b4()
 		this->_12c = 6;
 		this->_134 = 1;
 	} else if (this->_12c == 6) {
-		func_ov000_020ae454(data_ov000_020cad40, data_02085a7c);
+		((StageLayout *)data_ov000_020cad40)->func_ov000_020ae454(data_02085a7c);
 		this->_134--;
 		if (this->_134 != 0) {
 			return;

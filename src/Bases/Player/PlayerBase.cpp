@@ -851,7 +851,7 @@ void PlayerBase::func_ov011_0212b878(u16 a)
 	this->func_ov011_0212b998();
 }
 
-void func_02012314(u32, u32);
+extern "C" void func_02012314(u32, u32);
 void PlayerBase::func_ov011_0212b864(u32 a, u32 b)
 {
 	func_02012314(a, b);

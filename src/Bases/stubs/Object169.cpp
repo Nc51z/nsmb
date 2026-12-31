@@ -1,5 +1,8 @@
 #include "Object169.hpp"
 
+extern "C" void func_0201bd60(void *, void *, s32, s32, s32, s32, s32, s32, s32, void *);
+extern "C" bool func_0201c080(void *);
+
 extern u16 data_ov048_021486f8[];
 
 static inline s32 clamp(s32 value, s32 min, s32 max)
@@ -107,8 +110,8 @@ s32 Object169::onCreate()
 	this->_5a1 = this->func_ov048_021473b0();
 	this->updateFunction = NULL;
 	this->switchState(&Object169::func_ov048_021470b4, 0);
-	this->rotatingPlatform.init(this, 0, 0, 0, 0x64000, -0x64000, 0, 0, 0);
-	this->rotatingPlatform.link();
+	func_0201bd60(&this->rotatingPlatform, this, 0, 0, 0, 0x64000, -0x64000, 0, 0, 0);
+	func_0201c080(&this->rotatingPlatform);
 	return 1;
 }
 

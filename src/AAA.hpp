@@ -45,6 +45,15 @@ struct ActorProfile {
 	bool (*loadResources)();
 };
 
+extern "C" {
+void func_02007bd8(s32);
+void GX_SetBankForOBJ(s32);
+void GX_SetBankForTex(s32);
+void GX_SetBankForTexPltt(s32);
+void GX_SetBankForBGExtPltt(s32);
+void GX_SetGraphicsMode(u32, u32, u32);
+}
+
 namespace Nitro
 {
 void func_01ff9010();
@@ -75,10 +84,12 @@ void *func_020621b8();
 void func_020611b4();
 void func_0206118c();
 void func_02061164();
-void func_02061494(u32);
-void func_02061958(u32);
+inline void func_02061494(u32 a) { ::GX_SetBankForTexPltt(a); }
+inline void func_02061958(u32 a) { ::GX_SetBankForOBJ(a); }
+inline void func_02061588(u32 a) { ::GX_SetBankForTex(a); }
+inline void func_02061844(u32 a) { ::GX_SetBankForBGExtPltt(a); }
 void func_02061474(u32);
-void func_02060d78(u32, u32, u32);
+inline void func_02060d78(u32 a, u32 b, u32 c) { ::GX_SetGraphicsMode(a, b, c); }
 void func_02066edc(u32, void *, u32);
 void func_02066e98(u32, void *, u32);
 void func_02066eac(const void *, void *, u32);
@@ -269,10 +280,10 @@ class Fader
 	void func_02007cf8(u32, u32);
 	bool func_02007c68();
 	void func_02007df0(u32);
-	bool func_02007cb0();
+	bool func_02007cb0() { return this->isComplete(); }
 	void func_02007b90();
 	void func_02007bb4();
-	void func_02007bd8();
+	void func_02007bd8() { ::func_02007bd8((s32)this); }
 	bool func_02007bfc();
 	void func_02007c44();
 	void step();
@@ -596,7 +607,6 @@ struct IDK {
 void func_0201325c();
 u32 func_02006674(u32);
 void func_02011c34(u32);
-u32 func_02004cb8(u32, u32, u32, u32, u32);
 extern u8 data_ov001_020cebc0;
 extern u32 data_ov001_020cd144;
 extern u32 data_ov001_020cd934;

@@ -1,10 +1,10 @@
+#include "Object312.hpp"
 #include "Object307.hpp"
 
 extern "C" {
 	s32 func_02022890(s32, s32, Vec3_32 *, s32, s32, s32, s32);
 	void func_ov009_020cd224(TitleScreenCutscene *, Object307 *);
 	void func_ov009_020cd41c(TitleScreenCutscene *, s32);
-	void func_ov009_020d8cf4(void *, Object307 *, s32);
 }
 void func_ov009_020cc304(u32 *);
 
@@ -40,9 +40,9 @@ void Object307::setState(s32 id)
 void Object307::func_ov009_020d5a40()
 {
 	if (this->stateTimer == 4) {
-		func_ov009_020d8cf4(this->cutscene->_30, this, 1);
+		((Object312 *)this->cutscene->_30)->func_ov009_020d8cf4((s32)this, 1);
 	} else if (this->stateTimer == 8) {
-		func_ov009_020d8cf4(this->cutscene->_34, this, 1);
+		((Object312 *)this->cutscene->_34)->func_ov009_020d8cf4((s32)this, 1);
 	}
 }
 

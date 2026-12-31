@@ -30,13 +30,13 @@ _ZN3App9bootSceneE kind:bss addr:0x02085994
 
 // vblank.cpp
 
-data_02085998 kind:bss addr:0x02085998
-data_0208599c kind:bss addr:0x0208599c
-data_020859a0 kind:bss addr:0x020859a0
-data_020859a4 kind:bss addr:0x020859a4
-data_020859a8 kind:bss addr:0x020859a8
-data_020859b0 kind:bss addr:0x020859b0
-data_020859b8 kind:bss addr:0x020859b8
+_ZN6System17statesInitializedE kind:bss addr:0x02085998
+_ZN6System16waitingForVBlankE kind:bss addr:0x0208599c
+_ZN6System22minigamesVBlankCounterE kind:bss addr:0x020859a0
+_ZN6System18userVBlankFunctionE kind:bss addr:0x020859a4
+_ZN6System15gameThreadQueueE kind:bss addr:0x020859a8
+_ZN6System17systemThreadQueueE kind:bss addr:0x020859b0
+_ZN6System9subBGInfoE kind:bss addr:0x020859b8
 data_020859c8 kind:bss addr:0x020859c8
 data_020859d8 kind:bss addr:0x020859d8
 ExceptionHandlerState kind:bss addr:0x020859dc

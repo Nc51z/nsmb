@@ -2,6 +2,8 @@
 #include "../system/app.hpp"
 #include "../Heap.hpp"
 
+extern "C" u32 func_02004cb8(u32, u32, u32, u32, u32);
+
 struct OAMEntry {
 	u16 attr0;
 	u16 attr1;

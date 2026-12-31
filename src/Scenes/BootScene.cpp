@@ -1,6 +1,8 @@
 #include "BootScene.hpp"
 #include "../system/app.hpp"
 
+extern "C" u32 func_02004cb8(u32, u32, u32, u32, u32);
+
 void func_02018ac0();
 void func_02006444(u32);
 u16 func_02043398(u16 *);

@@ -1,10 +1,10 @@
+#include "Object312.hpp"
 #include "Object306.hpp"
 
 extern "C" {
 	s32 func_02022890(s32, s32, Vec3_32 *, s32, s32, s32, s32);
 	void func_ov009_020cd224(TitleScreenCutscene *, Object306 *);
 	void func_ov009_020cd41c(TitleScreenCutscene *, s32);
-	void func_ov009_020d8cf4(void *, Object306 *, s32);
 	extern u16 data_ov009_020d98d4[];
 	extern u16 data_ov009_020d98e0[];
 }
@@ -131,7 +131,7 @@ void Object306::func_ov009_020d5634()
 		this->frameIndex++;
 	}
 	if (this->model.finished() == true) {
-		func_ov009_020d8cf4(this->cutscene->_30, this, 2);
+		((Object312 *)this->cutscene->_30)->func_ov009_020d8cf4((s32)this, 2);
 		this->model.init(1, 0x40000000, 0x1000, 0);
 		this->setState(2);
 		func_ov009_020cd41c(this->cutscene, 7);

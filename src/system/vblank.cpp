@@ -1,5 +1,7 @@
 #include "vblank.hpp"
 
+extern "C" s32 data_0203996c; // frame length
+
 extern "C" u8 data_027e0000[];
 extern "C" void func_02023c54();
 extern "C" void func_02023c78();
@@ -47,7 +49,7 @@ namespace System {
 
 	void minigamesVBlankHandler() {
 		minigamesVBlankCounter++;
-		if (minigamesVBlankCounter >= frameLength && waitingForVBlank) {
+		if (minigamesVBlankCounter >= data_0203996c && waitingForVBlank) {
 			Nitro::OS_WakeupThread(&gameThreadQueue);
 			minigamesVBlankCounter = 0;
 			func_02023c78();

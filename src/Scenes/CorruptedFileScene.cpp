@@ -2,6 +2,16 @@
 #include "../system/app.hpp"
 
 extern "C" {
+	// Unk_02014820 methods, under their ROM names.
+	u32 func_020141b8(void *);
+	u32 func_020141c0(void *, u32);
+	void func_02014254(void *);
+	void func_02014268(void *);
+	void func_0201443c(void *);
+	void func_020144a8(void *);
+	void func_020144bc(void *, u32, u32, u32);
+	void func_020145f8(void *, u32, u32);
+	u8 *func_020146d0(void *, void *, u32 *);
 u32 func_02012ff0(OptionSave *);
 void func_020128d8(void *);
 u32 func_0201289c(void *);
@@ -81,8 +91,8 @@ s32 CorruptedFileScene::onCreate() {
 	func_02009a30(0x75c,0,1);
 	u32 scriptFileID = func_02017190(2);
 	this->bmg = FS::loadExtFile(scriptFileID);
-	this->_64.func_020144a8();
-	this->_64.func_0201443c();
+	func_020144a8(&this->_64);
+	func_0201443c(&this->_64);
 	u32 settings = this->settings;
 	u32 settings_2 = settings & 0xff;
 	this->_ec = settings & 0xf00;
@@ -156,14 +166,14 @@ s32 CorruptedFileScene::onRender() {
 			break;
 		case 6:
 		case 7:
-			this->_64.func_020144bc(this->_f4,0,0);
+			func_020144bc(&this->_64, this->_f4,0,0);
 			break;
 		case 3:
 		case 9:
 		case 11:
 			func_02014824(0,0);
 	}
-	this->_64.func_020145f8(0,0);
+	func_020145f8(&this->_64, 0,0);
   	func_0201486c(0,0,0);
 	return true;
 }
@@ -201,7 +211,7 @@ s32 CorruptedFileScene::onUpdate() {
 	return true;
 }
 void CorruptedFileScene::func_ov005_020cc77c() {
-	func_020051ec();
+	App::forceDisplayOn();
 	func_020045cc();
 }
 void CorruptedFileScene::func_ov005_020cc75c() {
@@ -332,14 +342,14 @@ void CorruptedFileScene::func_ov005_020cc3a4(u32 id)
 	case 11:
 	case 14:
 		this->_f4 = 1;
-		this->_64.func_02014254();
+		func_02014254(&this->_64);
 		break;
 	default:
-		this->_64.func_02014268();
+		func_02014268(&this->_64);
 		break;
 	}
 	u32 messageID = this->_e0;
-	this->_64.func_020146d0(this->bmg, &messageID);
+	func_020146d0(&this->_64, this->bmg, &messageID);
 }
 
 void CorruptedFileScene::func_ov005_020cc314()
@@ -363,8 +373,8 @@ void CorruptedFileScene::func_ov005_020cc2e0() {
 	if (this->_f0 == 3) {
 		return;
 	}
-	u32 b = this->_f0 + this->_64.func_020141b8() - 3;
-	this->_64.func_020141c0(b);
+	u32 b = this->_f0 + func_020141b8(&this->_64) - 3;
+	func_020141c0(&this->_64, b);
 }
 
 

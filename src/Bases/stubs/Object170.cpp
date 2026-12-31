@@ -1,5 +1,8 @@
 #include "Object170.hpp"
 
+extern "C" void func_0201bd60(void *, void *, s32, s32, s32, s32, s32, s32, s32, void *);
+extern "C" bool func_0201c080(void *);
+
 static inline s32 clamp(s32 value, s32 min, s32 max)
 {
 	if (value < min) {
@@ -105,8 +108,8 @@ s32 Object170::onCreate()
 	this->_502 = this->_500;
 	this->updateFunction = NULL;
 	this->switchState(&Object170::func_ov048_02147948, 0);
-	this->rotatingPlatform.init(this, 0, 0, 0x26000, 0x24000, -0x24000, 0, 0, 0);
-	this->rotatingPlatform.link();
+	func_0201bd60(&this->rotatingPlatform, this, 0, 0, 0x26000, 0x24000, -0x24000, 0, 0, 0);
+	func_0201c080(&this->rotatingPlatform);
 	return 1;
 }
 

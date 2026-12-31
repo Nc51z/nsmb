@@ -1,3 +1,4 @@
+#include "ov130_021226e0.hpp"
 #include "MGScene.hpp"
 #include "../system/app.hpp"
 
@@ -24,7 +25,6 @@ extern "C" {
 	void func_020239b0(Unk_0208b640 *, s32, s32);
 	void func_02023f04(u8);
 	void func_ov130_021229d4();
-	void func_ov130_02122ba8(void *);
 	void func_ov130_02122db8();
 	void func_ov130_02122e5c();
 	void func_ov130_021352d4();
@@ -117,7 +117,7 @@ bool MGScene::preDestroy()
 		return false;
 	}
 	if (data_0208b578 != 0) {
-		func_ov130_02122ba8(data_ov130_02139700);
+		((Unk_ov130_02122c84 *)data_ov130_02139700)->func_ov130_02122ba8();
 	}
 	return true;
 }

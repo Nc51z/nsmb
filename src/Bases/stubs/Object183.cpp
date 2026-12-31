@@ -1,5 +1,9 @@
 #include "Object183.hpp"
 
+extern "C" void func_0201bd60(void *, void *, s32, s32, s32, s32, s32, s32, s32, void *);
+extern "C" bool func_0201c080(void *);
+extern "C" bool func_0201c01c(void *);
+
 extern "C" bool func_ov010_020daecc();
 extern "C" void func_ov010_020db1e0(s32);
 
@@ -264,7 +268,7 @@ void Object183::func_ov096_02186618()
 	Unk_ov096_02186ce4 *step = &this->_4b8[0];
 	Unk_ov096_02186ce4 *end = &this->_4b8[4];
 	do {
-		step->platform.link();
+		func_0201c080(&step->platform);
 		step++;
 	} while (step < end);
 }
@@ -274,7 +278,7 @@ void Object183::func_ov096_02186654()
 	Unk_ov096_02186ce4 *step = &this->_4b8[0];
 	Unk_ov096_02186ce4 *end = &this->_4b8[4];
 	do {
-		step->platform.unlink();
+		func_0201c01c(&step->platform);
 		step++;
 	} while (step < end);
 }
@@ -388,7 +392,7 @@ void Object183::func_ov096_02186ab8()
 	Unk_ov096_02186ce4 *step = &this->_4b8[0];
 	Unk_ov096_02186ce4 *end = &this->_4b8[4];
 	do {
-		step->platform.init(this, 0, 0, 0x8000, 0x14000, -0x14000, 0, 0, NULL);
+		func_0201bd60(&step->platform, this, 0, 0, 0x8000, 0x14000, -0x14000, 0, 0, NULL);
 		step->_70.set(this->position.x, this->position.y);
 		step->_7c = step->_70;
 		step->_88 = 0;
@@ -406,7 +410,7 @@ void Object183::func_ov096_02186a7c()
 	Unk_ov096_02186ce4 *step = &this->_4b8[0];
 	Unk_ov096_02186ce4 *end = &this->_4b8[4];
 	do {
-		step->platform.unlink();
+		func_0201c01c(&step->platform);
 		step++;
 	} while (step < end);
 }

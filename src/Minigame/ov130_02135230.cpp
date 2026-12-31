@@ -66,7 +66,7 @@ bool func_02043398(u16 *);
 namespace Nitro
 {
 	void func_01ff80e0(u32);
-	void func_01ffa6f0(u32, void (*)());
+	void OS_SetIrqFunction(u32, void (*)());
 	void OS_EnableIrqMask(u32);
 	void func_02060e68(u32);
 	void func_02063a88(void *, u32, u32);
@@ -491,7 +491,7 @@ bool Unk_ov130_021361e0::fadeOut(s32 duration, s32 arg1)
 		this->state = 3;
 		this->func_ov130_02135b24();
 		u16 irq = disableIrq();
-		Nitro::func_01ffa6f0(2, func_ov130_02135808);
+		Nitro::OS_SetIrqFunction(2, func_ov130_02135808);
 		Nitro::OS_EnableIrqMask(2);
 		Nitro::func_02060e68(1);
 		restoreIrq(irq);
@@ -543,7 +543,7 @@ bool Unk_ov130_021361e0::fadeIn(s32 duration, s32 arg1)
 		this->state = 1;
 		this->func_ov130_02135b24();
 		u16 irq = disableIrq();
-		Nitro::func_01ffa6f0(2, func_ov130_02135808);
+		Nitro::OS_SetIrqFunction(2, func_ov130_02135808);
 		Nitro::OS_EnableIrqMask(2);
 		Nitro::func_02060e68(1);
 		restoreIrq(irq);
@@ -564,7 +564,7 @@ void Unk_ov130_021361e0::func_ov130_021360dc()
 	u16 irq = disableIrq();
 	Nitro::func_01ff80e0(2);
 	Nitro::func_02060e68(0);
-	Nitro::func_01ffa6f0(2, 0);
+	Nitro::OS_SetIrqFunction(2, 0);
 	restoreIrq(irq);
 	REG_DISPCNT = REG_DISPCNT & ~0xe000;
 	REG_DISPCNT_SUB = REG_DISPCNT_SUB & ~0xe000;

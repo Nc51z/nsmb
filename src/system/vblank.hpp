@@ -12,8 +12,6 @@ namespace System {
 	};
 
 
-	extern s32 frameLength;
-
 	extern VBlankBGInfo subBGInfo;
 	extern ThreadQueue systemThreadQueue;
 	extern ThreadQueue gameThreadQueue;
