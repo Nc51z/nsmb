@@ -19,6 +19,16 @@ struct UnkSprite_160 {
 };
 
 // MainProfileTable slot 160  |  ov054  |  profile @ 0x0216e2b0
+class Unk_ov054_0215fea4 {
+public:
+	s16 x;
+	s16 y;
+
+	Unk_ov054_0215fea4();
+	~Unk_ov054_0215fea4();
+};
+NTR_SIZE_GUARD(Unk_ov054_0215fea4, 0x4);
+
 class Object160 : public Object {
 public:
 	typedef void (Object160::*StateFunction)();
@@ -34,7 +44,7 @@ public:
 	s16 _05e; // 0x05e
 	s16 _060; // 0x060
 	s16 _062; // 0x062
-	Unk_ov129_02114ebc _064[5]; // 0x064
+	Unk_ov054_0215fea4 _064[5]; // 0x064
 	s16 _078; // 0x078
 	s16 _07a; // 0x07a
 	u8 _07c; // 0x07c
