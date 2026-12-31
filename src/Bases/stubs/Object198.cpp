@@ -2,15 +2,12 @@
 #include "GeometryPorts.hpp"
 #include "../Player/PlayerActor.hpp"
 
-extern "C" void func_0201bd60(void *, void *, s32, s32, s32, s32, s32, s32, s32, void *);
-extern "C" bool func_0201c080(void *);
 
 extern u8 data_02085b20;
 extern s16 data_ov088_02181cb8[];
 extern s32 data_ov088_02181cc0[2];
 extern s32 data_ov088_02181cc8[2];
 
-extern "C" bool func_0201c01c(void *);
 extern "C" void func_ov088_0217f734(StageEntity *);
 
 // 0x021822e0
@@ -269,7 +266,7 @@ s32 Object198::onCreate()
 	u32 settings;
 
 	this->_4c4 = 0;
-	func_0201bd60(&this->rotatingPlatform, this, 0, 0, 0x8000, 0x3c000, -0x3c000, 0, 0, NULL);
+	this->rotatingPlatform.init(this, 0, 0, 0x8000, 0x3c000, -0x3c000, 0, 0);
 	settings = this->settings;
 	if ((settings & 0x100000) && data_02085a1c == 0) {
 		return 0;
@@ -286,7 +283,7 @@ s32 Object198::onCreate()
 	this->renderSize.y = 0x10;
 	this->rotation.z = 0;
 	this->sprite.init();
-	func_0201c080(&this->rotatingPlatform);
+	this->rotatingPlatform.link();
 	this->verticalMode = settings & 3;
 	this->rising = 0;
 	startMode = (settings & 0x30) >> 4;
@@ -376,7 +373,7 @@ s32 Object198::onDestroy()
 		this->_4d1 = 1;
 		return 0;
 	}
-	func_0201c01c(&this->rotatingPlatform);
+	this->rotatingPlatform.unlink();
 	return 1;
 }
 

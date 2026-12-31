@@ -13,7 +13,6 @@ struct UnkVelocity_ov088 {
 };
 extern UnkVelocity_ov088 data_ov088_02181cd0[3][4];
 
-extern "C" bool func_0201c01c(void *);
 
 void Object174::func_ov088_021807cc()
 {
@@ -21,7 +20,7 @@ void Object174::func_ov088_021807cc()
 
 s32 Object174::onDestroy()
 {
-	func_0201c01c(&this->rotatingPlatform);
+	this->rotatingPlatform.unlink();
 	return 1;
 }
 

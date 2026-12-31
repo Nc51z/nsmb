@@ -31,11 +31,8 @@ struct Rider {
 	Rider *next; // 0x0c
 };
 
-extern "C" bool func_0201bd60(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32);
-extern "C" bool func_0201c080(void *);
 void func_ov054_021646e0(s32, s32);
 
-extern "C" bool func_0201c01c(void *);
 
 bool Object208::loadResources()
 {
@@ -45,7 +42,7 @@ bool Object208::loadResources()
 
 s32 Object208::onDestroy()
 {
-	func_0201c01c(&this->rotatingPlatform);
+	this->rotatingPlatform.unlink();
 	return 1;
 }
 
@@ -73,9 +70,9 @@ s32 Object208::onCreate()
 	this->rotation.z = 0x4000;
 	this->position.z = 0x60000;
 	this->waterHeight = data_ov000_020cae0c[data_02085a7c];
-	func_0201bd60(&this->rotatingPlatform, this, 0, 0x10000, 0x4000, 0x1c000, -0x1c000, 0, 0, 0);
+	this->rotatingPlatform.init(this, 0, 0x10000, 0x4000, 0x1c000, -0x1c000, 0, 0);
 	this->rotatingPlatform.flags = 6;
-	func_0201c080(&this->rotatingPlatform);
+	this->rotatingPlatform.link();
 	this->func_ov096_02187d08(data_ov096_02188170, 0);
 	return 1;
 }

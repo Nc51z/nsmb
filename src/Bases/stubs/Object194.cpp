@@ -14,7 +14,6 @@ static inline s32 sineOf(u16 angle)
 	return _FixedSinCosTbl[(angle >> 4) * 2];
 }
 
-extern "C" bool func_0201c01c(void *);
 extern "C" bool func_ov090_0217e4b4(void *);
 
 extern "C" bool func_ov010_020daecc();
@@ -28,7 +27,7 @@ bool Object194::loadResources()
 
 s32 Object194::onDestroy()
 {
-	func_0201c01c(&this->rotatingPlatform);
+	this->rotatingPlatform.unlink();
 	return 1;
 }
 

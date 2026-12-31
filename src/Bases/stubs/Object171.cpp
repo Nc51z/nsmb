@@ -10,7 +10,6 @@ static inline s32 clamp(s32 value, s32 min, s32 max)
 	return value;
 }
 
-extern "C" bool func_0201c01c(void *);
 
 void Object171::func_ov089_0217e42c()
 {
@@ -24,7 +23,7 @@ bool Object171::loadResources()
 
 s32 Object171::onDestroy()
 {
-	func_0201c01c(&this->rotatingPlatform);
+	this->rotatingPlatform.unlink();
 	return 1;
 }
 

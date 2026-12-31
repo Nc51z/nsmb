@@ -1,7 +1,5 @@
 #include "Object227.hpp"
 
-extern "C" bool func_0201c01c(void *);
-extern "C" bool func_0201c080(void *);
 extern "C" void func_0201bc30(void *, s32, s32);
 extern "C" void func_0201bc50(void *, void *, void *, Vec3_32 *);
 extern u8 data_ov087_0217f60c[];
@@ -17,7 +15,7 @@ bool Object227::onUpdate_0()
 		}
 		this->tilt += (s16)this->velH;
 		if (this->tilt >= 0x4000) {
-			func_0201c01c(&this->rotatingPlatform);
+			this->rotatingPlatform.unlink();
 		}
 		this->isPressed = 1;
 	} else {
@@ -32,7 +30,7 @@ bool Object227::onUpdate_0()
 		}
 		this->tilt = 0;
 		if (!this->rotatingPlatform.linked) {
-			func_0201c080(&this->rotatingPlatform);
+			this->rotatingPlatform.link();
 		}
 	}
 	this->rotation.x += (s16)this->velH;
@@ -63,7 +61,7 @@ s32 Object227::onCreate()
 	}
 	this->scale.set(0x1000);
 	func_0201bc50(&this->rotatingPlatform, this, data_ov087_0217f60c, &this->scale);
-	func_0201c080(&this->rotatingPlatform);
+	this->rotatingPlatform.link();
 	this->collisionType = 1;
 	this->isPressed = 0;
 	return 1;
@@ -81,7 +79,7 @@ void Object227::pendingDestroy()
 
 s32 Object227::onDestroy()
 {
-	func_0201c01c(&this->rotatingPlatform);
+	this->rotatingPlatform.unlink();
 	return 1;
 }
 

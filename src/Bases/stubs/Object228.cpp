@@ -1,8 +1,5 @@
 #include "Object228.hpp"
 
-extern "C" bool func_0201c01c(void *);
-extern "C" bool func_0201c080(void *);
-extern "C" bool func_0201bd60(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u32 data_02088bd8;
 
 bool Object228::onUpdate_0()
@@ -44,8 +41,8 @@ s32 Object228::onCreate()
 	this->speed = settings.speed << 6;
 	this->phase = this->speed * data_02088bd8 + (u16)(settings.phase << 12);
 	this->rotation.z = _FixedMul(this->amplitude, _FixedSin(this->phase));
-	func_0201bd60(&this->rotatingPlatform, this, 0, 0, -0x70000, 0x40000, -0x40000, this->rotation.z, 0, (s32)&this->scale);
-	func_0201c080(&this->rotatingPlatform);
+	this->rotatingPlatform.init(this, 0, 0, -0x70000, 0x40000, -0x40000, this->rotation.z, 0, &this->scale);
+	this->rotatingPlatform.link();
 	this->collisionType = 1;
 	return 1;
 }
@@ -62,7 +59,7 @@ void Object228::pendingDestroy()
 
 s32 Object228::onDestroy()
 {
-	func_0201c01c(&this->rotatingPlatform);
+	this->rotatingPlatform.unlink();
 	return 1;
 }
 

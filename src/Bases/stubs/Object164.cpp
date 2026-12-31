@@ -3,7 +3,6 @@
 
 extern s32 data_ov100_02188f30[];
 
-extern "C" bool func_0201c01c(void *);
 
 extern "C" bool func_ov010_020daecc();
 
@@ -16,8 +15,8 @@ bool Object164::loadResources()
 
 s32 Object164::onDestroy()
 {
-	func_0201c01c(&this->rotatingPlatform[0]);
-	func_0201c01c(&this->rotatingPlatform[1]);
+	this->rotatingPlatform[0].unlink();
+	this->rotatingPlatform[1].unlink();
 	return 1;
 }
 

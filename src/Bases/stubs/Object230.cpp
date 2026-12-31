@@ -14,7 +14,6 @@ extern "C" void func_ov010_020db1e0(s32);
 extern "C" bool func_ov010_020db1b4(void *, s32);
 extern "C" void func_ov010_020db118(void *, s32);
 extern "C" void func_ov010_020daf10(void *, void *, void *, s32, s32);
-extern "C" bool func_0201c080(void *);
 extern "C" void func_0201bc50(void *, void *, void *, Vec3_32 *);
 extern u8 data_02085b20;
 extern RotatingPlatformInfo data_ov088_02181f0c[2];
@@ -207,7 +206,7 @@ s32 Object230::onCreate()
 			}
 			func_0201bc50(&this->rotatingPlatform[i], this, &data_ov088_02181f0c[i], &platformScale);
 			this->rotatingPlatform[i].type = 1;
-			func_0201c080(&this->rotatingPlatform[i]);
+			this->rotatingPlatform[i].link();
 		}
 		this->size = _FixedMul(platformScale.x, 0x10000);
 		this->offsets[0] = -this->size;

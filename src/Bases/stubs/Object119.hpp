@@ -9,7 +9,6 @@ extern s16 data_ov015_021344f0[];
 extern s16 data_ov015_021344f4[];
 
 extern "C" {
-	bool func_0201c01c(void *);
 }
 
 namespace Nitro
@@ -104,8 +103,8 @@ public:
 	void func_ov015_0212ff68(Ns3dCmdFunc callback);
 	void func_ov015_021300f8(void *owner);
 	void func_ov015_0213056c(u32 arg0, u32 arg1);
-	void func_ov015_021305f4(u32 arg0, u32 arg1, u32 arg2);
-	void func_ov015_0213067c(u32 arg0, u32 arg1, u32 arg2);
+	void func_ov015_021305f4(u32 arg0, u32 arg1, s16 arg2);
+	void func_ov015_0213067c(u32 arg0, u32 arg1, s16 arg2);
 	void func_ov015_02130704();
 	void func_ov015_02130768(s32 arg0);
 	bool func_ov015_021307bc(s32);
@@ -139,9 +138,9 @@ public:
 	}
 
 	inline void unlinkPlatforms() {
-		func_0201c01c(&this->_4b8);
-		func_0201c01c(&this->_528);
-		func_0201c01c(&this->_598);
+		this->_4b8.unlink();
+		this->_528.unlink();
+		this->_598.unlink();
 	}
 
 	inline void updatePlatforms() {

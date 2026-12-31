@@ -15,11 +15,10 @@ void func_ov010_020ea18c(void *, Vec2_32, s32, s32);
 void func_ov010_020ea0bc(void *, Vec2_32, s32);
 }
 
-extern "C" bool func_0201c01c(void *);
 
 s32 Object182::onDestroy()
 {
-	func_0201c01c(&this->rotatingPlatform);
+	this->rotatingPlatform.unlink();
 	return 1;
 }
 

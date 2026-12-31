@@ -3,8 +3,6 @@
 
 extern "C" u8 func_02043674(void *, s32, s32, s32, s32);
 extern s16 data_ov047_02148260[];
-extern "C" void func_0201c080(void *);
-extern "C" void func_0201c01c(void *);
 
 extern "C" Vec2_32 func_0200b2ac(s32, s32, s16);
 extern "C" void func_0201b8c0(void *, Vec2_32, Vec2_32);
@@ -12,7 +10,6 @@ extern "C" void func_0201b918(void *, void *, s32, s32, s32, s32);
 extern "C" void func_0201bc00(void *, s32);
 extern "C" void func_0201bc18(void *, s32);
 extern "C" void func_0201bc50(void *, void *, void *, Vec3_32 *);
-extern "C" void func_0201bd60(void *, void *, s32, s32, s32, s32, s32, s32, s32, void *);
 extern "C" void func_ov010_020f9fdc(void *, s32 *);
 extern "C" void func_ov010_020fa33c(void *, u8, Vec3_32 *, Vec3_32 *, s32 *, u32, s32);
 extern "C" s32 func_02022890(s32, s32, Vec3_32 *, s32, s32, s32, s32);
@@ -65,7 +62,7 @@ void Object79::func_ov047_021478a0()
 	}
 	this->_708 = 3;
 	for (s32 i = 0; i < 4; i++) {
-		func_0201c080(this->_678[i]);
+		this->_678[i]->link();
 	}
 }
 
@@ -80,7 +77,7 @@ s32 Object79::onDestroy()
 {
 	for (s32 i = 0; i < 4; i++) {
 		if (this->_678[i] != NULL) {
-			func_0201c01c(this->_678[i]);
+			this->_678[i]->unlink();
 		}
 	}
 	return 1;
@@ -370,7 +367,7 @@ s32 Object79::onCreate()
 	this->position = this->origin;
 	this->_718 = this->position.y - 0x8000;
 	func_0201bc50(&this->rotatingPlatform[0], this, &data_ov047_021482bc[this->direction], &this->scale);
-	func_0201bd60(&this->rotatingPlatform[1], this, 0, 0, 0, 0, 0, 0, 0, NULL);
+	this->rotatingPlatform[1].init(this, 0, 0, 0, 0, 0, 0, 0);
 	for (i = 0; i < 2; i++) {
 		func_0201b918(&this->segmentPlatform[i], this, 0, 0, 0, 0);
 	}
@@ -394,7 +391,7 @@ s32 Object79::onCreate()
 		this->rotation.y = data_ov047_02148260[this->direction];
 		this->_708 = 2;
 		for (i = 0; i < 4; i++) {
-			func_0201c080(this->_678[i]);
+			this->_678[i]->link();
 		}
 	} else {
 		this->rotation.y = 0;

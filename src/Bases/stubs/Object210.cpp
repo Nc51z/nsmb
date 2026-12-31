@@ -30,8 +30,6 @@ namespace Nitro {
 	void Math_func_01ffbcac(const Vec3_32s *, const Mat4x3 *, Vec3_32s *);
 }
 
-extern "C" bool func_0201c080(void *);
-extern "C" bool func_0201bd60(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32);
 extern "C" void func_0200b26c(void *, void *);
 extern "C" s32 func_02045e10(Vec2_32 *);
 extern s16 data_ov118_0218fafc[];
@@ -41,7 +39,6 @@ extern u32 data_ov000_020ca8d0;
 extern void (Object210::*data_ov118_021901bc[4])();
 extern void (Object210::*data_ov118_0219019c[4])();
 
-extern "C" bool func_0201c01c(void *);
 
 bool Object210::loadResources()
 {
@@ -59,7 +56,7 @@ void Object210::func_ov118_0218ea2c()
 	if (this->_5da >= 0) {
 		this->_5d0 = 0;
 	} else {
-		func_0201c01c(&this->rotatingPlatform);
+		this->rotatingPlatform.unlink();
 		this->_5d0 = 0xa;
 	}
 	this->_5d6 = 0x40;
@@ -72,7 +69,7 @@ void Object210::func_ov118_0218eb98()
 
 s32 Object210::onDestroy()
 {
-	func_0201c01c(&this->rotatingPlatform);
+	this->rotatingPlatform.unlink();
 	return 1;
 }
 
@@ -190,7 +187,7 @@ void Object210::func_ov118_0218e544()
 		s32 distance;
 		PlayerBase *player = this->func_ov118_0218e288(&distance);
 		this->func_ov118_0218e518(3);
-		func_0201c01c(&this->rotatingPlatform);
+		this->rotatingPlatform.unlink();
 		if (player != NULL) {
 			if (this->_5d4 != 0) {
 				this->player = player;
@@ -238,7 +235,7 @@ void Object210::func_ov118_0218e6a8()
 		if (this->func_ov118_0218e288(NULL) == player) {
 			if (player->virt_49() == 1) {
 				this->_5d0 = 1;
-				func_0201c01c(&this->rotatingPlatform);
+				this->rotatingPlatform.unlink();
 			}
 		} else if (this->_5da >= 0) {
 			this->func_ov118_0218e518(0);
@@ -297,7 +294,7 @@ void Object210::func_ov118_0218e6a8()
 			this->func_ov118_0218e518(2);
 		} else {
 			this->func_ov118_0218e518(0);
-			func_0201c080(&this->rotatingPlatform);
+			this->rotatingPlatform.link();
 		}
 	}
 	if (this->_5d0 != 0 && this->_5da >= 0) {
@@ -353,11 +350,11 @@ bool Object210::onUpdate_0()
 	s32 x = this->_50c.x - this->position.x;
 	s32 y = this->_50c.y - this->position.y;
 	if (this->stateIndex != 3) {
-		func_0201bd60(&this->rotatingPlatform, this, x, y, -0x1000, 0x10000, -0x10000, 0, 0, 0);
-		func_0201c080(&this->rotatingPlatform);
+		this->rotatingPlatform.init(this, x, y, -0x1000, 0x10000, -0x10000, 0, 0);
+		this->rotatingPlatform.link();
 		this->rotatingPlatform.update();
 	} else {
-		func_0201c01c(&this->rotatingPlatform);
+		this->rotatingPlatform.unlink();
 	}
 	this->destroyInactive(0);
 	return true;
@@ -397,8 +394,8 @@ s32 Object210::onCreate()
 	this->direction = (u8)settings.direction & 1;
 	this->rotation.y = data_ov118_0218fea8[this->direction];
 	this->rotation.z = 0;
-	func_0201bd60(&this->rotatingPlatform, this, 0, 0x1000, 0, 0x8000, -0x8000, 0, 0, (s32)&this->scale);
-	func_0201c080(&this->rotatingPlatform);
+	this->rotatingPlatform.init(this, 0, 0x1000, 0, 0x8000, -0x8000, 0, 0, &this->scale);
+	this->rotatingPlatform.link();
 	this->collisionType = 1;
 	this->activeSize.x = 0x200;
 	this->activeSize.y = 0x200;

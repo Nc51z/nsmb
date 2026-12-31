@@ -1,6 +1,5 @@
 #include "Object259.hpp"
 
-extern "C" bool func_0201c080(void *);
 extern "C" void func_0201bc30(void *, s32, s32);
 extern "C" void func_0201bc50(void *, void *, void *, Vec3_32 *);
 extern "C" bool func_020433f8(s16 *, s32, s32);
@@ -18,7 +17,6 @@ extern AcConfig data_ov069_02178230;
 extern u8 data_ov069_02178444[];
 
 extern s16 data_ov000_020c4ed0[];
-extern "C" bool func_0201c01c(void *);
 
 bool Object259::onUpdate_defeated()
 {
@@ -50,7 +48,7 @@ bool Object259::loadResources()
 s32 Object259::onDestroy()
 {
 	if (this->_6f8 == 0) {
-		func_0201c01c(&this->rotatingPlatform);
+		this->rotatingPlatform.unlink();
 	} else {
 		this->collider.unlink();
 	}
@@ -68,7 +66,7 @@ bool Object259::func_ov069_02177424()
 void Object259::_31()
 {
 	if (this->_6f8 == 0) {
-		func_0201c01c(&this->rotatingPlatform);
+		this->rotatingPlatform.unlink();
 	} else {
 		this->collider.unlink();
 	}
@@ -79,7 +77,7 @@ void Object259::_26()
 {
 	this->func_ov069_02177c08();
 	if (this->_6f8 == 0) {
-		func_0201c01c(&this->rotatingPlatform);
+		this->rotatingPlatform.unlink();
 	} else {
 		this->collider.unlink();
 	}
@@ -794,7 +792,7 @@ void Object259::func_ov069_02177718()
 	position.y += 0x10000;
 	func_02022244(&position);
 	this->func_ov069_02177b84();
-	func_0201c01c(&this->rotatingPlatform);
+	this->rotatingPlatform.unlink();
 	this->activeCollider.unlink();
 	this->destroy(true);
 }
@@ -824,7 +822,7 @@ void Object259::func_ov069_02177864()
 		this->collider.unlink();
 		func_0201bc50(&this->rotatingPlatform, this, data_ov069_02178444, &this->scale);
 		this->rotatingPlatform.unk51 = 1;
-		func_0201c080(&this->rotatingPlatform);
+		this->rotatingPlatform.link();
 	}
 	if (this->isState(&data_ov069_02178598)) {
 		this->func_ov069_02177600();
@@ -896,13 +894,13 @@ void Object259::func_ov069_02177c08()
 	this->collider.unlink();
 	func_0201bc50(&this->rotatingPlatform, this, data_ov069_02178444, &this->scale);
 	this->rotatingPlatform.unk51 = 1;
-	func_0201c080(&this->rotatingPlatform);
+	this->rotatingPlatform.link();
 	this->collider.unlink();
 }
 
 void Object259::_42(u32 arg0, u32 arg1, u32 arg2, u8 arg3)
 {
-	func_0201c01c(&this->rotatingPlatform);
+	this->rotatingPlatform.unlink();
 	this->collider.unlink();
 	StageEntity::_42(arg0, arg1, arg2, arg3);
 }
@@ -913,7 +911,7 @@ void Object259::onStomped()
 	position.y += 0x10000;
 	func_02022244(&position);
 	this->func_ov069_02177b84();
-	func_0201c01c(&this->rotatingPlatform);
+	this->rotatingPlatform.unlink();
 	this->activeCollider.unlink();
 	this->destroy(true);
 }

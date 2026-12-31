@@ -3,8 +3,6 @@
 
 extern "C" {
 	void func_0201b420(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, u8);
-	bool func_0201c01c(void *);
-	bool func_0201c080(void *);
 	void func_ov000_020acf50(u32, s16, u32);
 	bool func_ov010_020f9fdc(void *, u32);
 	void func_ov010_020fa33c(void *, u8, Vec3_32 *, Vec3_32 *, s32 *, u32, u32);
@@ -203,9 +201,9 @@ bool Object224::onUpdate_0()
 		this->isVisible[(u32)i] = this->func_ov119_0218cc74(i);
 		if (this->wasVisible[(u32)i] == 0 && this->isVisible[(u32)i] != 0) {
 			this->_1c44[i].unlink();
-			func_0201c01c(&this->_bdc[i]);
+			((Platform *)&this->_bdc[i])->unlink();
 			if (i == 0) {
-				func_0201c01c(&this->_bdc[29]);
+				((Platform *)&this->_bdc[29])->unlink();
 			}
 		} else if (this->wasVisible[(u32)i] != 0 && this->isVisible[(u32)i] == 0) {
 			s32 y = this->offsets[i].y;
@@ -213,14 +211,14 @@ bool Object224::onUpdate_0()
 			func_0201b420(&this->_bdc[i], this, data_ov119_0218e138[this->types[i]], x, y, x, y, -0x4000, 0, 0x10000, 1);
 			this->_bdc[i]._55 = 0xb;
 			this->_bdc[i].flags = 0x11;
-			func_0201c080(&this->_bdc[i]);
+			((Platform *)&this->_bdc[i])->link();
 			if (i == 0) {
 				s32 headY = this->offsets[(u32)i].y - 0x2000;
 				s32 headX = this->offsets[(u32)i].x + 0x2e000;
 				func_0201b420(&this->_bdc[29], this, 0x12000, headX, headY, headX, headY, -0x4000, 0, 0x10000, 1);
 				this->_bdc[29]._55 = 0xb;
 				this->_bdc[29].flags = 0x11;
-				func_0201c080(&this->_bdc[29]);
+				((Platform *)&this->_bdc[29])->link();
 			}
 			this->_1c44[i].init(this, data_ov119_0218e14c, 0);
 			this->_1c44[i].link();
@@ -372,7 +370,7 @@ s32 Object224::onRender()
 s32 Object224::onDestroy()
 {
 	for (s32 i = 0; i < 30; i++) {
-		func_0201c01c(&this->_bdc[i]);
+		((Platform *)&this->_bdc[i])->unlink();
 	}
 	data_ov000_020cace8 = 1;
 	return 1;

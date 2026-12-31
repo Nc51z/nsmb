@@ -1,7 +1,5 @@
 #include "Object170.hpp"
 
-extern "C" void func_0201bd60(void *, void *, s32, s32, s32, s32, s32, s32, s32, void *);
-extern "C" bool func_0201c080(void *);
 
 static inline s32 clamp(s32 value, s32 min, s32 max)
 {
@@ -13,7 +11,6 @@ static inline s32 clamp(s32 value, s32 min, s32 max)
 	return value;
 }
 
-extern "C" bool func_0201c01c(void *);
 
 // 0x02148920
 ActorProfile Object170_Profile = { Object170::create, 170, 209, Object170::loadResources };
@@ -124,8 +121,8 @@ s32 Object170::onCreate()
 	this->_502 = this->_500;
 	this->updateFunction = NULL;
 	this->switchState(&Object170::func_ov048_02147948, 0);
-	func_0201bd60(&this->rotatingPlatform, this, 0, 0, 0x26000, 0x24000, -0x24000, 0, 0, 0);
-	func_0201c080(&this->rotatingPlatform);
+	this->rotatingPlatform.init(this, 0, 0, 0x26000, 0x24000, -0x24000, 0, 0);
+	this->rotatingPlatform.link();
 	return 1;
 }
 
@@ -149,6 +146,6 @@ s32 Object170::onRender()
 
 s32 Object170::onDestroy()
 {
-	func_0201c01c(&this->rotatingPlatform);
+	this->rotatingPlatform.unlink();
 	return 1;
 }

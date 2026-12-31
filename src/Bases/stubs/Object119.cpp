@@ -24,8 +24,6 @@ void func_020626c4(u32, u32, u32, u32);
 } // namespace Nitro
 
 extern "C" {
-	bool func_0201bd60(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32);
-	bool func_0201c080(void *);
 	void func_0200b26c(Mat4x3 *, Mat4x3 *);
 	void func_02011f04(s32);
 	bool func_020129b0();
@@ -183,11 +181,11 @@ s32 Object119::onCreate()
 	this->_618.z = this->position.z;
 	this->activeCollider.init(this, data_ov015_02134534, 0);
 	this->activeCollider.unlink();
-	func_0201bd60(&this->_4b8, this, 0, 0x10000, -0x1000, 0x18000, -0x18000, 0x2000, 0, 0);
+	this->_4b8.init(this, 0, 0x10000, -0x1000, 0x18000, -0x18000, 0x2000, 0);
 	this->_4b8.flags = 0x200;
-	func_0201bd60(&this->_528, this, 0, 0x10000, -0x1000, 0x18000, -0x18000, -0x2000, 0, 0);
+	this->_528.init(this, 0, 0x10000, -0x1000, 0x18000, -0x18000, -0x2000, 0);
 	this->_528.flags = 0x200;
-	func_0201bd60(&this->_598, this, 0, 0x10000, -0x1000, 0x18000, -0x18000, 0, 0, 0);
+	this->_598.init(this, 0, 0x10000, -0x1000, 0x18000, -0x18000, 0, 0);
 	this->_598.flags = 0x200;
 	this->_608.halfWidth = 0x10000;
 	this->unlinkPlatforms();
@@ -350,23 +348,23 @@ bool Object119::onUpdate_0()
 
 void Object119::func_ov015_0213056c(u32 arg0, u32 arg1)
 {
-	func_0201bd60(&this->_598, this, arg0, arg1 + (this->_628.y - this->position.y), -0x1000, 0xe000, -0xe000, 0, 0, 0);
+	this->_598.init(this, arg0, arg1 + (this->_628.y - this->position.y), -0x1000, 0xe000, -0xe000, 0, 0);
 	this->_598.flags = 0x200;
-	func_0201c080(&this->_598);
+	this->_598.link();
 }
 
-void Object119::func_ov015_021305f4(u32 arg0, u32 arg1, u32 arg2)
+void Object119::func_ov015_021305f4(u32 arg0, u32 arg1, s16 arg2)
 {
-	func_0201bd60(&this->_528, this, arg0, arg1 + (this->_628.y - this->position.y), -0x1000, 0x10000, -0x10000, arg2, 0, 0);
+	this->_528.init(this, arg0, arg1 + (this->_628.y - this->position.y), -0x1000, 0x10000, -0x10000, arg2, 0);
 	this->_528.flags = 0x200;
-	func_0201c080(&this->_528);
+	this->_528.link();
 }
 
-void Object119::func_ov015_0213067c(u32 arg0, u32 arg1, u32 arg2)
+void Object119::func_ov015_0213067c(u32 arg0, u32 arg1, s16 arg2)
 {
-	func_0201bd60(&this->_4b8, this, arg0, arg1 + (this->_628.y - this->position.y), -0x1000, 0x10000, -0x10000, arg2, 0, 0);
+	this->_4b8.init(this, arg0, arg1 + (this->_628.y - this->position.y), -0x1000, 0x10000, -0x10000, arg2, 0);
 	this->_4b8.flags = 0x200;
-	func_0201c080(&this->_4b8);
+	this->_4b8.link();
 }
 
 void Object119::func_ov015_02130704()

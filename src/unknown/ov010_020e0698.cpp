@@ -1,14 +1,11 @@
 #include "../common.hpp"
+#include "../Bases/Goomba.hpp"
 
-
-extern "C" s32 func_ov010_020e0758();
-extern "C" void func_ov010_020e0760();
-
-extern "C" s32 func_ov010_020e0758()
+s32 Goomba::onDestroy()
 {
 	return 1;
 }
 
-extern "C" void func_ov010_020e0760()
+void Goomba::pendingDestroy()
 {
 }

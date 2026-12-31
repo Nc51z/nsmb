@@ -13,9 +13,6 @@ struct Rider {
 extern "C" {
 	void func_0201b6d4(void *, void *, Vec2_32, Vec2_32, Vec2_32, Vec2_32);
 	s32 FixedDiv(s32, s32);
-	bool func_0201bd60(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32);
-	bool func_0201c01c(void *);
-	bool func_0201c080(void *);
 	s32 func_0201da28(void *, s32, s32, s32, s32);
 	s32 func_0201da70(void *, s32, s32);
 	void func_0201dbcc(void *, s32, s32, s32, s32);
@@ -70,11 +67,11 @@ s32 Object232::onCreate()
 	this->points[3].x = this->halfWidth * 2;
 	this->points[3].y = height << 16;
 	func_0201b6d4(&this->platform, this, this->points[0], this->points[3], this->points[1], this->points[2]);
-	func_0201c080(&this->platform);
-	func_0201bd60(&this->ends[0], this, this->points[0].x, this->points[0].y, 0x3000, 0x8000, -0x8000, 0, 0, 0);
-	func_0201c080(&this->ends[0]);
-	func_0201bd60(&this->ends[1], this, this->points[3].x, this->points[3].y, 0x3000, 0x8000, -0x8000, 0, 0, 0);
-	func_0201c080(&this->ends[1]);
+	this->platform.link();
+	this->ends[0].init(this, this->points[0].x, this->points[0].y, 0x3000, 0x8000, -0x8000, 0, 0);
+	this->ends[0].link();
+	this->ends[1].init(this, this->points[3].x, this->points[3].y, 0x3000, 0x8000, -0x8000, 0, 0);
+	this->ends[1].link();
 	Vec2_32 offset;
 	func_ov054_02160118(&this->rope);
 	this->rope.state = 1;
@@ -97,9 +94,9 @@ s32 Object232::onCreate()
 
 s32 Object232::onDestroy()
 {
-	func_0201c01c(&this->platform);
-	func_0201c01c(&this->ends[0]);
-	func_0201c01c(&this->ends[1]);
+	this->platform.unlink();
+	this->ends[0].unlink();
+	this->ends[1].unlink();
 	return 1;
 }
 

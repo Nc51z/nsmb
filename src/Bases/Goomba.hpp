@@ -61,6 +61,10 @@ public:
 	bool func_ov010_020e1060(s32);
 	virtual s32 onCreate();
 	virtual void damagePlayer(ActiveCollider *, PlayerBase *);
+	virtual s32 onDestroy();
+	virtual void pendingDestroy();
+	virtual s32 onRender();
+	virtual bool onUpdate_0();
 };
 NTR_SIZE_GUARD(Goomba, 0x45c);
 

@@ -15,7 +15,6 @@ extern "C" {
 	void func_ov010_020daf10(TextureVec3 *, Vec3_32 *, Vec3_32 *, s32, u16);
 }
 
-extern "C" bool func_0201c01c(void *);
 extern "C" bool func_ov010_020daecc();
 extern u8 data_ov010_02129434;
 extern "C" bool func_ov010_020db1b4(TextureVec3 *, u32);
@@ -40,7 +39,7 @@ bool Object161::loadResources()
 
 s32 Object161::onDestroy()
 {
-	func_0201c01c(&this->rotatingPlatform);
+	this->rotatingPlatform.unlink();
 	return 1;
 }
 

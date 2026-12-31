@@ -9,7 +9,6 @@ struct UnkPoint231 {
 
 extern "C" void func_0201b88c(void *, s32, s32, s32, s32);
 extern "C" void func_0201b918(void *, void *, s32, s32, s32, s32);
-extern "C" bool func_0201c080(void *);
 extern "C" s32 func_0201da28(void *, s32, s32, s32, s32);
 extern "C" s32 func_0201da70(void *, s32, s32);
 extern "C" void func_0201dbcc(void *, s32, s32, s32, s32);
@@ -260,7 +259,7 @@ s32 Object231::onCreate()
 		this->segmentPlatform[i].flags |= 0x23;
 		this->segmentPlatform[i].unk51 = 1;
 		this->segmentPlatform[i].unk54[1] = 0xe;
-		func_0201c080(&this->segmentPlatform[i]);
+		this->segmentPlatform[i].link();
 	}
 	this->collisionType = 1;
 	return 1;

@@ -9,9 +9,6 @@ struct UnkPath_020fa77c {
 
 extern "C" {
 	void func_0204c0ac(void *);
-	bool func_0201c01c(void *);
-	bool func_0201c080(void *);
-	bool func_0201bd60(void *, void *, s32, s32, s32, s32, s32, s32, s32, Vec3_32 *);
 	UnkPath_020fa77c *func_ov010_020fa77c(u8);
 	extern Collider *data_ov109_0218c644[];
 	extern Collider *data_ov109_0218c660[];
@@ -561,8 +558,8 @@ void Object214::func_ov109_0218b01c()
 	this->position.x = center.x;
 	this->position.y = center.y;
 	this->position.z = center.z;
-	func_0201bd60(&this->rotatingPlatform, this, 0, 0, 0, width >> 1, -(width >> 1), 0, 0, NULL);
-	func_0201c080(&this->rotatingPlatform);
+	this->rotatingPlatform.init(this, 0, 0, 0, width >> 1, -(width >> 1), 0, 0);
+	this->rotatingPlatform.link();
 }
 
 bool Object214::func_ov109_0218b118(u32)
@@ -571,7 +568,7 @@ bool Object214::func_ov109_0218b118(u32)
 		this->func_ov109_0218b01c();
 		this->step++;
 	} else if (this->step == -1) {
-		func_0201c01c(&this->rotatingPlatform);
+		this->rotatingPlatform.unlink();
 	} else if (this->func_ov109_0218afe8()) {
 		this->func_ov109_0218b628(data_ov109_0218c600, 0);
 	}
@@ -777,7 +774,7 @@ void Object214_Piece::func_ov109_0218bac0()
 	position.y = this->position.y;
 	position.z = 0;
 	this->owner->setPosition(position);
-	func_0201c01c(&this->platform);
+	this->platform.unlink();
 	this->owner->setPosition(saved);
 }
 
@@ -809,11 +806,11 @@ void Object214_Piece::func_ov109_0218bc8c()
 	position.z = 0;
 	this->owner->setPosition(position);
 	Vec3_32 scale(0x1000);
-	func_0201bd60(&this->platform, this->owner, 0x8000, 0, 0, 0x8000, -0x8000, 0, 0, &scale);
+	this->platform.init(this->owner, 0x8000, 0, 0, 0x8000, -0x8000, 0, 0, &scale);
 	this->platform.unk51 = 1;
 	this->platform.flags &= ~0x40;
 	this->platform.flags |= 0x2000;
-	func_0201c080(&this->platform);
+	this->platform.link();
 	this->owner->setPosition(saved);
 }
 

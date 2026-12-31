@@ -13,11 +13,10 @@ extern "C" {
 	void func_ov010_020db118(void *, s32);
 }
 
-extern "C" bool func_0201c01c(void *);
 
 s32 Object178::onDestroy()
 {
-	func_0201c01c(&this->rotatingPlatform);
+	this->rotatingPlatform.unlink();
 	return 1;
 }
 

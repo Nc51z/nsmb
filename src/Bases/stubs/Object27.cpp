@@ -37,11 +37,9 @@ extern "C" void func_02022244(Vec3_32 *);
 extern s32 data_ov042_02151918[];
 extern "C" void func_0201b918(void *, void *, s32, s32, s32, s32);
 
-extern "C" void func_0201c080(void *);
 
 extern bool (Object27::*data_ov042_02152828)();
 
-extern "C" bool func_0201c01c(void *);
 
 bool (Object27::*data_ov042_02152828)() = &Object27::func_ov042_02149af0;
 
@@ -176,7 +174,7 @@ void Object27::damagePlayer(ActiveCollider *collider, PlayerBase *player)
 		return;
 	}
 	this->_5dc = 0x18;
-	func_0201c01c(&this->segmentPlatform);
+	this->segmentPlatform.unlink();
 }
 
 void Object27::onStomped()
@@ -185,7 +183,7 @@ void Object27::onStomped()
 	this->_42(0, 0, -0x300, 0);
 	this->activeCollider.unlink();
 	if (this->_5de != 0) {
-		func_0201c01c(&this->segmentPlatform);
+		this->segmentPlatform.unlink();
 		this->_4f4.unlink();
 	}
 	if (this->_5c8 != 0) {
@@ -199,7 +197,7 @@ void Object27::_26()
 {
 	StageEntity::_26();
 	if (this->_5de != 0) {
-		func_0201c01c(&this->segmentPlatform);
+		this->segmentPlatform.unlink();
 		this->_4f4.unlink();
 	}
 	if (this->_5c8 != 0) {
@@ -224,7 +222,7 @@ void Object27::_30()
 	Vec3_32 pos = func_02045bdc(&this->position, &this->centerOffset);
 	this->_3e4 = 1;
 	this->activeCollider.unlink();
-	func_0201c01c(&this->segmentPlatform);
+	this->segmentPlatform.unlink();
 	this->_4f4.unlink();
 	for (s32 i = 0; i < func_020202a0(); i++) {
 		PlayerBase *current = (PlayerBase *)Game::getPlayer(i);
@@ -319,7 +317,7 @@ void Object27::func_ov042_02149e8c()
 	s32 index3 = index + 3;
 	func_0201b918(&this->segmentPlatform, this, data_ov042_02151918[index], data_ov042_02151918[index1], data_ov042_02151918[index2], data_ov042_02151918[index3]);
 	this->segmentPlatform.flags = 0x200;
-	func_0201c080(&this->segmentPlatform);
+	this->segmentPlatform.link();
 	this->_5de = 1;
 }
 
@@ -575,7 +573,7 @@ bool Object27::onUpdate_0()
 			this->_5dc--;
 		}
 		if (this->_5dc == 1) {
-			func_0201c080(&this->segmentPlatform);
+			this->segmentPlatform.link();
 		}
 	}
 	this->func_ov042_0214a7dc();
@@ -610,7 +608,7 @@ s32 Object27::onDestroy()
 		data_ov000_020ca280--;
 	}
 	if (this->_5de != 0) {
-		func_0201c01c(&this->segmentPlatform);
+		this->segmentPlatform.unlink();
 		this->_4f4.unlink();
 	}
 	return 1;

@@ -33,7 +33,6 @@ static inline bool isInvincible(PlayerBase *player)
 	return player->_79c != 0 || player->_7c1 != 0;
 }
 
-extern "C" bool func_0201bd60(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32);
 
 extern "C" bool func_ov010_020f9620(void *);
 
@@ -69,8 +68,8 @@ bool Object168::onHeapCreated()
 void Object168::func_ov020_021310dc(u32 arg0)
 {
 	this->func_ov020_02131168(arg0);
-	func_0201bd60(&this->rotatingPlatform[0], this, 0x1000, 0, 0, 0, -0x8000, 0, 0, 0);
-	func_0201bd60(&this->rotatingPlatform[1], this, this->_894, 0, 0, 0x8000, 0, 0, 0, 0);
+	this->rotatingPlatform[0].init(this, 0x1000, 0, 0, 0, -0x8000, 0, 0);
+	this->rotatingPlatform[1].init(this, this->_894, 0, 0, 0x8000, 0, 0, 0);
 }
 
 void *Object168::create()

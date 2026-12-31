@@ -42,8 +42,6 @@ struct NodeRenderState {
 Vec3_32 func_02045908(Vec3_32 *);
 extern "C" void func_0200b26c(Mat4x3 *, Mat4x3 *);
 extern "C" void func_0201b918(void *, void *, s32, s32, s32, s32);
-extern "C" bool func_0201c01c(void *);
-extern "C" bool func_0201c080(void *);
 extern "C" void func_02022a7c(u32, Vec3_32 *, Direction269 *);
 extern "C" void func_0201ec30(u32);
 extern "C" u32 func_02020260(u8);
@@ -168,20 +166,20 @@ s32 Object269::onRender()
 s32 Object269::onDestroy()
 {
 	this->collider.unlink();
-	func_0201c01c(&this->_564);
-	func_0201c01c(&this->_5d4);
-	func_0201c01c(&this->_644);
+	this->_564.unlink();
+	this->_5d4.unlink();
+	this->_644.unlink();
 	return 1;
 }
 
 void Object269::func_ov089_0217eea0()
 {
 	func_0201b918(&this->_564, this, 0x18000, 0x9000, -0x18000, 0x9000);
-	func_0201c080(&this->_564);
+	this->_564.link();
 	func_0201b918(&this->_5d4, this, -0x18000, 0x9000, -0x20000, -0x4000);
-	func_0201c080(&this->_5d4);
+	this->_5d4.link();
 	func_0201b918(&this->_644, this, 0x20000, -0x4000, 0x18000, 0x9000);
-	func_0201c080(&this->_644);
+	this->_644.link();
 }
 
 void Object269::func_ov089_0217f000(Ns3dCmdFunc callback)
@@ -380,9 +378,9 @@ bool Object269::func_ov089_0217f5a4()
 				this->loadedPlayerID = this->nearPlayerID;
 				this->isLoaded = 1;
 				this->collider.unlink();
-				func_0201c01c(&this->_564);
-				func_0201c01c(&this->_5d4);
-				func_0201c01c(&this->_644);
+				this->_564.unlink();
+				this->_5d4.unlink();
+				this->_644.unlink();
 				this->func_ov089_0217f7d4(&data_ov089_0217fe58);
 			}
 		}

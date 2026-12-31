@@ -2,7 +2,6 @@
 
 extern "C" void func_0201b88c(void *, s32, s32, s32, s32);
 extern "C" void func_0201b918(void *, void *, s32, s32, s32, s32);
-extern "C" bool func_0201c080(void *);
 extern u8 data_02085b20;
 
 bool Object207::onUpdate_0()
@@ -76,7 +75,7 @@ void Object207::func_ov091_0217dec8()
 	do {
 		func_0201b918(platform, this, x, 0, x + 0x8000, 0);
 		platform->flags |= 1;
-		func_0201c080(platform);
+		platform->link();
 		platform++;
 		x += 0x8000;
 	} while (platform < end);

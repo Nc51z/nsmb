@@ -13,7 +13,6 @@ extern "C" void func_ov116_0218c7c0(void *, Vec3_32 *, Vec2_32 *, Vec2_32 *, Vec
 extern "C" void func_ov116_0218c844(void *);
 extern "C" void func_0201b88c(void *, s32, s32, s32, s32);
 extern "C" void func_0201b918(void *, void *, s32, s32, s32, s32);
-extern "C" bool func_0201c080(void *);
 extern u8 data_02085b20[];
 
 extern "C" bool func_ov116_0218cb44(void *);
@@ -329,7 +328,7 @@ void Object200::func_ov116_0218d558()
 		func_0201b918(platform, this, point[0].x, point[0].y, point[1].x, point[1].y);
 		platform->flags |= 1;
 		platform->unk54[1] = 12;
-		func_0201c080(platform);
+		platform->link();
 		platform++;
 		point++;
 	} while (platform < end);

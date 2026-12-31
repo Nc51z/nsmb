@@ -11,8 +11,6 @@ extern "C" {
 	void func_02012314(s32, s32);
 }
 
-extern "C" bool func_0201c01c(void *);
-extern "C" bool func_0201c080(void *);
 
 extern "C" bool func_ov090_0217ef50(void *, s32);
 
@@ -48,17 +46,17 @@ bool Object191::onHeapCreated()
 void Object191::func_ov090_02181ce4()
 {
 	RotatingPlatform *platforms = this->rotatingPlatform;
-	func_0201c01c(&platforms[0]);
-	func_0201c01c(&platforms[1]);
-	func_0201c01c(&platforms[2]);
+	platforms[0].unlink();
+	platforms[1].unlink();
+	platforms[2].unlink();
 }
 
 void Object191::func_ov090_02181d08()
 {
 	RotatingPlatform *platforms = this->rotatingPlatform;
-	func_0201c080(&platforms[0]);
-	func_0201c080(&platforms[1]);
-	func_0201c080(&platforms[2]);
+	platforms[0].link();
+	platforms[1].link();
+	platforms[2].link();
 }
 
 void *Object191::create()

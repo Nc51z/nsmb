@@ -42,7 +42,6 @@ static inline void addFlags(RotatingPlatform &platform, u16 flags, u16 extraFlag
 	platform.flags |= extraFlags;
 }
 
-extern "C" bool func_0201c01c(void *);
 
 extern "C" bool func_ov090_0217e9c0(void *);
 
@@ -68,9 +67,9 @@ bool Object190::onHeapCreated()
 s32 Object190::onDestroy()
 {
 	RotatingPlatform *platforms = this->rotatingPlatform;
-	func_0201c01c(&platforms[0]);
-	func_0201c01c(&platforms[1]);
-	func_0201c01c(&platforms[2]);
+	platforms[0].unlink();
+	platforms[1].unlink();
+	platforms[2].unlink();
 	return 1;
 }
 

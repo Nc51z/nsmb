@@ -65,8 +65,6 @@ extern u8 data_ov014_02132f84[];
 extern AcConfig data_ov014_02132f9c;
 extern AcConfig data_ov014_02132fb8;
 
-extern "C" bool func_0201c01c(void *);
-extern "C" bool func_0201c080(void *);
 
 void Object239::_30()
 {
@@ -107,9 +105,9 @@ void Object239::func_ov014_021321a4()
 	this->_79c = 0;
 	this->activeCollider.unlink();
 	this->_4e8.unlink();
-	func_0201c01c(&this->_5b8);
-	func_0201c01c(&this->_628);
-	func_0201c01c(&this->_698);
+	this->_5b8.unlink();
+	this->_628.unlink();
+	this->_698.unlink();
 }
 
 void Object239::func_ov014_02132204()
@@ -117,9 +115,9 @@ void Object239::func_ov014_02132204()
 	this->_79c = 1;
 	this->activeCollider.link();
 	this->_4e8.link();
-	func_0201c080(&this->_5b8);
-	func_0201c080(&this->_628);
-	func_0201c080(&this->_698);
+	this->_5b8.link();
+	this->_628.link();
+	this->_698.link();
 }
 
 void Object239::_23()
@@ -138,9 +136,9 @@ void Object239::_23()
 s32 Object239::onDestroy()
 {
 	this->_4e8.unlink();
-	func_0201c01c(&this->_5b8);
-	func_0201c01c(&this->_628);
-	func_0201c01c(&this->_698);
+	this->_5b8.unlink();
+	this->_628.unlink();
+	this->_698.unlink();
 	return 1;
 }
 
@@ -1272,7 +1270,7 @@ void Object239::func_ov014_02132afc()
 	s32 bottom = this->_718.y + 0x28000;
 	func_0201b918(&this->_698, this, right - this->position.x, top - this->position.y, left - this->position.x, bottom - this->position.y);
 	this->_698.flags = 0x200;
-	func_0201c080(&this->_698);
+	this->_698.link();
 	this->_79c = 1;
 }
 
@@ -1284,7 +1282,7 @@ void Object239::func_ov014_02132b80()
 	s32 bottom = this->_718.y + 0x28000;
 	func_0201b918(&this->_628, this, right - this->position.x, top - this->position.y, left - this->position.x, bottom - this->position.y);
 	this->_628.flags = 0x200;
-	func_0201c080(&this->_628);
+	this->_628.link();
 	this->_79c = 1;
 }
 
@@ -1295,7 +1293,7 @@ void Object239::func_ov014_02132c04()
 	s32 top = this->_718.y + 0x28000;
 	func_0201b918(&this->_5b8, this, right - this->position.x, top - this->position.y, left - this->position.x, top - this->position.y);
 	this->_5b8.flags = 0x200;
-	func_0201c080(&this->_5b8);
+	this->_5b8.link();
 	this->_79c = 1;
 }
 

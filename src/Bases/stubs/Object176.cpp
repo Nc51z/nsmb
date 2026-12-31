@@ -2,7 +2,6 @@
 
 extern u8 data_02085b20;
 
-extern "C" bool func_0201c01c(void *);
 extern "C" void func_ov010_020db118(void *);
 extern "C" void func_ov010_020daf10(void *, void *, void *, s32, s32);
 extern "C" bool func_ov010_020db1b4(void *, s32);
@@ -61,7 +60,7 @@ s32 Object176::onDestroy()
 	if (this->_4c7 == 0) {
 		return 1;
 	}
-	func_0201c01c(&this->rotatingPlatform);
+	this->rotatingPlatform.unlink();
 	this->_4c7 = 0;
 	return 0;
 }
