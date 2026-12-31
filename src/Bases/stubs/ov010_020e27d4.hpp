@@ -2,6 +2,8 @@
 #include "../StageEntity.hpp"
 #include "../../AAA.hpp"
 #include "../UnkTypes.hpp"
+#include "../Player/BlendColor.hpp"
+#include "../Player/SpinClass.hpp"
 class Unk_ov010_020e2a10 {
 public:
 	u8 _pad_000[0x34];
@@ -71,6 +73,7 @@ public:
 	void func_ov010_020e553c();
 	void func_ov010_020e58fc();
 	void func_ov010_020e59ec();
+	void func_ov010_020e5920(const Vec3_32 &);
 	void func_ov010_020e5940();
 };
 NTR_SIZE_GUARD(Unk_ov010_020e415c, 0x1d4);
@@ -87,6 +90,7 @@ public:
 	u8 _pad_0b2[0x2];
 
 	void func_ov010_020e69f4();
+	void func_ov010_020e6f0c();
 	void func_ov010_020e6f30();
 	bool func_ov010_020e7864();
 	bool func_ov010_020e7ccc();
@@ -95,3 +99,58 @@ public:
 	bool func_ov010_020e8dc8();
 };
 
+
+class Unk_ov010_02126764 {
+public:
+	virtual ~Unk_ov010_02126764();
+};
+
+class Unk_ov010_02126a84 {
+public:
+	Unk_ov010_02126a84();
+	virtual ~Unk_ov010_02126a84();
+};
+
+class Unk_ov010_02126aac : public Unk_ov010_02126a84 {
+public:
+	Model model; // 0x04
+
+	Unk_ov010_02126aac();
+};
+
+class Unk_ov010_02126ad4 : public Unk_ov010_02126a84 {
+public:
+	Model model; // 0x04
+
+	Unk_ov010_02126ad4();
+};
+
+class Unk_ov010_02126afc : public Unk_ov010_02126a84 {
+public:
+	Model model; // 0x04
+
+	Unk_ov010_02126afc();
+};
+
+class Unk_ov010_02126b24 : public Unk_ov010_02126a84 {
+public:
+	Model model; // 0x04
+
+	Unk_ov010_02126b24();
+};
+
+class Unk_ov010_02126b4c : public Unk_ov010_02126a84 {
+public:
+	Model model; // 0x04
+
+	Unk_ov010_02126b4c();
+};
+
+struct Unk_ov010_020e64dc {
+	u32 _00; // 0x00
+	Vec3_32 _04; // 0x04
+	Vec3_32 _14; // 0x14
+
+	Unk_ov010_020e64dc();
+	~Unk_ov010_020e64dc();
+};

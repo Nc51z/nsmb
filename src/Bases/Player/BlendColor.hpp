@@ -4,7 +4,7 @@
 class BlendColor
 {
       public:
-	u32 _0;
+	// 0x0: vtable
 	s16 r; // 0x4: 8 fractional bits
 	s16 g;
 	s16 b;
@@ -26,5 +26,5 @@ class BlendColor
 	u8 _pad_10[0x8];
 
 	BlendColor();
-	~BlendColor();
+	virtual ~BlendColor();
 };

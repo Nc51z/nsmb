@@ -54,7 +54,7 @@ extern "C" void func_ov010_020e3dec(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 	func_ov010_020e3e8c(data_ov010_02129484, arg0, arg1, arg2, arg3);
 }
 
-extern "C" bool func_ov010_020e4008()
+extern "C" bool func_ov010_020e4008(s32)
 {
 	return true;
 }
@@ -156,7 +156,7 @@ extern "C" bool func_ov010_020e64f0(s32 arg0)
 	return func_ov010_020e65cc(data_ov010_0212a420, arg0);
 }
 
-extern "C" bool func_ov010_020e6834()
+extern "C" bool func_ov010_020e6834(s32)
 {
 	return true;
 }
@@ -402,4 +402,109 @@ extern "C" void func_ov010_020e58e0(void *a0)
 {
 	Unk_020e58e0 *p = (Unk_020e58e0 *)a0;
 	p->_0a0 = ((Unk_020e58e0_2 *)Game::getPlayer(p->_0af))->_2be;
+}
+
+Unk_ov010_02126764::~Unk_ov010_02126764()
+{
+}
+
+extern "C" bool func_ov010_020e3a3c(Unk_ov010_020e2a10 *);
+
+bool Unk_ov010_020e2a10::func_ov010_020e3488()
+{
+	func_02022b64(0xac, (Vec3_32 *)((u8 *)this + 0xc));
+	func_02022b64(0xad, (Vec3_32 *)((u8 *)this + 0xc));
+	return func_ov010_020e3a3c(this);
+}
+
+extern "C" void func_ov010_020e3e6c()
+{
+	func_ov010_020e4008(data_ov010_02129484);
+}
+
+extern u8 data_ov010_0212955c[];
+extern u8 data_ov010_0212989c[];
+extern "C" void __cxa_vec_cleanup(void *, s32, s32, void (*)(void *));
+extern "C" void _ZN15PlatformManagerD1Ev(void *);
+extern "C" void _ZN16CollisionManagerD1Ev(void *);
+
+extern "C" void func_ov010_020e4114()
+{
+	__cxa_vec_cleanup(data_ov010_0212955c, 0x10, 0x34, _ZN15PlatformManagerD1Ev);
+}
+
+extern "C" void func_ov010_020e4138()
+{
+	__cxa_vec_cleanup(data_ov010_0212989c, 0x10, 0xb8, _ZN16CollisionManagerD1Ev);
+}
+
+void Unk_ov010_020e415c::func_ov010_020e5920(const Vec3_32 &arg0)
+{
+	Nitro::Math_AddVec3_32s((Vec3_32 *)((u8 *)this + 0x2c), (const Vec3_32s *)&arg0.x, (Vec3_32 *)((u8 *)this + 0x2c));
+}
+
+void Unk_ov010_020e415c::func_ov010_020e5940()
+{
+	Nitro::Math_AddVec3_32s((Vec3_32 *)((u8 *)this + 0x2c), (Vec3_32s *)&this->_040, (Vec3_32 *)((u8 *)this + 0x2c));
+}
+
+Unk_ov010_020e64dc::~Unk_ov010_020e64dc()
+{
+}
+
+Unk_ov010_020e64dc::Unk_ov010_020e64dc()
+{
+}
+
+extern "C" bool func_ov010_020e6710(s32);
+
+void func_ov010_020e6524()
+{
+	func_ov010_020e6710(data_ov010_0212a420);
+}
+
+extern "C" void func_ov010_020e65b4()
+{
+	func_ov010_020e6834(data_ov010_0212a420);
+}
+
+Unk_ov010_02126a84::~Unk_ov010_02126a84()
+{
+}
+
+Unk_ov010_02126a84::Unk_ov010_02126a84()
+{
+}
+
+void Unk_ov010_020e69f4::func_ov010_020e6f0c()
+{
+	Nitro::Math_AddVec3_32s((Vec3_32 *)((u8 *)this + 0x2c), (Vec3_32s *)((u8 *)this + 0x40), (Vec3_32 *)((u8 *)this + 0x2c));
+}
+
+Unk_ov010_02126aac::Unk_ov010_02126aac()
+{
+}
+
+Unk_ov010_02126ad4::Unk_ov010_02126ad4()
+{
+}
+
+Unk_ov010_02126afc::Unk_ov010_02126afc()
+{
+}
+
+Unk_ov010_02126b24::Unk_ov010_02126b24()
+{
+}
+
+Unk_ov010_02126b4c::Unk_ov010_02126b4c()
+{
+}
+
+BlendColor::~BlendColor()
+{
+}
+
+SpinClass::~SpinClass()
+{
 }
