@@ -320,6 +320,40 @@ extern "C" void func_0204e52c(u32);
 extern "C" void func_ov130_02123768();
 extern Data_save save;
 
+class StageEntity {
+public:
+	void assignView(Vec3_32 *);
+};
+
+class PlayerBase {
+public:
+	void func_ov011_0212b384(s16);
+};
+
+// Object with a virtual table, only used to call its slots
+struct Unk_0208b5d8 {
+	virtual void v00();
+	virtual void v01();
+	virtual void v02();
+};
+
+extern u32 _ZTV6dFader[];
+extern u32 _ZTV11dFaderColor[];
+extern u32 _ZTV16dFaderBrightness[];
+extern u8 data_02026cc8[][4];
+extern u8 data_02026cd4[][4];
+extern u16 data_0208b59c;
+extern u16 data_0208b5a0;
+extern u16 data_0208b5a8;
+extern u16 data_0208b5cc;
+extern Unk_0208b5d8 *data_0208b5d8;
+extern Unk_0208b5d8 *data_0208b5dc;
+extern Unk_0208b5d8 *data_0208b5e0;
+extern Unk_0208b5d8 *data_0208b5e4;
+extern "C" void func_ov127_02098994(s32 *, s32);
+extern "C" void *func_02023a5c(void *);
+extern "C" void *_ZN18Unk_ov001_020cd098D1Ev(void *);
+
 void Actor::setPosX(u32 a0)
 {
 	this->_060 = a0;
@@ -335,9 +369,19 @@ extern "C" void func_0202000c(u32 a0)
 	data_0208b338 = a0;
 }
 
+extern "C" s32 func_0202001c()
+{
+	return data_0208b338;
+}
+
 extern "C" void func_0202002c(u32 a0)
 {
 	data_0208b34c = a0;
+}
+
+extern "C" s32 func_0202003c()
+{
+	return data_0208b34c;
 }
 
 extern "C" void func_0202004c(Vec3_32 *a0)
@@ -350,6 +394,11 @@ extern "C" void func_02020068(s32 a0, s32 a1, s32 a2)
 	data_0208b3b0._000 = a0;
 	data_0208b3b0._004 = a1;
 	data_0208b3b0._008 = a2;
+}
+
+extern "C" void func_02020080(Vec3_32 *a0)
+{
+	func_0202009c(((Unk_0202004c *)a0)->_004, ((Unk_0202004c *)a0)->_008, ((Unk_0202004c *)a0)->_00c);
 }
 
 extern "C" void func_0202009c(s32 a0, s32 a1, s32 a2)
@@ -402,6 +451,16 @@ extern "C" s32 func_02020178(s8 a0)
 extern "C" void func_0202018c(s32 a0, s32 a1)
 {
 	data_0208b350[a0] = a1;
+}
+
+extern "C" void func_020201a0(s16 a0)
+{
+	((PlayerBase *)Game::getPlayer(a0))->func_ov011_0212b384(a0);
+}
+
+extern "C" s32 func_020201b8(s32 a0)
+{
+	return data_0208b324[a0];
 }
 
 void func_020201c8(s32 a0, s32 a1)
@@ -790,6 +849,18 @@ extern "C" s32 func_0202308c(s32 a0)
 	return value;
 }
 
+extern "C" void func_020232bc(StageEntity *a0, Vec3_32 *a1)
+{
+	a0->assignView(a1);
+}
+
+extern "C" s32 func_020232c8(s32 a0)
+{
+	s32 result;
+	func_ov127_02098994(&result, a0);
+	return result;
+}
+
 extern "C" s32 func_020232e8()
 {
 	return (s32)data_0208b524;
@@ -851,10 +922,77 @@ extern "C" void func_02023868(s32 a0)
 }
 
 #pragma thumb on
+extern "C" void *_ZN12Unk_0208b658D2Ev(void *self)
+{
+	*(u32 **)self = _ZTV11dFaderColor;
+	func_02023a5c(self);
+	return self;
+}
+
+extern "C" void *func_02023904(void *self)
+{
+	*(u32 **)self = _ZTV11dFaderColor;
+	func_02023a5c(self);
+	operator delete(self);
+	return self;
+}
+
+extern "C" void *func_02023920(void *self)
+{
+	*(u32 **)self = _ZTV11dFaderColor;
+	func_02023a5c(self);
+	return self;
+}
+#pragma thumb off
+
+#pragma thumb on
 extern "C" void func_02023954(void *a0)
 {
 	Unk_02023954 *p = (Unk_02023954 *)a0;
 	p->_004 = 0;
+}
+#pragma thumb off
+
+#pragma thumb on
+extern "C" void *func_02023a5c(void *self)
+{
+	*(u32 **)self = _ZTV16dFaderBrightness;
+	_ZN18Unk_ov001_020cd098D1Ev(self);
+	return self;
+}
+
+extern "C" void *func_02023a70(void *self)
+{
+	*(u32 **)self = _ZTV16dFaderBrightness;
+	_ZN18Unk_ov001_020cd098D1Ev(self);
+	operator delete(self);
+	return self;
+}
+
+extern "C" void *func_02023a8c(void *self)
+{
+	*(u32 **)self = _ZTV16dFaderBrightness;
+	_ZN18Unk_ov001_020cd098D1Ev(self);
+	return self;
+}
+
+extern "C" void *_ZN18Unk_ov001_020cd098D1Ev(void *self)
+{
+	*(u32 **)self = _ZTV6dFader;
+	return self;
+}
+
+extern "C" void *func_02023aac(void *self)
+{
+	*(u32 **)self = _ZTV6dFader;
+	operator delete(self);
+	return self;
+}
+
+extern "C" void *func_02023ac0(void *self)
+{
+	*(u32 **)self = _ZTV6dFader;
+	return self;
 }
 #pragma thumb off
 
@@ -884,6 +1022,16 @@ extern "C" s32 func_02023ad8()
 {
 	return 1;
 }
+#pragma thumb off
+
+#pragma thumb on
+extern "C" void func_02023e50()
+{
+	if (data_0208b5e4 != 0) {
+		data_0208b5e4->v01();
+	}
+}
+
 #pragma thumb off
 
 extern "C" void func_02023f04(s32 a0)
@@ -920,6 +1068,18 @@ extern "C" void func_020246f4()
 {
 	func_020103bc((s32)(void *)func_02024620, (s32)(void *)func_0202411c, (s32)(void *)func_02024650);
 }
+
+#pragma thumb on
+extern "C" u8 func_020247a8(s32 a0, s32 a1)
+{
+	return *(&data_02026cd4[0][a1] + a0 * 4);
+}
+
+extern "C" u8 func_020247b8(s32 a0, s32 a1)
+{
+	return *(&data_02026cc8[0][a1] + a0 * 4);
+}
+#pragma thumb off
 
 namespace FS {
 s32 loadExtFile(u32);
@@ -1084,6 +1244,36 @@ extern u16 data_0208b5c8;
 extern "C" void func_02023b30(s32, s32);
 
 #pragma thumb on
+extern "C" void func_02023adc()
+{
+	if (data_0208b5e0 != 0) {
+		data_0208b5e0->v02();
+	}
+}
+
+#pragma thumb off
+
+#pragma thumb on
+extern "C" void func_02023af8()
+{
+	if (data_0208b5dc != 0) {
+		data_0208b5dc->v02();
+	}
+}
+
+#pragma thumb off
+
+#pragma thumb on
+extern "C" void func_02023b14()
+{
+	if (data_0208b5d8 != 0) {
+		data_0208b5d8->v02();
+	}
+}
+
+#pragma thumb off
+
+#pragma thumb on
 extern "C" void func_02023b30(s32 a0, s32 a1)
 {
 	data_0208b5b0 = a0;
@@ -1106,6 +1296,15 @@ extern "C" void func_02023b44(s32 a0, s32 a1)
 extern u16 data_0208b598;
 extern u16 data_0208b5b4;
 extern "C" void func_02023b6c(s32, s32);
+
+#pragma thumb on
+void func_02023b58(u32 a0, u32 a1)
+{
+	data_0208b59c = a0;
+	data_0208b5a0 = a1;
+}
+
+#pragma thumb off
 
 #pragma thumb on
 extern "C" void func_02023b6c(s32 a0, s32 a1)
@@ -1142,6 +1341,15 @@ extern "C" void func_02023b94(s32 a0, s32 a1)
 extern u16 data_0208b5d0;
 extern u16 data_0208b5d4;
 extern "C" void func_02023bbc(s32, s32);
+
+#pragma thumb on
+void func_02023ba8(u32 a0, u32 a1)
+{
+	data_0208b5cc = a0;
+	data_0208b5a8 = a1;
+}
+
+#pragma thumb off
 
 #pragma thumb on
 extern "C" void func_02023bbc(s32 a0, s32 a1)

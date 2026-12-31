@@ -1801,9 +1801,9 @@ ParticleController::vtable kind:data(any) addr:0x0203cfbc
 ParticleControllerLiquid::vtable kind:data(any) addr:0x0203cfcc
 ParticleControllerBase::vtable kind:data(any) addr:0x0203cfdc
 data_0203cfe4 kind:data(any) addr:0x0203cfe4
-dFaderColor::vtable kind:data(any) addr:0x0203cff4
-dFaderBrightness::vtable kind:data(any) addr:0x0203d024
-dFader::vtable kind:data(any) addr:0x0203d054
+_ZTV11dFaderColor kind:data(any) addr:0x0203cff4
+_ZTV16dFaderBrightness kind:data(any) addr:0x0203d024
+_ZTV6dFader kind:data(any) addr:0x0203d054
 data_0203d07c kind:data(any) addr:0x0203d07c
 data_0203d088 kind:data(any) addr:0x0203d088
 data_0203d098 kind:data(any) addr:0x0203d098
