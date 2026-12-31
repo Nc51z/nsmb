@@ -1,4 +1,6 @@
 #include "../common.hpp"
+#include "../Minigame/Unk_0203ab7c.hpp"
+#include "../system/SlotHandle.hpp"
 
 class OptionSave;
 class Save;
@@ -91,6 +93,32 @@ struct Unk_02013064 {
 	s32 _00c; // 0x00c
 };
 
+struct Unk_02012a20 {
+	u8 _pad_000[0x18];
+	s32 _018; // 0x018
+	s32 _01c; // 0x01c
+	s32 _020; // 0x020
+	u8 _pad_024[0x4];
+	s32 _028; // 0x028
+};
+
+class WifiShitClass {
+public:
+	WifiShitClass();
+	virtual ~WifiShitClass();
+
+	void func_0201190c();
+};
+
+class WifiConsoleSettings {
+public:
+	u8 _pad_004[0x12];
+	u8 _016; // 0x016
+
+	WifiConsoleSettings();
+	virtual ~WifiConsoleSettings();
+};
+
 void func_02011b64();
 void func_02011c34(u32);
 void func_02011d40();
@@ -170,6 +198,21 @@ extern s32 data_02088bd4;
 extern s32 data_02088bd8;
 extern Data_0208b168 data_0208b168;
 extern s32 data_ov000_020cad40;
+extern u8 data_02088a4c;
+extern u8 data_02088a94[];
+extern s32 data_02088858;
+extern u16 data_0203ae6c;
+namespace Wifi { s32 func_02001270(); }
+extern "C" s32 func_02010af0();
+extern "C" s32 func_0200f6b0();
+extern "C" void func_02010fd4(s32, u8);
+extern "C" void func_02010fe4(s32, s32);
+extern "C" s32 func_02011010(s32);
+extern "C" s32 func_02011058();
+extern "C" bool func_02011238(s32, u8);
+extern "C" bool func_02011328(s32);
+extern "C" u8 func_02012a58();
+extern "C" u8 func_02012a78(s32, u8);
 extern "C" void func_02008cd8(s32, s32, s32);
 extern "C" void func_0200c600(const void *, s32, s32, u32, u32, u32, const Vec2_32 *, u32, const s16 *, u32);
 extern "C" void func_0200e33c(s32);
@@ -286,6 +329,14 @@ extern "C" void func_0200e510()
 {
 }
 
+Unk_0203ab7c::~Unk_0203ab7c()
+{
+}
+
+Unk_0203ab7c::Unk_0203ab7c()
+{
+}
+
 extern "C" void func_0200e564()
 {
 	if (data_020887e0 == 0) {
@@ -315,6 +366,11 @@ extern "C" s32 func_0200e660(s32 a0)
 	return MB_IsMultiBootChild() != 0 ? 1 : 0;
 }
 
+extern "C" s32 func_0200e73c()
+{
+	return func_02011058();
+}
+
 extern "C" void func_0200e748()
 {
 	func_02044308(data_02088a68, data_02088840);
@@ -326,6 +382,11 @@ extern "C" void func_0200e748()
 extern "C" void func_0200e798()
 {
 	func_0200eb00(0x2a, 0);
+}
+
+extern "C" bool func_0200e7ac(s32 a0)
+{
+	return func_02011328(a0);
 }
 
 extern "C" void func_0200e7b8(s32 a0)
@@ -469,9 +530,71 @@ extern "C" void func_0201097c(s32 a0, s32 a1)
 	func_0200c600(&data_0203abb0, 2, 0xae, 0x10, 0, 0, NULL, 0, NULL, 0);
 }
 
+extern "C" s32 func_02010a3c()
+{
+	data_02088858 = func_02010af0();
+	return func_0200f6b0();
+}
+
+extern "C" s32 func_02010a60()
+{
+	data_02088858 = func_02010af0();
+	return Wifi::func_02001270();
+}
+
 extern "C" void func_02010a84()
 {
 	func_020103bc((s32)(void *)func_02010964, (s32)(void *)func_02017560, (s32)(void *)func_0201097c);
+}
+
+WifiConsoleSettings::WifiConsoleSettings()
+{
+	this->_016 = 0;
+}
+
+SlotHandle::~SlotHandle()
+{
+	func_02010fe4(this->slot, 1);
+}
+
+SlotHandle::SlotHandle()
+{
+	this->slot = func_02011010(1);
+	func_02010fd4(this->slot, 0);
+}
+
+extern "C" void func_02010e40(s32 a0)
+{
+	data_0203ae6c &= ~(1 << a0);
+}
+
+extern "C" void func_02010fd4(s32 a0, u8 a1)
+{
+	data_02088a94[a0] = a1;
+}
+
+extern "C" bool func_02011328(s32 a0)
+{
+	return func_02011238(0x29, 1 << a0);
+}
+
+extern "C" void func_02011344(s32 a0)
+{
+	data_02088a4c &= ~(1 << a0);
+}
+
+extern "C" void func_02011364(s32 a0)
+{
+	data_02088a4c |= 1 << a0;
+}
+
+WifiShitClass::~WifiShitClass()
+{
+}
+
+WifiShitClass::WifiShitClass()
+{
+	this->func_0201190c();
 }
 
 extern "C" void func_02011988()
@@ -685,6 +808,11 @@ extern "C" s32 func_0201289c(s32 a0)
 	return func_0204c568((void *)a0, 0xf4, 0) == 0 ? 1 : 0;
 }
 
+extern "C" void func_020128c4(void *a0)
+{
+	func_0204c114(a0, 0xf4, 0);
+}
+
 extern "C" void func_020128d8(void *a0)
 {
 	Unk_020128d8 *p = (Unk_020128d8 *)a0;
@@ -695,6 +823,34 @@ extern "C" void func_020128d8(void *a0)
 s32 func_02012934(u32)
 {
 	return 9;
+}
+
+extern "C" s32 func_02012a20()
+{
+	s32 value = ((Unk_02012a20 *)save)->_018 - ((Unk_02012a20 *)save)->_01c;
+	return value < 0 ? 0 : value;
+}
+
+extern "C" bool func_02012a3c(s32 a0)
+{
+	return func_02012a58() & (1 << a0);
+}
+
+extern "C" u8 func_02012a58()
+{
+	return func_02012a78(((Unk_02012a20 *)save)->_020, ((Unk_02012a20 *)save)->_028);
+}
+
+extern "C" u8 func_02012a78(s32 a0, u8 a1)
+{
+	u8 (*t)[25] = (u8 (*)[25])&save[0x38]; // 0x070
+	return t[a0][a1] & 7;
+}
+
+extern "C" void func_02012a98(s32 a0, s32 a1, s32 a2)
+{
+	u8 (*t)[25] = (u8 (*)[25])&save[0x38]; // 0x070
+	t[a0][a1] |= a2 & 7;
 }
 
 void func_02012d6c(u32, Save *)
@@ -736,6 +892,12 @@ extern "C" void func_02013064(void *a0)
 	Nitro::func_02066fe8(a0, 0, 0x14);
 	p->_000 = 0x30303033;
 	p->_00c = 1;
+}
+
+extern "C" BOOL func_02013090()
+{
+	func_02013064(&save[0x19e]); // 0x33c
+	return func_0201301c(&save[0x19e]);
 }
 
 extern "C" void Save_clearLoadedSaves()

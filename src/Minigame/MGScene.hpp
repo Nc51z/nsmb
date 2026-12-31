@@ -1,15 +1,7 @@
 #pragma once
 #include "../Bases/Object.hpp"
 #include "MGFader.hpp"
-
-class Unk_0203ab7c {
-public:
-	u32 _04; // 0x04
-
-	Unk_0203ab7c();
-	virtual ~Unk_0203ab7c();
-	virtual void virt_02();
-};
+#include "Unk_0203ab7c.hpp"
 
 class Unk_0203d2bc : public Unk_0203ab7c {
 public:
