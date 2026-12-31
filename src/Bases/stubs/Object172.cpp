@@ -38,9 +38,6 @@ static inline void drawRope(Object172Rope *rope, s32 x, s32 y, s32 z, s32 length
 	*(volatile u32 *)0x4000448 = 1;
 }
 
-// 0x0218ad60
-ActorProfile Object172_Profile = { Object172::create, 172, 211, Object172::loadResources };
-
 void *Object172::create()
 {
 	return new Object172();
@@ -238,6 +235,9 @@ bool Object172::func_ov106_0218a3c0(u32)
 	}
 	return true;
 }
+
+// 0x0218ad60
+ActorProfile Object172_Profile = { Object172::create, 172, 211, Object172::loadResources };
 
 bool Object172::func_ov106_0218a2c4(u32)
 {

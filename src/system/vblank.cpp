@@ -14,10 +14,10 @@ namespace Nitro {
 namespace System {
 
 #pragma section autobss_3 begin
-	IrqFunction userVBlankFunction;
 	s32 minigamesVBlankCounter;
-	ThreadQueue systemThreadQueue;
+	IrqFunction userVBlankFunction;
 	ThreadQueue gameThreadQueue;
+	ThreadQueue systemThreadQueue;
 	VBlankBGInfo subBGInfo;
 #pragma section autobss_3 end
 

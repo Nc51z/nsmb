@@ -24,9 +24,6 @@ static inline bool isPlayer(StageActor *actor)
 	return actor->actorType == 1;
 }
 
-// 0x021875b0
-ActorProfile Object235_Profile = { Object235::create, 235, 198, Object235::loadResources };
-
 static inline s32 fixedMul(s64 a, s32 b)
 {
 	return (s32)((a * b + 0x800) >> 12);
@@ -195,6 +192,9 @@ bool Object235::rest(u32)
 	}
 	return true;
 }
+
+// 0x021875b0
+ActorProfile Object235_Profile = { Object235::create, 235, 198, Object235::loadResources };
 
 bool Object235::blow(u32)
 {

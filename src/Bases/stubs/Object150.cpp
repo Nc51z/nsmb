@@ -7,9 +7,6 @@ extern s32 data_ov058_02173630[];
 extern "C" s16 func_02043b6c(s32, s32);
 extern "C" bool func_020433f8(s16 *, s32, s32);
 
-// 0x02173680
-ActorProfile Object150_Profile = { Object150::create, 150, 174, Object150::loadResources };
-
 void *Object150::create()
 {
 	return new Object150();
@@ -153,6 +150,9 @@ bool Object150::func_ov058_02172b4c()
 	}
 	return true;
 }
+
+// 0x02173680
+ActorProfile Object150_Profile = { Object150::create, 150, 174, Object150::loadResources };
 
 bool Object150::loadResources()
 {

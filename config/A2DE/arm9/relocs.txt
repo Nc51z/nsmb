@@ -3769,14 +3769,14 @@ from:0x0201fd50 kind:arm_call to:0x0207e138 module:autoload(2)
 from:0x0201fd8c kind:arm_call to:0x0207e138 module:autoload(2)
 from:0x0201fee0 kind:arm_call to:0x0207e138 module:autoload(2)
 from:0x0201ff30 kind:arm_call to:0x020a0d9c module:overlay(0)
-from:0x0201ff3c kind:load to:0x0203cf30 module:main
+from:0x0201ff3c kind:load to:0x0203cf28 add:0x8 module:main
 from:0x0201ff50 kind:arm_call to:0x020a0d9c module:overlay(0)
 from:0x0201ff58 kind:arm_call to:0x0204cc7c module:autoload(2)
-from:0x0201ff64 kind:load to:0x0203cf30 module:main
+from:0x0201ff64 kind:load to:0x0203cf28 add:0x8 module:main
 from:0x0201ff88 kind:arm_call to:0x020a0cac module:overlay(0)
 from:0x0201ffc0 kind:load to:0x0208b320 module:autoload(3)
 from:0x0201ffcc kind:arm_call to:0x020a0edc module:overlay(0)
-from:0x02020008 kind:load to:0x0203cf30 module:main
+from:0x02020008 kind:load to:0x0203cf28 add:0x8 module:main
 from:0x02020018 kind:load to:0x0208b338 module:autoload(3)
 from:0x02020028 kind:load to:0x0208b338 module:autoload(3)
 from:0x02020038 kind:load to:0x0208b34c module:autoload(3)
