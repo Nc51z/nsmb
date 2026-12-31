@@ -143,6 +143,23 @@ s32 load(s32);
 
 class Fader {
 public:
+	u8 mask[0x5a4]; // 0x000, FadeMask
+	s32 targetBrightness; // 0x5a4
+	u32 fadingMode; // 0x5a8
+	s32 brightnessFactor[2]; // 0x5ac
+	s32 brightnessIncrement[2]; // 0x5b4
+	u8 fadingTarget[2]; // 0x5bc
+	u8 fadingState[2]; // 0x5be
+
+	static Fader *current;
+
+	Fader();
+	void step();
+	bool isComplete();
+	void func_02007b90();
+	void func_02007bb4();
+	void func_02007bfc();
+	void func_02007c44();
 	s32 func_02007c68();
 	void func_02007cf8(u32, u32);
 	s32 func_02007df0(u32);
@@ -196,8 +213,8 @@ extern "C" void __stub();
 extern s32 currentHeap;
 extern s32 currentHeapLength;
 extern u16 data_02026290[];
-extern u8 data_020262d0[];
-extern u8 data_020262dc[];
+extern u32 data_020262d0[];
+extern u32 data_020262dc[];
 extern s32 data_02039968;
 extern s32 data_02039970[];
 extern u8 data_0203a280[];
@@ -258,8 +275,8 @@ extern "C" s32 func_02008648(s32, s32);
 extern "C" void func_02008670(s32);
 extern "C" void func_020087e0(s32);
 extern "C" s32 func_02008800(s32);
-extern "C" void func_02008810(s32, s32);
-extern "C" void func_02008828(s32, s32);
+extern "C" s32 func_02008810(s32, s32);
+extern "C" s32 func_02008828(s32, s32);
 extern "C" s32 func_02008934(s32, s32);
 extern "C" void func_02008970();
 extern "C" void func_02008980();
@@ -267,8 +284,8 @@ extern "C" void func_02008990(s32);
 extern "C" s32 func_02008d80(void *, s32, s32);
 extern "C" s32 func_02008e00(s32);
 extern "C" void func_02008ff4();
-extern "C" void func_020090d0(void *);
-extern "C" void func_02009134(void *, s32, s32);
+extern "C" void func_020090d0(u32 *);
+extern "C" s32 func_02009134(u32 *, s32, s32);
 extern "C" s32 func_02009190(s32, s32);
 extern "C" s32 func_020091a4(s32, s32, s32);
 extern "C" void func_02009288(s32, s32);
@@ -547,9 +564,9 @@ void FS::loadExtFile(u32 a0)
 	func_02008810(a0, 1);
 }
 
-extern "C" void func_02008810(s32 a0, s32 a1)
+extern "C" s32 func_02008810(s32 a0, s32 a1)
 {
-	func_02008828(FS::calcFileID(a0), a1);
+	return func_02008828(FS::calcFileID(a0), a1);
 }
 
 extern "C" void func_02008970()
@@ -919,4 +936,403 @@ extern "C" s32 func_0200aca0(s32);
 extern "C" s32 func_0200aca0(s32 a0)
 {
 	return -(Game::cameraY[a0] + (Game::cameraZoomY[a0] >> 1));
+}
+
+class Vec3_32 {
+public:
+	s32 x; // 0x004
+	s32 y; // 0x008
+	s32 z; // 0x00c
+
+	inline Vec3_32() {}
+	virtual inline ~Vec3_32() {}
+};
+
+class Unk_0200ac90 {
+public:
+	Vec3_32 _000; // 0x000
+	u32 _010[7]; // 0x010
+
+	Unk_0200ac90();
+	~Unk_0200ac90();
+};
+
+struct FileID {
+	s32 archive; // 0x000
+	s32 id; // 0x004
+};
+
+struct Unk_02008e54 {
+	u8 _000[0x4c]; // 0x000
+};
+
+struct Unk_0200b288 {
+	s32 _000; // 0x000
+	s32 _004; // 0x004
+	s32 _008; // 0x008
+};
+
+struct Unk_0200b8a4 {
+	s32 _000; // 0x000
+	s32 _004; // 0x004
+	s32 _008; // 0x008
+	s32 _00c; // 0x00c
+};
+
+class Unk_02009d30 {
+public:
+	virtual void func_00();
+	u8 _004[0x14]; // 0x004
+};
+
+struct Unk_0200a358 {
+	void *vtable; // 0x000
+	u8 _004[0x2]; // 0x004
+	u16 _006; // 0x006
+	u16 _008; // 0x008
+	u8 _00a; // 0x00a
+	u8 _00b; // 0x00b
+	s32 _00c; // 0x00c
+	s32 _010; // 0x010
+	s32 _014; // 0x014
+};
+
+struct LoadedOverlay {
+	s32 id; // 0x000
+	s32 _004; // 0x004
+	s32 _008; // 0x008
+	s32 _00c; // 0x00c
+};
+
+struct Unk_02009a98 {
+	u8 _pad_000[0xc];
+	u32 size; // 0x00c
+};
+
+struct Unk_020090f8 {
+	void *_000; // 0x000
+	s32 _004; // 0x004
+	u8 _008[0x10]; // 0x008
+};
+
+struct Unk_02007238 {
+	s32 _000[12]; // 0x000
+};
+
+namespace App {
+extern u8 frameLength;
+}
+
+namespace Nitro {
+void Reset();
+void Math_func_01ffbf80(void *, s32);
+}
+
+namespace FS {
+u16 GetFileId(s32);
+}
+
+extern u32 data_0203996c;
+extern u8 data_02085adc[];
+extern u32 data_02085b18;
+extern Unk_02007238 data_02085b20;
+extern s32 data_02085b50;
+extern void (*data_0208b690)(s32);
+extern void (*data_0203a390[])(s32, s32);
+extern u8 data_0203a2a0[];
+extern u8 data_0203ab60[];
+extern LoadedOverlay LoadedOverlays[];
+extern Unk_020090f8 data_0203a6c0[];
+extern u8 *_CurrentWindow;
+void func_ov009_020cc5f8(u8 *);
+extern "C" void func_02014170(void *);
+extern "C" s32 func_0206a478(void *, FileID);
+extern "C" void func_02008e54(void *, s32);
+extern "C" void func_02008d14(FileID, s32, s32);
+extern "C" void func_0200b2ac(void *, s32, s32, s32);
+extern "C" void MI_CpuCopy8(const void *, void *, u32);
+extern "C" s32 func_020088fc(s32, void *, s32);
+
+Unk_0200ac90::Unk_0200ac90()
+{
+}
+
+Unk_0200ac90::~Unk_0200ac90()
+{
+}
+
+s32 FS::getDecompressedSize(void *a0)
+{
+	return *(u32 *)a0 >> 8;
+}
+
+extern "C" s32 func_02008800(s32 a0)
+{
+	return func_02008810(a0, 0);
+}
+
+extern "C" s32 func_02008934(s32 a0, s32 a1)
+{
+	return func_020088fc(a0, (void *)a1, -1);
+}
+
+extern "C" void func_0200984c()
+{
+	data_0208b690 = func_0200981c;
+}
+
+void func_02006674(u32 a0)
+{
+	data_0203996c = a0;
+	App::frameLength = a0;
+}
+
+extern "C" s32 func_02009800()
+{
+	return func_02009134(data_020262dc, 0, 0);
+}
+
+extern "C" void func_0200b26c(s32 *a0, s32 *a1)
+{
+	for (s32 i = 0; i < 9; i++) {
+		a1[i] = a0[i];
+	}
+}
+
+void Fader::func_02007b90()
+{
+	for (s32 i = 0; i < 2; i++) {
+		this->fadingState[i] |= 0x28;
+	}
+}
+
+void Fader::func_02007bb4()
+{
+	for (s32 i = 0; i < 2; i++) {
+		this->fadingState[i] |= 5;
+	}
+}
+
+void Fader::func_02007bfc()
+{
+	for (s32 i = 0; i < 2; i++) {
+		this->fadingTarget[i] |= 2;
+	}
+}
+
+void Fader::func_02007c44()
+{
+	for (s32 i = 0; i < 2; i++) {
+		this->fadingTarget[i] |= 1;
+	}
+}
+
+extern "C" void func_02006918()
+{
+	u8 *p = data_02085adc;
+	for (s32 i = 0; i < 8; i++) {
+		*p++ = 0;
+	}
+}
+
+extern "C" u32 func_02009acc(s32 a0)
+{
+	u32 header;
+	func_020088fc(a0, &header, 4);
+	return header >> 8;
+}
+
+extern "C" void func_0200b288(void *a0, Unk_0200b288 *a1, s32 a2)
+{
+	func_0200b2ac(a0, a1->_004, a1->_008, a2);
+}
+
+extern "C" void func_0200b8a4(Unk_0200b8a4 *a0, Unk_0200b8a4 *a1)
+{
+	a1->_000 = a0->_000;
+	a1->_004 = a0->_004;
+	a1->_008 = a0->_008;
+	a1->_00c = a0->_00c;
+}
+
+u16 FS::GetFileId(s32 a0)
+{
+	FileID id;
+	func_02008648((s32)&id, a0);
+	return id.id;
+}
+
+extern "C" FileID func_02008e2c(s32 a0)
+{
+	FileID id;
+	id.id = a0;
+	id.archive = data_02085d08;
+	return id;
+}
+
+extern "C" void func_020090d0(u32 *a0)
+{
+	for (; *a0 != 0x2f; a0++) {
+		func_020090f8(*a0);
+	}
+}
+
+void GFX::UnknownStep()
+{
+	if (data_02085b18 != 0) {
+		((void (*)())data_02085b18)();
+	}
+}
+
+void GFX::resetWindows()
+{
+	if (_CurrentWindow != 0) {
+		func_ov009_020cc5f8(_CurrentWindow);
+	}
+}
+
+void GFX::FaderStep()
+{
+	if (Fader::current != 0) {
+		Fader::current->step();
+	}
+}
+
+extern "C" void func_02008944(s32 a0, s32 a1)
+{
+	data_0203a390[data_02085cfc](a0, a1);
+}
+
+Fader::Fader()
+{
+	func_02014170(this);
+	for (s32 i = 0; i < 2; i++) {
+		this->fadingTarget[i] = 3;
+	}
+}
+
+extern "C" void func_0200a358(Unk_0200a358 *a0)
+{
+	a0->vtable = data_0203ab60;
+	a0->_006 = 0;
+	a0->_008 = 0xffff;
+	a0->_00a = 0;
+	a0->_010 = 0;
+	a0->_014 = 0;
+}
+
+void FS::Overlays::init()
+{
+	for (u32 i = 0; i < 16; i++) {
+		LoadedOverlays[i].id = -1;
+		LoadedOverlays[i]._004 = 0;
+		LoadedOverlays[i]._008 = 0;
+	}
+}
+
+extern "C" void func_02009a98(s32 a0, s32 a1)
+{
+	s32 file = FS::Cache::getFile(a0);
+	if (file != 0) {
+		MI_CpuCopy8((void *)file, (void *)(a1 + 0x6400000), ((Unk_02009a98 *)func_02009cd4(a0))->size);
+	}
+}
+
+extern "C" s32 func_020088fc(s32 a0, void *a1, s32 a2)
+{
+	Unk_02008e54 file;
+	func_02008e54(&file, FS::calcFileID(a0));
+	return func_02008d80(&file, (s32)a1, a2);
+}
+
+extern "C" void func_0200b708(void *a0)
+{
+	for (u32 *p = (u32 *)a0; *p != 0x7a5; p += 4) {
+		FS::Cache::loadFile(*p, 1);
+	}
+}
+
+void func_020090f8(u32 a0)
+{
+	Unk_020090f8 *p = &data_0203a6c0[a0];
+	if (p->_000 != 0) {
+		func_02009288((s32)p->_000, p->_004);
+		p->_000 = 0;
+		p->_004 = 0;
+	}
+}
+
+inline u32 getPowerControl()
+{
+	return *(volatile u16 *)0x4000304 & 0x20e;
+}
+
+void GFX::Reset3D()
+{
+	if ((getPowerControl() & 0xc) == 0xc) {
+		Nitro::Reset();
+	}
+}
+
+extern "C" s32 func_0200860c(void *a0, FileID a1)
+{
+	s32 result = func_0206a478(a0, a1);
+	if (result == 0) {
+		func_02008670((s32)data_0203a2a0);
+		Nitro::Terminate();
+	}
+	return result;
+}
+
+extern "C" void func_02008cd8(s32 a0, s32 a1, s32 a2)
+{
+	FileID id;
+	func_02008648((s32)&id, a0);
+	func_02008d14(id, a1, a2);
+}
+
+extern "C" void func_02009d30(void *a0, s32 a1)
+{
+	Unk_02009d30 *p = (Unk_02009d30 *)a0;
+	for (s32 i = 0; i < a1; i++) {
+		p[i].func_00();
+	}
+}
+
+namespace GFX {
+void func_02007238(void *);
+}
+
+void GFX::func_02007238(void *a0)
+{
+	data_02085b20 = *(Unk_02007238 *)a0;
+	Nitro::Math_func_01ffbf80(&data_02085b20, (s32)&data_02085b50);
+}
+
+bool Fader::isComplete()
+{
+	bool result = 0;
+	for (s32 i = 0; i < 2; i++) {
+		result |= (this->fadingState[i] & 1) ? 0 : 1;
+	}
+	return result;
+}
+
+s32 Fader::func_02007c68()
+{
+	s32 result = 0;
+	for (s32 i = 0; i < 2; i++) {
+		result |= (this->fadingState[i] & 8) ? 0 : 1;
+	}
+	return result;
+}
+
+extern "C" s32 func_02009134(u32 *a0, s32 a1, s32 a2)
+{
+	for (; *a0 != 0x2f; a0++) {
+		if (func_020091a4(*a0, a1, a2) == 0) {
+			return 0;
+		}
+	}
+	return 1;
 }
