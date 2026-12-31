@@ -39,7 +39,6 @@ public:
 	virtual void func_ov107_0218a6c0(Vec3_32 *, s32);
 	static void *create();
 	inline Object197() {};
-	inline ~Object197() {};
 
 	static bool loadResources();
 

@@ -16,8 +16,6 @@ extern Vec3_16s data_ov101_0218735c[]; // z of the previous table
 extern Collider *data_ov101_02187370;
 extern Vec3_32s data_ov101_0218738c[];
 extern AcConfig data_ov101_021873bc[];
-extern Object235::StateFunc data_ov101_02187598;
-extern Object235::StateFunc data_ov101_021875a0;
 
 static inline bool isPlayer(StageActor *actor)
 {
@@ -112,7 +110,7 @@ s32 Object235::onCreate()
 	this->activeCollider.init(this, data_ov101_021873bc[type], 0);
 	this->collider.init(this, &data_ov101_02187370, 0, 0, 0);
 	this->collider.link();
-	this->switchState(data_ov101_02187598, 0);
+	this->switchState(&Object235::blow, 0);
 	if (data_0208b168._0->_c == 0x2f) {
 		this->_3e6 = 1;
 	}
@@ -128,7 +126,7 @@ s32 Object235::onRender()
 	MTX::rotateZ(Game_modelMatrix, rotation.z);
 	this->_484.matrix = Game_modelMatrix;
 	this->_484.render(&this->_540);
-	if (this->isState(data_ov101_021875a0)) {
+	if (this->isState(&Object235::blow)) {
 		Vec3_32s *offset = &data_ov101_0218738c[this->type];
 		position.set(this->position.x + offset->x, this->position.y + offset->y, this->position.z + offset->z);
 		rotation = this->rotation;
