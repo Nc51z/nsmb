@@ -57,152 +57,38 @@ extern u32 data_ov010_0212774c[];
 extern void *data_ov010_02127764[];
 extern u32 data_ov010_0212770c[];
 
-u32 Object18::func_ov010_020fb5dc(u32 arg0, u32 arg1, u32 arg2)
+void *Object18::create()
 {
-	return (arg0 & 0xf) | ((arg1 & 1) << 4) | ((arg2 & 1) << 15);
+	return new Object18();
 }
 
-bool Object18::func_ov010_020fb900(s32 *scales, u8 *arg1)
+s32 Object18::onCreate()
 {
-	s32 scale = scales[this->_130];
-	if (scale != 0) {
-		this->scale.x = scale;
-		this->scale.y = scale;
-		this->scale.z = scale;
-		if (arg1 != NULL) {
-			this->_168 = arg1[this->_130];
-		}
-		this->_130++;
-		return false;
+	u32 options = this->settings;
+	this->_124 = options & 0xf;
+	this->_13c = (options >> 4) & 1;
+	this->_128 = this->_124;
+	if (this->_13c != 0) {
+		this->_168 = 3;
+	} else {
+		this->_168 = 1;
 	}
+	this->actorCategory = 0x80;
+	this->scale.set(0x1000);
+	if (options == 0 && !isMultiplayer()) {
+		data_02088b78 = 0;
+	}
+	static void (Object18::*handlers[7])() = {
+		&Object18::func_ov010_020fc54c,
+		&Object18::func_ov010_020fc214,
+		&Object18::func_ov010_020fbfdc,
+		&Object18::func_ov010_020fbcf8,
+		&Object18::func_ov010_020fbc2c,
+		&Object18::func_ov010_020fba00,
+		&Object18::func_ov010_020fb9e0,
+	};
+	(this->*handlers[this->_124])();
 	return true;
-}
-
-void Object18::func_ov010_020fb948()
-{
-	if (this->_134 != 0) {
-		this->_134--;
-		return;
-	}
-	this->_134 = 0x14;
-	this->_124 = 2;
-	func_02011e7c(8, 0);
-	func_0204e52c(0x100);
-	func_ov052_02159508();
-}
-
-void Object18::func_ov010_020fb998()
-{
-	if (this->_134 != 0) {
-		this->_134--;
-		return;
-	}
-	this->_124 = 1;
-	func_02011e7c(4, 0);
-	func_0204e52c(0x100);
-	func_ov052_02159508();
-}
-
-void Object18::func_ov010_020fb9e0()
-{
-	this->func_ov010_020fbfdc();
-	this->_140 = 0x44000;
-	this->_134 = 0x3c;
-}
-
-void Object18::func_ov010_020fba00()
-{
-	this->_134 = 0x3c;
-	this->func_ov010_020fc214();
-	this->position.y = 0x44;
-}
-
-void Object18::func_ov010_020fbbe0()
-{
-	func_0200d87c(this->_144, 0x80, this->_140, 0, 0, 0, &this->scale, 0, 0, 0);
-	this->func_ov010_020fb5f4();
-}
-
-void Object18::func_ov010_020fbc2c()
-{
-	this->_144 = data_ov053_0216f6ec;
-	this->_140 = 0x5c;
-	this->_169 = 0;
-	func_02009a98(0x697, 0);
-}
-
-void Object18::func_ov010_020fbc5c()
-{
-	if ((BOOL)((data_02089506[data_02085a7c] & 8) == 0) != FALSE) {
-		this->func_ov010_020fb900(data_ov010_021277e0, NULL);
-	} else {
-		Base::destroy();
-	}
-}
-
-void Object18::func_ov010_020fbcb4()
-{
-	func_0200d87c(data_ov053_0216f6ec, 0x80, 0x60, 0, 0, 0, &this->scale, 0, 0, 0);
-}
-
-void Object18::func_ov010_020fbcf8()
-{
-	this->_130 = 0;
-	s32 scale = data_ov010_021277e0[this->_130];
-	this->scale.x = scale;
-	this->scale.y = scale;
-	this->scale.z = scale;
-	func_02009a98(0x697, 0);
-}
-
-void Object18::func_ov010_020fbfdc()
-{
-	this->_140 = (this->position.y + 0x10) << 12;
-	this->position.x = 0x80000;
-	this->position.y = -0x14000;
-	this->velH = 0;
-	this->_12c = 0;
-	this->_130 = 0;
-	this->_134 = 0x14;
-	this->_144 = data_ov010_021276e4[this->_13c];
-	func_02009a98(data_ov010_02127704[this->_13c], 0);
-}
-
-void Object18::func_ov010_020fc1c0()
-{
-	func_0200d87c(this->_144, this->position.x >> 12, this->position.y, 0, this->_168, 0, &this->scale, 0, 0, 0);
-	this->func_ov010_020fb5f4();
-}
-
-void Object18::func_ov010_020fc214()
-{
-	this->position.x = 0x180000;
-	this->_12c = 0;
-	this->_130 = 0;
-	if (isVsMode()) {
-		this->_144 = data_ov010_02127754[this->_13c];
-		func_02009a98(data_ov010_0212774c[this->_13c], 0);
-	} else {
-		this->_144 = data_ov010_02127764[this->_13c];
-		func_02009a98(data_ov010_0212770c[this->_13c], 0);
-	}
-}
-
-void Object18::func_ov010_020fc548()
-{
-}
-
-void Object18::func_ov010_020fc54c()
-{
-	this->_12c = 0;
-	this->_130 = 0;
-	this->_138 = 3;
-	this->_134 = 0x1e;
-	this->scale.set(0);
-}
-
-void Object18::pendingDestroy()
-{
 }
 
 s32 Object18::onDestroy()
@@ -213,16 +99,23 @@ s32 Object18::onDestroy()
 	return 1;
 }
 
-void Object18::func_ov010_020fbf60()
+void Object18::pendingDestroy()
 {
-	s32 x = this->position.x;
-	s32 y = this->position.y;
-	u16 offset[2];
-	offset[0] = 0;
-	offset[1] = 0x10;
-	this->scale.x = ((0x1000 - this->scale.y) >> 2) + 0x1000;
-	func_0200d87c(this->_144, x >> 12, y >> 12, 0, this->_168, 0, &this->scale, 0, offset, 0);
-	this->func_ov010_020fb5f4();
+}
+
+s32 Object18::onRender()
+{
+	static void (Object18::*renderStates[])() = {
+	    &Object18::func_ov010_020fc548,
+	    &Object18::func_ov010_020fc1c0,
+	    &Object18::func_ov010_020fbf60,
+	    &Object18::func_ov010_020fbcb4,
+	    &Object18::func_ov010_020fbbe0,
+	    &Object18::func_ov010_020fc1c0,
+	    &Object18::func_ov010_020fbf60,
+	};
+	(this->*renderStates[this->_124])();
+	return 1;
 }
 
 s32 Object18::onUpdate()
@@ -240,19 +133,17 @@ s32 Object18::onUpdate()
 	return 1;
 }
 
-s32 Object18::onRender()
+void Object18::func_ov010_020fc54c()
 {
-	static void (Object18::*renderStates[])() = {
-	    &Object18::func_ov010_020fc548,
-	    &Object18::func_ov010_020fc1c0,
-	    &Object18::func_ov010_020fbf60,
-	    &Object18::func_ov010_020fbcb4,
-	    &Object18::func_ov010_020fbbe0,
-	    &Object18::func_ov010_020fc1c0,
-	    &Object18::func_ov010_020fbf60,
-	};
-	(this->*renderStates[this->_124])();
-	return 1;
+	this->_12c = 0;
+	this->_130 = 0;
+	this->_138 = 3;
+	this->_134 = 0x1e;
+	this->scale.set(0);
+}
+
+void Object18::func_ov010_020fc548()
+{
 }
 
 void Object18::func_ov010_020fc2b4()
@@ -313,77 +204,24 @@ void Object18::func_ov010_020fc2b4()
 	}
 }
 
-s32 Object18::onCreate()
+void Object18::func_ov010_020fc214()
 {
-	u32 options = this->settings;
-	this->_124 = options & 0xf;
-	this->_13c = (options >> 4) & 1;
-	this->_128 = this->_124;
-	if (this->_13c != 0) {
-		this->_168 = 3;
+	this->position.x = 0x180000;
+	this->_12c = 0;
+	this->_130 = 0;
+	if (isVsMode()) {
+		this->_144 = data_ov010_02127754[this->_13c];
+		func_02009a98(data_ov010_0212774c[this->_13c], 0);
 	} else {
-		this->_168 = 1;
+		this->_144 = data_ov010_02127764[this->_13c];
+		func_02009a98(data_ov010_0212770c[this->_13c], 0);
 	}
-	this->actorCategory = 0x80;
-	this->scale.set(0x1000);
-	if (options == 0 && !isMultiplayer()) {
-		data_02088b78 = 0;
-	}
-	static void (Object18::*handlers[7])() = {
-		&Object18::func_ov010_020fc54c,
-		&Object18::func_ov010_020fc214,
-		&Object18::func_ov010_020fbfdc,
-		&Object18::func_ov010_020fbcf8,
-		&Object18::func_ov010_020fbc2c,
-		&Object18::func_ov010_020fba00,
-		&Object18::func_ov010_020fb9e0,
-	};
-	(this->*handlers[this->_124])();
-	return true;
 }
 
-void Object18::func_ov010_020fb5f4()
+void Object18::func_ov010_020fc1c0()
 {
-	if (this->_169 == 0) {
-		return;
-	}
-	s32 player = 0;
-	if (func_02020260(0) == 1) {
-		player = 1;
-	}
-	s32 count = func_020204c0(player);
-	s32 otherCount = func_020204c0(player ^ 1);
-	s32 x;
-	s32 tens = (count / 10) % 10;
-	if (tens != 0) {
-		x = 0x32;
-	} else {
-		x = 0x38;
-	}
-	func_0200d87c(data_ov052_0215c4c0[0], x, 0x78, 0, 0, 0, 0, 0, 0, 0);
-	func_0200d87c(data_ov052_0215c4c0[2], x + 0x10, 0x78, 0, 0, 0, 0, 0, 0, 0);
-	x += 0x1d;
-	if (tens != 0) {
-		func_0200d87c(data_ov052_0215c54c[tens], x, 0x78, 0, 0, 0, 0, 0, 0, 0);
-		x += 0xe;
-	}
-	func_0200d87c(data_ov052_0215c54c[count % 10], x, 0x78, 0, 0, 0, 0, 0, 0, 0);
-	func_0200d87c(data_ov052_0215c4ec, 0x2c, 0x64, 0, 0, 0, 0, 0, 0, 0);
-	if (tens != 0) {
-		x = 0x90;
-	} else {
-		x = 0x98;
-	}
-	func_0200d87c(data_ov052_0215c4c0[1], x, 0x78, 0, 0, 0, 0, 0, 0, 0);
-	func_0200d87c(data_ov052_0215c4c0[2], x + 0x10, 0x78, 0, 0, 0, 0, 0, 0, 0);
-	x += 0x1d;
-	s32 otherTens = (otherCount / 10) % 10;
-	if (otherTens != 0) {
-		func_0200d87c(data_ov052_0215c54c[otherTens], x, 0x78, 0, 0, 0, 0, 0, 0, 0);
-		x += 0xe;
-	}
-	func_0200d87c(data_ov052_0215c54c[otherCount % 10], x, 0x78, 0, 0, 0, 0, 0, 0, 0);
-	func_0200d87c(data_ov052_0215c50c, 0x90, 0x64, 0, 0, 0, 0, 0, 0, 0);
+	func_0200d87c(this->_144, this->position.x >> 12, this->position.y, 0, this->_168, 0, &this->scale, 0, 0, 0);
+	this->func_ov010_020fb5f4();
 }
 
 void Object18::func_ov010_020fc050()
@@ -431,51 +269,29 @@ void Object18::func_ov010_020fc050()
 	}
 }
 
-void Object18::func_ov010_020fba20()
+void Object18::func_ov010_020fbfdc()
 {
-	if (this->_12c == 0) {
-		if (this->func_ov010_020fb900(data_ov010_021277e0, NULL)) {
-			this->_12c = 1;
-			this->_134 = 0x3c;
-		}
-	} else if (this->_12c == 1) {
-		this->_134--;
-		if (this->_134 != 0) {
-			return;
-		}
-		this->_12c = 2;
-		s32 other;
-		s32 player = data_02085a7c;
-		other = player ^ 1;
-		if (func_020204c0(player) == func_020204c0(other)) {
-			this->_130 = 0;
-			this->scale.set(data_ov010_021277e0[this->_130]);
-			this->_140 = 0x44;
-			func_02011e7c(8, 0);
-		} else if (func_020204c0(player) < func_020204c0(other)) {
-			this->_124 = 1;
-			this->func_ov010_020fc214();
-			this->position.y = 0x44;
-			func_02011e7c(4, 0);
-		} else {
-			this->_124 = 2;
-			this->func_ov010_020fbfdc();
-			this->_140 = 0x44000;
-			func_02011e7c(8, 0);
-		}
-		func_0204e52c(0x100);
-	} else if (this->_12c == 2) {
-		if (!isReleased(8)) {
-			this->destroy();
-			return;
-		}
-		if (this->_169 != 0) {
-			return;
-		}
-		if (this->func_ov010_020fb900(data_ov010_021277e0, NULL)) {
-			this->_169 = 1;
-		}
-	}
+	this->_140 = (this->position.y + 0x10) << 12;
+	this->position.x = 0x80000;
+	this->position.y = -0x14000;
+	this->velH = 0;
+	this->_12c = 0;
+	this->_130 = 0;
+	this->_134 = 0x14;
+	this->_144 = data_ov010_021276e4[this->_13c];
+	func_02009a98(data_ov010_02127704[this->_13c], 0);
+}
+
+void Object18::func_ov010_020fbf60()
+{
+	s32 x = this->position.x;
+	s32 y = this->position.y;
+	u16 offset[2];
+	offset[0] = 0;
+	offset[1] = 0x10;
+	this->scale.x = ((0x1000 - this->scale.y) >> 2) + 0x1000;
+	func_0200d87c(this->_144, x >> 12, y >> 12, 0, this->_168, 0, &this->scale, 0, offset, 0);
+	this->func_ov010_020fb5f4();
 }
 
 void Object18::func_ov010_020fbd30()
@@ -536,9 +352,193 @@ void Object18::func_ov010_020fbd30()
 	}
 }
 
-void *Object18::create()
+void Object18::func_ov010_020fbcf8()
 {
-	return new Object18();
+	this->_130 = 0;
+	s32 scale = data_ov010_021277e0[this->_130];
+	this->scale.x = scale;
+	this->scale.y = scale;
+	this->scale.z = scale;
+	func_02009a98(0x697, 0);
+}
+
+void Object18::func_ov010_020fbcb4()
+{
+	func_0200d87c(data_ov053_0216f6ec, 0x80, 0x60, 0, 0, 0, &this->scale, 0, 0, 0);
+}
+
+void Object18::func_ov010_020fbc5c()
+{
+	if ((BOOL)((data_02089506[data_02085a7c] & 8) == 0) != FALSE) {
+		this->func_ov010_020fb900(data_ov010_021277e0, NULL);
+	} else {
+		Base::destroy();
+	}
+}
+
+void Object18::func_ov010_020fbc2c()
+{
+	this->_144 = data_ov053_0216f6ec;
+	this->_140 = 0x5c;
+	this->_169 = 0;
+	func_02009a98(0x697, 0);
+}
+
+void Object18::func_ov010_020fbbe0()
+{
+	func_0200d87c(this->_144, 0x80, this->_140, 0, 0, 0, &this->scale, 0, 0, 0);
+	this->func_ov010_020fb5f4();
+}
+
+void Object18::func_ov010_020fba20()
+{
+	if (this->_12c == 0) {
+		if (this->func_ov010_020fb900(data_ov010_021277e0, NULL)) {
+			this->_12c = 1;
+			this->_134 = 0x3c;
+		}
+	} else if (this->_12c == 1) {
+		this->_134--;
+		if (this->_134 != 0) {
+			return;
+		}
+		this->_12c = 2;
+		s32 other;
+		s32 player = data_02085a7c;
+		other = player ^ 1;
+		if (func_020204c0(player) == func_020204c0(other)) {
+			this->_130 = 0;
+			this->scale.set(data_ov010_021277e0[this->_130]);
+			this->_140 = 0x44;
+			func_02011e7c(8, 0);
+		} else if (func_020204c0(player) < func_020204c0(other)) {
+			this->_124 = 1;
+			this->func_ov010_020fc214();
+			this->position.y = 0x44;
+			func_02011e7c(4, 0);
+		} else {
+			this->_124 = 2;
+			this->func_ov010_020fbfdc();
+			this->_140 = 0x44000;
+			func_02011e7c(8, 0);
+		}
+		func_0204e52c(0x100);
+	} else if (this->_12c == 2) {
+		if (!isReleased(8)) {
+			this->destroy();
+			return;
+		}
+		if (this->_169 != 0) {
+			return;
+		}
+		if (this->func_ov010_020fb900(data_ov010_021277e0, NULL)) {
+			this->_169 = 1;
+		}
+	}
+}
+
+void Object18::func_ov010_020fba00()
+{
+	this->_134 = 0x3c;
+	this->func_ov010_020fc214();
+	this->position.y = 0x44;
+}
+
+void Object18::func_ov010_020fb9e0()
+{
+	this->func_ov010_020fbfdc();
+	this->_140 = 0x44000;
+	this->_134 = 0x3c;
+}
+
+void Object18::func_ov010_020fb998()
+{
+	if (this->_134 != 0) {
+		this->_134--;
+		return;
+	}
+	this->_124 = 1;
+	func_02011e7c(4, 0);
+	func_0204e52c(0x100);
+	func_ov052_02159508();
+}
+
+void Object18::func_ov010_020fb948()
+{
+	if (this->_134 != 0) {
+		this->_134--;
+		return;
+	}
+	this->_134 = 0x14;
+	this->_124 = 2;
+	func_02011e7c(8, 0);
+	func_0204e52c(0x100);
+	func_ov052_02159508();
+}
+
+bool Object18::func_ov010_020fb900(s32 *scales, u8 *arg1)
+{
+	s32 scale = scales[this->_130];
+	if (scale != 0) {
+		this->scale.x = scale;
+		this->scale.y = scale;
+		this->scale.z = scale;
+		if (arg1 != NULL) {
+			this->_168 = arg1[this->_130];
+		}
+		this->_130++;
+		return false;
+	}
+	return true;
+}
+
+void Object18::func_ov010_020fb5f4()
+{
+	if (this->_169 == 0) {
+		return;
+	}
+	s32 player = 0;
+	if (func_02020260(0) == 1) {
+		player = 1;
+	}
+	s32 count = func_020204c0(player);
+	s32 otherCount = func_020204c0(player ^ 1);
+	s32 x;
+	s32 tens = (count / 10) % 10;
+	if (tens != 0) {
+		x = 0x32;
+	} else {
+		x = 0x38;
+	}
+	func_0200d87c(data_ov052_0215c4c0[0], x, 0x78, 0, 0, 0, 0, 0, 0, 0);
+	func_0200d87c(data_ov052_0215c4c0[2], x + 0x10, 0x78, 0, 0, 0, 0, 0, 0, 0);
+	x += 0x1d;
+	if (tens != 0) {
+		func_0200d87c(data_ov052_0215c54c[tens], x, 0x78, 0, 0, 0, 0, 0, 0, 0);
+		x += 0xe;
+	}
+	func_0200d87c(data_ov052_0215c54c[count % 10], x, 0x78, 0, 0, 0, 0, 0, 0, 0);
+	func_0200d87c(data_ov052_0215c4ec, 0x2c, 0x64, 0, 0, 0, 0, 0, 0, 0);
+	if (tens != 0) {
+		x = 0x90;
+	} else {
+		x = 0x98;
+	}
+	func_0200d87c(data_ov052_0215c4c0[1], x, 0x78, 0, 0, 0, 0, 0, 0, 0);
+	func_0200d87c(data_ov052_0215c4c0[2], x + 0x10, 0x78, 0, 0, 0, 0, 0, 0, 0);
+	x += 0x1d;
+	s32 otherTens = (otherCount / 10) % 10;
+	if (otherTens != 0) {
+		func_0200d87c(data_ov052_0215c54c[otherTens], x, 0x78, 0, 0, 0, 0, 0, 0, 0);
+		x += 0xe;
+	}
+	func_0200d87c(data_ov052_0215c54c[otherCount % 10], x, 0x78, 0, 0, 0, 0, 0, 0, 0);
+	func_0200d87c(data_ov052_0215c50c, 0x90, 0x64, 0, 0, 0, 0, 0, 0, 0);
+}
+
+u32 Object18::func_ov010_020fb5dc(u32 arg0, u32 arg1, u32 arg2)
+{
+	return (arg0 & 0xf) | ((arg1 & 1) << 4) | ((arg2 & 1) << 15);
 }
 
 Object18::~Object18()

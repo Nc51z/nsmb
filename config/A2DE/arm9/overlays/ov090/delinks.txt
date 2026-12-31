@@ -16,6 +16,7 @@ src/Bases/ov090_02184c08.cpp:
     .bss        start:0x021855e0 end:0x02185600
 
 src/Bases/stubs/Object195.cpp:
+    complete
     .text       start:0x0217fbc8 end:0x021804c0
     .data       start:0x02184db8 end:0x02184ed8
 

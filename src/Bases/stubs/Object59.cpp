@@ -4,19 +4,20 @@
 
 extern bool (Object59::*data_ov066_02178c20)();
 
-s32 Object59::onUpdate()
+bool (Object59::*data_ov066_02178c20)() = &Object59::func_ov066_02175b64;
+
+// 0x02178948
+ActorProfile Object59_Profile = { Object59::create, 59, 73, Object59::loadResources };
+
+void *Object59::create()
 {
-	this->func_ov066_02175f34();
-	this->func_ov066_02175a7c();
-	return 1;
+	return new Object59();
 }
 
-void Object59::func_ov066_02175f34()
+bool Object59::loadResources()
 {
-	if (this->_3f4 == NULL) {
-		this->func_ov066_02175f7c(&data_ov066_02178c20);
-	}
-	(this->**_3f4)();
+	Object39::loadResources();
+	return true;
 }
 
 bool Object59::func_ov066_02175f7c(bool (Object59::**arg0)())
@@ -33,20 +34,12 @@ bool Object59::func_ov066_02175f7c(bool (Object59::**arg0)())
 	return true;
 }
 
-void Object59::func_ov066_02175a7c()
+void Object59::func_ov066_02175f34()
 {
-	if (func_020202a0() == 1) {
-		u8 view = ((PlayerActor *)Game::getPlayer(data_020887f0))->_2be;
-		if (view != this->_2be) {
-			this->destroy(true);
-		}
-	} else {
-		u8 view = ((PlayerActor *)Game::getPlayer(0))->_2be;
-		u8 otherView = ((PlayerActor *)Game::getPlayer(1))->_2be;
-		if (view != this->_2be && otherView != this->_2be) {
-			this->destroy(true);
-		}
+	if (this->_3f4 == NULL) {
+		this->func_ov066_02175f7c(&data_ov066_02178c20);
 	}
+	(this->**_3f4)();
 }
 
 bool Object59::func_ov066_02175ec4(Actor *actor)
@@ -63,23 +56,22 @@ bool Object59::func_ov066_02175ec4(Actor *actor)
 	return false;
 }
 
-s32 Object59::onCreate()
+StageEntity *Object59::func_ov066_02175e28(PlayerBase *player)
 {
-	u32 settings = this->settings;
-	this->_40c = settings & 0xf;
-	this->_40e = (settings >> 4) & 0xf;
-	this->_40d = settings >> 8;
-	this->visible = false;
-	this->collisionType = 1;
-	this->func_ov066_02175f7c(&data_ov066_02178c20);
-	return 1;
-}
-
-void Object59::func_ov066_02175d78(StageEntity *player)
-{
-	if (player != NULL) {
-		player->_2ca = 1;
+	Vec3_32 pos(0, this->position.y, 0x80000);
+	s8 id = player->linked_player;
+	u32 settings = this->_40e | 0x110;
+	if (this->_40c == 0) {
+		settings |= 0x2000;
+	} else {
+		settings |= id << 12;
 	}
+	pos.x = data_ov000_020cae1c[id] + data_ov000_020cada4[id] + 0x8000;
+	StageEntity *actor = StageEntity::func_ov000_0209c178(0x28, settings, &pos);
+	if (actor != NULL) {
+		((Object39 *)actor)->_5b0 = this->guid;
+	}
+	return actor;
 }
 
 void Object59::func_ov066_02175d8c(PlayerBase *player, u32 second)
@@ -110,28 +102,11 @@ void Object59::func_ov066_02175d8c(PlayerBase *player, u32 second)
 	}
 }
 
-StageEntity *Object59::func_ov066_02175e28(PlayerBase *player)
+void Object59::func_ov066_02175d78(StageEntity *player)
 {
-	Vec3_32 pos(0, this->position.y, 0x80000);
-	s8 id = player->linked_player;
-	u32 settings = this->_40e | 0x110;
-	if (this->_40c == 0) {
-		settings |= 0x2000;
-	} else {
-		settings |= id << 12;
+	if (player != NULL) {
+		player->_2ca = 1;
 	}
-	pos.x = data_ov000_020cae1c[id] + data_ov000_020cada4[id] + 0x8000;
-	StageEntity *actor = StageEntity::func_ov000_0209c178(0x28, settings, &pos);
-	if (actor != NULL) {
-		((Object39 *)actor)->_5b0 = this->guid;
-	}
-	return actor;
-}
-
-bool Object59::loadResources()
-{
-	Object39::loadResources();
-	return true;
 }
 
 bool Object59::func_ov066_02175b64()
@@ -195,12 +170,37 @@ bool Object59::func_ov066_02175b64()
 	return true;
 }
 
-void *Object59::create()
+s32 Object59::onCreate()
 {
-	return new Object59();
+	u32 settings = this->settings;
+	this->_40c = settings & 0xf;
+	this->_40e = (settings >> 4) & 0xf;
+	this->_40d = settings >> 8;
+	this->visible = false;
+	this->collisionType = 1;
+	this->func_ov066_02175f7c(&data_ov066_02178c20);
+	return 1;
 }
 
-bool (Object59::*data_ov066_02178c20)() = &Object59::func_ov066_02175b64;
+void Object59::func_ov066_02175a7c()
+{
+	if (func_020202a0() == 1) {
+		u8 view = ((PlayerActor *)Game::getPlayer(data_020887f0))->_2be;
+		if (view != this->_2be) {
+			this->destroy(true);
+		}
+	} else {
+		u8 view = ((PlayerActor *)Game::getPlayer(0))->_2be;
+		u8 otherView = ((PlayerActor *)Game::getPlayer(1))->_2be;
+		if (view != this->_2be && otherView != this->_2be) {
+			this->destroy(true);
+		}
+	}
+}
 
-// 0x02178948
-ActorProfile Object59_Profile = { Object59::create, 59, 73, Object59::loadResources };
+s32 Object59::onUpdate()
+{
+	this->func_ov066_02175f34();
+	this->func_ov066_02175a7c();
+	return 1;
+}

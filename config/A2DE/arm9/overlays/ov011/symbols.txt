@@ -456,6 +456,7 @@ _ZTV11PlayerModel kind:data(any) addr:0x0212f860
 _ZN11PlayerModel20deadHeadTextureSlotsE kind:data(any) addr:0x0212f870
 _ZTV9PlayerCap kind:data(any) addr:0x0212f8b0
 _ZTV11PlayerShell kind:data(any) addr:0x0212f8c0
+data_ov011_0212f8d0 kind:data(any) addr:0x0212f8d0
 _ZN9PlayerCap13paletteParamsE kind:bss addr:0x0212f8e0
 _ZN9PlayerCap13textureParamsE kind:bss addr:0x0212f8e4
 _ZN11PlayerShell13paletteParamsE kind:bss addr:0x0212f8ec

@@ -7,6 +7,14 @@ extern s32 data_ov000_020cae14[2];
 extern s32 data_ov000_020cae70[2][2];
 extern u8 data_ov000_020cacac[2];
 
+// 0x02124ca4
+ActorProfile Object277_Profile = { Object277::create, 277, 285, NULL };
+
+void *Object277::create()
+{
+	return new Object277();
+}
+
 s32 Object277::onCreate()
 {
 	u32 player = data_02085a7c;
@@ -58,11 +66,3 @@ bool Object277::onUpdate_0()
 	this->destroyInactive(2);
 	return true;
 }
-
-void *Object277::create()
-{
-	return new Object277();
-}
-
-// 0x02124ca4
-ActorProfile Object277_Profile = { Object277::create, 277, 285, NULL };

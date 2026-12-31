@@ -61,9 +61,6 @@ void *Object148::create()
 	return new Object148();
 }
 
-// 0x02143368
-ActorProfile Object148_Profile = { Object148::create, 148, 172, Object148::loadResources };
-
 bool Object148::switchState(StateFunction function)
 {
 	if (this->updateFunction) {
@@ -321,3 +318,7 @@ bool Object148::func_ov038_02142c00()
 	}
 	return true;
 }
+
+
+// 0x02143368
+ActorProfile Object148_Profile = { Object148::create, 148, 172, Object148::loadResources };

@@ -10,7 +10,8 @@ src/Bases/stubs/Object131.cpp:
 
 src/Bases/stubs/Object78.cpp:
     .text       start:0x02138b6c end:0x0213a0e8
-    .data       start:0x0213bbec end:0x0213bd0c
+    .data       start:0x0213bbcc end:0x0213bd0c
+    .bss        start:0x0213bec4 end:0x0213bee8
 
 src/Bases/stubs/Object265.cpp:
     .text       start:0x0213a0e8 end:0x0213b354

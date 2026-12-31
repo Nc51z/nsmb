@@ -17,66 +17,6 @@ extern u8 data_0208b084;
 extern u32 data_ov053_0216f710[];
 extern AcConfig data_ov118_0218fa70;
 
-s32 Object263::onDestroy()
-{
-	return 1;
-}
-
-void Object263::pendingDestroy()
-{
-}
-
-bool Object263::loadResources()
-{
-	func_0200b83c(0x19);
-	return true;
-}
-
-bool Object263::onUpdate_0()
-{
-	this->func_ov118_0218c930();
-	this->func_ov118_0218cc80(0);
-	this->destroyInactive(0);
-	return true;
-}
-
-bool Object263::func_ov118_0218cc64(u32 arg)
-{
-	if (this->step == 0) {
-		this->step++;
-	}
-	return true;
-}
-
-s32 Object263::onCreate()
-{
-	if (!this->prepareResourcesSafe(0x40, Memory_gameHeap)) {
-		return 0;
-	}
-	this->activeCollider.init(this, data_ov118_0218fa70, 0);
-	this->activeCollider.link();
-	if ((data_ov000_020ca2cc & data_0208af3c) != 0) {
-		this->isTriggered = 1;
-		this->wasTriggered = 1;
-		this->isOpen = 1;
-	} else {
-		this->isTriggered = 0;
-		this->wasTriggered = 0;
-		this->isOpen = 0;
-	}
-	this->func_ov118_0218cce0(data_ov118_0218fc00, 0);
-	return 1;
-}
-
-s32 Object263::onRender()
-{
-	if (this->isOpen == 1) {
-		Vec2_32 scale(0x1000, 0x1000);
-		drawSprite(data_ov053_0216f710[0], this->position.x, this->position.y, 0x10, 0, 5, &scale, 0, 0, 0);
-	}
-	return 1;
-}
-
 // Opens or closes when its event changes
 bool Object263::func_ov118_0218c930()
 {
@@ -97,66 +37,12 @@ bool Object263::func_ov118_0218c930()
 	return true;
 }
 
-void Object263::func_ov118_0218cae4()
-{
-	u32 settings = this->settings;
-	PlayerBase *player = func_ov000_020a3d68(&this->activeCollider);
-	func_0201e864(settings & 0xff, (settings >> 8) & 0xff);
-	func_0201e35c(data_0208b084, player->linked_player);
-	player->func_ov011_0212bfe8(&this->position);
-}
+// 0x0218fc30
+ActorProfile Object263_Profile = { Object263::create, 263, 262, Object263::loadResources };
 
-bool Object263::func_ov118_0218cb3c(u32 arg)
+void *Object263::create()
 {
-	if (this->step == 0) {
-		this->step++;
-	} else if (this->step != -1) {
-		Vec3_32 position;
-		position.x = this->position.x;
-		position.y = this->position.y + 0x18000;
-		position.z = this->position.z;
-		func_02022244(&position);
-		this->func_ov118_0218cce0(data_ov118_0218fc18, 0);
-		this->isOpen = 0;
-	}
-	return true;
-}
-
-bool Object263::func_ov118_0218cbd0(u32 arg)
-{
-	if (this->step == 0) {
-		this->step++;
-	} else if (this->step != -1) {
-		Vec3_32 position;
-		position.x = this->position.x;
-		position.y = this->position.y + 0x18000;
-		position.z = this->position.z;
-		func_02022244(&position);
-		this->func_ov118_0218cce0(data_ov118_0218fc20, 0);
-		this->isOpen = 1;
-	}
-	return true;
-}
-
-void Object263::func_ov118_0218cc80(u32 arg)
-{
-	if (this->state == NULL) {
-		this->func_ov118_0218cce0(data_ov118_0218fc28, 0);
-	}
-	(this->*this->state)(arg);
-}
-bool Object263::func_ov118_0218cce0(StateFunc state, u32 arg)
-{
-	if (this->state != state) {
-		if (this->state != NULL) {
-			this->step = -1;
-			(this->*this->state)(arg);
-		}
-		this->state = state;
-		this->step = 0;
-		(this->*this->state)(arg);
-	}
-	return true;
+	return new Object263();
 }
 
 void Object263::func_ov118_0218cdb4(ActiveCollider *collider, ActiveCollider *other)
@@ -191,10 +77,125 @@ void Object263::func_ov118_0218cdb4(ActiveCollider *collider, ActiveCollider *ot
 	}
 }
 
-void *Object263::create()
+bool Object263::func_ov118_0218cce0(StateFunc state, u32 arg)
 {
-	return new Object263();
+	if (this->state != state) {
+		if (this->state != NULL) {
+			this->step = -1;
+			(this->*this->state)(arg);
+		}
+		this->state = state;
+		this->step = 0;
+		(this->*this->state)(arg);
+	}
+	return true;
 }
 
-// 0x0218fc30
-ActorProfile Object263_Profile = { Object263::create, 263, 262, Object263::loadResources };
+void Object263::func_ov118_0218cc80(u32 arg)
+{
+	if (this->state == NULL) {
+		this->func_ov118_0218cce0(data_ov118_0218fc28, 0);
+	}
+	(this->*this->state)(arg);
+}
+
+bool Object263::func_ov118_0218cc64(u32 arg)
+{
+	if (this->step == 0) {
+		this->step++;
+	}
+	return true;
+}
+
+bool Object263::func_ov118_0218cbd0(u32 arg)
+{
+	if (this->step == 0) {
+		this->step++;
+	} else if (this->step != -1) {
+		Vec3_32 position;
+		position.x = this->position.x;
+		position.y = this->position.y + 0x18000;
+		position.z = this->position.z;
+		func_02022244(&position);
+		this->func_ov118_0218cce0(data_ov118_0218fc20, 0);
+		this->isOpen = 1;
+	}
+	return true;
+}
+
+bool Object263::func_ov118_0218cb3c(u32 arg)
+{
+	if (this->step == 0) {
+		this->step++;
+	} else if (this->step != -1) {
+		Vec3_32 position;
+		position.x = this->position.x;
+		position.y = this->position.y + 0x18000;
+		position.z = this->position.z;
+		func_02022244(&position);
+		this->func_ov118_0218cce0(data_ov118_0218fc18, 0);
+		this->isOpen = 0;
+	}
+	return true;
+}
+
+void Object263::func_ov118_0218cae4()
+{
+	u32 settings = this->settings;
+	PlayerBase *player = func_ov000_020a3d68(&this->activeCollider);
+	func_0201e864(settings & 0xff, (settings >> 8) & 0xff);
+	func_0201e35c(data_0208b084, player->linked_player);
+	player->func_ov011_0212bfe8(&this->position);
+}
+
+s32 Object263::onCreate()
+{
+	if (!this->prepareResourcesSafe(0x40, Memory_gameHeap)) {
+		return 0;
+	}
+	this->activeCollider.init(this, data_ov118_0218fa70, 0);
+	this->activeCollider.link();
+	if ((data_ov000_020ca2cc & data_0208af3c) != 0) {
+		this->isTriggered = 1;
+		this->wasTriggered = 1;
+		this->isOpen = 1;
+	} else {
+		this->isTriggered = 0;
+		this->wasTriggered = 0;
+		this->isOpen = 0;
+	}
+	this->func_ov118_0218cce0(data_ov118_0218fc00, 0);
+	return 1;
+}
+
+bool Object263::onUpdate_0()
+{
+	this->func_ov118_0218c930();
+	this->func_ov118_0218cc80(0);
+	this->destroyInactive(0);
+	return true;
+}
+
+s32 Object263::onRender()
+{
+	if (this->isOpen == 1) {
+		Vec2_32 scale(0x1000, 0x1000);
+		drawSprite(data_ov053_0216f710[0], this->position.x, this->position.y, 0x10, 0, 5, &scale, 0, 0, 0);
+	}
+	return 1;
+}
+
+bool Object263::loadResources()
+{
+	func_0200b83c(0x19);
+	return true;
+}
+
+void Object263::pendingDestroy()
+{
+}
+
+s32 Object263::onDestroy()
+{
+	return 1;
+}

@@ -443,3 +443,4 @@ states$5047 kind:bss addr:0x0213be8c
 states$5063 kind:bss addr:0x0213bea4
 data_ov013_0213bec4 kind:bss addr:0x0213bec4
 data_ov013_0213bec8 kind:bss addr:0x0213bec8
+data_ov013_0213bee8 kind:data(any) addr:0x0213bee8

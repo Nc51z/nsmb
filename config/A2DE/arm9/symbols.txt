@@ -1817,7 +1817,7 @@ data_0203d1e8 kind:data(any) addr:0x0203d1e8
 data_0203d230 kind:data(any) addr:0x0203d230
 data_0203d2ac kind:data(any) addr:0x0203d2ac
 data_0203d2b0 kind:data(any) addr:0x0203d2b0
-UnknownVtable::0203d2bc kind:data(any) addr:0x0203d2bc
+_ZTV12Unk_0203d2bc kind:data(any) addr:0x0203d2b4
 _ZTV7MGScene kind:data(any) addr:0x0203d2c8
 data_0203d318 kind:data(any) addr:0x0203d318
 data_0203d31c kind:data(any) addr:0x0203d31c

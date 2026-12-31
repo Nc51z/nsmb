@@ -4,19 +4,14 @@ extern s32 data_02088b94[];
 
 extern bool (Object92::*data_ov054_02171770)();
 
-bool Object92::onUpdate_0()
-{
-	this->func_ov054_021570e0();
-	this->destroyInactive(0);
-	return true;
-}
+bool (Object92::*data_ov054_02171770)() = &Object92::func_ov054_02156f44;
 
-void Object92::func_ov054_021570e0()
+// 0x0216d4dc
+ActorProfile Object92_Profile = { Object92::create, 92, 119, NULL };
+
+void *Object92::create()
 {
-	if (this->_3f4 == NULL) {
-		this->func_ov054_02157128(&data_ov054_02171770);
-	}
-	(this->**_3f4)();
+	return new Object92();
 }
 
 bool Object92::func_ov054_02157128(bool (Object92::**arg0)())
@@ -31,6 +26,14 @@ bool Object92::func_ov054_02157128(bool (Object92::**arg0)())
 		(this->**_3f4)();
 	}
 	return true;
+}
+
+void Object92::func_ov054_021570e0()
+{
+	if (this->_3f4 == NULL) {
+		this->func_ov054_02157128(&data_ov054_02171770);
+	}
+	(this->**_3f4)();
 }
 
 bool Object92::func_ov054_02156f44()
@@ -92,12 +95,9 @@ s32 Object92::onCreate()
 	return true;
 }
 
-void *Object92::create()
+bool Object92::onUpdate_0()
 {
-	return new Object92();
+	this->func_ov054_021570e0();
+	this->destroyInactive(0);
+	return true;
 }
-
-bool (Object92::*data_ov054_02171770)() = &Object92::func_ov054_02156f44;
-
-// 0x0216d4dc
-ActorProfile Object92_Profile = { Object92::create, 92, 119, NULL };

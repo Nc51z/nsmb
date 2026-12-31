@@ -2,6 +2,16 @@
 
 extern "C" void func_ov000_020b2074(u32, Unk_ov000_020b2074 *, u8, u32, u8);
 
+void *Object270::create2()
+{
+	return new Object270();
+}
+
+void *Object270::create()
+{
+	return new Object270();
+}
+
 s32 Object270::onCreate()
 {
 	Unk_ov000_020b2074 area;
@@ -34,18 +44,9 @@ s32 Object270::onCreate()
 	return 0;
 }
 
-void *Object270::create2()
-{
-	return new Object270();
-}
-
-void *Object270::create()
-{
-	return new Object270();
-}
-
-// 0x021246c8
-ActorProfile Object270_Profile = { Object270::create, 270, 278, NULL };
 
 // 0x021246d4
 ActorProfile Object271_Profile = { Object270::create2, 271, 279, NULL };
+
+// 0x021246c8
+ActorProfile Object270_Profile = { Object270::create, 270, 278, NULL };

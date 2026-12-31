@@ -8,6 +8,7 @@ src/ov11_unknown.cpp:
     .text       start:0x0212b160 end:0x0212b1d4
 
 src/Bases/Player/PlayerBase.cpp:
+    complete
     .autobss_3  start:0x02085abc end:0x02085ac0
     .text       start:0x0212b1d4 end:0x0212c98c
     .rodata     start:0x0212e218 end:0x0212e224
@@ -17,7 +18,11 @@ src/player/PlayerCharacterModel.cpp:
     .text       start:0x0212c98c end:0x0212dc68
 
 src/player/cap.cpp:
+    complete
     .text       start:0x0212dc68 end:0x0212e020
+    .data       start:0x0212f8b0 end:0x0212f8c0
 
 src/player/shell.cpp:
+    complete
     .text       start:0x0212e020 end:0x0212e214
+    .data       start:0x0212f8c0 end:0x0212f8d0

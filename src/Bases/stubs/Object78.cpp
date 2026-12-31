@@ -48,6 +48,9 @@ struct UnkEntry_ov013_0213b6a8 {
 extern u32 data_ov013_0213b688[];
 extern u32 data_ov013_0213b698[];
 
+// 0x0213bbec
+ActorProfile Object78_Profile = { Object78::create, 78, 90, NULL };
+
 bool Object78::_01()
 {
 	return false;
@@ -501,6 +504,3 @@ void *Object78::create()
 {
 	return new Object78();
 }
-
-// 0x0213bbec
-ActorProfile Object78_Profile = { Object78::create, 78, 90, NULL };

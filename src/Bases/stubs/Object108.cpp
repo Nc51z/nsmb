@@ -29,9 +29,6 @@ void *Object108::create()
 	return new Object108();
 }
 
-// 0x02177620
-ActorProfile Object108_Profile = { Object108::create, 108, 124, Object108::loadResources };
-
 bool Object108::switchState(StateFunction function, u32 arg)
 {
 	if (this->updateFunction != function) {
@@ -376,3 +373,7 @@ s32 Object108::onRender()
 	}
 	return 1;
 }
+
+
+// 0x02177620
+ActorProfile Object108_Profile = { Object108::create, 108, 124, Object108::loadResources };

@@ -13,12 +13,38 @@ enum {
 	LUIGI_CAP_MODEL_FILE = 0xc52106d0
 };
 
-void PlayerCap::setAnimation(u8 type, BOOL smallPlayer)
+bool PlayerCap::loadResources()
 {
-	this->animType = type;
-	this->animation.init(capAnimations[this->animType].animIDs[this->playerID][smallPlayer == true ? 1 : 0], 0);
-	PlayerCapAnimation *anim = &capAnimations[this->animType];
-	this->frameController.init(this->animation.frameCount, anim->type, anim->speed, anim->startFrame);
+	Ns3dFileHeader *file = (Ns3dFileHeader *)FS::Cache::loadFile(MARIO_CAP_MODEL_FILE, true);
+	Ns3dMaterialData *material = Ns_3dGetMaterial(Ns_3dGetMaterials(Ns_3dGetModel(Ns_3dGetModelList(file), 0)), 0);
+	paletteParams[0] = material->paletteParam;
+	textureParams[0] = material->textureParam;
+	file = (Ns3dFileHeader *)FS::Cache::loadFile(LUIGI_CAP_MODEL_FILE, true);
+	material = Ns_3dGetMaterial(Ns_3dGetMaterials(Ns_3dGetModel(Ns_3dGetModelList(file), 0)), 0);
+	paletteParams[1] = material->paletteParam;
+	textureParams[1] = material->textureParam;
+	FS::Cache::loadFile(CAP_ANIMATION_FILE, true);
+	return true;
+}
+
+PlayerCap::PlayerCap()
+{
+}
+
+PlayerCap::~PlayerCap()
+{
+}
+
+bool PlayerCap::create(u8 playerID)
+{
+	this->playerID = playerID;
+	if (!this->model.create(FS::Cache::getFile(modelFileIDs[playerID]), 0, 1)) {
+		return false;
+	}
+	if (this->animation.create(&this->model.drawable, FS::Cache::getFile(CAP_ANIMATION_FILE), 0, 0)) {
+		return true;
+	}
+	return false;
 }
 
 bool PlayerCap::render(BOOL skip, s32 frame, s8 texPalette, u32 diffuse, u32 ambient, BOOL toon)
@@ -59,36 +85,10 @@ bool PlayerCap::render(BOOL skip, s32 frame, s8 texPalette, u32 diffuse, u32 amb
 	return true;
 }
 
-bool PlayerCap::create(u8 playerID)
+void PlayerCap::setAnimation(u8 type, BOOL smallPlayer)
 {
-	this->playerID = playerID;
-	if (!this->model.create(FS::Cache::getFile(modelFileIDs[playerID]), 0, 1)) {
-		return false;
-	}
-	if (this->animation.create(&this->model.drawable, FS::Cache::getFile(CAP_ANIMATION_FILE), 0, 0)) {
-		return true;
-	}
-	return false;
-}
-
-PlayerCap::~PlayerCap()
-{
-}
-
-PlayerCap::PlayerCap()
-{
-}
-
-bool PlayerCap::loadResources()
-{
-	Ns3dFileHeader *file = (Ns3dFileHeader *)FS::Cache::loadFile(MARIO_CAP_MODEL_FILE, true);
-	Ns3dMaterialData *material = Ns_3dGetMaterial(Ns_3dGetMaterials(Ns_3dGetModel(Ns_3dGetModelList(file), 0)), 0);
-	paletteParams[0] = material->paletteParam;
-	textureParams[0] = material->textureParam;
-	file = (Ns3dFileHeader *)FS::Cache::loadFile(LUIGI_CAP_MODEL_FILE, true);
-	material = Ns_3dGetMaterial(Ns_3dGetMaterials(Ns_3dGetModel(Ns_3dGetModelList(file), 0)), 0);
-	paletteParams[1] = material->paletteParam;
-	textureParams[1] = material->textureParam;
-	FS::Cache::loadFile(CAP_ANIMATION_FILE, true);
-	return true;
+	this->animType = type;
+	this->animation.init(capAnimations[this->animType].animIDs[this->playerID][smallPlayer == true ? 1 : 0], 0);
+	PlayerCapAnimation *anim = &capAnimations[this->animType];
+	this->frameController.init(this->animation.frameCount, anim->type, anim->speed, anim->startFrame);
 }

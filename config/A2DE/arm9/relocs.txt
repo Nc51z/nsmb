@@ -4571,11 +4571,11 @@ from:0x02024a6c kind:load to:0x0208b578 module:autoload(3)
 from:0x02024a70 kind:load to:0x02088edc module:autoload(3)
 from:0x02024a7c kind:thumb_call_arm to:0x0200e514 module:main
 from:0x02024a82 kind:thumb_call_arm to:0x0204c0b8 module:autoload(2)
-from:0x02024a8c kind:load to:0x0203d2bc module:main
+from:0x02024a8c kind:load to:0x0203d2b4 add:0x8 module:main
 from:0x02024a98 kind:thumb_call_arm to:0x0200e514 module:main
-from:0x02024aa0 kind:load to:0x0203d2bc module:main
+from:0x02024aa0 kind:load to:0x0203d2b4 add:0x8 module:main
 from:0x02024aa8 kind:thumb_call_arm to:0x0200e554 module:main
-from:0x02024ab4 kind:load to:0x0203d2bc module:main
+from:0x02024ab4 kind:load to:0x0203d2b4 add:0x8 module:main
 from:0x02024abe kind:thumb_call to:0x02024ad0 module:main
 from:0x02024acc kind:load to:0x0208b658 module:autoload(3)
 from:0x02024b10 kind:load to:0x0208b614 module:autoload(3)

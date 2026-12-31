@@ -6,6 +6,7 @@
     .bss        start:0x02171720 end:0x021726c0 kind:bss align:32
 
 src/Scenes/StageIntroScene.cpp:
+    complete
     .text       start:0x02152840 end:0x02152edc
     .data       start:0x0216ccd0 end:0x0216cd20
 
@@ -49,6 +50,7 @@ src/Bases/stubs/Object206.cpp:
     .bss        start:0x02171768 end:0x02171770
 
 src/Bases/stubs/Object92.cpp:
+    complete
     .text       start:0x02156d94 end:0x021571e0
     .init       start:0x0216c604 end:0x0216c628
     .ctor       start:0x0216cc60 end:0x0216cc64
@@ -56,6 +58,7 @@ src/Bases/stubs/Object92.cpp:
     .bss        start:0x02171770 end:0x02171778
 
 src/Bases/stubs/Object62.cpp:
+    complete
     .text       start:0x021571e0 end:0x02157a40
     .init       start:0x0216c628 end:0x0216c678
     .ctor       start:0x0216cc64 end:0x0216cc68
@@ -109,6 +112,7 @@ src/Bases/stubs/ov054_0215fed0.cpp:
     .text       start:0x0215fed0 end:0x02161fa4
 
 src/Bases/stubs/Object158.cpp:
+    complete
     .text       start:0x02161fa4 end:0x02162714
     .data       start:0x0216ff58 end:0x02170084
 

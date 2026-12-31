@@ -34,6 +34,7 @@ src/Bases/stubs/Object306.cpp:
     .bss        start:0x020dbf5c end:0x020dbf9c
 
 src/Bases/stubs/Object307.cpp:
+    complete
     .text       start:0x020d598c end:0x020d5d8c
     .init       start:0x020d9f00 end:0x020d9f70
     .ctor       start:0x020da5ec end:0x020da5f0
@@ -48,6 +49,7 @@ src/Bases/stubs/Object308.cpp:
     .bss        start:0x020dbfbc end:0x020dc11c
 
 src/Bases/stubs/Object309.cpp:
+    complete
     .text       start:0x020d76e0 end:0x020d7d24
     .init       start:0x020da3b8 end:0x020da4a8
     .ctor       start:0x020da5f4 end:0x020da5f8
@@ -73,6 +75,7 @@ src/Bases/stubs/Object311.cpp:
     .bss        start:0x020dc188 end:0x020dc1a0
 
 src/Bases/stubs/Object312.cpp:
+    complete
     .text       start:0x020d8c50 end:0x020d8fe8
     .data       start:0x020db0b0 end:0x020db114
 

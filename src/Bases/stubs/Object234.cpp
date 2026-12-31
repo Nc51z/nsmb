@@ -20,6 +20,24 @@ static inline bool isPlayer(StageActor *actor)
 	return actor->actorType == 1;
 }
 
+// Hurts the player that touches the collider
+void func_ov101_02185d9c(ActiveCollider *self, ActiveCollider *other)
+{
+	StageActor *owner = (StageActor *)self->owner;
+	PlayerBase *player = (PlayerBase *)other->owner;
+	if (isPlayer(player)) {
+		player->virt_25(owner, 0, 0x4000, 0);
+	}
+}
+
+// 0x02187468
+ActorProfile Object234_Profile = { Object234::create, 234, 197, Object234::loadResources };
+
+void *Object234::create()
+{
+	return new Object234();
+}
+
 bool Object234::loadResources()
 {
 	FS::Cache::loadFile(0x4e2, false);
@@ -28,32 +46,17 @@ bool Object234::loadResources()
 	return true;
 }
 
-bool Object234::onUpdate_0()
+s8 func_ov101_02185d8c(u32 settings)
 {
-	this->updateState(0);
-	this->destroyInactive(0);
-	this->collider.updatePosition();
-	return true;
+	return settings & 3;
 }
 
-s32 Object234::onRender()
+Object234::Object234()
 {
-	Vec3_32s *offset = &data_ov101_021872a8[this->type];
-	Vec3_32 position(this->position.x + offset->x, this->position.y + offset->y, this->position.z + offset->z);
-	Vec3_16 rotation = this->rotation;
-	Actor::wrapPosition(&position, &rotation, 0);
-	MTX::setTranslation(Game_modelMatrix, position.x, position.y, position.z);
-	MTX::rotateZ(Game_modelMatrix, rotation.z);
-	this->_3f4.matrix = Game_modelMatrix;
-	this->_3f4.render(&this->scale);
-	position = this->position;
-	rotation = this->_550;
-	Actor::wrapPosition(&position, &rotation, 0);
-	MTX::setTranslation(Game_modelMatrix, position.x, position.y, position.z);
-	MTX::rotateZ(Game_modelMatrix, rotation.z);
-	this->_484.matrix = Game_modelMatrix;
-	this->_484.render(&this->_540);
-	return 1;
+	StateFunc none = NULL;
+	this->state = none;
+	this->_5d0 = none;
+	this->type = func_ov101_02185d8c(this->settings);
 }
 
 bool Object234::onHeapCreated()
@@ -98,35 +101,32 @@ s32 Object234::onCreate()
 	return 1;
 }
 
-s8 func_ov101_02185d8c(u32 settings)
+s32 Object234::onRender()
 {
-	return settings & 3;
+	Vec3_32s *offset = &data_ov101_021872a8[this->type];
+	Vec3_32 position(this->position.x + offset->x, this->position.y + offset->y, this->position.z + offset->z);
+	Vec3_16 rotation = this->rotation;
+	Actor::wrapPosition(&position, &rotation, 0);
+	MTX::setTranslation(Game_modelMatrix, position.x, position.y, position.z);
+	MTX::rotateZ(Game_modelMatrix, rotation.z);
+	this->_3f4.matrix = Game_modelMatrix;
+	this->_3f4.render(&this->scale);
+	position = this->position;
+	rotation = this->_550;
+	Actor::wrapPosition(&position, &rotation, 0);
+	MTX::setTranslation(Game_modelMatrix, position.x, position.y, position.z);
+	MTX::rotateZ(Game_modelMatrix, rotation.z);
+	this->_484.matrix = Game_modelMatrix;
+	this->_484.render(&this->_540);
+	return 1;
 }
 
-// Hurts the player that touches the collider
-void func_ov101_02185d9c(ActiveCollider *self, ActiveCollider *other)
+bool Object234::onUpdate_0()
 {
-	StageActor *owner = (StageActor *)self->owner;
-	PlayerBase *player = (PlayerBase *)other->owner;
-	if (isPlayer(player)) {
-		player->virt_25(owner, 0, 0x4000, 0);
-	}
-}
-
-void *Object234::create()
-{
-	return new Object234();
-}
-
-// 0x02187468
-ActorProfile Object234_Profile = { Object234::create, 234, 197, Object234::loadResources };
-
-Object234::Object234()
-{
-	StateFunc none = NULL;
-	this->state = none;
-	this->_5d0 = none;
-	this->type = func_ov101_02185d8c(this->settings);
+	this->updateState(0);
+	this->destroyInactive(0);
+	this->collider.updatePosition();
+	return true;
 }
 
 bool Object234::switchState(StateFunc function, u32 arg)

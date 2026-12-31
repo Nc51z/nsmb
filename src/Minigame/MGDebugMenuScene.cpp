@@ -1,5 +1,8 @@
 #include "MGDebugMenuScene.hpp"
 
+// 0x02138954
+ObjectProfile Object329_Profile = { MGDebugMenuScene::create, 0x149, 0x149 };
+
 // 0x02138980
 char *data_ov130_02138980[5] = {
 	"1P MODE",
@@ -56,6 +59,3 @@ void MGDebugMenuScene::virt_20(u32 param_1)
 	}
 	this->_64 = 0;
 }
-
-// 0x02138954
-ObjectProfile Object329_Profile = { MGDebugMenuScene::create, 0x149, 0x149 };

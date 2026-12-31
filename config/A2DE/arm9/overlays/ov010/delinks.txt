@@ -36,10 +36,12 @@ src/Bases/stubs/Object241.cpp:
     .data       start:0x021245a8 end:0x021246c8
 
 src/Bases/stubs/Object270.cpp:
+    complete
     .text       start:0x020d5894 end:0x020d5af0
     .data       start:0x021246c8 end:0x021247f4
 
 src/Bases/stubs/Object272.cpp:
+    complete
     .text       start:0x020d5af0 end:0x020d5de4
     .data       start:0x021247f4 end:0x02124920
 
@@ -48,14 +50,17 @@ src/Bases/stubs/Object274.cpp:
     .data       start:0x02124920 end:0x021249d8
 
 src/Bases/stubs/Object282.cpp:
+    complete
     .text       start:0x020d61c4 end:0x020d6378
     .data       start:0x02124a64 end:0x02124b84
 
 src/Bases/stubs/Object276.cpp:
+    complete
     .text       start:0x020d6378 end:0x020d6524
     .data       start:0x02124b84 end:0x02124ca4
 
 src/Bases/stubs/Object277.cpp:
+    complete
     .text       start:0x020d6524 end:0x020d67cc
     .data       start:0x02124ca4 end:0x02124dc4
 
@@ -70,6 +75,7 @@ src/Bases/stubs/Object287.cpp:
     .data       start:0x02124e34 end:0x02124ee8
 
 src/Bases/stubs/Object49.cpp:
+    complete
     .text       start:0x020d7e00 end:0x020d80cc
     .data       start:0x02125088 end:0x021251a8
 
@@ -113,6 +119,7 @@ src/Bases/stubs/Object94.cpp:
 
 src/Bases/Goomba.cpp:
     .text       start:0x020e0ab4 end:0x020e27d4
+    .data       start:0x02126420 end:0x02126534
 
 src/Bases/stubs/ov010_020e27d4.cpp:
     .text       start:0x020e27d4 end:0x020e9258
@@ -122,6 +129,7 @@ src/Bases/Object19.cpp:
     .data       start:0x02126b7c end:0x02126be0
 
 src/Bases/Object22.cpp:
+    complete
     .text       start:0x020e933c end:0x020e9428
     .data       start:0x02126be0 end:0x02126d00
 
@@ -138,6 +146,7 @@ src/Bases/stubs/Object211.cpp:
     .data       start:0x0212704c end:0x021271d4
 
 src/Bases/stubs/Object268.cpp:
+    complete
     .text       start:0x020f5898 end:0x020f5d4c
     .init       start:0x02123a18 end:0x02123a3c
     .ctor       start:0x02123be4 end:0x02123be8
@@ -154,6 +163,7 @@ src/Bases/stubs/ov010_020f8e78.cpp:
 src/Bases/Object18.cpp:
     .text       start:0x020fb57c end:0x020fc988
     .data       start:0x02127838 end:0x02127890
+    .bss        start:0x0212aea4 end:0x0212af58
 
 src/Bases/Player/PlayerActor.cpp:
     .text       start:0x020fc988 end:0x02120e14

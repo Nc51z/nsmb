@@ -61,12 +61,10 @@ inline void setCharacter(OAMEntry &entry, u16 character)
 	entry.attr2 = (entry.attr2 & ~0x3ff) | (character & 0x3ff);
 }
 
-StageIntroScene::StageIntroScene()
+void StageIntroScene::func_ov054_02152ec4(StageIntroScene *scene)
 {
-}
-
-StageIntroScene::~StageIntroScene()
-{
+	func_ov054_0215f0c4(scene);
+	func_ov054_0215eea0(scene->settings);
 }
 
 void *StageIntroScene::create()
@@ -74,10 +72,12 @@ void *StageIntroScene::create()
 	return new StageIntroScene();
 }
 
-void StageIntroScene::func_ov054_02152ec4(StageIntroScene *scene)
+StageIntroScene::StageIntroScene()
 {
-	func_ov054_0215f0c4(scene);
-	func_ov054_0215eea0(scene->settings);
+}
+
+StageIntroScene::~StageIntroScene()
+{
 }
 
 s32 StageIntroScene::onCreate()

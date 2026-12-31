@@ -12,20 +12,20 @@ extern u16 data_ov078_0217b2e0[];
 
 extern bool (Object61::*data_ov078_0217b5f0)();
 
-s32 Object61::onUpdate()
+bool (Object61::*data_ov078_0217b5f0)() = &Object61::func_ov078_0217ac18;
+
+// 0x0217b4c0
+ActorProfile Object61_Profile = { Object61::create, 61, 75, Object61::loadResources };
+
+void *Object61::create()
 {
-	this->func_ov078_0217b0d0();
-	this->func_ov078_0217afac();
-	this->func_ov078_0217ab34();
-	return 1;
+	return new Object61();
 }
 
-void Object61::func_ov078_0217b0d0()
+bool Object61::loadResources()
 {
-	if (this->_404 == NULL) {
-		this->func_ov078_0217b118(&data_ov078_0217b5f0);
-	}
-	(this->**_404)();
+	Object74::loadResources();
+	return true;
 }
 
 bool Object61::func_ov078_0217b118(bool (Object61::**arg0)())
@@ -40,6 +40,65 @@ bool Object61::func_ov078_0217b118(bool (Object61::**arg0)())
 		(this->**_404)();
 	}
 	return true;
+}
+
+void Object61::func_ov078_0217b0d0()
+{
+	if (this->_404 == NULL) {
+		this->func_ov078_0217b118(&data_ov078_0217b5f0);
+	}
+	(this->**_404)();
+}
+
+bool Object61::func_ov078_0217b060(Actor *actor)
+{
+	FxRect rect;
+
+	func_0201eef8(this->_423, &rect);
+	s32 right = rect.x + rect.halfWidth;
+	s32 bottom = rect.y - rect.halfHeight;
+	Vec3_32 *pos = &actor->position;
+	if (rect.x <= pos->x && pos->x <= right && rect.y >= pos->y && pos->y >= bottom) {
+		return true;
+	}
+	return false;
+}
+
+void Object61::func_ov078_0217afac()
+{
+	if (this->_41f == 0) {
+		return;
+	}
+	Vec3_32 pos(this->_3f4);
+	pos.x += data_ov078_0217b2c8[this->_41f - 1];
+	pos.y += data_ov078_0217b2bc[this->_420];
+	Actor::spawnActor(0x42, (this->_421 << 28) | 6, &pos, NULL, NULL, NULL);
+	this->_41f--;
+}
+
+Actor *Object61::func_ov078_0217ae78(s32 arg0)
+{
+	Vec3_32 pos;
+	s8 index = ((Actor *)arg0)->linked_player;
+	this->_41e = ((Wifi::random() & 0x7fff) * 3) >> 15;
+	s32 x = data_ov000_020cae1c[index] + data_ov000_020cada4[index] + 0x30000;
+	pos.x = x;
+	s32 y = data_ov078_0217b2d4[this->_41e] - Game::cameraY[index];
+	pos.y = y;
+	pos.z = 0x80000;
+	s32 nextX = pos.x + 0x10000;
+	s32 nextY = pos.y + data_ov078_0217b2b0[this->_41e];
+	u32 options = 2;
+	if (((Wifi::random() & 0x7fff) * 7) >> 15 != 4) {
+		options |= 0x10;
+	} else {
+		options |= 0x2010;
+	}
+	Actor *actor = Actor::spawnActor(0x4a, options, &pos, NULL, NULL, NULL);
+	pos.x = nextX;
+	pos.y = nextY;
+	Actor::spawnActor(0x4a, 0x1012, &pos, NULL, NULL, NULL);
+	return actor;
 }
 
 void Object61::func_ov078_0217add4(s32 arg0, s32 arg1)
@@ -61,67 +120,6 @@ void Object61::func_ov078_0217add4(s32 arg0, s32 arg1)
 		this->_41a = data_ov078_0217b2e0[this->_41c & 7];
 		this->_41c++;
 	}
-}
-
-void Object61::func_ov078_0217ab34()
-{
-	if (func_020202a0() == 1) {
-		u8 view = ((PlayerActor *)Game::getPlayer(data_020887f0))->_2be;
-		if (view != this->_2be) {
-			this->destroy(true);
-		}
-	} else {
-		u8 view = ((PlayerActor *)Game::getPlayer(0))->_2be;
-		u8 otherView = ((PlayerActor *)Game::getPlayer(1))->_2be;
-		if (view != this->_2be && otherView != this->_2be) {
-			this->destroy(true);
-		}
-	}
-}
-
-bool Object61::func_ov078_0217b060(Actor *actor)
-{
-	FxRect rect;
-
-	func_0201eef8(this->_423, &rect);
-	s32 right = rect.x + rect.halfWidth;
-	s32 bottom = rect.y - rect.halfHeight;
-	Vec3_32 *pos = &actor->position;
-	if (rect.x <= pos->x && pos->x <= right && rect.y >= pos->y && pos->y >= bottom) {
-		return true;
-	}
-	return false;
-}
-
-bool Object61::loadResources()
-{
-	Object74::loadResources();
-	return true;
-}
-
-s32 Object61::onCreate()
-{
-	this->_423 = this->settings >> 8;
-	this->visible = false;
-	this->collisionType = 1;
-	this->_41f = 0;
-	this->_420 = 0;
-	this->_421 = 0;
-	this->_41e = 0;
-	this->func_ov078_0217b118(&data_ov078_0217b5f0);
-	return 1;
-}
-
-void Object61::func_ov078_0217afac()
-{
-	if (this->_41f == 0) {
-		return;
-	}
-	Vec3_32 pos(this->_3f4);
-	pos.x += data_ov078_0217b2c8[this->_41f - 1];
-	pos.y += data_ov078_0217b2bc[this->_420];
-	Actor::spawnActor(0x42, (this->_421 << 28) | 6, &pos, NULL, NULL, NULL);
-	this->_41f--;
 }
 
 bool Object61::func_ov078_0217ac18()
@@ -175,37 +173,39 @@ bool Object61::func_ov078_0217ac18()
 	return true;
 }
 
-Actor *Object61::func_ov078_0217ae78(s32 arg0)
+s32 Object61::onCreate()
 {
-	Vec3_32 pos;
-	s8 index = ((Actor *)arg0)->linked_player;
-	this->_41e = ((Wifi::random() & 0x7fff) * 3) >> 15;
-	s32 x = data_ov000_020cae1c[index] + data_ov000_020cada4[index] + 0x30000;
-	pos.x = x;
-	s32 y = data_ov078_0217b2d4[this->_41e] - Game::cameraY[index];
-	pos.y = y;
-	pos.z = 0x80000;
-	s32 nextX = pos.x + 0x10000;
-	s32 nextY = pos.y + data_ov078_0217b2b0[this->_41e];
-	u32 options = 2;
-	if (((Wifi::random() & 0x7fff) * 7) >> 15 != 4) {
-		options |= 0x10;
+	this->_423 = this->settings >> 8;
+	this->visible = false;
+	this->collisionType = 1;
+	this->_41f = 0;
+	this->_420 = 0;
+	this->_421 = 0;
+	this->_41e = 0;
+	this->func_ov078_0217b118(&data_ov078_0217b5f0);
+	return 1;
+}
+
+void Object61::func_ov078_0217ab34()
+{
+	if (func_020202a0() == 1) {
+		u8 view = ((PlayerActor *)Game::getPlayer(data_020887f0))->_2be;
+		if (view != this->_2be) {
+			this->destroy(true);
+		}
 	} else {
-		options |= 0x2010;
+		u8 view = ((PlayerActor *)Game::getPlayer(0))->_2be;
+		u8 otherView = ((PlayerActor *)Game::getPlayer(1))->_2be;
+		if (view != this->_2be && otherView != this->_2be) {
+			this->destroy(true);
+		}
 	}
-	Actor *actor = Actor::spawnActor(0x4a, options, &pos, NULL, NULL, NULL);
-	pos.x = nextX;
-	pos.y = nextY;
-	Actor::spawnActor(0x4a, 0x1012, &pos, NULL, NULL, NULL);
-	return actor;
 }
 
-void *Object61::create()
+s32 Object61::onUpdate()
 {
-	return new Object61();
+	this->func_ov078_0217b0d0();
+	this->func_ov078_0217afac();
+	this->func_ov078_0217ab34();
+	return 1;
 }
-
-bool (Object61::*data_ov078_0217b5f0)() = &Object61::func_ov078_0217ac18;
-
-// 0x0217b4c0
-ActorProfile Object61_Profile = { Object61::create, 61, 75, Object61::loadResources };

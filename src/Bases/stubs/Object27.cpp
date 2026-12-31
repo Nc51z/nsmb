@@ -43,22 +43,22 @@ extern bool (Object27::*data_ov042_02152828)();
 
 extern "C" bool func_0201c01c(void *);
 
-void Object27::pendingDestroy()
+bool (Object27::*data_ov042_02152828)() = &Object27::func_ov042_02149af0;
+
+// 0x02151fb0
+ActorProfile Object27_Profile = { Object27::create, 27, 38, Object27::loadResources };
+
+// 0x02151fbc
+ActorProfile Object238_Profile = { Object238::create, 238, 39, Object238::loadResources };
+
+void *Object27::create()
 {
+	return new Object27();
 }
 
-void Object27::func_ov042_02149e6c()
+void *Object238::create()
 {
-	this->scale.z += 0x20;
-	if (this->scale.z >= this->scale.y) {
-		this->scale.z = this->scale.y;
-	}
-}
-
-bool Object238::loadResources()
-{
-	FS::Cache::loadFile(0x58b, false);
-	return true;
+	return new Object238();
 }
 
 bool Object27::loadResources()
@@ -67,50 +67,10 @@ bool Object27::loadResources()
 	return true;
 }
 
-bool Object27::onHeapCreated()
+bool Object238::loadResources()
 {
-	if (this->_5c8 != 0) {
-		if (!this->model.create(FS::Cache::getFile(0xc70a056f), 0, 0)) {
-			return false;
-		}
-	} else if (!this->model.create(FS::Cache::getFile(0x58b), 0, 0)) {
-		return false;
-	}
+	FS::Cache::loadFile(0x58b, false);
 	return true;
-}
-
-s32 Object27::onDestroy()
-{
-	if (this->_5c8 != 0) {
-		data_ov000_020ca280--;
-	}
-	if (this->_5de != 0) {
-		func_0201c01c(&this->segmentPlatform);
-		this->_4f4.unlink();
-	}
-	return 1;
-}
-
-void Object27::_26()
-{
-	StageEntity::_26();
-	if (this->_5de != 0) {
-		func_0201c01c(&this->segmentPlatform);
-		this->_4f4.unlink();
-	}
-	if (this->_5c8 != 0) {
-		this->scale.x = 0x1000;
-		this->scale.y = 0x1000;
-		this->scale.z = 0x1000;
-	}
-}
-
-void Object27::func_ov042_0214a7dc()
-{
-	if (this->_5c4 == NULL) {
-		this->func_ov042_0214a824(&data_ov042_02152828);
-	}
-	(this->**_5c4)();
 }
 
 bool Object27::func_ov042_0214a824(bool (Object27::**arg0)())
@@ -127,90 +87,34 @@ bool Object27::func_ov042_0214a824(bool (Object27::**arg0)())
 	return true;
 }
 
-bool Object27::onUpdate_0()
+void Object27::func_ov042_0214a7dc()
 {
-	if (this->_5c8 == 0) {
-		if (this->_5dc != 0) {
-			this->_5dc--;
-		}
-		if (this->_5dc == 1) {
-			func_0201c080(&this->segmentPlatform);
-		}
+	if (this->_5c4 == NULL) {
+		this->func_ov042_0214a824(&data_ov042_02152828);
 	}
-	this->func_ov042_0214a7dc();
-	if (this->_5de != 0) {
-		this->segmentPlatform.update();
-		this->_4f4.resetCollisionState();
-	}
-	this->destroyInactive(0);
-	return true;
+	(this->**_5c4)();
 }
 
-void Object27::_22()
+void Object27::_46(PlayerBase *player, s32 power)
 {
-	Object27::onStomped();
-}
-
-void Object27::onStomped()
-{
-	this->minVelocity.y = -0x4000;
-	this->_42(0, 0, -0x300, 0);
-	this->activeCollider.unlink();
-	if (this->_5de != 0) {
-		func_0201c01c(&this->segmentPlatform);
-		this->_4f4.unlink();
+	s32 speed = power + player->_6bc->_20;
+	if (player->powerup == 4) {
+		speed = (s32)((speed * 0xd00LL + 0x800) >> 12);
+	} else if (player->func_ov011_0212bb90()) {
+		speed = (s32)((speed * 0xd80LL + 0x800) >> 12);
 	}
-	if (this->_5c8 != 0) {
-		this->scale.x = 0x1000;
-		this->scale.y = 0x1000;
-		this->scale.z = 0x1000;
+	if ((player->_778 & 0x80000000) != 0) {
+		Vec3_32 pos(player->position.x, player->position.y, 0x200000);
+		func_02022b64(0xf5, &pos);
+		func_02022b64(0xf6, &pos);
+		func_02022b64(0xf7, &pos);
 	}
-}
-
-void Object27::func_ov042_021493e4(Vec3_32 *position, u32 settings)
-{
-	func_02012398(0x68, position);
-	Actor::spawnActor(0xee, settings, position, NULL, NULL, NULL);
-}
-
-Actor *Object27::func_ov042_02149424(Vec3_32 *position, u32 settings, u32 max)
-{
-	if (max != 0 && data_ov000_020ca280 >= max) {
-		return NULL;
-	}
-	if ((settings & 0xf0000000) != 0) {
-		if ((settings & 0x20000000) != 0) {
-			func_02012398(0x68, position);
-		}
+	if (this->_5d0) {
+		player->func_ov011_0212be70(speed, 0, 0, 1, player->_7b8);
 	} else {
-		func_02012398(0x68, position);
+		player->virt_20(speed, 0, 0, 1, player->_7b8);
 	}
-	return Actor::spawnActor(0x1b, settings, position, NULL, NULL, NULL);
-}
-
-void Object27::func_ov042_02149e8c()
-{
-	s32 index = this->direction << 2;
-	s32 index1 = index + 1;
-	s32 index2 = index + 2;
-	s32 index3 = index + 3;
-	func_0201b918(&this->segmentPlatform, this, data_ov042_02151918[index], data_ov042_02151918[index1], data_ov042_02151918[index2], data_ov042_02151918[index3]);
-	this->segmentPlatform.flags = 0x200;
-	func_0201c080(&this->segmentPlatform);
-	this->_5de = 1;
-}
-
-s32 Object27::onRender()
-{
-	Vec3_32 pos(this->position);
-	Vec3_16 rot(this->rotation);
-	this->applyFireballWiggle();
-	this->wrapPosition((u32)&pos, (u32)&rot, 1);
-	MTX::setTranslation(Game_modelMatrix, pos.x, pos.y, pos.z);
-	MTX::rotate(Game_modelMatrix, rot.x, rot.y, rot.z);
-	this->model.matrix = Game_modelMatrix;
-	this->model.render(&this->_35c);
-	return 1;
+	data_ov000_020ca290 = 4;
 }
 
 void Object27::onStageComplete(PlayerActor *player)
@@ -275,26 +179,156 @@ void Object27::damagePlayer(ActiveCollider *collider, PlayerBase *player)
 	func_0201c01c(&this->segmentPlatform);
 }
 
-void Object27::_46(PlayerBase *player, s32 power)
+void Object27::onStomped()
 {
-	s32 speed = power + player->_6bc->_20;
-	if (player->powerup == 4) {
-		speed = (s32)((speed * 0xd00LL + 0x800) >> 12);
-	} else if (player->func_ov011_0212bb90()) {
-		speed = (s32)((speed * 0xd80LL + 0x800) >> 12);
+	this->minVelocity.y = -0x4000;
+	this->_42(0, 0, -0x300, 0);
+	this->activeCollider.unlink();
+	if (this->_5de != 0) {
+		func_0201c01c(&this->segmentPlatform);
+		this->_4f4.unlink();
 	}
-	if ((player->_778 & 0x80000000) != 0) {
-		Vec3_32 pos(player->position.x, player->position.y, 0x200000);
-		func_02022b64(0xf5, &pos);
-		func_02022b64(0xf6, &pos);
-		func_02022b64(0xf7, &pos);
+	if (this->_5c8 != 0) {
+		this->scale.x = 0x1000;
+		this->scale.y = 0x1000;
+		this->scale.z = 0x1000;
 	}
-	if (this->_5d0) {
-		player->func_ov011_0212be70(speed, 0, 0, 1, player->_7b8);
-	} else {
-		player->virt_20(speed, 0, 0, 1, player->_7b8);
+}
+
+void Object27::_26()
+{
+	StageEntity::_26();
+	if (this->_5de != 0) {
+		func_0201c01c(&this->segmentPlatform);
+		this->_4f4.unlink();
 	}
-	data_ov000_020ca290 = 4;
+	if (this->_5c8 != 0) {
+		this->scale.x = 0x1000;
+		this->scale.y = 0x1000;
+		this->scale.z = 0x1000;
+	}
+}
+
+void Object27::_22()
+{
+	Object27::onStomped();
+}
+
+void Object27::_30()
+{
+	if (this->_5c8 != 0) {
+		StageEntity::_30();
+		return;
+	}
+	PlayerActor *player = (PlayerActor *)Game::getPlayer(this->linked_player);
+	Vec3_32 pos = func_02045bdc(&this->position, &this->centerOffset);
+	this->_3e4 = 1;
+	this->activeCollider.unlink();
+	func_0201c01c(&this->segmentPlatform);
+	this->_4f4.unlink();
+	for (s32 i = 0; i < func_020202a0(); i++) {
+		PlayerBase *current = (PlayerBase *)Game::getPlayer(i);
+		if (current != NULL && current->linkedActor == this) {
+			current->func_ov011_0212bde0(this);
+		}
+	}
+	if (player->_7b7 < 10) {
+		player->_7b7++;
+	}
+	player->_7b8++;
+	player->_7b8 %= 4;
+	if (player->_7b7 > 8) {
+		player->_7b7 = 8;
+	}
+	if (this->_3de == 0) {
+		this->func_ov000_0209ab90(player->_7b7, 0, 0x18000, this->linked_player);
+	} else if (this->_3de == 1) {
+		this->func_ov000_0209aa04(player->_7b7, 0, 0x18000, this->linked_player);
+	}
+	Vec3_32 effect;
+	effect.set(this->position.x, this->position.y, 0x200000);
+	func_02022b64(0x76, &effect);
+	func_02022b64(0x77, &effect);
+	func_02022b64(0x78, &effect);
+	func_02012398(0x70, &pos);
+	this->destroy(true);
+}
+
+bool Object27::func_ov042_02149f0c()
+{
+	PlayerBase *player;
+	StageEntity *other;
+	u32 hit = 0;
+	for (PlatformManager *rider = this->segmentPlatform.manager; rider != NULL; rider = rider->next) {
+		StageEntity *entity = (StageEntity *)rider->owner;
+		if (entity->actorType == 1) {
+			hit = 1;
+			player = (PlayerBase *)entity;
+		} else if (entity->actorType == 2) {
+			hit = 2;
+			other = entity;
+		} else if (entity->actorType == 0) {
+			hit = 3;
+		}
+	}
+	if (hit == 1 || hit == 2) {
+		if (hit == 1) {
+			if ((player->_778 & 0x800000) != 0) {
+				if (player->powerup == 4) {
+					this->func_ov000_0209a5bc(player, 0x480, 0);
+					Object27::onStomped();
+				} else {
+					this->linked_player = player->linked_player;
+					Object27::_30();
+				}
+				return true;
+			}
+			if (player->powerup == 4) {
+				s32 speed = getBounceSpeed(player, 0x480);
+				if ((player->_778 & 0x80000000) != 0) {
+					Vec3_32 pos(player->position.x, player->position.y, 0x200000);
+					func_02022b64(0xf5, &pos);
+					func_02022b64(0xf6, &pos);
+					func_02022b64(0xf7, &pos);
+				}
+				player->virt_20(speed, 0, 0, 1, player->_7b8);
+				func_02012398(this->_34c, &this->position);
+				data_ov000_020ca290 = 4;
+				return true;
+			}
+			this->func_ov000_0209a5bc(player, 0x480, 0);
+		}
+		if (other->object_id == 0x1f) {
+			return false;
+		}
+		Object27::onStomped();
+		return true;
+	}
+	if (hit == 3) {
+		this->_3bc = 0x18;
+		this->_3a8 = 0x1000;
+	}
+	return false;
+}
+
+void Object27::func_ov042_02149e8c()
+{
+	s32 index = this->direction << 2;
+	s32 index1 = index + 1;
+	s32 index2 = index + 2;
+	s32 index3 = index + 3;
+	func_0201b918(&this->segmentPlatform, this, data_ov042_02151918[index], data_ov042_02151918[index1], data_ov042_02151918[index2], data_ov042_02151918[index3]);
+	this->segmentPlatform.flags = 0x200;
+	func_0201c080(&this->segmentPlatform);
+	this->_5de = 1;
+}
+
+void Object27::func_ov042_02149e6c()
+{
+	this->scale.z += 0x20;
+	if (this->scale.z >= this->scale.y) {
+		this->scale.z = this->scale.y;
+	}
 }
 
 void Object27::func_ov042_02149d68()
@@ -396,44 +430,16 @@ bool Object27::func_ov042_02149af0()
 	return true;
 }
 
-void Object27::_30()
+bool Object27::onHeapCreated()
 {
 	if (this->_5c8 != 0) {
-		StageEntity::_30();
-		return;
-	}
-	PlayerActor *player = (PlayerActor *)Game::getPlayer(this->linked_player);
-	Vec3_32 pos = func_02045bdc(&this->position, &this->centerOffset);
-	this->_3e4 = 1;
-	this->activeCollider.unlink();
-	func_0201c01c(&this->segmentPlatform);
-	this->_4f4.unlink();
-	for (s32 i = 0; i < func_020202a0(); i++) {
-		PlayerBase *current = (PlayerBase *)Game::getPlayer(i);
-		if (current != NULL && current->linkedActor == this) {
-			current->func_ov011_0212bde0(this);
+		if (!this->model.create(FS::Cache::getFile(0xc70a056f), 0, 0)) {
+			return false;
 		}
+	} else if (!this->model.create(FS::Cache::getFile(0x58b), 0, 0)) {
+		return false;
 	}
-	if (player->_7b7 < 10) {
-		player->_7b7++;
-	}
-	player->_7b8++;
-	player->_7b8 %= 4;
-	if (player->_7b7 > 8) {
-		player->_7b7 = 8;
-	}
-	if (this->_3de == 0) {
-		this->func_ov000_0209ab90(player->_7b7, 0, 0x18000, this->linked_player);
-	} else if (this->_3de == 1) {
-		this->func_ov000_0209aa04(player->_7b7, 0, 0x18000, this->linked_player);
-	}
-	Vec3_32 effect;
-	effect.set(this->position.x, this->position.y, 0x200000);
-	func_02022b64(0x76, &effect);
-	func_02022b64(0x77, &effect);
-	func_02022b64(0x78, &effect);
-	func_02012398(0x70, &pos);
-	this->destroy(true);
+	return true;
 }
 
 s32 Object27::onCreate()
@@ -562,77 +568,71 @@ s32 Object27::onCreate()
 	return true;
 }
 
-bool Object27::func_ov042_02149f0c()
+bool Object27::onUpdate_0()
 {
-	PlayerBase *player;
-	StageEntity *other;
-	u32 hit = 0;
-	for (PlatformManager *rider = this->segmentPlatform.manager; rider != NULL; rider = rider->next) {
-		StageEntity *entity = (StageEntity *)rider->owner;
-		if (entity->actorType == 1) {
-			hit = 1;
-			player = (PlayerBase *)entity;
-		} else if (entity->actorType == 2) {
-			hit = 2;
-			other = entity;
-		} else if (entity->actorType == 0) {
-			hit = 3;
+	if (this->_5c8 == 0) {
+		if (this->_5dc != 0) {
+			this->_5dc--;
+		}
+		if (this->_5dc == 1) {
+			func_0201c080(&this->segmentPlatform);
 		}
 	}
-	if (hit == 1 || hit == 2) {
-		if (hit == 1) {
-			if ((player->_778 & 0x800000) != 0) {
-				if (player->powerup == 4) {
-					this->func_ov000_0209a5bc(player, 0x480, 0);
-					Object27::onStomped();
-				} else {
-					this->linked_player = player->linked_player;
-					Object27::_30();
-				}
-				return true;
-			}
-			if (player->powerup == 4) {
-				s32 speed = getBounceSpeed(player, 0x480);
-				if ((player->_778 & 0x80000000) != 0) {
-					Vec3_32 pos(player->position.x, player->position.y, 0x200000);
-					func_02022b64(0xf5, &pos);
-					func_02022b64(0xf6, &pos);
-					func_02022b64(0xf7, &pos);
-				}
-				player->virt_20(speed, 0, 0, 1, player->_7b8);
-				func_02012398(this->_34c, &this->position);
-				data_ov000_020ca290 = 4;
-				return true;
-			}
-			this->func_ov000_0209a5bc(player, 0x480, 0);
-		}
-		if (other->object_id == 0x1f) {
-			return false;
-		}
-		Object27::onStomped();
-		return true;
+	this->func_ov042_0214a7dc();
+	if (this->_5de != 0) {
+		this->segmentPlatform.update();
+		this->_4f4.resetCollisionState();
 	}
-	if (hit == 3) {
-		this->_3bc = 0x18;
-		this->_3a8 = 0x1000;
+	this->destroyInactive(0);
+	return true;
+}
+
+s32 Object27::onRender()
+{
+	Vec3_32 pos(this->position);
+	Vec3_16 rot(this->rotation);
+	this->applyFireballWiggle();
+	this->wrapPosition((u32)&pos, (u32)&rot, 1);
+	MTX::setTranslation(Game_modelMatrix, pos.x, pos.y, pos.z);
+	MTX::rotate(Game_modelMatrix, rot.x, rot.y, rot.z);
+	this->model.matrix = Game_modelMatrix;
+	this->model.render(&this->_35c);
+	return 1;
+}
+
+void Object27::pendingDestroy()
+{
+}
+
+s32 Object27::onDestroy()
+{
+	if (this->_5c8 != 0) {
+		data_ov000_020ca280--;
 	}
-	return false;
+	if (this->_5de != 0) {
+		func_0201c01c(&this->segmentPlatform);
+		this->_4f4.unlink();
+	}
+	return 1;
 }
 
-void *Object27::create()
+Actor *Object27::func_ov042_02149424(Vec3_32 *position, u32 settings, u32 max)
 {
-	return new Object27();
+	if (max != 0 && data_ov000_020ca280 >= max) {
+		return NULL;
+	}
+	if ((settings & 0xf0000000) != 0) {
+		if ((settings & 0x20000000) != 0) {
+			func_02012398(0x68, position);
+		}
+	} else {
+		func_02012398(0x68, position);
+	}
+	return Actor::spawnActor(0x1b, settings, position, NULL, NULL, NULL);
 }
 
-void *Object238::create()
+void Object27::func_ov042_021493e4(Vec3_32 *position, u32 settings)
 {
-	return new Object238();
+	func_02012398(0x68, position);
+	Actor::spawnActor(0xee, settings, position, NULL, NULL, NULL);
 }
-
-bool (Object27::*data_ov042_02152828)() = &Object27::func_ov042_02149af0;
-
-// 0x02151fb0
-ActorProfile Object27_Profile = { Object27::create, 27, 38, Object27::loadResources };
-
-// 0x02151fbc
-ActorProfile Object238_Profile = { Object238::create, 238, 39, Object238::loadResources };

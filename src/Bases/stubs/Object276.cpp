@@ -3,6 +3,14 @@
 extern "C" void func_ov000_020b5d7c(u32, u32, u8);
 extern u8 data_ov000_020cacd4;
 
+// 0x02124b84
+ActorProfile Object276_Profile = { Object276::create, 276, 284, NULL };
+
+void *Object276::create()
+{
+	return new Object276();
+}
+
 s32 Object276::onCreate()
 {
 	u32 settings = this->settings;
@@ -29,11 +37,3 @@ s32 Object276::onUpdate()
 {
 	return 1;
 }
-
-void *Object276::create()
-{
-	return new Object276();
-}
-
-// 0x02124b84
-ActorProfile Object276_Profile = { Object276::create, 276, 284, NULL };

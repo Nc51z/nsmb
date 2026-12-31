@@ -13,6 +13,7 @@ src/Bases/stubs/Object117.cpp:
     .bss        start:0x0217daa0 end:0x0217db10
 
 src/Bases/stubs/Object63.cpp:
+    complete
     .text       start:0x0217b918 end:0x0217bff0
     .init       start:0x0217d538 end:0x0217d55c
     .ctor       start:0x0217d650 end:0x0217d654

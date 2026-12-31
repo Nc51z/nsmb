@@ -6,19 +6,19 @@ extern "C" void func_ov054_021617c8(void *);
 
 extern "C" void func_ov054_02161f8c();
 
-bool Object197::loadResources()
-{
-	func_ov054_02161f8c();
-	return true;
-}
+// 0x02187ee0
+ActorProfile Object197_Profile = { Object197::create, 197, 243, Object197::loadResources };
 
 void *Object197::create()
 {
 	return new Object197();
 }
 
-// 0x02187ee0
-ActorProfile Object197_Profile = { Object197::create, 197, 243, Object197::loadResources };
+bool Object197::loadResources()
+{
+	func_ov054_02161f8c();
+	return true;
+}
 
 bool Object197::onHeapCreated()
 {

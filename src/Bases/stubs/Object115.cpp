@@ -45,13 +45,43 @@ inline void Object115::turnKey()
 	}
 }
 
+// 0x02146870
+ActorProfile Object115_Profile = { Object115::create, 115, 133, Object115::loadResources };
+
 void *Object115::create()
 {
 	return new Object115();
 }
 
-// 0x02146870
-ActorProfile Object115_Profile = { Object115::create, 115, 133, Object115::loadResources };
+bool Object115::loadResources()
+{
+	FS::Cache::loadFile(0x5b7, false);
+	FS::Cache::loadFile(0x5b6, false);
+	if (save.game.currentWorld == 1) {
+		FS::Cache::loadFile(0x5f2, false);
+	} else if (save.game.currentWorld == 4) {
+		FS::Cache::loadFile(0x5f3, false);
+	}
+	return true;
+}
+
+bool Object115::onHeapCreated()
+{
+	void *value = FS::Cache::getFile(0x5b7);
+	if (!this->modelAnm.create(value, FS::Cache::getFile(0x5b6), 0, 0, 0)) {
+		return false;
+	}
+	if (save.game.currentWorld == 1) {
+		if (!this->model.create(FS::Cache::getFile(0x5f2), 0, 0)) {
+			return false;
+		}
+	} else if (save.game.currentWorld == 4) {
+		if (!this->model.create(FS::Cache::getFile(0x5f3), 0, 0)) {
+			return false;
+		}
+	}
+	return true;
+}
 
 bool Object115::switchState(StateFunction function, u32 arg)
 {
@@ -69,99 +99,52 @@ bool Object115::switchState(StateFunction function, u32 arg)
 	return true;
 }
 
-void Object115::updateState(u32 arg)
-{
-	(this->*updateFunction)(arg);
-}
-
-s32 Object115::onRender()
-{
-	if (this->visible) {
-		Vec3_32 position(this->position);
-		Vec3_16 rotation(this->rotation);
-		wrapTransform(position, rotation);
-		MTX::setTranslation(Game_modelMatrix, position);
-		MTX::rotate(Game_modelMatrix, rotation.x, rotation.y, rotation.z);
-		this->modelAnm.matrix = Game_modelMatrix;
-		this->modelAnm.render(&this->scale);
-	}
-	if (save.game.currentWorld == 1 || save.game.currentWorld == 4) {
-		MTX::setTranslation(Game_modelMatrix, this->_52c);
-		MTX::rotate(Game_modelMatrix, this->_53c.x, this->_53c.y, this->_53c.z);
-		this->model.matrix = Game_modelMatrix;
-		this->model.render(&this->scale);
-	}
-	return true;
-}
-
-s32 Object115::onCreate()
-{
-	if (!this->prepareResourcesSafe(0xa0, Memory_gameHeap)) {
-		return 0;
-	}
-	this->activeSize.x = 32;
-	this->activeSize.y = 32;
-	this->viewOffset.x = -128;
-	this->viewOffset.y = 0;
-	this->renderSize.x = 192;
-	this->renderSize.y = 64;
-	this->direction = this->func_ov000_0209acd4(&this->position);
-	this->rotation.y = 0;
-	this->scale.set(0x1000);
-	this->position.z = 0xc0000;
-	this->_52c = this->position;
-	this->_52c.x += 0x20000;
-	this->_52c.z = 0;
-	this->_568 = 0;
-	this->_3e6 = 1;
-	this->collisionType = 1;
-	this->collisionMgr.func_ov000_020ab010(this, data_ov040_021464a4, 0, 0, 0);
-	if (save.game.currentWorld == 1 || save.game.currentWorld == 4) {
-		if (!func_020129b0()) {
-			if (this->settings & 1) {
-				this->switchState(data_ov040_02146860, 0);
-			} else {
-				this->switchState(data_ov040_02146858, 0);
-			}
-			this->visible = 1;
-		} else {
-			this->switchState(data_ov040_02146848, 0);
-			this->visible = 0;
-		}
-	} else {
-		if (this->settings & 1) {
-			this->switchState(data_ov040_02146868, 0);
-		} else {
-			this->switchState(data_ov040_02146850, 0);
-		}
-		this->visible = 1;
-	}
-	return 1;
-}
-
-bool Object115::onUpdate_0()
-{
-	this->updateState(0);
-	return true;
-}
-
-bool Object115::func_ov040_02144060(u32)
+bool Object115::func_ov040_02144954(u32)
 {
 	if (this->updateStep == 0) {
+		this->modelAnm.init(2, 0, 0x1000, 0);
 		this->phase = 0;
 		this->updateStep++;
 	} else if (this->updateStep != -1) {
 		switch (this->phase) {
 		case 0:
-			if (this->_568) {
-				this->timer = 125;
+			if (data_ov000_020ca8c0 & 0x200000) {
+				this->modelAnm.init(3, 0x40000000, 0x1000, 0);
+				func_02012398(0x19a, &this->position);
 				this->phase = 1;
 			}
 			break;
 		case 1:
+			if (data_ov000_020ca8c0 & 0x800000) {
+				this->modelAnm.init(4, 0x40000000, 0x1000, 0);
+				this->rotation.y = 0x4000;
+				this->velocity.x = 0x2000;
+				this->velocity.y = 0;
+				this->phase = 2;
+				func_02012398(0x199, &this->position);
+				data_ov000_020ca8c0 |= 0x40000;
+			}
+			break;
+		case 2:
+			if (this->modelAnm.frameController.finished()) {
+				this->timer = 30;
+				this->phase = 3;
+			} else if ((u16)(this->modelAnm.frameController.currentFrame >> 12) >= 8) {
+				this->rotation.y -= 0x200;
+				if (this->rotation.y < 0x3000) {
+					this->rotation.y = 0x3000;
+				}
+			}
+			this->updateHorizontalVelocity();
+			this->func_ov000_0209c85c();
+			break;
+		case 3:
 			this->turnKey();
+			this->updateHorizontalVelocity();
+			this->func_ov000_0209c85c();
 			break;
 		}
+		this->modelAnm.frameController.update();
 	}
 	return true;
 }
@@ -361,82 +344,99 @@ bool Object115::func_ov040_02144170(u32)
 	return true;
 }
 
-bool Object115::func_ov040_02144954(u32)
+bool Object115::func_ov040_02144060(u32)
 {
 	if (this->updateStep == 0) {
-		this->modelAnm.init(2, 0, 0x1000, 0);
 		this->phase = 0;
 		this->updateStep++;
 	} else if (this->updateStep != -1) {
 		switch (this->phase) {
 		case 0:
-			if (data_ov000_020ca8c0 & 0x200000) {
-				this->modelAnm.init(3, 0x40000000, 0x1000, 0);
-				func_02012398(0x19a, &this->position);
+			if (this->_568) {
+				this->timer = 125;
 				this->phase = 1;
 			}
 			break;
 		case 1:
-			if (data_ov000_020ca8c0 & 0x800000) {
-				this->modelAnm.init(4, 0x40000000, 0x1000, 0);
-				this->rotation.y = 0x4000;
-				this->velocity.x = 0x2000;
-				this->velocity.y = 0;
-				this->phase = 2;
-				func_02012398(0x199, &this->position);
-				data_ov000_020ca8c0 |= 0x40000;
-			}
-			break;
-		case 2:
-			if (this->modelAnm.frameController.finished()) {
-				this->timer = 30;
-				this->phase = 3;
-			} else if ((u16)(this->modelAnm.frameController.currentFrame >> 12) >= 8) {
-				this->rotation.y -= 0x200;
-				if (this->rotation.y < 0x3000) {
-					this->rotation.y = 0x3000;
-				}
-			}
-			this->updateHorizontalVelocity();
-			this->func_ov000_0209c85c();
-			break;
-		case 3:
 			this->turnKey();
-			this->updateHorizontalVelocity();
-			this->func_ov000_0209c85c();
 			break;
 		}
-		this->modelAnm.frameController.update();
 	}
 	return true;
 }
 
-bool Object115::onHeapCreated()
+void Object115::updateState(u32 arg)
 {
-	void *value = FS::Cache::getFile(0x5b7);
-	if (!this->modelAnm.create(value, FS::Cache::getFile(0x5b6), 0, 0, 0)) {
-		return false;
-	}
-	if (save.game.currentWorld == 1) {
-		if (!this->model.create(FS::Cache::getFile(0x5f2), 0, 0)) {
-			return false;
-		}
-	} else if (save.game.currentWorld == 4) {
-		if (!this->model.create(FS::Cache::getFile(0x5f3), 0, 0)) {
-			return false;
-		}
-	}
+	(this->*updateFunction)(arg);
+}
+
+bool Object115::onUpdate_0()
+{
+	this->updateState(0);
 	return true;
 }
 
-bool Object115::loadResources()
+s32 Object115::onCreate()
 {
-	FS::Cache::loadFile(0x5b7, false);
-	FS::Cache::loadFile(0x5b6, false);
-	if (save.game.currentWorld == 1) {
-		FS::Cache::loadFile(0x5f2, false);
-	} else if (save.game.currentWorld == 4) {
-		FS::Cache::loadFile(0x5f3, false);
+	if (!this->prepareResourcesSafe(0xa0, Memory_gameHeap)) {
+		return 0;
+	}
+	this->activeSize.x = 32;
+	this->activeSize.y = 32;
+	this->viewOffset.x = -128;
+	this->viewOffset.y = 0;
+	this->renderSize.x = 192;
+	this->renderSize.y = 64;
+	this->direction = this->func_ov000_0209acd4(&this->position);
+	this->rotation.y = 0;
+	this->scale.set(0x1000);
+	this->position.z = 0xc0000;
+	this->_52c = this->position;
+	this->_52c.x += 0x20000;
+	this->_52c.z = 0;
+	this->_568 = 0;
+	this->_3e6 = 1;
+	this->collisionType = 1;
+	this->collisionMgr.func_ov000_020ab010(this, data_ov040_021464a4, 0, 0, 0);
+	if (save.game.currentWorld == 1 || save.game.currentWorld == 4) {
+		if (!func_020129b0()) {
+			if (this->settings & 1) {
+				this->switchState(data_ov040_02146860, 0);
+			} else {
+				this->switchState(data_ov040_02146858, 0);
+			}
+			this->visible = 1;
+		} else {
+			this->switchState(data_ov040_02146848, 0);
+			this->visible = 0;
+		}
+	} else {
+		if (this->settings & 1) {
+			this->switchState(data_ov040_02146868, 0);
+		} else {
+			this->switchState(data_ov040_02146850, 0);
+		}
+		this->visible = 1;
+	}
+	return 1;
+}
+
+s32 Object115::onRender()
+{
+	if (this->visible) {
+		Vec3_32 position(this->position);
+		Vec3_16 rotation(this->rotation);
+		wrapTransform(position, rotation);
+		MTX::setTranslation(Game_modelMatrix, position);
+		MTX::rotate(Game_modelMatrix, rotation.x, rotation.y, rotation.z);
+		this->modelAnm.matrix = Game_modelMatrix;
+		this->modelAnm.render(&this->scale);
+	}
+	if (save.game.currentWorld == 1 || save.game.currentWorld == 4) {
+		MTX::setTranslation(Game_modelMatrix, this->_52c);
+		MTX::rotate(Game_modelMatrix, this->_53c.x, this->_53c.y, this->_53c.z);
+		this->model.matrix = Game_modelMatrix;
+		this->model.render(&this->scale);
 	}
 	return true;
 }

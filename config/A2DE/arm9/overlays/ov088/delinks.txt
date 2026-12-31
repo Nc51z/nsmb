@@ -22,7 +22,7 @@ src/Bases/stubs/Object186.cpp:
 
 src/Bases/stubs/Object198.cpp:
     .text       start:0x0217f418 end:0x02180428
-    .data       start:0x021822e0 end:0x02182400
+    .data       start:0x021822c0 end:0x02182400
 
 src/Bases/stubs/Object174.cpp:
     .text       start:0x02180428 end:0x02180c78

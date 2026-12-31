@@ -14,6 +14,14 @@ struct SlopeArea282 {
 extern "C" s32 FixedDiv(s32, s32);
 extern "C" void func_ov000_020b8530(u32, SlopeArea282 *, u8);
 
+// 0x02124a64
+ActorProfile Object282_Profile = { Object282::create, 282, 286, NULL };
+
+void *Object282::create()
+{
+	return new Object282();
+}
+
 s32 Object282::onCreate()
 {
 	SlopeArea282 area;
@@ -34,11 +42,3 @@ s32 Object282::onCreate()
 	}
 	return 0;
 }
-
-void *Object282::create()
-{
-	return new Object282();
-}
-
-// 0x02124a64
-ActorProfile Object282_Profile = { Object282::create, 282, 286, NULL };
