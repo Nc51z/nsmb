@@ -23,7 +23,7 @@ public:
 
 	static void *create();
 	Object234();
-	inline ~Object234() {};
+	~Object234();
 
 	static bool loadResources();
 

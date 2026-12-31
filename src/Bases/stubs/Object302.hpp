@@ -11,7 +11,7 @@ public:
 
 	static void *create();
 	Object302();
-	inline ~Object302() {};
+	~Object302();
 
 	static bool loadResources();
 

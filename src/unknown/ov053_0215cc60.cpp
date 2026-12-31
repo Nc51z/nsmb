@@ -14,9 +14,9 @@ extern "C" s32 func_ov053_0215cc60();
 extern "C" void func_ov053_0215cc70();
 extern "C" void func_ov053_0215cc9c();
 
-extern "C" s32 func_ov053_0215cc60()
+extern "C" void func_ov053_0215cc9c()
 {
-	return (s32)data_ov000_020caa28;
+	data_ov000_020caa28 = func_0204540c((s32)data_ov053_0215cce0, 0x2a800);
 }
 
 extern "C" void func_ov053_0215cc70()
@@ -25,7 +25,7 @@ extern "C" void func_ov053_0215cc70()
 	data_ov000_020caa28 = 0;
 }
 
-extern "C" void func_ov053_0215cc9c()
+extern "C" s32 func_ov053_0215cc60()
 {
-	data_ov000_020caa28 = func_0204540c((s32)data_ov053_0215cce0, 0x2a800);
+	return (s32)data_ov000_020caa28;
 }

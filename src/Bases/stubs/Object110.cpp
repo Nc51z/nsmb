@@ -4,20 +4,12 @@
 extern s32 data_ov000_020c4ed8[];
 extern const AcConfig data_ov068_02179088;
 
-s32 Object110::onDestroy()
-{
-	return 1;
-}
+// 0x02179420
+ActorProfile Object110_Profile = { Object110::create, 110, 128, Object110::loadResources };
 
-void Object110::pendingDestroy()
+void *Object110::create()
 {
-}
-
-bool Object110::onUpdate_0()
-{
-	this->func_ov068_02178d5c(0);
-	this->destroyInactive(0);
-	return true;
+	return new Object110();
 }
 
 bool Object110::loadResources()
@@ -28,6 +20,38 @@ bool Object110::loadResources()
 	FS::Cache::loadFile(0x4fb, false);
 	FS::Cache::loadFile(0x4fa, false);
 	return true;
+}
+
+bool Object110::switchState(StateFunction function, u32 arg)
+{
+	if (this->updateFunction != function) {
+		if (this->updateFunction) {
+			this->updateStep = -1;
+			(this->*updateFunction)(arg);
+		}
+		this->updateFunction = function;
+		this->updateStep = 0;
+		(this->*updateFunction)(arg);
+	}
+	return true;
+}
+
+void Object110::func_ov068_02178d5c(u32 arg)
+{
+	if (!this->updateFunction) {
+		this->switchState(&Object110::func_ov068_02178c78, 0);
+	}
+	(this->*updateFunction)(arg);
+}
+
+void Object110::func_ov068_02178d24()
+{
+	this->_59e++;
+	if (this->_59e & 0x20) {
+		this->_59c -= 0x200;
+	} else {
+		this->_59c += 0x200;
+	}
 }
 
 bool Object110::func_ov068_02178c78(u32 arg)
@@ -45,53 +69,43 @@ bool Object110::func_ov068_02178c78(u32 arg)
 	return true;
 }
 
-void *Object110::create()
+bool Object110::func_ov068_02178b9c(u32 arg)
 {
-	return new Object110();
-}
-
-// 0x02179420
-ActorProfile Object110_Profile = { Object110::create, 110, 128, Object110::loadResources };
-
-bool Object110::switchState(StateFunction function, u32 arg)
-{
-	if (this->updateFunction != function) {
-		if (this->updateFunction) {
-			this->updateStep = -1;
-			(this->*updateFunction)(arg);
+	if (this->updateStep == 0) {
+		this->_3f4.init(1, 0x40000000, 0x800, 0);
+		this->_59f = 120;
+		func_02012398(0x82, &this->position);
+		this->updateStep++;
+	} else if (this->updateStep != -1) {
+		this->func_ov068_02178d24();
+		this->_3f4.frameController.update();
+		if (this->_3f4.frameController.finished()) {
+			this->_59f--;
+			if (this->_59f == 0) {
+				this->switchState(&Object110::func_ov068_02178c78, 0);
+				return true;
+			}
 		}
-		this->updateFunction = function;
-		this->updateStep = 0;
-		(this->*updateFunction)(arg);
 	}
 	return true;
 }
 
-s32 Object110::onRender()
+bool Object110::onHeapCreated()
 {
-	Vec3_32 position = this->position;
-	Vec3_16 rotation = this->rotation;
-	position.y += this->_59c;
-	Actor::wrapPosition((u32)&position, (u32)&rotation, 1);
-	MTX::setTranslation(Game_modelMatrix, position);
-	MTX::rotate(Game_modelMatrix, rotation.x, rotation.y, rotation.z);
-	this->applyFireballWiggle();
-	this->_3f4.matrix = Game_modelMatrix;
-	this->_3f4.render(&this->_35c);
-	if (this->isState(&Object110::func_ov068_02178c78)) {
-		this->_49c.matrix = Game_modelMatrix;
-		this->_49c.render(&this->_35c);
+	void *modelFile = FS::Cache::getFile(0x4c1);
+	if (!this->_3f4.create(modelFile, FS::Cache::getFile(0x4c0), 0, 0, 0)) {
+		return false;
 	}
-	return 1;
-}
-
-void Object110::damagePlayer(ActiveCollider *collider, PlayerBase *player)
-{
-	if (this->isState(&Object110::func_ov068_02178c78)) {
-		if (player->virt_25(this, 0, 0x4000, 3)) {
-			this->switchState(&Object110::func_ov068_02178b9c, 0);
-		}
+	if (!this->_49c.create(FS::Cache::getFile(0x4f9), 0, 0)) {
+		return false;
 	}
+	if (!this->_52c.createCtrl(&this->_49c.drawable, FS::Cache::getFile(0x4fb), 0, this->_49c.texture)) {
+		return false;
+	}
+	if (this->_558.create(&this->_49c.drawable, FS::Cache::getFile(0x4fa), 0, NULL)) {
+		return true;
+	}
+	return false;
 }
 
 s32 Object110::onCreate()
@@ -132,59 +146,45 @@ s32 Object110::onCreate()
 	return 1;
 }
 
-bool Object110::onHeapCreated()
+bool Object110::onUpdate_0()
 {
-	void *modelFile = FS::Cache::getFile(0x4c1);
-	if (!this->_3f4.create(modelFile, FS::Cache::getFile(0x4c0), 0, 0, 0)) {
-		return false;
-	}
-	if (!this->_49c.create(FS::Cache::getFile(0x4f9), 0, 0)) {
-		return false;
-	}
-	if (!this->_52c.createCtrl(&this->_49c.drawable, FS::Cache::getFile(0x4fb), 0, this->_49c.texture)) {
-		return false;
-	}
-	if (this->_558.create(&this->_49c.drawable, FS::Cache::getFile(0x4fa), 0, NULL)) {
-		return true;
-	}
-	return false;
-}
-
-bool Object110::func_ov068_02178b9c(u32 arg)
-{
-	if (this->updateStep == 0) {
-		this->_3f4.init(1, 0x40000000, 0x800, 0);
-		this->_59f = 120;
-		func_02012398(0x82, &this->position);
-		this->updateStep++;
-	} else if (this->updateStep != -1) {
-		this->func_ov068_02178d24();
-		this->_3f4.frameController.update();
-		if (this->_3f4.frameController.finished()) {
-			this->_59f--;
-			if (this->_59f == 0) {
-				this->switchState(&Object110::func_ov068_02178c78, 0);
-				return true;
-			}
-		}
-	}
+	this->func_ov068_02178d5c(0);
+	this->destroyInactive(0);
 	return true;
 }
 
-void Object110::func_ov068_02178d24()
+void Object110::damagePlayer(ActiveCollider *collider, PlayerBase *player)
 {
-	this->_59e++;
-	if (this->_59e & 0x20) {
-		this->_59c -= 0x200;
-	} else {
-		this->_59c += 0x200;
+	if (this->isState(&Object110::func_ov068_02178c78)) {
+		if (player->virt_25(this, 0, 0x4000, 3)) {
+			this->switchState(&Object110::func_ov068_02178b9c, 0);
+		}
 	}
 }
 
-void Object110::func_ov068_02178d5c(u32 arg)
+s32 Object110::onRender()
 {
-	if (!this->updateFunction) {
-		this->switchState(&Object110::func_ov068_02178c78, 0);
+	Vec3_32 position = this->position;
+	Vec3_16 rotation = this->rotation;
+	position.y += this->_59c;
+	Actor::wrapPosition((u32)&position, (u32)&rotation, 1);
+	MTX::setTranslation(Game_modelMatrix, position);
+	MTX::rotate(Game_modelMatrix, rotation.x, rotation.y, rotation.z);
+	this->applyFireballWiggle();
+	this->_3f4.matrix = Game_modelMatrix;
+	this->_3f4.render(&this->_35c);
+	if (this->isState(&Object110::func_ov068_02178c78)) {
+		this->_49c.matrix = Game_modelMatrix;
+		this->_49c.render(&this->_35c);
 	}
-	(this->*updateFunction)(arg);
+	return 1;
+}
+
+void Object110::pendingDestroy()
+{
+}
+
+s32 Object110::onDestroy()
+{
+	return 1;
 }

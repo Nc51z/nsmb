@@ -22,7 +22,7 @@ class Object18 : public StageController
 	u8 _pad_16a[0x2];
 
 	Object18() {};
-	~Object18();
+	inline ~Object18() {};
 
 	static void *create();
 	void func_ov010_020fb5f4();

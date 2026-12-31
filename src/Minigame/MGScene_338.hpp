@@ -1,6 +1,9 @@
 #pragma once
 #include "MGDebugScene.hpp"
 
+// Inlined in the derived scenes, but MGDebugScene.cpp keeps its own copy
+inline MGDebugScene::~MGDebugScene() {}
+
 class MGScene_338 : public MGDebugScene
 {
       public:

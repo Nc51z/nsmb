@@ -64,18 +64,18 @@ public:
 };
 NTR_SIZE_GUARD(Goomba, 0x45c);
 
-class MiniGoomba : public Goomba
-{
-public:
-	static void *create();
-	inline MiniGoomba() {};
-	inline ~MiniGoomba() {};
-};
-
 class ParaGoomba : public Goomba
 {
 public:
 	static void *create();
 	inline ParaGoomba() {};
 	inline ~ParaGoomba() {};
+};
+
+class MiniGoomba : public Goomba
+{
+public:
+	static void *create();
+	inline MiniGoomba() {};
+	inline ~MiniGoomba() {};
 };

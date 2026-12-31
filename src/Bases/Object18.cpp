@@ -540,7 +540,3 @@ u32 Object18::func_ov010_020fb5dc(u32 arg0, u32 arg1, u32 arg2)
 {
 	return (arg0 & 0xf) | ((arg1 & 1) << 4) | ((arg2 & 1) << 15);
 }
-
-Object18::~Object18()
-{
-}

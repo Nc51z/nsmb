@@ -27,6 +27,10 @@ Object302::Object302()
 {
 }
 
+Object302::~Object302()
+{
+}
+
 bool Object302::onHeapCreated()
 {
 	void *bmd = FS::Cache::getFile(0x4f8);

@@ -67,6 +67,18 @@ namespace System {
 		statesInitialized = true;
 	}
 
+	void setMinigamesVBlankCounter(s32 value) {
+		minigamesVBlankCounter = value;
+	}
+
+	void sleepSystemThread() {
+		Nitro::_MultiThread::Sleep(&systemThreadQueue);
+	}
+
+	void sleepGameThread() {
+		Nitro::_MultiThread::Sleep(&gameThreadQueue);
+	}
+
 	void waitForVBlank() {
 		waitingForVBlank = true;
 		Nitro::OS_EnableIrqMask(1);
@@ -77,31 +89,12 @@ namespace System {
 		}
 	}
 
-	void setupSubBGVBlank() {
-		Nitro::func_02066fe8(subBGInfo.x, 0, sizeof(subBGInfo.x));
-		Nitro::func_02066fe8(subBGInfo.y, 0, sizeof(subBGInfo.y));
-		Nitro::func_02066fe8(subBGInfo.dirty, 0, sizeof(subBGInfo.dirty));
-		setUserVBlankHandler(subEngineVBlankHandler);
-	}
-
-	void resetSubBGVBlank() {
-		if (userVBlankFunction == subEngineVBlankHandler) {
-			removeUserVBlankHandler();
-		}
-	}
-
-	void setSubBGPosition(u32 bg, s32 x, s32 y) {
-		subBGInfo.x[bg] = x;
-		subBGInfo.y[bg] = y;
-		subBGInfo.dirty[bg] = true;
-	}
-
 	void setUserVBlankHandler(IrqFunction handler) {
 		userVBlankFunction = handler;
 	}
 
-	void subEngineVBlankHandler() {
-		uploadSubBGState(subBGInfo);
+	void removeUserVBlankHandler() {
+		userVBlankFunction = NULL;
 	}
 
 	void uploadSubBGState(VBlankBGInfo& info) {
@@ -123,20 +116,27 @@ namespace System {
 		}
 	}
 
-	void removeUserVBlankHandler() {
-		userVBlankFunction = NULL;
+	void subEngineVBlankHandler() {
+		uploadSubBGState(subBGInfo);
 	}
 
-	void setMinigamesVBlankCounter(s32 value) {
-		minigamesVBlankCounter = value;
+	void setupSubBGVBlank() {
+		Nitro::func_02066fe8(subBGInfo.x, 0, sizeof(subBGInfo.x));
+		Nitro::func_02066fe8(subBGInfo.y, 0, sizeof(subBGInfo.y));
+		Nitro::func_02066fe8(subBGInfo.dirty, 0, sizeof(subBGInfo.dirty));
+		setUserVBlankHandler(subEngineVBlankHandler);
 	}
 
-	void sleepSystemThread() {
-		Nitro::_MultiThread::Sleep(&systemThreadQueue);
+	void resetSubBGVBlank() {
+		if (userVBlankFunction == subEngineVBlankHandler) {
+			removeUserVBlankHandler();
+		}
 	}
 
-	void sleepGameThread() {
-		Nitro::_MultiThread::Sleep(&gameThreadQueue);
+	void setSubBGPosition(u32 bg, s32 x, s32 y) {
+		subBGInfo.x[bg] = x;
+		subBGInfo.y[bg] = y;
+		subBGInfo.dirty[bg] = true;
 	}
 
 }

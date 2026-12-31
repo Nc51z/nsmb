@@ -14,7 +14,7 @@ class MGDebugScene : public MGScene
 	s16 _78;
 	s16 _7a;
 
-	inline ~MGDebugScene() {};
+	~MGDebugScene();
 	inline MGDebugScene() {};
 
 	bool preCreate();

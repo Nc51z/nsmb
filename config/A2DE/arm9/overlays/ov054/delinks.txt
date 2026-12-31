@@ -117,6 +117,7 @@ src/Bases/stubs/Object158.cpp:
     .data       start:0x0216ff58 end:0x02170084
 
 src/Bases/stubs/Object302.cpp:
+    complete
     .text       start:0x02162714 end:0x021629d4
     .data       start:0x02170084 end:0x021700e8
 

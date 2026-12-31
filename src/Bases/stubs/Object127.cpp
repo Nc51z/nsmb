@@ -17,59 +17,36 @@ static inline s32 scaleBy(s64 factor, s32 value)
 	return (s32)((factor * value + 0x800) >> 12);
 }
 
-s32 Object127::onDestroy()
-{
-	return 1;
-}
-
-void Object127::pendingDestroy()
-{
-}
-
-bool Object127::onUpdate_0()
-{
-	this->func_ov071_02178e90(0);
-	this->destroyInactive(0);
-	this->func_ov071_02178630();
-	return true;
-}
-
-bool Object127::playerCollision(ActiveCollider *collider, ActiveCollider *other)
-{
-	if (other->owner->actorType != 1) {
-		return false;
-	}
-	return StageEntity::playerCollision(collider, other);
-}
-
-void Object127::func_ov071_02178534()
-{
-	if ((this->_4ca & 7) == 0) {
-		this->_4d0 -= 0x30;
-	}
-}
-
-bool Object127::func_ov071_02178630()
-{
-	if (this->_4ca != 0) {
-		this->func_ov071_02178550();
-		this->func_ov071_021785b8();
-	} else {
-		this->scale.x = 0x1200;
-		this->scale.y = 0x1200;
-		this->scale.z = 0x1200;
-		this->_4d0 = 0x120;
-	}
-	return true;
-}
+// 0x02179880
+ActorProfile Object127_Profile = { Object127::create, 127, 184, Object127::loadResources };
 
 void *Object127::create()
 {
 	return new Object127();
 }
 
-// 0x02179880
-ActorProfile Object127_Profile = { Object127::create, 127, 184, Object127::loadResources };
+bool Object127::loadResources()
+{
+	Ns3dFileHeader *bmd = (Ns3dFileHeader *)FS::Cache::loadFile(0x565, false);
+	if (bmd) {
+		data_ov071_021799b8 = Ns_3dGetMaterial(Ns_3dGetMaterials(Ns_3dGetModel(Ns_3dGetModelList(bmd), 0)), 0)->paletteParam;
+	}
+	FS::Cache::loadFile(0x564, false);
+	FS::Cache::loadFile(0x566, false);
+	return true;
+}
+
+bool Object127::onHeapCreated()
+{
+	void *model = FS::Cache::getFile(0x565);
+	if (!this->_3f4.create(model, FS::Cache::getFile(0x564), 0, 0, 0)) {
+		return false;
+	}
+	if (this->_49c.create(&this->_3f4.drawable, FS::Cache::getFile(0x566), 0, this->_3f4.texture)) {
+		return true;
+	}
+	return false;
+}
 
 bool Object127::switchState(StateFunction function, u32 arg)
 {
@@ -85,132 +62,30 @@ bool Object127::switchState(StateFunction function, u32 arg)
 	return true;
 }
 
-s32 Object127::onRender()
+void Object127::func_ov071_02178e90(u32 arg)
 {
-	func_ov071_02178678(&this->_3f4, 0, 2 - this->health);
-	MTX::setTranslation(Game_modelMatrix, this->position);
-	MTX::rotate(Game_modelMatrix, this->rotation.x, this->rotation.y, this->rotation.z);
-	this->_3f4.matrix = Game_modelMatrix;
-	this->_3f4.render(&this->scale);
-	return 1;
-}
-
-void Object127::func_ov071_02178550()
-{
-	s32 stretch = this->stretch;
-	this->_4ca--;
-	s32 growing = (this->_4ca & 4) ? true : false;
-	if (growing) {
-		this->func_ov071_02178534();
-		stretch += this->_4d0;
-	} else {
-		this->func_ov071_02178534();
-		stretch -= this->_4d0;
+	if (!this->updateFunction) {
+		this->switchState(&Object127::func_ov071_0217892c, 0);
 	}
-	this->stretch = stretch;
+	(this->*updateFunction)(arg);
 }
 
-void Object127::func_ov071_021785b8()
+bool Object127::playerCollision(ActiveCollider *collider, ActiveCollider *other)
 {
-	this->scale.set(0x1200);
-	s32 stretch = this->stretch;
-	if (stretch != 0x1000) {
-		this->scale.x = scaleBy(stretch, this->scale.x);
-		this->scale.y = scaleBy(stretch, this->scale.y);
-		this->scale.z = scaleBy(stretch, this->scale.z);
+	if (other->owner->actorType != 1) {
+		return false;
 	}
+	return StageEntity::playerCollision(collider, other);
 }
 
-extern "C" void func_ov071_02178678(ModelAnm *model, u32 materialID, u32 index)
+void Object127::entityCollision()
 {
-	Ns3dMaterialData *material = model->getMaterialData(materialID);
-	s32 palette = data_ov071_021792a4[index];
-	palette += data_ov071_021799b8;
-	material->paletteParam = palette;
-}
-
-s32 Object127::onCreate()
-{
-	if (!this->prepareResourcesSafe(0x80, Memory_gameHeap)) {
-		return 0;
-	}
-	this->_49c.setFrame(0);
-	this->scale.set(0x1200);
-	this->accelV = -0x300;
-	this->health = 2;
-	this->direction = this->func_ov000_0209acd4(&this->position);
-	if (this->direction == 0) {
-		this->rotation.y = 0x2000;
-		this->velocity.set(0x800, 0, 0);
-	} else {
-		this->rotation.y = -0x2000;
-		this->velocity.set(-0x800, 0, 0);
-	}
-	this->minVelocity.set(0x1000, -0x8000, 0);
-	this->animationSpeed = 0x1000;
-	this->_4ca = 0;
-	this->stretch = 0x1000;
-	this->_4d0 = 0x120;
-	this->collisionMgr.func_ov000_020ab010(this, &data_ov071_021792b0, &data_ov071_021792bc, &data_ov071_021792c8, 0);
-	this->activeCollider.init(this, data_ov071_021792d4, 0);
-	this->activeCollider.link();
-	this->centerOffset.set(0, 0x8000, 0);
-	this->switchState(&Object127::func_ov071_0217892c, 0);
-	return 1;
-}
-
-bool Object127::func_ov071_02178824(u32)
-{
-	if (this->updateStep == 0) {
-		this->direction ^= 1;
-		this->velocity.x = -this->velocity.x;
-		this->updateStep++;
-	} else if (this->updateStep != -1) {
-		u32 direction = this->direction;
-		this->rotation.y += data_ov071_021792a8[direction];
-		if (this->rotation.y == data_ov071_021792ac[direction]) {
-			this->switchState(&Object127::func_ov071_0217892c, 0);
-		}
-		this->updateVerticalVelocity();
-		Vec3_32 velocity(0, this->velocity.y, 0);
-		this->applyVelocityToPosition(velocity);
-		if (this->collisionMgr.func_ov000_020a917c()) {
-			this->velocity.y = 0;
-		}
-		this->_3f4.frameController.update();
-	}
-	return true;
-}
-
-bool Object127::func_ov071_0217892c(u32)
-{
-	if (this->updateStep == 0) {
-		this->_3f4.init(0, 0, this->animationSpeed, 0);
-		this->updateStep++;
-	} else if (this->updateStep != -1) {
-		this->updateVerticalVelocity();
-		this->func_ov000_0209c85c();
-		u32 landed = this->collisionMgr.func_ov000_020a917c();
-		u32 wall = this->collisionMgr.func_01ffe778(&this->velocity.x, 0);
-		if (landed) {
-			this->velocity.y = 0;
-		}
-		if (wall) {
+	s32 distance = this->activeCollider._4c;
+	if ((this->direction == 1 && distance > 0) || (this->direction == 0 && distance < 0)) {
+		if (!this->isState(&Object127::func_ov071_02178824)) {
 			this->switchState(&Object127::func_ov071_02178824, 0);
 		}
-		this->_3f4.frameController.update();
 	}
-	return true;
-}
-
-void Object127::onStomped()
-{
-	Vec3_32 position;
-	position.set(this->position.x, this->position.y + 0x8000, 0x200000);
-	func_02022b64(76, &position);
-	func_02022b64(77, &position);
-	func_02022b64(78, &position);
-	this->destroy(1);
 }
 
 void Object127::damagePlayer(ActiveCollider *collider, PlayerBase *player)
@@ -276,43 +151,168 @@ void Object127::damagePlayer(ActiveCollider *collider, PlayerBase *player)
 	this->switchState(&Object127::func_ov071_0217892c, 0);
 }
 
-void Object127::entityCollision()
+void Object127::onStomped()
 {
-	s32 distance = this->activeCollider._4c;
-	if ((this->direction == 1 && distance > 0) || (this->direction == 0 && distance < 0)) {
-		if (!this->isState(&Object127::func_ov071_02178824)) {
+	Vec3_32 position;
+	position.set(this->position.x, this->position.y + 0x8000, 0x200000);
+	func_02022b64(76, &position);
+	func_02022b64(77, &position);
+	func_02022b64(78, &position);
+	this->destroy(1);
+}
+
+bool Object127::func_ov071_0217892c(u32)
+{
+	if (this->updateStep == 0) {
+		this->_3f4.init(0, 0, this->animationSpeed, 0);
+		this->updateStep++;
+	} else if (this->updateStep != -1) {
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
+		u32 landed = this->collisionMgr.func_ov000_020a917c();
+		u32 wall = this->collisionMgr.func_01ffe778(&this->velocity.x, 0);
+		if (landed) {
+			this->velocity.y = 0;
+		}
+		if (wall) {
 			this->switchState(&Object127::func_ov071_02178824, 0);
 		}
+		this->_3f4.frameController.update();
 	}
-}
-
-void Object127::func_ov071_02178e90(u32 arg)
-{
-	if (!this->updateFunction) {
-		this->switchState(&Object127::func_ov071_0217892c, 0);
-	}
-	(this->*updateFunction)(arg);
-}
-
-bool Object127::onHeapCreated()
-{
-	void *model = FS::Cache::getFile(0x565);
-	if (!this->_3f4.create(model, FS::Cache::getFile(0x564), 0, 0, 0)) {
-		return false;
-	}
-	if (this->_49c.create(&this->_3f4.drawable, FS::Cache::getFile(0x566), 0, this->_3f4.texture)) {
-		return true;
-	}
-	return false;
-}
-
-bool Object127::loadResources()
-{
-	Ns3dFileHeader *bmd = (Ns3dFileHeader *)FS::Cache::loadFile(0x565, false);
-	if (bmd) {
-		data_ov071_021799b8 = Ns_3dGetMaterial(Ns_3dGetMaterials(Ns_3dGetModel(Ns_3dGetModelList(bmd), 0)), 0)->paletteParam;
-	}
-	FS::Cache::loadFile(0x564, false);
-	FS::Cache::loadFile(0x566, false);
 	return true;
+}
+
+bool Object127::func_ov071_02178824(u32)
+{
+	if (this->updateStep == 0) {
+		this->direction ^= 1;
+		this->velocity.x = -this->velocity.x;
+		this->updateStep++;
+	} else if (this->updateStep != -1) {
+		u32 direction = this->direction;
+		this->rotation.y += data_ov071_021792a8[direction];
+		if (this->rotation.y == data_ov071_021792ac[direction]) {
+			this->switchState(&Object127::func_ov071_0217892c, 0);
+		}
+		this->updateVerticalVelocity();
+		Vec3_32 velocity(0, this->velocity.y, 0);
+		this->applyVelocityToPosition(velocity);
+		if (this->collisionMgr.func_ov000_020a917c()) {
+			this->velocity.y = 0;
+		}
+		this->_3f4.frameController.update();
+	}
+	return true;
+}
+
+s32 Object127::onCreate()
+{
+	if (!this->prepareResourcesSafe(0x80, Memory_gameHeap)) {
+		return 0;
+	}
+	this->_49c.setFrame(0);
+	this->scale.set(0x1200);
+	this->accelV = -0x300;
+	this->health = 2;
+	this->direction = this->func_ov000_0209acd4(&this->position);
+	if (this->direction == 0) {
+		this->rotation.y = 0x2000;
+		this->velocity.set(0x800, 0, 0);
+	} else {
+		this->rotation.y = -0x2000;
+		this->velocity.set(-0x800, 0, 0);
+	}
+	this->minVelocity.set(0x1000, -0x8000, 0);
+	this->animationSpeed = 0x1000;
+	this->_4ca = 0;
+	this->stretch = 0x1000;
+	this->_4d0 = 0x120;
+	this->collisionMgr.func_ov000_020ab010(this, &data_ov071_021792b0, &data_ov071_021792bc, &data_ov071_021792c8, 0);
+	this->activeCollider.init(this, data_ov071_021792d4, 0);
+	this->activeCollider.link();
+	this->centerOffset.set(0, 0x8000, 0);
+	this->switchState(&Object127::func_ov071_0217892c, 0);
+	return 1;
+}
+
+extern "C" void func_ov071_02178678(ModelAnm *model, u32 materialID, u32 index)
+{
+	Ns3dMaterialData *material = model->getMaterialData(materialID);
+	s32 palette = data_ov071_021792a4[index];
+	palette += data_ov071_021799b8;
+	material->paletteParam = palette;
+}
+
+bool Object127::func_ov071_02178630()
+{
+	if (this->_4ca != 0) {
+		this->func_ov071_02178550();
+		this->func_ov071_021785b8();
+	} else {
+		this->scale.x = 0x1200;
+		this->scale.y = 0x1200;
+		this->scale.z = 0x1200;
+		this->_4d0 = 0x120;
+	}
+	return true;
+}
+
+void Object127::func_ov071_021785b8()
+{
+	this->scale.set(0x1200);
+	s32 stretch = this->stretch;
+	if (stretch != 0x1000) {
+		this->scale.x = scaleBy(stretch, this->scale.x);
+		this->scale.y = scaleBy(stretch, this->scale.y);
+		this->scale.z = scaleBy(stretch, this->scale.z);
+	}
+}
+
+void Object127::func_ov071_02178550()
+{
+	s32 stretch = this->stretch;
+	this->_4ca--;
+	s32 growing = (this->_4ca & 4) ? true : false;
+	if (growing) {
+		this->func_ov071_02178534();
+		stretch += this->_4d0;
+	} else {
+		this->func_ov071_02178534();
+		stretch -= this->_4d0;
+	}
+	this->stretch = stretch;
+}
+
+void Object127::func_ov071_02178534()
+{
+	if ((this->_4ca & 7) == 0) {
+		this->_4d0 -= 0x30;
+	}
+}
+
+bool Object127::onUpdate_0()
+{
+	this->func_ov071_02178e90(0);
+	this->destroyInactive(0);
+	this->func_ov071_02178630();
+	return true;
+}
+
+s32 Object127::onRender()
+{
+	func_ov071_02178678(&this->_3f4, 0, 2 - this->health);
+	MTX::setTranslation(Game_modelMatrix, this->position);
+	MTX::rotate(Game_modelMatrix, this->rotation.x, this->rotation.y, this->rotation.z);
+	this->_3f4.matrix = Game_modelMatrix;
+	this->_3f4.render(&this->scale);
+	return 1;
+}
+
+void Object127::pendingDestroy()
+{
+}
+
+s32 Object127::onDestroy()
+{
+	return 1;
 }

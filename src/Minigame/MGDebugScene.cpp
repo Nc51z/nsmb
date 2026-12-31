@@ -253,3 +253,7 @@ bool MGDebugScene::preUpdate()
 	this->func_ov130_021271d0();
 	return true;
 }
+
+MGDebugScene::~MGDebugScene()
+{
+}

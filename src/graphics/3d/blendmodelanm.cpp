@@ -1,46 +1,5 @@
 #include "blendmodelanm.hpp"
 
-void BlendModelAnm::pushAnimation(u32 animID, u32 steps, u32 type, s32 speed, u16 startFrame) {
-
-	if (currentAnimID == animID) {
-		frameController.setAnimationType(type);
-		frameController.speed = speed;
-		return;
-	}
-
-	if (lastAnimID == animID && blendRatio != 0x1000) {
-		blendRatio = Ns_3dAnimationGetRatio(blendAnims[selector2].animation);
-	} else {
-		blendRatio = 0;
-	}
-
-	lastAnimID = currentAnimID;
-	currentAnimID = animID;
-
-	selector2 = selector1;
-	selector1 = (selector1 + 1) & 1;
-
-	detachAnimation(&blendAnims[selector1]);
-
-	Ns3dAnimationData* animData = Ns_3dGetAnimation(scast<Ns3dFileHeader*>(animFile), animID);
-	// TODO: no nullptr check?
-
-	Ns_3dAnimationInit(blendAnims[selector1].animation, animData, model, nullptr);
-	frameController.init(animData->frameCount, type, speed, startFrame);
-	attachAnimation(&blendAnims[selector1]);
-
-	if ((int)steps <= 0) {
-		blendRatio = 0x1000;
-		detachAnimation(&blendAnims[selector2]);
-		return;
-	}
-
-	blendStep = FixedDiv(0x1000, (steps + 1) * 0x1000);
-	Ns_3dAnimationSetRatio(blendAnims[selector1].animation, blendRatio);
-	Ns_3dAnimationSetRatio(blendAnims[selector2].animation, 0x1000 - blendRatio);
-
-}
-
 BlendModelAnm::BlendModelAnm() {
 
 	for (int i = 0; i < 2; i++) {
@@ -164,5 +123,46 @@ void BlendModelAnm::update() {
 			detachAnimation(&blendAnims[selector2]);
 		}
 	}
+
+}
+
+void BlendModelAnm::pushAnimation(u32 animID, u32 steps, u32 type, s32 speed, u16 startFrame) {
+
+	if (currentAnimID == animID) {
+		frameController.setAnimationType(type);
+		frameController.speed = speed;
+		return;
+	}
+
+	if (lastAnimID == animID && blendRatio != 0x1000) {
+		blendRatio = Ns_3dAnimationGetRatio(blendAnims[selector2].animation);
+	} else {
+		blendRatio = 0;
+	}
+
+	lastAnimID = currentAnimID;
+	currentAnimID = animID;
+
+	selector2 = selector1;
+	selector1 = (selector1 + 1) & 1;
+
+	detachAnimation(&blendAnims[selector1]);
+
+	Ns3dAnimationData* animData = Ns_3dGetAnimation(scast<Ns3dFileHeader*>(animFile), animID);
+	// TODO: no nullptr check?
+
+	Ns_3dAnimationInit(blendAnims[selector1].animation, animData, model, nullptr);
+	frameController.init(animData->frameCount, type, speed, startFrame);
+	attachAnimation(&blendAnims[selector1]);
+
+	if ((int)steps <= 0) {
+		blendRatio = 0x1000;
+		detachAnimation(&blendAnims[selector2]);
+		return;
+	}
+
+	blendStep = FixedDiv(0x1000, (steps + 1) * 0x1000);
+	Ns_3dAnimationSetRatio(blendAnims[selector1].animation, blendRatio);
+	Ns_3dAnimationSetRatio(blendAnims[selector2].animation, 0x1000 - blendRatio);
 
 }

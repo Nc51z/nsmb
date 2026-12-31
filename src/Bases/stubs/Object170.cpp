@@ -15,24 +15,17 @@ static inline s32 clamp(s32 value, s32 min, s32 max)
 
 extern "C" bool func_0201c01c(void *);
 
+// 0x02148920
+ActorProfile Object170_Profile = { Object170::create, 170, 209, Object170::loadResources };
+
+void *Object170::create()
+{
+	return new Object170();
+}
+
 bool Object170::loadResources()
 {
 	FS::Cache::loadFile(0x4b2, false);
-	return true;
-}
-
-bool Object170::func_ov048_021478e0(u32 arg)
-{
-	if (this->updateStep == 0) {
-		this->updateStep++;
-		this->minVelocity.x = 0;
-		this->minVelocity.y = -0x2000;
-		this->minVelocity.z = 0;
-		this->accelV = -0x300;
-	} else if (this->updateStep != -1) {
-		this->updateVerticalVelocity();
-		this->func_ov000_0209c85c();
-	}
 	return true;
 }
 
@@ -43,20 +36,6 @@ bool Object170::onHeapCreated()
 	}
 	return false;
 }
-
-s32 Object170::onDestroy()
-{
-	func_0201c01c(&this->rotatingPlatform);
-	return 1;
-}
-
-void *Object170::create()
-{
-	return new Object170();
-}
-
-// 0x02148920
-ActorProfile Object170_Profile = { Object170::create, 170, 209, Object170::loadResources };
 
 bool Object170::switchState(StateFunction function, u32 arg)
 {
@@ -77,40 +56,19 @@ void Object170::updateState(u32 arg)
 	(this->*updateFunction)(arg);
 }
 
-s32 Object170::onRender()
+void Object170::func_ov048_02147a34()
 {
-	MTX::setTranslation(Game_modelMatrix, this->position);
-	MTX::rotateZ(Game_modelMatrix, this->rotation.z);
-	this->model.matrix = Game_modelMatrix;
-	this->model.render(&this->scale);
-	return 1;
-}
-
-bool Object170::onUpdate_0()
-{
-	this->updateState(0);
-	this->rotatingPlatform.angle = this->_500;
-	this->rotatingPlatform.update();
-	this->destroyInactive(0);
-	return true;
-}
-
-s32 Object170::onCreate()
-{
-	if (!this->prepareResourcesSafe(0x40, Memory_gameHeap)) {
-		return 0;
+	s32 torque = 0;
+	PlatformManager *manager = this->rotatingPlatform.manager;
+	while (manager) {
+		StageActor *actor = manager->owner;
+		manager = manager->next;
+		if (actor->actorType == 1) {
+			torque += (this->position.x - actor->position.x) >> 13;
+		}
 	}
-	this->collisionType = 1;
-	this->scale.set(0x2000);
-	this->position.z = 0;
-	this->_505 = 0;
-	this->_500 = 0;
-	this->_502 = this->_500;
-	this->updateFunction = NULL;
-	this->switchState(&Object170::func_ov048_02147948, 0);
-	func_0201bd60(&this->rotatingPlatform, this, 0, 0, 0x26000, 0x24000, -0x24000, 0, 0, 0);
-	func_0201c080(&this->rotatingPlatform);
-	return 1;
+	torque = clamp(torque, -64, 64);
+	this->_505 = clamp(this->_505 + torque, -96, 96);
 }
 
 bool Object170::func_ov048_02147948(u32 arg)
@@ -138,17 +96,59 @@ bool Object170::func_ov048_02147948(u32 arg)
 	return true;
 }
 
-void Object170::func_ov048_02147a34()
+bool Object170::func_ov048_021478e0(u32 arg)
 {
-	s32 torque = 0;
-	PlatformManager *manager = this->rotatingPlatform.manager;
-	while (manager) {
-		StageActor *actor = manager->owner;
-		manager = manager->next;
-		if (actor->actorType == 1) {
-			torque += (this->position.x - actor->position.x) >> 13;
-		}
+	if (this->updateStep == 0) {
+		this->updateStep++;
+		this->minVelocity.x = 0;
+		this->minVelocity.y = -0x2000;
+		this->minVelocity.z = 0;
+		this->accelV = -0x300;
+	} else if (this->updateStep != -1) {
+		this->updateVerticalVelocity();
+		this->func_ov000_0209c85c();
 	}
-	torque = clamp(torque, -64, 64);
-	this->_505 = clamp(this->_505 + torque, -96, 96);
+	return true;
+}
+
+s32 Object170::onCreate()
+{
+	if (!this->prepareResourcesSafe(0x40, Memory_gameHeap)) {
+		return 0;
+	}
+	this->collisionType = 1;
+	this->scale.set(0x2000);
+	this->position.z = 0;
+	this->_505 = 0;
+	this->_500 = 0;
+	this->_502 = this->_500;
+	this->updateFunction = NULL;
+	this->switchState(&Object170::func_ov048_02147948, 0);
+	func_0201bd60(&this->rotatingPlatform, this, 0, 0, 0x26000, 0x24000, -0x24000, 0, 0, 0);
+	func_0201c080(&this->rotatingPlatform);
+	return 1;
+}
+
+bool Object170::onUpdate_0()
+{
+	this->updateState(0);
+	this->rotatingPlatform.angle = this->_500;
+	this->rotatingPlatform.update();
+	this->destroyInactive(0);
+	return true;
+}
+
+s32 Object170::onRender()
+{
+	MTX::setTranslation(Game_modelMatrix, this->position);
+	MTX::rotateZ(Game_modelMatrix, this->rotation.z);
+	this->model.matrix = Game_modelMatrix;
+	this->model.render(&this->scale);
+	return 1;
+}
+
+s32 Object170::onDestroy()
+{
+	func_0201c01c(&this->rotatingPlatform);
+	return 1;
 }

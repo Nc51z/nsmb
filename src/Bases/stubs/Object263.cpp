@@ -17,26 +17,6 @@ extern u8 data_0208b084;
 extern u32 data_ov053_0216f710[];
 extern AcConfig data_ov118_0218fa70;
 
-// Opens or closes when its event changes
-bool Object263::func_ov118_0218c930()
-{
-	if ((this->_334 & data_0208af3c) != 0) {
-		this->isTriggered = 1;
-	} else {
-		this->isTriggered = 0;
-	}
-	s8 isTriggered = this->isTriggered;
-	if (isTriggered != this->wasTriggered) {
-		if (isTriggered == 1 && this->isOpen == 0) {
-			this->func_ov118_0218cce0(data_ov118_0218fc08, 0);
-		} else if (isTriggered == 0 && this->isOpen == 1) {
-			this->func_ov118_0218cce0(data_ov118_0218fc10, 0);
-		}
-	}
-	this->wasTriggered = isTriggered;
-	return true;
-}
-
 // 0x0218fc30
 ActorProfile Object263_Profile = { Object263::create, 263, 262, Object263::loadResources };
 
@@ -173,6 +153,26 @@ bool Object263::onUpdate_0()
 	this->func_ov118_0218c930();
 	this->func_ov118_0218cc80(0);
 	this->destroyInactive(0);
+	return true;
+}
+
+// Opens or closes when its event changes
+bool Object263::func_ov118_0218c930()
+{
+	if ((this->_334 & data_0208af3c) != 0) {
+		this->isTriggered = 1;
+	} else {
+		this->isTriggered = 0;
+	}
+	s8 isTriggered = this->isTriggered;
+	if (isTriggered != this->wasTriggered) {
+		if (isTriggered == 1 && this->isOpen == 0) {
+			this->func_ov118_0218cce0(data_ov118_0218fc08, 0);
+		} else if (isTriggered == 0 && this->isOpen == 1) {
+			this->func_ov118_0218cce0(data_ov118_0218fc10, 0);
+		}
+	}
+	this->wasTriggered = isTriggered;
 	return true;
 }
 

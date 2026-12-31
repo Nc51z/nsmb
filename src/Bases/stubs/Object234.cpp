@@ -20,16 +20,6 @@ static inline bool isPlayer(StageActor *actor)
 	return actor->actorType == 1;
 }
 
-// Hurts the player that touches the collider
-void func_ov101_02185d9c(ActiveCollider *self, ActiveCollider *other)
-{
-	StageActor *owner = (StageActor *)self->owner;
-	PlayerBase *player = (PlayerBase *)other->owner;
-	if (isPlayer(player)) {
-		player->virt_25(owner, 0, 0x4000, 0);
-	}
-}
-
 // 0x02187468
 ActorProfile Object234_Profile = { Object234::create, 234, 197, Object234::loadResources };
 
@@ -46,6 +36,16 @@ bool Object234::loadResources()
 	return true;
 }
 
+// Hurts the player that touches the collider
+void func_ov101_02185d9c(ActiveCollider *self, ActiveCollider *other)
+{
+	StageActor *owner = (StageActor *)self->owner;
+	PlayerBase *player = (PlayerBase *)other->owner;
+	if (isPlayer(player)) {
+		player->virt_25(owner, 0, 0x4000, 0);
+	}
+}
+
 s8 func_ov101_02185d8c(u32 settings)
 {
 	return settings & 3;
@@ -57,6 +57,10 @@ Object234::Object234()
 	this->state = none;
 	this->_5d0 = none;
 	this->type = func_ov101_02185d8c(this->settings);
+}
+
+Object234::~Object234()
+{
 }
 
 bool Object234::onHeapCreated()

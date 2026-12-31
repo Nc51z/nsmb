@@ -28,7 +28,7 @@ public:
 
 	static void *create();
 	Object235();
-	inline ~Object235() {};
+	~Object235();
 
 	static bool loadResources();
 
