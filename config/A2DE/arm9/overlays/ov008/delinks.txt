@@ -24,6 +24,7 @@ src/Bases/stubs/Object318.cpp:
     .bss        start:0x020ee344 end:0x020ee354
 
 src/Bases/stubs/Object317.cpp:
+    complete
     .text       start:0x020cd3f8 end:0x020cd9ac
     .init       start:0x020e4d64 end:0x020e4de4
     .ctor       start:0x020e57e8 end:0x020e57ec
@@ -103,6 +104,7 @@ src/Bases/ov008_020e573c.cpp:
     .bss        start:0x020f1490 end:0x020f1500
 
 src/Bases/ov008_020e57ac.cpp:
+    complete
     .init       start:0x020e57ac end:0x020e57e0
     .ctor       start:0x020e580c end:0x020e5810
     .bss        start:0x020f15c4 end:0x020f1648

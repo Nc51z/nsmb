@@ -55,6 +55,7 @@ src/Bases/stubs/Object309.cpp:
     .bss        start:0x020dc11c end:0x020dc164
 
 src/Bases/ov009_020da4a8.cpp:
+    complete
     .init       start:0x020da4a8 end:0x020da518
     .ctor       start:0x020da5f8 end:0x020da5fc
     .data       start:0x020dafb0 end:0x020dafd0

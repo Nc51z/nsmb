@@ -23,6 +23,7 @@ src/Minigame/ov127_020a8788.cpp:
     .bss        start:0x020b6f60 end:0x020b8610
 
 src/Minigame/ov127_020a8f40.cpp:
+    complete
     .init       start:0x020a8f40 end:0x020a8fa4
     .ctor       start:0x020a9128 end:0x020a912c
     .bss        start:0x020b8668 end:0x020b8690
