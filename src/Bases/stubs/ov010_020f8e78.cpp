@@ -10,7 +10,7 @@ extern s32 data_ov010_0212ae8c[];
 extern s32 data_ov010_0212ae9c[];
 extern "C" bool func_ov000_020b05ac(s32);
 extern "C" void func_ov010_020f8f70(void *, u32, u32, u32);
-extern "C" bool func_ov010_020f99f4();
+extern "C" void func_ov010_020f99f4();
 
 extern "C" void func_ov010_020f8f70(void *object, u32 arg0, u32 arg1, u32 arg2)
 {
@@ -127,4 +127,204 @@ extern "C" void func_ov010_020f9f50()
 	data_ov010_0212ad64 = 0;
 	data_ov010_0212ad60 = 0;
 	data_ov010_0212ad58 = 0;
+}
+
+Unk_ov010_020fa800::Unk_ov010_020fa800()
+{
+}
+
+Unk_ov010_020fa800::~Unk_ov010_020fa800()
+{
+}
+
+extern "C" void func_ov010_020fabb0(s32 index)
+{
+	extern u8 data_ov010_0212ae74[][4];
+	for (s32 i = 0; i < 4; i++) {
+		data_ov010_0212ae74[index][i] = 0;
+	}
+}
+
+void Unk_ov010_020f8e78::func_ov010_020f9588(u32 arg0, u32 arg1)
+{
+	this->_0b4 = arg0 << 16;
+	this->_0b8 = arg1 << 16;
+	this->_0bc = (arg0 << 16) + 0x20000;
+	this->_0c0 = (arg1 << 16) + 0x10000;
+}
+
+extern u32 data_ov010_02122668[5];
+
+extern "C" void func_ov010_020f966c()
+{
+	for (s32 i = 0; i < 5; i++) {
+		FS::Cache::loadFile(data_ov010_02122668[i], false);
+	}
+}
+
+extern "C" bool func_ov010_020f9620(Texture *textures)
+{
+	for (s32 i = 0; i < 5; i++) {
+		if (!textures[i].load(FS::Cache::getFile(data_ov010_02122668[i]))) {
+			return false;
+		}
+	}
+	return true;
+}
+
+extern "C" u8 func_0201f000(Vec3_32 *);
+extern "C" s32 func_ov010_020f9acc(Unk_ov010_020f9a44 *, u8);
+extern s32 data_02085ab8;
+
+extern "C" void func_ov010_020f9d2c(Unk_ov010_020f9a44 *self)
+{
+	self->_014 = func_ov010_020f9acc(self, func_0201f000(&self->_000->position));
+	data_02085ab8 = self->_014;
+}
+
+extern "C" void func_ov010_020f9e2c(Unk_ov010_020f9a44 *self)
+{
+	self->_014 = func_ov010_020f9acc(self, self->_000->_2be);
+	((s32 *)&data_ov010_0212ad68)[self->_000->linked_player] = self->_014;
+}
+
+extern "C" void func_ov010_020f9e64(Unk_ov010_020f9a44 *self, StageActor *actor)
+{
+	self->_000 = actor;
+	self->_01a = 0xff;
+	self->_014 = 0;
+	if (self->_000->linked_player >= 0) {
+		func_ov010_020f9e2c(self);
+	}
+}
+
+extern "C" void func_ov010_020f9ea4()
+{
+	s32 sum = 0;
+	for (s32 i = 0; i < 16; i++) {
+		data_ov010_0212adbc[i]._004 = sum;
+		sum += data_ov010_0212adbc[i]._000;
+	}
+	data_ov010_0212ad5c = sum;
+}
+
+struct Data_ov010_0212ad28 {
+	s32 _000; // 0x000
+	s32 _004; // 0x004
+	u8 _pad_008[0x10];
+};
+
+extern "C" void func_ov010_020f99f4()
+{
+	extern Data_ov010_0212ad28 data_ov010_0212ad28[2];
+	extern s32 data_ov010_0212ad18[2];
+	extern s32 data_ov010_0212ad20[2];
+	for (s32 i = 0; i < 2; i++) {
+		data_ov010_0212ad28[i]._000 = 0;
+		data_ov010_0212ad28[i]._004 = 0;
+		data_ov010_0212ad18[i] = 0;
+		data_ov010_0212ad20[i] = 0;
+	}
+}
+
+struct Entry_ov010_020fa730 {
+	u8 id; // 0x00
+	u8 _pad_01[0x7];
+};
+
+extern u32 data_0208b130[];
+
+extern "C" Entry_ov010_020fa730 *func_ov010_020fa730(u8 id)
+{
+	u32 count = data_0208b130[9];
+	Entry_ov010_020fa730 *entry = ((Entry_ov010_020fa730 **)&data_0208b168)[9];
+	for (u32 i = 0; i < count; i++, entry++) {
+		if (entry->id == id) {
+			return entry;
+		}
+	}
+	return NULL;
+}
+
+extern "C" Entry_ov010_020fa730 *func_ov010_020fa77c(u8 id)
+{
+	u32 count = data_0208b130[10];
+	Entry_ov010_020fa730 *entry = ((Entry_ov010_020fa730 **)&data_0208b168)[10];
+	for (u32 i = 0; i < count; i++, entry++) {
+		if (entry->id == id) {
+			return entry;
+		}
+	}
+	return NULL;
+}
+
+extern "C" void func_ov010_020fab64()
+{
+	extern s32 data_ov010_0212ae64[2];
+	extern u16 data_ov010_0212ae48;
+	for (s32 i = 0; i < 2; i++) {
+		Actor *player = (Actor *)Game::getPlayer(i);
+		if (player != NULL) {
+			data_ov010_0212ae64[i] = player->position.x;
+		}
+	}
+	data_ov010_0212ae48 = 0;
+}
+
+extern "C" void func_ov010_020f96a0(u32, u32, s8, u32);
+
+extern "C" void func_ov010_020f97dc(u32 arg0, u32 arg1, s8 player)
+{
+	func_ov010_020f96a0(arg0, arg1, player, 1);
+	player ^= 1;
+	StageActor *actor = (StageActor *)Game::getPlayer(player);
+	if (actor != NULL && arg1 == actor->_2be) {
+		func_ov010_020f96a0(arg0, arg1, player, 0);
+	}
+}
+
+extern "C" void func_ov010_020f9d84(Unk_ov010_020f9a44 *self, s32 update)
+{
+	if (update != 0) {
+		self->_014 = func_ov010_020f9acc(self, func_0201f000(&self->_000->position));
+	}
+	data_ov010_0212ad60 = self->_014;
+	data_ov010_0212ad58 = 1;
+}
+
+extern "C" void func_ov010_020f9dd4(Unk_ov010_020f9a44 *self, s32 update)
+{
+	if (update != 0) {
+		self->_014 = func_ov010_020f9acc(self, func_0201f000(&self->_000->position));
+	}
+	if (data_ov010_0212ad64 < 19) {
+		data_ov010_0212ad70[data_ov010_0212ad64++] = self->_014;
+	}
+}
+
+extern "C" void func_ov010_020f9434(Unk_ov010_020f8e78 *, s32 *, s32, s32, s32, s16, s16, s16, s16);
+
+extern "C" void func_ov010_020f8fac(Unk_ov010_020f8e78 *self)
+{
+	func_ov010_020f9434(self, self->_080, 0, self->_0c0, 0x10000, self->_094 >> 6, self->_0a0 >> 6, self->_0a8, self->_0aa);
+}
+
+extern "C" void func_ov010_020f9008(Unk_ov010_020f8e78 *self)
+{
+	func_ov010_020f9434(self, self->_088, 0, self->_0c0, 0x10000, self->_094 >> 6, self->_0a0 >> 6, self->_0b0, self->_0b2);
+}
+
+extern "C" void func_ov010_020f9064(Unk_ov010_020f8e78 *self)
+{
+	func_ov010_020f9434(self, self->_070, 0, 0x10000, self->_0bc, self->_0a0 >> 6, self->_0a4 >> 6, self->_0aa, self->_0b0);
+}
+
+extern "C" void func_ov010_020f90bc(Unk_ov010_020f8e78 *self)
+{
+	func_ov010_020f9434(self, self->_078, 0, 0x10000, self->_0bc, self->_090 >> 6, self->_094 >> 6, self->_0aa, self->_0b0);
+}
+
+extern "C" void func_ov010_020f9114(Unk_ov010_020f8e78 *self)
+{
+	func_ov010_020f9434(self, self->_048, 0, self->_0b8, self->_0b4, self->_098 >> 6, self->_09c >> 6, self->_0ac, self->_0ae);
 }

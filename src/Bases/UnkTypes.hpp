@@ -381,10 +381,14 @@ NTR_SIZE_GUARD(Unk_ov091_0217e228, 0x1278);
 
 class Unk_ov010_020fa800 {
 public:
-	u32 _pad[0xc];
+	void *_004; // 0x004
+	Vec2_32 _008; // 0x008
+	u8 _pad_014[0x1c];
 
 	Unk_ov010_020fa800();
 	~Unk_ov010_020fa800();
+
+	virtual void updateTarget(s32 *factor);
 };
 NTR_SIZE_GUARD(Unk_ov010_020fa800, 0x30);
 

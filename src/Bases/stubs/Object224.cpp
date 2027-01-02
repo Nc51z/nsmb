@@ -58,7 +58,7 @@ bool Object224::onHeapCreated()
 
 s32 Object224::func_ov119_0218dde8(s32 x)
 {
-	return -((Point224 *)this->_3f4._pad[1])->y << 12;
+	return -((Point224 *)this->_3f4._004)->y << 12;
 }
 
 s32 Object224::onCreate()
