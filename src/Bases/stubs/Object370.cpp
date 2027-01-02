@@ -714,8 +714,28 @@ extern "C" void func_ov129_020f7c50(s32 arg0, s32 x, s32 y, u32 color)
 		for (s32 j = 0; j < 2; j++) {
 			s32 px = x - 1 + j;
 			s32 py = y - 1 + i;
-			u32 *tiles = (u32 *)Nitro::func_02061ee4();
-			tiles[((py >> 3) * 32 + (px >> 3)) * 8 + (py & 7)] |= color << ((px & 7) * 4);
+			u8 *tiles = (u8 *)Nitro::func_02061ee4();
+			u32 *tile = (u32 *)(tiles + ((py >> 3) * 32 + (px >> 3)) * 32);
+			tile[py & 7] |= color << ((px & 7) * 4);
+		}
+	}
+}
+
+void Object370::func_ov129_020f62a8(u32 arg0, u32 arg1, u32 arg2, u32 arg3)
+{
+	for (s32 i = 0; i < 32; i++) {
+		if (this->_10fc[i]._14 == 0) {
+			this->_10fc[i]._14 = 1;
+			this->_10fc[i]._15 = 1;
+			this->_10fc[i]._00 = arg0;
+			this->_10fc[i]._04 = arg1 + 0x48000;
+			this->_10fc[i]._0c = 0;
+			this->_10fc[i]._08 = 0;
+			this->_10fc[i]._16 = arg2;
+			this->_10fc[i]._17 = 0;
+			this->_10fc[i]._10 = 0x40;
+			this->_10fc[i]._18 = arg3;
+			return;
 		}
 	}
 }
