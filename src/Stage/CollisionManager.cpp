@@ -3073,3 +3073,14 @@ extern "C" void func_ov000_020ab0b0(CollisionManagerImpl *self)
 	self->playerId = -1;
 	func_ov000_020ab05c(self);
 }
+
+CollisionManager::~CollisionManager()
+{
+}
+
+CollisionManager::CollisionManager()
+{
+	func_ov000_020ab0b0((CollisionManagerImpl *)this);
+	this->__1 = NULL;
+	data_ov000_020cab18 = 0;
+}

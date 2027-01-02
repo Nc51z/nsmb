@@ -1701,14 +1701,14 @@ from:0x020aadf0 kind:load to:0x02085a84 module:autoload(3)
 from:0x020aadf4 kind:load to:0x020cad40 module:overlay(0)
 from:0x020ab0d0 kind:load to:0x020ab05c module:overlay(0)
 from:0x020ab0f8 kind:arm_call to:0x0204c0b8 module:autoload(2)
-from:0x020ab104 kind:load to:0x020c7008 module:overlay(0)
+from:0x020ab104 kind:load to:0x020c7000 add:0x8 module:overlay(0)
 from:0x020ab108 kind:load to:0x020391e0 add:0x8 module:main
 from:0x020ab10c kind:load to:0x02039200 add:0x8 module:main
-from:0x020ab130 kind:load to:0x020c7008 module:overlay(0)
+from:0x020ab130 kind:load to:0x020c7000 add:0x8 module:overlay(0)
 from:0x020ab134 kind:load to:0x020391e0 add:0x8 module:main
 from:0x020ab138 kind:load to:0x02039200 add:0x8 module:main
 from:0x020ab160 kind:arm_call to:0x020ab0b0 module:overlay(0)
-from:0x020ab17c kind:load to:0x020c7008 module:overlay(0)
+from:0x020ab17c kind:load to:0x020c7000 add:0x8 module:overlay(0)
 from:0x020ab180 kind:load to:0x02039200 add:0x8 module:main
 from:0x020ab184 kind:load to:0x020391e0 add:0x8 module:main
 from:0x020ab188 kind:load to:0x020cab18 module:overlay(0)

@@ -35,7 +35,7 @@ class CollisionManager
 	u8 _b7;
 
 	CollisionManager();
-	~CollisionManager();
+	virtual ~CollisionManager();
 
 	void func_ov000_020ab9ac();
 	void func_ov000_020ab350();
@@ -48,7 +48,6 @@ class CollisionManager
 	u32 func_ov000_020a915c(s32 *, u32);
 	static u32 getSolidTileType(fx32 x, fx32 y);
 	bool func_01ffe778(s32*, u32);
-	virtual void _TEMP(); // To make sure size is correct
 
 	s32 func_ov000_020a6b7c();
 	s32 func_ov000_020a6c28();

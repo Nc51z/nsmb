@@ -370,7 +370,7 @@ func_ov000_020aafc0 kind:function(arm,size=0x50) addr:0x020aafc0
 _ZN16CollisionManager19func_ov000_020ab010EP4BasePvS2_S2_m kind:function(arm,size=0x4c) addr:0x020ab010
 func_ov000_020ab05c kind:function(arm,size=0x54) addr:0x020ab05c
 func_ov000_020ab0b0 kind:function(arm,size=0x24) addr:0x020ab0b0
-func_ov000_020ab0d4 kind:function(arm,size=0x3c) addr:0x020ab0d4
+_ZN16CollisionManagerD0Ev kind:function(arm,size=0x3c) addr:0x020ab0d4
 _ZN16CollisionManagerD1Ev kind:function(arm,size=0x2c) addr:0x020ab110
 _ZN16CollisionManagerC1Ev kind:function(arm,size=0x50) addr:0x020ab13c
 _ZN8Collider19func_ov000_020ab18cEv kind:function(arm,size=0x140) addr:0x020ab18c
@@ -861,7 +861,7 @@ data_ov000_020c6fe0 kind:data(any) addr:0x020c6fe0
 data_ov000_020c6fe8 kind:data(any) addr:0x020c6fe8
 data_ov000_020c6ff0 kind:data(any) addr:0x020c6ff0
 data_ov000_020c6ff8 kind:data(any) addr:0x020c6ff8
-data_ov000_020c7008 kind:data(any) addr:0x020c7008
+_ZTV16CollisionManager kind:data(any) addr:0x020c7000
 data_ov000_020c7010 kind:data(any) addr:0x020c7010
 data_ov000_020c7020 kind:data(any) addr:0x020c7020
 data_ov000_020c7030 kind:data(any) addr:0x020c7030
