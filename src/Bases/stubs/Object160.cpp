@@ -372,3 +372,11 @@ s32 Object160::onCreate()
 	this->_080 = 0;
 	return 1;
 }
+
+extern "C" void func_0200dee0(u32, u32);
+
+extern "C" void func_ov054_0215e444()
+{
+	func_0200dee0(*(u32 *)((u8 *)&data_0208b168 + 0x34), 0);
+	FS::Cache::clear();
+}

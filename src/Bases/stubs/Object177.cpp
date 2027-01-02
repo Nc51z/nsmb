@@ -1,4 +1,5 @@
 #include "Object177.hpp"
+#include "../VSStar.hpp"
 
 extern Object177_Spawn data_ov020_02132f34[];
 extern Object177_Velocity data_ov020_02132f54[];
@@ -50,4 +51,9 @@ s32 Object177::onCreate()
 		position.y += stepY;
 	}
 	return 1;
+}
+
+extern "C" void *func_ov020_02132718()
+{
+	return new VsStar();
 }

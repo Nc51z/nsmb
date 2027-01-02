@@ -240,3 +240,14 @@ void Object176::func_ov010_020e9d28()
 	}
 	this->_4d2 = amplitude;
 }
+
+extern "C" u32 func_ov010_020e9568(u8 *self)
+{
+	u8 *p = self + 0x4c4;
+	u8 *end = self + 0x4c6;
+	u32 flags = 0;
+	do {
+		flags |= *p++;
+	} while (p < end);
+	return flags;
+}
