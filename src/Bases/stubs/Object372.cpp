@@ -1,4 +1,5 @@
 #include "Object372.hpp"
+#include "../../Minigame/ov129_020b8920.hpp"
 
 extern u8 data_0208b594;
 namespace Nitro {
@@ -500,6 +501,24 @@ extern "C" void func_ov129_020d80c8(u8 *self)
 	func_ov129_020d8040(self);
 }
 
+extern u32 data_ov129_02121d9c;
+
+extern "C" void func_ov129_020d8134(u8 *self)
+{
+	s32 i;
+	Unk_ov129_020d5efc_Slot *slot = (Unk_ov129_020d5efc_Slot *)(self + 0x1bc0);
+	for (i = 0; i < 4; i++) {
+		if (data_02088854[i] & 2) {
+			if (func_02045e2c((u8 *)slot + 0x10, (u8 *)slot + 0x8)) {
+				return;
+			}
+		}
+		slot++;
+	}
+	data_ov129_02121d9c = 0;
+	func_ov129_020d8108(self);
+}
+
 Unk_ov129_020d9124::~Unk_ov129_020d9124()
 {
 }
@@ -575,5 +594,44 @@ extern "C" void func_ov129_020d5d80(Unk_ov129_020d5d80_Self *self)
 {
 	for (s32 i = 4; i >= 0; i--) {
 		self->items[i].draw(self->position);
+	}
+}
+
+extern "C" bool func_ov129_020d8a30(u8 *self)
+{
+	s32 i;
+	Unk_ov129_020ba4b8 *piece = (Unk_ov129_020ba4b8 *)(self + 0x1cc0);
+	for (i = 0; i < 4; i++) {
+		if (data_02088854[i] & 2) {
+			if (piece->func_ov129_020bc25c() <= 0) {
+				return false;
+			}
+		}
+		piece = (Unk_ov129_020ba4b8 *)((u8 *)piece + 0x94);
+	}
+	return *(s16 *)(self + 0x1f1c) < *(s32 *)(self + 0x1f18);
+}
+
+struct Unk_ov129_020d5e6c_Card {
+	u8 _00[0x48];
+};
+
+struct Unk_ov129_020d5e6c_Self {
+	Unk_ov129_020d5e6c_Card *cards; // 0x00
+	u8 _04[0x36];
+	u8 _3a; // 0x3a
+};
+
+extern "C" void func_ov129_020d675c(Unk_ov129_020d5e6c_Card *, Vec2_32 *, Unk_ov129_020d5e6c_Self *);
+
+extern "C" void func_ov129_020d5e6c(Unk_ov129_020d5e6c_Self *self, Unk_ov129_020d5e6c_Card *cards, u8 arg2)
+{
+	self->cards = cards;
+	self->_3a = arg2;
+	s32 x = 0x2c;
+	for (s32 i = 0; i < 5; i++, x += 0x28) {
+		Vec2_32 position(x << 12, 0x80000);
+		func_ov129_020d675c(&self->cards[i], &position, self);
+		position.y = 0x10000;
 	}
 }
