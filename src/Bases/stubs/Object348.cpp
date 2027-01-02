@@ -317,7 +317,7 @@ void Object348::func_ov128_020cedcc()
 	}
 }
 
-void Object348::func_ov128_020cf848(u32, u32)
+void Object348::func_ov128_020cf848()
 {
 	for (s32 i = 0; i < 0x18; i++) {
 		(this->*data_ov128_02105c5c[this->_2980[i]._14])(i);
@@ -411,7 +411,7 @@ extern "C" void func_ov128_020d0a74(u8 *self)
 		FIELD(u16, 0xb0) = 0;
 	}
 	func_ov128_020d0284(self);
-	((Object348 *)self)->func_ov128_020cf848(0, 0);
+	((Object348 *)self)->func_ov128_020cf848();
 }
 
 void Object348::func_ov128_020cea08()
@@ -526,14 +526,20 @@ void Object348::func_ov128_020ceecc()
 	}
 }
 
+struct Unk_ov128_020cef58_View {
+	u8 _0000[0x2f94];
+	Object348_2f94 slots[24]; // 0x2f94
+};
+
 void Object348::func_ov128_020cef58()
 {
+	Unk_ov128_020cef58_View *view = (Unk_ov128_020cef58_View *)this;
 	for (s32 i = 0; i < 24; i++) {
-		if (this->_2f94[i]._0c != 0) {
-			if (this->_2f94[i]._08 != 0) {
-				this->_2f94[i]._08--;
-				if ((s16)this->_2f94[i]._08 <= 0) {
-					this->_2f94[i]._0d = 1;
+		if (view->slots[i]._0c != 0) {
+			if (view->slots[i]._08 != 0) {
+				view->slots[i]._08--;
+				if ((s16)view->slots[i]._08 <= 0) {
+					view->slots[i]._0d = 1;
 				}
 			}
 		}

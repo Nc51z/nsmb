@@ -81,10 +81,17 @@ extern "C" void func_ov128_020cc6c8(u8 *self)
 	}
 }
 
+struct Unk_ov128_020ccd68_Item {
+	u8 _00[0x34];
+	s32 _34; // 0x34
+	u8 _38[0x8];
+};
+
 extern "C" bool func_ov128_020ccd68(u8 *self)
 {
+	Unk_ov128_020ccd68_Item *items = (Unk_ov128_020ccd68_Item *)self;
 	for (s32 i = 0; i < 5; i++) {
-		if (FIELD(s32, 0x34 + i * 64) < 0x4000) {
+		if (items[i]._34 < 0x4000) {
 			return false;
 		}
 	}
