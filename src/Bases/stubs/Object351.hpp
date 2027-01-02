@@ -23,7 +23,10 @@ class Object351 : public Unk_ov128_020fdf28 {
 public:
 	Unk_ov127_0209f010 _2ddc; // 0x2ddc
 	Unk_ov128_020dcb94 _314c[80]; // 0x314c
-	u8 _pad0[0x8];
+	s16 _440c; // 0x440c
+	u16 _440e; // 0x440e
+	u8 _pad_4410[0x2];
+	s16 _4412; // 0x4412
 
 	static void *create();
 	inline Object351() {};

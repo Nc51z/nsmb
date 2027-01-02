@@ -1,5 +1,12 @@
 #include "Object381.hpp"
 
+extern "C" s32 data_ov127_020b6e9c;
+extern "C" s32 func_ov129_020c1324(void *, s32, s32);
+extern "C" s32 func_ov129_020c13a8(u8 *, s32, s32);
+extern "C" s32 func_ov129_020c13b4(void *);
+extern "C" s32 func_ov129_020cfb1c(void *);
+extern "C" s32 func_ov130_02122d50();
+
 extern u8 *data_02088854;
 
 extern Object381::StateFunc1 data_ov129_02121c20[];
@@ -705,7 +712,7 @@ extern "C" void func_ov129_020cd120(Object381 *);
 extern "C" void func_ov129_020cdc18(Object381_View_3ec *);
 extern "C" void func_ov129_020cf518(Object381 *);
 extern "C" void func_ov129_020cd7f4(Object381_View_41c *);
-extern "C" void func_ov129_020ccf60(Object381 *);
+extern "C" void func_ov129_020ccf60(Object381 *self);
 
 extern "C" void func_ov129_020cd7f4(Object381_View_41c *self)
 {
@@ -807,4 +814,41 @@ extern "C" bool func_ov129_020d0390(Object381 *self)
 	func_ov129_020cd7f4((Object381_View_41c *)self);
 	func_ov129_020ccf60(self);
 	return true;
+}
+
+extern "C" void func_ov129_020ccf60(Object381 *self)
+{
+	if ((self->_3c0[2]._04 >> 12) < 0xa0) {
+		for (s32 i = 0; i < 3; i++) {
+			if (self->_85c[i]._15 != 0) {
+				s32 value = self->_85c[i]._10;
+				func_ov130_02125c28(0, (MGSprite *)data_ov127_020b6e9c, self->_85c[i]._00 >> 12, (self->_85c[i]._04 - self->_3c0[2]._04) >> 12, -1, -1, 0x1000, 0x1000, value, -1);
+			}
+		}
+		return;
+	}
+}
+
+extern "C" void func_ov129_020cfff8(Object381 *self)
+{
+	self->func_ov129_020cd284();
+	self->func_ov129_020ccd94();
+	if (func_ov129_020cfb1c(self) != 0) {
+		for (s32 i = 0; i < 4; i++) {
+			func_ov129_020c1324((u8 *)self + 0x8c8, self->_986[i], i);
+			func_ov129_020c13a8((u8 *)self + 0x8c8, i, (s16)self->_97e[i]);
+		}
+		self->func_ov129_020cdde4();
+		func_ov127_020996ac(0x2f);
+		func_ov129_020c13b4((u8 *)self + 0x8c8);
+		self->_978 = 3;
+		self->_97c = 0x20;
+		self->func_ov129_020ccf4c();
+		func_ov127_020996ac(0x1b);
+		func_ov130_02122d50();
+		return;
+	}
+	self->func_ov129_020cd880();
+	self->func_ov129_020cf670();
+	self->func_ov129_020cf814();
 }

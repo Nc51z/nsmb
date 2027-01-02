@@ -1,5 +1,8 @@
 #include "Object353.hpp"
 
+class Card353;
+extern "C" s32 func_ov128_020ba26c(s32);
+
 extern "C" s32 data_ov128_02104384;
 extern "C" s32 func_ov128_020b949c(s32);
 extern "C" s32 func_ov128_020d4450(void *);
@@ -987,4 +990,33 @@ extern "C" void func_ov128_020d45d0(Object353 *self, s32 arg0)
 	func_ov128_020d1484();
 	func_ov128_020d1230();
 	func_ov128_020d4450(self);
+}
+
+extern "C" void func_ov128_020d3f00(Object353 *self)
+{
+	self->_252c--;
+	s32 value = self->_252c;
+	if (value == 0) {
+		if (self->_2f50 != 0) {
+			func_ov128_020ba26c(1);
+			self->func_ov128_020d3ee0();
+		} else {
+			*(s32 *)(self->_2f4c + 0x84) = 1;
+			func_ov128_020ba26c(0x12);
+			self->func_ov128_020d3eb4();
+		}
+		self->blinking = 0;
+		return;
+	}
+	if (self->_2f50 != 0) {
+		if (value == 0x5a) {
+			func_ov128_020d2504((Card353 *)self->_2f4c);
+			return;
+		}
+		return;
+	}
+	if (value == 0x8a) {
+		func_ov128_020d241c((Card353 *)self->_2f4c);
+		return;
+	}
 }

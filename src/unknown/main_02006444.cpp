@@ -1,5 +1,16 @@
 #include "../common.hpp"
 
+extern "C" s32 Ns_3dGetTexture(s32);
+extern "C" s32 func_02044af8(s32, s32, s32);
+namespace Nitro
+{
+s32 func_02056a9c(void *, s32);
+}
+namespace Nitro
+{
+s32 func_02059b68(void *);
+}
+
 extern "C" s32 func_020434d8(void *, s32, s32);
 
 static inline s32 fixedMul(s64 a, s32 b)
@@ -1441,7 +1452,7 @@ extern s32 data_02087700;
 
 class Vec2_32;
 extern "C" void *func_0200869c(u32);
-extern "C" void func_02009dec(s32, s32);
+extern "C" s32 func_02009dec(s32 arg0, s32 arg1);
 extern "C" CacheEntry *func_02009f8c(u32, CacheEntry *, s32, s32, s32);
 extern "C" CacheEntry *func_0200a020(u32, CacheEntry *, s32, s32, s32);
 extern "C" void func_0200c600(void *, s32, s32, u8, u8, u8, Vec2_32 *, u16, s16 *, u8);
@@ -1862,6 +1873,55 @@ extern "C" s32 func_0200ab24(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 		*(s32 *)(value3 + 8) = (*(s32 *)(value3 + 8)) + value5;
 		*(s32 *)(value + 0x18) = value5;
 		return 0;
+	}
+	return 1;
+}
+
+extern "C" s32 func_02008f50(s32 arg0)
+{
+	s32 i;
+	s32 value = arg0;
+	if ((u32)value < 0x8000) {
+		return 0;
+	}
+	s32 value2 = (s32)data_0203a6c0;
+	for (i = 0; (u32)i < 0x30; i++) {
+		if ((u32)(*(u16 *)(value2 + 8)) <= value && (u32)value < (*(u16 *)(value2 + 0xa))) {
+			s32 value3 = *(s32 *)value2;
+			if (value3 == 0) {
+				if (func_02009190(i, 0) != 0) {
+					data_0203a2cc = i;
+				}
+				value3 = *(s32 *)value2;
+				if (value3 == 0) {
+					Nitro::Terminate();
+					return 0;
+				}
+			}
+			return Nitro::func_02056a9c((void *)value3, value - (*(u16 *)(value2 + 8)));
+		}
+		value2 += 0x18;
+	}
+	Nitro::Terminate();
+	return 0;
+}
+
+extern "C" s32 func_02009dec(s32 arg0, s32 arg1)
+{
+	s32 value = arg0;
+	s32 value2 = *(s32 *)value;
+	s32 value3 = arg1;
+	if (!(value2 != 0x30444d42 && value2 != 0x30585442)) {
+		if (Nitro::func_02059b68((void *)value) == 0) {
+			return 0;
+		}
+		s32 value4 = Ns_3dGetTexture(value);
+		if (value4 != 0) {
+			s32 value5 = (value4 + (*(s32 *)(value4 + 0x14))) - value;
+			if (value3 != 0) {
+				func_02044af8(data_0208b72c, value, value5);
+			}
+		}
 	}
 	return 1;
 }

@@ -659,3 +659,74 @@ void Object341::func_ov128_020d7b34(u32 arg0)
 	this->_3312 = arg0;
 	this->func_ov128_020d5fe0();
 }
+
+extern "C" void func_ov128_020d60b0(Object341 *self)
+{
+	if (self->_26a0 != 0) {
+		s32 value = self->_26a1;
+		if (value == 0) {
+			self->_2694 += self->_2698;
+			self->_2698 -= 0x100;
+			s32 value2 = self->_269f;
+			if (value2 != 0) {
+				self->_269f = value2 - 1;
+				if ((s32)self->_269f < 0) {
+					self->_269f = 0;
+				}
+				return;
+			}
+			self->_269f = 0x40;
+			self->_26a1++;
+			return;
+		}
+		if (value == 1) {
+			s32 value8;
+			s32 value3 = self->_269f;
+			if (value3 != 0) {
+				self->_269f = value3 - 1;
+				if ((s32)self->_269f < 0) {
+					self->_269f = 0;
+				}
+				return;
+			}
+			self->_26a3 = 0;
+			self->_26a1++;
+			u32 value4 = (u32)data_ov128_02104384;
+			if (value4 != 0) {
+				s32 value5 = *(s32 *)(value4 + 0xa8);
+				if (value5 < 0x270f) {
+					*(s32 *)(value4 + 0xa8) = value5 + 1;
+				}
+				s32 value6 = *(s32 *)(value4 + 0xa8);
+				if (value6 > (*(s32 *)(value4 + 0xac))) {
+					*(s32 *)(value4 + 0xac) = value6;
+				}
+			}
+			s32 value7 = (s32)data_ov128_02104384;
+			if (value7 != 0) {
+				value8 = *(s32 *)(value7 + 0xa8);
+			} else {
+				value8 = 0;
+			}
+			func_ov128_020b949c(value8);
+			return;
+		}
+		if (self->_26a2 != 0) {
+			self->_269f++;
+			if ((u32)self->_269f >= 4) {
+				func_ov130_021232a8(0x14b);
+				self->_269f = 0;
+				self->_26a2--;
+				self->_302c++;
+				if ((u32)self->_302c >= 0x32) {
+					self->_302c = 0x32;
+					self->_30b5 = 0;
+				}
+				return;
+			}
+			return;
+		}
+		self->_26a0 = 0;
+		return;
+	}
+}

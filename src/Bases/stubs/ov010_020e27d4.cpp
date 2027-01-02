@@ -1,6 +1,22 @@
 #include "ov010_020e27d4.hpp"
 #include "../../Heap.hpp"
 
+extern "C" s32 data_ov010_02121d14[];
+extern "C" s32 data_ov010_02121d1c[];
+extern "C" s32 data_ov010_02121d24[];
+extern "C" s32 data_ov010_02121d2c[];
+extern "C" s32 data_ov010_02121d34[];
+extern "C" u8 data_ov010_02121d3c[];
+extern "C" s16 data_ov010_02121dbc[];
+extern "C" s32 data_ov010_02121dc0[];
+extern "C" u8 data_ov010_02121dc8[];
+extern "C" s32 data_ov010_02121df4[];
+extern "C" u8 data_ov010_02121dfc[];
+extern "C" s32 func_02012314(u32, u32);
+extern "C" s32 func_ov010_020e7490(void *);
+extern "C" s32 func_ov010_020e7ae8(void *);
+extern "C" s32 func_ov010_020e7f00(void *);
+
 extern "C" u8 data_ov010_021219ac[];
 extern "C" u8 data_ov010_021219b4[];
 extern "C" u8 data_ov010_02121a2c[];
@@ -1120,4 +1136,127 @@ extern "C" s32 func_ov010_020e8354(Unk_ov010_020e69f4 *self)
 		return 3;
 	}
 	return 0;
+}
+
+extern "C" s32 func_ov010_020e7630(Unk_ov010_020e69f4 *self)
+{
+	s32 value = self->_0b2;
+	if (value == 0) {
+		self->_0b2 = value + 1;
+		self->_098 = data_ov010_02121d34[self->_pad_0ab];
+		self->_094 = 0;
+		self->_03c.x = data_ov010_02121d24[self->_pad_0ab];
+		self->_03c.y = 0x1600;
+		self->_03c.z = 0;
+		self->_090 = 0;
+		self->_0a6 = 0x40;
+		self->_08c = 0x20;
+		self->_07c = 9;
+		self->_088 = 0;
+		self->_05c.x = 0;
+		self->_05c.y = 0x4000;
+		self->_05c.z = 0;
+	} else if (value != -1) {
+		s32 value2 = self->_07c;
+		if (value2 != 0) {
+			self->_07c = value2 - 1;
+		}
+		s32 value3 = self->_08c;
+		if (value3 != 0) {
+			self->_08c = value3 - 1;
+		}
+		if (self->_07c == 1) {
+			self->_02c.z = 0x180000;
+		}
+		self->_090++;
+		s32 value4 = self->_098;
+		if ((value4 & 0x80) == 0 && self->_0a6 == 0) {
+			s32 value5 = (u8)(value4 & 1);
+			self->_03c.x += data_ov010_02121d2c[value5];
+			if (self->_03c.x == data_ov010_02121d24[value5]) {
+				self->_0a6 = 0x30;
+				self->_098++;
+				if (self->_094 != 0) {
+					self->_098 = 0xff;
+				}
+			}
+		}
+		if ((self->_090 & 1) == 0) {
+			s32 value6 = self->_094;
+			if (!((u32)value6 >= 1 && self->_03c.y == 0)) {
+				s32 value7 = (u8)(value6 & 1);
+				self->_03c.y += data_ov010_02121d14[value7];
+				if (self->_03c.y == data_ov010_02121d1c[value7]) {
+					self->_094++;
+				}
+			}
+		}
+		if (self->_pad_0ab != 0) {
+			self->_05c.x -= 0x800;
+		} else {
+			self->_05c.x += 0x800;
+		}
+		func_02012314(0x136, (s32)(&self->_02c));
+		self->func_ov010_020e6f0c();
+		if (func_ov010_020e7490(self) == 0 && !(func_0200aed8(&self->_02c, (FxRect *)data_ov010_02121d3c, self->_0b3) == 0 && !StageEntity::func_ov000_0209ae88(&self->_02c, (FxRect *)data_ov010_02121d3c, self->_0b3))) {
+			self->func_ov010_020e7188();
+		}
+	}
+	return 1;
+}
+
+extern "C" s32 func_ov010_020e7bb4(Unk_ov010_020e69f4 *self)
+{
+	s32 value = self->_0b2;
+	if (value == 0) {
+		self->_0b2 = value + 1;
+		self->_03c.x = data_ov010_02121dc0[self->_0ac & 1];
+		self->_03c.y = 0x2600;
+		self->_070 = -0x4000;
+		self->_074 = -0x1e0;
+		self->_05c.y = data_ov010_02121dbc[self->_0ac & 1];
+		self->_08c = 9;
+	} else if (value != -1) {
+		s32 value2 = self->_08c;
+		if (value2 != 0) {
+			self->_08c = value2 - 1;
+		}
+		if (self->_08c == 1) {
+			self->_02c.z = 0x1c0000;
+		}
+		self->_05c.z -= 0x800;
+		self->func_ov010_020e6f30();
+		self->func_ov010_020e6f0c();
+		if (func_ov010_020e7ae8(self) == 0 && !(func_0200aed8(&self->_02c, (FxRect *)data_ov010_02121dc8, self->_0b3) == 0 && !StageEntity::func_ov000_0209ae88(&self->_02c, (FxRect *)data_ov010_02121dc8, self->_0b3))) {
+			self->func_ov010_020e7188();
+		}
+	}
+	return 1;
+}
+
+extern "C" s32 func_ov010_020e800c(Unk_ov010_020e69f4 *self)
+{
+	s32 value = self->_0b2;
+	if (value == 0) {
+		self->_0b2 = value + 1;
+		self->_03c.x = data_ov010_02121df4[self->_pad_0ab];
+		self->_03c.y = 0x2800;
+		self->_074 = -0x200;
+		self->_070 = -0x8000;
+		self->_05c.x = 0;
+		self->_05c.y = 0;
+		self->_05c.z = 0;
+	} else if (value != -1) {
+		if (self->_pad_0ab != 0) {
+			self->_05c.z += 0x800;
+		} else {
+			self->_05c.z -= 0x800;
+		}
+		self->func_ov010_020e6f30();
+		self->func_ov010_020e6f0c();
+		if (func_ov010_020e7f00(self) == 0 && !(func_0200aed8(&self->_02c, (FxRect *)data_ov010_02121dfc, self->_0b3) == 0 && !StageEntity::func_ov000_0209ae88(&self->_02c, (FxRect *)data_ov010_02121dfc, self->_0b3))) {
+			self->func_ov010_020e7188();
+		}
+	}
+	return 1;
 }

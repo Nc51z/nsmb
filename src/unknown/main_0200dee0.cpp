@@ -3,6 +3,30 @@
 #include "../system/SlotHandle.hpp"
 #include "../system/Unk_02010d38.hpp"
 
+class IS_MULTIBOOT;
+class Thread;
+extern "C" u8 data_020887ec;
+extern "C" s32 data_0208886c;
+extern "C" s32 data_02088870;
+extern "C" u8 data_020888b0[];
+extern "C" u8 data_02088988[];
+extern "C" u16 data_02088b50;
+extern "C" s32 data_02088b78;
+extern "C" s32 data_02088b7c;
+extern "C" s32 data_02088b84;
+extern "C" s32 data_02088b8c[];
+extern "C" s32 data_02088b94[];
+extern "C" s32 func_02011380(s32, s32);
+extern "C" s32 func_02044b20(s32, s32);
+namespace Nitro
+{
+s32 func_02065054(Thread *);
+}
+namespace Nitro
+{
+s32 func_020657f0(void *, s32, s32);
+}
+
 extern "C" u8 IS_MULTIBOOT;
 extern "C" u8 data_0203ab88[];
 extern "C" u8 data_020887e8;
@@ -16,7 +40,7 @@ extern "C" s32 data_02088860;
 extern "C" s32 data_02088864;
 extern "C" s32 data_02088868;
 extern "C" u8 data_020888e0[];
-extern "C" s32 func_0200ef4c();
+extern "C" void func_0200ef4c();
 extern "C" s32 func_020462e8();
 extern "C" s32 func_02046ca4();
 extern "C" s32 func_02046e98(s32, s32, s32);
@@ -371,7 +395,7 @@ extern "C" void func_020125c4();
 extern "C" void func_020125d4();
 extern "C" void func_020125e8();
 extern "C" void func_02012624();
-extern "C" void func_02012638();
+extern "C" s32 func_02012638();
 extern "C" void func_02012714();
 extern "C" void func_02012768();
 extern "C" s32 func_0201289c(s32);
@@ -1766,4 +1790,58 @@ extern "C" void func_020103bc(s32 arg0, s32 arg1, s32 arg2)
 		data_02088818 = value4;
 		return;
 	}
+}
+
+extern "C" void func_0200ef4c()
+{
+	if (data_020887ec != 0) {
+		Nitro::func_020657f0(data_020888b0, 2, 1);
+		do {
+		} while (Nitro::func_02065054((Thread *)data_02088988) == 0);
+		s32 value = data_02088870;
+		if (value != 0) {
+			func_02044b20(data_0208886c, value);
+			data_02088870 = 0;
+		}
+		data_02088808 = 0;
+		data_020887ec = 0;
+		return;
+	}
+}
+
+extern "C" void func_020114b4()
+{
+	for (s32 i = 0; i < 4; i++) {
+		s32 value = func_0200eacc(i, 0x20);
+		s32 value2 = func_0200eacc(i, 0x21);
+		s32 value3 = func_0200eacc(i, 0x23);
+		s32 value4 = value | (((value3 << 24) | (func_0200eacc(i, 0x22) << 16)) | (value2 << 8));
+		s32 value5 = 0;
+		data_02088a84[i] = value4;
+		do {
+			if ((value4 & (1 << value5)) == 0) {
+				func_02011380(i, func_0200eacc(i, value5));
+			}
+			value5++;
+		} while (value5 < 0x20);
+	}
+}
+
+extern "C" s32 func_02012638()
+{
+	data_02088b84 = 0;
+	data_02088b70 = -1;
+	data_02088b6c = 0;
+	data_02088b74 = 1;
+	data_02088b4c = 0x100;
+	data_02088b64 = -1;
+	data_02088b94[1] = data_02088b94[0] = 0;
+	data_02088b94[3] = data_02088b94[2] = 0;
+	data_02088b68 = data_02088b88 = -2;
+	data_02088b80 = -1;
+	data_02088b8c[0] = data_02088b7c = 0;
+	data_02088b8c[1] = 0;
+	data_02088b50 = 0;
+	data_02088b78 = 1;
+	return (s32)(&data_02088b88);
 }

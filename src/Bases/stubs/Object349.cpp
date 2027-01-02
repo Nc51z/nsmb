@@ -1,5 +1,11 @@
 #include "Object349.hpp"
 
+extern "C" s32 data_ov128_020fe5c0;
+extern "C" s32 data_ov128_020fee98;
+extern "C" s32 func_ov127_0209e6a8(u8 *, s32, s32, s32);
+extern "C" s32 func_ov128_020bfdc8();
+extern "C" s32 func_ov128_020cc568(void *);
+
 extern s32 data_ov128_02105c14;
 extern s32 data_ov128_02105c18;
 extern s32 data_ov128_02105c1c;
@@ -215,4 +221,29 @@ extern "C" u8 func_ov128_020cce18()
 		}
 	}
 	return result;
+}
+
+extern "C" void func_ov128_020cde1c(Object349 *self)
+{
+	self->_33d0 = 0;
+	self->_33d2 = 6;
+	self->_33d4 = 6;
+	self->_33d6 = 6;
+	self->_33d8 = 6;
+	func_ov127_0209e6a8((u8 *)(&self->_2ddc), 4, 5, (s32)((u8 *)self + 0x33d0));
+	self->_2ddc._2ea = 1;
+	self->_2ddc._024 = 2;
+	func_ov128_020cce9c((void *)5);
+	for (s32 i = 0; i < 5; i++) {
+		func_ov128_020cc568(&self->_314c[i]);
+		func_ov128_020cc568(&self->_328c[i]);
+	}
+	func_ov128_020bfdc8();
+	data_ov128_020fe5c0 = 1;
+	data_ov128_02105c14 = 0;
+	data_ov128_02105c1c = 0;
+	data_ov128_02105c18 = 0;
+	self->_33de = 0;
+	data_ov128_020fee98 = 1;
+	self->_33cc = 1;
 }

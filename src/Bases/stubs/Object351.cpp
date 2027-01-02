@@ -1,5 +1,11 @@
 #include "Object351.hpp"
 
+extern "C" s32 data_ov128_020fe5c0;
+extern "C" s32 data_ov128_020ff970;
+extern "C" s32 func_ov127_0209e6a8(u8 *, s32, s32, s32);
+extern "C" s32 func_ov128_020bfdc8();
+extern "C" s32 func_ov128_020db970(void *);
+
 extern "C" u16 data_ov128_020ff9d4[];
 extern "C" s16 data_ov128_021060e0;
 extern "C" s32 data_ov128_02106100[];
@@ -142,4 +148,18 @@ extern "C" void func_ov128_020dbb88(Unk_ov128_020dbb88 *self)
 		func_ov127_02099dc8(data_ov128_02106100[data_ov128_020ff9d4[((1 + self->_038) * 5) + (self->_030 >> 12)]], (self->_010 >> 12) + 0x18, (self->_014 >> 12) + 0x18, -1, -1);
 		return;
 	}
+}
+
+extern "C" void func_ov128_020dc928(Object351 *self)
+{
+	func_ov128_020db970(&self->_314c[0]);
+	data_ov128_020ff970 = 0;
+	self->_4412 = 0;
+	self->_2ddc._2ea = 1;
+	func_ov127_0209e6a8((u8 *)(&self->_2ddc), 4, 4, (s32)((u8 *)self + 0x4412));
+	self->_2ddc._024 = 1;
+	self->_440e = 0;
+	self->_440c = 1;
+	func_ov128_020bfdc8();
+	data_ov128_020fe5c0 = 1;
 }

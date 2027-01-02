@@ -557,3 +557,29 @@ extern "C" void func_ov128_020e44fc(Object343 *self)
 	self->_3537 = 0;
 	self->func_ov128_020e4c74();
 }
+
+extern "C" void func_ov128_020e4640(Object343 *self)
+{
+	if (self->_3536 != 0) {
+		s32 value2 = 0x80 - (self->_2520[self->_3536 - 1]._00 >> 12);
+		s32 value3 = 0x20 - (self->_2520[self->_3536 - 1]._04 >> 12);
+		if (value2 >= -6) {
+			if (value2 <= 6) {
+				if (value3 >= -6) {
+					if (value3 <= 6) {
+						if (self->_2520[self->_3536 - 1]._39 == 2) {
+							self->_3536 = 0;
+							MIi_CpuClear16(0, (void *)(Nitro::func_02061ee4()), 0x6000);
+							return;
+						}
+						return;
+					}
+					return;
+				}
+				return;
+			}
+			return;
+		}
+		return;
+	}
+}

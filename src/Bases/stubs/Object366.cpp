@@ -1,5 +1,7 @@
 #include "Object366.hpp"
 
+extern "C" s32 func_ov127_0209e6a8(u8 *, s32, s32, s32);
+
 extern Object366::StateTest data_ov129_02121ffc[];
 
 extern "C" bool func_ov127_0209de3c(void *);
@@ -276,4 +278,26 @@ extern "C" bool func_ov129_020ebfc8(u8 *self)
 	func_ov129_020eb058(self);
 	func_ov127_0209e8bc(self + 0x97c);
 	return true;
+}
+
+extern "C" void func_ov129_020eba2c(Object366 *self)
+{
+	s32 value;
+	if (self->_e28._00 < 0) {
+		value = 1;
+	} else {
+		value = 0;
+	}
+	if (value != 0) {
+		self->_107a = 0;
+		self->_107c = 0;
+		if (self->_10a0 == 1) {
+			func_ov127_0209e6a8((u8 *)(&self->_97c), 4, 3, (s32)((u8 *)self + 0x107a));
+		} else {
+			func_ov127_0209e6a8((u8 *)(&self->_97c), 4, 4, (s32)((u8 *)self + 0x107a));
+		}
+		self->_97c._2ea = 1;
+		self->_106c = 1;
+		return;
+	}
 }

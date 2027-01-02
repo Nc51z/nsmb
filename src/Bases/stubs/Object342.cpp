@@ -753,3 +753,29 @@ extern "C" void func_ov128_020e0ec4(Object342 *self, s32 value)
 	self->func_ov128_020dd1f8();
 	self->func_ov128_020dd18c();
 }
+
+extern "C" void func_ov128_020ddefc(Object342 *self)
+{
+	if (self->_3aef != 0) {
+		s32 value2 = 0x80 - (self->_2d98[self->_3aef - 1]._00 >> 12);
+		s32 value3 = 0x20 - (self->_2d98[self->_3aef - 1]._04 >> 12);
+		if (value2 >= -6) {
+			if (value2 <= 6) {
+				if (value3 >= -6) {
+					if (value3 <= 6) {
+						if (self->_2d98[self->_3aef - 1]._35 == 2) {
+							self->_3aef = 0;
+							MIi_CpuClear16(0, (void *)(Nitro::func_02061ee4()), 0x6000);
+							return;
+						}
+						return;
+					}
+					return;
+				}
+				return;
+			}
+			return;
+		}
+		return;
+	}
+}

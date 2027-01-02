@@ -119,12 +119,15 @@ public:
 	s32 _ab8; // 0xab8
 	s32 _abc; // 0xabc
 	s32 _ac0; // 0xac0
-	u8 _pad_ac4[0x8];
+	u8 _pad_ac4[0x4];
+	u16 _ac8; // 0xac8
+	u16 _aca; // 0xaca
 	u16 _acc; // 0xacc
 	u16 _ace; // 0xace
 	u16 _ad0; // 0xad0
 	u8 _ad2; // 0xad2
-	u8 _pad_ad3[0x3];
+	u8 _ad3; // 0xad3
+	u8 _pad_ad4[0x2];
 	u8 _ad6; // 0xad6
 	u8 _pad_ad7[0x1];
 	u8 _ad8; // 0xad8
@@ -133,7 +136,8 @@ public:
 	u8 _pad_adb[0x1];
 	u8 _adc; // 0xadc
 	u8 _add; // 0xadd
-	u8 _pad_ade[0x2];
+	u8 _ade; // 0xade
+	u8 _pad_adf[0x1];
 
 	static void *create();
 	inline Object371() {};

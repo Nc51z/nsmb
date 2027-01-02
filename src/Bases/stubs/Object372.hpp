@@ -59,7 +59,11 @@ public:
 	Unk_ov129_020d9124 _1620[20]; // 0x1620
 	Unk_ov129_020d5efc _1bc0[4]; // 0x1bc0
 	Unk_ov129_020d5968 _1cc0[4]; // 0x1cc0
-	u8 _pad1[0x38];
+	u8 _pad_1f10[0x4];
+	s32 _1f14; // 0x1f14
+	u8 _pad_1f18[0xe];
+	s16 _1f26; // 0x1f26
+	u8 _pad_1f28[0x20];
 
 	static void *create();
 	inline Object372() {};

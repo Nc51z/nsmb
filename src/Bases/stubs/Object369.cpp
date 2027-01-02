@@ -690,3 +690,37 @@ void Object369::func_ov129_020f1fb0()
 		return;
 	}
 }
+
+extern "C" void func_ov129_020f2034(Object369 *self)
+{
+	if (self->_208b != 0) {
+		self->_2089++;
+		if ((u32)self->_2089 >= 0x3c) {
+			self->_2089 = 0;
+			self->_2088--;
+			if ((s32)self->_2088 <= 0) {
+				self->_2088 = 0;
+				self->_208b = 0;
+			}
+			s32 value = self->_2088;
+			if (value < 0xb) {
+				if (value >= 7) {
+					func_ov130_021232a8(0x45);
+					return;
+				}
+				if (value >= 4) {
+					func_ov130_021232a8(0x44);
+					return;
+				}
+				if (value >= 1) {
+					func_ov130_021232a8(0x43);
+					return;
+				}
+				func_ov130_021232a8(0x46);
+				return;
+			}
+			return;
+		}
+		return;
+	}
+}

@@ -1,6 +1,8 @@
 #include "../common.hpp"
 #include "Unk_02014820.hpp"
 
+class Unk_02015d48;
+
 extern "C" s32 func_02014ec8(s32, s32);
 
 extern "C" void func_020171a0(void *);
@@ -2148,6 +2150,34 @@ extern "C" void func_020153ec(s32 arg0)
 			func_02014ec8(value, value3);
 			value3 += 0xc;
 		} while ((u32)value3 < value4);
+		return;
+	}
+}
+
+extern "C" void func_02015c6c(s32 arg0, s32 arg1)
+{
+	s32 value = arg0;
+	s32 value2 = *(s32 *)(value + 0x30);
+	s32 value3 = *(s32 *)(arg1 + 4);
+	if (value2 == 0) {
+		*(s32 *)(value + 0x1c) = (*(s32 *)(value + 0x1c)) + func_02015cf4((Unk_02015d48 *)arg0, value3);
+		return;
+	}
+	if (value2 == 1) {
+		if (value3 == 0xa) {
+			*(s32 *)(value + 0x2c) = (*(s32 *)(value + 0x2c)) + 1;
+			return;
+		}
+		if ((*(s32 *)(value + 0x28)) == (*(s32 *)(value + 0x2c))) {
+			*(s32 *)(value + 0x1c) = (*(s32 *)(value + 0x1c)) + func_02015cf4((Unk_02015d48 *)arg0, value3);
+			return;
+		}
+		return;
+	}
+	if (value2 == 2) {
+		if (value3 == 0xa) {
+			*(s32 *)(value + 0x1c) = (*(s32 *)(value + 0x1c)) + 1;
+		}
 		return;
 	}
 }

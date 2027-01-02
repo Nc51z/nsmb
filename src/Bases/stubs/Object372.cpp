@@ -1,6 +1,9 @@
 #include "Object372.hpp"
 #include "../../Minigame/ov129_020b8920.hpp"
 
+class Unk_ov129_PieceList;
+extern "C" s32 func_ov129_020d5544(void *, void *, void *);
+
 extern u8 data_0208b594;
 namespace Nitro {
 	void func_02067258(const void *, void *);
@@ -633,5 +636,21 @@ extern "C" void func_ov129_020d5e6c(Unk_ov129_020d5e6c_Self *self, Unk_ov129_020
 		Vec2_32 position(x << 12, 0x80000);
 		func_ov129_020d675c(&self->cards[i], &position, self);
 		position.y = 0x10000;
+	}
+}
+
+extern "C" void func_ov129_020d799c(Object372 *self)
+{
+	if (func_0204354c((s16 *)((u8 *)self + 0x1f26), 0, 1) != 0 && func_ov129_020d5544(&self->_1cc0[0], (u8 *)self + 0x1f22, (u8 *)self + 0x1f24) != 0) {
+		func_ov129_020d7980(self);
+	}
+	if (self->_1f26 == 1) {
+		self->_1f14 = 0;
+		for (s32 i = 0; i < 4; i++) {
+			if (((*(u8 *)(data_02088854 + i)) & 2) != 0) {
+				func_ov129_020d5d54((Unk_ov129_PieceList *)&self->_1bc0[i]);
+			}
+		}
+		return;
 	}
 }

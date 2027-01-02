@@ -1,5 +1,12 @@
 #include "Object340.hpp"
 
+extern "C" bool func_ov127_0209de3c(void *);
+extern "C" bool func_ov127_0209df2c(void *);
+extern "C" s32 func_ov128_020b949c(s32);
+extern "C" s32 func_ov128_020ba26c(s32);
+extern "C" s32 func_ov128_020bc130();
+extern "C" bool func_ov130_021232a8(s32);
+
 extern "C" s32 func_ov127_02099af0(s32);
 extern "C" s32 func_ov127_0209e6a8(u8 *, s32, s32, s32);
 extern "C" s32 func_ov127_0209ec2c(void *);
@@ -564,4 +571,88 @@ extern "C" s32 func_ov128_020db23c(Object340 *self)
 	func_ov127_02099af0(0x20);
 	func_ov128_020bc140();
 	return 1;
+}
+
+extern "C" void func_ov128_020da0cc(Object340 *self)
+{
+	s32 value = self->_3386;
+	if (value != 0) {
+		self->_3386 = value - 1;
+		return;
+	}
+	if ((s32)self->_33ad >= self->_338e) {
+		self->_3378 = 4;
+		self->_3386 = 0;
+		return;
+	}
+	s32 value2 = 0;
+	s32 value3 = 0;
+	Object340 *value4 = self;
+	do {
+		if ((*(u8 *)((u8 *)(&value4->_2ddc._184._020.matrix.s.m22) + 0x15f)) != 0 && (*(u8 *)((u8 *)(&value4->_2ddc._184._020.matrix.s.m22) + 0x160)) == 2) {
+			*(u8 *)((u8 *)(&value4->_2ddc._184._020.matrix.s.m22) + 0x160) = 3;
+			value2++;
+		}
+		value3++;
+		value4 = (Object340 *)(&value4->process_link.connect.firstChild);
+	} while (value3 < 0x14);
+	if (value2 <= 2) {
+		func_ov130_021232a8(0x109);
+	} else {
+		func_ov130_021232a8(0x10a);
+	}
+	self->_337c = 3;
+	self->func_ov128_020d9514();
+	self->_3386 = 0x20;
+}
+
+extern "C" void func_ov128_020da21c(Object340 *self)
+{
+	s32 value = self->_3388;
+	if (value != 0) {
+		self->_3388 = value - 1;
+		if ((s16)self->_3388 <= 0) {
+			self->_3388 = 0;
+			if ((s32)self->_33ad >= self->_338e) {
+				s32 value6;
+				if (self->_33b0 == 0) {
+					func_ov128_020bc130();
+				}
+				func_ov128_020ba26c(4);
+				u32 value2 = (u32)data_ov128_02104384;
+				if (value2 != 0) {
+					s32 value3 = *(s32 *)(value2 + 0xa8);
+					if (value3 < 0x270f) {
+						*(s32 *)(value2 + 0xa8) = value3 + 1;
+					}
+					s32 value4 = *(s32 *)(value2 + 0xa8);
+					if (value4 > (*(s32 *)(value2 + 0xac))) {
+						*(s32 *)(value2 + 0xac) = value4;
+					}
+				}
+				s32 value5 = (s32)data_ov128_02104384;
+				if (value5 != 0) {
+					value6 = *(s32 *)(value5 + 0xa8);
+				} else {
+					value6 = 0;
+				}
+				func_ov128_020b949c(value6);
+				func_ov127_0209de3c(&self->_2ddc);
+				return;
+			}
+			func_ov128_020ba26c(5);
+			u32 value7 = (u32)data_ov128_02104384;
+			if (value7 != 0) {
+				s32 value8 = *(s32 *)(value7 + 0xa8);
+				if (value8 > 0) {
+					*(s32 *)(value7 + 0xa8) = value8 - 1;
+				}
+			}
+			func_ov127_0209df2c(&self->_2ddc);
+			return;
+		}
+		return;
+	}
+	self->blinking = 0;
+	self->_3386 = 0x10;
 }

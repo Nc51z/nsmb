@@ -13,7 +13,9 @@ public:
 	s32 _2530; // 0x2530
 	u8 _pad_2534[0x4];
 	Unk_ov128_020d4a18 _2538[15]; // 0x2538
-	u8 _pad1[0x8];
+	s32 _2f4c; // 0x2f4c
+	u8 _2f50; // 0x2f50
+	u8 _pad_2f51[0x3];
 
 	static void *create();
 	inline Object353() {};

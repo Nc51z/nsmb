@@ -1,5 +1,16 @@
 #include "Object371.hpp"
 
+class Unk_ov129_021104a8_View;
+extern "C" bool func_0200e7ac(s32);
+extern "C" s32 func_0200e7b8(s32);
+extern "C" s32 func_0200e7c4(s32);
+extern "C" bool func_ov129_020b91cc(s32);
+extern "C" bool func_ov129_020bfab8(void *);
+extern "C" s32 func_ov129_020c0160(void *, s32);
+extern "C" bool func_ov129_020c033c(s32);
+extern "C" s32 func_ov129_020c13b4(void *);
+extern "C" s32 func_ov129_02111b78(void *);
+
 extern "C" u8 data_0208b4c4;
 
 extern Object371::StateFunc1 data_ov129_02122628[];
@@ -857,6 +868,103 @@ extern "C" void func_ov129_02112c50(Object371 *self)
 		s32 value3 = data_0208b4c4;
 		self->_ab4 = data_0208b4c8[value3].x;
 		self->_ab8 = data_0208b4c8[value3].y;
+		return;
+	}
+}
+
+extern "C" void func_ov129_02112e48(Object371 *self)
+{
+	self->func_ov129_02110840();
+	self->func_ov129_021128a4();
+	self->func_ov129_021116a8();
+	s32 value = self->_ac8;
+	if (value != 0) {
+		self->_ac8 = value - 1;
+		if ((s16)self->_ac8 <= 0) {
+			self->_ac8 = 0;
+			if (self->_ace != 0) {
+				self->_064++;
+				if ((u32)self->_064 > 0x270e) {
+					self->_064 = 0x270e;
+				}
+				func_ov129_020b91cc(4);
+				return;
+			}
+			func_ov129_020c13b4((u8 *)self + 0x1fc);
+			func_ov129_020c0160(&self->_c0, 0x28000);
+			self->func_ov129_02110b28();
+			self->_aca = 0;
+			return;
+		}
+		return;
+	}
+	self->_aca++;
+	s32 value2 = self->_aca;
+	if ((u32)value2 > 0x20) {
+		if ((u32)value2 >= 0x80) {
+			self->_aca = 0x80;
+		}
+		if (self->_ade == 0) {
+			s32 value3 = data_020887f0;
+			if (func_ov129_020bfab8(&self->_c0)) {
+				func_ov129_020b91cc(0xc);
+			} else {
+				func_ov129_020b91cc(func_ov129_020c033c(value3) + 0xd);
+			}
+			self->_ade++;
+			return;
+		}
+		return;
+	}
+}
+
+extern "C" void func_ov129_02112f88(Object371 *self)
+{
+	self->func_ov129_02110840();
+	func_ov129_02112b6c(self);
+	s32 value = self->_ac8;
+	if (value != 0) {
+		self->_ac8 = value - 1;
+		if ((s16)self->_ac8 <= 0) {
+			if (self->_ad3 != 0) {
+				func_ov129_021115fc((Unk_ov129_021104a8_View *)self);
+				self->_aca = 0x60;
+				return;
+			}
+			func_ov129_021115fc((Unk_ov129_021104a8_View *)self);
+			func_ov129_02111b78(self);
+			self->_aca = 0x60;
+			return;
+		}
+		return;
+	}
+	self->func_ov129_02111454();
+	self->func_ov129_021128a4();
+	if (self->func_ov129_02111414() == 0) {
+		if (self->_aca != 0) {
+			self->func_ov129_02110cc8();
+			self->_aca--;
+			if ((s16)self->_aca <= 0) {
+				self->_aca = 0;
+				func_0200e7c4(0);
+				return;
+			}
+			return;
+		}
+		if (func_0200e7ac(0)) {
+			func_0200e7b8(0);
+			self->func_ov129_021113f0();
+			self->_ab0 = 4;
+			self->_ac8 = 0x60;
+			*(volatile s32 *)0x4001000 = (*(volatile s32 *)0x4001000) & ~0xe000;
+			data_0208b590 &= ~1;
+			func_ov130_021232a8(0x17a);
+			if (self->_ad3 != 0) {
+				func_ov130_021232a8(0x175);
+				return;
+			}
+			return;
+		}
 		return;
 	}
 }

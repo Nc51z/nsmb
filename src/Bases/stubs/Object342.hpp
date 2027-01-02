@@ -165,7 +165,8 @@ public:
 	u16 _3ae6; // 0x3ae6
 	u16 _3ae8; // 0x3ae8
 	u16 _3aea; // 0x3aea
-	u8 _pad_3aec[0x4];
+	u8 _pad_3aec[0x3];
+	u8 _3aef; // 0x3aef
 	u8 _3af0; // 0x3af0
 	u8 _3af1; // 0x3af1
 	u8 _3af2; // 0x3af2

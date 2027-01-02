@@ -27,9 +27,17 @@ public:
 	Unk_ov127_0209f010 _2ddc; // 0x2ddc
 	Unk_ov128_020ce2b4 _314c[5]; // 0x314c
 	Unk_ov128_020ce280 _328c[5]; // 0x328c
-	u8 _pad_33cc[0xe];
+	s16 _33cc; // 0x33cc
+	u8 _pad_33ce[0x2];
+	s16 _33d0; // 0x33d0
+	s16 _33d2; // 0x33d2
+	s16 _33d4; // 0x33d4
+	s16 _33d6; // 0x33d6
+	s16 _33d8; // 0x33d8
 	s16 _33da; // 0x33da
-	u8 _pad_33dc[0x4];
+	u8 _pad_33dc[0x2];
+	u8 _33de; // 0x33de
+	u8 _pad_33df[0x1];
 
 	static void *create();
 	inline Object349() {};

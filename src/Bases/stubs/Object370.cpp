@@ -1,5 +1,9 @@
 #include "Object370.hpp"
 
+extern "C" s32 data_ov129_02120370[];
+extern "C" s32 data_ov129_02120680[];
+extern "C" s32 func_ov130_02122d50();
+
 extern u8 *data_02088854;
 
 extern Object370::StateFunc1 data_ov129_0212228c[];
@@ -736,6 +740,56 @@ void Object370::func_ov129_020f62a8(u32 arg0, u32 arg1, u32 arg2, u32 arg3)
 			this->_10fc[i]._10 = 0x40;
 			this->_10fc[i]._18 = arg3;
 			return;
+		}
+	}
+}
+
+extern "C" void func_ov129_020f79d0(Object370 *self)
+{
+	if (self->_14c0 == 0) {
+		if (self->_14de == 0) {
+			if (self->_14e3 == 0) {
+				for (s32 i = 0; i < 4; i++) {
+					self->func_ov129_020f66c8(i);
+				}
+				func_ov130_02122d50();
+				self->_14c4 = 2;
+				self->_14d8 = 0x40;
+				s32 value = data_02088804;
+				if (value >= 3) {
+					self->_14d8 = self->_14d8 + ((value - 2) << 6);
+				}
+				MIi_CpuClear16(0, (void *)(Nitro::func_02061ee4()), 0x6000);
+				self->_14e1 = 0;
+				self->func_ov129_020f8218();
+				return;
+			}
+			return;
+		}
+		return;
+	}
+}
+
+void Object370::func_ov129_020f823c()
+{
+	for (s32 i = 0; i < 0x30; i++) {
+		if (this->_1bc[i]._3a != 0) {
+			s32 value2 = this->_1bc[i]._00 >> 12;
+			s32 value3 = this->_1bc[i]._04 >> 12;
+			if (this->_1bc[i]._3c != 0) {
+				s32 value4 = this->_1bc[i]._40;
+				s32 value5 = this->_1bc[i]._3c - 1;
+				if (value4 != 0) {
+					value5 += ((value4 & 3) << 3);
+				}
+				func_ov127_0209a024(data_ov129_02120680[value5], value2, value3, -1, -1);
+			} else {
+				s32 value6 = data_ov129_02120370[this->_1bc[i]._40 & 3];
+				s32 value7 = this->_1bc[i]._30;
+				func_ov130_02125c28(0, (MGSprite *)value6, value2, value3 + 0xe0, -1, -1, 0x1000, 0x1000, value7, -1);
+				s32 value8 = this->_1bc[i]._30;
+				func_ov130_02125c28(1, (MGSprite *)value6, value2, value3, -1, -1, 0x1000, 0x1000, value8, -1);
+			}
 		}
 	}
 }
