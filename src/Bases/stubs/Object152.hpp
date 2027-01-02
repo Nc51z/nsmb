@@ -19,6 +19,8 @@ public:
 	static bool loadResources();
 
 	virtual bool onUpdate_0();
+	void func_ov071_02177798(u32 arg);
+	bool func_ov071_02177800(StateFunction state, u32 arg);
 
 	virtual bool onHeapCreated();
 

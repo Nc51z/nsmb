@@ -2,7 +2,15 @@
 
 extern u16 data_ov000_020ca8b0;
 
-extern "C" void func_ov071_02177798(void *, s32);
+extern Object152::StateFunction data_ov071_021795c8;
+
+void Object152::func_ov071_02177798(u32 arg)
+{
+	if (!this->_4b8) {
+		this->func_ov071_02177800(data_ov071_021795c8, 0);
+	}
+	(this->*this->_4b8)(arg);
+}
 
 bool Object152::loadResources()
 {
@@ -13,7 +21,7 @@ bool Object152::loadResources()
 
 bool Object152::onUpdate_0()
 {
-	func_ov071_02177798(this, 0);
+	this->func_ov071_02177798(0);
 	this->blendModelAnm.update();
 	this->destroyInactive(2);
 	return true;
