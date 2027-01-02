@@ -1,4 +1,5 @@
 #include "ov010_020e27d4.hpp"
+#include "../../Heap.hpp"
 
 extern s16 data_ov010_0212a41c;
 extern s32 data_ov010_0212a420;
@@ -84,20 +85,20 @@ void Unk_ov010_020e415c::func_ov010_020e4a6c()
 		this->_0a0++;
 		this->_0a0 &= 7;
 		for (s32 i = 0; i < 4; i++) {
-			this->_030 = this->_0b4[i]._08;
-			this->_034 = this->_0b4[i]._0c;
-			this->_038 = this->_0b4[i]._10;
-			this->_040 = this->_0b4[i]._18;
-			this->_044 = this->_0b4[i]._1c;
-			this->_048 = this->_0b4[i]._20;
+			this->_02c.x = this->_0b4[i]._04.x;
+			this->_02c.y = this->_0b4[i]._04.y;
+			this->_02c.z = this->_0b4[i]._04.z;
+			this->_03c.x = this->_0b4[i]._14.x;
+			this->_03c.y = this->_0b4[i]._14.y;
+			this->_03c.z = this->_0b4[i]._14.z;
 			this->func_ov010_020e58fc();
 			this->func_ov010_020e5940();
-			this->_0b4[i]._18 = this->_040;
-			this->_0b4[i]._1c = this->_044;
-			this->_0b4[i]._20 = this->_048;
-			this->_0b4[i]._08 = this->_030;
-			this->_0b4[i]._0c = this->_034;
-			this->_0b4[i]._10 = this->_038;
+			this->_0b4[i]._14.x = this->_03c.x;
+			this->_0b4[i]._14.y = this->_03c.y;
+			this->_0b4[i]._14.z = this->_03c.z;
+			this->_0b4[i]._04.x = this->_02c.x;
+			this->_0b4[i]._04.y = this->_02c.y;
+			this->_0b4[i]._04.z = this->_02c.z;
 			s32 value2 = this->_0a0;
 			if (this->_0a0 == 0) {
 				s32 value = this->_0b4[i]._01 ^ 1;
@@ -140,9 +141,9 @@ extern "C" void func_ov010_020e57c0()
 
 void Unk_ov010_020e415c::func_ov010_020e58fc()
 {
-	this->_044 += this->_078;
-	if (this->_044 < this->_054) {
-		this->_044 = this->_054;
+	this->_03c.y += this->_078;
+	if (this->_03c.y < this->_04c.y) {
+		this->_03c.y = this->_04c.y;
 	}
 }
 
@@ -445,7 +446,7 @@ void Unk_ov010_020e415c::func_ov010_020e5920(const Vec3_32 &arg0)
 
 void Unk_ov010_020e415c::func_ov010_020e5940()
 {
-	Nitro::Math_AddVec3_32s((Vec3_32 *)((u8 *)this + 0x2c), (Vec3_32s *)&this->_040, (Vec3_32 *)((u8 *)this + 0x2c));
+	Nitro::Math_AddVec3_32s((Vec3_32 *)((u8 *)this + 0x2c), (Vec3_32s *)&this->_03c.x, (Vec3_32 *)((u8 *)this + 0x2c));
 }
 
 Unk_ov010_020e64dc::~Unk_ov010_020e64dc()
@@ -825,27 +826,27 @@ extern u32 data_ov053_0216fd50[];
 
 void Unk_ov010_020e415c::func_ov010_020e4d7c()
 {
-	drawSprite(data_ov011_0212ed70[this->_0a0], this->_030, this->_034, 4, 0, 0, 0, 0, 0, 0);
+	drawSprite(data_ov011_0212ed70[this->_0a0], this->_02c.x, this->_02c.y, 4, 0, 0, 0, 0, 0, 0);
 }
 
 void Unk_ov010_020e415c::func_ov010_020e4e68()
 {
-	drawSprite(data_ov011_0212ee5c[this->_0a0], this->_030, this->_034, 4, 0, 0, 0, 0, 0, 0);
+	drawSprite(data_ov011_0212ee5c[this->_0a0], this->_02c.x, this->_02c.y, 4, 0, 0, 0, 0, 0, 0);
 }
 
 void Unk_ov010_020e415c::func_ov010_020e53dc()
 {
-	drawSprite((u32)data_ov052_0215c4a8, this->_030, this->_034, 12, 0, 1, 0, 0, 0, 0);
+	drawSprite((u32)data_ov052_0215c4a8, this->_02c.x, this->_02c.y, 12, 0, 1, 0, 0, 0, 0);
 }
 
 void Unk_ov010_020e415c::func_ov010_020e54f0()
 {
-	drawSprite(data_ov011_0212f08c[this->_0a2], this->_030, this->_034, 0, 0, 0, 0, 0, 0, 0);
+	drawSprite(data_ov011_0212f08c[this->_0a2], this->_02c.x, this->_02c.y, 0, 0, 0, 0, 0, 0, 0);
 }
 
 void Unk_ov010_020e415c::func_ov010_020e588c()
 {
-	drawSprite(data_ov053_0216fd50[this->_0ac], this->_030, this->_034, 12, 0, 1, 0, 0, 0, 0);
+	drawSprite(data_ov053_0216fd50[this->_0ac], this->_02c.x, this->_02c.y, 12, 0, 1, 0, 0, 0, 0);
 }
 
 extern Unk_ov010_020e69f4::Func data_ov010_02126a94;
@@ -899,4 +900,170 @@ extern "C" bool func_ov010_020e8df4(Unk_ov010_020e69f4 *self)
 	func_ov010_020e7084(self, data_ov010_02126b34);
 	func_ov010_020e6f78(self, data_ov010_02126b3c);
 	return true;
+}
+
+extern s32 data_ov010_02121908[][2];
+extern s32 data_ov010_02121930[][2];
+
+extern "C" void func_ov010_020e3428(Unk_ov010_020e2a10 *self, s32 type, s32 player)
+{
+	s32 side = 0;
+	if (self->_085 == player) {
+		side = 1;
+	}
+	self->_02c.x = data_ov000_020c4ec4[self->_085] * data_ov010_02121908[type][side];
+	self->_02c.y = data_ov010_02121930[type][side];
+	self->_02c.z = 0;
+}
+
+Unk_ov010_020e2a10::Unk_ov010_020e2a10()
+{
+	this->_080 = 0;
+	this->_081 = 0;
+	this->_082 = -1;
+	this->_004 = NULL;
+}
+
+extern s8 data_ov010_02129480[3];
+
+extern "C" s32 func_ov010_020e3ce4(s32 arg0, s32 arg1)
+{
+	if (data_ov010_02129480[2] >= 12) {
+		return 0;
+	}
+	Vec3_32 scale(0x1e99, 0x1e99, 0x1e99);
+	return func_ov010_020e3dec(3, arg0, arg1, &scale);
+}
+
+Unk_ov010_0212679c::Unk_ov010_0212679c()
+{
+	data_ov010_02129484 = (s32)this;
+	for (s32 i = 0; i < 3; i++) {
+		data_ov010_02129480[i] = 0;
+	}
+}
+
+bool Unk_ov010_02126aac::func_08()
+{
+	void *file = FS::Cache::getFile(0x4db);
+	if (file != NULL) {
+		if (this->model.create(file, 0, 0)) {
+			return true;
+		}
+		Ns_3dModelSetMaterialFlag(this->model.model, true, 0x80);
+		Ns_3dModelSetMaterialFlag(this->model.model, true, 0x400);
+	}
+	return false;
+}
+
+bool Unk_ov010_02126ad4::func_08()
+{
+	void *file = FS::Cache::getFile(0x527);
+	if (file != NULL) {
+		if (this->model.create(file, 0, 0)) {
+			return true;
+		}
+		Ns_3dModelSetMaterialFlag(this->model.model, true, 0x80);
+		Ns_3dModelSetMaterialFlag(this->model.model, true, 0x400);
+	}
+	return false;
+}
+
+bool Unk_ov010_02126b24::func_08()
+{
+	void *file = FS::Cache::getFile(0x54f);
+	if (file != NULL) {
+		if (this->model.create(file, 0, 0)) {
+			return true;
+		}
+		Ns_3dModelSetMaterialFlag(this->model.model, true, 0x80);
+		Ns_3dModelSetMaterialFlag(this->model.model, true, 0x400);
+	}
+	return false;
+}
+
+Unk_ov010_020e415c::~Unk_ov010_020e415c()
+{
+}
+
+extern s16 data_ov010_02121878[];
+extern s32 data_ov010_02121884[];
+extern Unk_ov010_020e2a10::Func data_ov010_0212677c;
+extern "C" void func_ov010_020e3908(Unk_ov010_020e2a10 *, Unk_ov010_020e2a10::Func);
+
+extern "C" void func_ov010_020e2d4c(Unk_ov010_020e2a10 *self)
+{
+	self->_04c.y = data_ov010_02121878[self->_085];
+	self->_02c.x = data_ov010_02121884[self->_085];
+	self->_02c.y = -0x1800;
+	self->_02c.z = 0;
+	self->_070 = -0x700;
+	self->_074 = -0x4000;
+	func_ov010_020e3908(self, data_ov010_0212677c);
+}
+
+extern "C" void func_0200b3f4(void *, s32, s32, u8, u8, u32, Vec2_32 *, u16, s16 *, u32);
+
+extern "C" void func_ov010_020e4ef8(Unk_ov010_020e415c *self)
+{
+	s16 offset[2];
+	offset[0] = 0;
+	offset[1] = 0;
+	Vec2_32 scale(0x1000, 0x1000);
+	func_0200b3f4((u8 *)self + 0x14, self->_02c.x, self->_02c.y + 0x4000, self->_0b0, 0, 3, &scale, 0, offset, 0);
+}
+
+extern "C" void func_ov010_020e6a40(void *object)
+{
+	Unk_ov010_02126a64 *self = (Unk_ov010_02126a64 *)object;
+	s8 i = 0;
+	Unk_ov010_02126a84 **entry = self->_1684;
+	for (; i < 5; i++, entry++) {
+		if (*entry != NULL) {
+			delete *entry;
+			*entry = NULL;
+		}
+	}
+	self->_1698->destroy();
+	self->_1698 = NULL;
+}
+
+Unk_ov010_02126a64::Unk_ov010_02126a64()
+{
+	data_ov010_0212a680 = (s32)this;
+	for (s32 i = 0; i < 5; i++) {
+		this->_1684[i] = NULL;
+	}
+	this->_1698 = NULL;
+}
+
+extern "C" BOOL func_020433c8(u8 *);
+
+extern "C" void func_ov010_020e4de8(Unk_ov010_020e415c *self)
+{
+	if (self->_0ad == 0) {
+		self->_0ad++;
+		self->_0a0 = 0;
+		self->_0ae = 2;
+	} else if (self->_0ad != -1) {
+		if (func_020433c8(&self->_0ae)) {
+			return;
+		}
+		self->_0a0++;
+		if (self->_0a0 <= self->_0a2) {
+			self->_0ae = 2;
+		} else {
+			self->_0a0 = self->_0a2;
+			func_ov010_020e64f0(self->_0aa);
+		}
+	}
+}
+
+Unk_ov010_02126a0c::Unk_ov010_02126a0c()
+{
+	data_ov010_0212a420 = (s32)this;
+	this->_3aa4 = 0;
+	for (s8 i = 0; i < 32; i++) {
+		this->_0004[i]._0aa = i;
+	}
 }

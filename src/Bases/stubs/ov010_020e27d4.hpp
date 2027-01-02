@@ -26,6 +26,7 @@ public:
 	u8 _085; // 0x085
 	u8 _pad_086[0x6];
 
+	Unk_ov010_020e2a10();
 	virtual ~Unk_ov010_020e2a10();
 	void func_ov010_020e2a10();
 	void func_ov010_020e33c8(s32, s32);
@@ -36,19 +37,16 @@ public:
 };
 NTR_SIZE_GUARD(Unk_ov010_020e2a10, 0x8c);
 
-struct Unk_ov010_020e415c_b4 {
-	u8 _pad_00[0x1];
+struct Unk_ov010_020e64dc {
+	u8 _00; // 0x00
 	u8 _01; // 0x01
-	u8 _pad_02[0x6];
-	s32 _08; // 0x08
-	s32 _0c; // 0x0c
-	s32 _10; // 0x10
-	u8 _pad_14[0x4];
-	s32 _18; // 0x18
-	s32 _1c; // 0x1c
-	s32 _20; // 0x20
+	u8 _pad_02[0x2];
+	Vec3_32 _04; // 0x04
+	Vec3_32 _14; // 0x14
+
+	Unk_ov010_020e64dc();
+	~Unk_ov010_020e64dc();
 };
-NTR_SIZE_GUARD(Unk_ov010_020e415c_b4, 0x24);
 
 class Unk_ov010_020e415c {
 public:
@@ -56,17 +54,12 @@ public:
 
 	Func _004; // 0x004
 	Func _00c; // 0x00c
-	u8 _pad_014[0x1c];
-	s32 _030; // 0x030
-	s32 _034; // 0x034
-	s32 _038; // 0x038
-	u8 _pad_03c[0x4];
-	s32 _040; // 0x040
-	s32 _044; // 0x044
-	s32 _048; // 0x048
-	u8 _pad_04c[0x8];
-	s32 _054; // 0x054
-	u8 _pad_058[0x20];
+	u8 _pad_014[0x18];
+	Vec3_32 _02c; // 0x02c
+	Vec3_32 _03c; // 0x03c
+	Vec3_32 _04c; // 0x04c
+	Vec3_32 _05c; // 0x05c
+	Vec3_16 _06c; // 0x06c
 	s32 _078; // 0x078
 	u8 _pad_07c[0x24];
 	s16 _0a0; // 0x0a0
@@ -79,10 +72,12 @@ public:
 	s8 _0ac; // 0x0ac
 	s8 _0ad; // 0x0ad
 	u8 _0ae; // 0x0ae
-	u8 _pad_0af[0x5];
-	Unk_ov010_020e415c_b4 _0b4[4]; // 0x0b4
-	u8 _pad_144[0x90];
+	u8 _pad_0af[0x1];
+	s32 _0b0; // 0x0b0
+	Unk_ov010_020e64dc _0b4[4]; // 0x0b4
+	Unk_ov010_020e64dc _144[4]; // 0x144
 
+	Unk_ov010_020e415c();
 	virtual ~Unk_ov010_020e415c();
 	void func_ov010_020e4a6c();
 	void func_ov010_020e4d7c();
@@ -163,6 +158,7 @@ public:
 
 	Unk_ov010_02126aac();
 	virtual ~Unk_ov010_02126aac();
+	virtual bool func_08();
 };
 
 class Unk_ov010_02126ad4 : public Unk_ov010_02126a84 {
@@ -171,6 +167,7 @@ public:
 
 	Unk_ov010_02126ad4();
 	virtual ~Unk_ov010_02126ad4();
+	virtual bool func_08();
 };
 
 class Unk_ov010_02126afc : public Unk_ov010_02126a84 {
@@ -187,6 +184,7 @@ public:
 
 	Unk_ov010_02126b24();
 	virtual ~Unk_ov010_02126b24();
+	virtual bool func_08();
 };
 
 class Unk_ov010_02126b4c : public Unk_ov010_02126a84 {
@@ -197,19 +195,11 @@ public:
 	virtual ~Unk_ov010_02126b4c();
 };
 
-struct Unk_ov010_020e64dc {
-	u32 _00; // 0x00
-	Vec3_32 _04; // 0x04
-	Vec3_32 _14; // 0x14
-
-	Unk_ov010_020e64dc();
-	~Unk_ov010_020e64dc();
-};
-
 class Unk_ov010_0212679c {
 public:
 	Unk_ov010_020e2a10 _004[16]; // 0x004
 
+	Unk_ov010_0212679c();
 	virtual ~Unk_ov010_0212679c();
 };
 NTR_SIZE_GUARD(Unk_ov010_0212679c, 0x8c4);
@@ -220,6 +210,7 @@ public:
 	s8 _3a84[32]; // 0x3a84
 	s8 _3aa4; // 0x3aa4
 
+	Unk_ov010_02126a0c();
 	virtual ~Unk_ov010_02126a0c();
 };
 
@@ -227,6 +218,8 @@ class Unk_ov010_02126a64 {
 public:
 	Unk_ov010_020e69f4 _0004[32]; // 0x0004
 	Unk_ov010_02126a84 *_1684[5]; // 0x1684
+	Heap *_1698; // 0x1698
 
+	Unk_ov010_02126a64();
 	virtual ~Unk_ov010_02126a64();
 };

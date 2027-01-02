@@ -2832,19 +2832,19 @@ from:0x020e6330 kind:load to:0x02039200 add:0x8 module:main
 from:0x020e6354 kind:arm_call to:0x0207ff4c module:autoload(2)
 from:0x020e6368 kind:arm_call to:0x0207ff4c module:autoload(2)
 from:0x020e638c kind:arm_call to:0x0204c0b8 module:autoload(2)
-from:0x020e6398 kind:load to:0x02126a2c module:overlay(10)
+from:0x020e6398 kind:load to:0x02126a24 add:0x8 module:overlay(10)
 from:0x020e639c kind:load to:0x020e6320 module:overlay(10)
 from:0x020e63a0 kind:load to:0x020391f0 add:0x8 module:main
 from:0x020e63a4 kind:load to:0x02039200 add:0x8 module:main
 from:0x020e63c8 kind:arm_call to:0x0207ff4c module:autoload(2)
 from:0x020e63dc kind:arm_call to:0x0207ff4c module:autoload(2)
-from:0x020e6404 kind:load to:0x02126a2c module:overlay(10)
+from:0x020e6404 kind:load to:0x02126a24 add:0x8 module:overlay(10)
 from:0x020e6408 kind:load to:0x020e6320 module:overlay(10)
 from:0x020e640c kind:load to:0x020391f0 add:0x8 module:main
 from:0x020e6410 kind:load to:0x02039200 add:0x8 module:main
 from:0x020e645c kind:arm_call to:0x02080050 module:autoload(2)
 from:0x020e6478 kind:arm_call to:0x02080050 module:autoload(2)
-from:0x020e64c4 kind:load to:0x02126a2c module:overlay(10)
+from:0x020e64c4 kind:load to:0x02126a24 add:0x8 module:overlay(10)
 from:0x020e64c8 kind:load to:0x02039200 add:0x8 module:main
 from:0x020e64cc kind:load to:0x020391f0 add:0x8 module:main
 from:0x020e64d0 kind:load to:0x020e6320 module:overlay(10)
