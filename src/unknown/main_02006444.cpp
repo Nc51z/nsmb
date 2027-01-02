@@ -202,6 +202,14 @@ void func_020071d0();
 void func_02007168();
 void func_0200738c();
 void resetWindows();
+void func_020072b4();
+}
+
+class Mat2x2;
+class Mat4x4;
+
+namespace G3D {
+void initialize();
 }
 
 namespace Nitro {
@@ -212,6 +220,11 @@ void Graphics_ResetOAM();
 s32 Graphics_Step();
 void Terminate();
 void func_01ff9010();
+void func_02062530();
+void func_020625d8(s32, s32, s32, s32, s32);
+void func_020627c4();
+void func_02062c60(s32, s32, s32, s32, s32, s32, s32, s32, Mat4x4 *);
+void func_0206232c(void *, const Mat2x2 *, s32, s32, s32, s32);
 void func_02056ac4(s32);
 void func_02062608(s32);
 void func_02063230();
@@ -2098,4 +2111,160 @@ extern "C" Vec2_32 func_0200b2ac(s32 x, s32 y, s16 angle)
 	result.x = fixedMul(x, cos) - fixedMul(y, sin);
 	result.y = fixedMul(x, sin) + fixedMul(y, cos);
 	return result;
+}
+
+extern u32 data_02085a74;
+extern u32 data_02085a78;
+
+void GFX::func_020072b4()
+{
+	G3D::initialize();
+	Nitro::func_01ff9010();
+	Nitro::func_02062530();
+	Nitro::func_020627c4();
+	*(volatile u16 *)0x4000060 = ((*(volatile u16 *)0x4000060) & ~0x3000) | 8;
+	Nitro::func_020625d8(0, 0, 0x7fff, 0x3f, 0);
+	*(volatile s32 *)0x4000580 = 0xbfff0000;
+	Nitro::func_02062c60(0x60000, -0x60000, -0x80000, 0x80000, 0x1000, 0x3e8000, 0x1000, 1, 0);
+	*(volatile s32 *)0x400044c = 0;
+	u32 high = data_02085a78;
+	*(volatile s32 *)0x4000540 = (high << 1) | data_02085a74;
+}
+
+extern s16 data_02085bc4[];
+extern s16 data_02085bcc[];
+extern s32 data_02085bc0;
+extern s32 data_02085bd4[];
+extern s32 data_02085be4[];
+extern s32 data_02085bf4[];
+extern s32 data_02085c04[];
+extern s32 data_02085c14[];
+
+void GFX::func_0200738c()
+{
+	if ((data_02085bc0 & 3) == 1) {
+		*(volatile s32 *)0x4000010 = (0x1ff & ((data_02085bf4[0] + data_02085c04[0]) >> 12)) | (0x1ff0000 & (((data_02085be4[0] + data_02085c14[0]) >> 12) << 16));
+	}
+	if ((data_02085bc0 & 0xc) == 4) {
+		*(volatile s32 *)0x4000014 = (0x1ff & ((data_02085bf4[1] + data_02085c04[1]) >> 12)) | (0x1ff0000 & (((data_02085be4[1] + data_02085c14[1]) >> 12) << 16));
+	}
+	s32 bg2 = data_02085bc0 & 0x30;
+	if (bg2 == 0x10) {
+		*(volatile s32 *)0x4000018 = (0x1ff & ((data_02085bf4[2] + data_02085c04[2]) >> 12)) | (0x1ff0000 & (((data_02085be4[2] + data_02085c14[2]) >> 12) << 16));
+	} else if (bg2 == 0x20) {
+		s32 x = (data_02085bf4[2] + data_02085c04[2]) >> 12;
+		Nitro::func_0206232c((void *)0x4000020, (Mat2x2 *)data_02085bd4[2], data_02085bcc[2], data_02085bc4[2], x, (data_02085be4[2] + data_02085c14[2]) >> 12);
+	}
+	s32 bg3 = data_02085bc0 & 0xc0;
+	if (bg3 == 0x40) {
+		*(volatile s32 *)0x400001c = (0x1ff & ((data_02085bf4[3] + data_02085c04[3]) >> 12)) | (0x1ff0000 & (((data_02085be4[3] + data_02085c14[3]) >> 12) << 16));
+		return;
+	}
+	if (bg3 == 0x80) {
+		s32 x = (data_02085bf4[3] + data_02085c04[3]) >> 12;
+		Nitro::func_0206232c((void *)0x4000030, (Mat2x2 *)data_02085bd4[3], data_02085bcc[3], data_02085bc4[3], x, (data_02085be4[3] + data_02085c14[3]) >> 12);
+		return;
+	}
+}
+
+extern "C" void *func_0200869c(u32 file)
+{
+	s32 buffer;
+	s32 fileID = FS::calcFileID(file);
+	s32 cached = func_02008f50(fileID);
+	if (cached != 0) {
+		s32 size = FS::getDecompressedSize((void *)cached);
+		buffer = func_02044a6c(size);
+		Nitro::func_02067258((void *)cached, (void *)buffer);
+		func_02008ff4();
+		func_0200765c(buffer, size);
+	} else {
+		FSFileData data;
+		func_02008e54(&data, fileID);
+		s32 size = data.bottom - data.top;
+		s32 source = func_02044a8c(size, -4);
+		func_02007684(source, size);
+		s32 read = func_020085ac((s32)&data, source, size);
+		if (read != size) {
+			return 0;
+		}
+		s32 fullSize = FS::getDecompressedSize((void *)source);
+		buffer = func_02044a6c(fullSize);
+		Nitro::func_02067258((void *)source, (void *)buffer);
+		func_02044a50(source);
+		Nitro::func_0206a3e0(&data);
+		func_02008ff4();
+		func_0200765c(buffer, fullSize);
+	}
+	return (void *)buffer;
+}
+
+extern "C" void func_0201df50();
+extern "C" void func_0201df90(s32, s32, s32);
+extern "C" void func_02020164(s8, s32);
+extern "C" void func_0202018c(s8, s32);
+extern "C" void func_02020444(s32, s32);
+extern "C" void func_020204d0(s32, s32);
+extern "C" void func_02044308(void *, s32);
+// func_0202047c(u8, s32) : appelee ici avec un s32 non masque
+extern "C" void _Z13func_0202047chl(s32, s32);
+extern u8 data_02085a08;
+extern u8 data_02085a5c;
+extern u8 data_02085a64;
+extern u8 data_0208b08c[];
+extern u8 data_0208b098[];
+extern s32 data_02085a94;
+
+extern "C" void func_02006b64()
+{
+	data_02085a5c = 1;
+	data_02085a64 = 0;
+	func_0201df50();
+	func_02006918();
+	s32 i = 0;
+	while (i < 2) {
+		func_020204d0(i, 0);
+		_Z13func_0202047chl(i, 0);
+		func_02020444(i, 0);
+		func_0202018c(i, 0);
+		func_02020164(i, 0);
+		data_0208b098[i] = 0;
+		func_0201df90(i, 0, 0);
+		data_0208b08c[i] = 0;
+		i++;
+	}
+	data_02085a94 = -1;
+	func_02044308(data_02085a70, 1);
+	data_02085a08 = data_02085a54 = 0;
+}
+
+s32 func_020202a0();
+extern "C" s32 func_0200b000(Vec3_32 *, FxRect *, s32, s32);
+extern "C" s32 func_0200b104(Vec3_32 *, FxRect *, s32, s32);
+extern u32 data_02085a7c;
+
+u32 func_0200aed8(Vec3_32 *position, FxRect *rect, u8 player)
+{
+	Vec3_32 *pos = position;
+	FxRect *bounds = rect;
+	s32 index = player;
+	if (func_020202a0() < 2) {
+		if ((u8)(data_0208b168->_002 & 0x20) != 0) {
+			return func_0200b104(pos, bounds, (s8)data_02085a7c, index);
+		}
+		return func_0200b000(pos, bounds, (s8)data_02085a7c, index);
+	}
+	s32 first;
+	s32 second;
+	if ((u8)(data_0208b168->_002 & 0x20) != 0) {
+		first = func_0200b104(pos, bounds, 0, index);
+		second = func_0200b104(pos, bounds, 1, index);
+	} else {
+		first = func_0200b000(pos, bounds, 0, index);
+		second = func_0200b000(pos, bounds, 1, index);
+	}
+	if (first != 0 && second != 0) {
+		return 1;
+	}
+	return 0;
 }
