@@ -154,7 +154,23 @@ typedef void (Unk_State379::*Unk_State379Func)();
 extern Unk_State379Func data_ov129_021199a4;
 bool func_0204354c(s16 *, s16, s16);
 extern "C" bool func_ov129_020d937c(void *);
+extern "C" s32 func_02043d5c(void *, void *, s32);
+extern u8 *data_02088854;
 extern "C" void func_ov129_020da54c(void *);
+
+extern "C" bool func_ov129_020d937c(void *a0)
+{
+	u8 *self = (u8 *)a0;
+	bool result = true;
+	for (s32 i = 0; i < 4; i++) {
+		if (data_02088854[i] & 2) {
+			if (func_02043d5c(self + i * 0x90 + 0x74, self + i * 0x90 + 0x80, *(s32 *)(self + i * 0x90 + 0x8c)) == 0) {
+				result = false;
+			}
+		}
+	}
+	return result;
+}
 
 extern "C" Vec2_32 func_ov129_020d9688(u8 *self)
 {
@@ -179,6 +195,17 @@ extern "C" void func_ov129_020da6fc(u8 *self)
 {
 	if (func_ov129_020d937c(self + 0x17c4)) {
 		func_ov129_020da54c(self);
+	}
+}
+
+extern "C" bool func_ov129_020d947c(void *, void *, void *);
+
+extern "C" void func_ov129_020da82c(u8 *self)
+{
+	if (func_0204354c((s16 *)(self + 0x1a1a), 0, 1)) {
+		if (func_ov129_020d947c(self + 0x17c4, self + 0x1a1c, self + 0x1a1e)) {
+			func_ov129_020da810(self);
+		}
 	}
 }
 
@@ -261,7 +288,7 @@ extern "C" void func_ov129_020db294(u8 *self)
 {
 	if (((Object379_View *)self)->state == 1) {
 		func_ov129_020bcaf0(self + 0x129c, self[0xbc]);
-		((Object379_View *)self)->state = 0;
+		*(u16 *)(self + 0x1a1a) = 0;
 		return;
 	}
 	bool negative = *(s32 *)(self + 0x129c) < 0;
