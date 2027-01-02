@@ -1,4 +1,5 @@
 #include "VsIntroScene.hpp"
+#include "../../Scenes/StageScene.hpp"
 
 void *VsIntroScene::create()
 {
@@ -11,6 +12,16 @@ VsIntroScene::VsIntroScene()
 
 // 0x0215b5c0
 ObjectProfile Object15_Profile = { VsIntroScene::create, 15, 22 };
+
+extern Fader GlobalFader;
+extern u8 data_02085e30[];
+extern u8 data_ov052_0215c898;
+extern u8 data_ov052_0215c890;
+extern "C" void func_02009d30(void *, s32);
+extern "C" void func_0200e7b8(s32);
+extern "C" void func_0201dfe8();
+extern "C" void func_0200dee0(u32, u32);
+extern "C" void func_02011d60(u32);
 
 struct Unk_02152840 {
 	u8 _pad_000[0x8];
@@ -39,6 +50,23 @@ extern "C" s32 func_ov052_02152840(void *a0)
 		func_020131fc(3, p->_008);
 	}
 	return 1;
+}
+
+extern "C" s32 func_ov052_02152978()
+{
+	func_02009d30(data_02085e30, 0x80);
+	GlobalFader.func_02007bfc();
+	func_0200e7b8(0);
+	func_0201dfe8();
+	return 1;
+}
+
+extern "C" void func_ov052_02152c7c(StageScene *self)
+{
+	self->func_ov000_020a2eec();
+	func_0200dee0(*(u32 *)((u8 *)&data_0208b168 + 0x34), 0);
+	func_02009d30(data_02085e30, 0x80);
+	func_02011d60(0x100);
 }
 
 extern u8 data_020887f0;
@@ -76,6 +104,18 @@ extern "C" void func_ov052_02153760()
 	Nitro::func_02066f28((void *)0x5000460, (void *)0x5000440, 0x20);
 }
 
+struct Unk_02153a1c {
+	u8 _pad_000[0x64];
+	u8 _064; // 0x064
+};
+
+extern "C" void func_ov052_02153a1c(Unk_02153a1c *self)
+{
+	data_ov052_0215c898 |= 1 << data_ov052_0215c890;
+	self->_064 = 8;
+	GlobalFader.func_02007bb4();
+}
+
 struct Unk_021539c8 {
 	u8 _pad_000[0x130];
 	s32 _130; // 0x130
@@ -87,7 +127,6 @@ struct Unk_021539c8 {
 
 extern u16 data_ov052_0215aef4[];
 extern u16 data_ov052_0215af00[];
-extern u8 data_ov052_0215c890;
 extern "C" void func_ov052_021539c8(void *);
 
 extern "C" void func_ov052_021539c8(void *a0)
@@ -107,7 +146,6 @@ extern "C" s32 func_ov052_02153a64()
 }
 
 extern u8 data_ov052_0215aeec[];
-extern u8 data_ov052_0215c890;
 extern "C" s32 func_ov052_02153a80();
 
 extern "C" s32 func_ov052_02153a80()
