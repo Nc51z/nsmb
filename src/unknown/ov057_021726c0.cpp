@@ -24,3 +24,10 @@ extern "C" void func_ov057_021727e0()
 {
 	FS::Cache::loadFile(0x5fe, 0);
 }
+
+extern "C" void func_ov010_020f5f90(void *, void *, u32, u32, u32);
+
+extern "C" void func_ov057_0217278c(void *a0)
+{
+	func_ov010_020f5f90(a0, (u8 *)a0 + 8, 0, 0, 0);
+}

@@ -198,3 +198,31 @@ s32 Wifi::func_02001198(void *a0)
 	data_02088854->_000 |= 2;
 	return 1;
 }
+
+namespace Wifi {
+s32 func_02001050(s32);
+}
+
+extern "C" s32 func_02046210();
+extern "C" u8 *func_020463ec();
+
+struct WifiEntry {
+	u8 _000[0x4c0];
+};
+
+s32 Wifi::func_02001050(s32 a0)
+{
+	u8 *value = (u8 *)func_0200f2c8((u8)a0);
+	if (value != 0) {
+		u8 *entry;
+		if (func_02046210() == 0) {
+			entry = value + 0x50;
+		} else {
+			entry = (u8 *)&((WifiEntry *)func_020463ec())[a0] + 0x220;
+		}
+		if (entry[1] != 0) {
+			return (s32)entry;
+		}
+	}
+	return 0;
+}
