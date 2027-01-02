@@ -477,10 +477,9 @@ void Object369::func_ov129_020f3fd8()
 void Object369::func_ov129_020f4d54()
 {
 	this->_2074 = 0;
-	u32 *score = (u32 *)((u8 *)this + 0x64);
-	*score = 0;
-	if (*score > 0x270e) {
-		*score = 0x270e;
+	*(u32 *)((u8 *)this + 0x64) = 0;
+	if (*(u32 *)((u8 *)this + 0x64) > 0x270e) {
+		*(u32 *)((u8 *)this + 0x64) = 0x270e;
 	}
 }
 

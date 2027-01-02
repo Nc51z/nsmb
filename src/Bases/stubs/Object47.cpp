@@ -461,9 +461,15 @@ void *Object47::create()
 	return new Object47();
 }
 
+class Object48 : public Object47 {
+public:
+	inline Object48() {}
+	inline ~Object48() {}
+};
+
 void *Object47::create2()
 {
-	return new Object47();
+	return new Object48();
 }
 
 bool (Object47::*data_ov100_021899c8)() = &Object47::func_ov100_0218871c;
