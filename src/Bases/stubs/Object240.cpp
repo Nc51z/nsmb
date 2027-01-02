@@ -4,12 +4,126 @@
 
 extern "C" bool func_01fff93c(void *, u32);
 extern "C" void func_0201e808(u32);
-extern "C" bool func_ov010_020cee6c(void *);
-extern "C" bool func_ov010_020ceec8(void *);
-extern "C" bool func_ov010_020cefd0(void *);
-extern "C" void func_ov010_020cf194();
+extern "C" void func_ov010_020cee6c(void *);
+extern "C" void func_ov010_020ceec8(void *);
+extern "C" void func_ov010_020cefd0(void *);
+extern "C" void func_ov010_020cf194(Unk_ov010_02124048 *, Actor *);
 extern "C" void func_ov010_020cf290();
 void func_02012290(u32, Vec3_32 *);
+Unk_ov010_020cee34::~Unk_ov010_020cee34()
+{
+}
+
+Unk_ov010_020cee34::Unk_ov010_020cee34()
+{
+}
+
+extern "C" void func_ov010_020cee6c(void *object)
+{
+	Unk_ov010_02124048 *self = (Unk_ov010_02124048 *)object;
+	self->_3f4.set(0x1000);
+	self->_40b = 0;
+	self->_40c = 0;
+	self->_405[0] = -1;
+	self->_405[1] = -1;
+	self->_407[0] = -1;
+	self->_407[1] = -1;
+	self->_409[0] = -1;
+	self->_409[1] = -1;
+	self->_40d[0] = -1;
+	self->_40d[1] = -1;
+	self->_40f[0] = 0;
+	self->_40f[1] = 0;
+	self->_412 = 0;
+	self->_404 = 0;
+	self->_411 = 0;
+	self->_413 = 0;
+	self->_418 = 0;
+}
+
+extern "C" void func_ov010_020cef38(void *, s32);
+extern "C" void func_ov010_020cf040(void *, s32);
+
+extern "C" void func_ov010_020ceec8(void *object)
+{
+	Unk_ov010_02124048 *self = (Unk_ov010_02124048 *)object;
+	if (self->velocity.y <= 0) {
+		return;
+	}
+	if (self->_418 != 0) {
+		return;
+	}
+	if (self->_40b == 0 && self->_405[0] != -1) {
+		func_ov010_020cef38(self, self->_405[0]);
+	}
+	if (self->_40c == 0 && self->_405[1] != -1) {
+		func_ov010_020cef38(self, self->_405[1]);
+	}
+}
+
+extern "C" void func_ov010_020cefd0(void *object)
+{
+	Unk_ov010_02124048 *self = (Unk_ov010_02124048 *)object;
+	if (self->velocity.y <= 0) {
+		return;
+	}
+	if (self->_418 != 0) {
+		return;
+	}
+	if (self->_40b == 0 && self->_405[0] != -1) {
+		func_ov010_020cf040(self, self->_405[0]);
+	}
+	if (self->_40c == 0 && self->_405[1] != -1) {
+		func_ov010_020cf040(self, self->_405[1]);
+	}
+}
+
+static inline BOOL IsPlayer240(Actor *actor)
+{
+	return actor->actorType == 1;
+}
+
+extern "C" void func_ov010_020cf194(Unk_ov010_02124048 *self, Actor *other)
+{
+	if (!IsPlayer240(other)) {
+		return;
+	}
+	s8 state = ((s8 *)other)[0x7ac];
+	s8 player = other->linked_player;
+	if (state == 3) {
+		if ((u8)(Stage::actorFreezeFlag & 0x24) != 0) {
+			self->_411 = 0;
+		} else {
+			self->_40d[player] = player;
+			self->_40f[player] = 2;
+			self->_411 = 1;
+		}
+	}
+	self->_407[player] = player;
+	self->_413 = 1;
+}
+
+extern "C" void func_ov010_020cf210(Unk_ov010_02124048 *self, Actor *other)
+{
+	if (!IsPlayer240(other)) {
+		return;
+	}
+	s8 state = ((s8 *)other)[0x7ac];
+	s8 player = other->linked_player;
+	if (state == 3) {
+		if ((u8)(Stage::actorFreezeFlag & 0x24) != 0) {
+			self->_411 = 0;
+		} else {
+			self->_40d[player] = player;
+			self->_40f[player] = 2;
+			self->_411 = 1;
+		}
+	}
+	self->_407[player] = player;
+	self->_412 = 1;
+	self->_413 = 1;
+}
+
 extern u8 data_ov000_020cac8c;
 extern s32 data_ov010_02121408[];
 extern s32 data_ov010_02121410[];
