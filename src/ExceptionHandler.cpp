@@ -58,6 +58,7 @@ namespace Nitro {
 	u32 func_02063ed8();
 	u32 func_02064f6c(DebugThread *);
 	u32 func_0206621c();
+	void func_02066edc(u32, void *, u32);
 	void func_020643d4(char *, u32, const char *, va_list_t);
 }
 
@@ -253,6 +254,13 @@ void showExceptionHandler()
 		func_02006370(&text, screen + 0x80, "StkErr%u:%u:%x", overflow, thread->id, thread->_98);
 	}
 }
+
+#pragma thumb on
+void func_02005ea8(u32 value, void *dest, u32 size)
+{
+	Nitro::func_02066edc(value, dest, size);
+}
+#pragma thumb off
 
 void func_02005e68()
 {

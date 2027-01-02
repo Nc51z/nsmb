@@ -1,9 +1,9 @@
 from:0x0212b178 kind:arm_call to:0x0204c0b8 module:autoload(2)
-from:0x0212b184 kind:load to:0x0212f724 module:overlay(11)
+from:0x0212b184 kind:load to:0x0212f71c add:0x8 module:overlay(11)
 from:0x0212b188 kind:load to:0x02039200 add:0x8 module:main
-from:0x0212b1a0 kind:load to:0x0212f724 module:overlay(11)
+from:0x0212b1a0 kind:load to:0x0212f71c add:0x8 module:overlay(11)
 from:0x0212b1a4 kind:load to:0x02039200 add:0x8 module:main
-from:0x0212b1cc kind:load to:0x0212f724 module:overlay(11)
+from:0x0212b1cc kind:load to:0x0212f71c add:0x8 module:overlay(11)
 from:0x0212b1d0 kind:load to:0x02039200 add:0x8 module:main
 from:0x0212b2b0 kind:arm_call to:0x020a0b5c module:overlay(0)
 from:0x0212b2dc kind:arm_call to:0x020204e0 module:main

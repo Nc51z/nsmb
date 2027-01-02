@@ -4,6 +4,14 @@
 class Unknown {
 	Vec3_32 aaa;
 
-	inline Unknown();
-	virtual inline ~Unknown() {};
+	Unknown();
+	virtual ~Unknown();
 };
+
+Unknown::~Unknown()
+{
+}
+
+Unknown::Unknown() : aaa(0)
+{
+}
