@@ -1181,6 +1181,200 @@ extern "C" void func_ov010_020f1260(Unk_020f0e10 *path)
 	path->_024 = data_ov010_0212700c;
 }
 
+namespace Nitro {
+u16 Math_func_01ffcedc(s32, s32);
+}
+
+extern "C" s32 func_ov010_020f3f30(Unk_020f0e10 *, s32, Vec2_32, Vec2_32);
+extern "C" s32 func_ov010_020f3fc0(Unk_020f0e10 *, s32, Vec2_32, Vec2_32, s32 *);
+extern "C" s32 func_ov010_020f40d0(Unk_020f0e10 *, s32, s32, Vec2_32, Vec2_32, Vec2_32 *);
+extern "C" void func_ov010_020f4370(void *);
+
+// Makes both segment ends relative to the tile origin
+static inline void _RelativeTo(const Vec2_32 *origin, Vec2_32 *start, Vec2_32 *end)
+{
+	start->x -= origin->x;
+	start->y -= origin->y;
+	end->x -= origin->x;
+	end->y -= origin->y;
+}
+
+extern "C" s32 func_ov010_020f2e8c(Unk_020f0e10 *path, Vec2_32 *origin, Vec2_32 *start, Vec2_32 *end)
+{
+	origin->x += 0x8000;
+	origin->y -= 0x8000;
+	_RelativeTo(origin, end, start);
+	s32 result = func_ov010_020f3f30(path, 0x40000, *start, *end);
+	if (result != 0) {
+		path->angle = Nitro::Math_func_01ffcedc(end->y, end->x);
+		origin->x -= 0x8000;
+		path->_038.x = origin->x;
+		path->_038.y = origin->y;
+		func_ov010_020f0d40(path);
+	}
+	return result;
+}
+
+extern "C" s32 func_ov010_020f31c0(Unk_020f0e10 *path, Vec2_32 *origin, Vec2_32 *start, Vec2_32 *end)
+{
+	origin->y -= 0x10000;
+	_RelativeTo(origin, start, end);
+	Vec2_32 hit;
+	s32 result = func_ov010_020f40d0(path, 0x2000, 0x8000, *start, *end, &hit);
+	if (result != 0) {
+		hit.x += origin->x;
+		hit.y += origin->y;
+		hit.y = origin->y;
+		path->_038.x = hit.x;
+		path->_038.y = hit.y;
+		func_ov010_020f0ed8(path);
+	}
+	return result;
+}
+
+extern "C" s32 func_ov010_020f3524(Unk_020f0e10 *path, Vec2_32 *origin, Vec2_32 *start, Vec2_32 *end)
+{
+	_RelativeTo(origin, start, end);
+	Vec2_32 hit;
+	s32 result = func_ov010_020f40d0(path, -0x800, 0x10000, *start, *end, &hit);
+	if (result != 0) {
+		hit.x += origin->x;
+		hit.y += origin->y;
+		hit.y = origin->y;
+		hit.y -= 0x10000;
+		path->_038.x = hit.x;
+		path->_038.y = hit.y;
+		func_ov010_020f0fd4(path);
+	}
+	return result;
+}
+
+extern "C" s32 func_ov010_020f3638(Unk_020f0e10 *path, Vec2_32 *origin, Vec2_32 *start, Vec2_32 *end)
+{
+	origin->y -= 0x8000;
+	_RelativeTo(origin, start, end);
+	Vec2_32 hit;
+	s32 result = func_ov010_020f40d0(path, 0x800, 0x10000, *start, *end, &hit);
+	if (result != 0) {
+		hit.x += origin->x;
+		hit.y += origin->y;
+		hit.y = origin->y;
+		path->_038.x = hit.x;
+		path->_038.y = hit.y;
+		func_ov010_020f1024(path);
+	}
+	return result;
+}
+
+extern "C" s32 func_ov010_020f374c(Unk_020f0e10 *path, Vec2_32 *origin, Vec2_32 *start, Vec2_32 *end)
+{
+	origin->y -= 0x10000;
+	_RelativeTo(origin, start, end);
+	Vec2_32 hit;
+	s32 result = func_ov010_020f40d0(path, 0x800, 0x10000, *start, *end, &hit);
+	if (result != 0) {
+		hit.x += origin->x;
+		hit.y += origin->y;
+		hit.y = origin->y;
+		path->_038.x = hit.x;
+		path->_038.y = hit.y;
+		func_ov010_020f1074(path);
+	}
+	return result;
+}
+
+extern "C" s32 func_ov010_020f3860(Unk_020f0e10 *path, Vec2_32 *origin, Vec2_32 *start, Vec2_32 *end)
+{
+	origin->x += 0x10000;
+	origin->y -= 0x10000;
+	_RelativeTo(origin, start, end);
+	Vec2_32 hit;
+	s32 result = func_ov010_020f3fc0(path, 0x10000, *start, *end, &hit.y);
+	if (result != 0) {
+		hit.x = origin->x;
+		hit.y += origin->y;
+		path->_038.x = hit.x;
+		path->_038.y = hit.y;
+		if (path->_02c.y < 0) {
+			if (path->speed > 0) {
+				func_ov010_020f4370(path);
+			}
+		} else if (path->speed < 0) {
+			func_ov010_020f4370(path);
+		}
+		func_ov010_020f10c0(path);
+	}
+	return result;
+}
+
+extern "C" s32 func_ov010_020f39a0(Unk_020f0e10 *path, Vec2_32 *origin, Vec2_32 *start, Vec2_32 *end)
+{
+	origin->y -= 0x10000;
+	_RelativeTo(origin, start, end);
+	Vec2_32 hit;
+	s32 result = func_ov010_020f40d0(path, 0, 0x10000, *start, *end, &hit);
+	if (result != 0) {
+		hit.x += origin->x;
+		hit.y += origin->y;
+		hit.y = origin->y;
+		path->_038.x = hit.x;
+		path->_038.y = hit.y;
+		func_ov010_020f10f8(path);
+	}
+	return result;
+}
+
+extern "C" s32 func_ov010_020f3bf4(Unk_020f0e10 *path, Vec2_32 *origin, Vec2_32 *start, Vec2_32 *end)
+{
+	origin->y -= 0x10000;
+	_RelativeTo(origin, start, end);
+	Vec2_32 hit;
+	s32 result = func_ov010_020f40d0(path, 0, 0x10000, *start, *end, &hit);
+	if (result != 0) {
+		hit.x += origin->x;
+		hit.y += origin->y;
+		hit.y = origin->y;
+		path->_038.x = hit.x;
+		path->_038.y = hit.y;
+		func_ov010_020f1130(path);
+	}
+	return result;
+}
+
+extern "C" s32 func_ov010_020f3d08(Unk_020f0e10 *path, Vec2_32 *origin, Vec2_32 *start, Vec2_32 *end)
+{
+	_RelativeTo(origin, start, end);
+	Vec2_32 hit;
+	s32 result = func_ov010_020f40d0(path, -0x1000, 0x10000, *start, *end, &hit);
+	if (result != 0) {
+		hit.x += origin->x;
+		hit.y += origin->y;
+		hit.y = origin->y;
+		hit.y -= 0x10000;
+		path->_038.x = hit.x;
+		path->_038.y = hit.y;
+		func_ov010_020f11a0(path);
+	}
+	return result;
+}
+
+extern "C" s32 func_ov010_020f3e1c(Unk_020f0e10 *path, Vec2_32 *origin, Vec2_32 *start, Vec2_32 *end)
+{
+	origin->y -= 0x10000;
+	_RelativeTo(origin, start, end);
+	Vec2_32 hit;
+	s32 result = func_ov010_020f40d0(path, 0x1000, 0x10000, *start, *end, &hit);
+	if (result != 0) {
+		hit.x += origin->x;
+		hit.y += origin->y;
+		hit.y = origin->y;
+		path->_038.x = hit.x;
+		path->_038.y = hit.y;
+		func_ov010_020f11f0(path);
+	}
+	return result;
+}
+
 extern "C" void func_ov010_020f4350(Unk_020f0e10 *path)
 {
 	Vec2_32 *point = path->_000;
