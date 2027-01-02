@@ -125,8 +125,8 @@ extern "C" void func_ov034_02142104(Model *model, u32 index, u32 color)
 
 u32 Object96::func_ov034_02142138(UnkSensor_ov034 *sensor)
 {
-	s32 x = this->position.x + sensor->x * data_ov000_020c4ec4[this->direction ^ 1];
-	s32 y = this->position.y + sensor->y;
+	s32 x = this->position.x + data_ov000_020c4ec4[this->direction ^ 1] * sensor->x;
+	s32 y = sensor->y + this->position.y;
 	if (this->direction) {
 		x -= 0x1000;
 	}
