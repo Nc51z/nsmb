@@ -576,3 +576,13 @@ void func_ov054_02161f8c()
 {
 	FS::Cache::loadFile(0x609, false);
 }
+
+extern u8 data_ov054_02171918[];
+extern "C" void __cxa_vec_cleanup(void *, s32, s32, void (*)(void *));
+extern "C" void _ZN7Vec2_32D1Ev(void *);
+
+// Static destructor of an array of 5 Vec2_32
+extern "C" void func_ov054_0216042c()
+{
+	__cxa_vec_cleanup(data_ov054_02171918, 5, 12, _ZN7Vec2_32D1Ev);
+}
