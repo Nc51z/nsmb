@@ -476,7 +476,7 @@ extern "C" s32 func_02010e60(u8 **, u32, void (*)(u32, u32), void *);
 extern "C" s32 func_02011010(s32);
 extern "C" void func_02010fa0(s32, u32);
 extern "C" bool func_0201189c(WifiShitClass *, s32, s32, u32);
-extern "C" void func_02012038(s32, s32, void *, u32, s32);
+extern "C" s32 func_02012038(s32, s32, void *, u32, s32);
 extern "C" s32 func_020128fc();
 extern "C" s32 func_02012d98(s32, s32);
 extern "C" s32 func_02020570(s32);
@@ -2211,4 +2211,75 @@ extern "C" void func_020123d8()
 		func_02011f5c();
 		return;
 	}
+}
+
+class Vec3_32 {
+public:
+	void *vtable; // 0x000
+	s32 x; // 0x004
+	s32 y; // 0x008
+	s32 z; // 0x00c
+};
+
+namespace Game {
+extern s32 cameraY[];
+}
+extern s32 data_02085aa4;
+extern s32 data_02088ba4[];
+extern "C" s32 data_ov000_020cae1c[];
+extern "C" void func_0204e2f8(s32, s32, void *, s32);
+
+extern "C" s32 func_02012038(s32 sound, s32 player, void *position, u32 volume, s32 mode)
+{
+	if (sound == 0x29) {
+		return 0;
+	}
+	Vec3_32 *pos = (Vec3_32 *)position;
+	s32 params[4];
+	if (pos != NULL) {
+		if (pos->z == 0x76543210) {
+			params[0] = pos->x;
+			params[1] = pos->y;
+		} else {
+			s32 mask = data_02085aa4;
+			s32 index;
+			if (mask == -1) {
+				index = data_02085a7c;
+				params[0] = (pos->x - data_ov000_020cae1c[index]) >> 12;
+			} else {
+				index = data_02085a7c;
+				s32 x = pos->x & mask;
+				s32 camera = data_ov000_020cae1c[index];
+				if (camera > x) {
+					x += (mask + 1);
+				}
+				params[0] = (x - camera) >> 12;
+			}
+			params[1] = (-(pos->y + Game::cameraY[index])) >> 12;
+		}
+		s32 screenX = params[0];
+		if (screenX < data_02088ba4[0]) {
+			return 0;
+		}
+		if (screenX > data_02088ba4[1]) {
+			return 0;
+		} else {
+			if (params[1] < data_02088ba4[2]) {
+				return 0;
+			}
+			if (params[1] > data_02088ba4[3]) {
+				return 0;
+			}
+			params[2] = volume;
+			func_0204e2f8(player, sound, params, mode);
+		}
+	} else if (volume != 0x7f) {
+		params[2] = volume;
+		params[0] = 0x80;
+		params[1] = 0x60;
+		func_0204e2f8(player, sound, params, mode);
+	} else {
+		func_0204e2f8(player, sound, NULL, mode);
+	}
+	return 1;
 }
