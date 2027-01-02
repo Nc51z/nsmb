@@ -1,8 +1,9 @@
 #include "Player.hpp"
+#include "../Player/PlayerActor.hpp"
 
 void *Player::create()
 {
-	return new Player();
+	return new PlayerActor();
 }
 
 // 0x02128458
