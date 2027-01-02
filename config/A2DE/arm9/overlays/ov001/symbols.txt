@@ -39,7 +39,7 @@ data_ov001_020ceac4 kind:data(any) addr:0x020ceac4 ambiguous
 data_ov001_020ceac8 kind:data(any) addr:0x020ceac8 ambiguous
 data_ov001_020ceae0 kind:data(any) addr:0x020ceae0 ambiguous
 Object326_Profile kind:data(any) addr:0x020ceb24
-UnknownVtable::ov001_020ceb34 kind:data(any) addr:0x020ceb34
+data_ov001_020ceb34 kind:data(any) addr:0x020ceb34
 _ZTV9Object326 kind:data(any) addr:0x020ceb5c
 data_ov001_020cebc0 kind:bss addr:0x020cebc0
 data_ov001_020cebc4 kind:bss addr:0x020cebc4
