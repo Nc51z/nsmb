@@ -129,3 +129,13 @@ extern "C" s32 func_ov042_02148a68()
 	Object27::loadResources();
 	return 1;
 }
+
+extern Object249::StateFunc data_ov042_02152820;
+
+void Object249::func_ov042_0214894c(u32 arg0, u32 arg1)
+{
+	if (this->_9fc == NULL) {
+		this->func_ov042_02148994(&data_ov042_02152820);
+	}
+	(this->**(StateFunc *)this->_9fc)();
+}

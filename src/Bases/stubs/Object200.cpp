@@ -358,3 +358,18 @@ extern "C" bool func_ov116_0218cb44(void *a0)
 {
 	return ((Texture *)a0)->load((void *)FS::Cache::getFile(0x55b)) != 0;
 }
+
+extern "C" void func_ov010_020f5f90(Texture *, u32 *, u32, u32, u32);
+
+struct Unk_0218c844 {
+	Texture texture; // 0x0
+	u32 params[3][2]; // 0x8
+};
+
+extern "C" void func_ov116_0218c844(void *self)
+{
+	Unk_0218c844 *sprite = (Unk_0218c844 *)self;
+	func_ov010_020f5f90(&sprite->texture, sprite->params[0], 0x10000, 0, 0);
+	func_ov010_020f5f90(&sprite->texture, sprite->params[1], 0, 1, 1);
+	func_ov010_020f5f90(&sprite->texture, sprite->params[2], 0, 2, 2);
+}

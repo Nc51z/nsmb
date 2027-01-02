@@ -6,6 +6,8 @@
 // MainProfileTable slot 249  |  ov042  |  profile @ 0x02151d68
 class Object249 : public Unk_ov042_021490d4 {
 public:
+	typedef bool (Object249::*StateFunc)();
+
 	s32 _a10; // 0xa10
 	s32 _a14; // 0xa14
 	s32 _a18; // 0xa18
@@ -32,6 +34,7 @@ public:
 	bool func_ov042_02147ea0();
 	void func_ov042_02148854();
 	void func_ov042_0214894c(u32, u32);
+	void func_ov042_02148994(StateFunc *state);
 };
 NTR_SIZE_GUARD(Object249, 0xa44);
 

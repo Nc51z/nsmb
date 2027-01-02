@@ -428,7 +428,7 @@ public:
 	Vec3_16 _924; // 0x924
 	Vec3_16 _930; // 0x930
 	Vec3_16 _93c[16]; // 0x93c
-	u8 _pad1[0x4];
+	void *_9fc; // 0x9fc, state
 	Vec3_32 _a00; // 0xa00
 
 	Unk_ov042_021490d4();
