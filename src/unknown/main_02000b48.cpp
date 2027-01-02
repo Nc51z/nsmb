@@ -1,9 +1,21 @@
 #include "../common.hpp"
 
 class MGScene;
+struct Unk_0208b614;
 class MGScene {
 public:
 	void postDestroy(u32);
+	static void func_02024ad0(Unk_0208b614 *);
+	static void func_02024bec(u16, u32, u32);
+};
+
+struct Unk_0208b614 {
+	virtual void vf00();
+	virtual void vf04();
+	virtual void vf08();
+	virtual void vf0c();
+	virtual void vf10();
+	virtual s32 vf14();
 };
 
 namespace Nitro {
@@ -14,6 +26,7 @@ namespace Wifi {
 void func_02001000();
 s32 func_0200102c(s32);
 void func_020014ec();
+void func_020014f0();
 void func_0200163c();
 }
 
@@ -50,6 +63,60 @@ void Wifi::func_020014ec()
 {
 }
 
+extern u8 IS_MULTIBOOT;
+extern u8 data_02088804;
+extern u8 data_0208880c;
+extern u8 data_02088814;
+extern u8 data_0208882c;
+extern u16 data_02088844;
+extern "C" s32 func_0200f9f8(s32);
+extern "C" s32 func_0200fae0(s32);
+extern "C" s32 func_02046ba8();
+
+struct Data_02088854 {
+	u8 _000; // 0x000
+};
+extern Data_02088854 *data_02088854;
+
+void Wifi::func_020014f0()
+{
+	s32 value = func_0200fae0(1) & 0x10;
+	if (value == 0) {
+		func_0200f9f8(value);
+		if (IS_MULTIBOOT != 0 && (u32)data_02088804 >= data_0208880c) {
+			Wifi::func_02001000();
+		}
+	}
+	if (IS_MULTIBOOT != 0) {
+		s32 value2 = func_02046ba8();
+		s32 i = 0;
+		s32 value3 = 0;
+		if ((s32)data_0208882c > 0) {
+			do {
+				if ((value2 & (1 << value3)) != 0) {
+					i++;
+					data_02088854[value3]._000 |= 4;
+				} else if ((data_02088854[value3]._000 & 4) != 0) {
+					data_0208883c = 8;
+				}
+				value3++;
+			} while (value3 < data_0208882c);
+		}
+		if (data_02088814 == 1) {
+			if (i < data_0208880c) {
+				data_02088844++;
+				if ((u32)data_02088844 > 0x258) {
+					data_0208883c = 8;
+				}
+				return;
+			}
+			data_02088814 = 0;
+			return;
+		}
+		return;
+	}
+}
+
 void Wifi::func_0200163c()
 {
 	if (data_02088814 == 1) {
@@ -60,6 +127,85 @@ void Wifi::func_0200163c()
 			data_0208883c = 4;
 		}
 	}
+}
+
+namespace Nitro_ {
+void func_02063af0(u16 *, u32, u32);
+}
+namespace Nitro {
+void func_02063a88(u32, u32, u32);
+}
+
+struct Unk_ov001_020cd030_Scene {
+	u8 _000[0x64]; // 0x000
+	u16 _064; // 0x064
+	u16 _066; // 0x066
+	u8 _068[4]; // 0x068
+	u8 _06c; // 0x06c
+	u8 _06d[3]; // 0x06d
+	Unk_0208b614 fader; // 0x070
+};
+
+u8 func_02004c30();
+void func_02018ac0();
+u16 func_02043398(u16 *);
+u32 func_02006674(u32);
+s32 func_020128c4(void *);
+extern "C" s32 func_020128fc();
+extern "C" u32 func_02004cb8(u32, u32, u32, u32, u32);
+extern "C" void func_0202337c();
+extern u8 data_02088e24[];
+extern u16 data_0208b658[];
+extern u8 data_0208b590;
+extern u8 data_0208b594;
+extern u8 data_ov001_020cebc4;
+
+extern "C" s32 func_02001834(Unk_ov001_020cd030_Scene *self)
+{
+	if (data_ov001_020cebc4 == 0) {
+		data_ov001_020cebc4 = func_02004c30();
+		if (data_ov001_020cebc4 == 0) {
+			return 1;
+		}
+		func_02018ac0();
+	}
+	if (self->fader.vf14() != 0) {
+		switch (self->_06c) {
+		case 0: {
+			s32 value = func_020128c4(data_02088e24);
+			if (value != 0 && value == 3) {
+				func_020128fc();
+			}
+			break;
+		}
+		case 7:
+			break;
+		}
+		self->_06c = 7;
+		if (func_02043398(&self->_064) == 0) {
+			MGScene::func_02024bec(0x148, 0, 0);
+		}
+	}
+	return 1;
+}
+
+extern "C" s32 func_020018ec(Unk_ov001_020cd030_Scene *self)
+{
+	u16 zero = 0;
+	Nitro_::func_02063af0(&zero, 0, 2);
+	Nitro::func_02063a88((u32)&zero, 0, 2);
+	data_0208b594 = 0;
+	data_0208b590 = 0;
+	*(volatile s32 *)0x4000000 = (*(volatile s32 *)0x4000000) & ~0x1f00;
+	*(volatile s32 *)0x4001000 = (*(volatile s32 *)0x4001000) & ~0x1f00;
+	self->_064 = 0;
+	self->_06c = 0;
+	self->_066 = 0;
+	func_02006674(1);
+	data_0208b658[6] = 0;
+	MGScene::func_02024ad0(&self->fader);
+	data_ov001_020cebc4 = func_02004cb8((u32)func_0202337c, 0, 0xf, 0, 0x1000);
+	return 1;
 }
 
 extern "C" void func_020017bc(s32 a0, s32 a1)
@@ -146,10 +292,6 @@ s32 Wifi::func_020010e8()
 	return 1;
 }
 
-struct Data_02088854 {
-	u8 _000; // 0x000
-};
-
 struct Unk_44b30ae1 {
 	u8 _pad_000[0x1c];
 	u8 _01c; // 0x01c
@@ -164,7 +306,6 @@ namespace Net { extern u8 connectionState; }
 extern u8 data_020887e8;
 extern u8 data_020887f0;
 extern u8 data_02088818;
-extern Data_02088854 *data_02088854;
 extern s32 data_02088858;
 extern "C" void func_0200f4e0(s32);
 extern "C" void func_0200f608();
