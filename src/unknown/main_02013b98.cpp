@@ -1,22 +1,62 @@
 #include "../common.hpp"
 #include "Unk_02014820.hpp"
 
-// Only the destructors and constructors are rebuilt here: other members and virtuals are still unknown.
+extern "C" void func_020171a0(void *);
+extern "C" void func_020171c0(void *);
+
+// Stack of up to 3 pointers (0x10 bytes).
+struct PtrStack3 {
+	s32 _000[3]; // 0x000
+	s32 _00c;    // 0x00c
+
+	PtrStack3()
+	{
+		func_020171a0(this);
+	}
+	~PtrStack3()
+	{
+		func_020171c0(this);
+	}
+};
+
+// Only some members of these classes are rebuilt here, most virtuals are still unknown.
 class FontBase
 {
       public:
+	s32 _004;          // 0x004
+	PtrStack3 _008; // 0x008
+
+	FontBase();
 	virtual ~FontBase();
+	virtual void v02();
+	virtual void v03();
+	virtual void v04();
+	virtual void v05();
+	virtual void v06();
+	virtual void *v07();
 };
 
 class FontBounds : public FontBase
 {
       public:
+	s32 _018; // 0x018
+	s32 _01c; // 0x01c
+	s32 _020; // 0x020
+	u8 _024;  // 0x024
+	u8 _pad_025[0xb];
+	s32 _030; // 0x030
+
+	FontBounds(s32);
 	virtual ~FontBounds();
 };
 
 class FontCache : public FontBase
 {
       public:
+	s32 _018; // 0x018
+	s32 _01c; // 0x01c
+	u8 _020;  // 0x020
+
 	FontCache();
 	virtual ~FontCache();
 };
@@ -42,6 +82,8 @@ class NicknameCache : public FontCache
 class StringCache : public FontCache
 {
       public:
+	u8 _buffer[0x100]; // 0x024
+
 	StringCache();
 };
 
@@ -49,6 +91,75 @@ class CharacterCache : public FontCache
 {
       public:
 	CharacterCache();
+};
+
+class FontString
+{
+      public:
+	FontBounds *_004; // 0x004
+	u8 _pad_008[0x18];
+	StringCache _020; // 0x020
+	s32 _144;         // 0x144
+	u8 _pad_148[0x8];
+	u8 _150; // 0x150
+
+	virtual ~FontString();
+};
+
+// Local view of graphics/3d/model.hpp, whose includes conflict with the declarations below.
+class Model
+{
+      public:
+	u8 _000[0x90];
+
+	Model();
+	~Model();
+};
+
+class FadeMask
+{
+      public:
+	Model _models[10]; // 0x004
+
+	FadeMask();
+	virtual ~FadeMask();
+};
+
+// Fields still unnamed: object with a pointer to member function at 0x008.
+struct Unk_0201803c {
+	u8 _000[0x8];
+	void (Unk_0201803c::*_008)(); // 0x008
+};
+
+// Text block header: five words (0x14 bytes).
+struct Unk_02016b34 {
+	s32 _000; // 0x000
+	s32 _004; // 0x004
+	s32 _008; // 0x008
+	s32 _00c; // 0x00c
+	s32 _010; // 0x010
+
+	Unk_02016b34(s32);
+};
+
+struct Unk_02016c7c {
+	s32 _000; // 0x000
+	s32 _004; // 0x004
+	s32 _008; // 0x008
+	u8 _00c;  // 0x00c
+
+	Unk_02016c7c(s32);
+};
+
+struct Unk_02015258_Entry {
+	u8 _000[0x14];
+	s32 _014; // 0x014
+	u8 _018[0x144];
+};
+
+struct Unk_02015258 {
+	u8 _000[0x18];
+	Unk_02015258_Entry _018[16]; // 0x018
 };
 
 class BMGReader
@@ -360,6 +471,13 @@ extern "C" void func_020153e0(s32, s32);
 extern "C" void func_02015438(void *);
 extern "C" void func_02015474(void *);
 extern "C" void func_020154dc(void *);
+extern "C" void func_02014c08(void *, void *);
+extern "C" void func_02013c00(s32, s32, s32, s32, s32, s32);
+extern "C" void func_02015d48(void *, void *);
+extern "C" void func_02015da4(void *, void *, s32, u8, s32);
+extern "C" void func_02016ba0(void *, s32);
+extern "C" void func_02017768(void *);
+extern "C" void MIi_CpuClear16(u32, void *, u32);
 extern "C" void func_02015524(s32);
 extern "C" void func_02015624(void *);
 extern "C" void func_02015874(s32, s32, s32);
@@ -379,7 +497,7 @@ extern "C" s32 func_020165a4();
 extern "C" void func_020166bc(void *, s32, s32);
 extern "C" s32 func_02016714(void *, void *);
 extern "C" s32 func_02016744(void *, s32);
-extern "C" void func_02016818(void *, s32, s32);
+extern "C" void func_02016818(void *, s32);
 extern "C" void func_020169bc();
 extern "C" void func_020169c0();
 extern "C" void func_020169c4();
@@ -396,14 +514,12 @@ extern "C" s32 func_02017124(void *);
 extern "C" void func_02017164(s32, s32);
 extern "C" void func_02017184(s32, s32);
 extern "C" s32 func_02017190(s32);
-extern "C" void func_020171a0(void *);
-extern "C" void func_020171c0();
 extern "C" s32 func_020171c4(void *);
-extern "C" void func_020171d8(void *, void *, s32);
+extern "C" void func_020171d8(void *, void *);
 extern "C" void func_02017204(void *);
 extern "C" s32 *func_020171f4(void *);
 extern "C" void func_020140a0();
-extern "C" void func_02017224(s32);
+extern "C" void func_02017224(void *);
 extern "C" s32 func_02017254(s32);
 extern "C" s32 func_02017740(s32, s32, s32);
 extern "C" void func_020177c0(void *);
@@ -431,6 +547,12 @@ extern "C" u8 func_02013b98(u32 a0)
 	return data_0203bd88[a0];
 }
 
+extern "C" s32 func_02013ba8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5)
+{
+	func_02013c00(a0, a1, a2, a3, a4, a5);
+	return 1;
+}
+
 extern "C" s32 func_02013bdc()
 {
 	FS::Cache::loadFile(0xc5300614, 1);
@@ -440,6 +562,14 @@ extern "C" s32 func_02013bdc()
 extern "C" void func_02013bd0()
 {
 	func_020140a0();
+}
+
+FadeMask::~FadeMask()
+{
+}
+
+FadeMask::FadeMask()
+{
 }
 
 extern "C" s32 func_020141b8(void *a0)
@@ -608,6 +738,53 @@ extern "C" void func_02014acc(void *a0, s32 a1)
 	p->_15e8 = func_02016a90(a1);
 }
 
+extern "C" void func_02014ae8(void *a0)
+{
+	FontBase *cache = (FontBase *)((u8 *)a0 + 0x1790);
+	func_02016818(a0, (s32)cache->v07());
+}
+
+extern "C" void func_02014b18(void *a0)
+{
+	FontBase *cache = (FontBase *)((u8 *)a0 + 0x172c);
+	func_02016818(a0, (s32)cache->v07());
+}
+
+extern "C" void func_02014b48(void *a0)
+{
+	FontBase *cache = (FontBase *)((u8 *)a0 + 0x16c8);
+	func_02016818(a0, (s32)cache->v07());
+}
+
+extern "C" void func_02014b78(void *a0)
+{
+	FontBase *cache = (FontBase *)((u8 *)a0 + 0x1664);
+	func_02016818(a0, (s32)cache->v07());
+}
+
+extern "C" void func_02014ba8(void *a0)
+{
+	FontBase *cache = (FontBase *)((u8 *)a0 + 0x1628);
+	func_02016818(a0, (s32)cache->v07());
+}
+
+extern "C" void func_02014bd8(void *a0)
+{
+	FontBase *cache = (FontBase *)((u8 *)a0 + 0x15ec);
+	func_02016818(a0, (s32)cache->v07());
+}
+
+extern "C" void *func_02015258(void *a0)
+{
+	Unk_02015258 *p = (Unk_02015258 *)a0;
+	for (Unk_02015258_Entry *entry = p->_018; entry < p->_018 + 16; entry++) {
+		if (entry->_014 == 0) {
+			return entry;
+		}
+	}
+	return NULL;
+}
+
 extern "C" void func_020153e0(s32 a0, s32 a1)
 {
 	func_0201518c((void *)a0, (void *)a1);
@@ -622,6 +799,16 @@ extern "C" void func_02015438(void *a0)
 	func_02014d24(a0);
 }
 
+extern "C" void func_020154dc(void *a0)
+{
+	Unk_02015258 *p = (Unk_02015258 *)a0;
+	for (Unk_02015258_Entry *entry = p->_018; entry < p->_018 + 16; entry++) {
+		if (entry->_014 != 0) {
+			func_02014c08(a0, entry);
+		}
+	}
+}
+
 extern "C" void func_02015874(s32 a0, s32 a1, s32 a2)
 {
 	func_02016714((void *)((a1 * 0x64) + (a0 + 0x1664)), (void *)a2);
@@ -629,6 +816,56 @@ extern "C" void func_02015874(s32 a0, s32 a1, s32 a2)
 
 FontBounds::~FontBounds()
 {
+}
+
+struct Unk_02015a00 {
+	u8 _000[0x18];
+	u8 *_018; // 0x018
+};
+
+extern "C" void func_02015a00(void *a0)
+{
+	FontBase *cache = (FontBase *)((u8 *)((Unk_02015a00 *)a0)->_018 + 0x1790);
+	func_02016818(a0, (s32)cache->v07());
+}
+
+extern "C" void func_02015a34(void *a0)
+{
+	FontBase *cache = (FontBase *)((u8 *)((Unk_02015a00 *)a0)->_018 + 0x172c);
+	func_02016818(a0, (s32)cache->v07());
+}
+
+extern "C" void func_02015a68(void *a0)
+{
+	FontBase *cache = (FontBase *)((u8 *)((Unk_02015a00 *)a0)->_018 + 0x16c8);
+	func_02016818(a0, (s32)cache->v07());
+}
+
+extern "C" void func_02015a9c(void *a0)
+{
+	FontBase *cache = (FontBase *)((u8 *)((Unk_02015a00 *)a0)->_018 + 0x1664);
+	func_02016818(a0, (s32)cache->v07());
+}
+
+extern "C" void func_02015ad0(void *a0)
+{
+	FontBase *cache = (FontBase *)((u8 *)((Unk_02015a00 *)a0)->_018 + 0x1628);
+	func_02016818(a0, (s32)cache->v07());
+}
+
+extern "C" void func_02015b04(void *a0)
+{
+	FontBase *cache = (FontBase *)((u8 *)((Unk_02015a00 *)a0)->_018 + 0x15ec);
+	func_02016818(a0, (s32)cache->v07());
+}
+
+FontBounds::FontBounds(s32 a0)
+{
+	this->_018 = a0;
+	this->_01c = 0;
+	this->_020 = 0;
+	this->_024 = 0;
+	this->_030 = 3;
 }
 
 extern "C" void func_02015f08(void *a0)
@@ -673,6 +910,23 @@ extern "C" void func_02015fe8(void *a0)
 	Unk_02015fe8 *p = (Unk_02015fe8 *)a0;
 	func_02015f48(a0);
 	p->_014 = 0;
+}
+
+FontString::~FontString()
+{
+	func_02015fe8(this);
+}
+
+extern "C" void func_02016170(FontString *a0, s32 a1)
+{
+	FontCache *cache = &a0->_020;
+	func_02015da4(a0->_004, cache->v07(), a0->_144, a0->_150, a1);
+}
+
+extern "C" void func_020161b0(FontString *a0)
+{
+	FontCache *cache = &a0->_020;
+	func_02015d48(a0->_004, cache->v07());
 }
 
 extern "C" void func_020161d8(void *a0, s32 a1, s32 a2)
@@ -738,6 +992,13 @@ StringCache::StringCache()
 {
 }
 
+extern "C" s32 func_02016714(void *a0, void *a1)
+{
+	Unk_02016744 *p = (Unk_02016744 *)a0;
+	func_020166bc(a0, 1, (s32)((FontBase *)a1)->v07());
+	return p->_020;
+}
+
 extern "C" s32 func_02016744(void *a0, s32 a1)
 {
 	Unk_02016744 *p = (Unk_02016744 *)a0;
@@ -749,6 +1010,12 @@ FontCache::~FontCache()
 {
 }
 
+FontCache::FontCache()
+{
+	this->_018 = 0;
+	this->_020 = 0;
+}
+
 extern "C" void func_020167f4(void *a0)
 {
 	Unk_02016818 *p = (Unk_02016818 *)a0;
@@ -756,13 +1023,32 @@ extern "C" void func_020167f4(void *a0)
 	func_02017204((u8 *)a0 + 0x8);
 }
 
-extern "C" void func_02016818(void *a0, s32 a1, s32 a2)
+extern "C" void func_02016818(void *a0, s32 a1)
 {
 	Unk_02016818 *p = (Unk_02016818 *)a0;
 	if (a1 != 0) {
-		func_020171d8(((u8 *)a0 + 0x8), ((u8 *)a0 + 0x4), a2);
+		func_020171d8(((u8 *)a0 + 0x8), ((u8 *)a0 + 0x4));
 		p->_004 = a1;
 	}
+}
+
+struct Unk_02016848_Items {
+	s32 _000[3];
+};
+
+struct Unk_02016848 {
+	void *_000;                 // 0x000
+	s32 _004;                   // 0x004
+	Unk_02016848_Items _008;    // 0x008
+	s32 _014;                   // 0x014
+};
+
+extern "C" void func_02016848(Unk_02016848 *a0, const Unk_02016848 *a1)
+{
+	a0->_004 = a1->_004;
+	a0->_008 = a1->_008;
+	a0->_014 = a1->_014;
+	((FontBase *)a0)->v02();
 }
 
 extern "C" void func_020169bc()
@@ -781,11 +1067,21 @@ extern "C" void func_020169c8()
 {
 }
 
+FontBase::~FontBase()
+{
+	func_02016a78(this);
+}
+
+FontBase::FontBase()
+{
+	this->_004 = 0;
+}
+
 extern "C" void func_02016a78(void *a0)
 {
 	Unk_02016a78 *p = (Unk_02016a78 *)a0;
 	p->_004 = 0;
-	func_02017224((s32)((u8 *)a0 + 0x8));
+	func_02017224((u8 *)a0 + 0x8);
 }
 
 extern "C" s32 func_02016a90(s32 a0)
@@ -815,9 +1111,50 @@ extern "C" void func_02016ac8(void *a0, s32 a1)
 	p->_010 = a1;
 }
 
+Unk_02016b34::Unk_02016b34(s32 a0)
+{
+	this->_000 = -1;
+	this->_004 = -1;
+	this->_008 = 0;
+	this->_00c = 0;
+	this->_010 = 0;
+	if (a0 != 0) {
+		func_02016ac8(this, a0);
+	}
+}
+
+extern "C" s32 func_02016b6c(void *a0, s32 a1)
+{
+	u16 value = *(u8 *)((s32)a0 + a1) | (((u8 *)((s32)a0 + a1))[1] << 8);
+	return func_02017124(&value);
+}
+
 extern "C" s32 func_02016b98(void *a0, s32 a1)
 {
 	return *(u8 *)((s32)a0 + a1);
+}
+
+Unk_02016c7c::Unk_02016c7c(s32 a0)
+{
+	this->_000 = a0;
+	this->_004 = 0;
+	this->_008 = 0;
+	this->_00c = 0;
+	func_02016ba0(this, 0);
+}
+
+struct Unk_02016ca4 {
+	u8 _000[0xc];
+	s32 _00c; // 0x00c
+	u8 _010[0x28];
+	s32 _038; // 0x038
+	u8 _03c[0x18];
+	s32 _054; // 0x054
+};
+
+extern "C" s32 func_02016ca4(Unk_02016ca4 *a0, void *a1)
+{
+	return func_02016744(a1, (a0->_054 + 0x20 + a0->_038) + (a0->_00c + 8));
 }
 
 extern "C" void func_02016f68(void *a0, s32 a1, void *a2)
@@ -854,6 +1191,16 @@ extern "C" s32 func_0201712c(void *a0)
 	return *(s32 *)a0;
 }
 
+extern "C" u32 func_02017134(void *a0)
+{
+	u32 value;
+	u8 *dst = (u8 *)&value;
+	for (u8 *src = (u8 *)a0 + 4; src != (u8 *)a0;) {
+		*dst++ = *--src;
+	}
+	return value;
+}
+
 extern "C" void func_02017164(s32 a0, s32 a1)
 {
 	Nitro::func_0205731c((void *)a0, FS::loadExtFile(a1));
@@ -878,7 +1225,7 @@ extern "C" void func_020171a0(void *a0)
 	}
 }
 
-extern "C" void func_020171c0()
+extern "C" void func_020171c0(void *)
 {
 }
 
@@ -888,7 +1235,7 @@ extern "C" s32 func_020171c4(void *a0)
 	return p->_00c == 0 ? 1 : 0;
 }
 
-extern "C" void func_020171d8(void *a0, void *a1, s32)
+extern "C" void func_020171d8(void *a0, void *a1)
 {
 	Unk_020171d8 *p = (Unk_020171d8 *)a0;
 	s32 value = p->_00c;
@@ -910,6 +1257,13 @@ extern "C" void func_02017204(void *a0)
 	if (p->_00c != 0) {
 		p->_00c--;
 		((s32 *)((u8 *)a0 + 0))[p->_00c] = 0;
+	}
+}
+
+extern "C" void func_02017224(void *a0)
+{
+	while (func_020171c4(a0) == 0) {
+		func_02017204(a0);
 	}
 }
 
@@ -980,6 +1334,20 @@ extern "C" void func_02017ff8(s32 a0, s32 a1)
 	func_020179a0((void *)a0, a1, 0xe34, 1);
 }
 
+extern "C" void func_0201803c(void *a0)
+{
+	Unk_0201803c *p = (Unk_0201803c *)a0;
+	p->_008 = NULL;
+	func_02017768(a0);
+}
+
+extern "C" void func_02018060(Unk_0201803c *a0)
+{
+	if (a0->_008 != NULL) {
+		(a0->*(a0->_008))();
+	}
+}
+
 extern "C" void func_020180a4(void *a0)
 {
 	Unk_020180a4 *p = (Unk_020180a4 *)a0;
@@ -1005,6 +1373,28 @@ extern "C" s32 func_02018168()
 extern "C" s32 func_02018974()
 {
 	return 0xeb;
+}
+#pragma thumb off
+
+extern u16 data_0208ae20;
+extern u16 data_0208ae24;
+extern "C" void func_020189d8(s32, s32);
+extern "C" void func_020189a8(s32, s32, s32, s32);
+
+#pragma thumb on
+extern "C" void func_02018978(u8 *a0, s32 a1, s32 a2)
+{
+	for (s32 i = 0; i < a2; i++) {
+		MIi_CpuClear16(data_0208ae20, a0, (u8)(a1 << 1));
+		a0 += 0x40;
+	}
+}
+
+extern "C" void func_02018a14(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u8 a5, u8 a6)
+{
+	func_020189d8(a0, a1);
+	data_0208ae24 = a2 << 12;
+	func_020189a8(a3, a4, a5, a6);
 }
 #pragma thumb off
 
