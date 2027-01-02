@@ -12151,9 +12151,12 @@ void PlayerActor::func_ov010_02115f50()
 	}
 }
 
+extern u16 data_ov010_0212270a[][2];
+extern "C" bool _ZN11PlayerActor16animationPassingEs(PlayerActor *, u16);
+
 void PlayerActor::func_ov010_0210da18(u32 index)
 {
-	if (this->animationPassing(data_ov010_02122708[index][0]) || this->animationPassing(data_ov010_02122708[index][1])) {
+	if (_ZN11PlayerActor16animationPassingEs(this, data_ov010_02122708[index][0]) || _ZN11PlayerActor16animationPassingEs(this, data_ov010_0212270a[index][0])) {
 		this->startFenceClimb();
 	}
 }
