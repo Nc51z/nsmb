@@ -638,7 +638,8 @@ struct Unk_027ffc40 {
 
 extern "C" s32 func_0200ebe0()
 {
-	const u8 *p = (*(u16 *)0x027ffc40 == 2 ? 1 : 0) ? ((const Unk_027ffc40 *)0x027ffc40)->_002 : NULL;
+	const Unk_027ffc40 *info = (const Unk_027ffc40 *)0x027ffc40;
+	const u8 *p = (info->_000 == 2 ? 1 : 0) ? info->_002 : NULL;
 	return (p[15] << 24) | (p[14] << 16) | (p[13] << 8) | p[12];
 }
 
@@ -1007,11 +1008,10 @@ extern "C" s32 func_02010f68(s32 a0, s32 a1)
 
 extern "C" void func_02010fa0(s32 a0, u32 a1)
 {
-	s32 offset = a0;
-	data_02088a94[offset] = a1;
-	data_02088a94[++offset] = a1 >> 8;
-	data_02088a94[++offset] = a1 >> 16;
-	data_02088a94[++offset] = a1 >> 24;
+	*(u8 *)((s32)data_02088a94 + a0) = a1;
+	*(u8 *)((s32)data_02088a94 + (a0 + 1)) = a1 >> 8;
+	*(u8 *)((s32)data_02088a94 + (a0 + 2)) = a1 >> 16;
+	*(u8 *)((s32)data_02088a94 + (a0 + 3)) = a1 >> 24;
 }
 
 extern "C" void func_02010fd4(s32 a0, u8 a1)
@@ -1431,8 +1431,7 @@ extern "C" void func_020128d8(void *a0)
 extern "C" s32 func_020128fc()
 {
 	func_020128d8(data_02088e24);
-	SaveView *view = (SaveView *)save;
-	view->_24c |= 0x80000000;
+	((SaveView *)save)->_24c |= 0x80000000;
 	return func_0201289c((s32)data_02088e24);
 }
 
@@ -1443,8 +1442,10 @@ s32 func_02012934(u32)
 
 extern "C" void func_0201293c(u32 a0)
 {
-	u8 id = ((SaveView *)save)->_028;
-	s32 slot = ((SaveView *)save)->_020;
+	s32 slot;
+	s32 raw = ((SaveView *)save)->_028;
+	slot = ((SaveView *)save)->_020;
+	u8 id = raw;
 	for (s32 i = 0; i < 2; i++) {
 		if (((SaveView *)save)->_228[slot][i]._000 == id && ((SaveView *)save)->_228[slot][i]._001 == a0) {
 			SaveSlot(*table)[2] = (SaveSlot(*)[2])((u8 *)save + 0x228);
