@@ -9,11 +9,11 @@ extern "C" bool func_ov010_020e6af8(s32, void *);
 extern "C" bool func_ov010_020e6c10(s32);
 
 extern s32 data_ov010_02129484;
-extern "C" bool func_ov010_020e3e8c(s32, s32, s32, s32, s32);
+extern "C" s32 func_ov010_020e3e8c(s32, s32, s32, s32, void *);
 
 void Unk_ov010_020e2a10::func_ov010_020e2a10()
 {
-	if (this->_081 <= 1) {
+	if ((u8)this->_081 <= 1) {
 		this->func_ov010_020e39dc();
 	} else {
 		this->func_ov010_020e3488();
@@ -34,24 +34,24 @@ void Unk_ov010_020e2a10::func_ov010_020e3b98(Vec2_32 *arg0)
 
 void Unk_ov010_020e2a10::func_ov010_020e3bc4()
 {
-	if (this->_034 < this->_074) {
+	if (this->_02c.y < this->_074) {
 		s32 value = this->_074;
-		if ((this->_034 - this->_070) <= this->_074) {
-			value = this->_034 - this->_070;
+		if ((this->_02c.y - this->_070) <= this->_074) {
+			value = this->_02c.y - this->_070;
 		}
-		this->_034 = value;
-	} else if (this->_034 > this->_074) {
+		this->_02c.y = value;
+	} else if (this->_02c.y > this->_074) {
 		s32 value = this->_074;
-		if ((this->_034 + this->_070) >= this->_074) {
-			value = this->_034 + this->_070;
+		if ((this->_02c.y + this->_070) >= this->_074) {
+			value = this->_02c.y + this->_070;
 		}
-		this->_034 = value;
+		this->_02c.y = value;
 	}
 }
 
-extern "C" void func_ov010_020e3dec(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+extern "C" s32 func_ov010_020e3dec(s32 arg0, s32 arg1, s32 arg2, void *arg3)
 {
-	func_ov010_020e3e8c(data_ov010_02129484, arg0, arg1, arg2, arg3);
+	return func_ov010_020e3e8c(data_ov010_02129484, arg0, arg1, arg2, arg3);
 }
 
 extern "C" bool func_ov010_020e4008(s32)
@@ -182,18 +182,18 @@ extern "C" bool func_ov010_020e6eb4()
 
 void Unk_ov010_020e69f4::func_ov010_020e6f30()
 {
-	if (this->_044 < this->_070) {
+	if (this->_03c.y < this->_070) {
 		s32 value = this->_070;
-		if ((this->_044 - this->_074) <= this->_070) {
-			value = this->_044 - this->_074;
+		if ((this->_03c.y - this->_074) <= this->_070) {
+			value = this->_03c.y - this->_074;
 		}
-		this->_044 = value;
-	} else if (this->_044 > this->_070) {
+		this->_03c.y = value;
+	} else if (this->_03c.y > this->_070) {
 		s32 value = this->_070;
-		if ((this->_044 + this->_074) >= this->_070) {
-			value = this->_044 + this->_074;
+		if ((this->_03c.y + this->_074) >= this->_070) {
+			value = this->_03c.y + this->_074;
 		}
-		this->_044 = value;
+		this->_03c.y = value;
 	}
 }
 
@@ -408,13 +408,13 @@ Unk_ov010_02126764::~Unk_ov010_02126764()
 {
 }
 
-extern "C" bool func_ov010_020e3a3c(Unk_ov010_020e2a10 *);
+extern "C" void func_ov010_020e3a3c(Unk_ov010_020e2a10 *);
 
-bool Unk_ov010_020e2a10::func_ov010_020e3488()
+void Unk_ov010_020e2a10::func_ov010_020e3488()
 {
 	func_02022b64(0xac, (Vec3_32 *)((u8 *)this + 0xc));
 	func_02022b64(0xad, (Vec3_32 *)((u8 *)this + 0xc));
-	return func_ov010_020e3a3c(this);
+	func_ov010_020e3a3c(this);
 }
 
 extern "C" void func_ov010_020e3e6c()
@@ -456,7 +456,7 @@ Unk_ov010_020e64dc::Unk_ov010_020e64dc()
 {
 }
 
-extern "C" bool func_ov010_020e6710(s32);
+extern "C" void func_ov010_020e6710(s32);
 
 void func_ov010_020e6524()
 {
@@ -507,4 +507,396 @@ BlendColor::~BlendColor()
 
 SpinClass::~SpinClass()
 {
+}
+
+BlendColor::BlendColor()
+{
+	this->set(0);
+	this->_a = -1;
+	this->_c = -1;
+	this->_e = -1;
+}
+
+SpinClass::SpinClass() :
+		radius(0), angle(0), timer(0), active(0), _21(0)
+{
+}
+
+Unk_ov010_02126aac::~Unk_ov010_02126aac()
+{
+}
+
+Unk_ov010_02126ad4::~Unk_ov010_02126ad4()
+{
+}
+
+Unk_ov010_02126afc::~Unk_ov010_02126afc()
+{
+}
+
+Unk_ov010_02126b24::~Unk_ov010_02126b24()
+{
+}
+
+Unk_ov010_02126b4c::~Unk_ov010_02126b4c()
+{
+}
+
+extern "C" bool func_ov010_020e828c(Unk_ov010_02126afc *self)
+{
+	void *file = FS::Cache::getFile(0x589);
+	if (file != NULL && self->model.create(file, 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
+extern "C" bool func_ov010_020e8f50(Unk_ov010_02126b4c *self)
+{
+	void *file = FS::Cache::getFile(0x4d2);
+	if (file != NULL && self->model.create(file, 0, 0)) {
+		return true;
+	}
+	return false;
+}
+
+extern "C" bool func_ov010_020e6af8(s32 arg0, void *arg1)
+{
+	Unk_ov010_02126a64 *manager = (Unk_ov010_02126a64 *)arg0;
+	return manager->_1684[((Unk_ov010_020e69f4 *)arg1)->_0aa]->func_0c(arg1);
+}
+
+extern "C" u8 func_ov010_020e6764(s32, s32, Vec3_32 *, u32, u32, s8, u32);
+
+u8 func_ov010_020e653c(u32 arg0, Vec3_32 *arg1, u32 arg2, u32 arg3, s8 arg4, u32 arg5)
+{
+	return func_ov010_020e6764(data_ov010_0212a420, arg0, arg1, arg2, arg3, arg4, arg5);
+}
+
+bool func_ov010_020e657c(s8 arg0, Vec3_32 *arg1, s8 arg2)
+{
+	return func_ov010_020e6764(data_ov010_0212a420, arg0, arg1, 0, 0, arg2, 0);
+}
+
+extern "C" s32 func_ov010_020e72f0(void *, s32, s32, s32, u8, s32);
+extern "C" s32 func_ov010_020e71d8(void *, s32, s32, s32, s32, s32, s32);
+
+extern "C" s32 func_ov010_020e6bbc(Unk_ov010_02126a64 *manager, s32 a0, s32 a1, s32 a2, u8 a3, s32 a4)
+{
+	Unk_ov010_020e69f4 *item = manager->_0004;
+	for (s32 i = 0; i < 32; i++, item++) {
+		if (item->_0a8 == 0) {
+			return func_ov010_020e72f0(item, a0, a1, a2, a3, a4);
+		}
+	}
+	return 0;
+}
+
+extern "C" s32 func_ov010_020e6b60(Unk_ov010_02126a64 *manager, s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5)
+{
+	Unk_ov010_020e69f4 *item = manager->_0004;
+	for (s32 i = 0; i < 32; i++, item++) {
+		if (item->_0a8 == 0) {
+			return func_ov010_020e71d8(item, a0, a1, a2, a3, a4, a5);
+		}
+	}
+	return 0;
+}
+
+extern "C" void func_ov010_020e69a4(s32 a0, s32 a1, s32 a2, u8 a3, s32 a4)
+{
+	func_ov010_020e6bbc((Unk_ov010_02126a64 *)data_ov010_0212a680, a0, a1, a2, a3, a4);
+}
+
+extern "C" void func_ov010_020e6964(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5)
+{
+	func_ov010_020e6b60((Unk_ov010_02126a64 *)data_ov010_0212a680, a0, a1, a2, a3, a4, a5);
+}
+
+extern "C" s32 func_ov010_020e3a8c(void *, s32, s32, s32, void *, u8);
+
+extern "C" s32 func_ov010_020e3e8c(s32 arg0, s32 a0, s32 a1, s32 a2, void *a3)
+{
+	for (s32 i = 0; i < 16; i++) {
+		Unk_ov010_020e2a10 *item = &((Unk_ov010_0212679c *)arg0)->_004[i];
+		if (item->_080 == 0) {
+			return func_ov010_020e3a8c(item, a0, a1, a2, a3, i);
+		}
+	}
+	return 0;
+}
+
+extern "C" void func_ov010_020e3ee0(void *arg0)
+{
+	for (s32 i = 0; i < 16; i++) {
+		Unk_ov010_020e2a10 *item = &((Unk_ov010_0212679c *)arg0)->_004[i];
+		if (item->_080 != 0) {
+			item->func_ov010_020e2a10();
+		}
+	}
+}
+
+extern "C" void func_ov010_020e3f1c(void *arg0)
+{
+	for (s32 i = 0; i < 16; i++) {
+		Unk_ov010_020e2a10 *item = &((Unk_ov010_0212679c *)arg0)->_004[i];
+		if (item->_080 != 0) {
+			item->func_ov010_020e39dc();
+		}
+	}
+}
+
+extern "C" void func_ov010_020e6abc(void *arg0)
+{
+	for (s32 i = 0; i < 32; i++) {
+		Unk_ov010_020e69f4 *item = &((Unk_ov010_02126a64 *)arg0)->_0004[i];
+		if (item->_0a8 != 0) {
+			item->func_ov010_020e7038();
+		}
+	}
+}
+
+extern "C" void func_ov010_020e6b24(void *arg0, s32, s32)
+{
+	for (s32 i = 0; i < 32; i++) {
+		Unk_ov010_020e69f4 *item = &((Unk_ov010_02126a64 *)arg0)->_0004[i];
+		if (item->_0a8 != 0) {
+			item->func_ov010_020e7144();
+		}
+	}
+}
+
+extern "C" void func_ov010_020e66bc(void *arg0, s32, s32)
+{
+	Unk_ov010_02126a0c *manager = (Unk_ov010_02126a0c *)arg0;
+	for (s8 i = 0; i < manager->_3aa4; i++) {
+		manager->_0004[manager->_3a84[i]].func_ov010_020e5964();
+	}
+}
+
+extern "C" void func_ov010_020e6710(s32 arg0)
+{
+	Unk_ov010_02126a0c *manager = (Unk_ov010_02126a0c *)arg0;
+	for (s8 i = 0; i < manager->_3aa4; i++) {
+		manager->_0004[manager->_3a84[i]].func_ov010_020e59a8();
+	}
+}
+
+Unk_ov010_020e2a10::~Unk_ov010_020e2a10()
+{
+}
+
+Unk_ov010_020e69f4::~Unk_ov010_020e69f4()
+{
+}
+
+Unk_ov010_020e69f4::Unk_ov010_020e69f4()
+{
+	this->func_ov010_020e7188();
+}
+
+Unk_ov010_0212679c::~Unk_ov010_0212679c()
+{
+	data_ov010_02129484 = 0;
+}
+
+Unk_ov010_02126a0c::~Unk_ov010_02126a0c()
+{
+	data_ov010_0212a420 = 0;
+}
+
+Unk_ov010_02126a64::~Unk_ov010_02126a64()
+{
+	data_ov010_0212a680 = 0;
+}
+
+void Unk_ov010_020e415c::func_ov010_020e5964()
+{
+	if (this->_00c) {
+		(this->*_00c)();
+	}
+}
+
+void Unk_ov010_020e415c::func_ov010_020e59a8()
+{
+	if (this->_004) {
+		(this->*_004)();
+	}
+}
+
+void Unk_ov010_020e69f4::func_ov010_020e7144()
+{
+	if (this->_004) {
+		(this->*_004)();
+	}
+}
+
+extern void func_02043398(u16 *);
+
+void Unk_ov010_020e69f4::func_ov010_020e7038()
+{
+	if (this->_00c) {
+		func_02043398(&this->_0a4);
+		func_02043398(&this->_0a6);
+		(this->*_00c)();
+	}
+}
+
+void Unk_ov010_020e69f4::func_ov010_020e7188()
+{
+	this->_0a8 = 0;
+	this->_0b0 = -1;
+	Func func = NULL;
+	this->_00c = func;
+	this->_004 = func;
+	this->_0ac = 0;
+}
+
+void Unk_ov010_020e2a10::func_ov010_020e39dc()
+{
+	func_0200b44c(this->_058);
+	if (this->_004) {
+		this->_01c = this->_00c;
+		(this->*_004)(0);
+	}
+}
+
+extern s8 data_ov010_02129480[];
+
+extern "C" void func_ov010_020e3a3c(Unk_ov010_020e2a10 *self)
+{
+	if (data_ov010_02129480[self->_081] != 0) {
+		data_ov010_02129480[self->_081]--;
+	}
+	self->_080 = 0;
+	self->_081 = 0;
+	self->_082 = -1;
+	self->_004 = NULL;
+}
+
+extern "C" s32 func_ov010_020e3d4c(s32 a0, s32 a1, void *a2)
+{
+	if (data_ov010_02129480[2] >= 0xc) {
+		return 0;
+	}
+	return func_ov010_020e3dec(2, a0, a1, a2);
+}
+
+extern "C" s32 func_ov010_020e3d90(s32 a0, s32 a1, s32 a2)
+{
+	if (data_ov010_02129480[a0] >= 2) {
+		return 0;
+	}
+	Vec3_32 scale(0x1e99, 0x1e99, 0x1e99);
+	return func_ov010_020e3dec(a0, a1, a2, &scale);
+}
+
+extern s32 data_ov010_02121958[][2];
+extern s32 data_ov010_02121980[][2];
+
+void Unk_ov010_020e2a10::func_ov010_020e33c8(s32 arg0, s32 arg1)
+{
+	s32 side = 0;
+	if (this->_085 == arg1) {
+		side = 1;
+	}
+	this->_02c.x = data_ov000_020c4ec4[this->_085] * data_ov010_02121958[arg0][side];
+	this->_02c.y = data_ov010_02121980[arg0][side];
+	this->_02c.z = 0;
+}
+
+extern ActiveCollider data_ov010_021294ac;
+extern u8 data_ov010_021218d0[];
+extern "C" void func_ov000_020a445c(ActiveCollider *, Vec3_32 *, void *, s32);
+
+extern "C" bool func_ov010_020e2dc4(Unk_ov010_020e2a10 *self)
+{
+	data_ov010_021294ac.resetCollisionState();
+	func_ov000_020a445c(&data_ov010_021294ac, &self->_00c, data_ov010_021218d0, 0);
+	u16 hit = data_ov010_021294ac._1c0 & 1;
+	return hit != 0;
+}
+
+extern u8 data_ov052_0215c4a8[];
+extern u32 data_ov011_0212f08c[];
+extern u32 data_ov011_0212ed70[];
+extern u32 data_ov011_0212ee5c[];
+extern u32 data_ov053_0216fd50[];
+
+void Unk_ov010_020e415c::func_ov010_020e4d7c()
+{
+	drawSprite(data_ov011_0212ed70[this->_0a0], this->_030, this->_034, 4, 0, 0, 0, 0, 0, 0);
+}
+
+void Unk_ov010_020e415c::func_ov010_020e4e68()
+{
+	drawSprite(data_ov011_0212ee5c[this->_0a0], this->_030, this->_034, 4, 0, 0, 0, 0, 0, 0);
+}
+
+void Unk_ov010_020e415c::func_ov010_020e53dc()
+{
+	drawSprite((u32)data_ov052_0215c4a8, this->_030, this->_034, 12, 0, 1, 0, 0, 0, 0);
+}
+
+void Unk_ov010_020e415c::func_ov010_020e54f0()
+{
+	drawSprite(data_ov011_0212f08c[this->_0a2], this->_030, this->_034, 0, 0, 0, 0, 0, 0, 0);
+}
+
+void Unk_ov010_020e415c::func_ov010_020e588c()
+{
+	drawSprite(data_ov053_0216fd50[this->_0ac], this->_030, this->_034, 12, 0, 1, 0, 0, 0, 0);
+}
+
+extern Unk_ov010_020e69f4::Func data_ov010_02126a94;
+extern Unk_ov010_020e69f4::Func data_ov010_02126a9c;
+extern Unk_ov010_020e69f4::Func data_ov010_02126abc;
+extern Unk_ov010_020e69f4::Func data_ov010_02126ac4;
+extern Unk_ov010_020e69f4::Func data_ov010_02126ae4;
+extern Unk_ov010_020e69f4::Func data_ov010_02126aec;
+extern Unk_ov010_020e69f4::Func data_ov010_02126b0c;
+extern Unk_ov010_020e69f4::Func data_ov010_02126b14;
+extern Unk_ov010_020e69f4::Func data_ov010_02126b34;
+extern Unk_ov010_020e69f4::Func data_ov010_02126b3c;
+extern "C" void func_ov010_020e6f78(Unk_ov010_020e69f4 *, Unk_ov010_020e69f4::Func);
+extern "C" void func_ov010_020e7084(Unk_ov010_020e69f4 *, Unk_ov010_020e69f4::Func);
+
+extern "C" bool func_ov010_020e787c(Unk_ov010_020e69f4 *self)
+{
+	self->_0aa = 0;
+	func_ov010_020e7084(self, data_ov010_02126a9c);
+	func_ov010_020e6f78(self, data_ov010_02126a94);
+	return true;
+}
+
+extern "C" bool func_ov010_020e7ce4(Unk_ov010_020e69f4 *self)
+{
+	self->_0aa = 1;
+	func_ov010_020e7084(self, data_ov010_02126ac4);
+	func_ov010_020e6f78(self, data_ov010_02126abc);
+	return true;
+}
+
+extern "C" bool func_ov010_020e812c(Unk_ov010_020e69f4 *self)
+{
+	self->_0aa = 2;
+	func_ov010_020e7084(self, data_ov010_02126aec);
+	func_ov010_020e6f78(self, data_ov010_02126ae4);
+	return true;
+}
+
+extern "C" bool func_ov010_020e8930(Unk_ov010_020e69f4 *self)
+{
+	self->_0aa = 3;
+	func_ov010_020e7084(self, data_ov010_02126b0c);
+	func_ov010_020e6f78(self, data_ov010_02126b14);
+	return true;
+}
+
+extern "C" bool func_ov010_020e8df4(Unk_ov010_020e69f4 *self)
+{
+	self->_0aa = 4;
+	func_ov010_020e7084(self, data_ov010_02126b34);
+	func_ov010_020e6f78(self, data_ov010_02126b3c);
+	return true;
 }
