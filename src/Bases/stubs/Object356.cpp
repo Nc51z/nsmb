@@ -502,3 +502,39 @@ extern "C" void func_ov128_020f53c0(Unk_Target356 *self, Vec2_32 *pos)
 	self->_84 = 0;
 	self->_88 = 0;
 }
+
+struct Drops356;
+extern "C" void func_ov128_020baeb4(s32, s32);
+extern "C" void func_ov128_020bae54(s32);
+extern "C" void func_ov128_020b8cac(s32, s32, s32, s32, s32, s32, s32);
+extern "C" void func_ov128_020f3c24(void *);
+extern "C" void func_ov128_020f48e4(void *);
+
+extern "C" void func_ov128_020f3cec(u8 *self)
+{
+	s32 frames = *(s32 *)(self + 0x3c48);
+	if (frames > 240) {
+		return;
+	}
+	if (frames <= 60) {
+		return;
+	}
+	s32 index = frames / 60;
+	if (index >= 4) {
+		index = 3;
+	}
+	func_ov128_020b8cac(0x80, 0x60, index, -1, -1, 0x800, 0);
+}
+
+extern "C" bool func_ov128_020f3d64(u8 *self)
+{
+	func_ov128_020baeb4(*(s32 *)(self + 0x3c58), 6);
+	func_ov128_020bae54(*(s32 *)(self + 0x3c5c));
+	func_ov128_020f3cec(self);
+	func_ov128_020f3c24(self);
+	for (s32 i = 0; i < 20; i++) {
+		func_ov128_020f48e4(self + 0x2520 + i * 0x8c);
+	}
+	func_ov128_020f454c((Drops356 *)(self + 0x3010));
+	return true;
+}
