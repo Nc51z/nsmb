@@ -3,6 +3,8 @@
 #include "StageLayout.hpp"
 #include "../../graphics/3d/util.hpp"
 
+class Unk_020f0e10;
+
 extern "C" s32 func_ov010_020f4894(s32, s32, s32, s32, s32, s32);
 
 extern "C" void func_ov010_020f45e8(void *);
@@ -1581,4 +1583,32 @@ extern "C" s32 func_ov010_020f4800(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 a
 	*(s32 *)(value4 + 4) = ((*(s32 *)(value + 4)) + (*(s32 *)(value6 + 4))) >> 1;
 	*(s32 *)(value4 + 8) = ((*(s32 *)(value + 8)) + (*(s32 *)(value6 + 8))) >> 1;
 	return value4 + 0xc;
+}
+
+extern "C" void func_ov010_020ea010(s32 arg0)
+{
+	u32 value = arg0;
+	if (((*(s32 *)(value + 0x3c)) & 0xffff) == 0) {
+		Vec2_32 vec0;
+		s32 value2 = *(s32 *)(value + 0x3c);
+		vec0.x = value2;
+		s32 value3 = *(s32 *)(value + 0x40);
+		s32 value4 = value2 - 0x10000;
+		s32 value5 = value3 + 0x10000;
+		vec0.y = value3;
+		vec0.y = value5;
+		s32 value6 = value5 & (-0x10000);
+		vec0.y = value6;
+		vec0.x = value4;
+		s32 value7 = func_ov000_020a6d18(value4, value6);
+		if (value7 == 6) {
+			func_ov010_020f10c0((Unk_020f0e10 *)value);
+		} else if (value7 == 4) {
+			func_ov010_020f1168((Unk_020f0e10 *)value);
+		} else {
+			func_ov010_020f123c((Unk_020f0e10 *)value);
+		}
+		return;
+	}
+	func_ov010_020f123c((Unk_020f0e10 *)arg0);
 }

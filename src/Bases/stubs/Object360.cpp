@@ -1,6 +1,15 @@
 #include "Object360.hpp"
 #include "../../Minigame/ov129_020b8920.hpp"
 
+extern "C" s32 data_ov129_0211bc44[];
+extern "C" s32 func_ov127_0209a2d8(s32, s32, s32, s32);
+extern "C" s32 func_ov129_020b8ef4(s32, s32, s32, s32, s32, s32, s32);
+
+static inline s32 fixedMul(s64 a, s32 b)
+{
+	return (s32)((a * b + 0x800) >> 12);
+}
+
 extern "C" s32 func_02045760(void *, s32);
 extern "C" s32 func_02045808(Vec3_32 *, s32);
 namespace Nitro
@@ -287,4 +296,34 @@ extern "C" void func_ov129_020e6324()
 	func_02045760(&vec10, 0x3000);
 	Nitro::func_020580b0(1, 0x7fff);
 	Nitro::func_020580c4(1, (s16)vec10.x, (s16)vec10.y, (s16)vec10.z);
+}
+
+extern "C" void func_ov129_020e5bb0(Unk_ov129_020e5bb0 *self)
+{
+	s32 value = self->_020;
+	if (value == data_020887f0) {
+		s32 value4;
+		u32 value2 = self->_00c >> 12;
+		s32 value3 = (self->_008 + fixedMul(self->_040, _FixedSinCosTbl[(self->_044 >> 4) * 2])) >> 12;
+		func_ov127_0209a2d8(data_ov129_0211bc44[self->_020 + 0xe], value3, value2, 0);
+		switch (self->_020) {
+		case 0:
+			value4 = 0x14;
+			break;
+		case 1:
+			value4 = 0x50;
+			break;
+		case 2:
+			value4 = 0;
+			break;
+		case 3:
+			value4 = 0x28;
+			break;
+		default:
+			value4 = 0x3c;
+			break;
+		}
+		func_ov129_020b8ef4(value3 + 0x10, value2, 5, -1, -1, 0, value4);
+		return;
+	}
 }

@@ -1,5 +1,32 @@
 #include "../common.hpp"
 
+class Mat4x4;
+extern "C" s32 Ns_3dInitialize();
+namespace Nitro
+{
+s32 func_02059b58(s32);
+}
+namespace Nitro
+{
+s32 func_02062530();
+}
+namespace Nitro
+{
+s32 func_020625d8(s32, s32, s32, s32, s32);
+}
+namespace Nitro
+{
+s32 func_020627c4();
+}
+namespace Nitro
+{
+s32 func_02062930();
+}
+namespace Nitro
+{
+s32 func_02062f5c(s32, s32, s32, s32, s32, s32, s32, Mat4x4 *);
+}
+
 struct Vec3_32 {
 	virtual inline ~Vec3_32() {}
 	s32 x; // 0x004
@@ -2402,3 +2429,22 @@ extern "C" void func_020248dc()
 	func_02007684(data_0208b604, 0x400);
 }
 #pragma thumb off
+
+extern "C" void func_0202375c(s32 arg0)
+{
+	Nitro::func_02059b58(1);
+	Nitro::func_01ff9010();
+	Nitro::func_02062930();
+	Nitro::func_02062530();
+	Nitro::func_020627c4();
+	*(volatile u16 *)0x4000060 = (*(volatile u16 *)0x4000060) & -0x3003;
+	*(volatile u16 *)0x4000060 = ((*(volatile u16 *)0x4000060) & ~0x3000) | 0x10;
+	*(volatile u16 *)0x4000060 = ((*(volatile u16 *)0x4000060) & ~0x3000) | 8;
+	*(volatile u16 *)0x4000060 = (*(volatile u16 *)0x4000060) & 0xcfdf;
+	Nitro::func_020625d8(0, arg0, 0x7fff, 0x3f, 0);
+	*(volatile s32 *)0x4000580 = 0xbfff0000;
+	Nitro::func_02062f5c(0x579, 0xf09, 0x1555, 0x1000, 0x3e8000, 0x1000, 1, 0);
+	*(volatile s32 *)0x400044c = 0;
+	*(volatile s32 *)0x4000540 = 3;
+	Ns_3dInitialize();
+}

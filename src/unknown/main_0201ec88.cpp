@@ -304,3 +304,40 @@ Unk_0201f184 *func_0201f184(u8 id, UnkRect32 *rect)
 	}
 	return NULL;
 }
+
+extern "C" s32 func_0201f468(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+	s32 value8;
+	s32 value = 0;
+	s32 value2 = arg0;
+	s32 value3 = arg1;
+	s32 value4 = arg2;
+	s32 value5 = arg3;
+	s32 value6 = 0;
+	s32 value7 = 0;
+	do {
+		value8 = func_0201f5fc(value7);
+		s32 value9 = 0;
+		if (value8 > 0) {
+			do {
+				value += func_0201f590(value7, value9);
+				if (value2 < value) {
+					if (value3 != 0) {
+						*(s32 *)value3 = value7;
+					}
+					if (value4 != 0) {
+						*(s32 *)value4 = value9;
+					}
+					if (value5 != 0) {
+						*(s32 *)value5 = value2 - value6;
+					}
+					return 1;
+				}
+				value9++;
+				value6 = value;
+			} while (value9 < value8);
+		}
+		value7++;
+	} while (value7 < 0xb);
+	return 0;
+}
