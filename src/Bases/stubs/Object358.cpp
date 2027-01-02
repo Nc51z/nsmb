@@ -293,14 +293,16 @@ extern "C" void func_ov129_020e0cf4(Unk_ov129_02119958 *self)
 	func_02043f10(&self->position, (Vec2_32 *)((u8 *)self + 0x24), 0x800, 0x1000);
 }
 
+extern "C" bool func_ov129_020c0428(s32, s32);
+extern "C" void func_ov129_020c029c(s16, s32);
+
 extern "C" void func_ov129_020e0ea0(Unk_ov129_02119958 *self)
 {
 	if (func_0204354c(&self->timer, 0, 1)) {
+		func_ov129_020c0428(*(s16 *)((u8 *)self + 0x20), 1);
+		func_ov129_020c029c(*(s16 *)((u8 *)self + 0x20), 4);
 		((Unk_ov129_020bbbec *)self)->func_ov129_020bfa8c();
 		self->active = 0;
-	}
-	if (self->timer >= 0x40) {
-		return;
 	}
 	func_02043f10(&self->position, (Vec2_32 *)((u8 *)self + 0x24), 0x800, 0x1000);
 }
@@ -886,4 +888,35 @@ extern "C" void func_ov129_020e2d44(Card358 *self, s32 index)
 	self->_80 = 0x16f;
 	self->state = data_ov129_02119da4;
 	self->prevState = self->state;
+}
+
+extern s32 data_ov129_02119d38;
+extern Object358::StateFunc data_ov129_02119de4;
+extern "C" s32 func_0200e6a4();
+
+extern "C" s32 func_ov129_020e21e8()
+{
+	s32 result = 3;
+	s32 value = func_0200e6a4();
+	if (value < 0x200) {
+		result = 0;
+	} else if (value < 0x400) {
+		result = 1;
+	} else if (value < 0xa00) {
+		result = 2;
+	}
+	return result;
+}
+
+void Object358::func_ov129_020e36a4()
+{
+	for (s32 i = 0; i < data_ov129_02119d38; i++) {
+		*((u8 *)this + 0x18e + i * 0xac) = 0;
+	}
+	if (this->_b00 != 0) {
+		this->_0cc = 180;
+	} else {
+		this->_0cc = 228;
+	}
+	this->_0c0 = data_ov129_02119de4;
 }

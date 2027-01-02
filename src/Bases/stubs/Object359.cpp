@@ -108,3 +108,60 @@ extern "C" bool func_ov129_020e49d0(u8 *self)
 	(((Unk_State359 *)self)->*STATE(0xf04))();
 	return true;
 }
+
+class Unk_ov129_020e4e7c_Target;
+typedef void (Unk_ov129_020e4e7c_Target::*Unk_ov129_020e4e7c_State)();
+
+struct Unk_ov129_020e54e8_Virtual {
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	virtual s32 v3();
+};
+
+extern "C" Vec2_32 func_ov129_020be07c(void *);
+extern "C" void func_ov129_020e42e0(const Vec2_32 &, s16);
+extern Unk_ov129_020e4e7c_State data_ov129_02119f10;
+
+extern "C" void func_ov129_020e4e7c(u8 *self)
+{
+	*(u16 *)(self + 0x1714) = 120;
+	*(u16 *)(self + 0x1716) = 60;
+	*(u16 *)(self + 0x1718) = 0;
+	*(u16 *)(self + 0x171a) = 1200;
+	*(s32 *)(self + 0x16f8) = 0x100000;
+	*(s32 *)(self + 0x16fc) = 0x4000;
+	*(s32 *)(self + 0x1700) = 0;
+	*(s32 *)(self + 0x1704) = 0x1200;
+	*(s32 *)(self + 0x170c) = 0x100000;
+	*(s32 *)(self + 0x1710) = 0;
+	*(Unk_ov129_020e4e7c_State *)(self + 0xf04) = data_ov129_02119f10;
+}
+
+extern "C" void func_ov129_020e54e8(Unk_ov129_020e54e8_Virtual *self)
+{
+	Vec2_32 position = func_ov129_020be07c(self);
+	Vec2_32 target(position.x, 0xc0000);
+	func_ov129_020e42e0(target, self->v3());
+}
+
+void Unk_ov129_020e452c::func_ov129_020e463c(const Vec2_32 &position, s16 arg1)
+{
+	this->_008 = position.x;
+	this->_00c = position.y;
+	s32 x = this->_008;
+	if (x < 0x20000) {
+		x = 0x20000;
+	} else if (x > 0xe0000) {
+		x = 0xe0000;
+	}
+	this->_008 = x;
+	this->_034 = 0;
+	this->_038 = -0x400;
+	this->_044 = 0;
+	this->_03c = 0x1000;
+	this->_040 = 0x30000;
+	this->_020 = arg1;
+	this->_014 = 1;
+	this->_010 = 0x96;
+}
