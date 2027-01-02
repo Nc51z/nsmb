@@ -409,3 +409,58 @@ extern "C" bool func_ov088_02180ce4(void *a0)
 {
 	return ((Texture *)a0)->load((void *)FS::Cache::getFile(0x5aa)) != 0;
 }
+
+struct Unk_02180e6c {
+	Texture texture; // 0x0
+	u32 params[2]; // 0x8
+	u32 texCoords[4]; // 0x10
+	s16 _20; // 0x20
+	s16 _22; // 0x22
+	s16 _24; // 0x24
+	s16 _26; // 0x26
+	s16 _28; // 0x28
+	u8 _pad_2a[0x2];
+};
+
+inline u32 _PackTexCoord(s16 s, s16 t)
+{
+	return (u16)s | ((u16)t << 16);
+}
+
+extern u8 data_ov010_0212acf0[];
+extern "C" void func_ov010_020f5d70(Vec3_32 *, void *);
+extern "C" void func_ov010_020f5f90(Texture *, u32 *, u32, u32, u32);
+extern "C" void func_ov088_02180d2c(void *);
+
+extern "C" void func_ov088_02180e6c(Unk_02180e6c *self, s32 width, s32 height)
+{
+	s32 w = width << 9;
+	s32 left = -w;
+	self->_22 = w;
+	self->_20 = left;
+	s32 top = left + 0x400;
+	self->_24 = top;
+	self->_28 = -top;
+	self->_26 = -(height << 10) - 0x600;
+}
+
+extern "C" void func_ov088_02180ea0(Unk_02180e6c *self, s8 width, s8 height)
+{
+	self->texCoords[0] = _PackTexCoord(width << 8, 0x100);
+	self->texCoords[1] = _PackTexCoord(width << 8, 0);
+	self->texCoords[2] = _PackTexCoord(0, height << 8);
+	self->texCoords[3] = _PackTexCoord(0x100, height << 8);
+}
+
+extern "C" void func_ov088_02180c9c(void *self, u32 width, u32 height)
+{
+	func_ov088_02180ea0((Unk_02180e6c *)self, width, height);
+	func_ov088_02180e6c((Unk_02180e6c *)self, width, height);
+	func_ov010_020f5f90(&((Unk_02180e6c *)self)->texture, ((Unk_02180e6c *)self)->params, 0x30000, 0, 0);
+}
+
+extern "C" void func_ov088_02180c78(void *self, Vec3_32 *position)
+{
+	func_ov010_020f5d70(position, data_ov010_0212acf0);
+	func_ov088_02180d2c(self);
+}
