@@ -910,11 +910,11 @@ s32 func_020204e0(s8 a0)
 	if (isVsMode() && data_ov052_0215c89c == 2) {
 		return data_0208b364[a0];
 	}
-	if (a0 & ~1) {
-		return 0;
+	if ((a0 & ~1) == 0) {
+		data_0208b364[a0]--;
+		return data_0208b364[a0];
 	}
-	data_0208b364[a0]--;
-	return data_0208b364[a0];
+	return 0;
 }
 
 void func_02020544(u32 a0)
@@ -1059,8 +1059,9 @@ extern "C" s32 func_020217a0(Unk_02021920 *a0, u32 x, u32 y)
 extern "C" void func_02021808()
 {
 	for (s32 i = 0; i < 2; i++) {
-		data_0208b4ec[i] = data_0208b4f0[i] ^ data_0208b4c8[i]._000;
-		data_0208b4f0[i] = data_0208b4c8[i]._000;
+		u8 now = data_0208b4c8[i]._000;
+		data_0208b4ec[i] = now ^ data_0208b4f0[i];
+		data_0208b4f0[i] = now;
 		data_0208b4e8[i] = data_0208b4c8[i]._002;
 		data_0208b4f4[i] = data_0208b4c8[i]._003;
 	}
@@ -1840,14 +1841,23 @@ extern "C" void func_02023f04(s32 a0)
 
 extern "C" void func_02023f5c()
 {
-	u32 high = Nitro::func_01ffa9a0() << 16;
-	func_02044308(data_0208b5e8, Nitro::func_01ffa9a0() | high);
+	u32 value = Nitro::func_01ffa9a0() << 16;
+	value |= Nitro::func_01ffa9a0();
+	func_02044308(data_0208b5e8, value);
 }
 
 extern "C" void func_0202411c()
 {
-	s32 child = MB_IsMultiBootChild();
-	func_02024244(child ? 0xa5 : 0xa6, child ? 8 : 0);
+	s32 message;
+	s32 mode;
+	if (MB_IsMultiBootChild()) {
+		message = 0xa5;
+		mode = 8;
+	} else {
+		message = 0xa6;
+		mode = 0;
+	}
+	func_02024244(message, mode);
 	App::forceDisplayOn();
 	if (data_0208b578 != 0) {
 		func_ov130_02122e5c();
