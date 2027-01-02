@@ -73,11 +73,21 @@ struct Data_0208b520 {
 	s32 _010; // 0x010
 	ParticleList _014; // 0x014
 	s32 _75c; // 0x75c
-	u8 _760[0x14]; // 0x760
+	u8 _760[8]; // 0x760
+	s32 _768; // 0x768
+	u8 _76c[8]; // 0x76c
 	u8 _774[4]; // 0x774
 	u8 _778[4]; // 0x778
 	s32 _77c; // 0x77c
-	u8 _780[4]; // 0x780
+	u8 _780[8]; // 0x780
+	s32 _788; // 0x788
+	u8 _78c[0x38]; // 0x78c
+	s32 _7c4; // 0x7c4
+	u8 _7c8[8]; // 0x7c8
+	s32 _7d0; // 0x7d0
+	u8 _7d4[0x14]; // 0x7d4
+	s32 _7e8; // 0x7e8
+	u8 _7ec[4]; // 0x7ec
 };
 
 struct Data_save {
@@ -278,6 +288,9 @@ extern s32 data_0208b4d8[];
 extern s32 data_0208b510;
 extern s32 data_0208b518;
 extern Data_0208b520 *data_0208b520;
+namespace Nitro {
+s32 func_0204f3b8(void *, s32, s32);
+}
 extern s32 data_0208b524;
 extern u8 data_0208b578;
 extern s32 data_0208b57c;
@@ -329,7 +342,7 @@ extern "C" void func_02020c64();
 extern "C" void func_020210dc(u32);
 extern "C" void func_020215bc(s32, s32, s32, s32);
 extern "C" void func_02021bf0(void *);
-extern "C" s32 func_02021e7c(void *, void *);
+extern "C" s32 func_02021e7c(void *, void *, s32);
 extern "C" s32 func_02021f00();
 extern "C" void func_02021f08();
 extern "C" void func_02021f30();
@@ -476,6 +489,7 @@ namespace App
 {
 typedef void (*CallbackFunction)();
 extern CallbackFunction updateTask;
+s32 getBootTarget();
 void initialize();
 void forceDisplayOn();
 void stop();
@@ -1170,7 +1184,37 @@ extern "C" s32 func_02021d20(s32 a0, ParticleEmitterList *list, s32 a2)
 	return 1;
 }
 
-extern "C" s32 func_02021e7c(void *a0, void *a1)
+struct Unk_02021e00_Node {
+	Unk_02021e00_Node *_000; // 0x000
+	u8 _004[4];
+	s32 _008; // 0x008
+	s32 _00c; // 0x00c
+	u8 _010[0x14];
+	u16 _024; // 0x024
+	u16 _026; // 0x026
+	u8 _028[0x10];
+	s32 _038; // 0x038
+	s32 _03c; // 0x03c
+};
+
+struct Unk_02021e00 {
+	u8 _000[8];
+	Unk_02021e00_Node *_008; // 0x008
+};
+
+s32 func_ov000_020a6e70(s32, s32, u32, s32);
+
+extern "C" s32 func_02021e00(void *a0, Unk_02021e00 *a1, s32 a2)
+{
+	for (Unk_02021e00_Node *node = a1->_008; node != 0; node = node->_000) {
+		if (func_ov000_020a6e70(node->_008 + node->_038, node->_00c + node->_03c, 0, -1) == 0) {
+			node->_026 = node->_024;
+		}
+	}
+	return func_02021e7c(a0, a1, a2);
+}
+
+extern "C" s32 func_02021e7c(void *a0, void *a1, s32)
 {
 	Unk_02021e7c *p = (Unk_02021e7c *)a0;
 	p->_004 = ((Unk_02021e7c_2 *)a1)->_04e;
@@ -1305,6 +1349,17 @@ extern "C" s32 func_020220d8(s32 a0, void *a1, s32 a2)
 	return result;
 }
 
+extern void (*data_02039968)(Vec3_32 *, s32);
+
+extern "C" s32 func_02022134(u32 a0, const Vec3_32 *a1)
+{
+	Vec3_32 pos(*a1);
+	if (App::getBootTarget() == 0) {
+		data_02039968(&pos, 1);
+	}
+	return Nitro::func_0204f3b8((void *)data_0208b520->_010, a0, (s32)&pos.x);
+}
+
 void func_020221b4(Vec3_32 *a0)
 {
 	func_02022b64(0xa3, (Vec3_32 *)a0);
@@ -1339,6 +1394,32 @@ extern "C" void func_02022244(Vec3_32 *a0)
 inline s32 playEffect(s32 handle, s32 id, s32 x, s32 y, s32 z, void *slot)
 {
 	return func_02022890((void *)handle, id, &Vec3_32(x, y, z), 0, 0, 0, slot);
+}
+
+extern "C" void func_02022274(s32 x, s32 y, s32 z)
+{
+	data_0208b520->_768 = playEffect(data_0208b520->_768, 0xda, x, y, z, data_0208b520->_76c);
+}
+
+extern "C" void func_020222ec(s32 x, s32 y, s32 z)
+{
+	data_0208b520->_7e8 = playEffect(data_0208b520->_7e8, 0x9c, x, y, z, data_0208b520->_7ec);
+}
+
+extern "C" s32 func_02022364(s32 x, s32 y, s32 z)
+{
+	data_0208b520->_7d0 = playEffect(data_0208b520->_7d0, 0xcf, x, y, z, data_0208b520->_7d4);
+	return data_0208b520->_7d0;
+}
+
+extern "C" void func_020223e4(s32 x, s32 y, s32 z)
+{
+	data_0208b520->_7c4 = playEffect(data_0208b520->_7c4, 0xeb, x, y, z, data_0208b520->_7c8);
+}
+
+extern "C" void func_020225fc(s32 x, s32 y, s32 z)
+{
+	data_0208b520->_788 = playEffect(data_0208b520->_788, 0xd4, x, y, z, data_0208b520->_78c);
 }
 
 extern "C" void func_02022674(s32 x, s32 y, s32 z)
@@ -1416,6 +1497,39 @@ extern "C" void func_02022a90(void *a0, void *a1)
 	p->_050 = ((Unk_02022a90_2 *)a1)->_000;
 	p->_052 = ((Unk_02022a90_2 *)a1)->_002;
 	p->_054 = ((Unk_02022a90_2 *)a1)->_004;
+}
+
+s32 func_02022b64(u32 a0, Vec3_32 *a1)
+{
+	Vec3_32 pos(*a1);
+	if (App::getBootTarget() == 0) {
+		data_02039968(&pos, 1);
+	}
+	return Nitro::func_0204f3b8((void *)data_0208b520->_00c, a0, (s32)&pos.x);
+}
+
+namespace Nitro {
+void func_0204f4e0(void *);
+}
+void func_02021ae8(void *);
+
+struct Unk_02022c3c {
+	u8 _000[0xc];
+	void *_00c; // 0x00c
+	void *_010; // 0x010
+	u8 _014[4];  // 0x014
+};
+
+extern "C" void func_02022c3c(Unk_02022c3c *a0)
+{
+	if (data_0203cf80 != 0 || (App::getBootTarget() == 0 && isVsMode())) {
+		func_02021ae8(a0->_014);
+		Nitro::func_0204f4e0(a0->_00c);
+		if (a0->_010 != 0) {
+			Nitro::func_0204f4e0(a0->_010);
+		}
+	}
+	data_0203cf80 = 1;
 }
 
 extern "C" void func_02022be4()
