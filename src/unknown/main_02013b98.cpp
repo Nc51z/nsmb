@@ -481,7 +481,7 @@ extern u8 data_ov011_0212e9e8[];
 extern u8 data_ov011_0212ea00[];
 extern u8 data_ov011_0212f54c[];
 extern "C" s32 func_02009190(s32, s32);
-extern "C" void func_0200c600(const void *, s32, s32, u32, u32, u32, const Vec2_32 *, u32, const s16 *, u32);
+extern "C" s32 func_0200c600(const void *, s32, s32, u32, u32, u32, const Vec2_32 *, u32, const s16 *, u32);
 extern "C" s32 func_0200d87c(void *, s32, s32, s32, u32, u32, Vec3_32 *, u32, void *, u32);
 extern "C" u8 func_02013b98(u32);
 extern "C" s32 func_02013bdc();
@@ -639,7 +639,7 @@ extern "C" void func_020157b0(void *, s32);
 extern "C" s32 func_02016fd4(void *, void *, s32, s32);
 extern "C" void func_0201739c();
 extern "C" void func_02017314();
-extern "C" void func_02017274();
+extern "C" s32 func_02017274();
 extern "C" void func_02012398(s32, void *);
 extern "C" void *func_02044a6c(s32);
 extern "C" void MI_CpuCopy8(const void *, void *, u32);
@@ -1668,7 +1668,7 @@ extern "C" void func_02017510()
 	data_0208adbc = &label;
 	func_0201739c();
 	func_02017314();
-	App::updateTask = func_02017274;
+	App::updateTask = (App::CallbackFunction)func_02017274;
 	App::stop();
 }
 
@@ -1680,7 +1680,7 @@ extern "C" void func_02017560()
 	App::forceDisplayOn();
 	func_02012398(0xee, 0);
 	func_02017314();
-	App::updateTask = func_02017274;
+	App::updateTask = (App::CallbackFunction)func_02017274;
 	App::stop();
 }
 
@@ -2180,4 +2180,208 @@ extern "C" void func_02015c6c(s32 arg0, s32 arg1)
 		}
 		return;
 	}
+}
+
+extern "C" void func_02016000(void *, s32, s32, s32, s32);
+extern "C" void *func_02015258(void *);
+extern "C" s32 func_020161e4(s32, void *, s32, s32);
+extern "C" void func_020148b4(void *, s32, void *, s32, s32, s32);
+
+extern "C" s32 func_020158e4(void *a0, s32 a1, s32 a2, s32 a3, void *a4, s32 a5);
+extern "C" s32 func_0201596c(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+
+extern "C" FontString *func_0201427c(void *a0, s32 a1, s32 a2, s32 a3, void *a4)
+{
+	s32 width = (u32)(a3 << 11) >> 16;
+	func_020148b4(data_0203c044, 2, a4, width, 0, 0);
+	void *owner = (void *)func_02014a9c();
+	s32 string = func_0201596c(owner, (width << 5) + 0x6400000, 8, 2, a1, a2);
+	if (string != 0) {
+		func_020161d8((void *)string, (s32)data_0203c044, 2);
+		*(s32 *)(string + 0x148) = 1;
+	}
+	return (FontString *)string;
+}
+
+extern "C" s32 func_020158e4(void *a0, s32 a1, s32 a2, s32 a3, void *a4, s32 a5)
+{
+	s32 v1 = a1;
+	s32 v2 = a2;
+	s32 v3 = a3;
+	void *found = func_02015258(a0);
+	void *entry = found;
+	if (entry != 0) {
+		s32 failed = 0;
+		func_02016000(found, v1, v2, v3, a5);
+		if (func_02015f8c(entry) != 0) {
+			if (func_02016714((u8 *)entry + 0x20, a4) == 0) {
+				failed = 1;
+			}
+		} else {
+			failed = 1;
+		}
+		if (failed != 0) {
+			func_02015fe8(entry);
+			entry = NULL;
+		}
+	}
+	return (s32)entry;
+}
+
+extern "C" s32 func_0201596c(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5)
+{
+	s32 v1 = a1;
+	s32 v2 = a2;
+	s32 v3 = a3;
+	void *entry = func_02015258(a0);
+	if (entry != 0) {
+		s32 failed = 0;
+		func_02016000(entry, v1, v2, v3, func_02014ac0());
+		if (func_02015f8c(entry) != 0) {
+			if (func_020161e4(func_02014aa8(), (u8 *)entry + 0x20, a4, a5) == 0) {
+				failed = 1;
+			}
+		} else {
+			failed = 1;
+		}
+		if (failed != 0) {
+			func_02015fe8(entry);
+			entry = NULL;
+		}
+	}
+	return (s32)entry;
+}
+
+struct Unk_020178c8 {
+	u8 _000[0x10]; // 0x000
+	u8 _010[0x20]; // 0x010
+	u8 _030[0x68]; // 0x030
+	s32 _098;      // 0x098
+	s32 _09c;      // 0x09c
+	s32 _0a0;      // 0x0a0
+	s32 _0a4;      // 0x0a4
+};
+
+extern "C" void func_020178c8(Unk_020178c8 *self)
+{
+	u8 *second = self->_030;
+	if (func_0200c600(self->_010, self->_098 + 0x10, self->_09c + 0x34, 0x10, 0, 0, NULL, 0, NULL, 0) != 0) {
+		func_0200c600(second, self->_0a0 + 0x10, self->_0a4 + 0x6c, 0x10, 0, 0, NULL, 0, NULL, 0);
+		return;
+	}
+}
+
+extern "C" void Wifi_update();
+extern "C" void func_020123d8();
+extern "C" s32 Graphics_2DStep();
+extern "C" void Input_update(s32);
+namespace Nitro {
+void Graphics_ResetOAM();
+}
+namespace App {
+void reset(u32);
+}
+namespace Input {
+extern u8 localConsoleID;
+}
+extern u16 data_02087650[];
+extern "C" u32 FrameCounter;
+
+extern "C" s32 func_02017274()
+{
+	Wifi_update();
+	func_020123d8();
+	func_02014a30();
+	Input_update(Graphics_2DStep());
+	Nitro::Graphics_ResetOAM();
+	func_02018060((Unk_0201803c *)data_0208adbc);
+	s32 isParent;
+	if ((*(volatile u16 *)0x27ffc40) == 2) {
+		isParent = 1;
+	} else {
+		isParent = 0;
+	}
+	if (isParent == 0 && (data_02087650[Input::localConsoleID * 2] & 1) != 0) {
+		App::reset(0x10100);
+	}
+	FrameCounter++;
+	return 1;
+}
+
+struct Unk_0201518c_Font {
+	u8 *_000;        // 0x000
+	u8 _004[0x140];  // 0x004
+	void *_144;      // 0x144
+};
+
+struct Unk_0201518c {
+	u8 _000[0x15d8];
+	u8 *_15d8; // 0x15d8
+	s32 _15dc; // 0x15dc
+	s32 _15e0; // 0x15e0
+};
+
+extern "C" void func_02014fe8(void *, s32 *);
+
+extern "C" void func_0201518c(void *a0, void *a1)
+{
+	Unk_0201518c *self = (Unk_0201518c *)a0;
+	u8 *font = self->_15d8;
+	s32 code = *(s32 *)((u8 *)a1 + 4);
+	s32 *table = *(s32 **)(font + 0x144);
+	if (code == 0xa) {
+		self->_15e0 += font[0x151] + 0x10;
+		func_02014d24(self);
+		return;
+	}
+	s32 glyph = Nitro::func_020572c4(table, (u16)code);
+	glyph = glyph == 0xffff ? *(u16 *)(*table + 2) : glyph;
+	s32 params[2];
+	params[0] = (s32)Nitro::func_02057268(table, glyph);
+	s32 data = *(s32 *)(*table + 8);
+	params[1] = (glyph * (*(u16 *)(data + 2))) + (data + 8);
+	func_02014fe8(self, params);
+	self->_15dc += (*(s8 *)(params[0] + 2)) + self->_15d8[0x150];
+}
+
+struct Unk_02016e98 {
+	u8 _000[0x14]; // 0x000
+	u32 _014;      // 0x014
+	s32 _018;      // 0x018
+	s32 _01c;      // 0x01c
+	s32 _020;      // 0x020
+	u8 _024;       // 0x024
+	u8 _025[0xb];
+	s32 _030;      // 0x030
+	u8 _034[0x20];
+	void *_054;    // 0x054
+};
+
+extern "C" s32 func_02016e98(Unk_02016e98 *self)
+{
+	MI_CpuCopy8(self->_054, &self->_014, 0x20);
+	self->_014 = func_02017134(&self->_014);
+	self->_018 = func_02017134(&self->_018);
+	self->_01c = func_0201712c(&self->_01c);
+	self->_020 = func_0201712c(&self->_020);
+	self->_024 = func_0201711c(&self->_024);
+	self->_030 = func_0201712c(&self->_030);
+	s32 validMagic;
+	if (self->_018 == 0x626d6731) {
+		validMagic = 1;
+	} else {
+		validMagic = 0;
+	}
+	s32 hasSize;
+	if (self->_01c != 0) {
+		hasSize = 1;
+	} else {
+		hasSize = 0;
+	}
+	u32 magic = self->_014;
+	s32 validCount = self->_020 == 2 ? 1 : 0;
+	if (magic == 0x4d455347 && validMagic != 0 && hasSize != 0 && validCount != 0) {
+		return 1;
+	}
+	return 0;
 }
