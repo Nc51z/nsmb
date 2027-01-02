@@ -1,5 +1,29 @@
 #include "VsResultsScreen.hpp"
 
+extern "C" s32 func_0200e7ac(s32);
+extern "C" void func_0200e7b8(s32);
+extern "C" void func_0200e7c4(s32);
+extern "C" s32 func_02011dd4();
+extern VsResultsScreen::Func data_ov052_0215bb5c;
+
+void VsResultsScreen::func_ov052_02155d64()
+{
+	if (func_0200e7ac(0) != 0) {
+		func_0200e7b8(0);
+		this->_06c = 1;
+		func_02011e7c(0x20, 0);
+		this->_064 = NULL;
+	}
+}
+
+void VsResultsScreen::func_ov052_02155db4()
+{
+	if (func_02011dd4() != 0) {
+		func_0200e7c4(0);
+		this->_064 = data_ov052_0215bb5c;
+	}
+}
+
 void VsResultsScreen::func_ov052_02155f88(u32 arg0, u32 arg1)
 {
 	this->func_ov052_02155fac(arg0, arg1);
@@ -24,6 +48,40 @@ void VsResultsScreen::func_ov052_02156350()
 {
 }
 
+void VsResultsScreen::func_ov052_021564f8()
+{
+	this->_080[this->_071].set(this->_098 << 12);
+	this->_098--;
+	if (this->_098 == 0) {
+		this->_070 = 5;
+		this->_072 = 30;
+	}
+}
+
+void VsResultsScreen::func_ov052_02156540()
+{
+	this->_080[this->_071].set((3 - this->_098) << 12);
+	this->_098--;
+	if (this->_098 == 0) {
+		this->_070 = 4;
+		this->_098 = 3;
+	}
+}
+
+void VsResultsScreen::func_ov052_021566ec()
+{
+	if (this->_098 == 0 && this->_06c != 0) {
+		BOOL done = Math::expLerp(&this->_080[0].x, 0, 0x400, 0x30000, 0x800) == 0;
+		this->_080[1].x = -this->_080[0].x;
+		if (done) {
+			this->_070 = 2;
+		}
+	}
+	if (this->_098 > 0) {
+		this->_098--;
+	}
+}
+
 void VsResultsScreen::func_ov052_02156768()
 {
 	this->_098 = 0x3c;
@@ -37,6 +95,10 @@ void VsResultsScreen::func_ov052_021568d4()
 void *VsResultsScreen::create()
 {
 	return new VsResultsScreen();
+}
+
+VsResultsScreen::~VsResultsScreen()
+{
 }
 
 VsResultsScreen::VsResultsScreen()
@@ -75,7 +137,6 @@ void clear();
 }}
 
 extern s32 data_0208ae58;
-extern "C" void func_0200e7b8(s32);
 extern "C" void func_020180a4(void *);
 extern "C" s32 func_ov052_021568d8(void *);
 
