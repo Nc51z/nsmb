@@ -1576,9 +1576,9 @@ _ZN18Unk_ov129_021065fc19func_ov129_02107674Ev kind:function(arm,size=0x2c) addr
 func_ov129_021076a0 kind:function(arm,size=0x4c) addr:0x021076a0
 func_ov129_021076ec kind:function(arm,size=0xd8) addr:0x021076ec
 func_ov129_021077c4 kind:function(arm,size=0x2c) addr:0x021077c4
-func_ov129_021077f0 kind:function(arm,size=0x6c) addr:0x021077f0
-func_ov129_0210785c kind:function(arm,size=0x64) addr:0x0210785c
-func_ov129_021078c0 kind:function(arm,size=0x70) addr:0x021078c0
+_ZN18Unk_ov129_021078c0D0Ev kind:function(arm,size=0x6c) addr:0x021077f0
+_ZN18Unk_ov129_021078c0D1Ev kind:function(arm,size=0x64) addr:0x0210785c
+_ZN18Unk_ov129_021078c0C1Emm kind:function(arm,size=0x70) addr:0x021078c0
 _ZN9Object36119func_ov129_02107930Ev kind:function(arm,size=0xac) addr:0x02107930
 _ZN9Object36119func_ov129_021079dcEm kind:function(arm,size=0x94) addr:0x021079dc
 _ZN9Object36119func_ov129_02107a70Em kind:function(arm,size=0xcc) addr:0x02107a70
@@ -2867,7 +2867,7 @@ data_ov129_0211b4dc kind:data(any) addr:0x0211b4dc
 data_ov129_0211b4e4 kind:data(any) addr:0x0211b4e4
 data_ov129_0211b4ec kind:data(any) addr:0x0211b4ec
 data_ov129_0211b4f4 kind:data(any) addr:0x0211b4f4
-data_ov129_0211b508 kind:data(any) addr:0x0211b508
+_ZTV18Unk_ov129_021078c0 kind:data(any) addr:0x0211b500
 Object361_Profile kind:data(any) addr:0x0211b510
 _ZTV9Object361 kind:data(any) addr:0x0211b524
 data_ov129_0211b5ac kind:data(any) addr:0x0211b5ac

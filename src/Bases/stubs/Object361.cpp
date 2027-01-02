@@ -383,6 +383,22 @@ extern "C" void func_ov129_021077c4(u8 *self)
 	((Unk_ov130_02125664 *)(self + 0x88))->create(file, 0, 0);
 }
 
+struct Unk_0204430c {
+	void func_0204430c();
+};
+
+Unk_ov129_021078c0::Unk_ov129_021078c0(u32 arg0, u32 arg1)
+{
+	this->_004 = arg0;
+	this->_008 = arg1;
+	this->_17b = 1;
+}
+
+Unk_ov129_021078c0::~Unk_ov129_021078c0()
+{
+	((Unk_0204430c *)data_ov129_0212246c)->func_0204430c();
+}
+
 struct Unk_ov129_021065fc_View {
 	u8 _00[0x14];
 	s32 _14; // 0x14

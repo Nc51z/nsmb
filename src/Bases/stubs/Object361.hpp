@@ -2,6 +2,7 @@
 #include "../StageEntity.hpp"
 #include "../../AAA.hpp"
 #include "../UnkTypes.hpp"
+#include "../../Minigame/MGModel.hpp"
 
 // MainProfileTable slot 361  |  ov129  |  profile @ 0x0211b510
 struct Object361_be44 {
@@ -48,6 +49,30 @@ public:
 	u8 _pad_076[0x10a];
 
 	void func_ov129_02107674();
+};
+
+class Unk_ov129_021078c0 {
+public:
+	u32 _004; // 0x004
+	u32 _008; // 0x008
+	u8 _pad_00c[0x4];
+	Vec2_32 _010;    // 0x010
+	Vec2_32 _01c;    // 0x01c
+	Vec2_32 _028;    // 0x028
+	Vec2_32 _034;    // 0x034
+	u8 _pad_040[0x8];
+	Vec2_32 _048;    // 0x048
+	Vec2_32 _054;    // 0x054
+	Vec3_16 _060;    // 0x060
+	Vec3_16 _06c;    // 0x06c
+	u8 _pad_078[0x4];
+	Vec2_32 _07c;    // 0x07c
+	Unk_ov130_02125664 _088; // 0x088
+	u8 _pad_118[0x63];
+	u8 _17b; // 0x17b
+
+	Unk_ov129_021078c0(u32 arg0, u32 arg1);
+	virtual ~Unk_ov129_021078c0();
 };
 
 class Object361 : public Unk_ov129_020ba238 {
