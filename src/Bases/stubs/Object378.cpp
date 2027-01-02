@@ -1,4 +1,9 @@
 #include "Object378.hpp"
+#include "Object382.hpp"
+
+Unk_ov129_0210d594::Unk_ov129_0210d594()
+{
+}
 
 extern s32 data_ov127_020b53c8;
 extern "C" bool func_ov127_02099dc8(s32, s32, s32, s32, s32);
