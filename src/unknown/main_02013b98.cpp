@@ -95,7 +95,10 @@ class StringCache : public FontCache
 class CharacterCache : public FontCache
 {
       public:
+	u8 _024[0x8]; // 0x024
+
 	CharacterCache();
+	virtual ~CharacterCache();
 };
 
 class FontString
@@ -111,7 +114,8 @@ class FontString
 	StringCache _020; // 0x020
 	s32 _144;         // 0x144
 	s32 _148;         // 0x148
-	u8 _pad_14c[0x4];
+	u8 _14c[3]; // 0x14c
+	u8 _14f;    // 0x14f
 	u8 _150;  // 0x150
 	u8 _151;  // 0x151
 	u8 _152;  // 0x152
@@ -2136,6 +2140,10 @@ CharacterCache::CharacterCache()
 {
 }
 
+CharacterCache::~CharacterCache()
+{
+}
+
 extern "C" void func_020153ec(s32 arg0)
 {
 	s32 value = arg0;
@@ -2384,4 +2392,121 @@ extern "C" s32 func_02016e98(Unk_02016e98 *self)
 		return 1;
 	}
 	return 0;
+}
+
+extern "C" void func_02016000(void *a0, s32 a1, s32 a2, s32 a3, s32 a4)
+{
+	FontString *self = (FontString *)a0;
+	self->_008 = 0;
+	self->_00c = 0;
+	self->_010 = 0;
+	self->_014 = a1;
+	self->_018 = a2;
+	self->_01c = a3;
+	FontCache *cache = &self->_020;
+	s32 size = cache->v06();
+	cache = &self->_020;
+	Nitro::func_02066fe8(cache->v07(), 0, size);
+	self->_144 = a4;
+	self->_148 = 0;
+	for (s32 i = 0; (u32)i < 3; i++) {
+		self->_14c[i] = 0xd;
+	}
+	self->_14f = 0;
+	self->_150 = 1;
+	self->_151 = 0;
+	self->_152 = 0;
+	self->_153 = 1;
+	self->_154 = 0;
+	self->_158 = 0;
+}
+
+struct Unk_02014c08 {
+	u8 _000[0x15d8];
+	FontString *_15d8; // 0x15d8
+	u8 _15dc[0x8];
+	u8 _15e4; // 0x15e4
+	u8 _15e5; // 0x15e5
+	u8 _15e6; // 0x15e6
+};
+
+extern "C" void func_02014c08(void *a0, void *a1)
+{
+	Unk_02014c08 *self = (Unk_02014c08 *)a0;
+	FontString *string = (FontString *)a1;
+	self->_15d8 = string;
+	func_02015f08(self->_15d8);
+	FontCache *cache = &string->_020;
+	s32 buffer = (s32)cache->v07();
+	if (string->_153 != 0) {
+		self->_15e4 = 0;
+		self->_15e5 = 1;
+		self->_15e6 = 2;
+		func_02016a78(self);
+		func_02016890(self, buffer);
+		do {
+		} while (func_020168b0(self, 0) != 0);
+		self->_15e4 = 1;
+		self->_15e5 = 1;
+		self->_15e6 = 2;
+		func_02016a78(self);
+		func_02016890(self, buffer);
+		do {
+		} while (func_020168b0(self, 0) != 0);
+	}
+	self->_15e4 = 0;
+	self->_15e5 = 0;
+	self->_15e6 = 3;
+	func_02016a78(self);
+	func_02016890(self, buffer);
+	do {
+	} while (func_020168b0(self, 0) != 0);
+	self->_15d8 = 0;
+}
+
+static inline u8 *getObjVram()
+{
+	return (u8 *)0x6400000;
+}
+
+static inline u32 getObjCharacterAddress(u32 tile)
+{
+	return (u32)(getObjVram() + (tile << 5));
+}
+
+struct Unk_02017a90 {
+	u8 _000[0x90];
+	u8 _090[0x18]; // 0x090
+	s32 _0a8;      // 0x0a8
+	s32 _0ac;      // 0x0ac
+};
+
+extern u8 data_0202668c[];
+
+extern "C" void func_02017a90(void *a0)
+{
+	Unk_02017a90 *self = (Unk_02017a90 *)a0;
+	s32 timer = self->_0a8;
+	if (timer >= 0) {
+		self->_0a8 = timer + 1;
+		if (self->_0a8 >= 4) {
+			self->_0a8 = 0;
+			self->_0ac++;
+			if (self->_0ac >= 8) {
+				self->_0ac = 0;
+			}
+			s32 character = self->_0ac + 0xe020;
+			CharacterCache cache;
+			func_02018170(&cache, character);
+			s32 string = func_020158e4((void *)func_02014a9c(), getObjCharacterAddress(0xe30), 2, 2, &cache, func_02014ab4());
+			if (string != 0) {
+				func_020161d8((void *)string, (s32)data_0202668c, 1);
+				((FontString *)string)->_14c[0] = 0xd;
+				((FontString *)string)->_153 = 0;
+				func_020148b4(data_0202668c, 1, self->_090, 0xe30, 2, 0);
+			}
+			return;
+		}
+		return;
+	}
 }
