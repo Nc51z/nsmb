@@ -4,6 +4,15 @@
 #include "../UnkTypes.hpp"
 #include "../../unknown/Unk_02014820.hpp"
 
+// Entry of the cell bank loaded in Layout::bncl
+struct Unk_ov004_BNCLCell {
+	s16 x : 12;
+	s16 : 4;
+	s16 y : 12;
+	s16 : 4;
+	u8 _04[0x4];
+};
+
 class Object315_Item {
 public:
 	u8 type; // 0x00: 1 = sprite, 2 = layout cell
@@ -11,9 +20,10 @@ public:
 	u8 _pad0[0x2];
 	s32 _04;
 	u32 _08;
-	u8 _pad1[0x8];
-	u32 _14;
-	u8 _pad2[0x4];
+	s32 _0c;
+	u8 _pad1[0x4];
+	s32 _14;
+	s32 _18;
 	u8 cellID; // 0x1c
 	u8 _pad3[0x3];
 

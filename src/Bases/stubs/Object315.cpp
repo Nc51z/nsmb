@@ -2,6 +2,7 @@
 
 extern "C" {
 void func_ov004_020cc720(Object315_Item *);
+extern s32 data_ov004_020ccc38[];
 void func_0200d87c(void *, u32, u32, u32, u32, u32, u32, u32, u32, u32);
 extern void *data_ov004_020ccd3c[8];
 }
@@ -145,11 +146,35 @@ s32 Object315::onCreate()
 	return 1;
 }
 
+extern void (Object315_Item::*data_ov004_020ccdc0[])();
+
 class Unk_ov004_020ccc58 {
 public:
 	static void func_ov004_020cc5e4();
+	void func_ov004_020cc6a8();
 };
 
 void Unk_ov004_020ccc58::func_ov004_020cc5e4()
 {
+}
+
+void Unk_ov004_020ccc58::func_ov004_020cc6a8()
+{
+	Object315_Item *item = (Object315_Item *)this;
+	const Unk_ov004_BNCLCell *cells = (const Unk_ov004_BNCLCell *)((u8 *)Layout::bncl[0] + 8);
+	const Unk_ov004_BNCLCell *cell = &cells[item->cellID];
+	item->_14 = cells[item->cellID].x;
+	item->_18 = cell->y;
+	item->_08 = data_ov004_020ccc38[item->cellID];
+	item->_0c = data_ov004_020ccc38[item->cellID] << 12;
+	item->_01 = 0;
+	item->_04 = 0;
+	item->type = 1;
+}
+
+extern "C" void func_ov004_020cc720(Object315_Item *item)
+{
+	if (data_ov004_020ccdc0[item->type] != 0) {
+		(item->*data_ov004_020ccdc0[item->type])();
+	}
 }
