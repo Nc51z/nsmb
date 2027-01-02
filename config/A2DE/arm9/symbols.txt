@@ -1093,7 +1093,7 @@ _ZNK9FrameCtrl13getFrameCountEv kind:function(arm,size=0x14) addr:0x0201fe88
 _ZN9FrameCtrl4initEtmlt kind:function(arm,size=0x1c) addr:0x0201fe9c
 _ZN9FrameCtrl6updateEv kind:function(arm,size=0x68) addr:0x0201feb8
 StageController::~StageController kind:function(arm,size=0x20) addr:0x0201ff20
-StageController::~StageController_0201ff40 kind:function(arm,size=0x28) addr:0x0201ff40
+_ZN15StageControllerD0Ev kind:function(arm,size=0x28) addr:0x0201ff40
 _ZN5Actor7setPosXEm kind:function(arm,size=0x8) addr:0x0201ff68
 _ZN5Actor7incPosXEm kind:function(arm,size=0x10) addr:0x0201ff70
 _ZN15StageController9preUpdateEv kind:function(arm,size=0x44) addr:0x0201ff80
@@ -1173,8 +1173,7 @@ func_020215bc kind:function(arm,size=0x40) addr:0x020215bc
 func_020215fc kind:function(arm,size=0x58) addr:0x020215fc
 TouchPad_update kind:function(arm,size=0x118) addr:0x02021654
 TouchPad_init kind:function(arm,size=0x34) addr:0x0202176c
-func_020217a0 kind:function(arm,size=0x60) addr:0x020217a0
-func_02021800 kind:function(arm,size=0x8) addr:0x02021800
+func_020217a0 kind:function(arm,size=0x68) addr:0x020217a0
 func_02021808 kind:function(arm,size=0x74) addr:0x02021808
 func_0202187c kind:function(arm,size=0x64) addr:0x0202187c
 func_020218e0 kind:function(arm,size=0x40) addr:0x020218e0
@@ -1242,7 +1241,7 @@ func_02022d68 kind:function(arm,size=0x30) addr:0x02022d68
 func_02022d98 kind:function(arm,size=0x38) addr:0x02022d98
 func_02022dd0 kind:function(arm,size=0x2bc) addr:0x02022dd0
 func_0202308c kind:function(arm,size=0x1c) addr:0x0202308c
-func_020230a8 kind:function(arm,size=0x70) addr:0x020230a8
+_ZN12Unk_02023180D0Ev kind:function(arm,size=0x70) addr:0x020230a8
 _ZN12Unk_02023180D1Ev kind:function(arm,size=0x68) addr:0x02023118
 _ZN12Unk_02023180C1Ev kind:function(arm,size=0x13c) addr:0x02023180
 func_020232bc kind:function(arm,size=0xc) addr:0x020232bc
@@ -1794,12 +1793,12 @@ data_0203c960 kind:data(any) addr:0x0203c960
 data_0203cc44 kind:data(any) addr:0x0203cc44
 _ZTV15StageController kind:data(any) addr:0x0203cf28
 data_0203cf80 kind:data(any) addr:0x0203cf80
-ParticleHandler::vtable kind:data(any) addr:0x0203cf8c
+_ZTV15ParticleHandler kind:data(any) addr:0x0203cf84
 ParticleControllerManual::vtable kind:data(any) addr:0x0203cf9c
 ParticleControllerManualLiquid::vtable kind:data(any) addr:0x0203cfac
-ParticleController::vtable kind:data(any) addr:0x0203cfbc
+_ZTV18ParticleController kind:data(any) addr:0x0203cfb4
 ParticleControllerLiquid::vtable kind:data(any) addr:0x0203cfcc
-ParticleControllerBase::vtable kind:data(any) addr:0x0203cfdc
+_ZTV22ParticleControllerBase kind:data(any) addr:0x0203cfd4
 data_0203cfe4 kind:data(any) addr:0x0203cfe4
 _ZTV11dFaderColor kind:data(any) addr:0x0203cff4
 _ZTV16dFaderBrightness kind:data(any) addr:0x0203d024
