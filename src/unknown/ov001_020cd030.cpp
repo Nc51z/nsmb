@@ -78,3 +78,29 @@ extern "C" s32 func_ov001_020cd084(void *a0)
 extern "C" void func_ov001_020cd094()
 {
 }
+
+struct Unk_ov001_020cd098_Vt {
+	virtual void v00();
+	virtual void v01();
+	virtual void v02();
+	virtual void init(s32, s32);
+};
+
+// dFader derivative, the vtables are written by hand.
+class Unk_ov001_020cd098
+{
+      public:
+	u32 *_000; // 0x000
+
+	Unk_ov001_020cd098();
+};
+
+extern u32 _ZTV6dFader[];
+extern u32 data_ov001_020ceb34[];
+
+Unk_ov001_020cd098::Unk_ov001_020cd098()
+{
+	this->_000 = _ZTV6dFader;
+	this->_000 = data_ov001_020ceb34;
+	((Unk_ov001_020cd098_Vt *)this)->init(0, 0);
+}

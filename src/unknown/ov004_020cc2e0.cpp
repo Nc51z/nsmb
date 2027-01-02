@@ -11,6 +11,24 @@ public:
 	void func_02007bfc();
 };
 
+class Base
+{
+      public:
+	void operator delete(void *);
+};
+
+class Scene : public Base
+{
+      public:
+	virtual ~Scene();
+};
+
+class Object14 : public Scene
+{
+      public:
+	virtual ~Object14();
+};
+
 extern u8 GlobalFader[];
 extern "C" s32 func_ov004_020cc2e0();
 extern "C" s32 func_ov004_020cc2e8();
@@ -122,4 +140,8 @@ extern "C" s32 func_ov004_020cc31c()
 	Actor::spawnActor(0x13b, 0, NULL, NULL, NULL, NULL);
 	func_02007bd8((s32)GlobalFader);
 	return 1;
+}
+
+Object14::~Object14()
+{
 }
