@@ -23,7 +23,8 @@ struct Direction204 {
 extern "C" void func_ov010_020f6488();
 extern "C" bool func_ov010_020f63e0(void *);
 extern "C" void func_ov059_021726c0(void *, Vec3_32 *);
-extern "C" s32 func_ov059_0217277c(void *, s32);
+struct Unk_0217277c;
+extern "C" s32 func_ov059_0217277c(Unk_0217277c *, s32);
 extern "C" void func_ov000_020aaf30(CollisionManager *, Vec3_32 *);
 extern "C" void func_0201e864(u32, u32);
 extern "C" void func_0201e35c(u32, u32);
@@ -65,7 +66,7 @@ bool Object204::onUpdate_0()
 		return true;
 	}
 	this->func_ov059_02173650(0);
-	s32 height = func_ov059_0217277c(this->_3f4, this->height);
+	s32 height = func_ov059_0217277c((Unk_0217277c *)this->_3f4, this->height);
 	{
 		Vec2_32 *currentSize = &this->collider.c;
 		Vec2_32 size = *currentSize;
@@ -116,7 +117,7 @@ s32 Object204::onCreate()
 	this->_4b7 = settings & 0xf;
 	this->_4b8 = (settings & 0xf00000) >> 20;
 	this->height = 0;
-	s32 height = func_ov059_0217277c(this->_3f4, this->height);
+	s32 height = func_ov059_0217277c((Unk_0217277c *)this->_3f4, this->height);
 	this->collider.initEx(this, -0x10000, height + 0x10000, 0x10000, 0, NULL, NULL, NULL, 0, 0, NULL);
 	this->collider.link();
 	this->state = NULL;
@@ -274,3 +275,29 @@ void *Object204::create()
 
 // 0x02174718
 ActorProfile Object204_Profile = { Object204::create, 204, 251, Object204::loadResources };
+
+struct Unk_0217277c {
+	u8 _pad_00[0x30];
+	s32 _30; // 0x30
+	u16 _34; // 0x34
+};
+
+static inline s32 _Blend204(s32 from, s32 to, s32 ratio)
+{
+	return from + (((to - from) * ratio) >> 16);
+}
+
+extern "C" s32 func_ov059_0217277c(Unk_0217277c *self, s32 value)
+{
+	s32 angle = _FixedMul((value >> 1) + 0x20000, 0x80);
+	self->_30 = value;
+	self->_34 = angle;
+	return _FixedMul(angle, 0x20000);
+}
+
+extern "C" u16 func_ov059_02172d98(void *, s32 ratio)
+{
+	s32 red = _Blend204(31, 31, ratio);
+	s32 other = _Blend204(31, 0, ratio);
+	return red | (other << 5) | (other << 10);
+}

@@ -809,3 +809,27 @@ ActorProfile Object28_Profile = { Object28::create, 28, 40, Object28::loadResour
 
 // 0x0214180c
 ActorProfile Object30_Profile = { Object30::create, 30, 42, Object28::loadResources };
+
+extern "C" void _ZN4Coin19func_ov010_020d81dcEm(void *, u8, u8);
+
+void Object28::entityCollision(ActiveCollider *collider, StageActor *actor)
+{
+	Object28 *owner = (Object28 *)collider->owner;
+	if (actor->object_id == 226) {
+		owner->_d3e = 1;
+	}
+}
+
+void Object28::func_ov025_0213ebc4()
+{
+	if ((u32)(this->_d14 - 4) <= 1) {
+		for (s32 i = 0; i < 5; i++) {
+			if (this->_4bc[i] != 0) {
+				Base *actor = ProcessManager::getObjectByID(this->_4bc[i]);
+				if (actor != NULL) {
+					_ZN4Coin19func_ov010_020d81dcEm(actor, this->direction, i);
+				}
+			}
+		}
+	}
+}

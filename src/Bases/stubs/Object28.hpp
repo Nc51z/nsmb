@@ -63,6 +63,7 @@ public:
 	virtual void _24();
 	void func_ov025_0213e604();
 	void func_ov025_0213ebc4();
+	void entityCollision(ActiveCollider *collider, StageActor *actor);
 
 	bool func_ov025_0213e62c();
 	bool func_ov025_0213ec24();

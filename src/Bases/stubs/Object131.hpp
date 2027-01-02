@@ -30,6 +30,7 @@ NTR_SIZE_GUARD(Unk_ov013_02138988, 0x24);
 // MainProfileTable slot 131  |  ov013  |  profile @ 0x0213ba78
 class Object131 : public StageEntity {
 public:
+	void entityCollision(ActiveCollider *collider, StageEntity *other);
 	typedef bool (Object131::*StateFunc)(s32);
 
 	BlendModelAnm blendModelAnm; // 0x3f4

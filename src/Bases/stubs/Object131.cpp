@@ -3348,3 +3348,20 @@ ActorProfile Object132_Profile = { Object132::create, 132, 150, Object132::loadR
 
 // 0x0213ba90
 ActorProfile Object133_Profile = { Object133::create, 133, 151, Object133::loadResources };
+
+void Object131::entityCollision(ActiveCollider *collider, StageEntity *other)
+{
+	if (this->_ab5 != 0) {
+		return;
+	}
+	if (other->object_id != 94) {
+		return;
+	}
+	func_02012398(0x70, &other->position);
+	if (other->velocity.x >= 0) {
+		other->_3ee = 1;
+	} else {
+		other->_3ee = 0;
+	}
+	other->collisionType |= 0x40;
+}
