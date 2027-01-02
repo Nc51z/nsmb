@@ -805,15 +805,15 @@ void Unk_ov010_020e2a10::func_ov010_020e33c8(s32 arg0, s32 arg1)
 	this->_02c.z = 0;
 }
 
-extern ActiveCollider data_ov010_021294ac;
+extern u8 data_ov010_021294ac[];
 extern u8 data_ov010_021218d0[];
-extern "C" void func_ov000_020a445c(ActiveCollider *, Vec3_32 *, void *, s32);
+extern "C" void func_ov000_020a445c(ActiveCollider *, Vec3_32 *, void *, s32, s32);
 
 extern "C" bool func_ov010_020e2dc4(Unk_ov010_020e2a10 *self)
 {
-	data_ov010_021294ac.resetCollisionState();
-	func_ov000_020a445c(&data_ov010_021294ac, &self->_00c, data_ov010_021218d0, 0);
-	u16 hit = data_ov010_021294ac._1c0 & 1;
+	((ActiveCollider *)data_ov010_021294ac)->resetCollisionState();
+	func_ov000_020a445c((ActiveCollider *)data_ov010_021294ac, &self->_00c, data_ov010_021218d0, 0, 0);
+	u16 hit = ((ActiveCollider *)data_ov010_021294ac)->_1c0 & 1;
 	return hit != 0;
 }
 
