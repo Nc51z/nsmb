@@ -327,8 +327,8 @@ extern "C" s32 func_02009cd4(s32);
 extern "C" void func_02009d30(void *, s32);
 extern "C" s32 func_02009d6c(s32, s32, s32);
 extern "C" s32 func_02009dc0(s32, s32, s32);
-extern "C" s32 func_02009e7c(s32, s32, s32, s32);
-extern "C" s32 func_02009ed4(s32, s32, s32, s32);
+extern "C" s32 func_02009e7c(s32, s32, s32, u8);
+extern "C" s32 func_02009ed4(s32, s32, s32, u8);
 extern "C" s32 func_02009f2c(s32, void *, s32);
 extern "C" void func_0200a10c(void *);
 extern "C" s32 func_0200a138(void *, s32);
@@ -352,6 +352,8 @@ extern "C" bool func_020442b0(void *);
 extern "C" void func_02044418(void *, s32);
 extern "C" void func_02044a50(s32);
 extern "C" s32 func_02044a6c(s32);
+extern "C" s32 func_02044a8c(s32, s32);
+extern "C" s32 FixedDiv(s32, s32);
 extern "C" void func_02044b20(s32, s32);
 extern "C" s32 func_02044cc8(void *, s32);
 extern "C" void func_ov000_020ae7c0(void *);
@@ -967,14 +969,17 @@ extern "C" s32 func_0200aca0(s32 a0)
 	return -(Game::cameraY[a0] + (Game::cameraZoomY[a0] >> 1));
 }
 
-class Vec3_32 {
-public:
+struct Vec3_32s {
 	s32 x; // 0x004
 	s32 y; // 0x008
 	s32 z; // 0x00c
+};
 
+class Vec3_32 : public Vec3_32s {
+public:
 	inline Vec3_32() {}
 	virtual inline ~Vec3_32() {}
+	Vec3_32 sub(Vec3_32s *a);
 };
 
 class Unk_0200ac90 {
@@ -984,6 +989,15 @@ public:
 
 	Unk_0200ac90();
 	~Unk_0200ac90();
+};
+
+class Vec2_32 {
+public:
+	s32 x; // 0x004
+	s32 y; // 0x008
+
+	inline Vec2_32() {}
+	virtual inline ~Vec2_32() {}
 };
 
 struct FileID {
@@ -1077,7 +1091,8 @@ void func_ov009_020cc5f8(u8 *);
 extern "C" s32 func_0206a478(void *, FileID);
 extern "C" void func_02008e54(void *, s32);
 extern "C" s32 func_02008d14(FileID, s32, s32);
-extern "C" void func_0200b2ac(void *, s32, s32, s32);
+extern "C" Vec2_32 func_0200b2ac(s32 x, s32 y, s16 angle);
+extern "C" s16 _FixedSinCosTbl[];
 extern "C" void MI_CpuCopy8(const void *, void *, u32);
 extern "C" s32 func_020088fc(s32, void *, s32);
 
@@ -1171,9 +1186,10 @@ extern "C" u32 func_02009acc(s32 a0)
 	return header >> 8;
 }
 
-extern "C" void func_0200b288(void *a0, Unk_0200b288 *a1, s32 a2)
+extern "C" void func_0200b288(Vec2_32 *result, Unk_0200b288 *a1, s32 a2)
 {
-	func_0200b2ac(a0, a1->_004, a1->_008, a2);
+	// func_0200b2ac renvoie un Vec2_32 : le pointeur de resultat est transmis tel quel
+	((void (*)(Vec2_32 *, s32, s32, s32))func_0200b2ac)(result, a1->_004, a1->_008, a2);
 }
 
 extern "C" void func_0200b8a4(Unk_0200b8a4 *a0, Unk_0200b8a4 *a1)
@@ -1453,8 +1469,8 @@ extern s32 data_02087700;
 class Vec2_32;
 extern "C" void *func_0200869c(u32);
 extern "C" s32 func_02009dec(s32 arg0, s32 arg1);
-extern "C" CacheEntry *func_02009f8c(u32, CacheEntry *, s32, s32, s32);
-extern "C" CacheEntry *func_0200a020(u32, CacheEntry *, s32, s32, s32);
+extern "C" CacheEntry *func_02009f8c(u32, CacheEntry *, s32, s32, u8);
+extern "C" CacheEntry *func_0200a020(u32, CacheEntry *, s32, s32, u8);
 extern "C" void func_0200c600(void *, s32, s32, u8, u8, u8, Vec2_32 *, u16, s16 *, u8);
 extern "C" void drawSprite(void *, s32, s32, u8, u8, u8, Vec2_32 *, u16, s16 *, u8);
 void func_02006740();
@@ -1662,7 +1678,7 @@ extern "C" s32 func_02009d6c(s32 a0, s32 a1, s32 a2)
 	return 1;
 }
 
-extern "C" s32 func_02009e7c(s32 a0, s32 a1, s32 a2, s32 a3)
+extern "C" s32 func_02009e7c(s32 a0, s32 a1, s32 a2, u8 a3)
 {
 	CacheEntry *entry = func_02009f8c(a0, (CacheEntry *)a1, a2, 1, a3);
 	if (entry == 0) {
@@ -1676,7 +1692,7 @@ extern "C" s32 func_02009e7c(s32 a0, s32 a1, s32 a2, s32 a3)
 	return data;
 }
 
-extern "C" s32 func_02009ed4(s32 a0, s32 a1, s32 a2, s32 a3)
+extern "C" s32 func_02009ed4(s32 a0, s32 a1, s32 a2, u8 a3)
 {
 	CacheEntry *entry = func_0200a020(a0, (CacheEntry *)a1, a2, 1, a3);
 	if (entry == 0) {
@@ -1924,4 +1940,162 @@ extern "C" s32 func_02009dec(s32 arg0, s32 arg1)
 		}
 	}
 	return 1;
+}
+
+extern "C" s32 func_02008828(s32 fileID, s32 flag)
+{
+	s32 file = func_02008f50(fileID);
+	if (file != 0) {
+		u32 size;
+		s32 buffer;
+		if (func_02008e00(file) != 0) {
+			s32 data = file + 4;
+			s32 fullSize = FS::getDecompressedSize((void *)data);
+			size = fullSize;
+			buffer = func_02044a6c(fullSize);
+			Nitro::func_02067258((void *)data, (void *)buffer);
+		} else {
+			FSFileData data;
+			func_02008e54(&data, fileID);
+			size = data.bottom - data.top;
+			Nitro::func_0206a3e0(&data);
+			buffer = func_02044a8c(size, 0x20);
+			MI_CpuCopy8((void *)file, (void *)buffer, size);
+		}
+		func_02008ff4();
+		if (flag != 0) {
+			func_0200765c(buffer, size);
+		}
+		return buffer;
+	}
+	Unk_02008e54 data2;
+	func_02008e54(&data2, fileID);
+	func_02008944((s32)&data2, flag);
+}
+
+extern "C" s32 func_020089a0(FSFileData *file, s32 flag)
+{
+	s32 buffer;
+	s32 size = file->bottom - file->top;
+	s32 source = func_02044a8c(size, -4);
+	func_02007684(source, size);
+	s32 read = func_020085ac((s32)file, source, size);
+	if (read != size) {
+		return 0;
+	}
+	if (func_02008e00(source) != 0) {
+		s32 fullSize = FS::getDecompressedSize((void *)(source + 4));
+		size = fullSize;
+		buffer = func_02044a6c(fullSize);
+		Nitro::func_02067258((void *)(source + 4), (void *)buffer);
+	} else {
+		buffer = func_02044a6c(size);
+		MI_CpuCopy8((void *)source, (void *)buffer, size);
+	}
+	func_02044a50(source);
+	Nitro::func_0206a3e0(file);
+	func_02008ff4();
+	if (flag != 0) {
+		func_0200765c(buffer, size);
+	}
+	return buffer;
+}
+
+extern "C" CacheEntry *func_02009f8c(u32 fileID, CacheEntry *entry, s32 count, s32 reuse, u8 type)
+{
+	CacheEntry *empty = 0;
+	s32 id = fileID;
+	s32 i = 0;
+	if (count > 0) {
+		s32 shortID = (u16)id;
+		do {
+			if (entry->_006 != 0) {
+				if (shortID == entry->_008) {
+					return entry;
+				}
+			} else if (reuse != 0) {
+				empty = entry;
+			}
+			i++;
+			entry++;
+		} while (i < count);
+	}
+	if (empty != 0 && loadFileInOv55Heap(empty, id, type) == 0) {
+		return 0;
+	}
+	return empty;
+}
+
+extern "C" CacheEntry *func_0200a020(u32 fileID, CacheEntry *entry, s32 count, s32 reuse, u8 type)
+{
+	CacheEntry *empty = 0;
+	s32 id = fileID;
+	s32 i = 0;
+	if (count > 0) {
+		s32 shortID = (u16)id;
+		do {
+			if (entry->_006 != 0) {
+				if (shortID == entry->_008) {
+					return entry;
+				}
+			} else if (reuse != 0) {
+				empty = entry;
+			}
+			i++;
+			entry++;
+		} while (i < count);
+	}
+	if (empty != 0 && func_0200a234(empty, id, type) == 0) {
+		return 0;
+	}
+	return empty;
+}
+
+struct Unk_0200abc4 {
+	u8 _000[0x4];
+	s32 x; // 0x004
+	s32 y; // 0x008
+	s32 z; // 0x00c
+	s32 _010; // 0x010
+	s32 _014; // 0x014
+	s32 _018; // 0x018
+	s32 _01c; // 0x01c
+	s32 _020; // 0x020
+	s32 _024; // 0x024
+	s32 _028; // 0x028
+};
+
+extern "C" void func_0200abc4(Unk_0200abc4 *self, Vec3_32 *position, Vec3_32 &target, s32 height, s32 duration)
+{
+	Vec3_32 delta = position->sub(&static_cast<Vec3_32s &>(target));
+	self->_028 = 0;
+	self->x = position->x;
+	self->y = position->y;
+	self->z = position->z;
+	self->_014 = height;
+	self->_018 = 0;
+	self->_024 = duration;
+	self->_010 = FixedDiv(self->_014 << 3, (self->_024 * self->_024) << 12) >> 1;
+	s32 time = self->_024 << 12;
+	s32 speedY = FixedDiv(delta.y, time);
+	if (speedY < 0) {
+		speedY = -speedY;
+	}
+	self->_020 = speedY;
+	s32 speedX = FixedDiv(delta.x, time);
+	if (speedX < 0) {
+		speedX = -speedX;
+	}
+	self->_01c = speedX;
+}
+
+extern "C" Vec2_32 func_0200b2ac(s32 x, s32 y, s16 angle)
+{
+	s32 index = ((u16)angle >> 4) << 1;
+	Vec2_32 result;
+	s32 sin = _FixedSinCosTbl[index];
+	s32 cos = _FixedSinCosTbl[(((u16)angle >> 4) << 1) + 1];
+	result.x = fixedMul(x, cos) - fixedMul(y, sin);
+	result.y = fixedMul(x, sin) + fixedMul(y, cos);
+	return result;
 }
