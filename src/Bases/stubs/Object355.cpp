@@ -716,3 +716,69 @@ extern "C" void func_ov128_020f9ec8(u8 *self, s32 index)
 	(self + index * 192)[0x25dc] = 0;
 	*(u16 *)(self + index * 192 + 0x25ac) = 0;
 }
+
+extern "C" void func_ov128_020f7e20(Object355 *self)
+{
+	if (self->_2aac != 0) {
+		s32 value = self->_2aa8;
+		if (value != 0) {
+			self->_2aa8 = value - 1;
+			if (self->_2aa8 == 0) {
+				self->_2aad = 0;
+				self->_2aac = 0;
+				self->_2aa6 = 0;
+				self->_2aa4 = 0;
+			}
+		}
+		s32 value2 = self->_2aa8;
+		s32 value3 = (u32)value2 >> 31;
+		s32 value4 = value2 / 0x3c;
+		s32 value5 = value2 % 0x3c;
+		if (value4 <= 0xa) {
+			s32 value6 = self->_2a9c;
+			if (value6 < 0x10000) {
+				self->_2a9c = value6 + self->_2aa0;
+				s32 value7 = self->_2aa0;
+				if (value7 < 0x5000) {
+					self->_2aa0 = value7 + 0x200;
+				}
+			}
+		}
+		if (value4 < 3) {
+			if ((value5 % 0xf) == 0) {
+				func_ov130_021232bc(0x16);
+			}
+		} else if (value4 <= 0xa) {
+			if ((value5 % 0x1e) == 0) {
+				func_ov130_021232bc(0x16);
+			}
+		} else if ((value5 % 0x3c) == 0) {
+			func_ov130_021232bc(0x16);
+		}
+		self->_2aa4 = value4;
+		self->_2aa6 = value5;
+		return;
+	}
+}
+
+void Object355::func_ov128_020fa5b0()
+{
+	void*value = FS::loadExtFile(0xe304);
+	Nitro::func_02067258(value, Nitro::func_020620ac());
+	FS::unloadFile(value);
+	void*value2 = FS::loadExtFile(0xe309);
+	Nitro::func_02067258(value2, Nitro::func_020621b8());
+	FS::unloadFile(value2);
+	void*value3 = FS::loadExtFile(0xe30e);
+	Nitro::func_02067258(value3, (void *)Nitro::func_020622b8());
+	FS::unloadFile(value3);
+	void*value4 = FS::loadExtFile(0xe304);
+	Nitro::func_02067258(value4, Nitro::func_0206202c());
+	FS::unloadFile(value4);
+	void*value5 = FS::loadExtFile(0xe309);
+	Nitro::func_02067258(value5, (void *)Nitro::func_02062138());
+	FS::unloadFile(value5);
+	void*value6 = FS::loadExtFile(0xe30e);
+	Nitro::func_02067258(value6, (void *)G2S_GetBG0ScrPtr());
+	FS::unloadFile(value6);
+}

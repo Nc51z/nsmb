@@ -5,6 +5,11 @@
 #include "../Bases/UnkTypes.hpp"
 #include "../Collision/platform.hpp"
 
+namespace Nitro
+{
+s32 Math_func_01ffcedc(long, long);
+}
+
 struct Data_0208b130 {
 	u8 _pad_000[0x14];
 	s32 _014; // 0x014
@@ -1000,4 +1005,26 @@ extern "C" void func_0201e8c4(Unk_0201e8c4 *p)
 		data_0208b09c = func_0201f53c(group, id, level);
 	}
 	data_0208b084 = p->_00c;
+}
+
+extern "C" void func_0201b51c(s32 arg0)
+{
+	s32 value = arg0;
+	s32 value2 = (*(s32 *)(value + 4)) + 0x5c;
+	*(s32 *)(value + 0x3c) = *(s32 *)(value + 0x24);
+	*(s32 *)(value + 0x40) = *(s32 *)(value + 0x28);
+	*(s32 *)(value + 0x24) = (*(s32 *)(value + 0x5c)) + (*(s32 *)(value2 + 4));
+	*(s32 *)(value + 0x28) = (*(s32 *)(value + 0x60)) + (*(s32 *)(value2 + 8));
+	*(s32 *)(value + 0x18) = (*(s32 *)(value + 0x68)) + (*(s32 *)(value2 + 4));
+	*(s32 *)(value + 0x1c) = (*(s32 *)(value + 0x6c)) + (*(s32 *)(value2 + 8));
+	*(s32 *)(value + 0x30) = (*(s32 *)(value + 0x18)) - (*(s32 *)(value + 0x24));
+	*(s32 *)(value + 0x34) = (*(s32 *)(value + 0x1c)) - (*(s32 *)(value + 0x28));
+	*(u16 *)(value + 0x4c) = Nitro::Math_func_01ffcedc(*(s32 *)(value + 0x34), *(s32 *)(value + 0x30));
+	*(s32 *)(value + 0x74) = (*(s32 *)(value + 0x24)) + (*(s32 *)(value + 0x8c));
+	*(s32 *)(value + 0x78) = ((*(s32 *)(value + 0x28)) + (*(s32 *)(value + 0x90))) + FixedDiv(fixedMul(*(s32 *)(value + 0x8c), *(s32 *)(value + 0x34)), *(s32 *)(value + 0x30));
+	*(s32 *)(value + 0x80) = ((*(s32 *)(value + 0x74)) + (*(s32 *)(value + 0x98))) - (*(s32 *)(value + 0x8c));
+	*(s32 *)(value + 0x84) = (((*(s32 *)(value + 0x78)) + (*(s32 *)(value + 0x9c))) - (*(s32 *)(value + 0x90))) + FixedDiv(fixedMul((*(s32 *)(value + 0x98)) - (*(s32 *)(value + 0x8c)), *(s32 *)(value + 0x34)), *(s32 *)(value + 0x30));
+	*(s32 *)(value + 0x10) = 0;
+	*(u8 *)(value + 0x54) = 0;
+	*(s32 *)(value + 0x48) = (*(s32 *)(value + 0x28)) - (*(s32 *)(value + 0x40));
 }

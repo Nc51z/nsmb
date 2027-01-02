@@ -1,6 +1,8 @@
 #include "../common.hpp"
 #include "Unk_02014820.hpp"
 
+extern "C" s32 func_02014ec8(s32, s32);
+
 extern "C" void func_020171a0(void *);
 extern "C" void func_020171c0(void *);
 
@@ -2130,4 +2132,22 @@ extern "C" void func_02018170(void *a0, s32 a1)
 
 CharacterCache::CharacterCache()
 {
+}
+
+extern "C" void func_020153ec(s32 arg0)
+{
+	s32 value = arg0;
+	s32 value2 = *(s32 *)(value + 0x15d8);
+	s32 value3 = *(s32 *)(value2 + 0x154);
+	if (value3 != 0) {
+		s32 value4 = ((*(s32 *)(value2 + 0x158)) * 0xc) + value3;
+		if ((u32)value3 >= value4) {
+			return;
+		}
+		do {
+			func_02014ec8(value, value3);
+			value3 += 0xc;
+		} while ((u32)value3 < value4);
+		return;
+	}
 }

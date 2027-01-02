@@ -1,5 +1,15 @@
 #include "Object310.hpp"
 
+namespace Nitro
+{
+s32 Math_func_01ffc918(long);
+}
+
+static inline s32 fixedMul(s64 a, s32 b)
+{
+	return (s32)((a * b + 0x800) >> 12);
+}
+
 extern Object310 *data_ov009_020dc164;
 extern "C" void func_ov009_020d8514(Object310 *);
 extern "C" void func_ov009_020d8490(Object310_Unknown *);
@@ -179,5 +189,22 @@ extern "C" void func_ov009_020d8514(Object310 *self)
 	self->model.init(0, 0, 0x800, 0);
 	for (s32 i = 0; i < 5; i++) {
 		func_ov009_020d7d24(&self->items[i], i);
+	}
+}
+
+extern "C" void func_ov009_020d7da0(Unk_ov009_020d7d24 *self)
+{
+	s32 value = self->_030;
+	s32 value2 = -0x92000;
+	if (value < value2) {
+		self->_030 = value2;
+		return;
+	}
+	s32 value3 = self->_02c - 0xbb000;
+	s32 value4 = value + 0x17f000;
+	s32 value5 = 0xec64000 - fixedMul(value3, value3);
+	if (fixedMul(value4, value4) > value5) {
+		self->_030 = Nitro::Math_func_01ffc918(value5) - 0x17f000;
+		return;
 	}
 }

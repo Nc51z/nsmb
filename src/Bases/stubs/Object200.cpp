@@ -1,6 +1,8 @@
 #include "Object200.hpp"
 #include "../Player/PlayerBase.hpp"
 
+extern "C" s32 func_ov010_020f5d4c(void *);
+
 // Rider list of a platform
 struct PlatformRider200 {
 	u8 _pad_00[0x4];
@@ -372,4 +374,40 @@ extern "C" void func_ov116_0218c844(void *self)
 	func_ov010_020f5f90(&sprite->texture, sprite->params[0], 0x10000, 0, 0);
 	func_ov010_020f5f90(&sprite->texture, sprite->params[1], 0, 1, 1);
 	func_ov010_020f5f90(&sprite->texture, sprite->params[2], 0, 2, 2);
+}
+
+extern "C" void func_ov116_0218c89c(Object200 *self, s32 arg0, s32 arg1)
+{
+	s32 value = arg0;
+	func_ov010_020f5d4c(&self->process_link.connect.firstChild);
+	s32 value2 = -0x4c00000;
+	*(volatile s32 *)0x4000500 = 1;
+	s32 value3 = (u16)(s16)arg1;
+	*(volatile s32 *)0x4000488 = 0;
+	*(volatile s32 *)0x4000494 = (u16)((value << 10) >> 16) | (value3 << 16);
+	*(volatile s32 *)0x4000488 = 0x2300000;
+	*(volatile s32 *)0x4000494 = value2 | (u16)((value << 10) >> 16);
+	*(volatile s32 *)0x4000488 = 0x2300100;
+	*(volatile s32 *)0x4000494 = value2 | (u16)(((value + 0x10000) << 10) >> 16);
+	*(volatile s32 *)0x4000488 = 0x100;
+	*(volatile s32 *)0x4000494 = (u16)(((value + 0x10000) << 10) >> 16) | (value3 << 16);
+	*(volatile s32 *)0x4000504 = 0;
+}
+
+extern "C" void func_ov116_0218c960(Object200 *self, s32 arg0, s32 arg1)
+{
+	s32 value = arg0;
+	func_ov010_020f5d4c(&self->pending_update);
+	s32 value2 = -0x4c00000;
+	*(volatile s32 *)0x4000500 = 1;
+	s32 value3 = (u16)(s16)arg1;
+	*(volatile s32 *)0x4000488 = 0;
+	*(volatile s32 *)0x4000494 = (u16)(((value - 0x10000) << 10) >> 16) | (value3 << 16);
+	*(volatile s32 *)0x4000488 = 0x2300000;
+	*(volatile s32 *)0x4000494 = value2 | (u16)(((value - 0x10000) << 10) >> 16);
+	*(volatile s32 *)0x4000488 = 0x2300100;
+	*(volatile s32 *)0x4000494 = value2 | (u16)((value << 10) >> 16);
+	*(volatile s32 *)0x4000488 = 0x100;
+	*(volatile s32 *)0x4000494 = (u16)((value << 10) >> 16) | (value3 << 16);
+	*(volatile s32 *)0x4000504 = 0;
 }

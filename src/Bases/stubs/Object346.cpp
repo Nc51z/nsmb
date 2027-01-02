@@ -1,5 +1,14 @@
 #include "Object346.hpp"
 
+extern "C" u16 data_ov127_020b6f48;
+extern "C" s32 func_02045760(void *, s32);
+extern "C" s32 func_02045808(Vec3_32 *, s32);
+namespace Nitro
+{
+s32 func_020580c4(unsigned long, short, short, short);
+}
+extern "C" s32 func_ov127_02099ae0();
+
 extern s32 data_ov128_02105edc;
 extern "C" void func_ov128_020b8ecc(s32, s32, s32, s32, s32, s32, s32);
 
@@ -265,4 +274,41 @@ void Object346::func_ov128_020d5564()
 	((Object346_View *)this)->_3ce0 = -0x800;
 	func_ov127_020a35fc();
 	((Object346_View *)this)->state = data_ov128_020ff380;
+}
+
+extern "C" s32 func_ov128_020d4f3c(Object346 *self)
+{
+	if (!self->Unk_ov128_020fde88::updatePause()) {
+		return 0;
+	}
+	if (data_ov127_020b6f48 == 0) {
+		s32 value = self->_3cdc >> 12;
+		func_02023b94(0, value);
+		*(volatile s32 *)0x4000018 = 0x1ff0000 & (value << 16);
+	} else {
+		s32 value2 = ((self->_3cdc >> 12) + 0xc0) + func_ov127_02099ae0();
+		func_02023b94(0, value2);
+		*(volatile s32 *)0x4000018 = 0x1ff0000 & (value2 << 16);
+	}
+	return 1;
+}
+
+extern "C" void func_ov128_020d509c()
+{
+	Nitro::func_020580b0(0, 0x7fff);
+	Nitro::func_020580b0(1, 0x7fff);
+	Vec3_32 vec0;
+	vec0.x = 0;
+	vec0.y = 0;
+	vec0.z = -0xff8;
+	func_02045808(&vec0, 0x2000);
+	func_02045760(&vec0, 0);
+	Nitro::func_020580c4(0, (s16)vec0.x, (s16)vec0.y, (s16)vec0.z);
+	Vec3_32 vec10;
+	vec10.x = 0;
+	vec10.y = 0;
+	vec10.z = -0xff8;
+	func_02045808(&vec10, 0x2000);
+	func_02045760(&vec10, 0);
+	Nitro::func_020580c4(1, (s16)vec10.x, (s16)vec10.y, (s16)vec10.z);
 }

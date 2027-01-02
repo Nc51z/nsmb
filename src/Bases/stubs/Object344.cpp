@@ -1,5 +1,10 @@
 #include "Object344.hpp"
 
+static inline s32 fixedMul(s64 a, s32 b)
+{
+	return (s32)((a * b + 0x800) >> 12);
+}
+
 extern Object344::StateFunc1 data_ov128_02105b0c[];
 extern Object344::StateFunc1 data_ov128_02105b2c[];
 extern Object344::StateFunc1 data_ov128_02105b6c[];
@@ -702,4 +707,154 @@ extern "C" void func_ov128_020cb574(u8 *self)
 	((Object344 *)self)->func_ov128_020c8de0();
 	((Object344 *)self)->func_ov128_020c8ab4();
 	((Object344 *)self)->func_ov128_020c8844();
+}
+
+void Object344::func_ov128_020c83cc()
+{
+	s32 value = this->_41ae;
+	if (value != 0) {
+		if (value == 1) {
+			this->_419c += 0x3000;
+			s32 value2 = this->_419c >> 12;
+			if (value2 >= 0xc0) {
+				this->_419c = 0xc0000;
+				this->_41ae = 2;
+				value2 = 0xc0;
+				this->_41ac = 0xc0;
+				func_ov130_021232a8(0x161);
+				this->func_ov128_020caf98();
+			}
+			func_02023b94(0, value2);
+			return;
+		}
+		if (value == 2) {
+			s32 value3 = this->_41ac;
+			if (value3 != 0) {
+				this->_41ac = value3 - 1;
+				if (this->_41ac == 0) {
+					func_ov130_021232a8(0x162);
+					return;
+				}
+				return;
+			}
+			this->_419c -= 0x3000;
+			s32 value4 = this->_419c >> 12;
+			if (value4 <= 0) {
+				value4 = 0;
+				this->_419c = 0;
+				this->_41ae = 0;
+				func_ov130_021232a8(0x161);
+			}
+			func_02023b94(0, value4);
+			return;
+		}
+		return;
+	}
+}
+
+extern "C" void func_ov128_020c944c(Object344 *self, s32 arg0)
+{
+	s32 value = self->_2520[arg0]._00 >> 12;
+	s32 value2 = self->_2520[arg0]._04 >> 12;
+	if (self->_2520[arg0]._36 != 0) {
+		if (value < 0x40) {
+			if (value2 > 0x40) {
+				if (value2 < 0x80) {
+					self->_2520[arg0]._32 = 0;
+					self->_2520[arg0]._37 = 4;
+					self->_2520[arg0]._34 = 3;
+					self->_2520[arg0]._35 = 0;
+					self->_2520[arg0]._2e = 0;
+					self->_2520[arg0]._3a = 1;
+					self->_2520[arg0]._3d = 1;
+					self->func_ov128_020c9098(arg0);
+					return;
+				}
+				return;
+			}
+			return;
+		}
+		return;
+	}
+	if (value > 0xc0) {
+		if (value2 > 0x40) {
+			if (value2 < 0x80) {
+				self->_2520[arg0]._32 = 0;
+				self->_2520[arg0]._37 = 4;
+				self->_2520[arg0]._34 = 3;
+				self->_2520[arg0]._35 = 0;
+				self->_2520[arg0]._2e = 0;
+				self->_2520[arg0]._3a = 2;
+				self->_2520[arg0]._3d = 1;
+				self->func_ov128_020c9098(arg0);
+				return;
+			}
+			return;
+		}
+		return;
+	}
+}
+
+extern "C" void func_ov128_020ca088(Object344 *self, s32 arg0)
+{
+	self->_2520[arg0]._00 = self->_2520[arg0]._00 + fixedMul(_FixedSinCosTbl[((self->_2520[arg0]._2c >> 4) << 1) + 1], self->_2520[arg0]._10);
+	self->_2520[arg0]._04 = self->_2520[arg0]._04 + fixedMul(_FixedSinCosTbl[(self->_2520[arg0]._2c >> 4) * 2], self->_2520[arg0]._10);
+	s32 value = self->_2520[arg0]._00 >> 12;
+	if (self->_2520[arg0]._36 != 0) {
+		if (value >= 0x110) {
+			self->_2520[arg0]._3b = 2;
+			self->_2520[arg0]._00 = 0x80000;
+			self->_2520[arg0]._04 = -0xf0000;
+		}
+	} else if (value <= -0x10) {
+		self->_2520[arg0]._3b = 2;
+		self->_2520[arg0]._00 = 0x80000;
+		self->_2520[arg0]._04 = -0xf0000;
+	}
+	self->func_ov128_020c8b80(self->_2520[arg0]._36);
+}
+
+extern "C" void func_ov128_020ca36c(Object344 *self, s32 arg0)
+{
+	self->_2520[arg0]._00 = self->_2520[arg0]._00 + fixedMul(_FixedSinCosTbl[((self->_2520[arg0]._2c >> 4) << 1) + 1], self->_2520[arg0]._10);
+	self->_2520[arg0]._04 = self->_2520[arg0]._04 + fixedMul(_FixedSinCosTbl[(self->_2520[arg0]._2c >> 4) * 2], self->_2520[arg0]._10);
+	s32 value = self->_2520[arg0]._00 >> 12;
+	s32 value2 = self->_2520[arg0]._04 >> 12;
+	if (self->_2520[arg0]._36 != 0) {
+		if ((value + 0xc) > 0x100) {
+			self->_2520[arg0]._2c = 0x8000 - self->_2520[arg0]._2c;
+			self->_2520[arg0]._00 = 0xf4000;
+		} else if ((value - 0xc) < 0xc0) {
+			self->_2520[arg0]._2c = 0x8000 - self->_2520[arg0]._2c;
+			self->_2520[arg0]._00 = 0xcc000;
+		}
+		if ((value2 + 0xc) > 0x80) {
+			self->_2520[arg0]._2c = -self->_2520[arg0]._2c;
+			self->_2520[arg0]._04 = 0x74000;
+			return;
+		}
+		if ((value2 - 0xc) < 0x40) {
+			self->_2520[arg0]._2c = -self->_2520[arg0]._2c;
+			self->_2520[arg0]._04 = 0x4c000;
+			return;
+		}
+		return;
+	}
+	if ((value + 0xc) > 0x40) {
+		self->_2520[arg0]._2c = 0x8000 - self->_2520[arg0]._2c;
+		self->_2520[arg0]._00 = 0x34000;
+	} else if ((value - 0xc) < 0) {
+		self->_2520[arg0]._2c = 0x8000 - self->_2520[arg0]._2c;
+		self->_2520[arg0]._00 = 0xc000;
+	}
+	if ((value2 + 0xc) > 0x80) {
+		self->_2520[arg0]._2c = -self->_2520[arg0]._2c;
+		self->_2520[arg0]._04 = 0x74000;
+		return;
+	}
+	if ((value2 - 0xc) < 0x40) {
+		self->_2520[arg0]._2c = -self->_2520[arg0]._2c;
+		self->_2520[arg0]._04 = 0x4c000;
+		return;
+	}
 }

@@ -1,5 +1,8 @@
 #include "Object365.hpp"
 
+extern "C" bool func_ov127_0209987c(s32, s32, s32, s32, s32, s32);
+extern "C" s32 func_ov129_020c031c(u8 *, s32);
+
 extern u8 *data_02088854;
 extern "C" bool func_ov129_020c03d4(s32, s32);
 
@@ -780,5 +783,35 @@ extern "C" void func_ov129_020dddf8(Object365_Drops *self, s32 index)
 		self->drops[index].speedX = 0;
 		self->drops[index].state = 4;
 		self->drops[index]._16 = 0;
+	}
+}
+
+void Object365::func_ov129_020dc024()
+{
+	if (this->_1080 == 2) {
+		if (this->_1098 == 1) {
+			this->_1099 = 0;
+		}
+		if (this->_1098 == 2) {
+			s32 value2;
+			s32 value = this->_1099;
+			if ((u32)value < 0x20) {
+				this->_1099 = value + 1;
+				return;
+			}
+			this->_1098 = 0;
+			this->func_ov129_020dbed8(this->_1097);
+			do {
+				this->_1097++;
+				if ((u32)this->_1097 >= 4) {
+					this->_1097 = 0;
+				}
+				value2 = this->_1097;
+			} while (((*(u8 *)(data_02088854 + value2)) & 2) == 0);
+			func_ov129_020c031c((u8 *)(&this->_100), value2);
+			func_ov127_0209987c(this->_1097 + 0x1c, 0x80, 0x50, 0, -1, 4);
+			return;
+		}
+		return;
 	}
 }

@@ -1,5 +1,12 @@
 #include "Object354.hpp"
 
+extern "C" s32 data_ov128_020fe41c;
+extern "C" s32 data_ov128_020fe420;
+extern "C" s32 data_ov128_02104384;
+extern "C" s32 func_ov128_020b949c(s32);
+extern "C" bool func_ov128_020b954c();
+extern "C" s32 func_ov128_020ba26c(s32);
+
 extern Object354::StateFunc data_ov128_02106410[];
 extern Object354::StateFunc1 data_ov128_02106438[];
 extern Object354::StateFunc1 data_ov128_02106460[];
@@ -846,4 +853,50 @@ extern "C" void func_ov128_020ec1ac(Object354 *self)
 	self->func_ov128_020ea718();
 	self->func_ov128_020e9a18();
 	func_ov128_020ea958(self);
+}
+
+extern "C" void func_ov128_020ebf58(Object354 *self)
+{
+	self->func_ov128_020e9a18();
+	self->func_ov128_020eb940();
+	self->func_ov128_020ea4f8();
+	s32 value = self->_2acc;
+	if (value != 0) {
+		self->_2acc = value - 1;
+		if ((s16)self->_2acc <= 0) {
+			self->_2acc = 0;
+			if (self->_2adf != 0) {
+				s32 value6;
+				func_ov128_020ba26c(0);
+				u32 value2 = data_ov128_02104384;
+				if (value2 != 0) {
+					s32 value3 = *(s32 *)(value2 + 0xa8);
+					if (value3 < 0x270f) {
+						*(s32 *)(value2 + 0xa8) = value3 + 1;
+					}
+					s32 value4 = *(s32 *)(value2 + 0xa8);
+					if (value4 > (*(s32 *)(value2 + 0xac))) {
+						*(s32 *)(value2 + 0xac) = value4;
+					}
+				}
+				s32 value5 = data_ov128_02104384;
+				if (value5 != 0) {
+					value6 = *(s32 *)(value5 + 0xa8);
+				} else {
+					value6 = 0;
+				}
+				func_ov128_020b949c(value6);
+			} else {
+				if (func_ov128_020b954c()) {
+					self->_2adb = 0;
+				}
+				data_ov128_020fe420 = 0x80;
+				data_ov128_020fe41c = -0x80;
+				func_ov128_020ba26c(0x12);
+			}
+			self->blinking = 0;
+			return;
+		}
+		return;
+	}
 }

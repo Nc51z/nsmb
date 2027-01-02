@@ -1,5 +1,7 @@
 #include "Object371.hpp"
 
+extern "C" u8 data_0208b4c4;
+
 extern Object371::StateFunc1 data_ov129_02122628[];
 extern Object371::StateFunc1 data_ov129_02122668[];
 extern Object371::StateFunc1 data_ov129_02122690[];
@@ -835,4 +837,26 @@ extern "C" void func_ov129_021118ac(void *ptr)
 	func_ov127_020996ac(13);
 	((Object371 *)self)->func_ov129_02110b38();
 	self[0xad4]++;
+}
+
+extern "C" void func_ov129_02112c50(Object371 *self)
+{
+	bool value = data_020887f0;
+	if (data_0208b4c8[value].pressed != 0 && self->_ad2 == 0) {
+		s32 value2 = data_0208b4c4;
+		self->_ab4 = data_0208b4c8[value2].x;
+		self->_ab8 = data_0208b4c8[value2].y;
+		self->_abc = self->_ab4;
+		self->_ac0 = self->_ab8;
+		self->_ad2++;
+	}
+	if (data_0208b4c8[value].pressed == 0) {
+		self->_ad2 = 0;
+	}
+	if (self->_ad2 != 0) {
+		s32 value3 = data_0208b4c4;
+		self->_ab4 = data_0208b4c8[value3].x;
+		self->_ab8 = data_0208b4c8[value3].y;
+		return;
+	}
 }

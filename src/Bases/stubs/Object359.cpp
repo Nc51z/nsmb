@@ -1,5 +1,12 @@
 #include "Object359.hpp"
 
+extern "C" s32 func_02045760(void *, s32);
+extern "C" s32 func_02045808(Vec3_32 *, s32);
+namespace Nitro
+{
+s32 func_020580c4(unsigned long, short, short, short);
+}
+
 extern s32 data_ov129_0211bd24[];
 static inline s32 fixedMul(s64 a, s32 b)
 {
@@ -164,4 +171,16 @@ void Unk_ov129_020e452c::func_ov129_020e463c(const Vec2_32 &position, s16 arg1)
 	this->_020 = arg1;
 	this->_014 = 1;
 	this->_010 = 0x96;
+}
+
+extern "C" void func_ov129_020e4944()
+{
+	Vec3_32 vec0;
+	vec0.x = 0;
+	vec0.y = 0;
+	vec0.z = -0xff8;
+	func_02045808(&vec0, 0);
+	func_02045760(&vec0, 0x3000);
+	Nitro::func_020580b0(0, 0x7fff);
+	Nitro::func_020580c4(0, (s16)vec0.x, (s16)vec0.y, (s16)vec0.z);
 }

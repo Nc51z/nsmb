@@ -1,6 +1,13 @@
 #include "Object360.hpp"
 #include "../../Minigame/ov129_020b8920.hpp"
 
+extern "C" s32 func_02045760(void *, s32);
+extern "C" s32 func_02045808(Vec3_32 *, s32);
+namespace Nitro
+{
+s32 func_020580c4(unsigned long, short, short, short);
+}
+
 extern "C" bool func_ov129_020c03d4(s32, s32);
 extern s32 *data_ov129_021214c0;
 extern "C" void func_ov129_020bf864(u8 *, Vec2_32, s16);
@@ -260,4 +267,24 @@ void Unk_ov129_020e5bb0::func_ov129_020e5d50(const Vec2_32 &position, s16 arg1)
 	this->_020 = arg1;
 	this->_014 = 1;
 	this->_010 = 0x5a;
+}
+
+extern "C" void func_ov129_020e6324()
+{
+	Vec3_32 vec0;
+	vec0.x = 0;
+	vec0.y = 0;
+	vec0.z = -0xff8;
+	func_02045808(&vec0, 0);
+	func_02045760(&vec0, 0x3000);
+	Nitro::func_020580b0(0, 0x7fff);
+	Nitro::func_020580c4(0, (s16)vec0.x, (s16)vec0.y, (s16)vec0.z);
+	Vec3_32 vec10;
+	vec10.x = 0;
+	vec10.y = 0;
+	vec10.z = -0xff8;
+	func_02045808(&vec10, 0);
+	func_02045760(&vec10, 0x3000);
+	Nitro::func_020580b0(1, 0x7fff);
+	Nitro::func_020580c4(1, (s16)vec10.x, (s16)vec10.y, (s16)vec10.z);
 }

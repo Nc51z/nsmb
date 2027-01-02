@@ -1,5 +1,7 @@
 #include "Object341.hpp"
 
+extern "C" s32 data_ov128_020fb7f4[];
+
 extern s32 *data_ov128_02104384;
 extern "C" bool func_ov127_0209987c(s32, s32, s32, s32, s32, s32);
 extern "C" void func_ov128_020b949c(s32);
@@ -610,4 +612,50 @@ extern "C" void func_ov128_020d94b8(Object341_View *self)
 	self->blinkTimer = 0;
 	self->blink++;
 	self->blink &= 1;
+}
+
+extern "C" void func_ov128_020d7590(Object341 *self, s32 arg0)
+{
+	s32 value = self->_312e[arg0];
+	if (value == 0) {
+		s32 value2 = arg0;
+		self->_312e[arg0] = value + 1;
+		s32 i = 0;
+		if (arg0 >= 8) {
+			do {
+				value2 -= 8;
+				i++;
+			} while (value2 >= 8);
+		}
+		if (self->_30a7[i + 8] != 0) {
+			self->_2e3c[arg0] = 0x8000;
+		} else {
+			self->_2e3c[arg0] = 0;
+		}
+		return;
+	}
+	self->_26b8[arg0] = self->_26b8[arg0] + fixedMul(_FixedSinCosTbl[((self->_2e3c[arg0] >> 4) << 1) + 1], data_ov128_020fb7f4[self->_321e[arg0]]);
+	self->_2898[arg0] = self->_2898[arg0] + fixedMul(_FixedSinCosTbl[(self->_2e3c[arg0] >> 4) * 2], data_ov128_020fb7f4[self->_321e[arg0]]);
+	self->func_ov128_020d7a00(arg0);
+}
+
+void Object341::func_ov128_020d7b34(u32 arg0)
+{
+	this->_3026 = this->_26b8[this->_330f - 1] >> 12;
+	this->_3028 = this->_2898[this->_330f - 1] >> 12;
+	this->_3024 = 0x60;
+	this->_2e38 = 3;
+	this->_302a = 0xc8;
+	s32 value = this->_064;
+	while (value >= 5) {
+		value -= 5;
+	}
+	if (value != 4) {
+		this->_302a += 8;
+	}
+	if (arg0 == 0) {
+		this->_302a = 0x80;
+	}
+	this->_3312 = arg0;
+	this->func_ov128_020d5fe0();
 }

@@ -1,6 +1,16 @@
 #include "ov010_020e27d4.hpp"
 #include "../../Heap.hpp"
 
+extern "C" u8 data_ov010_021219ac[];
+extern "C" u8 data_ov010_021219b4[];
+extern "C" u8 data_ov010_02121a2c[];
+extern "C" u8 data_ov010_02121e44[];
+extern "C" u8 data_ov010_02121e50[];
+extern "C" u8 data_ov010_02121e5c[];
+extern "C" u8 data_ov010_0212a6d0[];
+extern "C" u8 data_ov010_0212a7b4[];
+extern "C" s32 func_ov000_020a9090(void *, void *, void *, void *, void *, void *, void *, void *, s32);
+
 extern s16 data_ov010_0212a41c;
 extern s32 data_ov010_0212a420;
 extern s32 data_ov010_0212a680;
@@ -1066,4 +1076,48 @@ Unk_ov010_02126a0c::Unk_ov010_02126a0c()
 	for (s8 i = 0; i < 32; i++) {
 		this->_0004[i]._0aa = i;
 	}
+}
+
+extern "C" void func_ov010_020e5428(Unk_ov010_020e415c *self, s32 arg0)
+{
+	s32 value = self->_0ad;
+	if (value == 0) {
+		self->_0ad = value + 1;
+		self->_0ae = 0;
+		return;
+	}
+	if (value != -1) {
+		self->_0ae++;
+		s32 value2 = self->_0a4;
+		if ((u32)self->_0ae >= data_ov010_021219ac[value2]) {
+			self->_0ae = 0;
+			self->_0a0++;
+			value2 = self->_0a4;
+			if (self->_0a0 >= data_ov010_021219b4[value2]) {
+				func_ov010_020e64f0(self->_0aa);
+				return;
+			}
+		}
+		self->_0a2 = data_ov010_02121a2c[(u8)(value2 << 3) + self->_0a0];
+		return;
+	}
+}
+
+extern "C" s32 func_ov010_020e8354(Unk_ov010_020e69f4 *self)
+{
+	s32 value = func_ov000_020a9090(data_ov010_0212a7b4, &self->_02c, &self->_03c, &self->_0b0, data_ov010_02121e5c, data_ov010_02121e50, data_ov010_02121e44, data_ov010_0212a6d0, 0);
+	if ((value & 0x1f40) != 0) {
+		return 1;
+	}
+	if ((value & 0xe000) != 0) {
+		return 2;
+	}
+	s32 value2 = self->_03c.x;
+	if (value2 > 0 && (value & 0x15) != 0) {
+		return 3;
+	}
+	if (value2 < 0 && (value & 0x2a) != 0) {
+		return 3;
+	}
+	return 0;
 }

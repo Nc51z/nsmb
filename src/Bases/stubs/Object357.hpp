@@ -102,7 +102,14 @@ public:
 	Unk_Object357 _2520; // 0x2520
 	Unk_ov128_020f7954 _258c[64]; // 0x258c
 	Unk_ov128_020f7940 _2c8c[64]; // 0x2c8c
-	u8 _pad3[0x38];
+	u8 _pad_368c[0x18];
+	s32 _36a4; // 0x36a4
+	u8 _pad_36a8[0x4];
+	s32 _36ac; // 0x36ac
+	s32 _36b0; // 0x36b0
+	u8 _pad_36b4[0x8];
+	s32 _36bc; // 0x36bc
+	u8 _pad_36c0[0x4];
 	Unk_ov130_02125b30 _36c4; // 0x36c4
 	Unk_ov130_02125b30 _36fc; // 0x36fc
 	u8 _pad4[0x8];

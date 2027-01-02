@@ -625,3 +625,35 @@ extern "C" void func_ov128_020e6c6c(u8 *self)
 	view->state = 2;
 	view->timer = 128;
 }
+
+extern "C" void func_ov128_020e82a0(Object350 *self, s32 arg0)
+{
+	s32 i;
+	self->_2c14[arg0] += 0x10000;
+	if ((self->_2c14[arg0] >> 12) >= 0xd0) {
+		self->_2dba[arg0] = 0;
+		self->_2e26[arg0] = 0;
+	}
+	if (self->_2e4a[arg0] == 0) {
+		s32 value2 = arg0;
+		s32 value = self->_2b7c;
+		i = 0;
+		if (arg0 >= value) {
+			do {
+				value2 -= value;
+				i++;
+			} while (value2 >= value);
+		}
+		if (i == (value - 1)) {
+			self->_2e4a[arg0] = 1;
+			return;
+		}
+		s32 value3 = ((i + 1) * value) + value2;
+		if (((self->_2c14[value3] - self->_2c14[arg0]) >> 12) <= 0) {
+			self->_2e4a[arg0] = 1;
+			self->_2dba[value3] = 3;
+			return;
+		}
+		return;
+	}
+}

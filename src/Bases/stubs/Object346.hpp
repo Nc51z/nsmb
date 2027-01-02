@@ -25,7 +25,8 @@ public:
 	Unk_ov127_020a4bb0 _2eb4[3]; // 0x2eb4
 	Unk_ov127_020a3280 _31e4[6]; // 0x31e4
 	Unk_ov128_020d59f8 _39dc[16]; // 0x39dc
-	u8 _pad_3cdc[0x14];
+	s32 _3cdc; // 0x3cdc
+	u8 _pad_3ce0[0x10];
 
 	static void *create();
 	inline Object346() {};

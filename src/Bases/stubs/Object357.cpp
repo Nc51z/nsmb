@@ -1,5 +1,9 @@
 #include "Object357.hpp"
 
+class MGSpriteAnimation;
+extern "C" u8 data_ov127_020b4ca0[];
+extern "C" u8 data_ov127_020b5494[];
+
 extern s32 data_ov127_020b53c8;
 extern "C" bool func_ov127_02099dc8(s32, s32, s32, s32, s32);
 
@@ -332,4 +336,82 @@ extern "C" void func_ov128_020f7654(Unk_ov128_020f7654 *self, s32 value, const V
 	self->_4e = 0;
 	self->_44 = 0;
 	self->_48 = 14;
+}
+
+extern "C" void func_ov128_020f5734(Object357 *self)
+{
+	s32 value2;
+	s32 value = self->_36b0 + 1;
+	switch (value) {
+	case 0:
+		value2 = self->_36bc;
+		if (value2 != 0) {
+			if (value2 > 0) {
+				self->_36b0 = 0;
+			} else {
+				self->_36b0 = 3;
+			}
+			self->_36fc.func_ov130_02125a7c((MGSpriteAnimation *)(&data_ov127_020b5494[self->_36b0 * 8]), 0, true, true, true);
+			self->_36fc._31 = 1;
+			return;
+		}
+		return;
+	case 1:
+	case 4:
+		if (self->_36fc._31 == 0) {
+			self->_36b0 = value;
+			self->_36fc.func_ov130_02125a7c((MGSpriteAnimation *)(&data_ov127_020b5494[self->_36b0 * 8]), 0, false, true, true);
+			self->_36fc._31 = 1;
+			return;
+		}
+		return;
+	case 2:
+	case 5:
+		if (self->_36bc == 0) {
+			self->_36b0 = value;
+			self->_36fc.func_ov130_02125a7c((MGSpriteAnimation *)(&data_ov127_020b5494[self->_36b0 * 8]), 0, true, true, true);
+			self->_36fc._31 = 1;
+			return;
+		}
+		return;
+	case 3:
+	case 6:
+		if (self->_36fc._31 == 0) {
+			self->_36b0 = -1;
+		}
+		break;
+	}
+}
+
+extern "C" void func_ov128_020f589c(Object357 *self)
+{
+	s32 value = self->_36a4;
+	if (value == 0x3c) {
+		self->_36ac = 1;
+		self->_36c4.func_ov130_02125a7c((MGSpriteAnimation *)(&data_ov127_020b4ca0[self->_36ac * 8]), 0, true, true, true);
+		self->_36c4._31 = 1;
+		return;
+	}
+	if (value == 0x1e0) {
+		self->_36ac = 3;
+		self->_36c4.func_ov130_02125a7c((MGSpriteAnimation *)(&data_ov127_020b4ca0[self->_36ac * 8]), 0, true, true, true);
+		self->_36c4._31 = 1;
+		return;
+	}
+	s32 value2 = self->_36ac;
+	if (value2 == 1 && self->_36c4._31 == 0) {
+		self->_36ac = 2;
+		self->_36c4.func_ov130_02125a7c((MGSpriteAnimation *)(&data_ov127_020b4ca0[self->_36ac * 8]), 0, true, true, true);
+		self->_36c4._31 = 1;
+		return;
+	}
+	if (value2 == 3) {
+		if (self->_36c4._31 == 0) {
+			self->_36ac = 0;
+			self->_36c4.func_ov130_02125a7c((MGSpriteAnimation *)(&data_ov127_020b4ca0[self->_36ac * 8]), 0, true, true, true);
+			self->_36c4._31 = 1;
+			return;
+		}
+		return;
+	}
 }

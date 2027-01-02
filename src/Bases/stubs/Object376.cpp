@@ -1,5 +1,8 @@
 #include "Object376.hpp"
 
+extern "C" u16 data_ov127_020b6f48;
+extern "C" bool func_ov129_020b9ce0(void *);
+
 extern "C" bool func_ov129_020b9cc0();
 
 extern "C" bool func_ov129_02114024()
@@ -198,4 +201,23 @@ void Object376::func_ov129_021147fc()
 	*(u16 *)(self + 0x2c18) = 1;
 	func_ov129_020c35fc(self + 0x2c00);
 	*(Unk_State376Func *)(self + 0xf04) = data_ov129_0211ba64;
+}
+
+extern "C" s32 func_ov129_02114044(Object376 *self)
+{
+	if (!func_ov129_020b9ce0(self)) {
+		return 0;
+	}
+	if (data_ov127_020b6f48 == 0) {
+		data_0208b594 |= 2;
+		data_0208b594 &= ~8;
+		func_02023b94(0, 0);
+		*(volatile s32 *)0x4000018 = 0;
+	} else {
+		data_0208b594 &= ~2;
+		data_0208b594 |= 8;
+		func_02023b94(0, 0xc0);
+		*(volatile s32 *)0x4000018 = 0xc00000;
+	}
+	return 1;
 }

@@ -115,11 +115,16 @@ public:
 	u8 _aac; // 0xaac
 	u8 _pad_aad[0x3];
 	s32 _ab0; // 0xab0
-	u8 _pad_ab4[0x18];
+	s32 _ab4; // 0xab4
+	s32 _ab8; // 0xab8
+	s32 _abc; // 0xabc
+	s32 _ac0; // 0xac0
+	u8 _pad_ac4[0x8];
 	u16 _acc; // 0xacc
 	u16 _ace; // 0xace
 	u16 _ad0; // 0xad0
-	u8 _pad_ad2[0x4];
+	u8 _ad2; // 0xad2
+	u8 _pad_ad3[0x3];
 	u8 _ad6; // 0xad6
 	u8 _pad_ad7[0x1];
 	u8 _ad8; // 0xad8

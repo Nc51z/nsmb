@@ -3,6 +3,25 @@
 #include "../system/SlotHandle.hpp"
 #include "../system/Unk_02010d38.hpp"
 
+extern "C" u8 IS_MULTIBOOT;
+extern "C" u8 data_0203ab88[];
+extern "C" u8 data_020887e8;
+extern "C" u8 data_02088804;
+extern "C" u8 data_0208880c;
+extern "C" u8 data_02088814;
+extern "C" u8 data_02088818;
+extern "C" u8 data_02088834;
+extern "C" s32 data_02088854;
+extern "C" s32 data_02088860;
+extern "C" s32 data_02088864;
+extern "C" s32 data_02088868;
+extern "C" u8 data_020888e0[];
+extern "C" s32 func_0200ef4c();
+extern "C" s32 func_020462e8();
+extern "C" s32 func_02046ca4();
+extern "C" s32 func_02046e98(s32, s32, s32);
+extern "C" void func_0200f310();
+
 class OptionSave;
 class Save;
 class StageLayout;
@@ -318,7 +337,7 @@ extern "C" s32 func_0200eacc(s32, s32);
 extern "C" void func_0200eb00(s32, s32);
 extern "C" s32 func_0200eb10(s32);
 extern "C" s32 func_0200eb30(s32);
-extern "C" s32 func_0200eb50(s32);
+extern "C" s32 func_0200eb50(s32 arg0);
 extern "C" void func_0200ec78();
 extern "C" void func_0200ecb4(s32);
 extern "C" void func_0200ed1c(s32);
@@ -328,7 +347,7 @@ extern "C" s32 func_0200ee40(s32);
 extern "C" void func_0200f144();
 extern "C" void func_0200f170();
 extern "C" void func_0200f7cc(s32);
-extern "C" void func_020103bc(s32, s32, s32);
+extern "C" void func_020103bc(s32 arg0, s32 arg1, s32 arg2);
 extern "C" s32 func_02010740(s32);
 extern "C" s32 func_02010784(s32, s32);
 extern "C" s32 func_0201081c(s32, s32);
@@ -1651,4 +1670,100 @@ extern "C" void func_0200f7cc(s32 a0)
 	Net::connectionState = a0;
 	data_02088814 = 0;
 	data_02088844 = 0;
+}
+
+extern "C" s32 func_0200eb50(s32 arg0)
+{
+	s32 value7;
+	s32 value = 0;
+	s32 value3 = arg0;
+	s32 value4 = 0;
+	if (Net::connectionState != 0 && Net::connectionState != 9) {
+		value4 = 1;
+	}
+	if (value4 != 0 && Net::connectionState != 8) {
+		value = 1;
+	}
+	if (value != 0) {
+		s32 value5 = func_02046e98((u16)value3, Net::connectionState, value);
+		if (value5 == 0) {
+			s32 value6;
+			if (value3 == data_020887f0) {
+				value6 = (s32)data_020888e0;
+			} else {
+				value6 = 0;
+			}
+			return value6;
+		}
+		return value5;
+	}
+	if (value3 == data_020887f0) {
+		value7 = (s32)data_020888e0;
+	} else {
+		value7 = 0;
+	}
+	return value7;
+}
+
+extern "C" void func_0200f310()
+{
+	Net::connectionState = 0;
+	data_02088814 = 0;
+	data_02088800 = 0;
+	IS_MULTIBOOT = 0;
+	data_02088804 = 1;
+	data_0208880c = 0;
+	data_020887f0 = 0;
+	Nitro::func_02066fe8(data_0203ab88, 0xff, 6);
+	Nitro::func_02066fe8((void *)data_02088854, 0, data_0208882c);
+	data_02088834 = 0;
+	s32 local0[21];
+	Nitro::func_02066804(local0);
+	data_020887e8 = *(u8 *)((u8 *)local0);
+}
+
+void func_0200f3d8()
+{
+	s32 value = Net::connectionState;
+	if (value != 0) {
+		if (value == 1) {
+			data_02088814 = 2;
+			data_02088844 = 0x12c;
+			return;
+		}
+		if (value == 2) {
+			func_020462e8();
+		} else {
+			if (value == 8) {
+				data_02088814 = 3;
+				data_02088844 = 0x12c;
+				return;
+			}
+			func_02046ca4();
+		}
+		func_0200ef4c();
+		func_0200f310();
+		return;
+	}
+}
+
+extern "C" void func_020103bc(s32 arg0, s32 arg1, s32 arg2)
+{
+	s32 value = 0;
+	s32 value3 = 0;
+	s32 value2 = Net::connectionState;
+	if (value2 != 0 && value2 != 9) {
+		value3 = 1;
+	}
+	if (value3 != 0 && value2 != 8) {
+		value = 1;
+	}
+	if (value == 0) {
+		s32 value4 = data_02088818 | 4;
+		data_02088860 = arg0;
+		data_02088864 = arg1;
+		data_02088868 = arg2;
+		data_02088818 = value4;
+		return;
+	}
 }

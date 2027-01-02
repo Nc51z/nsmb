@@ -16,7 +16,11 @@ public:
 	TitleScreenCutscene *cutscene; // 0x130
 	u32 _134;		       // 0x134
 	u32 _138;		       // 0x138
-	u8 _pad1[0x14];
+	s32 _13c; // 0x13c
+	s32 _140; // 0x140
+	s32 _144; // 0x144
+	s32 _148; // 0x148
+	s32 _14c; // 0x14c
 	u32 _150;		       // 0x150
 	u8 _pad2[0x8];
 	static void *create();

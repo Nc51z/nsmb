@@ -2,6 +2,8 @@
 #include "Object176.hpp"
 #include "StageLayout.hpp"
 
+extern "C" s32 func_ov010_020f4894(s32, s32, s32, s32, s32, s32);
+
 extern "C" void func_ov010_020f45e8(void *);
 
 // Point moving along a path, seen through the func_ov010_020f0e10.. helpers
@@ -1028,4 +1030,24 @@ extern "C" s32 func_ov010_020f4984(s32 a, s32 b)
 		angle = -angle;
 	}
 	return angle;
+}
+
+extern "C" s32 func_ov010_020f4800(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+	s32 value = arg0;
+	s32 value2 = arg1;
+	s32 value3 = value + 0x18;
+	s32 value4 = arg2;
+	s32 value5 = arg3;
+	s32 value6 = value + 0xc;
+	while ((u32)value3 < value2) {
+		s32 value8 = func_ov010_020f4894(value, value6, value3, value4, value5, arg4);
+		value3 += 0xc;
+		value4 = value8;
+		value += 0xc;
+		value6 += 0xc;
+	}
+	*(s32 *)(value4 + 4) = ((*(s32 *)(value + 4)) + (*(s32 *)(value6 + 4))) >> 1;
+	*(s32 *)(value4 + 8) = ((*(s32 *)(value + 8)) + (*(s32 *)(value6 + 8))) >> 1;
+	return value4 + 0xc;
 }

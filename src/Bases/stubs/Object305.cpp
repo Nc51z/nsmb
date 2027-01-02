@@ -2,6 +2,13 @@
 #include "Object308.hpp"
 #include "../ov009_020d9db8.hpp"
 
+extern "C" s32 func_02043790(s32, s32);
+
+static inline s32 fixedMul(s64 a, s32 b)
+{
+	return (s32)((a * b + 0x800) >> 12);
+}
+
 extern "C" void func_ov009_020d4bd8(void *);
 extern "C" void func_ov009_020d4688(void *, s32);
 extern "C" u32 func_02022890(u32, u32, Vec3_32 *, s32, s32, void *, s32);
@@ -224,4 +231,32 @@ void Unk_ov009_020d9db8::func_ov009_020d4fbc()
 	self->_12c = 0x7000;
 	self->_122 = 0;
 	func_02012398(0x105, &self->position);
+}
+
+extern "C" void func_ov009_020d4a54(Object305 *self, s32 arg0)
+{
+	s32 value = self->position.z;
+	s32 value2 = data_ov009_020d98c8[arg0];
+	Vec3_32 vecc;
+	vecc.x = value2;
+	vecc.z = value;
+	vecc.y = -0x28000;
+	self->_13c = func_02022890(self->_13c, 8, &vecc, 0, 0, 0, 0);
+	self->_140 = func_02022890(self->_140, 9, &vecc, 0, 0, 0, 0);
+	self->_144 = func_02022890(self->_144, 0xa, &vecc, 0, 0, 0, 0);
+	self->_148 = func_02022890(self->_148, 0xb, &vecc, 0, 0, 0, 0);
+	self->_14c = func_02022890(self->_14c, 0xc, &vecc, 0, 0, 0, 0);
+}
+
+extern "C" void func_ov009_020d4c60(Object305 *self, s32 arg0, s32 arg1)
+{
+	s32 value = arg0;
+	s32 value2 = arg1;
+	if (func_02043790((s16)self->_122, (s16)(value + 1)) > value) {
+		self->_122 = (s16)self->_122 - value;
+		self->position.x = data_ov009_020d98c8[0] + fixedMul(_FixedSinCosTbl[(self->_122 >> 4) * 2], self->_12c);
+		return;
+	}
+	self->_12c = self->_12c >> value2;
+	self->_122 = 0;
 }

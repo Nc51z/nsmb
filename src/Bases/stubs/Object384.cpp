@@ -1,6 +1,11 @@
 #include "Object384.hpp"
 #include "../../Minigame/ov129_020b8920.hpp"
 
+extern "C" s32 data_ov129_02115804[];
+extern "C" s32 data_ov129_021201a8[];
+extern "C" s32 func_ov129_020b90e4(s32, s32, s32, s32, s32);
+extern "C" s32 func_ov129_020e7b64(void *);
+
 extern Object384::StateTest1 data_ov129_02121f4c[];
 extern Object384::StateFunc1 data_ov129_02121f74[];
 extern Object384::StateFunc1 data_ov129_02121fac[];
@@ -690,4 +695,131 @@ extern "C" void func_ov129_020e7800()
 	if (*(vu16 *)0x4000004 & 2) {
 		Nitro::func_02066eac(&data_ov130_0213ad34[data_ov130_0213acf4][line * 4], (void *)0x4000040, 4);
 	}
+}
+
+extern "C" void func_ov129_020e73a0(Unk_ov129_020e73a0 *self)
+{
+	u16 value6;
+	s32 value = self->_008 >> 12;
+	s32 value2 = (self->_02c - 0x30000) >> 12;
+	if (self->_020 != data_020887f0) {
+		func_ov127_02099e54(data_ov129_0211bc44[30], value, value2, 0);
+	}
+	s32 value3 = self->_008;
+	s32 value4 = self->_00c >> 12;
+	if (value4 >= 0xf0) {
+		value4 = 0xf0;
+	}
+	s32 value5 = value3 >> 12;
+	value5 = value5 >= 0xf0 ? 0xf0 : value5;
+	if (value5 <= 0x10) {
+		value5 = 0x10;
+	}
+	func_ov129_020b90e4(self->_020, value5, value4 - 8, -1, -1);
+	func_ov127_02099e54(data_ov129_0211bc44[self->_020 + 0xe], value5 - 8, value4 + 8, 0);
+	switch (self->_020) {
+	case 0:
+		value6 = 0x14;
+		break;
+	case 1:
+		value6 = 0x50;
+		break;
+	case 2:
+		value6 = 0;
+		break;
+	case 3:
+		value6 = 0x28;
+		break;
+	default:
+		value6 = 0x3c;
+		break;
+	}
+	func_ov127_02099e54(data_ov129_021201a8[value6 + 1], value5 + 8, value4 + 8, 0);
+}
+
+extern "C" void func_ov129_020e7550(Unk_ov129_020e73a0 *self)
+{
+	u16 value6;
+	s32 value = self->_008 >> 12;
+	s32 value2 = (self->_02c + 0x10000) >> 12;
+	if (self->_020 != data_020887f0) {
+		func_ov127_02099e54(data_ov129_0211bc44[30], value, value2, 0);
+	}
+	s32 value3 = self->_008;
+	s32 value4 = self->_00c >> 12;
+	if (value4 <= 8) {
+		value4 = 8;
+	}
+	s32 value5 = value3 >> 12;
+	if (value5 >= 0xf8) {
+		value5 = 0xf8;
+	}
+	value5 = value5 <= 8 ? 8 : value5;
+	func_ov129_020b90e4(self->_020, value5, value4, -1, -1);
+	func_ov127_02099e54(data_ov129_0211bc44[self->_020 + 8], value5 - 8, value4 + 0x10, 0);
+	switch (self->_020) {
+	case 0:
+		value6 = 0x14;
+		break;
+	case 1:
+		value6 = 0x50;
+		break;
+	case 2:
+		value6 = 0;
+		break;
+	case 3:
+		value6 = 0x28;
+		break;
+	default:
+		value6 = 0x3c;
+		break;
+	}
+	func_ov127_02099e54(data_ov129_021201a8[value6 + 1], value5 + 8, value4 + 0x10, 0);
+}
+
+extern "C" void func_ov129_020e8cf0(Object384 *self, s32 arg0)
+{
+	s32 value = self->_11a5[arg0];
+	if (value == 0) {
+		s32 value2 = arg0;
+		self->_11a5[arg0] = value + 1;
+		s32 i = 0;
+		if (arg0 >= 8) {
+			do {
+				value2 -= 8;
+				i++;
+			} while (value2 >= 8);
+		}
+		if (self->_111d[i + 8] != 0) {
+			self->_eb0[arg0] = 0x8000;
+		} else {
+			self->_eb0[arg0] = 0;
+		}
+		return;
+	}
+	self->_71c[arg0] = self->_71c[arg0] + fixedMul(_FixedSinCosTbl[((self->_eb0[arg0] >> 4) << 1) + 1], data_ov129_02115804[self->_1295[arg0]]);
+	self->_8fc[arg0] = self->_8fc[arg0] + fixedMul(_FixedSinCosTbl[(self->_eb0[arg0] >> 4) * 2], data_ov129_02115804[self->_1295[arg0]]);
+	self->func_ov129_020e9160(arg0);
+}
+
+void Object384::func_ov129_020e9290(u32 arg0)
+{
+	this->_109a = this->_71c[this->_1386 - 1] >> 12;
+	this->_109c = this->_8fc[this->_1386 - 1] >> 12;
+	this->_1098 = 1;
+	this->_eac = 3;
+	this->_109e = 0x80;
+	s32 value = this->_064;
+	while (value >= 5) {
+		value -= 5;
+	}
+	if (value != 4) {
+		this->_109e += 8;
+	}
+	if (arg0 == 0) {
+		this->_109e = 0x80;
+	}
+	this->_1388 = arg0;
+	func_ov129_020e7b64(this);
+	this->_351 = 1;
 }

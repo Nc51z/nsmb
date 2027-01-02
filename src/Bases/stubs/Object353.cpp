@@ -1,5 +1,9 @@
 #include "Object353.hpp"
 
+extern "C" s32 data_ov128_02104384;
+extern "C" s32 func_ov128_020b949c(s32);
+extern "C" s32 func_ov128_020d4450(void *);
+
 extern "C" bool func_02043464(s32 *, s32, s32);
 extern "C" void func_ov127_020996ac(s32);
 
@@ -952,4 +956,35 @@ extern "C" void func_ov128_020d357c(Card353 *self, s32 index)
 	self->_80 = 0x16f;
 	self->state = data_ov128_020ff1cc;
 	self->prevState = self->state;
+}
+
+extern "C" void func_ov128_020d45d0(Object353 *self, s32 arg0)
+{
+	if (arg0 == 1) {
+		self->_064++;
+		if ((u32)self->_064 > 0x270e) {
+			self->_064 = 0x270e;
+		}
+	} else if (arg0 == 0x12) {
+		self->_064 = 0;
+		if ((u32)self->_064 > 0x270e) {
+			self->_064 = 0x270e;
+		}
+		s32 value = data_ov128_02104384;
+		if (value != 0) {
+			*(s32 *)(value + 0xa8) = 0;
+		}
+		func_ov128_020b949c(self->_0a8);
+		self->_2530 = 0x14;
+	} else {
+		s32 value2 = self->_064;
+		s32 value3 = data_ov128_02104384;
+		if (value3 != 0) {
+			*(s32 *)(value3 + 0xa8) = value2;
+		}
+		self->_2530 = 0x14;
+	}
+	func_ov128_020d1484();
+	func_ov128_020d1230();
+	func_ov128_020d4450(self);
 }

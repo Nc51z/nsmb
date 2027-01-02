@@ -1,5 +1,10 @@
 #include "Object369.hpp"
 
+extern "C" s32 data_ov129_0211bc44[];
+extern "C" s32 func_ov127_02099ae0();
+extern "C" s32 func_ov127_0209a2d8(s32, s32, s32, s32);
+extern "C" s32 func_ov129_020b8ef4(s32, s32, s32, s32, s32, s32, s32);
+
 extern s32 data_ov129_02115900[];
 extern "C" bool func_ov130_02123120(s32, s32, s32, s32, s32, s32, s32, s32);
 extern "C" bool func_ov130_02123200(s32);
@@ -674,4 +679,14 @@ extern "C" void func_ov129_020f33d4(Object369 *self)
 	self->func_ov129_020f3f1c();
 	func_ov129_020c0160(base + 0x1f78, 0xc0000);
 	func_ov130_02122d50();
+}
+
+void Object369::func_ov129_020f1fb0()
+{
+	if (this->_208a != 0) {
+		s32 value = ((this->_1f78._04.y >> 12) - 0xb8) - func_ov127_02099ae0();
+		func_ov127_0209a2d8(data_ov129_0211bc44[3], 0x80, value, 0);
+		func_ov129_020b8ef4(0x80, value + 0x10, this->_2088, -1, 0, 0, 0);
+		return;
+	}
 }

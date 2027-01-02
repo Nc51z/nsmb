@@ -1,5 +1,12 @@
 #include "../common.hpp"
 
+extern "C" s32 func_020434d8(void *, s32, s32);
+
+static inline s32 fixedMul(s64 a, s32 b)
+{
+	return (s32)((a * b + 0x800) >> 12);
+}
+
 class FxRect;
 class Vec3_32;
 class Fader;
@@ -1838,4 +1845,23 @@ extern "C" void func_0200b7d0(void *a0)
 		offset += size;
 	}
 	data_02087700 = offset;
+}
+
+extern "C" s32 func_0200ab24(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+	u32 value = arg0;
+	s32 value2 = *(s32 *)(value + 0x28);
+	s32 value3 = arg1;
+	if (!(value2 >= (*(s32 *)(value + 0x24)))) {
+		*(s32 *)(value + 0x28) = value2 + 1;
+		s32 value4 = *(s32 *)(value + 0x28);
+		s32 value5 = fixedMul(*(s32 *)(value + 0x10), (value4 * ((*(s32 *)(value + 0x24)) - value4)) << 12);
+		func_020434d8((void *)(value3 + 4), *(s32 *)(value + 4), *(s32 *)(value + 0x1c));
+		*(s32 *)(value3 + 8) = (*(s32 *)(value3 + 8)) - (*(s32 *)(value + 0x18));
+		func_020434d8((void *)(value3 + 8), *(s32 *)(value + 8), *(s32 *)(value + 0x20));
+		*(s32 *)(value3 + 8) = (*(s32 *)(value3 + 8)) + value5;
+		*(s32 *)(value + 0x18) = value5;
+		return 0;
+	}
+	return 1;
 }

@@ -1,5 +1,8 @@
 #include "VsResultsScreen.hpp"
 
+extern "C" s32 func_02017510();
+s32 func_02046c5c();
+
 extern "C" s32 func_0200e7ac(s32);
 extern "C" void func_0200e7b8(s32);
 extern "C" void func_0200e7c4(s32);
@@ -154,4 +157,33 @@ extern "C" s32 func_ov052_021568d8(void *a0)
 	}
 	*(volatile u32 *)0x4000010 = 0;
 	return 1;
+}
+
+extern "C" void func_ov052_02156450(VsResultsScreen *self)
+{
+	s32 value = (s8)self->_072;
+	if (value == 0) {
+		s32 value2;
+		if (self->_071 == 0) {
+			func_020131fc(5, 0);
+			func_02011e3c(0x1e);
+			return;
+		}
+		if (func_02046c5c() != 0) {
+			data_02085ad4[0] = data_02085ad4[1];
+		}
+		func_0200f3d8();
+		if ((*(volatile u16 *)0x27ffc40) == 2) {
+			value2 = 1;
+		} else {
+			value2 = 0;
+		}
+		if (value2 != 0) {
+			func_02017510();
+		}
+		func_020131fc(4, 0);
+		func_02011e3c(0x1e);
+		return;
+	}
+	self->_072 = value - 1;
 }

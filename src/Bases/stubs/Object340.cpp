@@ -1,5 +1,13 @@
 #include "Object340.hpp"
 
+extern "C" s32 func_ov127_02099af0(s32);
+extern "C" s32 func_ov127_0209e6a8(u8 *, s32, s32, s32);
+extern "C" s32 func_ov127_0209ec2c(void *);
+extern "C" s32 func_ov128_020b921c();
+extern "C" s32 func_ov128_020b9254();
+extern "C" s32 func_ov128_020bbdc0();
+extern "C" s32 func_ov128_020bc140();
+
 extern Object340::StateTest data_ov128_02105fb4[];
 extern Object340::StateFunc data_ov128_02105fd4[];
 extern Object340::StateFunc1 data_ov128_02105ffc[];
@@ -506,4 +514,54 @@ extern "C" void func_ov128_020d94b8(u8 *self)
 	*timer = 0;
 	view->frame++;
 	view->frame &= 1;
+}
+
+extern "C" void func_ov128_020da890(Object340 *self)
+{
+	self->_338a = 0;
+	self->_338c = 0;
+	s32 value = self->_33b2;
+	if (value == 0) {
+		func_ov127_0209e6a8((u8 *)(&self->_2ddc), 4, 2, (s32)(&self->_338a));
+	} else if (value == 1) {
+		func_ov127_0209e6a8((u8 *)(&self->_2ddc), 4, 3, (s32)(&self->_338a));
+	} else {
+		func_ov127_0209e6a8((u8 *)(&self->_2ddc), 4, 4, (s32)(&self->_338a));
+	}
+	self->_2ddc._2ea = 1;
+	self->_337c = 1;
+	if (self->blinkCount == 0) {
+		self->blinking = 1;
+		self->blinkCount = 1;
+		self->blinkTimer = 0;
+	}
+}
+
+extern "C" s32 func_ov128_020db23c(Object340 *self)
+{
+	data_0208b594 = 0x11;
+	func_ov128_020bbdc0();
+	void*value = FS::loadExtFile(0xcd14);
+	void*value2 = FS::loadExtFile(0xcd07);
+	Nitro::func_02067258(value, (void *)0x6400000);
+	Nitro::func_02063a20(value2, 0, 0x100);
+	Nitro::func_02067258(value, (void *)0x6600000);
+	Nitro::func_020639b8(value2, 0, 0x100);
+	FS::unloadFile(value);
+	FS::unloadFile(value2);
+	data_0208b590 = 0x18;
+	self->func_ov128_020dadf0();
+	func_ov127_0209dc5c(&self->_2520);
+	if (func_ov127_0209ec2c(&self->_2ddc) == 0) {
+		return 0;
+	}
+	self->time = func_ov128_020b9254();
+	self->_0a0 = self->time;
+	self->_0a8 = func_ov128_020b921c();
+	func_ov128_020bfdc8();
+	data_ov128_020fe5c0 = 1;
+	self->_33b1 = 3;
+	func_ov127_02099af0(0x20);
+	func_ov128_020bc140();
+	return 1;
 }
