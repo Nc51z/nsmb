@@ -32,7 +32,7 @@ class FontBase
 	virtual void v03();
 	virtual void v04();
 	virtual void v05();
-	virtual void v06();
+	virtual u32 v06();
 	virtual void *v07();
 };
 
@@ -98,12 +98,24 @@ class FontString
 {
       public:
 	FontBounds *_004; // 0x004
-	u8 _pad_008[0x18];
+	s32 _008;         // 0x008
+	s32 _00c;         // 0x00c
+	s32 _010;         // 0x010
+	s32 _014;         // 0x014
+	s32 _018;         // 0x018
+	s32 _01c;         // 0x01c
 	StringCache _020; // 0x020
 	s32 _144;         // 0x144
-	u8 _pad_148[0x8];
-	u8 _150; // 0x150
+	s32 _148;         // 0x148
+	u8 _pad_14c[0x4];
+	u8 _150;  // 0x150
+	u8 _151;  // 0x151
+	u8 _152;  // 0x152
+	u8 _153;  // 0x153
+	s32 _154; // 0x154
+	s32 _158; // 0x158
 
+	FontString();
 	virtual ~FontString();
 };
 
@@ -115,6 +127,7 @@ class Model
 
 	Model();
 	~Model();
+	s32 create(void *, u32, u32);
 };
 
 class FadeMask
@@ -153,7 +166,9 @@ struct Unk_02016c7c {
 };
 
 struct Unk_02015258_Entry {
-	u8 _000[0x14];
+	u8 _000[0xc];
+	s32 _00c; // 0x00c
+	s32 _010; // 0x010
 	s32 _014; // 0x014
 	u8 _018[0x144];
 };
@@ -166,12 +181,36 @@ struct Unk_02015258 {
 class BMGReader
 {
       public:
+	s32 _004;    // 0x004
+	u8 _008[0x4]; // 0x008
+	s32 _00c;    // 0x00c
+	s32 _010;    // 0x010
+	u8 _014[0x20]; // 0x014
+	u8 _034[0x14]; // 0x034
+	u8 _048[0xc]; // 0x048
+	s32 _054;    // 0x054
+
+	BMGReader();
 	virtual ~BMGReader();
 };
 
 class TextLabel
 {
       public:
+	typedef void (TextLabel::*Func)();
+
+	s32 _004; // 0x004
+	Func _008; // 0x008
+	u8 _010[0x88];
+	s32 _098; // 0x098
+	s32 _09c; // 0x09c
+	s32 _0a0; // 0x0a0
+	s32 _0a4; // 0x0a4
+	s32 _0a8; // 0x0a8
+	s32 _0ac; // 0x0ac
+	s32 _0b0; // 0x0b0
+
+	TextLabel();
 	virtual ~TextLabel();
 };
 
@@ -439,7 +478,7 @@ extern u8 data_ov011_0212ea00[];
 extern u8 data_ov011_0212f54c[];
 extern "C" s32 func_02009190(s32, s32);
 extern "C" void func_0200c600(const void *, s32, s32, u32, u32, u32, const Vec2_32 *, u32, const s16 *, u32);
-extern "C" void func_0200d87c(void *, s32, s32, s32, u32, u32, Vec3_32 *, u32, void *, u32);
+extern "C" s32 func_0200d87c(void *, s32, s32, s32, u32, u32, Vec3_32 *, u32, void *, u32);
 extern "C" u8 func_02013b98(u32);
 extern "C" s32 func_02013bdc();
 extern "C" s32 func_020141b8(void *);
@@ -474,12 +513,13 @@ extern "C" void func_02015474(void *);
 extern "C" void func_020154dc(void *);
 extern "C" void func_02014c08(void *, void *);
 extern "C" void func_02013c00(s32, s32, s32, s32, s32, s32);
-extern "C" void func_02015d48(void *, void *);
-extern "C" void func_02015da4(void *, void *, s32, u8, s32);
+extern "C" s32 func_02015d48(void *, void *);
+extern "C" s32 func_02015da4(void *, void *, s32, u8, s32);
 extern "C" void func_02016ba0(void *, s32);
 extern "C" void func_02017768(void *);
 extern "C" void MIi_CpuClear16(u32, void *, u32);
-extern "C" void func_02015524(s32);
+extern "C" void func_02015524(void *);
+extern "C" void func_020164b4(FontCache *);
 extern "C" void func_02015624(void *);
 extern "C" void func_02015874(s32, s32, s32);
 extern "C" void func_02015f08(void *);
@@ -519,7 +559,8 @@ extern "C" s32 func_020171c4(void *);
 extern "C" void func_020171d8(void *, void *);
 extern "C" void func_02017204(void *);
 extern "C" s32 *func_020171f4(void *);
-extern "C" void func_020140a0();
+class FadeMask;
+extern "C" s32 func_020140a0(FadeMask *);
 extern "C" void func_02017224(void *);
 extern "C" s32 func_02017254(s32);
 extern "C" s32 func_02017740(s32, s32, s32);
@@ -543,6 +584,91 @@ extern "C" void func_02044a50(s32);
 extern "C" s32 func_02044a8c(s32, s32);
 extern "C" s32 func_ov052_02153a80();
 
+namespace Nitro {
+void func_02065ce8(void *, u32);
+void func_02066f28(void *, void *, u32);
+void func_02066e98(u32, void *, u32);
+s32 func_020572c4(void *, s32);
+u8 *func_02057268(void *, s32);
+void func_02066804(void *);
+}
+
+namespace FS {
+namespace Cache {
+void *getFile(u32);
+}
+}
+
+namespace App {
+typedef void (*CallbackFunction)();
+extern CallbackFunction updateTask;
+void stop();
+void forceDisplayOn();
+}
+
+extern "C" FontString *func_0201427c(void *, s32, s32, s32, void *);
+extern "C" s32 func_02016170(FontString *, s32);
+extern "C" void func_02014300(void *, s32, s32 *, s32);
+extern "C" void func_02014368(void *, s32, s32 *, s32);
+extern "C" s32 func_020168b0(void *, s32);
+struct Unk_02016848;
+extern "C" void func_02016848(Unk_02016848 *, const Unk_02016848 *);
+
+struct Unk_02015d48 {
+	u8 _000[0x1c];
+	s32 _01c; // 0x01c
+	s32 _020; // 0x020
+	u8 _024;  // 0x024
+	u32 _028; // 0x028
+	u32 _02c; // 0x02c
+	s32 _030; // 0x030
+};
+extern "C" void func_02016890(void *, s32);
+
+struct Unk_020166bc {
+	u8 _000[0x18];
+	s32 _018; // 0x018
+	s32 _01c; // 0x01c
+	u8 _020;  // 0x020
+};
+extern "C" void func_020157b0(void *, s32);
+extern "C" s32 func_02016fd4(void *, void *, s32, s32);
+extern "C" void func_0201739c();
+extern "C" void func_02017314();
+extern "C" void func_02017274();
+extern "C" void func_02012398(s32, void *);
+extern "C" void *func_02044a6c(s32);
+extern "C" void MI_CpuCopy8(const void *, void *, u32);
+extern "C" u32 func_02017134(void *);
+extern "C" s32 func_0201712c(void *);
+extern "C" void func_020185c0(u16, u8);
+extern "C" void func_020186f0(u16 *);
+extern "C" s32 func_020187d0(u16 *);
+extern "C" void func_020188d0(void *, void *);
+extern "C" void func_02018a14(s32, s32, s32, s32, u16, u8, u8);
+extern "C" void func_02018884(u8);
+extern "C" void func_02018a88(s32);
+extern "C" void func_02018aa4(s32);
+extern "C" void MIi_CpuClear16(u32, void *, u32);
+
+extern u32 data_02026634[];
+extern const u16 data_02026684[];
+extern u8 data_020267c4[];
+extern s8 data_0203bcd4[];
+extern u8 data_0203c044[];
+extern u8 data_0203c310[];
+extern s16 data_0203c30c;
+extern u8 data_0208ae08;
+extern u8 data_0208ae0c;
+extern u8 data_0208ae18;
+extern u16 data_0208ae20;
+extern s32 data_0208ae2c;
+extern u8 *data_0208ae30;
+extern u8 *data_0208ae34;
+extern u16 *data_0208ae40;
+extern u8 *data_0208ae50;
+extern TextLabel *data_0208adbc;
+
 extern "C" u8 func_02013b98(u32 a0)
 {
 	return data_0203bd88[a0];
@@ -560,9 +686,19 @@ extern "C" s32 func_02013bdc()
 	return 1;
 }
 
-extern "C" void func_02013bd0()
+extern "C" s32 func_02013bd0(FadeMask *a0)
 {
-	func_020140a0();
+	return func_020140a0(a0);
+}
+
+extern "C" s32 func_020140a0(FadeMask *a0)
+{
+	for (s32 i = 0; i < 10; i++) {
+		if (a0->_models[i].create(FS::Cache::getFile(0xc5300614), data_02026634[i], 0xe) == 0) {
+			return 0;
+		}
+	}
+	return 1;
 }
 
 FadeMask::~FadeMask()
@@ -632,6 +768,58 @@ extern "C" void func_02014268(void *a0)
 	Unk_02014268 *p = (Unk_02014268 *)a0;
 	p->_075 = 0;
 	p->_076 = 2;
+}
+
+extern "C" void func_02014300(void *a0, s32 a1, s32 *a2, s32 a3)
+{
+	FontString *string = func_0201427c(a0, a1, (s32)a2, a3, (u8 *)a0 + 0x50);
+	((u8 *)a0)[0x71] = 0x90;
+	((u8 *)a0)[0x73] = 0xd0;
+	if (string == 0) {
+		return;
+	}
+	s32 width = func_02016170(string, 0);
+	if (width < 0) {
+		return;
+	}
+	width = (width >> 1) + 4;
+	((u8 *)a0)[0x71] = 0xb0 - width;
+	((u8 *)a0)[0x73] = width + 0xb0;
+}
+
+extern "C" void func_02014368(void *a0, s32 a1, s32 *a2, s32 a3)
+{
+	FontString *string = func_0201427c(a0, a1, (s32)a2, a3, (u8 *)a0 + 0x40);
+	((u8 *)a0)[0x70] = 0x30;
+	((u8 *)a0)[0x72] = 0x70;
+	if (string == 0) {
+		return;
+	}
+	s32 width = func_02016170(string, 0);
+	if (width < 0) {
+		return;
+	}
+	width = (width >> 1) + 4;
+	((u8 *)a0)[0x70] = 0x50 - width;
+	((u8 *)a0)[0x72] = width + 0x50;
+}
+
+extern "C" void func_020143d0(void *a0)
+{
+	s32 file = FS::loadExtFile(func_02017190(4));
+	s32 ids[2] = {17, 18};
+	func_02014368(a0, file, &ids[0], 0x1d380);
+	func_02014300(a0, file, &ids[1], 0x1d180);
+	FS::unloadFile((void *)file);
+}
+
+extern "C" void func_0201443c(void *a0)
+{
+	s32 file = FS::loadExtFile(func_02017190(3));
+	s32 ids[2] = {0, 1};
+	func_02014368(a0, file, &ids[0], 0x1d380);
+	func_02014300(a0, file, &ids[1], 0x1d180);
+	FS::unloadFile((void *)file);
 }
 
 extern "C" void func_020144a8(void *a0)
@@ -710,7 +898,7 @@ extern "C" void func_02014a58()
 {
 	func_02017184((s32)data_02089524, 0xca03);
 	func_02017184((s32)data_02089530, 0xca04);
-	func_02015524((s32)data_02089594);
+	func_02015524(data_02089594);
 }
 
 extern "C" s32 func_02014a9c()
@@ -804,6 +992,19 @@ extern "C" void func_02015438(void *a0)
 	func_02014d24(a0);
 }
 
+extern "C" void func_02015474(void *a0)
+{
+	Unk_02015258 *p = (Unk_02015258 *)a0;
+	Unk_02015258_Entry *end = (Unk_02015258_Entry *)((u8 *)a0 + 0x15d8);
+	for (Unk_02015258_Entry *entry = p->_018; entry < end; entry++) {
+		if (entry->_014 != 0) {
+			Nitro::func_02065ce8((void *)entry->_00c, entry->_010);
+			Nitro::func_02066f28((void *)entry->_00c, (void *)entry->_014, entry->_010);
+			func_02015fe8(entry);
+		}
+	}
+}
+
 extern "C" void func_020154dc(void *a0)
 {
 	Unk_02015258 *p = (Unk_02015258 *)a0;
@@ -813,6 +1014,20 @@ extern "C" void func_020154dc(void *a0)
 			func_02014c08(a0, entry);
 		}
 	}
+}
+
+struct Unk_02015524 {
+	u8 _000[0x1628];
+	FontCache _1628; // 0x1628
+};
+
+extern "C" void func_02015524(void *a0)
+{
+	func_020164b4((FontCache *)((u8 *)a0 + 0x15ec));
+	Unk_02015524 *p = (Unk_02015524 *)a0;
+	u32 size = p->_1628.v06();
+	Nitro::func_02066fe8(p->_1628.v07(), 0, size);
+	func_020157b0(a0, 4);
 }
 
 extern "C" void func_02015874(s32 a0, s32 a1, s32 a2)
@@ -863,6 +1078,62 @@ extern "C" void func_02015b04(void *a0)
 {
 	FontBase *cache = (FontBase *)((u8 *)((Unk_02015a00 *)a0)->_018 + 0x15ec);
 	func_02016818(a0, (s32)cache->v07());
+}
+
+extern "C" s32 func_02015cf4(Unk_02015d48 *a0, u32 a1)
+{
+	void *font = (void *)a0->_020;
+	s32 glyph = Nitro::func_020572c4(font, (u16)a1);
+	if (glyph == 0xffff) {
+		glyph = *(u16 *)(*(u8 **)font + 2);
+	}
+	s8 *info = (s8 *)Nitro::func_02057268(font, glyph);
+	return info[2] + a0->_024;
+}
+
+extern "C" s32 func_02015d48(void *a0, void *a1)
+{
+	Unk_02015d48 *p = (Unk_02015d48 *)a0;
+	p->_030 = 2;
+	p->_01c = 1;
+	func_02016a78(a0);
+	func_02016890(a0, (s32)a1);
+	while (func_020168b0(a0, 0) != 0) {
+	}
+	p->_030 = 3;
+	return p->_01c;
+}
+
+extern "C" s32 func_02015da4(void *a0, void *a1, s32 a2, u8 a3, s32 a4)
+{
+	Unk_02015d48 *p = (Unk_02015d48 *)a0;
+	p->_030 = 1;
+	p->_01c = 0;
+	p->_020 = a2;
+	p->_024 = a3;
+	p->_028 = a4;
+	p->_02c = 0;
+	func_02016a78(a0);
+	func_02016890(a0, (s32)a1);
+	while (func_020168b0(a0, 0) != 0) {
+	}
+	p->_030 = 3;
+	return p->_02c >= p->_028 ? p->_01c : -1;
+}
+
+extern "C" s32 func_02015e18(void *a0, const Unk_02016848 *a1, s32 a2, u8 a3)
+{
+	Unk_02015d48 *p = (Unk_02015d48 *)a0;
+	p->_030 = 0;
+	p->_01c = 0;
+	p->_020 = a2;
+	p->_024 = a3;
+	func_02016a78(a0);
+	func_02016848((Unk_02016848 *)a0, a1);
+	while (func_020168b0(a0, 1) != 0) {
+	}
+	p->_030 = 3;
+	return p->_01c;
 }
 
 FontBounds::FontBounds(s32 a0)
@@ -923,10 +1194,22 @@ FontString::~FontString()
 	func_02015fe8(this);
 }
 
-extern "C" void func_02016170(FontString *a0, s32 a1)
+FontString::FontString() : _004(0), _008(0), _00c(0), _010(0), _014(0), _018(0), _01c(0)
+{
+	this->_144 = 0;
+	this->_148 = 0;
+	this->_150 = 0;
+	this->_151 = 0;
+	this->_152 = 0;
+	this->_153 = 1;
+	this->_154 = 0;
+	this->_158 = 0;
+}
+
+extern "C" s32 func_02016170(FontString *a0, s32 a1)
 {
 	FontCache *cache = &a0->_020;
-	func_02015da4(a0->_004, cache->v07(), a0->_144, a0->_150, a1);
+	return func_02015da4(a0->_004, cache->v07(), a0->_144, a0->_150, a1);
 }
 
 extern "C" void func_020161b0(FontString *a0)
@@ -940,6 +1223,18 @@ extern "C" void func_020161d8(void *a0, s32 a1, s32 a2)
 	Unk_020161d8 *p = (Unk_020161d8 *)a0;
 	p->_154 = a1;
 	p->_158 = a2;
+}
+
+extern "C" s32 func_020161e4(s32 a0, void *a1, s32 a2, s32 a3)
+{
+	FontBase *cache = (FontBase *)a1;
+	s32 result = 0;
+	u32 size = cache->v06();
+	Nitro::func_02066fe8(cache->v07(), result, size);
+	if (func_02016fd4((void *)a0, a1, a2, a3) != 0) {
+		result = 1;
+	}
+	return result;
 }
 
 extern "C" s32 func_02016258(s32 a0)
@@ -994,12 +1289,58 @@ extern "C" s32 func_020165a4()
 	return 0x100;
 }
 
+extern "C" void func_02016438(FontBase *a0, const u16 *a1, u32 a2)
+{
+	u32 size = a0->v06();
+	Nitro::func_02066fe8(a0->v07(), 0, size);
+	if (a2 > 10) {
+		a2 = 10;
+	}
+	for (u32 i = 0; i < a2; i++) {
+		((u16 *)((u8 *)a0 + 0x24))[i] = a1[i];
+	}
+}
+
+struct Unk_02066804 {
+	u8 _000[0x4];
+	u16 _004[10]; // 0x004
+	u16 _018;     // 0x018
+	u8 _01a[0x3a];
+};
+
+extern "C" void func_020164b4(FontCache *a0)
+{
+	Unk_02066804 info;
+	Nitro::func_02066804(&info);
+	const u16 *name = info._004;
+	u32 length = info._018;
+	u32 size = a0->v06();
+	Nitro::func_02066fe8(a0->v07(), 0, size);
+	for (u32 i = 0; i < length; i++) {
+		((u16 *)((u8 *)a0 + 0x24))[i] = name[i];
+	}
+}
+
 StringCache::StringCache()
 {
 }
 
 StringCache::~StringCache()
 {
+}
+
+extern "C" void func_020166bc(void *a0, s32 a1, s32 a2)
+{
+	Unk_020166bc *p = (Unk_020166bc *)a0;
+	func_02016a78(a0);
+	func_02016890(a0, a2);
+	p->_020 = 1;
+	p->_01c = a2;
+	p->_018 = a1;
+	while (func_020168b0(a0, 0) != 0) {
+	}
+	p->_018 = 0;
+	p->_01c = 0;
 }
 
 extern "C" s32 func_02016714(void *a0, void *a1)
@@ -1169,6 +1510,24 @@ extern "C" s32 func_02016ca4(Unk_02016ca4 *a0, void *a1)
 	return func_02016744(a1, (s32)(base + a0->_038 + (s32)offset));
 }
 
+struct Unk_02016d70 {
+	u8 _000[0x38];
+	s32 _038; // 0x038
+	u8 _03c[0xc];
+	s32 _048; // 0x048
+	s32 _04c; // 0x04c
+	u8 _050[0x4];
+	u8 *_054; // 0x054
+};
+
+extern "C" s32 func_02016d70(Unk_02016d70 *a0)
+{
+	MI_CpuCopy8(a0->_054 + 0x20 + a0->_038, &a0->_048, 0xc);
+	a0->_048 = func_02017134(&a0->_048);
+	a0->_04c = func_0201712c(&a0->_04c);
+	return a0->_048 == 0x44415431;
+}
+
 extern "C" void func_02016f68(void *a0, s32 a1, void *a2)
 {
 	Unk_02016f68 *p = (Unk_02016f68 *)a0;
@@ -1180,6 +1539,14 @@ extern "C" void func_02016f68(void *a0, s32 a1, void *a2)
 	Nitro::func_02066fe8(((u8 *)a0 + 0x34), 0, 0x14);
 	Nitro::func_02066fe8(((u8 *)a0 + 0x48), 0, 0xc);
 	p->_054 = a1;
+}
+
+BMGReader::BMGReader() : _004(-1), _00c(0), _010(0), _054(0)
+{
+	Nitro::func_02066fe8(this->_008, 0, 4);
+	Nitro::func_02066fe8(this->_014, 0, 0x20);
+	Nitro::func_02066fe8(this->_034, 0, 0x14);
+	Nitro::func_02066fe8(this->_048, 0, 0xc);
 }
 
 BMGReader::~BMGReader()
@@ -1291,6 +1658,28 @@ extern "C" s32 func_02017254(s32 a0)
 	return a0;
 }
 
+extern "C" void func_02017510()
+{
+	TextLabel label;
+	data_0208adbc = &label;
+	func_0201739c();
+	func_02017314();
+	App::updateTask = func_02017274;
+	App::stop();
+}
+
+extern "C" void func_02017560()
+{
+	TextLabel label;
+	data_0208adbc = &label;
+	func_0201739c();
+	App::forceDisplayOn();
+	func_02012398(0xee, 0);
+	func_02017314();
+	App::updateTask = func_02017274;
+	App::stop();
+}
+
 extern "C" s32 func_02017740(s32 a0, s32 a1, s32 a2)
 {
 	s32 value = 0;
@@ -1298,6 +1687,17 @@ extern "C" s32 func_02017740(s32 a0, s32 a1, s32 a2)
 		value = (u8)(((a0 - (a1 << 4)) - (a2 * (a1 - 1))) / 2);
 	}
 	return value;
+}
+
+extern "C" void func_02017768(void *a0)
+{
+	u16 *end = (u16 *)((u8 *)a0 + 0x90);
+	for (u16 *p = (u16 *)((u8 *)a0 + 0x10); p < end; p += 4) {
+		p[0] = data_02026684[0];
+		p[1] = data_02026684[1];
+		p[2] = data_02026684[2];
+		p[3] = data_02026684[3];
+	}
 }
 
 extern "C" void func_020177c0(void *a0)
@@ -1312,6 +1712,15 @@ extern "C" void func_0201780c(void *a0)
 {
 	Unk_0201780c *p = (Unk_0201780c *)a0;
 	func_0200c600(((u8 *)a0 + 0x10), p->_098, p->_09c, 0x10, 0, 0, NULL, 0, NULL, 0);
+}
+
+extern "C" void func_0201784c(void *a0)
+{
+	TextLabel *p = (TextLabel *)a0;
+	u8 *second = (u8 *)a0 + 0x38;
+	if (func_0200d87c((u8 *)a0 + 0x10, p->_098, p->_09c, 0, 0, 0, NULL, 0, NULL, 0) != 0) {
+		func_0200d87c(second, p->_0a0, p->_0a4, 0, 0, 0, NULL, 0, NULL, 0);
+	}
 }
 
 extern "C" void func_0201795c(s32 a0)
@@ -1372,6 +1781,17 @@ extern "C" void func_020180a4(void *a0)
 	p->_004 = 0;
 }
 
+TextLabel::TextLabel() : _004(0)
+{
+	this->_008 = NULL;
+	this->_098 = 0;
+	this->_09c = 0;
+	this->_0a0 = 0;
+	this->_0a4 = 0;
+	this->_0a8 = -1;
+	this->_0ac = -1;
+}
+
 TextLabel::~TextLabel()
 {
 }
@@ -1385,6 +1805,103 @@ extern "C" s32 func_02018168()
 {
 	return 4;
 }
+
+#pragma thumb on
+extern "C" s32 func_0201877c(u8 a0)
+{
+	func_02018884(a0);
+	for (;;) {
+		u16 code = *data_0208ae40;
+		switch (code) {
+		case 0xff:
+			return 1;
+		case 0xfe:
+			func_020186f0(data_0208ae40 + 1);
+			data_0208ae40 += data_0208ae40[1] & 0xff;
+			break;
+		case 0xfd:
+			data_0208ae40++;
+			return 0;
+		default:
+			func_020185c0(code, data_0208ae08);
+			data_0208ae40++;
+			break;
+		}
+	}
+}
+#pragma thumb off
+
+#pragma thumb on
+struct Unk_02088850 {
+	u8 _000[0x1d];
+	u8 _01d; // 0x01d
+};
+extern Unk_02088850 *data_02088850;
+
+struct Unk_020188d0 {
+	u8 _000[0x15];
+	u8 _015; // 0x015
+	u8 _016[0x6];
+};
+
+extern "C" s32 func_020187d0(u16 *a0)
+{
+	u16 arg = a0[1];
+	switch (a0[0] >> 8) {
+	case 1:
+		if (arg == 1) {
+			Unk_02088850 *entry = &data_02088850[data_0208ae0c];
+			if (entry->_01d == 0) {
+				entry = NULL;
+			}
+			Unk_020188d0 out;
+			func_020188d0(entry, &out);
+			return out._015;
+		}
+		return 0;
+	case 2: {
+		s32 index = data_020267c4[arg];
+		return data_0208ae30[index] + (data_0208ae30 + index)[1];
+	}
+	}
+	return 0;
+}
+#pragma thumb off
+
+#pragma thumb on
+extern "C" s32 func_0201883c(u16 *a0)
+{
+	s32 width = 0;
+	for (;;) {
+		u16 code = *a0;
+		switch (code) {
+		case 0xfe:
+			width += func_020187d0(a0 + 1);
+			a0 += a0[1] & 0xff;
+			break;
+		case 0xfd:
+		case 0xff:
+			return width;
+		default:
+			width += data_0208ae30[code];
+			a0++;
+			break;
+		}
+	}
+}
+#pragma thumb off
+
+#pragma thumb on
+extern "C" void func_02018884(u8 a0)
+{
+	data_0208ae18 = a0;
+	data_0208ae2c = 0;
+	s32 count = data_0203bcd4[0] == 'J' ? 29 : 60;
+	u32 size = count << 5;
+	Nitro::func_02066e98(0, data_0208ae50, size);
+	Nitro::func_02066e98(0, data_0208ae34, size);
+}
+#pragma thumb off
 
 #pragma thumb on
 extern "C" s32 func_02018974()
@@ -1412,6 +1929,30 @@ extern "C" void func_02018a14(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u8 a5, u8 
 	func_020189d8(a0, a1);
 	data_0208ae24 = a2 << 12;
 	func_020189a8(a3, a4, a5, a6);
+}
+#pragma thumb off
+
+#pragma thumb on
+extern "C" void func_02018a3c(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u8 a5, u8 a6)
+{
+	func_02018a14(a0, a1, a2, a3, a4, a5, a6);
+	MIi_CpuClear16(data_0208ae20, (void *)a3, 0x800);
+	data_0203c30c = -1;
+	data_0208ae08 = 0;
+	data_0208ae0c = 0;
+}
+#pragma thumb off
+
+#pragma thumb on
+void func_02018ac0()
+{
+	s32 count = data_0203bcd4[0] == 'J' ? 29 : 60;
+	u8 *buffer = (u8 *)func_02044a6c(count << 6);
+	data_0208ae50 = buffer;
+	data_0208ae34 = buffer + (count << 5);
+	data_0208ae30 = data_0203c310;
+	func_02018a88(FS::loadExtFile(0xca01));
+	func_02018aa4(FS::loadExtFile(0xca05));
 }
 #pragma thumb off
 
