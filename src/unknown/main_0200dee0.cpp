@@ -416,6 +416,9 @@ extern Fader GlobalFader;
 s32 func_02011e7c(u32, u32);
 s32 func_02012ee0(u32, Save *);
 s32 GetHeldItem(s32);
+FS_EXTERN_OVERLAY_ID(127);
+FS_EXTERN_OVERLAY_ID(128);
+FS_EXTERN_OVERLAY_ID(129);
 extern "C" void SpawnFuncCtor_MainGame();
 extern "C" void SpawnFuncDtor_MainGame();
 extern "C" void SpawnFuncCtor_MiniGame();
@@ -429,7 +432,7 @@ extern "C" s32 func_02010df8(s32, s32, s32);
 extern "C" s32 func_02010e60(u8 **, u32, void (*)(u32, u32), void *);
 extern "C" s32 func_02011010(s32);
 extern "C" void func_02010fa0(s32, u32);
-extern "C" bool func_0201189c(WifiShitClass *, u8, u8, u32);
+extern "C" bool func_0201189c(WifiShitClass *, s32, s32, u32);
 extern "C" void func_02012038(s32, s32, void *, u32, s32);
 extern "C" s32 func_020128fc();
 extern "C" s32 func_02012d98(s32, s32);
@@ -467,6 +470,16 @@ extern s32 data_02085a9c;
 extern "C" u8 *func_02010aa8();
 extern "C" s32 func_02010af0();
 
+static inline BOOL isConnected()
+{
+	return Net::connectionState != 0 && Net::connectionState != 9;
+}
+
+static inline BOOL isConnectionReady()
+{
+	return isConnected() && Net::connectionState != 8;
+}
+
 extern "C" void func_0200e040()
 {
 	if (App::getBootTarget() == 0) {
@@ -483,8 +496,8 @@ extern "C" void SpawnFuncDtor_MiniGame(s32 a0)
 	s32 value = func_0200e45c(a0);
 	if (value != -1) {
 		func_0200e33c(value);
-		if (value == 0x80 || value == 0x81) {
-			func_0200e33c(0x7f);
+		if (value == FS_OVERLAY_ID(128) || value == FS_OVERLAY_ID(129)) {
+			func_0200e33c(FS_OVERLAY_ID(127));
 		}
 	}
 }
@@ -618,9 +631,14 @@ extern "C" s32 func_0200eb30(s32 a0)
 	return value != 0 ? ((Unk_0200eb30 *)value)->_004 : 0;
 }
 
+struct Unk_027ffc40 {
+	u16 _000;      // 0x000
+	u8 _002[0x10]; // 0x002
+};
+
 extern "C" s32 func_0200ebe0()
 {
-	const u8 *p = (*(u16 *)0x027ffc40 == 2 ? 1 : 0) ? (const u8 *)0x027ffc42 : NULL;
+	const u8 *p = (*(u16 *)0x027ffc40 == 2 ? 1 : 0) ? ((const Unk_027ffc40 *)0x027ffc40)->_002 : NULL;
 	return (p[15] << 24) | (p[14] << 16) | (p[13] << 8) | p[12];
 }
 
@@ -676,16 +694,7 @@ extern "C" void func_0200ed98()
 
 extern "C" void func_0200edd4(s32 a0)
 {
-	u8 state = Net::connectionState;
-	BOOL ready = FALSE;
-	BOOL active = FALSE;
-	if (state != 0 && state != 9) {
-		active = TRUE;
-	}
-	if (active && state != 8) {
-		ready = TRUE;
-	}
-	if (ready && data_020887f8 != 2) {
+	if (isConnectionReady() && data_020887f8 != 2) {
 		func_0200ed1c(a0);
 	}
 }
@@ -740,12 +749,7 @@ extern "C" void func_0200f474(Unk_0200f474 *a0)
 
 extern "C" s32 func_0200f608()
 {
-	u8 state = Net::connectionState;
-	BOOL active = FALSE;
-	if (state != 0 && state != 9) {
-		active = TRUE;
-	}
-	if (!active && Wifi::isWmInitialized()) {
+	if (!isConnected() && Wifi::isWmInitialized()) {
 		return func_02046090();
 	}
 	return 1;
@@ -753,12 +757,7 @@ extern "C" s32 func_0200f608()
 
 extern "C" s32 func_0200f65c()
 {
-	u8 state = Net::connectionState;
-	BOOL active = FALSE;
-	if (state != 0 && state != 9) {
-		active = TRUE;
-	}
-	if (!active && !Wifi::isWmInitialized()) {
+	if (!isConnected() && !Wifi::isWmInitialized()) {
 		return func_02046160();
 	}
 	return 1;
@@ -934,16 +933,7 @@ extern "C" s32 func_02010b34(WifiConsoleSettings *a0, s32 a1)
 	if (a0->_016 == 0) {
 		return 0;
 	}
-	u8 state = Net::connectionState;
-	BOOL ready = FALSE;
-	BOOL active = FALSE;
-	if (state != 0 && state != 9) {
-		active = TRUE;
-	}
-	if (active && state != 8) {
-		ready = TRUE;
-	}
-	if (!ready) {
+	if (!isConnectionReady()) {
 		return 0;
 	}
 	return func_02010df8(a0->_014, a0->_015, a1);
@@ -1017,10 +1007,11 @@ extern "C" s32 func_02010f68(s32 a0, s32 a1)
 
 extern "C" void func_02010fa0(s32 a0, u32 a1)
 {
-	data_02088a94[a0] = a1;
-	data_02088a94[a0 + 1] = a1 >> 8;
-	data_02088a94[a0 + 2] = a1 >> 16;
-	data_02088a94[a0 + 3] = a1 >> 24;
+	s32 offset = a0;
+	data_02088a94[offset] = a1;
+	data_02088a94[++offset] = a1 >> 8;
+	data_02088a94[++offset] = a1 >> 16;
+	data_02088a94[++offset] = a1 >> 24;
 }
 
 extern "C" void func_02010fd4(s32 a0, u8 a1)
@@ -1070,12 +1061,15 @@ WifiShitClass::WifiShitClass()
 	this->func_0201190c();
 }
 
-extern "C" bool func_0201189c(WifiShitClass *a0, u8 a1, u8 a2, u32 a3)
+extern "C" bool func_0201189c(WifiShitClass *a0, s32 a1, s32 a2, u32 a3)
 {
-	if (a0->_004[a0->_024].isFree()) {
-		a0->_004[a0->_024]._000 = a3;
-		a0->_004[a0->_024]._004 = a2;
-		a0->_004[a0->_024]._005 = a1;
+	u8 index = a0->_024;
+	if (a0->_004[index].isFree()) {
+		Entry *entries = a0->_004;
+		entries[index]._000 = a3;
+		Entry *entry = &entries[index];
+		entry->_004 = a2;
+		entry->_005 = a1;
 		a0->_024++;
 		if (a0->_024 >= 4) {
 			a0->_024 = 0;
@@ -1179,8 +1173,12 @@ extern "C" void func_02011bf8(s32 *a0)
 {
 	func_0204ef04();
 	if (a0 != NULL) {
-		while (*a0 != 0x70) {
-			Nitro::func_0204f194(*a0);
+		while (true) {
+			s32 id = *a0;
+			if (id == 0x70) {
+				break;
+			}
+			Nitro::func_0204f194(id);
 			a0++;
 		}
 	}
@@ -1208,14 +1206,22 @@ extern "C" void func_02011c84(s32 *a0, s32 *a1)
 {
 	func_0204ef04();
 	if (a0 != NULL) {
-		while (*a0 != 0x70) {
-			Nitro::func_0204f194(*a0);
+		while (true) {
+			s32 id = *a0;
+			if (id == 0x70) {
+				break;
+			}
+			Nitro::func_0204f194(id);
 			a0++;
 		}
 	}
 	if (a1 != NULL) {
-		while (*a1 != 0x39) {
-			func_0204eda8(*a1);
+		while (true) {
+			s32 id = *a1;
+			if (id == 0x39) {
+				break;
+			}
+			func_0204eda8(id);
 			a1++;
 		}
 	}
@@ -1425,7 +1431,8 @@ extern "C" void func_020128d8(void *a0)
 extern "C" s32 func_020128fc()
 {
 	func_020128d8(data_02088e24);
-	((SaveView *)save)->_24c |= 0x80000000;
+	SaveView *view = (SaveView *)save;
+	view->_24c |= 0x80000000;
 	return func_0201289c((s32)data_02088e24);
 }
 
@@ -1440,7 +1447,8 @@ extern "C" void func_0201293c(u32 a0)
 	s32 slot = ((SaveView *)save)->_020;
 	for (s32 i = 0; i < 2; i++) {
 		if (((SaveView *)save)->_228[slot][i]._000 == id && ((SaveView *)save)->_228[slot][i]._001 == a0) {
-			((SaveView *)save)->_228[slot][i]._000 = 0xff;
+			SaveSlot(*table)[2] = (SaveSlot(*)[2])((u8 *)save + 0x228);
+			table[slot][i]._000 = 0xff;
 			return;
 		}
 	}
@@ -1458,7 +1466,8 @@ extern "C" bool func_020129b0()
 	} else if (data_02085a9c == 22) {
 		mask = 0x20;
 	}
-	u16 value = mask & ((SaveView *)save)->_060[((SaveView *)save)->_020];
+	u16 *table = (u16 *)((u8 *)save + 0x60);
+	u16 value = mask & table[((SaveView *)save)->_020];
 	return value != 0;
 }
 
@@ -1575,8 +1584,9 @@ extern "C" BOOL func_02013090()
 
 s32 func_020130b4()
 {
+	s32 i;
 	s32 result = 0;
-	for (s32 i = 0; i < 3; i++) {
+	for (i = 0; i < 3; i++) {
 		result |= func_02012ee0(i, (Save *)save);
 	}
 	func_020128d8(data_02088e24);
