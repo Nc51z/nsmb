@@ -19,10 +19,17 @@ public:
 	s32 _028; // 0x028
 	s32 _02c; // 0x02c
 	u16 _030; // 0x030
-	u8 _pad_032[0x16];
+	u8 _pad_032[0x2];
+	s32 _034; // 0x034
+	s32 _038; // 0x038
+	s32 _03c; // 0x03c
+	s32 _040; // 0x040
+	u16 _044; // 0x044
+	u8 _pad_046[0x2];
 
 	void func_ov129_020e5ed0(Vec2_32 *, u32, u32);
 	void func_ov129_020e6040(Vec2_32 *, u32, u32);
+	void func_ov129_020e5d50(const Vec2_32 &, s16);
 	void func_ov129_020e61cc(Vec2_32 *, u32, u32);
 };
 

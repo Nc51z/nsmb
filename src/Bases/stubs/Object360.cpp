@@ -2,6 +2,9 @@
 #include "../../Minigame/ov129_020b8920.hpp"
 
 extern "C" bool func_ov129_020c03d4(s32, s32);
+extern s32 *data_ov129_021214c0;
+extern "C" void func_ov129_020bf864(u8 *, Vec2_32, s16);
+extern "C" void func_ov129_020e5910(void *, const Vec2_32 &, s16, s16);
 extern "C" bool func_ov129_020c0428(s32, s32);
 
 extern "C" bool func_ov129_020e6228()
@@ -174,8 +177,8 @@ extern "C" void func_ov129_020e694c(u8 *self)
 	if (FIELD(s16, 0x2a2c) == 0) {
 		func_ov129_020bdc6c();
 		func_ov129_020e6908(self);
-		func_ov127_020a0050();
 	}
+	func_ov127_020a0050();
 }
 
 struct Unk_ov129_Virt360 {
@@ -216,4 +219,45 @@ extern "C" void func_ov129_020e5910(void *self, const Vec2_32 &position, s16 pla
 extern "C" void func_ov129_020e5954(Unk_ov129_Virt360 *self, const Unk_ov129_Draw360 *draw)
 {
 	self->v3(draw->pos, draw->a, draw->b);
+}
+
+extern "C" void func_ov129_020e59a4(const Vec2_32 &position, s16 player)
+{
+	func_ov129_020bf864((u8 *)data_ov129_021214c0 + 0x2748, position, player);
+}
+
+extern "C" void func_ov129_020e59fc(const Vec2_32 &position, s16 player)
+{
+	func_ov129_020e5910((u8 *)data_ov129_021214c0 + 0x263c, Vec2_32(position), player, 2);
+}
+
+extern "C" void func_ov129_020e5a58(const Vec2_32 &position, s16 player)
+{
+	func_ov129_020e5910((u8 *)data_ov129_021214c0 + 0x2530, Vec2_32(position), player, 2);
+}
+
+extern "C" void func_ov129_020e5ab4(const Vec2_32 &position, s16 player, s16 amount)
+{
+	func_ov129_020e5910((u8 *)data_ov129_021214c0 + 0x2424, Vec2_32(position), player, amount);
+}
+
+void Unk_ov129_020e5bb0::func_ov129_020e5d50(const Vec2_32 &position, s16 arg1)
+{
+	this->_008 = position.x;
+	this->_00c = position.y;
+	s32 x = this->_008;
+	if (x < 0x20000) {
+		x = 0x20000;
+	} else if (x > 0xe0000) {
+		x = 0xe0000;
+	}
+	this->_008 = x;
+	this->_034 = 0;
+	this->_038 = -0x400;
+	this->_044 = 0;
+	this->_03c = 0x1000;
+	this->_040 = 0x30000;
+	this->_020 = arg1;
+	this->_014 = 1;
+	this->_010 = 0x5a;
 }
