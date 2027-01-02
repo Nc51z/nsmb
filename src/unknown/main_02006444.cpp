@@ -141,9 +141,17 @@ void invalidateRange(void *);
 s32 load(s32);
 }}
 
+// Defined in main_02013b98.cpp.
+class FadeMask {
+public:
+	u8 _000[0x5a4];
+
+	FadeMask();
+};
+
 class Fader {
 public:
-	u8 mask[0x5a4]; // 0x000, FadeMask
+	FadeMask mask; // 0x000
 	s32 targetBrightness; // 0x5a4
 	u32 fadingMode; // 0x5a8
 	s32 brightnessFactor[2]; // 0x5ac
@@ -1045,7 +1053,6 @@ extern LoadedOverlay LoadedOverlays[];
 extern Unk_020090f8 data_0203a6c0[];
 extern u8 *_CurrentWindow;
 void func_ov009_020cc5f8(u8 *);
-extern "C" void func_02014170(void *);
 extern "C" s32 func_0206a478(void *, FileID);
 extern "C" void func_02008e54(void *, s32);
 extern "C" void func_02008d14(FileID, s32, s32);
@@ -1206,7 +1213,6 @@ extern "C" void func_02008944(s32 a0, s32 a1)
 
 Fader::Fader()
 {
-	func_02014170(this);
 	for (s32 i = 0; i < 2; i++) {
 		this->fadingTarget[i] = 3;
 	}
