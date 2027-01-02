@@ -5,6 +5,9 @@
 
 class Object304_Unknown;
 
+extern u8 data_ov052_0215be84[];
+extern u8 data_ov052_0215be94[];
+
 struct Unk_ov052_0215949c {
 	const void *_000; // 0x000
 	Vec2_32 _004;	  // 0x004
@@ -13,6 +16,7 @@ struct Unk_ov052_0215949c {
 	u8 _026;	  // 0x026
 
 	Unk_ov052_0215949c();
+	inline ~Unk_ov052_0215949c() { this->_000 = data_ov052_0215be84; }
 };
 
 struct Unk_ov052_02159464_Data {
@@ -24,6 +28,11 @@ struct Unk_ov052_02159464_Data {
 	s32 _028;	  // 0x028
 
 	Unk_ov052_02159464_Data();
+	inline ~Unk_ov052_02159464_Data()
+	{
+		this->_000 = data_ov052_0215be94;
+		this->_000 = data_ov052_0215be84;
+	}
 };
 
 class Unk_ov052_0215aa28
