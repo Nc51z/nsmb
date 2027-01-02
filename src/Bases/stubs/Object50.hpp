@@ -13,7 +13,7 @@ public:
 
 	static void *create();
 	inline Object50() {};
-	inline ~Object50() {};
+	virtual ~Object50();
 };
 NTR_SIZE_GUARD(Object50, 0x48c);
 
