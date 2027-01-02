@@ -1651,16 +1651,12 @@ extern "C" void func_ov129_020bfdd8(s32 self, s32 index, s32 amount)
 	s32 limit;
 
 	*value += amount;
-	switch (*(u8 *)(self + index * 0x18 + 0x7b)) {
-	case 1:
+	u8 kind = *(u8 *)(self + index * 0x18 + 0x7b);
+	limit = 9999;
+	if (kind == 1) {
 		limit = 99999;
-		break;
-	case 2:
+	} else if (kind == 2) {
 		limit = 99999;
-		break;
-	default:
-		limit = 9999;
-		break;
 	}
 	if (*value >= limit) {
 		*value = limit;
@@ -1738,12 +1734,11 @@ extern "C" s32 func_ov129_020c0680(u8 *self, s32 index)
 {
 	Unk_ov129_020bff80 *object = (Unk_ov129_020bff80 *)self;
 
-	if (object->_0f9 == 0) {
-		return *(s32 *)(self + 0xc) + object->_068[index]._04;
+	if (object->_0f9) {
+		s32 offset = func_ov127_02099ae0();
+		return *(s32 *)(self + 0xc) + object->_068[index]._04 + 0xc0000 + (offset << 12);
 	}
-
-	s32 offset = func_ov127_02099ae0();
-	return *(s32 *)(self + 0xc) + object->_068[index]._04 + 0xc0000 + (offset << 12);
+	return *(s32 *)(self + 0xc) + object->_068[index]._04;
 }
 
 extern "C" Vec2_32 func_ov129_020bbef0(s32 index)
@@ -1868,7 +1863,7 @@ UNK_OV129_SET_PAIR(func_ov129_020c0530, 0x14, 0x1c, 0x25, 0xd8)
 UNK_OV129_SET_PAIR(func_ov129_020c05a0, 0x18, 0x68, 0x75, 0xdc)
 UNK_OV129_SET_PAIR(func_ov129_020c0610, 0x14, 0x18, 0x25, 0xd4)
 
-extern "C" void func_ov129_020c022c(u8 *self, s32 value, s32 player)
+extern "C" void func_ov129_020c022c(u8 *self, u8 value, s32 player)
 {
 	if (player == -1) {
 		for (s32 i = 0; i < 4; i++) {

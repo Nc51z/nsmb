@@ -6,7 +6,7 @@ extern "C" bool func_ov130_02123200(s32);
 extern "C" bool func_ov130_021232a8(s32);
 
 extern "C" bool func_ov129_020c0210(void *, s32);
-extern "C" void func_ov129_020c022c(void *, s32, s32);
+extern "C" void func_ov129_020c022c(void *, u8, s32);
 extern "C" void func_ov129_020c04c0(void *, s32, s32, s32);
 extern "C" void func_ov129_020c05a0(void *, s32, s32, s32);
 extern "C" void func_ov129_020c0610(void *, s32, s32, s32);
