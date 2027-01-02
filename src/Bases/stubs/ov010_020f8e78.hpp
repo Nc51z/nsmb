@@ -6,7 +6,8 @@
 #include "../../graphics/3d/texture.hpp"
 class Unk_ov010_020f8e78 {
 public:
-	u8 _pad_000[0x48];
+	Texture _000[5]; // 0x000
+	u8 _028[0x20]; // 0x028
 	s32 _048[10]; // 0x048
 	s32 _070[2]; // 0x070
 	s32 _078[2]; // 0x078
@@ -35,7 +36,7 @@ public:
 
 	void func_ov010_020f9588(u32, u32);
 	void func_ov010_020f9508(u32, u32);
-	bool func_ov010_020f95ac();
+	void func_ov010_020f95ac();
 };
 
 class Unk_ov010_020f9a44 {
@@ -48,17 +49,30 @@ public:
 	u8 _pad_01b[0x5];
 };
 
+struct Point_ov010_020fa24c {
+	s16 x; // 0x00
+	s16 y; // 0x02
+	u8 _pad_004[0xc];
+};
+
 class Unk_ov010_020f9fdc {
 public:
-	u8 _pad_000[0x20];
+	u8 _pad_000[0x4];
+	Point_ov010_020fa24c *_004; // 0x004
+	u8 _pad_008[0x4];
+	s32 _00c; // 0x00c
+	s32 _010; // 0x010
+	Vec3_32 *_014; // 0x014
+	u8 _pad_018[0x8];
 	u16 _020; // 0x020
 	u8 _pad_022[0x2];
 	s16 _024; // 0x024
-	u8 _pad_026[0x4];
+	u8 _pad_026[0x2];
+	s16 _028; // 0x028
 	u16 _02a; // 0x02a
 	u8 _pad_02c[0x2];
 	u8 _02e; // 0x02e
-	u8 _pad_02f[0x1];
+	u8 _02f; // 0x02f
 
 	void func_ov010_020fa2c0();
 };

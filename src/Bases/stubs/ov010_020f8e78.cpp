@@ -339,3 +339,114 @@ extern "C" void func_ov010_020f9114(Unk_ov010_020f8e78 *self)
 {
 	func_ov010_020f9434(self, self->_048, 0, self->_0b8 + 0, self->_0b4, self->_098 >> 6, self->_09c >> 6, self->_0ac, self->_0ae);
 }
+
+extern "C" void func_ov010_020f982c(u32 arg0, u32 arg1)
+{
+	for (s32 i = 0; i < 2; i++) {
+		StageActor *actor = (StageActor *)Game::getPlayer(i);
+		if (actor != NULL && arg1 == actor->_2be) {
+			func_ov010_020f96a0(arg0, arg1, i, 0);
+		}
+	}
+}
+
+struct Data_ov010_0212ad28_entry {
+	s32 _000; // 0x000
+	s32 _004; // 0x004
+	s32 _008; // 0x008
+	s32 _00c; // 0x00c
+	s32 _010; // 0x010
+	s32 _014; // 0x014
+};
+
+extern "C" void func_ov010_020f9888(s32 index, const Data_ov010_0212ad28_entry *entry)
+{
+	extern s32 data_ov010_0212ad28[][6];
+	extern s32 data_ov010_0212ad2c[][6];
+	extern s32 data_ov010_0212ad30[][6];
+	extern s32 data_ov010_0212ad34[][6];
+	extern s32 data_ov010_0212ad38[][6];
+	extern s32 data_ov010_0212ad3c[][6];
+	data_ov010_0212ad28[index][0] = entry->_000;
+	data_ov010_0212ad2c[index][0] = entry->_004;
+	data_ov010_0212ad30[index][0] = entry->_008;
+	data_ov010_0212ad34[index][0] = entry->_00c;
+	data_ov010_0212ad38[index][0] = entry->_010;
+	data_ov010_0212ad3c[index][0] = entry->_014;
+}
+
+extern "C" s32 func_ov010_020fa67c(Entry_ov010_020fa730 *);
+
+extern "C" void func_ov010_020f9ee0()
+{
+	u32 i = 0;
+	Entry_ov010_020fa730 *entry = ((Entry_ov010_020fa730 **)&data_0208b168)[9];
+	for (; i < data_0208b130[9]; i++, entry++) {
+		u8 id = entry->id;
+		if (id != 0 && id <= 16) {
+			data_ov010_0212adbc[(u8)(id - 1)]._000 = func_ov010_020fa67c(entry);
+		}
+	}
+}
+
+extern "C" u8 *func_ov010_020f5f38(void *, void *, s32, s32, s32);
+extern "C" void func_ov010_020f5f90(void *, u8 *, s32, s32, s32);
+
+void Unk_ov010_020f8e78::func_ov010_020f95ac()
+{
+	Texture *texture;
+	u8 *data = func_ov010_020f5f38(this, this->_028, 0x30000, 0, 9);
+	for (texture = &this->_000[1]; texture < &this->_000[5]; texture++, data += 8) {
+		func_ov010_020f5f90(texture, data, 0x30000, 0, 0);
+	}
+}
+
+extern "C" s16 func_02043b6c(s32, s32);
+
+extern "C" void func_ov010_020fa24c(Unk_ov010_020f9fdc *self)
+{
+	if (self->_004 == NULL) {
+		return;
+	}
+	self->_00c = self->_004[self->_024].x << 12;
+	self->_010 = -(self->_004[self->_024].y << 12);
+	self->_028 = func_02043b6c(self->_010 - self->_014->y, self->_00c - self->_014->x);
+	self->_02f = 8;
+}
+
+void Unk_ov010_020f8e78::func_ov010_020f9508(u32 arg0, u32 arg1)
+{
+	s32 x = arg0 << 15;
+	s32 y = arg1 << 15;
+	this->_0ae = x >> 6;
+	this->_0ac = -x >> 6;
+	this->_0b0 = (x + 0x10000) >> 6;
+	this->_0aa = -(x + 0x10000) >> 6;
+	this->_0b2 = (x + 0x20000) >> 6;
+	this->_0a8 = -(x + 0x20000) >> 6;
+	this->_098 = y;
+	this->_09c = -y;
+	this->_094 = y + 0x8000;
+	this->_0a0 = -(y + 0x8000);
+	this->_090 = y + 0x18000;
+	this->_0a4 = -(y + 0x18000);
+}
+
+extern "C" void func_ov010_020fb044()
+{
+	s32 value = data_ov000_020cadb4[0];
+	s32 delta = data_ov010_0212ae84[0];
+	value += delta;
+	if (delta > 0) {
+		if (value >= data_ov010_0212ae8c[0]) {
+			value = data_ov010_0212ae8c[0];
+			data_ov010_0212ae84[0] = 0;
+			data_ov010_0212ae58 = 0;
+		}
+	} else if (value <= data_ov010_0212ae8c[0]) {
+		value = data_ov010_0212ae8c[0];
+		data_ov010_0212ae84[0] = 0;
+		data_ov010_0212ae58 = 0;
+	}
+	data_ov000_020cadb4[0] = value;
+}
