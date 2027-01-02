@@ -1,4 +1,7 @@
 #include "Object287.hpp"
+#include "../ov010_02123528.hpp"
+
+extern s16 _FixedSinCosTbl[];
 
 // 0x020d7dd4
 void *Object287_create()
@@ -294,11 +297,20 @@ extern "C" s32 func_ov010_020d6cc4(void *a0)
 	return 1;
 }
 
-class Unk_ov010_02123528 {
-public:
-	static void func_ov010_020d6f10();
-};
-
 void Unk_ov010_02123528::func_ov010_020d6f10()
 {
+}
+
+void Unk_ov010_02123528::func_ov010_020d6eb4()
+{
+	this->_478 = ((s64)this->_474 * _FixedSinCosTbl[(this->_46e >> 4) * 2] + 0x800) >> 12;
+	this->_46e += this->_470;
+}
+
+extern "C" s32 func_ov010_020d68cc(StageEntity *self)
+{
+	if (self->destroyInactive(2) == 1) {
+		return 0;
+	}
+	return self->StageEntity::preUpdate();
 }

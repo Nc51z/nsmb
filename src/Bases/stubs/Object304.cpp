@@ -587,6 +587,8 @@ Unk_ov052_0215aa28::Unk_ov052_0215aa28() {}
 
 Unk_ov052_0215aa28::~Unk_ov052_0215aa28() {}
 
+Unk_ov052_0215a170::Unk_ov052_0215a170() {}
+
 Unk_ov052_0215a170::~Unk_ov052_0215a170() {}
 
 void Unk_ov052_02159464::func_ov052_02159808(Object304_Unknown *owner)
