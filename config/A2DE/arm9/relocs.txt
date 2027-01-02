@@ -2019,12 +2019,12 @@ from:0x02010cc4 kind:load to:0x0203ae88 module:main
 from:0x02010cdc kind:load to:0x0203ae88 module:main
 from:0x02010cf8 kind:arm_call to:0x02010fe4 module:main
 from:0x02010d00 kind:arm_call to:0x0204c0b8 module:autoload(2)
-from:0x02010d0c kind:load to:0x0203ae98 module:main
+from:0x02010d0c kind:load to:0x0203ae90 add:0x8 module:main
 from:0x02010d28 kind:arm_call to:0x02010fe4 module:main
-from:0x02010d34 kind:load to:0x0203ae98 module:main
+from:0x02010d34 kind:load to:0x0203ae90 add:0x8 module:main
 from:0x02010d4c kind:arm_call to:0x02011010 module:main
 from:0x02010d5c kind:arm_call to:0x02010fa0 module:main
-from:0x02010d68 kind:load to:0x0203ae98 module:main
+from:0x02010d68 kind:load to:0x0203ae90 add:0x8 module:main
 from:0x02010d84 kind:arm_call to:0x02010fe4 module:main
 from:0x02010d8c kind:arm_call to:0x0204c0b8 module:autoload(2)
 from:0x02010d98 kind:load to:0x0203aea8 module:main

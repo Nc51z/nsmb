@@ -2,16 +2,8 @@
 #include "../StageEntity.hpp"
 #include "../UnkTypes.hpp"
 #include "../../system/SlotHandle.hpp"
+#include "../../system/Unk_02010d38.hpp"
 #include "../../AAA.hpp"
-
-class Unk_02010d38 {
-public:
-	u8 _pad_000[0x4];
-
-	Unk_02010d38();
-	~Unk_02010d38();
-};
-NTR_SIZE_GUARD(Unk_02010d38, 0x4);
 
 // MainProfileTable slot 371  |  ov129  |  profile @ 0x0211b988
 struct Object371_2a0 {
@@ -83,7 +75,6 @@ public:
 	u8 _pad_1bc[0xd4];
 	SlotHandle _290; // 0x290
 	Unk_02010d38 _298; // 0x298
-	u8 _pad_29c[0x4];
 	Object371_2a0 _2a0[24]; // 0x2a0
 	Object371_600 _600[24]; // 0x600
 	Object371_720 _720[16]; // 0x720
