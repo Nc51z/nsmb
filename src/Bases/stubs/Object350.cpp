@@ -593,3 +593,35 @@ extern "C" void func_ov128_020e88d0(u8 *self)
 		FIELD(u16, 0x2d84) = 64;
 	}
 }
+
+extern s8 data_0203bcd4;
+
+struct Unk_ov128_020e6c6c_View {
+	u8 _0000[0x2520];
+	s32 y; // 0x2520
+	u8 _2524[0x4];
+	s32 speed; // 0x2528
+	u8 _252c[0x4];
+	u16 timer; // 0x2530
+	u8 _2532[0x3];
+	u8 state; // 0x2535
+};
+
+extern "C" void func_ov128_020e6c6c(u8 *self)
+{
+	Unk_ov128_020e6c6c_View *view = (Unk_ov128_020e6c6c_View *)self;
+	view->y += view->speed;
+	view->speed -= 0x400;
+	s32 limit = 88;
+	s8 mode = data_0203bcd4;
+	s32 y = view->y >> 12;
+	if (mode == 85) {
+		limit = 100;
+	}
+	if (y > limit) {
+		return;
+	}
+	view->y = limit << 12;
+	view->state = 2;
+	view->timer = 128;
+}

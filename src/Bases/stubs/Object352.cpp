@@ -328,3 +328,21 @@ extern "C" void func_ov128_020edf6c(Object352_View_3e00 *self)
 	*(s32 *)((u8 *)self + 0x3e58) = 0;
 	((Object352_View *)self)->state = data_ov128_021006c8;
 }
+
+extern "C" bool func_02043464(s32 *, s32, s32);
+
+extern "C" void func_ov128_020ed91c(Object352 *self)
+{
+	u8 *bytes = (u8 *)self;
+	func_ov128_020c2424(self);
+	if (!func_02043464((s32 *)(bytes + 0x3e3c), 0, 1)) {
+		return;
+	}
+	if (!func_ov128_020c21d4()) {
+		return;
+	}
+	func_ov128_020ba26c(18);
+	bytes[0xb2] = 0;
+	*(s32 *)(bytes + 0x3e3c) = 180;
+	*(Unk_State352Func *)(bytes + 0x2eac) = data_ov128_021006e0;
+}

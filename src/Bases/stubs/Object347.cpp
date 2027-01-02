@@ -349,3 +349,18 @@ Unk_ov128_020ee7d0::~Unk_ov128_020ee7d0()
 Unk_ov128_020f2388::Unk_ov128_020f2388()
 {
 }
+
+extern s32 data_ov128_020fbc20[];
+
+extern "C" void func_ov128_020f2f0c(u8 *self, s32 index)
+{
+	u32 random = func_020442b0(data_0208b5e8);
+	s32 value = ((0x7fff & (random >> 16)) << 3) >> 15;
+	s32 kind = 0;
+	if (value == 5) {
+		kind = 1;
+	}
+	u8 *entry = self + index * 36;
+	entry[0x74cb] = data_ov128_020fbc20[kind];
+	entry[0x74cc] = 0;
+}

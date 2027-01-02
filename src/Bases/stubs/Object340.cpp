@@ -483,3 +483,27 @@ extern "C" void func_ov128_020db128(Object340 *self)
 	data_ov128_020fe5c0 = 1;
 	((Object340_View *)self)->rounds = count;
 }
+
+struct Unk_ov128_020d94b8_View {
+	u8 _0000[0x3370];
+	u16 timer; // 0x3370
+	u8 _3372[0x2];
+	u8 active; // 0x3374
+	u8 frame; // 0x3375
+};
+
+extern "C" void func_ov128_020d94b8(u8 *self)
+{
+	Unk_ov128_020d94b8_View *view = (Unk_ov128_020d94b8_View *)self;
+	if (view->active == 0) {
+		return;
+	}
+	u16 *timer = &view->timer;
+	view->timer++;
+	if (view->timer < 20) {
+		return;
+	}
+	*timer = 0;
+	view->frame++;
+	view->frame &= 1;
+}
