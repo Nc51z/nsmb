@@ -448,6 +448,180 @@ void *Object202::create()
 // 0x02127478
 ActorProfile Object202_Profile = { Object202::create, 202, 249, Object202::loadResources };
 
+// Geometry engine commands
+inline void _GeometryScale(s32 x, s32 y, s32 z)
+{
+	*(volatile u32 *)0x400046c = x;
+	*(volatile u32 *)0x400046c = y;
+	*(volatile u32 *)0x400046c = z;
+}
+
+inline void _GeometryTranslate(s32 x, s32 y, s32 z)
+{
+	*(volatile u32 *)0x4000470 = x;
+	*(volatile u32 *)0x4000470 = y;
+	*(volatile u32 *)0x4000470 = z;
+}
+
+extern "C" void func_ov010_020f5f08(s32 angle);
+extern "C" void func_ov010_020f5eb4();
+extern "C" void func_ov010_020f5ee0();
+
+extern "C" void func_ov010_020f5d4c(u32 *params)
+{
+	*(volatile u32 *)0x40004a8 = params[0];
+	*(volatile u32 *)0x40004ac = params[1];
+}
+
+extern "C" void func_ov010_020f5d70(Vec3_32 *position, Vec3_32 *scale)
+{
+	_GeometryTranslate(position->x, position->y, position->z);
+	_GeometryScale(scale->x, scale->y, scale->z);
+	func_ov010_020f5ee0();
+	*(volatile u32 *)0x40004a4 = 0x1f0080;
+	func_ov010_020f5eb4();
+}
+
+extern "C" void func_ov010_020f5ddc(Vec3_32 *position, Vec3_32 *scale, u16 angle)
+{
+	_GeometryTranslate(position->x, position->y, position->z);
+	_GeometryScale(scale->x, scale->y, scale->z);
+	func_ov010_020f5f08(angle);
+	func_ov010_020f5ee0();
+	*(volatile u32 *)0x40004a4 = 0x1f0080;
+	func_ov010_020f5eb4();
+}
+
+extern "C" void func_ov010_020f5e48(Vec3_32 *position, Vec3_32 *scale, u16 angle)
+{
+	_GeometryTranslate(position->x, position->y, position->z);
+	_GeometryScale(scale->x, scale->y, scale->z);
+	func_ov010_020f5f08(angle);
+	func_ov010_020f5ee0();
+	*(volatile u32 *)0x40004a4 = 0x1f00c0;
+	func_ov010_020f5eb4();
+}
+
+namespace Nitro {
+	void func_02062a8c(s32 sin, s32 cos);
+}
+
+extern "C" void func_ov010_020f5f08(s32 angle)
+{
+	Nitro::func_02062a8c(_FixedSin(angle), _FixedCos(angle));
+}
+
+extern "C" u32 func_ov010_020f5fc4(Texture *texture, u32 palID);
+extern "C" u32 func_ov010_020f5ff0(Texture *texture, u32 texID);
+extern "C" void func_ov010_020f5f90(Texture *texture, u32 *params, u32 flags, u32 texID, u32 palID);
+
+extern "C" u32 *func_ov010_020f5f38(Texture *texture, u32 *params, u32 flags, u32 i, u32 end)
+{
+	for (; i < end; i++, params += 2) {
+		func_ov010_020f5f90(texture, params, flags, i, i);
+	}
+	return params;
+}
+
+extern "C" void func_ov010_020f5f90(Texture *texture, u32 *params, u32 flags, u32 texID, u32 palID)
+{
+	params[0] = func_ov010_020f5ff0(texture, texID) | flags;
+	params[1] = func_ov010_020f5fc4(texture, palID);
+}
+
+extern "C" u32 func_ov010_020f5fc4(Texture *texture, u32 palID)
+{
+	u32 params;
+	texture->getPaletteParams(params, palID);
+	return params & 0x1fff;
+}
+
+extern "C" u32 func_ov010_020f5ff0(Texture *texture, u32 texID)
+{
+	u32 params;
+	texture->getTextureParams(params, texID);
+	return params & 0x3ff0ffff;
+}
+
+struct Unk_020f6280 {
+	Texture texture; // 0x0
+	u8 _pad_08[0x24];
+	u32 textureParams; // 0x2c
+	u32 paletteParams; // 0x30
+	u16 angle; // 0x34
+};
+
+extern "C" void func_ov010_020f631c(Unk_020f6280 *self);
+
+extern "C" void func_ov010_020f6280(Unk_020f6280 *self, u16 angle)
+{
+	self->angle = angle;
+	func_ov010_020f631c(self);
+	u32 textureParams;
+	self->texture.getTextureParams(textureParams, 0);
+	textureParams &= ~0xf0000;
+	self->textureParams = textureParams;
+	u32 paletteParams;
+	self->texture.getPaletteParams(paletteParams, 0);
+	self->paletteParams = paletteParams;
+}
+
+struct Unk_020f64ac {
+	typedef void (Unk_020f64ac::*Func)(Vec3_32 *);
+
+	u8 _pad_000[0x1dc];
+	Func _1dc; // 0x1dc
+};
+
+extern "C" void func_ov010_020f64ac(Unk_020f64ac *self, Vec3_32 *position)
+{
+	Vec3_32 snapped = *position;
+	snapped.x &= ~0xfff;
+	snapped.y &= ~0xfff;
+	(self->*self->_1dc)(&snapped);
+}
+
+struct Unk_02121ec0 {
+	u32 file; // 0x0
+	u8 _pad_4[0x8];
+};
+
+extern u32 data_02085a84;
+extern Unk_02121ec0 data_ov010_02121ec0[];
+extern u8 data_ov010_021225f8[];
+
+static inline BOOL _IsVsMode202()
+{
+	return data_02085a84 != 0;
+}
+
+extern "C" void func_ov010_020f671c()
+{
+	u32 count = _IsVsMode202() ? 68 : 142;
+	u8 *id = data_ov010_021225f8;
+	do {
+		if (*id < count) {
+			FS::Cache::loadFile(data_ov010_02121ec0[*id].file, 0);
+		}
+		id++;
+	} while (id < (u8 *)data_ov010_02122630);
+}
+
+struct Unk_020f7c40 {
+	s32 value; // 0x0
+	s32 _4; // 0x4
+};
+
+extern "C" s32 func_ov010_020f7c40(void *, Unk_020f7c40 *item, Unk_020f7c40 *end)
+{
+	s32 sum = 0;
+	do {
+		sum += item->value;
+		item++;
+	} while (item < end);
+	return sum;
+}
+
 extern "C" void func_ov010_020f5eb4();
 
 extern "C" void func_ov010_020f5eb4()
