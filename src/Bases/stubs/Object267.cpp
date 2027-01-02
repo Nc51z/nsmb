@@ -1,6 +1,54 @@
 #include "Object267.hpp"
 
 extern "C" void func_ov010_020f671c();
+extern "C" u32 func_020200b4(s8);
+extern Object267::StateFunc data_ov010_021291a4;
+extern Object267::StateFunc data_ov010_021291ac;
+
+static inline BOOL _IsPlayer267(Actor *actor)
+{
+	return actor->actorType == 1;
+}
+
+bool Object267::func_ov010_02120f64()
+{
+	if (this->step == 0) {
+		this->step++;
+	} else if (this->step != -1) {
+		if (func_020200b4(this->linked_player) == 3) {
+			this->func_ov010_02121024(data_ov010_021291a4, 0);
+		}
+	}
+	return true;
+}
+
+void Object267::func_ov010_02120fc4(u32 arg)
+{
+	if (!this->state) {
+		this->func_ov010_02121024(data_ov010_021291ac, 0);
+	}
+	(this->*this->state)(arg);
+}
+
+Object267::Object267()
+{
+	StateFunc state = NULL;
+	this->state = state;
+	this->nextState = state;
+}
+
+void Object267::func_ov010_021213a0(Actor *other)
+{
+	if (other == NULL) {
+		return;
+	}
+	if (!_IsPlayer267(other)) {
+		return;
+	}
+	if (other->linked_player == this->linked_player) {
+		this->_388 = 1;
+	}
+}
 
 bool Object267::func_ov010_02121108()
 {
