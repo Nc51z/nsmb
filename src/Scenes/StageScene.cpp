@@ -26,6 +26,15 @@ struct PauseMessage {
 	u32 fileID;
 };
 
+extern u8 data_ov000_020ca928[];
+extern "C" void __cxa_vec_cleanup(void *, s32, s32, void (*)(void *));
+extern "C" void _ZN7Vec3_32D1Ev(void *);
+
+extern "C" void func_ov000_020a3a38()
+{
+	__cxa_vec_cleanup(data_ov000_020ca928, 2, 0x10, _ZN7Vec3_32D1Ev);
+}
+
 extern "C" {
 s32 func_02020260(s32);
 bool func_0200a814();
