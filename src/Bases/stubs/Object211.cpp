@@ -1057,6 +1057,7 @@ extern "C" void func_ov010_020f4370(void *);
 extern "C" s32 func_ov010_020f4294(Unk_020f0e10 *path)
 {
 	Vec2_32 *point = path->_000;
+	Vec2_32 *end = point + 3;
 	do {
 		Vec2_32 pos;
 		pos.x = path->_038.x;
@@ -1073,7 +1074,7 @@ extern "C" s32 func_ov010_020f4294(Unk_020f0e10 *path)
 			return 1;
 		}
 		point++;
-	} while (point < path->_000 + 3);
+	} while (point < end);
 	return 0;
 }
 
