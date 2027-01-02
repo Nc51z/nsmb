@@ -117,7 +117,7 @@ class Object243 : public Object242 {
 public:
 	static void *create();
 	inline Object243() {};
-	inline ~Object243() {};
+	virtual ~Object243();
 };
 NTR_SIZE_GUARD(Object243, 0x5e8);
 
@@ -128,7 +128,7 @@ class Object244 : public Object242 {
 public:
 	static void *create();
 	inline Object244() {};
-	inline ~Object244() {};
+	virtual ~Object244();
 };
 NTR_SIZE_GUARD(Object244, 0x5e8);
 
@@ -139,7 +139,7 @@ class Object245 : public Object242 {
 public:
 	static void *create();
 	inline Object245() {};
-	inline ~Object245() {};
+	virtual ~Object245();
 };
 NTR_SIZE_GUARD(Object245, 0x5e8);
 
@@ -150,7 +150,7 @@ class Object246 : public Object242 {
 public:
 	static void *create();
 	inline Object246() {};
-	inline ~Object246() {};
+	virtual ~Object246();
 };
 NTR_SIZE_GUARD(Object246, 0x5e8);
 
@@ -161,7 +161,7 @@ class Object247 : public Object242 {
 public:
 	static void *create();
 	inline Object247() {};
-	inline ~Object247() {};
+	virtual ~Object247();
 };
 NTR_SIZE_GUARD(Object247, 0x5e8);
 
