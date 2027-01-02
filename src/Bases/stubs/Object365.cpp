@@ -747,3 +747,38 @@ extern "C" bool func_ov129_020deabc(Object365 *self)
 	func_ov129_020dd370(self);
 	return true;
 }
+
+struct Object365_Drop {
+	s32 x;     // 0x00
+	s32 y;     // 0x04
+	s32 speedX; // 0x08
+	s32 speedY; // 0x0c
+	u8 _pad_10[0x4];
+	u8 type;  // 0x14
+	u8 state; // 0x15
+	u8 _16;   // 0x16
+	u8 _pad_17[0x4];
+	u8 column; // 0x1b
+	u8 _pad_1c[0x4];
+};
+
+struct Object365_Drops {
+	u8 _pad_000[0x210];
+	Object365_Drop drops[40];   // 0x210
+	Object365_Drop columns[1];  // 0x710
+};
+
+extern "C" void func_ov129_020dddf8(Object365_Drops *self, s32 index)
+{
+	self->drops[index].y += self->drops[index].speedY;
+	self->drops[index].speedY += 0x400;
+	s32 limit = data_ov129_02115720[self->drops[index].type];
+	if ((self->drops[index].y >> 12) > limit) {
+		self->drops[index].x = self->columns[self->drops[index].column].x;
+		self->drops[index].y = limit << 12;
+		self->drops[index].speedY = 0;
+		self->drops[index].speedX = 0;
+		self->drops[index].state = 4;
+		self->drops[index]._16 = 0;
+	}
+}

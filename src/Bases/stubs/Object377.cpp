@@ -605,3 +605,18 @@ extern "C" void func_ov129_020ee398(Unk_ov129_020ed83c *self, s32 state)
 	}
 	self->_18 = 0;
 }
+
+extern "C" void func_ov129_020b8c9c(s32, s32, s32, s32, s32, s32, s32, s32);
+
+extern "C" void func_ov129_020ecc08(void *a0)
+{
+	s32 timer = *(s32 *)((u8 *)a0 + 0x3d8c);
+	if (timer > 240) {
+		return;
+	}
+	if (timer <= 60) {
+		return;
+	}
+	s32 index = timer / 60;
+	func_ov129_020b8c9c(0x80, 0x60, index >= 4 ? 3 : index, -1, -1, 0x800, 0, 0);
+}

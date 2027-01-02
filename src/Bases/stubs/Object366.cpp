@@ -259,3 +259,21 @@ void Object366::func_ov129_020eb0f4()
 		}
 	}
 }
+
+extern "C" void func_ov129_020bc9b0(void *);
+extern "C" void func_ov127_0209dc5c(void *);
+extern "C" void func_ov129_020c06dc(void *);
+extern "C" void func_ov129_020bd2a8(void *);
+extern "C" void func_ov129_020eb058(void *);
+extern "C" void func_ov127_0209e8bc(void *);
+
+extern "C" bool func_ov129_020ebfc8(u8 *self)
+{
+	func_ov129_020bc9b0(self + 0xe28);
+	func_ov127_0209dc5c(self + 0xc0);
+	func_ov129_020c06dc(self + 0xcec);
+	func_ov129_020bd2a8(self + 0xde8);
+	func_ov129_020eb058(self);
+	func_ov127_0209e8bc(self + 0x97c);
+	return true;
+}

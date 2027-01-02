@@ -386,3 +386,35 @@ void Object368::func_ov129_020d4d9c()
 	this->func_ov129_020d3410();
 	this->func_ov129_020d31d8();
 }
+
+struct Object368_Item {
+	s32 x; // 0x00
+	s32 y; // 0x04
+	u8 _pad_08[0x18];
+	s32 scale; // 0x20
+	u16 _24;   // 0x24
+	u8 _pad_26[0x2];
+	u8 _28; // 0x28
+	u8 _29; // 0x29
+	u8 _2a; // 0x2a
+	u8 _pad_2b[0x1];
+};
+
+struct Object368_Items {
+	u8 _pad_000[0x4c0];
+	Object368_Item items[2]; // 0x4c0
+};
+
+extern "C" void func_ov129_020d3bf4(Object368_Items *self)
+{
+	for (s32 i = 0; i < 2; i++) {
+		self->items[i]._28 = 1;
+		self->items[i]._29 = 1;
+		self->items[i]._2a = 0;
+		self->items[i].x = 0x80000;
+		self->items[i].scale = 0x1000;
+		self->items[i]._24 = 0;
+	}
+	self->items[0].y = 0x80000;
+	self->items[1].y = -0xa0000;
+}
