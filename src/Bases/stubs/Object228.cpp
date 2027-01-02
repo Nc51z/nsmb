@@ -78,3 +78,7 @@ void *Object228::create()
 
 // 0x02182050
 ActorProfile Object228_Profile = { Object228::create, 228, 191, Object228::loadResources };
+
+Unk_ov088_0217e550::Unk_ov088_0217e550()
+{
+}

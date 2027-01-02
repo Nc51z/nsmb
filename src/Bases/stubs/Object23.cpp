@@ -28,6 +28,43 @@ extern s32 data_ov032_021438bc[];
 extern s16 data_ov032_02143858[];
 extern const AcConfig data_ov032_0214391c;
 extern "C" void func_ov032_0214257c(void *);
+extern "C" void func_0200b26c(Mat4x3 *, void *);
+
+struct NodeJoint_23 {
+	u32 flags;	  // 0x00
+	u8 _pad_04[0x24];
+	u8 matrix[0x30];  // 0x28
+};
+
+struct NodeModel_23 {
+	u8 _pad_00[0x2c];
+	Object23 *owner; // 0x2c
+};
+
+struct NodeRenderState_23 {
+	u8 *command;	     // 0x00
+	NodeModel_23 *model; // 0x04
+	u32 flags;	     // 0x08
+	u8 _pad_0c[0xa2];
+	u8 node; // 0xae
+	u8 _pad_af[0x5];
+	NodeJoint_23 *joint; // 0xb4
+};
+
+// Tilts the body of the model
+extern "C" void func_ov032_0214257c(void *param)
+{
+	NodeRenderState_23 *state = (NodeRenderState_23 *)param;
+	NodeJoint_23 *joint = state->joint;
+	s32 node = (state->flags & 0x10) != 0 ? state->node : -1;
+	Object23 *self = state->model->owner;
+	if (node != 6) {
+		return;
+	}
+	joint->flags &= ~2;
+	MTX::setRotationX(Game_modelMatrix, self->_594);
+	func_0200b26c(&Game_modelMatrix, joint->matrix);
+}
 extern bool (Object23::*data_ov032_02143980)(s32);
 
 extern "C" void func_02043604(s16 *, s32, s32, s32);

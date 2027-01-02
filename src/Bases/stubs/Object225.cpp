@@ -4,7 +4,7 @@
 namespace Nitro {
 	void func_0205a0d8(Ns3dModelData *, u32, u32);
 }
-extern "C" void func_ov086_0217e3e0(void *, s32);
+extern "C" void func_ov086_0217e3e0(void *, u32);
 void func_02012314(u32, u32);
 u16 func_02043398(u16 *);
 extern AcConfig data_ov086_0217eb40;
@@ -128,6 +128,25 @@ void Object225::func_ov086_0217e8fc(ActiveCollider *self, ActiveCollider *other)
 	if (func_02043398(&spin->timer) == 0) {
 		player->velocity.y = 0x1000;
 	}
+}
+
+struct Unk_0217e3e0 {
+	typedef bool (Unk_0217e3e0::*StateFunc)(u32);
+
+	u8 _pad_000[0x4c8];
+	StateFunc state; // 0x4c8
+};
+
+extern "C" bool func_ov086_0217e448(Unk_0217e3e0 *, Unk_0217e3e0::StateFunc, u32);
+extern Unk_0217e3e0::StateFunc data_ov086_0217ec80;
+
+extern "C" void func_ov086_0217e3e0(void *object, u32 arg)
+{
+	Unk_0217e3e0 *self = (Unk_0217e3e0 *)object;
+	if (self->state == NULL) {
+		func_ov086_0217e448(self, data_ov086_0217ec80, 0);
+	}
+	(self->*self->state)(arg);
 }
 
 bool Object225::loadResources()

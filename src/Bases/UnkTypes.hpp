@@ -401,7 +401,7 @@ public:
 	Vec3_32 _020; // 0x020
 	u8 _pad_30[0x4];
 
-	inline Unk_ov088_0217e550() {};
+	Unk_ov088_0217e550();
 	inline ~Unk_ov088_0217e550() {};
 };
 NTR_SIZE_GUARD(Unk_ov088_0217e550, 0x34);

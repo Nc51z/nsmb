@@ -76,3 +76,21 @@ bool Object236::func_ov012_02131dc4()
 	}
 	return true;
 }
+
+struct Unk_021319e0 {
+	typedef bool (Unk_021319e0::*StateFunc)(u32);
+
+	u8 _pad_000[0x1c8];
+	StateFunc state; // 0x1c8
+};
+
+extern Object236::StateFunc data_ov012_0213248c;
+
+extern "C" void func_ov012_021319e0(Object236 *object, u32 arg)
+{
+	Unk_021319e0 *self = (Unk_021319e0 *)object;
+	if (self->state == NULL) {
+		func_ov012_02131a40(object, data_ov012_0213248c, 0);
+	}
+	(self->*self->state)(arg);
+}

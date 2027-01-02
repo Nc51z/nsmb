@@ -91,7 +91,39 @@ void Object226::func_ov087_0217f388(ActiveCollider *self, ActiveCollider *other)
 	player->acceleration.set(accelerationX, accelerationY, 0);
 }
 
-extern "C" void func_ov087_0217ee78(void *, s32);
+extern "C" void func_ov087_0217ee78(void *, u32);
+
+extern "C" void func_02012314(u32, u32);
+
+extern "C" void func_ov087_0217ee2c(Object226 *self)
+{
+	Vec3_32 position;
+	s32 z = self->position.z;
+	s32 y = self->position.y + 0x60000;
+	position.x = self->position.x;
+	position.y = y;
+	position.z = z;
+	func_02012314(0x9c, (u32)&position);
+}
+
+struct Unk_0217ee78 {
+	typedef bool (Unk_0217ee78::*StateFunc)(u32);
+
+	u8 _pad_000[0x4c8];
+	StateFunc state; // 0x4c8
+};
+
+extern "C" bool func_ov087_0217eee0(Unk_0217ee78 *, Unk_0217ee78::StateFunc, u32);
+extern Unk_0217ee78::StateFunc data_ov087_0217f894;
+
+extern "C" void func_ov087_0217ee78(void *object, u32 arg)
+{
+	Unk_0217ee78 *self = (Unk_0217ee78 *)object;
+	if (self->state == NULL) {
+		func_ov087_0217eee0(self, data_ov087_0217f894, 0);
+	}
+	(self->*self->state)(arg);
+}
 
 bool Object226::loadResources()
 {
