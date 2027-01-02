@@ -503,7 +503,7 @@ extern "C" void func_020144a8(void *);
 extern "C" void func_020144bc(void *, s32, s32, s32);
 extern "C" void func_020145f8(void *, s32, s32);
 extern "C" void func_020146d0(s32, s32, s32);
-extern "C" void func_020146e4(void *, s32, s32, s32);
+extern "C" s32 func_020146e4(void *, s32, s32, s32);
 extern "C" void func_02014824(s32, s32);
 extern "C" void func_0201486c(s32, s32, s32);
 extern "C" void func_02014a30();
@@ -1220,10 +1220,10 @@ extern "C" s32 func_02016170(FontString *a0, s32 a1)
 	return func_02015da4(a0->_004, cache->v07(), a0->_144, a0->_150, a1);
 }
 
-extern "C" void func_020161b0(FontString *a0)
+extern "C" s32 func_020161b0(FontString *a0)
 {
 	FontCache *cache = &a0->_020;
-	func_02015d48(a0->_004, cache->v07());
+	return func_02015d48(a0->_004, cache->v07());
 }
 
 extern "C" void func_020161d8(void *a0, s32 a1, s32 a2)
@@ -2509,4 +2509,159 @@ extern "C" void func_02017a90(void *a0)
 		}
 		return;
 	}
+}
+
+extern "C" void func_0201325c();
+extern "C" void GX_SetBankForOBJ(s32);
+extern "C" void GX_SetGraphicsMode(u32, u32, u32);
+namespace Nitro {
+void func_02060d5c(s32);
+}
+void func_02011e3c(u32);
+extern u8 data_0203c1e4[];
+extern u8 data_020266f8[];
+typedef void (Unk_0201803c::*Unk_0201803c_Func)();
+extern Unk_0201803c_Func data_0203c2b4;
+
+extern "C" s32 func_02016cd0(void *a0)
+{
+	u8 *self = (u8 *)a0;
+	s32 index = *(s32 *)(self + 4);
+	s32 isLast = (*(u16 *)(self + 0x3c) - 1) == index ? 1 : 0;
+	u8 *table = *(u8 **)(self + 0x54) + 0x20;
+	s32 entry[2];
+	MI_CpuCopy8(table + ((index << 2) + 0x10), entry, isLast != 0 ? 4 : 8);
+	*(s32 *)(self + 0xc) = func_0201712c(&entry[0]);
+	if (isLast != 0) {
+		*(s32 *)(self + 0x10) = *(s32 *)(self + 0x4c) - (*(s32 *)(self + 0xc) + 8);
+	} else {
+		*(s32 *)(self + 0x10) = func_0201712c(&entry[1]) - *(s32 *)(self + 0xc);
+	}
+	*(s32 *)(self + 8) = *(s32 *)(self + 0xc);
+	return 1;
+}
+
+struct Unk_020146e4 {
+	u8 _000[0x60];
+	s32 _060;     // 0x060
+	u8 _064[0x6]; // 0x064
+	u8 _06a[0x6]; // 0x06a
+	u8 _070[0x6];
+	u8 _076;      // 0x076
+};
+
+extern "C" s32 func_020146e4(void *a0, s32 a1, s32 a2, s32 a3)
+{
+	s32 width = (u32)(a3 << 11) >> 16;
+	Unk_020146e4 *self = (Unk_020146e4 *)a0;
+	func_020148b4(data_0203c1e4, 8, self, width, 0, 0);
+	s32 string = func_0201596c((void *)func_02014a9c(), getObjCharacterAddress(width), 0x1c, 0xc, a1, a2);
+	s32 i = 0;
+	do {
+		self->_064[i] = 0x30;
+		self->_06a[i] = 0xd0;
+		i++;
+	} while ((u32)i < 6);
+	if (string != 0) {
+		FontString *fontString = (FontString *)string;
+		func_020161d8(fontString, (s32)data_0203c1e4, 8);
+		self->_060 = func_020161b0(fontString);
+		func_020141c0(self, self->_060);
+		s32 j = 0;
+		fontString->_152 = 0;
+		fontString->_151 = 3;
+		fontString->_14c[0] = 0xd;
+		fontString->_148 = 1;
+		for (; (u32)j < self->_060; j++) {
+			s32 charWidth = func_02016170(fontString, j);
+			if (charWidth >= 0) {
+				s32 half = (charWidth >> 1) + 4;
+				self->_064[j] = 0x80 - half;
+				self->_06a[j] = half + 0x80;
+			}
+		}
+	}
+	self->_076 = 1;
+	return string;
+}
+
+extern "C" void func_0201739c()
+{
+	s32 state;
+	s32 isParent;
+	*(volatile s32 *)0x4000000 = (*(volatile s32 *)0x4000000) & ~0x1f00;
+	*(volatile s32 *)0x4001000 = (*(volatile s32 *)0x4001000) & ~0x1f00;
+	func_0201325c();
+	GX_SetBankForOBJ(1);
+	GX_SetGraphicsMode(1, 0, 0);
+	Nitro::func_02060d5c(0);
+	*(volatile s32 *)0x4000000 = ((*(volatile s32 *)0x4000000) & -0x300011) | 0x200010;
+	*(volatile u16 *)0x4000304 = (*(volatile u16 *)0x4000304) | 0x8000;
+	*(volatile u16 *)0x4000050 = 0;
+	*(volatile u16 *)0x4001050 = 0;
+	*(volatile s32 *)0x4000000 = (*(volatile s32 *)0x4000000) & ~0xe000;
+	*(volatile s32 *)0x4001000 = (*(volatile s32 *)0x4001000) & ~0xe000;
+	MIi_CpuClear16(0x3def, (void *)0x500021c, 2);
+	MIi_CpuClear16(0x7fff, (void *)0x500021e, 2);
+	MIi_CpuClear16(0, (void *)0x5000000, 2);
+	MIi_CpuClear16(0, (void *)0x5000400, 2);
+	func_020180c0(data_0208adbc, 2);
+	if ((*(volatile u16 *)0x27ffc40) == 2) {
+		isParent = 1;
+	} else {
+		isParent = 0;
+	}
+	if (isParent != 0) {
+		state = 0x13;
+	} else {
+		state = 0x12;
+	}
+	TextLabel *label = data_0208adbc;
+	s32 param = state;
+	func_02017bb0((s32)label, (s32)&param);
+	Font_updateFont();
+	func_02011e3c(0);
+}
+
+struct Unk_02017c90 {
+	u8 _000[0x4];
+	s32 _004;                // 0x004
+	Unk_0201803c_Func _008;  // 0x008
+	u8 _010[0x28];           // 0x010
+	u8 _038[0x60];           // 0x038
+	s32 _098;                // 0x098
+	s32 _09c;                // 0x09c
+	s32 _0a0;                // 0x0a0
+	s32 _0a4;                // 0x0a4
+};
+
+extern "C" void func_02017c90(void *a0, s32 a1, s32 a2, s32 a3, s32 a4)
+{
+	Unk_02017c90 *self = (Unk_02017c90 *)a0;
+	self->_008 = data_0203c2b4;
+	func_02017768(self);
+	s32 owner = func_02014a9c();
+	s32 param = 0x13;
+	s32 string = func_0201596c((void *)owner, getObjCharacterAddress(0xeb8), 0x12, 2, self->_004, (s32)&param);
+	if (string != 0) {
+		FontString *fontString = (FontString *)string;
+		func_020161d8(fontString, (s32)data_020266f8, 5);
+		fontString->_152 = func_02017740(0x10, func_020161b0(fontString), 0);
+		fontString->_148 = 0;
+		func_020148b4(data_020266f8, 5, self->_010, 0xeb8, 0, 0);
+	}
+	s32 param2 = 0x14;
+	func_02015874(owner, 0, (s32)data_0208adcc);
+	string = func_0201596c((void *)owner, getObjCharacterAddress(0xedc), 0x12, 2, self->_004, (s32)&param2);
+	if (string != 0) {
+		FontString *fontString = (FontString *)string;
+		func_020161d8(fontString, (s32)data_020266f8, 5);
+		fontString->_152 = func_02017740(0x10, func_020161b0(fontString), 0);
+		fontString->_148 = 0;
+		func_020148b4(data_020266f8, 5, self->_038, 0xedc, 0, 0);
+	}
+	self->_098 = a1;
+	self->_09c = a2;
+	self->_0a0 = a3;
+	self->_0a4 = a4;
 }
