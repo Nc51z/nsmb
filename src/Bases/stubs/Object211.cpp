@@ -1,6 +1,23 @@
 #include "Object211.hpp"
+#include "Object176.hpp"
+#include "StageLayout.hpp"
 
-extern "C" void func_ov010_020f45e8();
+extern "C" void func_ov010_020f45e8(void *);
+
+// Point moving along a path, seen through the func_ov010_020f0e10.. helpers
+struct Unk_020f0e10 {
+	typedef void (Unk_020f0e10::*Func)();
+
+	Vec2_32 _000[3]; // 0x000
+	Func _024;	 // 0x024
+	Vec2_32 _02c;	 // 0x02c
+	Vec2_32 _038;	 // 0x038
+	Vec2_32 _044;	 // 0x044
+	u8 _pad_050[0x1e];
+	u8 _06e; // 0x06e
+	u8 _pad_06f;
+	u8 _070; // 0x070
+};
 
 extern "C" void func_ov000_020a4970(s32, s32, u8, u32, u32);
 extern "C" void func_ov010_020f64ac(PipeModel211 *, Vec3_32 *, u16);
@@ -476,7 +493,7 @@ void Object211::func_ov010_020f06fc()
 
 void Object211::func_ov010_020f4588()
 {
-	func_ov010_020f45e8();
+	func_ov010_020f45e8(this);
 	this->func_ov010_020f45a4(0);
 }
 
@@ -595,14 +612,14 @@ struct Unk_020ea18c_2 {
 };
 
 extern "C" void func_ov010_020ea18c(void *, void *, s32, s32);
-extern "C" void func_ov010_020f1260(void *);
-extern "C" void func_ov010_020f4350(void *);
+extern "C" void func_ov010_020f1260(Unk_020f0e10 *);
+extern "C" void func_ov010_020f4350(Unk_020f0e10 *);
 
 extern "C" void func_ov010_020ea18c(void *a0, void *a1, s32 a2, s32 a3)
 {
 	Unk_020ea18c *p = (Unk_020ea18c *)a0;
 	p->_072 = a3;
-	func_ov010_020f4350(a0);
+	func_ov010_020f4350((Unk_020f0e10 *)a0);
 	p->_030 = 0;
 	p->_034 = 0;
 	p->_03c = ((Unk_020ea18c_2 *)a1)->_004;
@@ -612,7 +629,7 @@ extern "C" void func_ov010_020ea18c(void *a0, void *a1, s32 a2, s32 a3)
 	p->_068 = a2;
 	p->_071 = 0;
 	p->_06f = 0;
-	func_ov010_020f1260(a0);
+	func_ov010_020f1260((Unk_020f0e10 *)a0);
 	p->_070 = 0;
 }
 
@@ -645,4 +662,370 @@ extern "C" void func_ov010_020f4370(void *a0)
 	Unk_020f4370 *p = (Unk_020f4370 *)a0;
 	p->_068 = -p->_068;
 	p->_071 ^= 1;
+}
+
+struct PipeTable_211 {
+	u32 _000[0x268]; // 0x000
+
+	u32 fill(u32 value);
+};
+
+// Handle on a spawned platform
+struct PlatformHandle_211 {
+	Object176 *platform; // 0x000
+};
+
+extern "C" bool func_ov010_020e9568(Object176 *);
+extern Object176::StateFunction data_ov010_02126f4c;
+
+extern "C" Vec3_32 *func_ov010_020e9f24(PlatformHandle_211 *handle)
+{
+	Vec3_32 *position = NULL;
+	if (handle->platform != NULL) {
+		position = &handle->platform->position;
+	}
+	return position;
+}
+
+extern "C" u8 func_ov010_020e9f38(PlatformHandle_211 *handle, u32 player)
+{
+	u8 touched = 0;
+	if (handle->platform != NULL) {
+		touched = handle->platform->touched[player];
+	}
+	return touched;
+}
+
+extern "C" bool func_ov010_020e9f50(PlatformHandle_211 *handle)
+{
+	bool result = false;
+	if (handle->platform != NULL) {
+		result = func_ov010_020e9568(handle->platform);
+	}
+	return result;
+}
+
+extern "C" void func_ov010_020e9f7c(PlatformHandle_211 *handle)
+{
+	if (handle->platform != NULL) {
+		handle->platform->func_ov010_020e9dcc(data_ov010_02126f4c, 0);
+		handle->platform = NULL;
+	}
+}
+
+extern "C" void func_ov010_020e9fb0(PlatformHandle_211 *handle)
+{
+	if (handle->platform != NULL) {
+		handle->platform->func_ov010_020e9bcc();
+	}
+}
+
+extern "C" void func_ov010_020e9fd4(PlatformHandle_211 *handle, s32 y)
+{
+	if (handle->platform != NULL) {
+		handle->platform->position.y = y;
+	}
+}
+
+extern "C" void func_ov010_020e9fe4(PlatformHandle_211 *handle)
+{
+	if (handle->platform != NULL) {
+		handle->platform->Base::destroy();
+		handle->platform = NULL;
+	}
+}
+
+extern "C" Vec2_32 func_ov010_020ea120(Unk_020f0e10 *path)
+{
+	return path->_038;
+}
+
+extern "C" void func_ov010_020ea140(Unk_020f0e10 *path)
+{
+	if (path->_070 == 0) {
+		(path->*path->_024)();
+		path->_044.x = path->_038.x;
+		path->_044.y = path->_038.y;
+	}
+}
+
+extern "C" void func_ov010_020f1284(Unk_020f0e10 *);
+
+extern "C" void func_ov010_020f06b8(Unk_020f0e10 *path)
+{
+	path->_038.x += path->_02c.x;
+	s32 speed = path->_02c.y - 0x100;
+	if (speed < -0x4000) {
+		speed = -0x4000;
+	}
+	path->_02c.y = speed;
+	path->_038.y += speed;
+	func_ov010_020f1284(path);
+}
+
+extern Unk_020f0e10::Func data_ov010_02126f94;
+extern Unk_020f0e10::Func data_ov010_02126f9c;
+extern Unk_020f0e10::Func data_ov010_02126fa4;
+extern Unk_020f0e10::Func data_ov010_02126fac;
+extern Unk_020f0e10::Func data_ov010_02126fb4;
+extern Unk_020f0e10::Func data_ov010_02126fbc;
+extern Unk_020f0e10::Func data_ov010_02126fc4;
+extern Unk_020f0e10::Func data_ov010_02126fcc;
+extern Unk_020f0e10::Func data_ov010_02126fd4;
+extern Unk_020f0e10::Func data_ov010_02126fdc;
+extern Unk_020f0e10::Func data_ov010_02126fe4;
+extern Unk_020f0e10::Func data_ov010_02126fec;
+extern Unk_020f0e10::Func data_ov010_02126ff4;
+extern Unk_020f0e10::Func data_ov010_02126ffc;
+extern Unk_020f0e10::Func data_ov010_02127004;
+extern Unk_020f0e10::Func data_ov010_0212700c;
+
+extern "C" void func_ov010_020f0e10(Unk_020f0e10 *path)
+{
+	path->_038.y = (path->_038.y & ~0xffff) + 0xffff - ((path->_038.x & 0x7fff) << 1);
+	path->_06e = 15;
+	path->_024 = data_ov010_02126f94;
+}
+
+extern "C" void func_ov010_020f0e74(Unk_020f0e10 *path)
+{
+	path->_038.y = (path->_038.y & ~0xffff) + 0xffff - ((path->_038.x & 0x7fff) << 1);
+	path->_06e = 14;
+	path->_024 = data_ov010_02126f9c;
+}
+
+extern "C" void func_ov010_020f0ed8(Unk_020f0e10 *path)
+{
+	path->_038.y = (path->_038.y & ~0xffff) + ((path->_038.x & 0x7fff) << 1);
+	path->_06e = 13;
+	path->_024 = data_ov010_02126fa4;
+}
+
+extern "C" void func_ov010_020f0f24(Unk_020f0e10 *path)
+{
+	path->_038.y = (path->_038.y & ~0xffff) + ((path->_038.x & 0x7fff) << 1);
+	path->_06e = 12;
+	path->_024 = data_ov010_02126fac;
+}
+
+extern "C" void func_ov010_020f0f70(Unk_020f0e10 *path)
+{
+	path->_038.y = (path->_038.y & ~0xffff) + 0x7fff - ((path->_038.x & 0xffff) >> 1);
+	path->_06e = 11;
+	path->_024 = data_ov010_02126fb4;
+}
+
+extern "C" void func_ov010_020f0fd4(Unk_020f0e10 *path)
+{
+	path->_038.y = (path->_038.y & ~0xffff) + 0xffff - ((path->_038.x & 0xffff) >> 1);
+	path->_06e = 10;
+	path->_024 = data_ov010_02126fbc;
+}
+
+extern "C" void func_ov010_020f1024(Unk_020f0e10 *path)
+{
+	path->_038.y = (path->_038.y & ~0xffff) + 0x8000 + ((path->_038.x & 0xffff) >> 1);
+	path->_06e = 9;
+	path->_024 = data_ov010_02126fc4;
+}
+
+extern "C" void func_ov010_020f1074(Unk_020f0e10 *path)
+{
+	path->_038.y = (path->_038.y & ~0xffff) + ((path->_038.x & 0xffff) >> 1);
+	path->_06e = 8;
+	path->_024 = data_ov010_02126fcc;
+}
+
+extern "C" void func_ov010_020f10c0(Unk_020f0e10 *path)
+{
+	path->_038.x = path->_038.x & ~0xffff;
+	path->_06e = 7;
+	path->_024 = data_ov010_02126fd4;
+}
+
+extern "C" void func_ov010_020f10f8(Unk_020f0e10 *path)
+{
+	path->_038.y = path->_038.y & ~0xffff;
+	path->_06e = 6;
+	path->_024 = data_ov010_02126fdc;
+}
+
+extern "C" void func_ov010_020f1130(Unk_020f0e10 *path)
+{
+	path->_038.y = path->_038.y & ~0xffff;
+	path->_06e = 5;
+	path->_024 = data_ov010_02126fe4;
+}
+
+extern "C" void func_ov010_020f1168(Unk_020f0e10 *path)
+{
+	path->_038.x = path->_038.x & ~0xffff;
+	path->_06e = 4;
+	path->_024 = data_ov010_02126fec;
+}
+
+extern "C" void func_ov010_020f11a0(Unk_020f0e10 *path)
+{
+	path->_038.y = (path->_038.y & ~0xffff) + 0xffff - (path->_038.x & 0xffff);
+	path->_06e = 3;
+	path->_024 = data_ov010_02126ff4;
+}
+
+extern "C" void func_ov010_020f11f0(Unk_020f0e10 *path)
+{
+	path->_038.y = (path->_038.y & ~0xffff) + (path->_038.x & 0xffff);
+	path->_06e = 2;
+	path->_024 = data_ov010_02126ffc;
+}
+
+extern "C" void func_ov010_020f123c(Unk_020f0e10 *path)
+{
+	path->_06e = 1;
+	path->_024 = data_ov010_02127004;
+}
+
+extern "C" void func_ov010_020f1260(Unk_020f0e10 *path)
+{
+	path->_06e = 0;
+	path->_024 = data_ov010_0212700c;
+}
+
+extern "C" void func_ov010_020f4350(Unk_020f0e10 *path)
+{
+	Vec2_32 *point = path->_000;
+	Vec2_32 *end = point + 3;
+	do {
+		point->x = 0;
+		point->y = 0;
+		point++;
+	} while (point < end);
+}
+
+u32 PipeTable_211::fill(u32 value)
+{
+	u32 *entry = this->_000;
+	u32 *end = entry + 0x268;
+	while (entry < end) {
+		*entry++ = value;
+	}
+	return value;
+}
+
+extern "C" void func_ov010_020f438c(void *, void *, u32, u32, u16);
+
+extern "C" void func_ov010_020f453c(u8 *a0, void *a1, u32 a2, u32 a3, u16 a4)
+{
+	Nitro::func_01ff9010();
+	Nitro::func_02062418(&data_02085b20);
+	func_ov010_020f438c(a0 + 4, a1, a2, a3, a4);
+}
+
+struct Unk_020f45e8_Source {
+	u32 _000; // 0x000
+	u32 _004; // 0x004
+};
+
+bool Object211::func_ov010_020f45a4(u32 arg)
+{
+	if (arg != 0) {
+		((PipeTable_211 *)((u8 *)this + 4))->fill((u32)&((Unk_020f45e8_Source *)((u8 *)this + 0x9a4))[arg]);
+	} else {
+		((PipeTable_211 *)((u8 *)this + 4))->fill(0);
+	}
+}
+
+struct Unk_020f45e8_Offset {
+	u8 _pad_000[0x8];
+	u16 _008; // 0x008
+	u8 _pad_00a[0x2];
+};
+
+extern Unk_020f45e8_Source data_ov010_0212a86c[];
+extern Unk_020f45e8_Offset data_ov010_02121ec0[];
+
+extern "C" void func_ov010_020f45e8(void *a0)
+{
+	Unk_020f45e8_Source *entry = (Unk_020f45e8_Source *)((u8 *)a0 + 0x9ac);
+	Unk_020f45e8_Source *end = (Unk_020f45e8_Source *)((u8 *)a0 + 0xe1c);
+	Unk_020f45e8_Source *source = data_ov010_0212a86c;
+	Unk_020f45e8_Offset *offset = data_ov010_02121ec0;
+	while (entry < end) {
+		entry->_000 = source->_000;
+		entry->_004 = source->_004 + offset->_008;
+		source++;
+		entry++;
+		offset++;
+	}
+}
+
+Unk_ov010_020f4724::Unk_ov010_020f4724()
+{
+}
+
+Unk_ov010_020f4724::~Unk_ov010_020f4724()
+{
+}
+
+static inline s32 _MulFix32(s32 value, s64 factor)
+{
+	return (s32)((factor * value + 0x80000000LL) >> 32);
+}
+
+extern "C" s32 func_ov010_020f4734(s32 x, s32 y, s32 z, s64 a, s64 b, s64 c)
+{
+	s32 result = _MulFix32(x, a);
+	result += _MulFix32(y, b);
+	result += _MulFix32(z, c);
+	return result;
+}
+
+extern "C" s64 func_ov010_020f47a4(s32 t)
+{
+	return (s64)(t * t) << 7;
+}
+
+extern "C" s64 func_ov010_020f47bc(s32 t)
+{
+	return ((s64)((0x1000 - t) * t) << 8) + 0x80000000LL;
+}
+
+extern "C" s64 func_ov010_020f47e4(s32 t)
+{
+	t = 0x1000 - t;
+	return (s64)(t * t) << 7;
+}
+
+extern "C" s32 func_ov010_020f4984(s32 a, s32 b)
+{
+	s32 sign = a ^ b;
+	if (a < 0) {
+		a = -a;
+	}
+	if (b < 0) {
+		b = -b;
+	}
+	s32 angle;
+	if (b <= a) {
+		angle = 0x4000;
+	} else {
+		s32 value = a << 12;
+		s32 high = 0x4000;
+		s32 count = 12;
+		s16 sin;
+		angle = 0;
+		do {
+			s32 middle = high + angle;
+			sin = _FixedSinCosTbl[(middle >> 5) * 2];
+			if (value < sin * b) {
+				high = middle >> 1;
+			} else {
+				angle = middle >> 1;
+			}
+			count--;
+		} while (count > 0);
+	}
+	if (sign < 0) {
+		angle = -angle;
+	}
+	return angle;
 }
