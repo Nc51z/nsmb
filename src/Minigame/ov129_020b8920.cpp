@@ -1006,28 +1006,28 @@ extern "C" void func_ov129_020c031c(u8 *self, s32 index)
 	*(s16 *)(entry + 0x20) = 0;
 }
 
-extern "C" void func_ov129_020c8450()
+extern "C" void func_ov129_020c8450(struct Unk_ov129_Screen *)
 {
 	u32 dst = Nitro::func_02061ff8() + 0xc000;
 
 	Nitro::func_02066e7c((const void *)Nitro::func_02061ff8(), (void *)dst, 0x6000);
 }
 
-extern "C" void func_ov129_020c8388()
+extern "C" void func_ov129_020c8388(struct Unk_ov129_Screen *)
 {
 	u32 dst = Nitro::func_02061ff8();
 
 	Nitro::func_02066e7c((const void *)(Nitro::func_02061ff8() + 0xc000), (void *)dst, 0x6000);
 }
 
-extern "C" void func_ov129_020c8470()
+extern "C" void func_ov129_020c8470(struct Unk_ov129_Screen *)
 {
 	u8 *dst = (u8 *)G2S_GetBG1ScrPtr() + 0x6000;
 
 	Nitro::func_02066e7c(G2S_GetBG1ScrPtr(), dst, 0x6000);
 }
 
-extern "C" void func_ov129_020c83ac()
+extern "C" void func_ov129_020c83ac(struct Unk_ov129_Screen *)
 {
 	void *dst = G2S_GetBG1ScrPtr();
 
@@ -1942,15 +1942,15 @@ extern "C" void func_ov129_020c83d0(Unk_ov129_Screen *self)
 {
 	if (self->_34c[self->_2a0] == 1) {
 		if (self->_34c[data_020887f0] == 1) {
-			func_ov129_020c83ac();
+			func_ov129_020c83ac(self);
 		} else {
-			func_ov129_020c8388();
+			func_ov129_020c8388(self);
 		}
 	} else {
 		if (self->_34c[data_020887f0] == 1) {
-			func_ov129_020c8388();
+			func_ov129_020c8388(self);
 		} else {
-			func_ov129_020c83ac();
+			func_ov129_020c83ac(self);
 		}
 	}
 }
@@ -1959,15 +1959,15 @@ extern "C" void func_ov129_020c8490(Unk_ov129_Screen *self)
 {
 	if (self->_34c[self->_2a0] == 1) {
 		if (self->_34c[data_020887f0] == 1) {
-			func_ov129_020c8470();
+			func_ov129_020c8470(self);
 		} else {
-			func_ov129_020c8450();
+			func_ov129_020c8450(self);
 		}
 	} else {
 		if (self->_34c[data_020887f0] == 1) {
-			func_ov129_020c8450();
+			func_ov129_020c8450(self);
 		} else {
-			func_ov129_020c8470();
+			func_ov129_020c8470(self);
 		}
 	}
 }
