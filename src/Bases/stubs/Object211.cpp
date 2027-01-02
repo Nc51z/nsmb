@@ -18,7 +18,7 @@ struct Unk_020f0e10 {
 	Vec2_32 _044;	 // 0x044
 	Vec2_32 _050;	 // 0x050
 	Vec2_32 _05c;	 // 0x05c
-	u8 _pad_068[0x4];
+	s32 speed; // 0x068
 	u16 angle; // 0x06c
 	u8 _06e;   // 0x06e
 	u8 _06f;   // 0x06f
@@ -654,6 +654,146 @@ extern "C" void func_ov010_020eb8c4(void *a0)
 	Unk_020eb8c4 *p = (Unk_020eb8c4 *)a0;
 	p->_040--;
 	func_ov010_020efd10(a0);
+}
+
+extern "C" s32 func_ov010_020f4294(Unk_020f0e10 *);
+extern "C" void func_ov010_020efa74(void *);
+extern "C" void func_ov010_020f00d0(void *);
+extern "C" void func_ov010_020f10c0(Unk_020f0e10 *);
+extern "C" void func_ov010_020f10f8(Unk_020f0e10 *);
+extern "C" void func_ov010_020f1130(Unk_020f0e10 *);
+extern "C" void func_ov010_020f1168(Unk_020f0e10 *);
+
+extern "C" void func_ov010_020eb6bc(Unk_020f0e10 *path)
+{
+	Vec2_32 start;
+	start.x = path->_038.x;
+	start.y = path->_038.y;
+	s32 speed = path->speed;
+	path->_02c.set(speed, 0);
+	path->_038.x += speed;
+	if (func_ov010_020f4294(path) != 0) {
+		path->_038.x = start.x;
+		path->_038.y = start.y;
+		path->_02c.set(path->speed, 0);
+	} else {
+		Vec2_32 pos;
+		pos.x = path->_038.x;
+		pos.y = path->_038.y;
+		pos.y += 0x10000;
+		pos.y &= ~0xffff;
+		if (func_ov000_020a6d18(pos.x, pos.y) != 5) {
+			if ((pos.x & 0xffff) < 0x8000) {
+				path->_038.y -= 1;
+				func_ov010_020efa74(path);
+			} else {
+				func_ov010_020eb8c4(path);
+			}
+		}
+	}
+}
+
+extern "C" void func_ov010_020eb7bc(Unk_020f0e10 *path)
+{
+	Vec2_32 start;
+	start.x = path->_038.x;
+	start.y = path->_038.y;
+	s32 speed = path->speed;
+	path->_02c.set(speed, 0);
+	path->_038.x += speed;
+	if (func_ov010_020f4294(path) != 0) {
+		path->_038.x = start.x;
+		path->_038.y = start.y;
+		path->_02c.set(path->speed, 0);
+	} else {
+		Vec2_32 pos;
+		pos.x = path->_038.x;
+		pos.y = path->_038.y;
+		pos.y += 0x10000;
+		pos.y &= ~0xffff;
+		s32 tile = func_ov000_020a6d18(pos.x, pos.y);
+		if (tile != 4) {
+			if ((pos.x & 0xffff) < 0x8000) {
+				func_ov010_020f1168(path);
+			} else if (tile == 5) {
+				func_ov010_020f10f8(path);
+			} else {
+				func_ov010_020eb8c4(path);
+			}
+		}
+	}
+}
+
+extern "C" void func_ov010_020eb8dc(Unk_020f0e10 *path)
+{
+	Vec2_32 start;
+	start.x = path->_038.x;
+	start.y = path->_038.y;
+	s32 speed = path->speed;
+	path->_02c.set(0, speed);
+	path->_038.y += speed;
+	if (func_ov010_020f4294(path) != 0) {
+		path->_038.x = start.x;
+		path->_038.y = start.y;
+		path->_02c.set(0, path->speed);
+	} else {
+		Vec2_32 pos;
+		pos.x = path->_038.x;
+		pos.y = path->_038.y;
+		pos.y += 0x10000;
+		pos.x -= 0x10000;
+		pos.y &= ~0xffff;
+		s32 tile = func_ov000_020a6d18(pos.x, pos.y);
+		if (tile != 4) {
+			if ((path->_038.y & 0xffff) < 0x8000) {
+				if (tile == 6) {
+					func_ov010_020f10c0(path);
+				} else {
+					func_ov010_020f00d0(path);
+				}
+			} else {
+				pos.x += 0x10000;
+				pos.x -= 1;
+				path->_038.x = pos.x;
+				path->_038.y = pos.y;
+				func_ov010_020f1130(path);
+			}
+		}
+	}
+}
+
+extern "C" void func_ov010_020ebb54(Unk_020f0e10 *path)
+{
+	Vec2_32 start;
+	start.x = path->_038.x;
+	start.y = path->_038.y;
+	path->_02c.x = path->speed;
+	path->_02c.x *= 0xb50;
+	path->_02c.x >>= 12;
+	path->_02c.y = path->_02c.x;
+	path->_038.x += path->_02c.x;
+	path->_038.y += path->_02c.y;
+	if (func_ov010_020f4294(path) != 0) {
+		path->_038.x = start.x;
+		path->_038.y = start.y;
+		path->_02c.x = path->speed;
+		path->_02c.x *= 0xb50;
+		path->_02c.x >>= 12;
+		path->_02c.y = path->_02c.x;
+	} else {
+		Vec2_32 pos;
+		pos.x = path->_038.x;
+		pos.y = path->_038.y;
+		pos.y += 0x10000;
+		pos.y &= ~0xffff;
+		if (func_ov000_020a6d18(pos.x, pos.y) != 1) {
+			if ((pos.x & 0xffff) < 0x8000) {
+				func_ov010_020f00d0(path);
+			} else {
+				func_ov010_020efd10(path);
+			}
+		}
+	}
 }
 
 struct Unk_020f4370 {
