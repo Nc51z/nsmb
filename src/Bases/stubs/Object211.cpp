@@ -1,6 +1,7 @@
 #include "Object211.hpp"
 #include "Object176.hpp"
 #include "StageLayout.hpp"
+#include "../../graphics/3d/util.hpp"
 
 extern "C" s32 func_ov010_020f4894(s32, s32, s32, s32, s32, s32);
 
@@ -15,10 +16,15 @@ struct Unk_020f0e10 {
 	Vec2_32 _02c;	 // 0x02c
 	Vec2_32 _038;	 // 0x038
 	Vec2_32 _044;	 // 0x044
-	u8 _pad_050[0x1e];
-	u8 _06e; // 0x06e
-	u8 _pad_06f;
-	u8 _070; // 0x070
+	Vec2_32 _050;	 // 0x050
+	Vec2_32 _05c;	 // 0x05c
+	u8 _pad_068[0x4];
+	u16 angle; // 0x06c
+	u8 _06e;   // 0x06e
+	u8 _06f;   // 0x06f
+	u8 _070;   // 0x070
+	u8 _pad_071;
+	u8 _072; // 0x072
 };
 
 extern "C" void func_ov000_020a4970(s32, s32, u8, u32, u32);
@@ -765,6 +771,149 @@ extern "C" void func_ov010_020f06b8(Unk_020f0e10 *path)
 	func_ov010_020f1284(path);
 }
 
+extern Unk_020f0e10::Func data_ov010_02127014;
+extern Unk_020f0e10::Func data_ov010_02126f54;
+extern Unk_020f0e10::Func data_ov010_02126f5c;
+extern Unk_020f0e10::Func data_ov010_02126f64;
+extern Unk_020f0e10::Func data_ov010_02126f6c;
+extern Unk_020f0e10::Func data_ov010_02126f74;
+extern Unk_020f0e10::Func data_ov010_02126f7c;
+extern Unk_020f0e10::Func data_ov010_02126f84;
+extern Unk_020f0e10::Func data_ov010_02126f8c;
+
+extern "C" void func_ov010_020f0700(Unk_020f0e10 *path)
+{
+	path->_038.x &= ~0xffff;
+	path->_038.y &= ~0xffff;
+	path->_050.x = path->_038.x;
+	path->_050.y = path->_038.y;
+	path->_05c.set(path->_038.x, path->_038.y + 0x20000);
+	path->_038.x = path->_05c.x;
+	path->_038.y = path->_05c.y;
+	path->_038.x += _FixedCos(path->angle) * 0x20;
+	path->_038.y += _FixedSin(path->angle) * 0x20;
+	path->_06e = 0x18;
+	path->_024 = data_ov010_02127014;
+}
+
+extern "C" void func_ov010_020f07cc(Unk_020f0e10 *path)
+{
+	path->_038.x &= ~0xffff;
+	path->_038.y &= ~0xffff;
+	path->_050.x = path->_038.x;
+	path->_050.y = path->_038.y;
+	path->_05c.set(path->_038.x + 0x20000, path->_038.y + 0x20000);
+	path->_038.x = path->_05c.x;
+	path->_038.y = path->_05c.y;
+	path->_038.x += _FixedCos(path->angle) * 0x20;
+	path->_038.y += _FixedSin(path->angle) * 0x20;
+	path->_06e = 0x17;
+	path->_024 = data_ov010_02126f54;
+}
+
+extern "C" void func_ov010_020f089c(Unk_020f0e10 *path)
+{
+	path->_038.x &= ~0xffff;
+	path->_038.y &= ~0xffff;
+	path->_050.x = path->_038.x;
+	path->_050.y = path->_038.y;
+	path->_05c.set(path->_038.x + 0x20000, path->_038.y);
+	path->_038.x = path->_05c.x;
+	path->_038.y = path->_05c.y;
+	path->_038.x += _FixedCos(path->angle) * 0x20;
+	path->_038.y += _FixedSin(path->angle) * 0x20;
+	path->_06e = 0x16;
+	path->_024 = data_ov010_02126f5c;
+}
+
+extern "C" void func_ov010_020f0968(Unk_020f0e10 *path)
+{
+	path->_038.x &= ~0xffff;
+	path->_038.y &= ~0xffff;
+	path->_050.x = path->_038.x;
+	path->_050.y = path->_038.y;
+	path->_05c.x = path->_038.x;
+	path->_05c.y = path->_038.y;
+	path->_038.x += _FixedCos(path->angle) * 0x20;
+	path->_038.y += _FixedSin(path->angle) * 0x20;
+	path->_06e = 0x15;
+	path->_024 = data_ov010_02126f64;
+}
+
+extern "C" void func_ov010_020f0a20(Unk_020f0e10 *path)
+{
+	path->_038.x &= ~0xffff;
+	path->_038.y &= ~0xffff;
+	path->_050.x = path->_038.x;
+	path->_050.y = path->_038.y;
+	path->_05c.set(path->_038.x, path->_038.y + 0x10000);
+	path->_038.x = path->_05c.x;
+	path->_038.y = path->_05c.y;
+	path->_038.x += _FixedCos(path->angle) * 0x10;
+	path->_038.y += _FixedSin(path->angle) * 0x10;
+	path->_06e = 0x14;
+	path->_024 = data_ov010_02126f6c;
+}
+
+extern "C" void func_ov010_020f0aec(Unk_020f0e10 *path)
+{
+	path->_038.x &= ~0xffff;
+	path->_038.y &= ~0xffff;
+	path->_050.x = path->_038.x;
+	path->_050.y = path->_038.y;
+	path->_05c.set(path->_038.x + 0x10000, path->_038.y + 0x10000);
+	path->_038.x = path->_05c.x;
+	path->_038.y = path->_05c.y;
+	path->_038.x += _FixedCos(path->angle) * 0x10;
+	path->_038.y += _FixedSin(path->angle) * 0x10;
+	path->_06e = 0x13;
+	path->_024 = data_ov010_02126f74;
+}
+
+extern "C" void func_ov010_020f0bbc(Unk_020f0e10 *path)
+{
+	path->_038.x &= ~0xffff;
+	path->_038.y &= ~0xffff;
+	path->_050.x = path->_038.x;
+	path->_050.y = path->_038.y;
+	path->_05c.x = path->_038.x;
+	path->_05c.y = path->_038.y;
+	path->_038.x += _FixedCos(path->angle) * 0x10;
+	path->_038.y += _FixedSin(path->angle) * 0x10;
+	path->_06e = 0x12;
+	path->_024 = data_ov010_02126f7c;
+}
+
+extern "C" void func_ov010_020f0c74(Unk_020f0e10 *path)
+{
+	path->_038.x &= ~0xffff;
+	path->_038.y &= ~0xffff;
+	path->_050.x = path->_038.x;
+	path->_050.y = path->_038.y;
+	path->_05c.set(path->_038.x + 0x10000, path->_038.y);
+	path->_038.x = path->_05c.x;
+	path->_038.y = path->_05c.y;
+	path->_038.x += _FixedCos(path->angle) * 0x10;
+	path->_038.y += _FixedSin(path->angle) * 0x10;
+	path->_06e = 0x11;
+	path->_024 = data_ov010_02126f84;
+}
+
+extern "C" void func_ov010_020f0d40(Unk_020f0e10 *path)
+{
+	path->_038.x &= ~0xffff;
+	path->_038.y &= ~0xffff;
+	path->_050.x = path->_038.x;
+	path->_050.y = path->_038.y;
+	path->_05c.set(path->_038.x + 0x8000, path->_038.y + 0x8000);
+	path->_038.x = path->_05c.x;
+	path->_038.y = path->_05c.y;
+	path->_038.x += _FixedCos(path->angle) * 8;
+	path->_038.y += _FixedSin(path->angle) * 8;
+	path->_06e = 0x10;
+	path->_024 = data_ov010_02126f8c;
+}
+
 extern Unk_020f0e10::Func data_ov010_02126f94;
 extern Unk_020f0e10::Func data_ov010_02126f9c;
 extern Unk_020f0e10::Func data_ov010_02126fa4;
@@ -903,6 +1052,31 @@ extern "C" void func_ov010_020f4350(Unk_020f0e10 *path)
 	} while (point < end);
 }
 
+extern "C" void func_ov010_020f4370(void *);
+
+extern "C" s32 func_ov010_020f4294(Unk_020f0e10 *path)
+{
+	Vec2_32 *point = path->_000;
+	do {
+		Vec2_32 pos;
+		pos.x = path->_038.x;
+		pos.y = path->_038.y;
+		pos.x += point->x;
+		pos.y += point->y;
+		pos.y += 0x10000;
+		pos.y &= ~0xffff;
+		if (func_ov000_020a6d18(pos.x, pos.y) == 0x22) {
+			if (path->_072 == 0) {
+				func_ov010_020f4370(path);
+			}
+			path->_06f |= 1;
+			return 1;
+		}
+		point++;
+	} while (point < path->_000 + 3);
+	return 0;
+}
+
 u32 PipeTable_211::fill(u32 value)
 {
 	u32 *entry = this->_000;
@@ -937,8 +1111,9 @@ bool Object211::func_ov010_020f45a4(u32 arg)
 }
 
 struct Unk_020f45e8_Offset {
-	u8 _pad_000[0x8];
-	u16 _008; // 0x008
+	u32 file;	  // 0x000
+	u32 textureId; // 0x004
+	u16 _008;	  // 0x008
 	u8 _pad_00a[0x2];
 };
 
@@ -958,6 +1133,27 @@ extern "C" void func_ov010_020f45e8(void *a0)
 		entry++;
 		offset++;
 	}
+}
+
+extern u32 data_02085a84;
+extern "C" void func_ov010_020f4660(StageLayout *)
+{
+	Unk_020f45e8_Source *source = data_ov010_0212a86c;
+	Unk_020f45e8_Offset *offset = data_ov010_02121ec0;
+	BOOL vsMode = data_02085a84 != 0;
+	Unk_020f45e8_Offset *end = offset + (vsMode ? 0x44 : 0x8e);
+	do {
+		void *file = FS::Cache::loadFile(offset->file, false);
+		if (file != NULL) {
+			Ns3dTextureData *texture = Ns_3dGetTexture((Ns3dFileHeader *)file);
+			if (texture != NULL) {
+				G3D::getTextureParams(texture, offset->textureId, source->_000);
+				G3D::getPaletteParams(texture, 0, source->_004);
+			}
+		}
+		offset++;
+		source++;
+	} while (offset < end);
 }
 
 Unk_ov010_020f4724::Unk_ov010_020f4724()
