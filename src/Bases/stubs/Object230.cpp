@@ -14,7 +14,6 @@ extern "C" void func_ov010_020db1e0(s32);
 extern "C" bool func_ov010_020db1b4(void *, s32);
 extern "C" void func_ov010_020db118(void *, s32);
 extern "C" void func_ov010_020daf10(void *, void *, void *, s32, s32);
-extern "C" void func_0201bc50(void *, void *, void *, Vec3_32 *);
 extern u8 data_02085b20;
 extern RotatingPlatformInfo data_ov088_02181f0c[2];
 extern void (Object230::*data_ov088_021826a0[6])();
@@ -204,7 +203,7 @@ s32 Object230::onCreate()
 			} else {
 				data_ov088_02181f0c[i].angle = this->rotation.z;
 			}
-			func_0201bc50(&this->rotatingPlatform[i], this, &data_ov088_02181f0c[i], &platformScale);
+			this->rotatingPlatform[i].init(this, data_ov088_02181f0c[i], &platformScale);
 			this->rotatingPlatform[i].type = 1;
 			this->rotatingPlatform[i].link();
 		}

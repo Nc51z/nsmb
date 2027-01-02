@@ -1028,3 +1028,211 @@ extern "C" void func_0201b51c(s32 arg0)
 	*(u8 *)(value + 0x54) = 0;
 	*(s32 *)(value + 0x48) = (*(s32 *)(value + 0x28)) - (*(s32 *)(value + 0x40));
 }
+
+// --- plateformes et pendules
+extern s32 data_02085aa4;
+extern "C" s16 _FixedSinCosTbl[];
+
+void SegmentPlatform::update()
+{
+	Vec3_32 *position = &this->owner->position;
+	this->lastStart.x = this->pointStart.x;
+	this->lastStart.y = this->pointStart.y;
+	s32 x = position->x & data_02085aa4;
+	this->pointStart.x = this->_58.x + x;
+	this->pointStart.y = this->_58.y + position->y;
+	this->pointEnd.x = this->_64.x + x;
+	this->pointEnd.y = this->_64.y + position->y;
+	this->pointStep.x = this->pointEnd.x - this->pointStart.x;
+	this->pointStep.y = this->pointEnd.y - this->pointStart.y;
+	this->angle = Nitro::Math_func_01ffcedc(this->pointStep.y, this->pointStep.x);
+	this->resolveCollision();
+	this->manager = 0;
+	this->unk54[0] = 0;
+	this->force = this->pointStart.y - this->lastStart.y;
+}
+
+void RotatingPlatform::update()
+{
+	Vec3_32 *position = &this->owner->position;
+	u16 index = ((u16)this->angle >> 4) << 1;
+	this->lastStart.x = this->pointStart.x;
+	this->lastStart.y = this->pointStart.y;
+	s32 sin = _FixedSinCosTbl[index];
+	s32 cos = _FixedSinCosTbl[index + 1];
+	s32 x = position->x & data_02085aa4;
+	this->pointEnd.x = x + (this->center.x + (fixedMul(this->right, cos) - fixedMul(this->height, sin)));
+	this->pointEnd.y = position->y + (this->center.y + (fixedMul(this->right, sin) + fixedMul(this->height, cos)));
+	this->pointStart.x = x + (this->center.x + (fixedMul(this->left, cos) - fixedMul(this->height, sin)));
+	this->pointStart.y = position->y + (this->center.y + (fixedMul(this->left, sin) + fixedMul(this->height, cos)));
+	this->pointStep.x = this->pointEnd.x - this->pointStart.x;
+	this->pointStep.y = this->pointEnd.y - this->pointStart.y;
+	this->resolveCollision();
+	this->manager = 0;
+	this->unk54[0] = 0;
+	this->force = this->pointStart.y - this->lastStart.y;
+}
+
+void RotatingPlatform::init(StageActor *owner, const RotatingPlatformInfo &info, const Vec3_32 *scale)
+{
+	this->owner = owner;
+	if (scale == NULL) {
+		this->center.x = info.x;
+		this->center.y = info.y;
+		this->height = info.height;
+		this->right = info.right;
+		this->left = info.left;
+	} else {
+		this->center.x = fixedMul(info.x, scale->x);
+		this->center.y = fixedMul(info.y, scale->y);
+		this->height = fixedMul(info.height, scale->y);
+		this->right = fixedMul(info.right, scale->x);
+		this->left = fixedMul(info.left, scale->x);
+	}
+	this->angle = info.angle;
+	this->layerID = info.unused;
+	this->length = this->right - this->left;
+	this->update();
+}
+
+void RotatingPlatform::init(StageActor *owner, fx32 x, fx32 y, fx32 height, fx32 right, fx32 left, s16 angle, u8 layerID, const Vec3_32 *scale)
+{
+	const Vec3_32 *value = scale;
+	this->owner = owner;
+	if (value == NULL) {
+		this->center.x = x;
+		this->center.y = y;
+		this->height = height;
+		this->right = right;
+		this->left = left;
+	} else {
+		this->center.x = fixedMul(x, value->x);
+		this->center.y = fixedMul(y, value->y);
+		this->height = fixedMul(height, value->y);
+		this->right = fixedMul(right, value->x);
+		this->left = fixedMul(left, value->x);
+	}
+	this->angle = angle;
+	this->layerID = layerID;
+	this->length = this->right - this->left;
+	this->update();
+}
+
+struct Unk_0201a1fc_View {
+	u8 _000[0x4];
+	StageActor *owner; // 0x004
+	u8 _008[0x8];
+	PendulumRider *riders; // 0x010
+	s32 length;            // 0x014
+	u8 _018[0x8];
+	u8 _020; // 0x020
+	u8 _021;
+	u8 _022; // 0x022
+	u8 _023; // 0x023
+	u8 _024; // 0x024
+	u8 _025; // 0x025
+	u8 _026[0x6];
+	s32 startX; // 0x02c
+	s32 startY; // 0x030
+	u8 _034[0x4];
+	s32 endX; // 0x038
+	s32 endY; // 0x03c
+	u8 _040[0x4];
+	s32 offsetX; // 0x044
+	s32 offsetY; // 0x048
+	s32 inner;   // 0x04c
+	s32 outer;   // 0x050
+	u8 _054[0x4];
+	s16 angle; // 0x058
+};
+
+extern "C" void func_0201a0e4(void *a0)
+{
+	Unk_0201a1fc_View *self = (Unk_0201a1fc_View *)a0;
+	PendulumRider *rider = self->riders;
+	s32 sin = _FixedSinCosTbl[(((u16)self->angle >> 4) << 1)];
+	s16 cos = _FixedSinCosTbl[(((u16)self->angle >> 4) << 1) + 1];
+	if (rider != 0) {
+		do {
+			s32 distance = rider->distance;
+			Vec3_32 *position = &rider->owner->position;
+			s32 x = self->endX - fixedMul(distance, sin);
+			position->x = (position->x & (~data_02085aa4)) + (x & data_02085aa4);
+			position->y = self->endY + fixedMul(distance, cos);
+			rider = rider->next;
+		} while (rider != 0);
+		return;
+	}
+}
+
+extern "C" void func_0201a1fc(void *a0)
+{
+	Unk_0201a1fc_View *self = (Unk_0201a1fc_View *)a0;
+	u16 index = ((u16)self->angle >> 4) << 1;
+	s32 sin = _FixedSinCosTbl[index];
+	Vec3_32 *position = &self->owner->position;
+	self->startX = (self->offsetX + position->x) - fixedMul(self->inner, sin);
+	s32 cos = _FixedSinCosTbl[index + 1];
+	self->startY = (self->offsetY + position->y) + fixedMul(self->inner, cos);
+	self->endX = (self->offsetX + position->x) - fixedMul(self->outer, sin);
+	self->endY = (self->offsetY + position->y) + fixedMul(self->outer, cos);
+	func_0201a0e4(self);
+	self->_024 = 0;
+}
+
+extern "C" void func_0201a2f8(void *a0, StageActor *owner, s32 offsetX, s32 offsetY, s32 inner, s32 outer, s16 angle, u8 a7, const Vec3_32 *scale, u8 a9, u8 a10)
+{
+	Unk_0201a1fc_View *self = (Unk_0201a1fc_View *)a0;
+	self->_020 = 0;
+	if (scale == NULL) {
+		self->offsetX = offsetX;
+		self->offsetY = offsetY;
+		self->inner = inner;
+		self->outer = outer;
+	} else {
+		self->offsetX = fixedMul(offsetX, scale->x);
+		self->offsetY = fixedMul(offsetY, scale->y);
+		self->inner = fixedMul(inner, scale->y);
+		self->outer = fixedMul(outer, scale->y);
+	}
+	self->owner = owner;
+	self->length = self->inner - self->outer;
+	self->angle = angle;
+	self->_022 = a7;
+	self->_023 = a9;
+	self->_025 = a10;
+	func_0201a1fc(self);
+}
+
+struct Unk_0201e744_Args {
+	s32 _000; // 0x000
+	u8 _004;  // 0x004
+	u8 _005;  // 0x005
+	u16 _006; // 0x006
+};
+
+extern "C" s32 func_0201f468(s32, s32, s32, void *);
+extern "C" void func_02011df4(s32);
+void func_ov000_020a183c(u32, u32);
+extern u8 data_0208b084;
+extern u8 data_0208b0f4[];
+extern s32 data_02088b70;
+extern "C" s32 data_ov000_020ca8b4;
+
+extern "C" s32 func_0201e744()
+{
+	Unk_0201e744_Args args;
+	if (((data_ov000_020ca8b4 + 0xfff) >> 12) != 0 && func_0201f468(data_0208b09c, 0, 0, &args) != 0) {
+		s32 value = data_0208b0f4[args._000];
+		if (!(value != 0xff && !(value < 0x70 && value != data_02088b70))) {
+			func_02011df4(0x1e);
+		}
+	}
+	s32 value3 = data_0208b09c;
+	s32 value2 = data_0208b084;
+	*(u32 *)&args._004 = 0;
+	args._005 = value2;
+	args._006 = value3;
+	func_ov000_020a183c(3, *(u32 *)&args._004);
+	return 0;
+}

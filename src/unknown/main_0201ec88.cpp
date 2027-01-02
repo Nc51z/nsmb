@@ -279,3 +279,28 @@ extern "C" void func_0201f60c(s32 a0)
 {
 	FS::Cache::unloadFile(data_0203cc44[a0]);
 }
+
+class UnkRect32 {
+public:
+	s32 x; // 0x000
+	s32 y; // 0x004
+	s32 w; // 0x008
+	s32 h; // 0x00c
+};
+
+Unk_0201f184 *func_0201f184(u8 id, UnkRect32 *rect)
+{
+	u16 *entry = (u16 *)data_0208b168._01c;
+	for (u32 i = 0; i < data_0208b130._01c; i++, entry += 8) {
+		if (*(u8 *)(entry + 4) == id) {
+			if (rect != NULL) {
+				rect->x = entry[0] << 12;
+				rect->y = (-entry[1]) << 12;
+				rect->w = entry[2] << 12;
+				rect->h = entry[3] << 12;
+			}
+			return (Unk_0201f184 *)entry;
+		}
+	}
+	return NULL;
+}

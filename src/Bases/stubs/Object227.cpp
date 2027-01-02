@@ -1,8 +1,7 @@
 #include "Object227.hpp"
 
 extern "C" void func_0201bc30(void *, s32, s32);
-extern "C" void func_0201bc50(void *, void *, void *, Vec3_32 *);
-extern u8 data_ov087_0217f60c[];
+extern RotatingPlatformInfo data_ov087_0217f60c;
 
 bool Object227::onUpdate_0()
 {
@@ -60,7 +59,7 @@ s32 Object227::onCreate()
 		return 0;
 	}
 	this->scale.set(0x1000);
-	func_0201bc50(&this->rotatingPlatform, this, data_ov087_0217f60c, &this->scale);
+	this->rotatingPlatform.init(this, data_ov087_0217f60c, &this->scale);
 	this->rotatingPlatform.link();
 	this->collisionType = 1;
 	this->isPressed = 0;
