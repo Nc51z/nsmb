@@ -31,6 +31,14 @@ extern u16 data_ov000_020caa34;
 extern u16 data_ov000_020caa40;
 extern Vec3_32 data_ov000_020caa84[];
 
+extern "C" void __cxa_vec_cleanup(void *, s32, s32, void (*)(void *));
+extern "C" void _ZN7Vec3_32D1Ev(void *);
+
+extern "C" void func_ov000_020a3c9c()
+{
+	__cxa_vec_cleanup(data_ov000_020caa84, 4, 0x10, _ZN7Vec3_32D1Ev);
+}
+
 extern "C" s32 func_ov000_020a3abc(Unk_ov000_020a3abc *object)
 {
 	GFX::func_02007238(object->_9c);

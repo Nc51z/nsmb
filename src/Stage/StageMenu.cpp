@@ -121,6 +121,14 @@ extern s32 data_ov000_020cc0e0[2]; // state of the held item
 extern s32 data_ov000_020cc0e8[2]; // timer of the held item
 extern s32 data_ov000_020cc0f0[2]; // last progress
 extern Vec2_32 data_ov000_020cc14c[2]; // size of the held item
+
+extern "C" void __cxa_vec_cleanup(void *, s32, s32, void (*)(void *));
+extern "C" void _ZN7Vec2_32D1Ev(void *);
+
+extern "C" void func_ov000_020c0f7c()
+{
+	__cxa_vec_cleanup(data_ov000_020cc14c, 2, 12, _ZN7Vec2_32D1Ev);
+}
 extern Vec2_32 data_ov000_020cc164[4]; // size of the held item in each idle state
 
 typedef void (StageMenu::*StageMenuTask)(u32);
