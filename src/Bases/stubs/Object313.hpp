@@ -6,10 +6,13 @@
 
 class Object313_Unknwon {
 public:
-	bool active;
-	u8 _pad0[0x3];
+	u8 state;      // 0x00
+	u8 index;      // 0x01
+	s16 angle;     // 0x02
 	s16 rotationY; // 0x04
-	u8 _pad1[0xa];
+	u8 _pad1[0x2];
+	s32 _08; // 0x08
+	s32 _0c; // 0x0c
 	s32 scale; // 0x10
 	Vec3_32 position; // 0x14
 
@@ -19,9 +22,10 @@ public:
 NTR_SIZE_GUARD(Object313_Unknwon, 0x24);
 
 // MainProfileTable slot 313  |  ov009  |  profile @ 0x020db134
-class Unk_ov009_020d8fe8 {
-public:
-	u8 _pad_000[0x24];
+struct Unk_ov009_020d9930 {
+	u8 x;	// 0x00
+	s8 y;	// 0x01
+	s16 _02; // 0x02
 };
 
 class Object313 : public Actor {
