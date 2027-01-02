@@ -994,9 +994,10 @@ extern "C" void func_0201e8c4(Unk_0201e8c4 *p)
 	if (p->_009 == 0) {
 		data_0208b09c = data_02085a94;
 	} else {
-		s32 id = p->_00a == 0 ? Stage::stageID : p->_00a - 1;
-		s32 group = p->_00b == 0 ? Stage::stageGroup : p->_00b - 1;
-		data_0208b09c = func_0201f53c(group, id, p->_009 - 1);
+		u32 level = p->_009 - 1;
+		u32 id = p->_00a == 0 ? Stage::stageID : p->_00a - 1;
+		u32 group = p->_00b == 0 ? Stage::stageGroup : p->_00b - 1;
+		data_0208b09c = func_0201f53c(group, id, level);
 	}
 	data_0208b084 = p->_00c;
 }
