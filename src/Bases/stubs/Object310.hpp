@@ -4,13 +4,27 @@
 #include "../../graphics/3d/modelanm.hpp"
 #include "../../Scenes/MainMenuScene.hpp"
 
+struct Unk_ov009_020d98f4 {
+	u8 x; // 0x00
+	u8 _01;
+	s16 y; // 0x02
+	u8 _04[0x6];
+};
+
 class Object310_Unknown {
 public:
-	bool active;
-	u8 _pad0[0x3];
+	u8 active;     // 0x00
+	u8 index;      // 0x01
+	u8 _pad0[0x2];
 	s16 rotationY; // 0x04
 	s16 rotationZ; // 0x06
-	u8 _pad1[0x10];
+	s16 _08;       // 0x08
+	u8 _pad1[0x2];
+	u8 _0c;	       // 0x0c
+	s8 _0d;	       // 0x0d
+	u8 _pad3[0x2];
+	s32 _10;       // 0x10
+	s32 _14;       // 0x14
 	s32 scale; // 0x18
 	u8 _pad2[0xc];
 	Vec3_32 position; // 0x28
@@ -25,7 +39,8 @@ class Unk_ov009_020d7d24 {
 public:
 	u8 _pad_000[0xc];
 	u8 _00c; // 0x00c
-	u8 _pad_00d[0x7];
+	s8 _00d; // 0x00d
+	u8 _pad_00e[0x6];
 	s32 _014; // 0x014
 	u8 _pad_018[0x4];
 	s32 _01c; // 0x01c
@@ -39,6 +54,7 @@ public:
 	void func_ov009_020d7e2c();
 	void func_ov009_020d7eb8(u32, u32);
 	bool func_ov009_020d7ed4();
+	void func_ov009_020d7e50(u32, u32, u32, u8);
 };
 
 class Object310 : public Actor {

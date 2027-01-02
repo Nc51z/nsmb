@@ -3,6 +3,9 @@
 extern Object310 *data_ov009_020dc164;
 extern "C" void func_ov009_020d8514(Object310 *);
 extern "C" void func_ov009_020d8490(Object310_Unknown *);
+extern "C" void func_ov009_020d7d24(Object310_Unknown *, s32);
+extern const Unk_ov009_020d98f4 data_ov009_020d98f4[];
+extern void (Object310_Unknown::*data_ov009_020dc168[])();
 
 s32 Object310::onDestroy()
 {
@@ -132,4 +135,49 @@ extern "C" s32 func_ov009_020d7f24(s32, void *, void *);
 extern "C" s32 func_ov009_020d7f24(s32, void *a1, void *a2)
 {
 	return func_02043b6c(((Unk_020d7f24 *)a2)->_004 - ((Unk_020d7f24_2 *)a1)->_004, ((Unk_020d7f24 *)a2)->_008 - ((Unk_020d7f24_2 *)a1)->_008);
+}
+
+extern "C" void func_ov009_020d7d24(Object310_Unknown *item, s32 id)
+{
+	item->active = 0;
+	const Unk_ov009_020d98f4 *entry = &data_ov009_020d98f4[id];
+	s32 x = data_ov009_020d98f4[id].x;
+	s32 y = entry->y;
+	item->position.x = x << 12;
+	item->position.y = y << 12;
+	item->position.z = -0x64000;
+	item->scale = 0x66;
+	item->_10 = 0;
+	item->_14 = 0;
+	item->index = id;
+	item->_0c = 1;
+	item->_0d = 1;
+	item->rotationZ = 0;
+	item->_08 = 0x2000;
+}
+
+void Unk_ov009_020d7d24::func_ov009_020d7e50(u32 arg0, u32 arg1, u32 arg2, u8 randomSide)
+{
+	if (((Wifi::random() >> 16) & 1) == 0) {
+		arg0 = arg1;
+	}
+	this->func_ov009_020d7eb8(arg0, arg2);
+	if (randomSide) {
+		this->_00d = ((Wifi::random() >> 16) & 1) ? 1 : -1;
+	}
+}
+
+extern "C" void func_ov009_020d8490(Object310_Unknown *item)
+{
+	if (data_ov009_020dc168[item->active] != 0) {
+		(item->*data_ov009_020dc168[item->active])();
+	}
+}
+
+extern "C" void func_ov009_020d8514(Object310 *self)
+{
+	self->model.init(0, 0, 0x800, 0);
+	for (s32 i = 0; i < 5; i++) {
+		func_ov009_020d7d24(&self->items[i], i);
+	}
 }

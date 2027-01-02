@@ -119,3 +119,13 @@ s32 Object311::onRender()
 	this->model.render(&this->scale);
 	return 1;
 }
+
+extern "C" void func_ov009_020d8870(s32 *value, s32 amplitude, u32 angle)
+{
+	*value += _FixedMul(_FixedSinCosTbl[((u16)angle >> 4) * 2 + 1], amplitude);
+}
+
+extern "C" void func_ov009_020d88c8(s32 *value, s32 amplitude, u32 angle)
+{
+	*value += _FixedMul(_FixedSinCosTbl[((u16)angle >> 4) * 2], amplitude);
+}
