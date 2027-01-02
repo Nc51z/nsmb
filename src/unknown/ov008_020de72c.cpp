@@ -94,3 +94,76 @@ extern "C" void func_ov008_020dec04(void *a0)
 	}
 	p->_018 = -1;
 }
+
+struct ItemRange {
+	u8 first; // 0x000
+	u8 last; // 0x001
+	u8 _002[0xa];
+};
+
+struct Unk_020de72c {
+	s32 _000; // 0x000
+	s32 _004; // 0x004
+	s32 _008; // 0x008
+	s32 _00c; // 0x00c
+	u8 _010[0x8];
+	s32 _018; // 0x018
+	s32 _01c; // 0x01c
+	u32 bits[4]; // 0x020
+};
+
+extern ItemRange data_ov008_020ee8dc[];
+
+extern "C" void func_ov008_020de914(Unk_020de72c *self, s32 index)
+{
+	self->bits[(index >> 5) & 3] |= 1 << (index & 0x1f);
+}
+
+extern "C" BOOL func_ov008_020de9f0(Unk_020de72c *self, s32 index)
+{
+	return (self->bits[(index >> 5) & 3] & (1 << (index & 0x1f))) ? 1 : 0;
+}
+
+extern "C" BOOL func_ov008_020deab4(Unk_020de72c *self, s32 a1)
+{
+	if (self->_00c != 1) {
+		return 0;
+	}
+	if (self->_018 != a1) {
+		return 0;
+	}
+	s32 time = self->_01c;
+	while (time > 12) {
+		time -= 12;
+	}
+	return time > 6;
+}
+
+extern "C" void func_ov008_020deb2c(Unk_020de72c *self)
+{
+	if (self->_00c != 1) {
+		return;
+	}
+	self->_000 += 2;
+	if (self->_000 >= 0x100) {
+		func_ov008_020dec04(self);
+		return;
+	}
+	self->_004 = self->_000 * self->_000;
+	self->_008 = (0x100 - self->_000) * 3;
+}
+
+extern "C" void func_ov008_020deb8c(Unk_020de72c *self, s32 index)
+{
+	s32 i = data_ov008_020ee8dc[index].first;
+	s32 word = (i >> 5) & 3;
+	s32 bit = i & 0x1f;
+	for (; i <= data_ov008_020ee8dc[index].last; i++) {
+		self->bits[word] |= 1 << bit;
+		bit++;
+		if (bit >= 32) {
+			bit = 0;
+			word++;
+		}
+	}
+}
