@@ -16,7 +16,7 @@ public:
 	Platform* platform;
 
 	CollisionManager* linkedCollisionMgr;
-	u8 _pad1[0xc];
+	Vec2_32 _1c; // 0x1c
 	s32 _28;
 	s16 _2c; // slope angle
 	u8 _pad2[0x2];
@@ -28,7 +28,7 @@ public:
 	PlatformManager();
 	virtual ~PlatformManager();
 
-	void func_0201d730();
+	s32 func_0201d730();
 	void init(void *, void *);
 };
 NTR_SIZE_GUARD(PlatformManager, 0x34);
@@ -103,7 +103,11 @@ class RotatingPlatform : public Platform {
 public:
 
 	RotatingPlatform();
+#ifdef UNIT_02019C18
+	virtual ~RotatingPlatform(); // emis par main_02019c18
+#else
 	inline virtual ~RotatingPlatform() {}
+#endif
 
 	void init(StageActor* owner, fx32 x, fx32 y, fx32 height, fx32 right, fx32 left, s16 angle, u8 layerID, const Vec3_32* scale = nullptr);
 	void init(StageActor* owner, const RotatingPlatformInfo& info, const Vec3_32* scale = nullptr);
@@ -127,7 +131,11 @@ class DeformingPlatform : public Platform {
 public:
 
 	DeformingPlatform();
+#ifdef UNIT_02019C18
+	virtual ~DeformingPlatform(); // emis par main_02019c18
+#else
 	inline virtual ~DeformingPlatform() {}
+#endif
 
 	virtual void update() override;
 	virtual void resolveCollision() override;
@@ -147,7 +155,11 @@ class SegmentPlatform : public Platform {
 public:
 
 	SegmentPlatform();
+#ifdef UNIT_02019C18
+	virtual ~SegmentPlatform(); // emis par main_02019c18
+#else
 	inline virtual ~SegmentPlatform() {}
+#endif
 
 	virtual void update() override;
 	virtual void resolveCollision() override;
@@ -157,3 +169,32 @@ public:
 	Vec2_32 _64;
 
 };
+
+// Round platform
+class Unk_0201b4dc : public Platform {
+public:
+
+	Unk_0201b4dc();
+#ifdef UNIT_02019C18
+	virtual ~Unk_0201b4dc(); // emis par main_02019c18
+#else
+	inline virtual ~Unk_0201b4dc() {}
+#endif
+
+	virtual void update() override;
+	virtual void resolveCollision() override;
+	virtual void func5() override;
+
+	Vec2_32 _58; // 0x58
+	Vec2_32 _64; // 0x64
+	Vec2_32 _70; // 0x70
+	u8 _7c[0x10]; // 0x7c
+
+	inline void setPosition(s32 newX, s32 newY)
+	{
+		_58.x = newX;
+		_58.y = newY;
+	}
+
+};
+NTR_SIZE_GUARD(Unk_0201b4dc, 0x8c);

@@ -7,7 +7,9 @@ class PendulumController
 	PendulumController();
 
       private:
-	u8 _0[0x1c];
+	u8 _0[0x8];
+	s32 _8; // 0x08
+	u8 _c[0x10];
 };
 
 class Unknown

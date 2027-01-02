@@ -209,14 +209,14 @@ bool Object224::onUpdate_0()
 			s32 y = this->offsets[i].y;
 			s32 x = this->offsets[i].x;
 			func_0201b420(&this->_bdc[i], this, data_ov119_0218e138[this->types[i]], x, y, x, y, -0x4000, 0, 0x10000, 1);
-			this->_bdc[i]._55 = 0xb;
+			this->_bdc[i].unk54[1] = 0xb;
 			this->_bdc[i].flags = 0x11;
 			((Platform *)&this->_bdc[i])->link();
 			if (i == 0) {
 				s32 headY = this->offsets[(u32)i].y - 0x2000;
 				s32 headX = this->offsets[(u32)i].x + 0x2e000;
 				func_0201b420(&this->_bdc[29], this, 0x12000, headX, headY, headX, headY, -0x4000, 0, 0x10000, 1);
-				this->_bdc[29]._55 = 0xb;
+				this->_bdc[29].unk54[1] = 0xb;
 				this->_bdc[29].flags = 0x11;
 				((Platform *)&this->_bdc[29])->link();
 			}
@@ -228,7 +228,7 @@ bool Object224::onUpdate_0()
 			s32 y = this->offsets[i].y;
 			s32 x = this->offsets[i].x;
 			this->_bdc[i].setPosition(x, y);
-			rider = this->_bdc[i].riders;
+			rider = (UnkRoundRider *)this->_bdc[i].manager;
 			if (rider != NULL) {
 				s32 previous = index - 8;
 				do {
@@ -264,7 +264,7 @@ bool Object224::onUpdate_0()
 			((Platform *)&this->_bdc[i])->resolveCollision();
 			if (i == 0) {
 				this->_bdc[29].setPosition(this->offsets[i].x + 0x2e000, this->offsets[i].y - 0x2000);
-				rider = this->_bdc[29].riders;
+				rider = (UnkRoundRider *)this->_bdc[29].manager;
 				if (rider != NULL) {
 					s32 previous = index - 8;
 					do {

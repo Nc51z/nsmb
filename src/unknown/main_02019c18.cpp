@@ -1,7 +1,10 @@
+// les destructeurs des plateformes et des pendules sont emis par cette unite
+#define UNIT_02019C18
 #include "../common.hpp"
+#include "../Bases/Player/PlayerActor.hpp"
+#include "../Bases/UnkTypes.hpp"
+#include "../Collision/platform.hpp"
 
-class PlatformManager;
-class UnkRect32;
 struct Data_0208b130 {
 	u8 _pad_000[0x14];
 	s32 _014; // 0x014
@@ -110,16 +113,6 @@ struct Unk_0201bc30 {
 	s32 _064; // 0x064
 };
 
-struct Unk_0201c0d8 {
-	u8 _pad_000[0x8];
-	s32 _008; // 0x008
-	s32 _00c; // 0x00c
-	s32 _010; // 0x010
-	u8 _pad_014[0x3d];
-	u8 _051; // 0x051
-	u8 _052; // 0x052
-};
-
 struct Unk_0201c1e4 {
 	u8 _pad_000[0x10];
 	s32 _010; // 0x010
@@ -219,11 +212,19 @@ struct Unk_ae67f517 {
 
 void func_0201d794(PlatformManager *);
 void func_0201d954(PlatformManager *, u32);
-s32 func_0201f184(u8, UnkRect32 *);
 
 extern s32 data_0203c6c0;
-extern s32 data_02085a7c;
-extern s32 data_02085a84;
+extern u8 data_0203c6c4[];
+struct Unk_0208ae9c {
+	s32 _000;
+	s32 _004;
+};
+extern Unk_0208ae9c data_0208ae9c;
+extern Unk_0208ae9c data_0208aea4[];
+extern Platform *data_0208ae90;
+extern Platform *data_0208ae94;
+extern StageActor *data_ov000_020ca8b8;
+extern "C" s32 func_ov000_020b05ac(s32);
 extern s32 data_02085a94;
 extern s32 data_0208ae60;
 extern s32 data_0208ae64;
@@ -231,8 +232,6 @@ extern u8 data_0208b094[];
 extern s32 data_0208b09c;
 extern s32 data_0208b0a0[];
 extern Data_0208b130 data_0208b130;
-extern Data_0208b168 data_0208b168;
-extern s32 data_ov000_020ca8d0;
 extern u8 data_ov000_020cbfc0[];
 extern u8 data_ov000_020cbfc4[];
 static inline s32 fixedMul(s64 a, s32 b)
@@ -257,7 +256,6 @@ extern "C" void func_0201bc18(void *, s32);
 extern "C" void func_0201bc30(void *, s32, s32);
 extern "C" void func_0201be98();
 extern "C" void func_0201c018();
-extern "C" void func_0201c0d8(void *);
 extern "C" s32 func_0201c1e4(void *, s32);
 extern "C" void func_0201d6f4(void *, s32, s32);
 extern "C" s32 func_0201d940(void *);
@@ -275,6 +273,14 @@ extern "C" s32 func_0201e3f0();
 extern "C" s32 func_0201e400(s32);
 extern "C" s32 func_0201e450();
 extern "C" void func_0201e808(u32);
+
+PolePendulum::~PolePendulum()
+{
+}
+
+ChainedPendulum::~ChainedPendulum()
+{
+}
 
 extern "C" s32 func_02019d08(void *a0)
 {
@@ -344,6 +350,16 @@ extern "C" void func_0201a4a0(void *a0)
 	p->_024 = 0;
 }
 
+PendulumBase::~PendulumBase()
+{
+	func_0201a3e4(this);
+}
+
+PendulumBase::PendulumBase()
+{
+	func_0201a4a0(this);
+}
+
 extern "C" void func_0201aeb4(void *a0)
 {
 	Unk_0201aeb4 *p = (Unk_0201aeb4 *)a0;
@@ -355,12 +371,41 @@ extern "C" void func_0201aeb4(void *a0)
 	}
 }
 
+extern "C" void func_0201af68(void *a0, Vec3_32 *a1, u32 a2)
+{
+	*(Vec3_32 **)a0 = a1;
+	((u8 *)a0)[0x19] = a2;
+}
+
+PendulumController::PendulumController()
+{
+	this->_8 = 0;
+}
+
 extern "C" void func_0201b0e4()
 {
 }
 
+Unk_0201b4dc::~Unk_0201b4dc()
+{
+}
+
+Unk_0201b4dc::Unk_0201b4dc()
+{
+	this->type = RoundExternal;
+}
+
 extern "C" void func_0201b518()
 {
+}
+
+DeformingPlatform::~DeformingPlatform()
+{
+}
+
+DeformingPlatform::DeformingPlatform()
+{
+	this->type = Deforming;
 }
 
 extern "C" void func_0201b88c(void *a0, s32 a1, s32 a2, s32 a3, s32 a4)
@@ -377,6 +422,15 @@ extern "C" void func_0201b88c(void *a0, s32 a1, s32 a2, s32 a3, s32 a4)
 		p->_068 = a1;
 		p->_06c = a2;
 	}
+}
+
+SegmentPlatform::~SegmentPlatform()
+{
+}
+
+SegmentPlatform::SegmentPlatform()
+{
+	this->type = Segment;
 }
 
 extern "C" void func_0201bbe4(void *a0, s32 a1, s32 a2)
@@ -407,6 +461,15 @@ extern "C" void func_0201bc30(void *a0, s32 a1, s32 a2)
 	p->_064 = fixedMul(a1, a2);
 }
 
+RotatingPlatform::~RotatingPlatform()
+{
+}
+
+RotatingPlatform::RotatingPlatform()
+{
+	this->type = Rotating;
+}
+
 extern "C" void func_0201be98()
 {
 }
@@ -415,20 +478,85 @@ extern "C" void func_0201c018()
 {
 }
 
-extern "C" void func_0201c0d8(void *a0)
+void Platform::unlink()
 {
-	Unk_0201c0d8 *p = (Unk_0201c0d8 *)a0;
-	p->_008 = 0;
-	p->_00c = 0;
-	p->_010 = 0;
-	p->_051 = 0;
-	p->_052 = 0;
+	if (!this->linked) {
+		return;
+	}
+	if (this->prev != 0) {
+		this->prev->next = this->next;
+	} else {
+		data_0208ae90 = this->next;
+	}
+	if (this->next != 0) {
+		this->next->prev = this->prev;
+	} else {
+		data_0208ae94 = this->prev;
+	}
+	this->reset();
+}
+
+void Platform::link()
+{
+	if (this->linked) {
+		return;
+	}
+	this->prev = data_0208ae94;
+	data_0208ae94 = this;
+	if (this->prev == 0) {
+		this->next = data_0208ae90;
+		data_0208ae90 = this;
+	} else {
+		this->next = this->prev->next;
+		this->prev->next = this;
+	}
+	this->linked = true;
+}
+
+void Platform::reset()
+{
+	this->prev = 0;
+	this->next = 0;
+	this->manager = 0;
+	this->unk51 = 0;
+	this->linked = false;
+}
+
+Platform::~Platform()
+{
+	this->unlink();
+}
+
+Platform::Platform()
+{
+	this->reset();
+	this->flags = 0;
 }
 
 extern "C" s32 func_0201c1e4(void *a0, s32 a1)
 {
 	Unk_0201c1e4 *p = (Unk_0201c1e4 *)a0;
 	return p->_010 != 0 ? (u16)(((Unk_0201c1e4_2 *)p->_010)->_04e & a1) : 0;
+}
+
+extern "C" s32 func_0201c204(PlatformManager *manager, s32 a1, s32 a2)
+{
+	Platform *platform = manager->head;
+	if (platform != 0) {
+		s32 value;
+		u32 mask;
+		if (a2 != 0) {
+			value = manager->_28;
+			mask = 0x100;
+		} else {
+			value = platform->length - manager->_28;
+			mask = 0x80;
+		}
+		if ((u16)(platform->flags & mask) == 0) {
+			return value <= a1;
+		}
+	}
+	return 0;
 }
 
 extern "C" void func_0201d6f4(void *a0, s32 a1, s32 a2)
@@ -439,6 +567,32 @@ extern "C" void func_0201d6f4(void *a0, s32 a1, s32 a2)
 	} else {
 		p->_02c = a1;
 	}
+}
+
+extern "C" void func_0201d708(s32 a0)
+{
+	data_0208ae9c = data_0208aea4[a0];
+}
+
+s32 PlatformManager::func_0201d730()
+{
+	Platform *platform = this->platform;
+	if (platform != 0) {
+		s32 found = 1;
+		for (PlatformManager *other = platform->manager; other != 0; other = other->next) {
+			if (other == this) {
+				found = 0;
+				break;
+			}
+		}
+		if (found) {
+			this->head = platform;
+			this->next = this->head->manager;
+			this->head->manager = this;
+			return 1;
+		}
+	}
+	return 0;
 }
 
 void func_0201d794(PlatformManager *a0)
@@ -458,6 +612,47 @@ void func_0201d954(PlatformManager *a0, u32 a1)
 	((Unk_9ec56117 *)a0)->_014 = a1;
 }
 
+extern "C" void func_0201d960(PlatformManager *manager, Vec3_32 *position, u8 a2)
+{
+	manager->owner = data_ov000_020ca8b8;
+	manager->linkedPosition = position;
+	manager->_30 = a2;
+	manager->_32 = 0;
+	manager->_33 = 1;
+}
+
+void PlatformManager::init(void *actor, void *a1)
+{
+	this->owner = (StageActor *)actor;
+	this->linkedPosition = (Vec3_32 *)((u8 *)actor + 0x5c);
+	this->_30 = (u32)a1;
+	this->_32 = 0;
+	this->_33 = 0;
+}
+
+PlatformManager::~PlatformManager()
+{
+}
+
+PlatformManager::PlatformManager()
+{
+	this->head = 0;
+	this->linkedCollisionMgr = 0;
+}
+
+extern "C" s32 func_0201da28(void *a0, s32 a1, s32 a2, s32 a3, s32 a4)
+{
+	Unk_0201dbcc *p = (Unk_0201dbcc *)a0;
+	if (p->_004 != a1) {
+		p->_004 = a1;
+		p->_01f = 0;
+	}
+	if (Math::expLerp(&p->_000, a1, a2, a3, a4) == 0) {
+		p->_01f = 1;
+	}
+	return p->_000;
+}
+
 extern "C" void func_0201dbcc(void *a0, s32 a1, s32 a2, s32 a3, s32 a4)
 {
 	Unk_0201dbcc *p = (Unk_0201dbcc *)a0;
@@ -472,6 +667,15 @@ extern "C" void func_0201dbcc(void *a0, s32 a1, s32 a2, s32 a3, s32 a4)
 	p->_01c = 0;
 	p->_01e = 0;
 	p->_01f = 0;
+}
+
+extern "C" void func_0201df50()
+{
+	data_0208af3c = 0;
+	for (s32 i = 0; i < 64; i++) {
+		data_0208af84[i] = 0;
+		data_0208af44[i] = 0;
+	}
 }
 
 extern "C" void func_0201dfe8()
@@ -496,7 +700,7 @@ extern "C" s32 func_0201e020(u32 a0)
 	if (((Unk_0201e020 *)data_0208b0a0[a0])->_012 == 0xff) {
 		return 0;
 	}
-	s32 value = func_0201f184(((Unk_0201e020 *)data_0208b0a0[a0])->_012, NULL);
+	s32 value = (s32)func_0201f184(((Unk_0201e020 *)data_0208b0a0[a0])->_012, NULL);
 	return value == 0 ? 0 : ((Unk_0201e020_2 *)value)->_00a;
 }
 
@@ -505,7 +709,7 @@ extern "C" s32 func_0201e094(s32 a0)
 	if (((Unk_0201e094 *)data_0208b0a0[a0])->_012 == 0xff) {
 		return 0xffff;
 	}
-	s32 value = func_0201f184(((Unk_0201e094 *)data_0208b0a0[a0])->_012, NULL);
+	s32 value = (s32)func_0201f184(((Unk_0201e094 *)data_0208b0a0[a0])->_012, NULL);
 	return value == 0 ? 0xffff : (u16)(((Unk_0201e094_2 *)value)->_000 + ((Unk_0201e094_2 *)value)->_004);
 }
 
@@ -514,7 +718,7 @@ extern "C" s32 func_0201e0ec(s32 a0)
 	if (((Unk_0201e0ec *)data_0208b0a0[a0])->_012 == 0xff) {
 		return 0xffff;
 	}
-	s32 value = func_0201f184(((Unk_0201e0ec *)data_0208b0a0[a0])->_012, NULL);
+	s32 value = (s32)func_0201f184(((Unk_0201e0ec *)data_0208b0a0[a0])->_012, NULL);
 	return value == 0 ? 0xffff : ((Unk_0201e0ec_2 *)value)->_000;
 }
 
@@ -523,7 +727,7 @@ extern "C" s32 func_0201e134(s32 a0)
 	if (((Unk_0201e134 *)data_0208b0a0[a0])->_012 == 0xff) {
 		return 0xffff;
 	}
-	s32 value = func_0201f184(((Unk_0201e134 *)data_0208b0a0[a0])->_012, NULL);
+	s32 value = (s32)func_0201f184(((Unk_0201e134 *)data_0208b0a0[a0])->_012, NULL);
 	return value == 0 ? 0xffff : (u16)(((Unk_0201e134_2 *)value)->_002 + ((Unk_0201e134_2 *)value)->_006);
 }
 
@@ -532,7 +736,7 @@ extern "C" s32 func_0201e18c(s32 a0)
 	if (((Unk_0201e18c *)data_0208b0a0[a0])->_012 == 0xff) {
 		return 0xffff;
 	}
-	s32 value = func_0201f184(((Unk_0201e18c *)data_0208b0a0[a0])->_012, NULL);
+	s32 value = (s32)func_0201f184(((Unk_0201e18c *)data_0208b0a0[a0])->_012, NULL);
 	return value == 0 ? 0xffff : ((Unk_0201e18c_2 *)value)->_002;
 }
 
@@ -559,7 +763,35 @@ extern "C" s32 func_0201e400(s32 a0)
 
 extern "C" s32 func_0201e450()
 {
-	return data_0208b168._014;
+	return ((Data_0208b168 *)&data_0208b168)->_014;
+}
+
+extern "C" s32 func_0201e460(s32 a0)
+{
+	u32 value = ((u8 *)func_0201e400(a0))[0xd];
+	if (value == 0xff) {
+		return 0;
+	}
+	if (value == 0) {
+		value = 16;
+	}
+	if (value < 8) {
+		value = 8;
+	}
+	if (value > 24) {
+		value = 24;
+	}
+	return func_ov000_020b05ac(value << 8);
+}
+
+extern "C" s32 func_0201e4a8(s32 a0)
+{
+	s32 result = 0;
+	u8 *entry = (u8 *)func_0201e400(a0);
+	if (entry[0xe] < 22) {
+		result = data_0203c6c4[entry[0xe]];
+	}
+	return result;
 }
 
 extern "C" void func_0201e808(u32 a0)
@@ -570,7 +802,6 @@ extern "C" void func_0201e808(u32 a0)
 	data_ov000_020ca8d0 |= 0x400;
 }
 
-s32 func_0201f53c(u32, u32, u32);
 
 namespace Stage { extern u8 stageGroup; }
 namespace Stage { extern u8 stageID; }
