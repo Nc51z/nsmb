@@ -171,3 +171,68 @@ extern "C" void func_ov008_020e2488()
 	data_ov008_020f15b8 = 0x78;
 	App::sleepControl |= 0x10;
 }
+
+struct Unk_020e2a50 {
+	u8 _000[0x8];
+	s32 _008; // 0x008
+};
+
+struct Unk_020e2b48 {
+	s32 _000; // 0x000
+	s32 _004; // 0x004
+	s32 _008; // 0x008
+	u8 _00c; // 0x00c
+};
+
+extern Unk_020e2b48 data_ov008_020f164c[];
+
+extern "C" void *strcpy(void *, const void *);
+extern "C" s32 Ns_3dGetDictionaryIndex(void *, void *);
+
+extern "C" s32 func_ov008_020e2aa4(void *a0, const void *a1)
+{
+	s32 name[4];
+	name[0] = 0;
+	name[1] = 0;
+	name[2] = 0;
+	name[3] = 0;
+	strcpy(name, a1);
+	return Ns_3dGetDictionaryIndex(a0, name);
+}
+
+extern "C" s32 func_ov008_020e2a50(Unk_020e2a50 *self, const void *a1)
+{
+	return func_ov008_020e2aa4((u8 *)self + self->_008 + 4, a1);
+}
+
+extern "C" BOOL func_ov008_020e2b48(s32 a0, s32 a1, s32 a2, u8 a3)
+{
+	s32 count = data_ov008_020f1648;
+	if (count >= 10) {
+		return 0;
+	}
+	Unk_020e2b48 *entry = &data_ov008_020f164c[count];
+	entry->_00c = a3;
+	entry->_004 = a0;
+	data_ov008_020f164c[count]._000 = a1;
+	entry->_008 = a2;
+	data_ov008_020f1648++;
+	return 1;
+}
+
+extern "C" void func_ov008_020e2c8c()
+{
+	if (data_ov008_020f1648 <= 0) {
+		return;
+	}
+	data_ov008_020f1648--;
+	Unk_020e2b48 *entry = &data_ov008_020f164c[data_ov008_020f1648];
+	switch (entry->_00c) {
+	case 0:
+		func_ov008_020e2b14(entry->_004, entry->_000, entry->_008);
+		break;
+	case 1:
+		func_ov008_020e2ae0(entry->_004, entry->_000, entry->_008);
+		break;
+	}
+}
