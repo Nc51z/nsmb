@@ -12,7 +12,7 @@ extern "C" bool func_ov127_020a6c3c(s32);
 namespace Nitro
 {
 void func_0206c798();
-s32 func_0206c84c();
+s32 func_0206c84c(long);
 void func_0206ca00();
 void func_0206cfd8(u32);
 void func_0206cff0(u32);
@@ -100,9 +100,11 @@ extern "C" s32 func_ov127_020a5254()
 		return 1;
 	}
 
-	Nitro::func_0206c84c();
-	data_ov127_020b88a4._28 = 1;
-	data_ov127_020b88a4._34 = data_ov127_020b88a4._04;
+	Nitro::func_0206c84c((long)&data_ov127_020b88a4);
+	s32 one = 1;
+	s32 value = data_ov127_020b88a4._04;
+	data_ov127_020b88a4._28 = one;
+	data_ov127_020b88a4._34 = value;
 }
 
 extern "C" s32 func_ov127_020a5298(const Unk_ov127_020a5298_Info *info)
