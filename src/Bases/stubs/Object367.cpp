@@ -330,8 +330,9 @@ extern "C" void func_ov129_020d14ec(u8 *self, s32 index)
 
 extern "C" void func_ov129_020d1550(u8 *self, s32 index)
 {
+	s32 i;
 	u8 *selected = self + index * 68;
-	for (s32 i = 0; i < 84; i++) {
+	for (i = 0; i < 84; i++) {
 		if ((self + i * 68)[248] != 0 && i != index) {
 			if (selected[256] == (self + i * 68)[256]) {
 				(self + i * 68)[247] = 3;

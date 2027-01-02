@@ -219,10 +219,10 @@ extern "C" bool func_ov129_020ef1b8(Unk_ov129_020ee93c *self)
 	s32 position = self->_60;
 	s16 count = value;
 	s16 tile = position >> 12;
+	bool result = false;
 	if (count > 20) {
 		count = 20;
 	}
-	bool result = false;
 	if (tile == count && self->_54 == 0 && (self->_38 == 0 || self->_3c == 0)) {
 		result = true;
 	}
@@ -235,10 +235,10 @@ extern "C" bool func_ov129_020ef214(Unk_ov129_020ee93c *self)
 	s32 position = self->_60;
 	s16 count = value;
 	s16 tile = position >> 12;
+	bool result = true;
 	if (count > 20) {
 		count = 20;
 	}
-	bool result = true;
 	if (tile == count && self->_54 == 0 && (self->_38 == 0 || self->_3c == 0)) {
 		result = false;
 	}

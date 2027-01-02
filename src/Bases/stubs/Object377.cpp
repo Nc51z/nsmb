@@ -602,6 +602,6 @@ extern "C" void func_ov129_020ee398(Unk_ov129_020ed83c *self, s32 state)
 	}
 	if (self->state == 1 || self->state == 4) {
 		self->_14 = 0x20000;
-		self->_18 = 0;
 	}
+	self->_18 = 0;
 }
