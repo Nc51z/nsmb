@@ -47,3 +47,16 @@ extern "C" s32 func_ov008_020dddf8()
 	func_02011d40();
 	return 1;
 }
+
+extern u32 _ZTV11EndingScene[];
+
+extern "C" void _ZN5SceneD2Ev(void *);
+extern "C" void _ZN4BasedlEPv(void *);
+
+extern "C" void *func_ov008_020ddd94(void *self)
+{
+	*(u32 **)self = _ZTV11EndingScene + 2;
+	_ZN5SceneD2Ev(self);
+	_ZN4BasedlEPv(self);
+	return self;
+}
