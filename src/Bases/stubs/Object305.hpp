@@ -8,9 +8,17 @@ class Object305 : public Actor {
 public:
 	u8 _120;		       // 0x120
 	u8 stateID;		       // 0x121
-	u8 _pad0[0xe];
+	u16 _122;		       // 0x122
+	u16 _124;		       // 0x124
+	u8 _pad0[0x2];
+	s32 _128;		       // 0x128
+	s32 _12c;		       // 0x12c
 	TitleScreenCutscene *cutscene; // 0x130
-	u8 _pad1[0x28];
+	u32 _134;		       // 0x134
+	u32 _138;		       // 0x138
+	u8 _pad1[0x14];
+	u32 _150;		       // 0x150
+	u8 _pad2[0x8];
 	static void *create();
 	Object305();
 	inline ~Object305() {};

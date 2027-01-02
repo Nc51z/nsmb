@@ -1,6 +1,14 @@
 #include "Object305.hpp"
+#include "Object308.hpp"
+#include "../ov009_020d9db8.hpp"
 
 extern "C" void func_ov009_020d4bd8(void *);
+extern "C" void func_ov009_020d4688(void *, s32);
+extern "C" u32 func_02022890(u32, u32, Vec3_32 *, s32, s32, void *, s32);
+extern s32 data_ov009_020d98c8[];
+extern const s8 data_ov009_020d96cc[][2];
+extern u16 data_ov000_020caa30;
+extern u16 data_ov000_020caa2c;
 extern "C" Mat4x3 data_02085b20;
 extern void (Object305::*data_ov009_020dbf3c[])();
 namespace Nitro
@@ -88,7 +96,6 @@ s32 Object305::onRender()
 	return 1;
 }
 
-class PlayerModel;
 struct Unk_020d4688 {
 	u8 _pad_000[0x3c5];
 	u8 _3c5; // 0x3c5
@@ -96,10 +103,6 @@ struct Unk_020d4688 {
 	s8 _3d5; // 0x3d5
 };
 
-class PlayerModel {
-public:
-	void switchBodyAnimations(u32, u32);
-};
 
 extern "C" void func_ov009_020d4688(void *, s32);
 
@@ -138,8 +141,13 @@ struct Unk_020d4bd8 {
 	s32 _158; // 0x158
 };
 
-extern s32 data_ov009_020d98c8[];
 extern "C" void func_ov009_020d4bd8(void *);
+extern "C" void func_ov009_020d4688(void *, s32);
+extern "C" u32 func_02022890(u32, u32, Vec3_32 *, s32, s32, void *, s32);
+extern s32 data_ov009_020d98c8[];
+extern const s8 data_ov009_020d96cc[][2];
+extern u16 data_ov000_020caa30;
+extern u16 data_ov000_020caa2c;
 
 extern "C" void func_ov009_020d4bd8(void *a0)
 {
@@ -163,4 +171,54 @@ extern "C" void func_ov009_020d4bd8(void *a0)
 	p->_154 = 0;
 	p->_158 = 0;
 	((Object305 *)a0)->func_ov009_020d4bb8(0x1f);
+}
+
+Object308_Model::Object308_Model() {}
+
+Object308_Model::~Object308_Model() {}
+
+void Object308_Model::update()
+{
+	this->playerModel.update();
+}
+
+void Object308_Model::render(Vec3_32 *scale)
+{
+	this->playerModel.flags &= ~0x10;
+	this->playerModel.render(Game_modelMatrix, scale, this->_3c8[1], 0, data_ov000_020caa30, data_ov000_020caa2c, 0);
+}
+
+void Object308_Model::setVariant(s32 id)
+{
+	if (id == this->variant) {
+		return;
+	}
+	this->variant = id;
+	this->_3c8 = data_ov009_020d96cc[this->variant];
+	func_ov009_020d4688(this, this->_3c8[0]);
+}
+
+extern "C" void func_ov009_020d49e4(Object305 *self)
+{
+	Vec3_32 pos;
+	self->_150 = func_02022890(self->_150, 0, &pos, 0, 0, 0, 0);
+}
+
+extern "C" void func_ov009_020d4b54(Object305 *self)
+{
+	self->_134 = func_02022890(self->_134, 1, &self->position, 0, 0, &self->_124, 0);
+	self->_138 = func_02022890(self->_138, 2, &self->position, 0, 0, &self->_124, 0);
+}
+
+void Unk_ov009_020d9db8::func_ov009_020d4fbc()
+{
+	Object305 *self = (Object305 *)this;
+	if (self->cutscene->step != 3) {
+		return;
+	}
+	self->stateID = 1;
+	self->_128 = 0;
+	self->_12c = 0x7000;
+	self->_122 = 0;
+	func_02012398(0x105, &self->position);
 }

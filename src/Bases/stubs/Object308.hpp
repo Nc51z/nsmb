@@ -8,9 +8,11 @@
 class Object308_Model { // TODO: Is this in a seperate file?
 public:
 	PlayerModel playerModel; // 0x004
-	u8 _pad0[0x4];
+	const s8 *_3c8;	 // 0x3c8
 	s32 animationID; // 0x3cc
-	u8 _pad1[0x8];
+	u8 _pad1[0x6];	 // 0x3d0
+	s8 variant;	 // 0x3d6
+	u8 _3d7;	 // 0x3d7
 
 	Object308_Model();
 	virtual ~Object308_Model();

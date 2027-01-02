@@ -585,7 +585,7 @@ _ZTV13MainMenuScene kind:data(any) addr:0x020daa94
 Object323_Profile kind:data(any) addr:0x020daadc
 _ZTV9Object323 kind:data(any) addr:0x020daae4
 _ZTV18Unk_ov009_020dab3c kind:data(any) addr:0x020dab34
-data_ov009_020dab8c kind:data(any) addr:0x020dab8c
+_ZTV15Object308_Model kind:data(any) addr:0x020dab84
 @68 kind:data(any) addr:0x020dab94 local
 @69 kind:data(any) addr:0x020dab9c local
 @70 kind:data(any) addr:0x020daba4 local
