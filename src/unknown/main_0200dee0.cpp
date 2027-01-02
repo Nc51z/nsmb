@@ -416,7 +416,7 @@ extern "C" bool func_02046c28();
 extern "C" s32 func_02046c78();
 extern "C" void func_020476a4();
 extern "C" void func_02047708();
-extern "C" void func_0204c114(void *, s32, s32);
+extern "C" s32 func_0204c114(void *, s32, s32);
 extern "C" s32 func_0204c568(void *, s32, s32);
 extern "C" s32 func_0204da18();
 extern "C" void func_0204da6c(s32);
@@ -1577,10 +1577,10 @@ extern "C" s32 func_02012f24(s32 a0, void *a1)
 	return func_0204c568(a1, 0x248, (a0 * 5) + 2) == 0 ? 1 : 0;
 }
 
-extern "C" void func_02012f64(u32 a0, Save *a1)
+extern "C" s32 func_02012f64(u32 a0, Save *a1)
 {
 	((SaveView *)save)->_34c = a0;
-	func_0204c114(a1, 0x248, (a0 * 5) + 2);
+	return func_0204c114(a1, 0x248, (a0 * 5) + 2);
 }
 
 extern "C" void func_02012f9c(void *a0)
@@ -1844,4 +1844,154 @@ extern "C" s32 func_02012638()
 	data_02088b50 = 0;
 	data_02088b78 = 1;
 	return (s32)(&data_02088b88);
+}
+
+// --- appels utilises par les fonctions ci-dessous
+class Scene {
+public:
+	static void switchToCorruptedSave(u32);
+};
+
+namespace Nitro {
+void func_02064f50(Thread *, u32);
+void func_02064fcc(Thread *);
+void func_020651e4(Thread *, void (*)(u32), u32, void *, u32, u32);
+s32 func_020658a4(void *, void *, s32);
+void func_020659f8(void *, s32, s32);
+}
+
+extern "C" void func_020456c0(void *, s32);
+extern "C" s32 func_02044b3c(s32, s32, s32);
+extern "C" void func_02006ca4();
+extern "C" void func_0202041c(s32, s32);
+extern "C" void func_02020344(s32, s32);
+extern "C" void SetHeldItem(s32, s32);
+extern "C" s32 func_0204e5ac(u32);
+extern "C" s32 func_020117c0(WifiShitClass *);
+// appelee avec un seul argument
+extern "C" void _ZN5Nitro13func_02066880Ellll(void *);
+void func_02020580(u32, u32);
+void func_020201c8(s32, s32);
+extern "C" s32 data_0208b72c;
+extern u8 data_02088884[];
+extern u8 data_02088920[];
+extern u8 data_020888fe[];
+
+extern "C" void func_0200f098(u32);
+extern "C" void func_0201157c();
+
+extern "C" void Wifi_updatePackets()
+{
+	if ((data_02088818 & 2) != 0) {
+		data_02088840++;
+		func_0201157c();
+		*(u16 *)data_020888e0 = data_02088840;
+		if (!(Net::connectionState != 3 && Net::connectionState != 4)) {
+			func_0200f474((Unk_0200f474 *)data_020888e8);
+			_ZN5Nitro13func_02066880Ellll(data_020888fe);
+			data_020888e0[36] = MB_IsMultiBootChild();
+		}
+		data_020888e0[4] = 0;
+		return;
+	}
+}
+
+extern "C" void func_0200efdc()
+{
+	Nitro::func_020659f8(data_020888b0, (s32)data_02088884, 5);
+	s32 heap = data_0208b72c;
+	data_0208886c = heap;
+	data_02088870 = func_02044b3c(heap, 0x1000, -4);
+	Nitro::func_020651e4((Thread *)data_02088988, func_0200f098, 0, (void *)(data_02088870 + 0x1000), 0x1000, 0xf);
+	Nitro::func_02064f50((Thread *)data_02088988, 0x400);
+	func_020456c0(data_02088988, data_0208b72c);
+	Nitro::func_02064fcc((Thread *)data_02088988);
+	data_020887ec = 1;
+}
+
+extern "C" void func_0200f098(u32)
+{
+	s32 message[2];
+	while (true) {
+		if (Nitro::func_020658a4(data_020888b0, message, 0) == 0) {
+			if (data_02088808 != 0) {
+				Nitro::func_02065b9c(data_02088898);
+				data_02088808 = 0;
+				func_0200ed98();
+				Nitro::func_02065b2c(data_02088898);
+			}
+			Nitro::func_020658a4(data_020888b0, message, 1);
+		}
+		s32 value = message[0];
+		data_02088808 = 1;
+		if (value == 1) {
+			func_02010834((TickQueue *)data_02088920);
+			continue;
+		}
+		if (value != 2) {
+			continue;
+		}
+		break;
+	}
+}
+
+extern "C" void func_0201157c()
+{
+	for (s32 i = 0; i < 0x20; i++) {
+		if ((data_02088a60 & (1 << i)) != 0) {
+			func_0200eb00(i, data_02088a94[i]);
+		} else {
+			func_0200eb00(i, func_020117c0(&data_02088ab4));
+		}
+	}
+	func_0200eb00(0x20, (u8)data_02088a60);
+	func_0200eb00(0x21, (u8)(data_02088a60 >> 8));
+	func_0200eb00(0x22, (u8)(data_02088a60 >> 16));
+	func_0200eb00(0x23, (u8)(data_02088a60 >> 24));
+	func_0200eb00(0x29, data_02088a4c);
+}
+
+s32 func_02011e7c(u32 track, u32 a1)
+{
+	s32 value = data_02088f34;
+	data_02088b80 = -1;
+	if (value != 0) {
+		return 0;
+	}
+	s32 result = 0;
+	if (!(data_02088b64 == track && a1 == 0)) {
+		if ((s32)track < 0x70) {
+			data_02088b64 = track;
+			result = func_0204e5ac(track);
+			func_0204e52c(data_02088b4c);
+		} else {
+			func_02011e3c(0);
+		}
+	}
+	return result;
+}
+
+s32 func_02012e08(u32 slot, u32 lives, Save *data)
+{
+	s32 error = func_02012f64(slot, data);
+	if (error != 0) {
+		if ((u32)(error - 2) <= 1) {
+			Scene::switchToCorruptedSave((0x100 << slot) | 5);
+		} else {
+			Scene::switchToCorruptedSave(6);
+		}
+		return 0;
+	}
+	((SaveView *)save)->_34c = slot;
+	if (lives != 0) {
+		((SaveView *)save)->_00c = lives;
+		((SaveView *)save)->_030 = 0;
+	}
+	func_02006ca4();
+	func_02020580(0, ((SaveView *)save)->_00c);
+	func_0202041c(0, ((SaveView *)save)->_010);
+	func_02020344(0, ((SaveView *)save)->_014);
+	func_020201c8(0, (s8)((SaveView *)save)->_030);
+	SetHeldItem(0, ((SaveView *)save)->_05c);
+	return 1;
 }
