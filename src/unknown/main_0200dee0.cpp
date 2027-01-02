@@ -1995,3 +1995,89 @@ s32 func_02012e08(u32 slot, u32 lives, Save *data)
 	SetHeldItem(0, ((SaveView *)save)->_05c);
 	return 1;
 }
+
+extern "C" s32 func_02046c44(s32, s32);
+extern "C" void func_02011658();
+extern "C" s32 func_020471a0(s32, void *);
+extern "C" void func_0200efdc();
+extern u8 data_020887f0;
+extern u8 data_020887f4;
+extern u8 data_020887f8;
+
+extern "C" void func_0200f4e0(s32 isParent)
+{
+	data_0208883c = 0;
+	data_02088840 = 0;
+	data_02088804 = 1;
+	data_020887f0 = 0;
+	data_020887f4 = 0;
+	data_020887f8 = 0;
+	data_02088830 = 0;
+	if (isParent != 0) {
+		func_0200f474((Unk_0200f474 *)data_02088850);
+		_ZN5Nitro13func_02066880Ellll(data_02088850 + 0x16);
+		data_02088850[0x1c] = 0;
+		data_02088850[0x1d] = 1;
+		Nitro::func_02066fe8(data_02088850 + 0x1e, 0, (data_0208882c - 1) * 0x1e);
+	} else {
+		Nitro::func_02066fe8(data_02088850, 0, data_0208882c * 0x1e);
+	}
+	Nitro::func_02066fe8((void *)data_02088854, 0, data_0208882c);
+	Nitro::func_02066fe8(data_020888e0, 0, 0x3e);
+	func_02011658();
+}
+
+extern "C" s32 func_0200f6b0()
+{
+	s32 value = data_02088818 == 6 ? 1 : 0;
+	if (value == 0) {
+		return 0;
+	}
+	s32 busy = 0;
+	s32 state = Net::connectionState;
+	if (state != 0 && state != 9) {
+		busy = 1;
+	}
+	if (busy != 0 && state != 2) {
+		return 0;
+	}
+	func_0200f608();
+	if (MB_IsMultiBootChild() != 0) {
+		volatile u16 *shared = (volatile u16 *)0x27ffc40;
+		s32 isParent = shared[0] == 2 ? 1 : 0;
+		u8 *info = isParent != 0 ? (u8 *)(shared + 1) : 0;
+		MI_CpuCopy8(info + 4, data_0203ab88, 6);
+	}
+	if (func_020471a0(data_02088858, data_0203ab88) != 0) {
+		func_0200f4e0(0);
+		func_0200f7cc(4);
+		if (IS_MULTIBOOT != 0) {
+			data_020887f8 = 2;
+		}
+		func_0200efdc();
+		return 1;
+	}
+	return 0;
+}
+
+extern "C" void func_0200f9f8(s32 arg0, s32 arg1)
+{
+	u8 count = 0;
+	for (u32 i = 0; i < data_0208882c; i = (u8)(i + 1)) {
+		if (func_02046c44(i, arg1) != 0 && data_02088850[i * 0x1e + 0x1d] != 0) {
+			*(u8 *)(data_02088854 + i) = (*(u8 *)(data_02088854 + i)) | 2;
+			count++;
+		} else {
+			*(u8 *)(data_02088854 + i) = (*(u8 *)(data_02088854 + i)) & ~2;
+		}
+		arg1 = i + 1;
+	}
+	if (count >= 1) {
+		data_02088804 = count;
+		return;
+	}
+	s32 index = data_020887f0;
+	u32 flags = data_02088854;
+	data_02088804 = 1;
+	*(u8 *)(flags + index) = (*(u8 *)(flags + index)) | 2;
+}
