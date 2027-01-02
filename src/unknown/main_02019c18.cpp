@@ -541,10 +541,10 @@ extern "C" s32 func_0201c1e4(void *a0, s32 a1)
 
 extern "C" s32 func_0201c204(PlatformManager *manager, s32 a1, s32 a2)
 {
+	u32 mask;
 	Platform *platform = manager->head;
 	if (platform != 0) {
 		s32 value;
-		u32 mask;
 		if (a2 != 0) {
 			value = manager->_28;
 			mask = 0x100;
@@ -553,7 +553,9 @@ extern "C" s32 func_0201c204(PlatformManager *manager, s32 a1, s32 a2)
 			mask = 0x80;
 		}
 		if ((u16)(platform->flags & mask) == 0) {
-			return value <= a1;
+			if (value <= a1) {
+				return 1;
+			}
 		}
 	}
 	return 0;
@@ -571,14 +573,20 @@ extern "C" void func_0201d6f4(void *a0, s32 a1, s32 a2)
 
 extern "C" void func_0201d708(s32 a0)
 {
-	data_0208ae9c = data_0208aea4[a0];
+	Unk_0208ae9c *base = data_0208aea4;
+	Unk_0208ae9c *dst = &data_0208ae9c;
+	Unk_0208ae9c *src = base + a0;
+	s32 x = base[a0]._000;
+	s32 y = src->_004;
+	dst->_000 = x;
+	dst->_004 = y;
 }
 
 s32 PlatformManager::func_0201d730()
 {
-	Platform *platform = this->platform;
-	if (platform != 0) {
+	if (this->platform != 0) {
 		s32 found = 1;
+		Platform *platform = this->platform;
 		for (PlatformManager *other = platform->manager; other != 0; other = other->next) {
 			if (other == this) {
 				found = 0;
