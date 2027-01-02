@@ -1,5 +1,7 @@
 #include "Object343.hpp"
 
+extern "C" void MIi_CpuClear16(u32, void *, u32);
+
 extern u8 data_0208b5e8[];
 extern s32 data_ov127_020b3bf0[];
 extern s32 data_ov127_020b3c44[];
@@ -504,4 +506,54 @@ extern "C" void func_ov128_020e5ad4(Object343 *self, s32 value)
 	}
 	func_ov127_020996ac(0x2f);
 	self->func_ov128_020e5a18();
+}
+
+extern u8 data_ov128_020fb990[];
+
+extern "C" void func_ov128_020e2480(Object343 *self, s32 x, s32 y)
+{
+	for (s32 i = 0; i < 16; i++) {
+		if (self->_31e0[i]._16 == 0) {
+			self->_31e0[i]._00 = x;
+			self->_31e0[i]._04 = y;
+			self->_31e0[i]._16 = 1;
+			self->_31e0[i]._10 = 0;
+			self->_31e0[i]._08 = 0;
+			self->_31e0[i]._0c = 0;
+			self->_31e0[i]._14 = 1;
+			self->_31e0[i]._15 = 0;
+			return;
+		}
+	}
+}
+
+extern "C" void func_ov128_020e4458(Object343 *self)
+{
+	s32 count = data_ov128_020fb990[self->_3528];
+	for (s32 i = 0; i < count; i++) {
+		self->_3120[i]._34 = 1;
+		self->_3120[i]._36 = 0;
+		self->_3120[i]._3b = 0;
+		self->_3120[i]._32 = 32;
+		self->_3120[i]._2c = 0;
+		self->_3120[i]._14 = 0;
+		self->_3120[i]._18 = 0;
+		self->_3120[i]._3c = 0;
+		self->_3120[i]._3d = 0;
+	}
+}
+
+extern "C" void func_ov128_020e44fc(Object343 *self)
+{
+	if (self->_3534 != 0) {
+		return;
+	}
+	self->func_ov128_020e2760(0);
+	self->func_ov128_020e2760(1);
+	self->func_ov128_020e2760(2);
+	self->_3520 = 2;
+	self->_352e = 0x40;
+	MIi_CpuClear16(0, (void *)Nitro::func_02061ee4(), 0x6000);
+	self->_3537 = 0;
+	self->func_ov128_020e4c74();
 }
