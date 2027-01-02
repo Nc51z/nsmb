@@ -1,6 +1,42 @@
 #include "Object280.hpp"
 #include "Object278.hpp"
 
+extern "C" void func_ov054_0216621c(void *, s32, s32);
+extern u8 data_ov054_0217199c[];
+
+void func_ov054_021646e0(s32 a, s32 b)
+{
+	func_ov054_0216621c(data_ov054_0217199c, a, b);
+}
+
+bool Object278::func_ov054_02164728()
+{
+	this->func_ov054_02164744();
+	this->func_ov054_02165e68();
+	return true;
+}
+
+void Object278::func_ov054_02164990()
+{
+	(this->*this->states[1])();
+}
+
+Object278::Object278()
+{
+	this->_478 = -1;
+}
+
+void Object278::func_ov054_02165e68()
+{
+	(this->*this->state)();
+}
+
+bool Object278::func_ov054_02165e9c(StateFunc state)
+{
+	this->state = state;
+	return true;
+}
+
 bool Object280::func_ov054_02164700()
 {
 	if (this->destroyInactive(2) == 1) {
