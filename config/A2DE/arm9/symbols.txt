@@ -1709,7 +1709,7 @@ data_0203c00c kind:data(any) addr:0x0203c00c
 data_0203c014 kind:data(any) addr:0x0203c014
 data_0203c01c kind:data(any) addr:0x0203c01c
 _ZTV9BMGReader kind:data(any) addr:0x0203c02c
-_ZTV10FontString kind:data(any) addr:0x0203c03c
+_ZTV10FontString kind:data(any) addr:0x0203c034
 data_0203c044 kind:data(any) addr:0x0203c044
 FontRenderer::vtable kind:data(any) addr:0x0203c064
 _ZTV10FontBounds kind:data(any) addr:0x0203c084

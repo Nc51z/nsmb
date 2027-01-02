@@ -2761,12 +2761,12 @@ from:0x02016054 kind:arm_call to:0x02066fe8 module:autoload(2)
 from:0x020160bc kind:arm_call to:0x02015fe8 module:main
 from:0x020160c4 kind:arm_call to:0x020165d4 module:main
 from:0x020160cc kind:arm_call to:0x0204c0b8 module:autoload(2)
-from:0x020160d8 kind:load to:0x0203c03c module:main
+from:0x020160d8 kind:load to:0x0203c034 add:0x8 module:main
 from:0x020160ec kind:arm_call to:0x02015fe8 module:main
 from:0x020160f4 kind:arm_call to:0x020165d4 module:main
-from:0x02016100 kind:load to:0x0203c03c module:main
+from:0x02016100 kind:load to:0x0203c034 add:0x8 module:main
 from:0x02016138 kind:arm_call to:0x020165f4 module:main
-from:0x0201616c kind:load to:0x0203c03c module:main
+from:0x0201616c kind:load to:0x0203c034 add:0x8 module:main
 from:0x020161a4 kind:arm_call to:0x02015da4 module:main
 from:0x020161d0 kind:arm_call to:0x02015d48 module:main
 from:0x0201622c kind:arm_call to:0x02066fe8 module:autoload(2)

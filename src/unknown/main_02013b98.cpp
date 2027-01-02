@@ -85,6 +85,7 @@ class StringCache : public FontCache
 	u8 _buffer[0x100]; // 0x024
 
 	StringCache();
+	virtual ~StringCache();
 };
 
 class CharacterCache : public FontCache
@@ -802,7 +803,8 @@ extern "C" void func_02015438(void *a0)
 extern "C" void func_020154dc(void *a0)
 {
 	Unk_02015258 *p = (Unk_02015258 *)a0;
-	for (Unk_02015258_Entry *entry = p->_018; entry < p->_018 + 16; entry++) {
+	Unk_02015258_Entry *end = p->_018 + 16;
+	for (Unk_02015258_Entry *entry = p->_018; entry < end; entry++) {
 		if (entry->_014 != 0) {
 			func_02014c08(a0, entry);
 		}
@@ -992,6 +994,10 @@ StringCache::StringCache()
 {
 }
 
+StringCache::~StringCache()
+{
+}
+
 extern "C" s32 func_02016714(void *a0, void *a1)
 {
 	Unk_02016744 *p = (Unk_02016744 *)a0;
@@ -1073,8 +1079,8 @@ FontBase::~FontBase()
 }
 
 FontBase::FontBase()
+    : _004(0)
 {
-	this->_004 = 0;
 }
 
 extern "C" void func_02016a78(void *a0)
