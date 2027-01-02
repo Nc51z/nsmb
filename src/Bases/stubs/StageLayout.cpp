@@ -2093,6 +2093,20 @@ void StageLayout::func_ov000_020b54f4(TileReader *reader)
 	}
 }
 
+extern "C" void __cxa_vec_cleanup(void *, u32, u32, void *);
+extern "C" void _ZN7Vec3_32D1Ev(void *);
+
+// Destructors of the two static arrays
+extern "C" void func_ov000_020ba944()
+{
+	__cxa_vec_cleanup(data_ov000_020caed8, 2, sizeof(Vec3_32), (void *)_ZN7Vec3_32D1Ev);
+}
+
+extern "C" void func_ov000_020ba968()
+{
+	__cxa_vec_cleanup(data_ov000_020caeb8, 2, sizeof(Vec3_32), (void *)_ZN7Vec3_32D1Ev);
+}
+
 void *StageLayout::create()
 {
 	return new StageLayout();
