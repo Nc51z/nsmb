@@ -213,6 +213,42 @@ struct Unk_ae67f517 {
 void func_0201d794(PlatformManager *);
 void func_0201d954(PlatformManager *, u32);
 
+struct Unk_0201a448 {
+	u8 _pad_000[0x8];
+	Unk_0201a448 *_008; // 0x008
+	Unk_0201a448 *_00c; // 0x00c
+	u8 _pad_010[0x11];
+	u8 _021; // 0x021
+};
+struct Unk_0201a5d4_2;
+struct Unk_0201a5d4 {
+	u8 _pad_000[0x4];
+	Unk_0201a5d4 *_004; // 0x004
+	Unk_0201a5d4_2 *_008; // 0x008
+};
+struct Unk_0201a5d4_2 {
+	u8 _pad_000[0x10];
+	Unk_0201a5d4 *_010; // 0x010
+};
+struct Unk_0208b0b4 {
+	s32 _000;
+	s32 _004;
+	s32 _008;
+};
+struct Unk_0201e8c4 {
+	u8 _pad_000[0x9];
+	u8 _009; // 0x009
+	u8 _00a; // 0x00a
+	u8 _00b; // 0x00b
+	u8 _00c; // 0x00c
+};
+extern Unk_0208b0b4 data_0208b0b4[];
+extern u8 data_0208b098[];
+extern u8 data_0208b08c[];
+extern "C" void func_02019f04(void *, s32, s32, s32, s32);
+extern "C" void func_02019e18(void *);
+extern "C" s32 func_02045e10(Vec2_32 *);
+extern "C" void func_0201b8c0(void *, Vec2_32, Vec2_32);
 extern s32 data_0203c6c0;
 extern u8 data_0203c6c4[];
 struct Unk_0208ae9c {
@@ -226,8 +262,8 @@ extern Platform *data_0208ae94;
 extern StageActor *data_ov000_020ca8b8;
 extern "C" s32 func_ov000_020b05ac(s32);
 extern s32 data_02085a94;
-extern s32 data_0208ae60;
-extern s32 data_0208ae64;
+extern Unk_0201a448 *data_0208ae60;
+extern Unk_0201a448 *data_0208ae64;
 extern u8 data_0208b094[];
 extern s32 data_0208b09c;
 extern s32 data_0208b0a0[];
@@ -312,6 +348,18 @@ extern "C" void func_02019ef4(void *a0, s32 a1, s32 a2, s32 a3)
 	p->_068 = a3;
 }
 
+extern "C" void func_02019fb0(void *a0, void *a1, s32 a2, s32 a3, s32 a4, s16 a5, s16 a6, s16 a7, u8 a8, s32 a9, u8 a10, u8 a11)
+{
+	((u8 *)a0)[0x20] = 1;
+	func_02019f04(a0, a2, a3, a4, a9);
+	func_02019ef4(a0, a5, a6, a7);
+	*(void **)((u8 *)a0 + 4) = a1;
+	((u8 *)a0)[0x22] = a8;
+	((u8 *)a0)[0x23] = a10;
+	((u8 *)a0)[0x25] = a11;
+	func_02019e18(a0);
+}
+
 extern "C" void func_0201a020(void *a0, s32 a1)
 {
 	Unk_0201a020 *p = (Unk_0201a020 *)a0;
@@ -326,18 +374,36 @@ extern "C" void func_0201a3e4(void *a0)
 		if (p->_008 != 0) {
 			((Unk_0201a3e4_2 *)p->_008)->_00c = p->_00c;
 		} else {
-			data_0208ae60 = p->_00c;
+			data_0208ae60 = (Unk_0201a448 *)p->_00c;
 		}
 		s32 value;
 		if (p->_00c != 0) {
 			((Unk_0201a3e4_3 *)p->_00c)->_008 = p->_008;
 			value = p->_00c;
 		} else {
-			data_0208ae64 = p->_008;
-			value = data_0208ae64;
+			data_0208ae64 = (Unk_0201a448 *)p->_008;
+			value = (s32)data_0208ae64;
 		}
 		func_0201a4a0(a0);
 	}
+}
+
+extern "C" void func_0201a448(void *a0)
+{
+	Unk_0201a448 *p = (Unk_0201a448 *)a0;
+	if (p->_021 != 0) {
+		return;
+	}
+	p->_008 = data_0208ae64;
+	data_0208ae64 = p;
+	if (p->_008 == 0) {
+		p->_00c = data_0208ae60;
+		data_0208ae60 = p;
+	} else {
+		p->_00c = p->_008->_00c;
+		p->_008->_00c = p;
+	}
+	p->_021 = 1;
 }
 
 extern "C" void func_0201a4a0(void *a0)
@@ -358,6 +424,29 @@ PendulumBase::~PendulumBase()
 PendulumBase::PendulumBase()
 {
 	func_0201a4a0(this);
+}
+
+extern "C" void func_0201a5d4(Unk_0201a5d4 *p)
+{
+	Unk_0201a5d4_2 *list = p->_008;
+	if (list == 0) {
+		return;
+	}
+	Unk_0201a5d4 *node = list->_010;
+	if (node == p) {
+		list->_010 = p->_004;
+		p->_008 = 0;
+		return;
+	}
+	while (node != 0) {
+		Unk_0201a5d4 *prev = node;
+		node = node->_004;
+		if (node == p) {
+			prev->_004 = p->_004;
+			p->_008 = 0;
+			return;
+		}
+	}
 }
 
 extern "C" void func_0201aeb4(void *a0)
@@ -399,6 +488,22 @@ extern "C" void func_0201b518()
 {
 }
 
+extern "C" void func_0201b67c(void *a0, Vec2_32 start, Vec2_32 end)
+{
+	Unk_0201b88c *p = (Unk_0201b88c *)a0;
+	if (start.x < end.x) {
+		p->_05c = start.x;
+		p->_060 = start.y;
+		p->_068 = end.x;
+		p->_06c = end.y;
+	} else {
+		p->_05c = end.x;
+		p->_060 = end.y;
+		p->_068 = start.x;
+		p->_06c = start.y;
+	}
+}
+
 DeformingPlatform::~DeformingPlatform()
 {
 }
@@ -422,6 +527,38 @@ extern "C" void func_0201b88c(void *a0, s32 a1, s32 a2, s32 a3, s32 a4)
 		p->_068 = a1;
 		p->_06c = a2;
 	}
+}
+
+extern "C" void func_0201b8c0(void *a0, Vec2_32 start, Vec2_32 end)
+{
+	Unk_0201b88c *p = (Unk_0201b88c *)a0;
+	if (start.x < end.x) {
+		p->_05c = start.x;
+		p->_060 = start.y;
+		p->_068 = end.x;
+		p->_06c = end.y;
+	} else {
+		p->_05c = end.x;
+		p->_060 = end.y;
+		p->_068 = start.x;
+		p->_06c = start.y;
+	}
+}
+
+extern "C" void func_0201b918(Platform *platform, StageActor *owner, s32 a2, s32 a3, s32 a4, s32 a5)
+{
+	platform->owner = owner;
+	func_0201b88c(platform, a2, a3, a4, a5);
+	platform->update();
+	platform->length = func_02045e10(&platform->pointStep);
+}
+
+extern "C" void func_0201b964(Platform *platform, StageActor *owner, Vec2_32 *start, Vec2_32 *end)
+{
+	platform->owner = owner;
+	func_0201b8c0(platform, *start, *end);
+	platform->update();
+	platform->length = func_02045e10(&platform->pointStep);
 }
 
 SegmentPlatform::~SegmentPlatform()
@@ -686,6 +823,17 @@ extern "C" void func_0201df50()
 	}
 }
 
+extern "C" void func_0201df90(s32 a0, s32 a1, s32 a2)
+{
+	data_0208b0b4[a0]._004 = a1;
+	data_0208b0b4[a0]._008 = a2;
+	if ((u8)(data_0208b098[a0] & 1) == 0) {
+		data_0208b08c[a0] = 0;
+	} else {
+		data_0208b08c[a0] = 1;
+	}
+}
+
 extern "C" void func_0201dfe8()
 {
 	if (data_0203c6c0 == 0) {
@@ -753,6 +901,19 @@ extern "C" void func_0201e35c(u32 a0, u32 a1)
 	data_0208b094[a1] = a0;
 	s32 value = func_0201e450();
 	data_0208b0a0[a1] = (func_0201e39c((u8)a0) * 0x14) + value;
+}
+
+extern "C" s32 func_0201e39c(s32 a0)
+{
+	u8 *entry = (u8 *)func_0201e450();
+	s32 count = func_0201e3f0();
+	for (s32 i = 0; i < count; i++) {
+		if (entry[8] == a0) {
+			return i;
+		}
+		entry += 0x14;
+	}
+	return 0;
 }
 
 extern "C" s32 func_0201e3f0()
@@ -826,4 +987,16 @@ extern "C" void func_0201e864(u32 a0, u32 a1)
 		data_0208b09c = func_0201f53c(Stage::stageGroup, Stage::stageID, a1 - 1);
 	}
 	data_0208b084 = a0;
+}
+
+extern "C" void func_0201e8c4(Unk_0201e8c4 *p)
+{
+	if (p->_009 == 0) {
+		data_0208b09c = data_02085a94;
+	} else {
+		s32 id = p->_00a == 0 ? Stage::stageID : p->_00a - 1;
+		s32 group = p->_00b == 0 ? Stage::stageGroup : p->_00b - 1;
+		data_0208b09c = func_0201f53c(group, id, p->_009 - 1);
+	}
+	data_0208b084 = p->_00c;
 }
