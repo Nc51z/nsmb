@@ -201,6 +201,9 @@ void Object308_Model::setVariant(s32 id)
 extern "C" void func_ov009_020d49e4(Object305 *self)
 {
 	Vec3_32 pos;
+	pos.x = data_ov009_020d98c8[0];
+	pos.y = -0x28000;
+	pos.z = self->position.z;
 	self->_150 = func_02022890(self->_150, 0, &pos, 0, 0, 0, 0);
 }
 
