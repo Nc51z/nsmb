@@ -778,12 +778,16 @@ extern "C" void func_02014bd8(void *a0)
 extern "C" void *func_02015258(void *a0)
 {
 	Unk_02015258 *p = (Unk_02015258 *)a0;
-	for (Unk_02015258_Entry *entry = p->_018; entry < p->_018 + 16; entry++) {
+	Unk_02015258_Entry *end = p->_018 + 16;
+	Unk_02015258_Entry *entry = p->_018;
+	void *result = NULL;
+	for (; entry < end; entry++) {
 		if (entry->_014 == 0) {
-			return entry;
+			result = entry;
+			break;
 		}
 	}
-	return NULL;
+	return result;
 }
 
 extern "C" void func_020153e0(s32 a0, s32 a1)
@@ -1151,16 +1155,18 @@ Unk_02016c7c::Unk_02016c7c(s32 a0)
 
 struct Unk_02016ca4 {
 	u8 _000[0xc];
-	s32 _00c; // 0x00c
+	u8 *_00c; // 0x00c
 	u8 _010[0x28];
 	s32 _038; // 0x038
 	u8 _03c[0x18];
-	s32 _054; // 0x054
+	u8 *_054; // 0x054
 };
 
 extern "C" s32 func_02016ca4(Unk_02016ca4 *a0, void *a1)
 {
-	return func_02016744(a1, (a0->_054 + 0x20 + a0->_038) + (a0->_00c + 8));
+	u8 *base = a0->_054 + 0x20;
+	u8 *offset = a0->_00c + 8;
+	return func_02016744(a1, (s32)(base + a0->_038 + (s32)offset));
 }
 
 extern "C" void func_02016f68(void *a0, s32 a1, void *a2)
@@ -1197,13 +1203,18 @@ extern "C" s32 func_0201712c(void *a0)
 	return *(s32 *)a0;
 }
 
+// Copies [begin, end) to dst in reverse byte order.
+static inline void reverseCopy(const u8 *begin, const u8 *end, u8 *dst)
+{
+	while (end != begin) {
+		*dst++ = *--end;
+	}
+}
+
 extern "C" u32 func_02017134(void *a0)
 {
 	u32 value;
-	u8 *dst = (u8 *)&value;
-	for (u8 *src = (u8 *)a0 + 4; src != (u8 *)a0;) {
-		*dst++ = *--src;
-	}
+	reverseCopy((u8 *)a0, (u8 *)a0 + 4, (u8 *)&value);
 	return value;
 }
 
