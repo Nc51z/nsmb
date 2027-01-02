@@ -157,18 +157,27 @@ extern u32 data_ov010_02122668[5];
 
 extern "C" void func_ov010_020f966c()
 {
-	for (s32 i = 0; i < 5; i++) {
-		FS::Cache::loadFile(data_ov010_02122668[i], false);
-	}
+	extern u32 data_ov010_0212267c[];
+	u32 *id = data_ov010_02122668;
+	u32 *end = data_ov010_0212267c;
+	do {
+		FS::Cache::loadFile(*id, false);
+		id++;
+	} while (id < end);
 }
 
 extern "C" bool func_ov010_020f9620(Texture *textures)
 {
-	for (s32 i = 0; i < 5; i++) {
-		if (!textures[i].load(FS::Cache::getFile(data_ov010_02122668[i]))) {
+	Texture *texture = textures;
+	Texture *end = textures + 5;
+	u32 *id = data_ov010_02122668;
+	do {
+		if (!texture->load(FS::Cache::getFile(*id))) {
 			return false;
 		}
-	}
+		texture++;
+		id++;
+	} while (texture < end);
 	return true;
 }
 
@@ -236,8 +245,8 @@ extern u32 data_0208b130[];
 
 extern "C" Entry_ov010_020fa730 *func_ov010_020fa730(u8 id)
 {
-	u32 count = data_0208b130[9];
 	Entry_ov010_020fa730 *entry = ((Entry_ov010_020fa730 **)&data_0208b168)[9];
+	u32 count = data_0208b130[9];
 	for (u32 i = 0; i < count; i++, entry++) {
 		if (entry->id == id) {
 			return entry;
@@ -248,8 +257,8 @@ extern "C" Entry_ov010_020fa730 *func_ov010_020fa730(u8 id)
 
 extern "C" Entry_ov010_020fa730 *func_ov010_020fa77c(u8 id)
 {
-	u32 count = data_0208b130[10];
 	Entry_ov010_020fa730 *entry = ((Entry_ov010_020fa730 **)&data_0208b168)[10];
+	u32 count = data_0208b130[10];
 	for (u32 i = 0; i < count; i++, entry++) {
 		if (entry->id == id) {
 			return entry;
@@ -271,9 +280,9 @@ extern "C" void func_ov010_020fab64()
 	data_ov010_0212ae48 = 0;
 }
 
-extern "C" void func_ov010_020f96a0(u32, u32, s8, u32);
+extern "C" void func_ov010_020f96a0(u32, u32, s32, u32);
 
-extern "C" void func_ov010_020f97dc(u32 arg0, u32 arg1, s8 player)
+extern "C" void func_ov010_020f97dc(u32 arg0, u32 arg1, s32 player)
 {
 	func_ov010_020f96a0(arg0, arg1, player, 1);
 	player ^= 1;
@@ -297,8 +306,10 @@ extern "C" void func_ov010_020f9dd4(Unk_ov010_020f9a44 *self, s32 update)
 	if (update != 0) {
 		self->_014 = func_ov010_020f9acc(self, func_0201f000(&self->_000->position));
 	}
-	if (data_ov010_0212ad64 < 19) {
-		data_ov010_0212ad70[data_ov010_0212ad64++] = self->_014;
+	s32 count = data_ov010_0212ad64;
+	if (count < 19) {
+		data_ov010_0212ad70[count] = self->_014;
+		data_ov010_0212ad64 = count + 1;
 	}
 }
 
@@ -306,12 +317,12 @@ extern "C" void func_ov010_020f9434(Unk_ov010_020f8e78 *, s32 *, s32, s32, s32, 
 
 extern "C" void func_ov010_020f8fac(Unk_ov010_020f8e78 *self)
 {
-	func_ov010_020f9434(self, self->_080, 0, self->_0c0, 0x10000, self->_094 >> 6, self->_0a0 >> 6, self->_0a8, self->_0aa);
+	func_ov010_020f9434(self, self->_080, 0, self->_0c0 + 0, 0x10000, self->_094 >> 6, self->_0a0 >> 6, self->_0a8, self->_0aa);
 }
 
 extern "C" void func_ov010_020f9008(Unk_ov010_020f8e78 *self)
 {
-	func_ov010_020f9434(self, self->_088, 0, self->_0c0, 0x10000, self->_094 >> 6, self->_0a0 >> 6, self->_0b0, self->_0b2);
+	func_ov010_020f9434(self, self->_088, 0, self->_0c0 + 0, 0x10000, self->_094 >> 6, self->_0a0 >> 6, self->_0b0, self->_0b2);
 }
 
 extern "C" void func_ov010_020f9064(Unk_ov010_020f8e78 *self)
@@ -326,5 +337,5 @@ extern "C" void func_ov010_020f90bc(Unk_ov010_020f8e78 *self)
 
 extern "C" void func_ov010_020f9114(Unk_ov010_020f8e78 *self)
 {
-	func_ov010_020f9434(self, self->_048, 0, self->_0b8, self->_0b4, self->_098 >> 6, self->_09c >> 6, self->_0ac, self->_0ae);
+	func_ov010_020f9434(self, self->_048, 0, self->_0b8 + 0, self->_0b4, self->_098 >> 6, self->_09c >> 6, self->_0ac, self->_0ae);
 }
