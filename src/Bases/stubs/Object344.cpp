@@ -550,27 +550,39 @@ struct Unk_ov128_020c8508_View {
 
 #define VIEW(member, index) (((Unk_ov128_020c8508_View *)self)->member[index])
 
+static inline void drawSlot(s32 tile, s32 x, s32 y, s32 priority)
+{
+	func_ov127_02099dc8(tile, x >> 12, y >> 12, -1, priority);
+}
+
 void Object344::func_ov128_020c8508()
 {
-	Object344 *self = this;
 	for (s32 i = 0; i < 2; i++) {
-		if (VIEW(c, i + 1)._0d != 0) {
-			func_ov127_02099dc8(i != 0 ? data_ov127_020b2e48[VIEW(c, i + 1)._0e] : data_ov127_020b2eb8[VIEW(c, i + 1)._0e],
-				VIEW(c, i + 1).x >> 12, VIEW(c, i + 1).y >> 12, -1, 1);
+		if (this->_4170[i]._0d != 0) {
+			s32 x = this->_4170[i]._00;
+			s32 y = this->_4170[i]._04;
+			s32 kind = this->_4170[i]._0e;
+			drawSlot(i != 0 ? data_ov127_020b2e48[kind] : data_ov127_020b2eb8[kind], x, y, 1);
 		}
 	}
 }
 
+struct Object344_View4160 {
+	u8 _0000[0x4160];
+	Object344_4170 c[3]; // 0x4160
+};
+
 extern "C" void func_ov128_020c871c(u8 *self, s32 index)
 {
-	if (VIEW(c, index)._0e != 0) {
-		VIEW(c, index).timer++;
-		if (VIEW(c, index).timer >= 3) {
-			VIEW(c, index).timer = 0;
-			VIEW(c, index)._0e--;
+	Object344_View4160 *view = (Object344_View4160 *)self;
+	if (view->c[index]._0e != 0) {
+		view->c[index]._08++;
+		if (view->c[index]._08 >= 3) {
+			view->c[index]._08 = 0;
+			view->c[index]._0e--;
 		}
 	} else {
-		VIEW(c, index)._0c = 0;
+		view->c[index]._0c = 0;
 	}
 }
 
@@ -581,49 +593,53 @@ extern "C" void func_ov128_020c8830(u8 *self, s32 index)
 
 void Object344::func_ov128_020c88e8()
 {
-	Object344 *self = this;
 	for (s32 i = 0; i < 2; i++) {
-		s32 kind = VIEW(b, i)._0f;
+		s32 x = this->_4140[i]._00;
+		s32 y = this->_4140[i]._04;
+		s32 kind = this->_4140[i]._0f;
 		if (i != 0) {
 			kind += 5;
 		}
-		func_ov127_02099dc8(data_ov128_02101360[kind], VIEW(b, i).x >> 12, VIEW(b, i).y >> 12, -1, -1);
+		drawSlot(data_ov128_02101360[kind], x, y, -1);
 	}
 }
 
 extern "C" void func_ov128_020c89bc(u8 *self, s32 index)
 {
-	if (VIEW(b, index).timer != 0) {
-		VIEW(b, index).timer--;
-		if ((s16)VIEW(b, index).timer < 0) {
-			VIEW(b, index).timer = 0;
+	Object344 *obj = (Object344 *)self;
+	if (obj->_4140[index]._08 != 0) {
+		obj->_4140[index]._08--;
+		if ((s16)obj->_4140[index]._08 < 0) {
+			obj->_4140[index]._08 = 0;
 		}
 	} else {
-		VIEW(b, index)._0c = 3;
+		obj->_4140[index]._0c = 3;
 	}
 }
 
 extern "C" void func_ov128_020c8a20(u8 *self, s32 index)
 {
-	VIEW(b, index).timer++;
-	if (VIEW(b, index).timer < 5) {
+	Object344 *obj = (Object344 *)self;
+	obj->_4140[index]._08++;
+	if (obj->_4140[index]._08 < 5) {
 		return;
 	}
-	VIEW(b, index).timer = 0;
-	VIEW(b, index)._0f++;
-	if (VIEW(b, index)._0f >= 4) {
-		VIEW(b, index)._0c = 2;
-		VIEW(b, index).timer = 32;
+	obj->_4140[index]._08 = 0;
+	obj->_4140[index]._0f++;
+	if (obj->_4140[index]._0f >= 4) {
+		obj->_4140[index]._0c = 2;
+		obj->_4140[index]._08 = 32;
 	}
 }
 
 void Object344::func_ov128_020c8c00()
 {
-	Object344 *self = this;
 	for (s32 i = 0; i < 2; i++) {
-		if (VIEW(a, i)._0e != 0) {
-			func_ov127_02099dc8(i == 0 ? data_ov127_020b3748[VIEW(a, i)._0f] : data_ov127_020b3654[VIEW(a, i)._0f],
-				VIEW(a, i).x >> 12, VIEW(a, i).y >> 12, -1, 2);
+		if (this->_4120[i]._0e != 0) {
+			s32 x = this->_4120[i]._00;
+			s32 y = this->_4120[i]._04;
+			s32 kind = this->_4120[i]._0f;
+			drawSlot(i == 0 ? data_ov127_020b3748[kind] : data_ov127_020b3654[kind], x, y, 2);
 		}
 	}
 }
