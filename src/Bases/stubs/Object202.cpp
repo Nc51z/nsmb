@@ -525,7 +525,8 @@ extern "C" u32 *func_ov010_020f5f38(Texture *texture, u32 *params, u32 flags, u3
 
 extern "C" void func_ov010_020f5f90(Texture *texture, u32 *params, u32 flags, u32 texID, u32 palID)
 {
-	params[0] = func_ov010_020f5ff0(texture, texID) | flags;
+	u32 texParams = func_ov010_020f5ff0(texture, texID);
+	params[0] = texParams | flags;
 	params[1] = func_ov010_020f5fc4(texture, palID);
 }
 
@@ -567,18 +568,18 @@ extern "C" void func_ov010_020f6280(Unk_020f6280 *self, u16 angle)
 }
 
 struct Unk_020f64ac {
-	typedef void (Unk_020f64ac::*Func)(Vec3_32 *);
+	typedef void (Unk_020f64ac::*Func)(Vec3_32 *, u32);
 
 	u8 _pad_000[0x1dc];
 	Func _1dc; // 0x1dc
 };
 
-extern "C" void func_ov010_020f64ac(Unk_020f64ac *self, Vec3_32 *position)
+extern "C" void func_ov010_020f64ac(Unk_020f64ac *self, Vec3_32 *position, u32 arg)
 {
 	Vec3_32 snapped = *position;
 	snapped.x &= ~0xfff;
 	snapped.y &= ~0xfff;
-	(self->*self->_1dc)(&snapped);
+	(self->*self->_1dc)(&snapped, arg);
 }
 
 struct Unk_02121ec0 {
@@ -597,14 +598,15 @@ static inline BOOL _IsVsMode202()
 
 extern "C" void func_ov010_020f671c()
 {
-	u32 count = _IsVsMode202() ? 68 : 142;
 	u8 *id = data_ov010_021225f8;
+	u8 *end = (u8 *)data_ov010_02122630;
+	u32 count = _IsVsMode202() ? 68 : 142;
 	do {
 		if (*id < count) {
 			FS::Cache::loadFile(data_ov010_02121ec0[*id].file, 0);
 		}
 		id++;
-	} while (id < (u8 *)data_ov010_02122630);
+	} while (id < end);
 }
 
 struct Unk_020f7c40 {
