@@ -121,7 +121,7 @@ namespace FS {
 void SetFileIDOffset(s32, s32);
 s32 calcFileID(s32);
 s32 getDecompressedSize(void *);
-void loadExtFile(u32);
+void *loadExtFile(u32);
 s32 loadFileLZ77(u32, void *);
 s32 setFileCount(s32);
 void unloadFile(void *);
@@ -129,6 +129,7 @@ void unloadFile(void *);
 
 namespace FS { namespace Cache {
 void clear();
+void setupCacheEntries();
 s32 getFile(u32);
 void loadData(u32);
 void loadFile(u32, u8);
@@ -180,6 +181,7 @@ void UnknownStep();
 void __stub();
 void __stub_0200761c();
 void func_020071d0();
+void func_02007168();
 void func_0200738c();
 void resetWindows();
 }
@@ -187,6 +189,7 @@ void resetWindows();
 namespace Nitro {
 void FS_Archive_loadMainGameArchives();
 void FS_Overlays_loadOverlay(u32);
+void FS_Overlays_unload(u32);
 void Graphics_ResetOAM();
 s32 Graphics_Step();
 void Terminate();
@@ -304,14 +307,14 @@ extern "C" void func_020098cc(s32, s32);
 extern "C" void func_02009980(s32, s32);
 extern "C" s32 func_02009cd4(s32);
 extern "C" void func_02009d30(void *, s32);
-extern "C" void func_02009d6c(s32, s32, s32);
+extern "C" s32 func_02009d6c(s32, s32, s32);
 extern "C" s32 func_02009dc0(s32, s32, s32);
-extern "C" void func_02009e7c(s32, s32, s32, s32);
-extern "C" void func_02009ed4(s32, s32, s32, s32);
+extern "C" s32 func_02009e7c(s32, s32, s32, s32);
+extern "C" s32 func_02009ed4(s32, s32, s32, s32);
 extern "C" s32 func_02009f2c(s32, void *, s32);
 extern "C" void func_0200a10c(void *);
 extern "C" s32 func_0200a138(void *, s32);
-extern "C" void func_0200a308(void *);
+extern "C" void *func_0200a308(void *);
 extern "C" void func_0200a388();
 extern "C" void func_0200a3ac();
 extern "C" s32 func_0200acc4(s8);
@@ -567,9 +570,9 @@ extern "C" void func_020087e0(s32 a0)
 	func_02008828(a0, 1);
 }
 
-void FS::loadExtFile(u32 a0)
+void *FS::loadExtFile(u32 a0)
 {
-	func_02008810(a0, 1);
+	return (void *)func_02008810(a0, 1);
 }
 
 extern "C" s32 func_02008810(s32 a0, s32 a1)
@@ -1055,7 +1058,7 @@ extern u8 *_CurrentWindow;
 void func_ov009_020cc5f8(u8 *);
 extern "C" s32 func_0206a478(void *, FileID);
 extern "C" void func_02008e54(void *, s32);
-extern "C" void func_02008d14(FileID, s32, s32);
+extern "C" s32 func_02008d14(FileID, s32, s32);
 extern "C" void func_0200b2ac(void *, s32, s32, s32);
 extern "C" void MI_CpuCopy8(const void *, void *, u32);
 extern "C" s32 func_020088fc(s32, void *, s32);
@@ -1344,4 +1347,483 @@ extern "C" s32 func_02009134(u32 *a0, s32 a1, s32 a2)
 		}
 	}
 	return 1;
+}
+
+struct CacheEntry {
+	void *vtable; // 0x000
+	s16 _004; // 0x004
+	s16 _006; // 0x006
+	u16 _008; // 0x008
+	u8 _00a; // 0x00a
+	u8 _pad_00b[0x1];
+	s32 _00c; // 0x00c
+	s32 _010; // 0x010
+	s32 _014; // 0x014
+};
+
+struct CacheEntryRelease {
+	virtual void func_00();
+};
+
+struct SaveState {
+	u8 _pad_000[0x20];
+	s32 _020; // 0x020
+	u8 _pad_024[0x4];
+	s32 _028; // 0x028
+	u8 _pad_02c[0x44];
+	u8 _070[8][25]; // 0x070
+};
+
+struct FSFileData {
+	u8 _000[0x24]; // 0x000
+	s32 top; // 0x024
+	s32 bottom; // 0x028
+	u8 _02c[0x1c]; // 0x02c
+};
+
+struct SpriteFrame {
+	void *data; // 0x000
+	s32 duration; // 0x004
+	s32 _008; // 0x008
+};
+
+struct SpriteSequence {
+	SpriteFrame *frames; // 0x000
+	s32 count; // 0x004
+};
+
+struct SpriteAnimation {
+	SpriteFrame *frames; // 0x000
+	s32 sequence; // 0x004
+	s32 time; // 0x008
+	s32 speed; // 0x00c
+	u16 frame; // 0x010
+	u16 count; // 0x012
+	u8 flags; // 0x014
+};
+
+struct OamTile {
+	u32 _000; // 0x000
+	u32 tile : 10; // 0x004
+	u32 _rest : 22;
+};
+
+struct TileGroup {
+	u32 _000; // 0x000
+	OamTile **lists; // 0x004
+	u32 count; // 0x008
+	s32 base; // 0x00c
+};
+
+namespace Input {
+extern u16 consoleKeysRepeated[4];
+}
+
+namespace Nitro_ {
+void func_02063af0(u16 *, u32, u32);
+}
+
+namespace Nitro {
+void func_02063a88(u32, u32, u32);
+void func_02063a20(void *, u32, u32);
+}
+
+extern SaveState save;
+extern s32 data_02085a84;
+extern s32 data_02087700;
+
+class Vec2_32;
+extern "C" void *func_0200869c(u32);
+extern "C" void func_02009dec(s32, s32);
+extern "C" CacheEntry *func_02009f8c(u32, CacheEntry *, s32, s32, s32);
+extern "C" CacheEntry *func_0200a020(u32, CacheEntry *, s32, s32, s32);
+extern "C" void func_0200c600(void *, s32, s32, u8, u8, u8, Vec2_32 *, u16, s16 *, u8);
+extern "C" void drawSprite(void *, s32, s32, u8, u8, u8, Vec2_32 *, u16, s16 *, u8);
+void func_02006740();
+void func_0200a3d0(s32 *value, s32 count);
+void func_0200a42c(s32 *value, s32 count);
+
+extern "C" void func_02006690()
+{
+	u8 flag = 0x80;
+	if (save._020 == 7 && save._028 == 12) {
+		flag |= 0x10;
+	}
+	save._070[save._020][(u8)save._028] |= flag;
+	data_02085acc |= 4;
+}
+
+void func_02006740()
+{
+	data_02085a04 = save._028;
+	data_02085a30 = save._020;
+	data_02085a34 = data_02085a2c;
+}
+
+extern "C" BOOL func_02006790()
+{
+	if (data_02085a04 != (u8)save._028) {
+		return 0;
+	}
+	return data_02085a30 == (u8)save._020;
+}
+
+void GFX::func_02007168()
+{
+	s32 index = (data_02085b1c++ >> 1) & 0x1f;
+	for (s32 i = 0; i < 0x20; i++) {
+		data_02085b80[i] = data_02026290[index];
+		index = (index + 1) & 0x1f;
+	}
+	Nitro::func_02062608((s32)data_02085b80);
+}
+
+extern "C" s32 func_02008d14(FileID id, s32 a1, s32 a2)
+{
+	FSFileData file;
+	FS_InitFile((FSFile *)&file);
+	if (!func_0200860c(&file, id)) {
+		Nitro::Terminate();
+		return 0;
+	}
+	return func_02008d80(&file, a1, a2);
+}
+
+extern "C" s32 func_0200902c(u32 *a0, u32 *a1, s32 a2, s32 a3)
+{
+	for (; *a0 != 0x2f && *a1 != 0x2f && *a0 == *a1; a0++, a1++) {
+	}
+	func_020090d0(a1);
+	return func_02009134(a0, a2, a3);
+}
+
+extern "C" void func_02009084()
+{
+	Unk_020090f8 *p = data_0203a6c0;
+	for (u32 i = 0; i < 0x30; i++, p++) {
+		if (*(s32 *)&p->_008[0xc] == 0 && p->_000 != 0) {
+			func_02009288((s32)p->_000, p->_004);
+			p->_000 = 0;
+		}
+	}
+}
+
+s32 FS::calcFileID(s32 a0)
+{
+	if (a0 & 0xffff0000) {
+		BOOL value = data_02085a84 != 0;
+		if (value) {
+			a0 = (u32)a0 >> 16;
+		} else {
+			a0 &= 0xffff;
+		}
+	}
+	if ((u32)a0 < 0x8000) {
+		return (u16)(data_02085d04 + a0);
+	}
+	return (u16)a0;
+}
+
+void Nitro::FS_Overlays_unload(u32 a0)
+{
+	LoadedOverlay *found = 0;
+	LoadedOverlay *p = LoadedOverlays;
+	for (u32 i = 0; i < 16; i++, p++) {
+		if (p->id == a0) {
+			p->_00c--;
+			found = p;
+		}
+	}
+	if (found == 0) {
+		Nitro::Terminate();
+	}
+}
+
+extern "C" void func_02009878(u32 a0, u32 a1)
+{
+	void *file = FS::loadExtFile(a0);
+	s32 size = func_02044cc8((void *)data_0208b72c, (s32)file);
+	if (file == 0) {
+		return;
+	}
+	Nitro::func_02063a88((u32)file, a1, size);
+	FS::unloadFile(file);
+}
+
+extern "C" void func_02009918(u32 a0, u32 a1, s32 a2)
+{
+	void *file;
+	if (a2 != 0) {
+		file = func_0200869c(a0);
+	} else {
+		file = FS::loadExtFile(a0);
+	}
+	if (file == 0) {
+		return;
+	}
+	Nitro_::func_02063af0((u16 *)file, a1, func_02044cc8((void *)data_0208b72c, (s32)file));
+	FS::unloadFile(file);
+}
+
+extern "C" void func_020099c8(u32 a0, u32 a1, s32 a2)
+{
+	void *file;
+	if (a2 != 0) {
+		file = func_0200869c(a0);
+	} else {
+		file = FS::loadExtFile(a0);
+	}
+	if (file == 0) {
+		return;
+	}
+	s32 size = func_02044cc8((void *)data_0208b72c, (s32)file);
+	Nitro::func_020632fc();
+	Nitro::func_02063288((s32)file, a1, size);
+	Nitro::func_02063230();
+	FS::unloadFile(file);
+}
+
+extern "C" void func_02009a30(u32 a0, u32 a1, s32 a2)
+{
+	void *file;
+	if (a2 != 0) {
+		file = func_0200869c(a0);
+	} else {
+		file = FS::loadExtFile(a0);
+	}
+	if (file == 0) {
+		return;
+	}
+	Nitro::func_02063a20(file, a1, func_02044cc8((void *)data_0208b72c, (s32)file));
+	FS::unloadFile(file);
+}
+
+extern "C" s32 func_02009af0(s32 a0)
+{
+	s32 size = 0;
+	FSFileData file;
+	FS_InitFile((FSFile *)&file);
+	if (func_0200860c(&file, func_02008e2c(FS::calcFileID(a0)))) {
+		size = file.bottom - file.top;
+		Nitro::func_0206a3e0(&file);
+	}
+	return size;
+}
+
+extern "C" s32 func_02009cd4(s32 a0)
+{
+	CacheEntry *entry = func_0200a020(a0, (CacheEntry *)data_02086a30, 0x80, 0, 0);
+	if (entry == 0) {
+		entry = func_0200a020(a0, (CacheEntry *)data_02085e30, 0x80, 0, 0);
+		if (entry == 0) {
+			return 0;
+		}
+	}
+	return (s32)entry;
+}
+
+extern "C" s32 func_02009d6c(s32 a0, s32 a1, s32 a2)
+{
+	CacheEntry *entry = func_0200a020(a0, (CacheEntry *)a1, a2, 0, 0);
+	if (entry == 0) {
+		return 0;
+	}
+	entry->_006--;
+	if (entry->_006 == 0) {
+		((CacheEntryRelease *)entry)->func_00();
+	}
+	return 1;
+}
+
+extern "C" s32 func_02009e7c(s32 a0, s32 a1, s32 a2, s32 a3)
+{
+	CacheEntry *entry = func_02009f8c(a0, (CacheEntry *)a1, a2, 1, a3);
+	if (entry == 0) {
+		return 0;
+	}
+	s32 data = entry->_014;
+	if (entry->_006 == 0) {
+		func_02009dec(data, 0);
+	}
+	entry->_006++;
+	return data;
+}
+
+extern "C" s32 func_02009ed4(s32 a0, s32 a1, s32 a2, s32 a3)
+{
+	CacheEntry *entry = func_0200a020(a0, (CacheEntry *)a1, a2, 1, a3);
+	if (entry == 0) {
+		return 0;
+	}
+	s32 data = entry->_014;
+	if (entry->_006 == 0) {
+		func_02009dec(data, 1);
+	}
+	entry->_006++;
+	return data;
+}
+
+extern "C" s32 func_02009f2c(s32 a0, void *a1, s32 a2)
+{
+	CacheEntry *found = 0;
+	CacheEntry *entry = (CacheEntry *)a1;
+	for (s32 i = 0; i < a2; i++, entry++) {
+		if (entry->_006 == 0) {
+			found = entry;
+			break;
+		}
+	}
+	if (found != 0 && func_0200a138(found, a0) == 0) {
+		return 0;
+	}
+	return (s32)found;
+}
+
+void FS::Cache::setupCacheEntries()
+{
+	for (s16 i = 0; i < 0x80; i++) {
+		((CacheEntry *)data_02086a30)[i]._004 = i;
+	}
+	for (s16 j = 0; j < 0x80; j++) {
+		((CacheEntry *)data_02085e30)[j]._004 = j + 0x80;
+	}
+}
+
+extern "C" s32 func_0200a234(CacheEntry *a0, u32 a1, u8 a2)
+{
+	if (a2 == 1) {
+		a0->_014 = (s32)func_0200869c(a1);
+	} else {
+		a0->_014 = (s32)FS::loadExtFile(a1);
+	}
+	if (a0->_014 != 0) {
+		a0->_008 = a1;
+		a0->_00a = a2;
+		a0->_010 = data_0208b72c;
+		a0->_00c = func_02044cc8((void *)data_0208b72c, a0->_014);
+		Nitro::func_02065ccc(a0->_014, a0->_00c);
+	}
+	return a0->_014;
+}
+
+extern "C" CacheEntry *func_0200a2b0(CacheEntry *a0)
+{
+	a0->vtable = data_0203ab60;
+	a0->_008 = 0xffff;
+	a0->_006 = 0;
+	if (a0->_014 != 0) {
+		func_0200a10c(a0);
+		a0->_010 = 0;
+		a0->_014 = 0;
+		a0->_00c = 0;
+	}
+	operator delete(a0);
+	return a0;
+}
+
+extern "C" void *func_0200a308(void *self)
+{
+	CacheEntry *a0 = (CacheEntry *)self;
+	a0->vtable = data_0203ab60;
+	a0->_008 = 0xffff;
+	a0->_006 = 0;
+	if (a0->_014 != 0) {
+		func_0200a10c(a0);
+		a0->_010 = 0;
+		a0->_014 = 0;
+		a0->_00c = 0;
+	}
+	return a0;
+}
+
+void func_0200a3d0(s32 *value, s32 count)
+{
+	u16 keys = Input::consoleKeysRepeated[0];
+	if (keys & 0x10) {
+		(*value)++;
+		if (*value >= count) {
+			*value = 0;
+		}
+	} else if (keys & 0x20) {
+		(*value)--;
+		if (*value < 0) {
+			*value = count - 1;
+		}
+	}
+}
+
+void func_0200a42c(s32 *value, s32 count)
+{
+	u16 keys = Input::consoleKeysRepeated[0];
+	if (keys & 0x80) {
+		(*value)++;
+		if (*value >= count) {
+			*value = 0;
+		}
+	} else if (keys & 0x40) {
+		(*value)--;
+		if (*value < 0) {
+			*value = count - 1;
+		}
+	}
+}
+
+extern "C" void func_0200b39c(SpriteAnimation *a0, s32 a1, s32 a2, u8 a3, u8 a4, u8 a5, Vec2_32 *a6, u16 a7, s16 *a8, u8 a9)
+{
+	func_0200c600(a0->frames[a0->frame].data, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+}
+
+extern "C" void func_0200b3f4(SpriteAnimation *a0, s32 a1, s32 a2, u8 a3, u8 a4, u8 a5, Vec2_32 *a6, u16 a7, s16 *a8, u8 a9)
+{
+	drawSprite(a0->frames[a0->frame].data, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+}
+
+extern "C" void func_0200b510(SpriteAnimation *a0, SpriteSequence *a1, s32 a2, u8 a3, s32 a4, u16 a5)
+{
+	a0->frames = a1[a2].frames;
+	if (a4 < 0) {
+		a3 |= 4;
+		a4 = -a4;
+	}
+	a0->flags = a3;
+	a0->speed = a4;
+	a0->sequence = a2;
+	a0->count = a1[a2].count;
+	if (a5 >= a0->count) {
+		a5 = a0->count - 1;
+	}
+	a0->frame = a5;
+	a0->time = a0->frames->duration << 12;
+}
+
+extern "C" void func_0200b758(TileGroup *a0, s32 a1)
+{
+	u32 count = a0->count;
+	OamTile **list = a0->lists;
+	s32 delta = a1 - a0->base;
+	for (u32 i = 0; i < count; i++, list++) {
+		OamTile *tile = *list;
+		for (;;) {
+			tile->tile += delta;
+			if (((u16 *)tile)[3] & 0x8000) {
+				break;
+			}
+			tile++;
+		}
+	}
+	a0->base = a1;
+}
+
+extern "C" void func_0200b7d0(void *a0)
+{
+	u32 offset = data_02087700;
+	for (u32 *p = (u32 *)a0; *p != 0x7a5; p += 4) {
+		s32 size;
+		if (offset < 0x20000) {
+			size = FS::loadFileLZ77(*p, (void *)(offset + 0x6400000));
+			func_0200b758((TileGroup *)p, offset >> 7);
+		}
+		offset += size;
+	}
+	data_02087700 = offset;
 }
